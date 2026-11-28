@@ -5,6 +5,7 @@ extends GutTest
 const ContentDBScript := preload("res://autoload/content_db.gd")
 const FIRST := ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F22",
 		"F10", "F11", "F12", "F14", "F15", "F16", "F18", "F23", # fire physics, 2026-11-28
+		"F21", # Solar Zenith, a self buff (2026-11-28)
 		"W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09",
 		"A01", "A02", "A03", "A05", "E01", "E02", "E03", "E04", "E05",
 		"S01", "S04", "B01", "B02", "H01", "H02"]
@@ -415,7 +416,7 @@ func test_each_ability_has_the_planned_hitbox() -> void:
 		"H01": H.CONE, "H02": H.SELF_CIRCLE,
 		# fire physics (2026-11-28)
 		"F10": H.SELF_CIRCLE, "F11": H.NONE, "F12": H.RECT, "F14": H.CONE, "F15": H.TARGETED, "F16": H.TILES,
-		"F18": H.CIRCLE, "F23": H.TARGETED}
+		"F18": H.CIRCLE, "F23": H.TARGETED, "F21": H.NONE}
 	assert_eq(want.size(), FIRST.size())
 	for id in FIRST:
 		var hb: HitboxDef = _a(id).hitbox

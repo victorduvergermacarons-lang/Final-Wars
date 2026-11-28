@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-267 keys, 13 with a file, 254 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+268 keys, 13 with a file, 255 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -258,6 +258,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `fire_punch_cast` | Fire Punch is used | **missing** |
 | `fire_punch_hit` | Fire Punch lands on someone | **missing** |
 | `fire_scorch_cast` | Scorch is used | **missing** |
+| `fire_solar_zenith_cast` | Solar Zenith is used | **missing** |
 | `fire_stream_cast` | Fire Stream is used | **missing** |
 | `fire_stream_hit` | Fire Stream lands on someone | **missing** |
 | `fire_sun_warrior_s_breath_cast` | Sun Warrior's Breath is used | **missing** |

@@ -134,11 +134,13 @@ func step_multiplier(now: float) -> float:
 	return m
 
 
-## Product of active cooldown multipliers (haste).
-func cooldown_multiplier(now: float) -> float:
+## Product of active cooldown multipliers (haste). With `tree`, buffs limited to that
+## tree count too (Solar Zenith); without one (the GCD), only those for every cooldown.
+func cooldown_multiplier(now: float, tree := "") -> float:
 	var m := 1.0
 	for d in _active_defs(now):
-		m *= d.cooldown_multiplier
+		if d.cooldown_tree == "" or (tree != "" and d.cooldown_tree == tree):
+			m *= d.cooldown_multiplier
 	return m
 
 

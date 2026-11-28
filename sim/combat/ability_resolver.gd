@@ -81,7 +81,8 @@ static func pay(ctx: CombatContext, caster: Actor, ability: AbilityDef, with_gcd
 			h.cast_water[ability.id] = h.stance_water
 			h.stance_water = maxi(h.stance_water - ability.water_cost, 0)
 	caster.cooldowns.trigger(ability, ctx.now, ctx.rules.gcd_seconds if with_gcd else 0.0,
-			caster.buffs.cooldown_multiplier(ctx.now), max_charges(caster, ability, ctx.now))
+			caster.buffs.cooldown_multiplier(ctx.now, ability.tree), max_charges(caster, ability, ctx.now),
+			caster.buffs.cooldown_multiplier(ctx.now))
 
 
 ## How many charges the ability holds for this caster (1 = no charges).

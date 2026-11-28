@@ -62,6 +62,9 @@ extends Resource
 @export_group("Modifiers")
 ## Ability cooldowns and the GCD are multiplied by this when triggered (Haste 0.75).
 @export var cooldown_multiplier: float = 1.0
+## Limits cooldown_multiplier to one ability tree's cooldowns, and leaves the GCD alone
+## (Solar Zenith: Fire cooldowns halved). "" = every cooldown and the GCD.
+@export var cooldown_tree: String = ""
 ## Damage the owner deals × this (only abilities of `affects_tree`, if set).
 @export var damage_dealt_multiplier: float = 1.0
 ## Damage the owner takes × this.
