@@ -49,14 +49,17 @@ var blue_ramp := false
 var opt_sleep := true
 var opt_box := true
 var opt_split := true
-## Steps after a window's last flame source before its fluid sleeps: as long as an effect
-## without ground fire keeps its window after its last emission (FireEffect.tail_steps).
-const FLUID_TAIL := 180
+## Steps after a window's last flame or air source before its fluid sleeps. Flames go on
+## without sources (they re-light against a unit they touch), and an ability's window is
+## freed 180 steps after its last emission anyway, so this is long: what sleeps is the
+## ground fire's windows, which never get a flame (fire_opt_check: 180 cut Fire Stream's,
+## Breath of Fire's and Flame Wheel's last flames).
+const FLUID_TAIL := 600
 ## Steps after the last water on the ground before a window without ground fire stops
 ## its ground passes: the time wet ground takes to dry (the ground step's 1/600).
 const WET_TAIL := 600
 ## Cells added round every source's reach in the fluid's box.
-const BOX_MARGIN := 24
+const BOX_MARGIN := 32
 ## Frames a window is rendered whole after it is taken, so every pass outside its box holds
 ## the values of an empty window.
 const FULL_FRAMES := 2
@@ -306,9 +309,9 @@ func _reach(slot: int, v: Array) -> Rect2i:
 			var p: Dictionary = _params.get(slot, {})
 			var speed := float(v[7]) + maxf(float(p.get("thrust", 0.1)) * float(p.get("tts", 0.25)) * 60.0, 1.5)
 			var dir := Vector2(float(v[3]), float(v[4]))
-			box = box.expand(c + dir * speed * 45.0).grow(float(v[5]))
+			box = box.expand(c + dir * speed * 90.0).grow(float(v[5]))
 		2: # pburst: the dome and how far its burst throws the flames
-			box = box.grow(float(v[3]) + float(v[5]) * 30.0)
+			box = box.grow(float(v[3]) + float(v[5]) * 40.0)
 		4: # air
 			box = box.grow(float(v[3]))
 	var r := box.grow(BOX_MARGIN)
