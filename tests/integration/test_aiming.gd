@@ -184,7 +184,13 @@ func test_telegraphs_and_zones_reach_the_view() -> void:
 	hero.cooldowns = Cooldowns.new()
 	sim.cast(hero, circle, null, _a(8, 6))
 	var marks := view._tile_marks()
-	assert_true(marks.has(_t(8, 8)), "burning ground")
+	# Burning ground the fire physics draws gets no orange tiles over its flames
+	# (2026-11-28); with "Low graphics fire" (the old sprites) it is marked as before.
+	assert_false(marks.has(_t(8, 8)), "burning ground: drawn by the fire, not marked")
+	FireEffects.low_graphics = true
+	marks = view._tile_marks()
+	FireEffects.low_graphics = false
+	assert_true(marks.has(_t(8, 8)), "burning ground marked with low graphics fire")
 	var outlined := session.telegraphs().filter(func(h): return h.get("outline", PackedVector2Array()).size() > 2)
 	assert_eq(outlined.size(), 1, "a telegraphed circle")
 	assert_true(_inside(outlined[0].outline, _a(8, 6)))
