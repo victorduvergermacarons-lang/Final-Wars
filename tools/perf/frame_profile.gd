@@ -21,7 +21,7 @@ func _frames(n: int) -> void:
 		await get_tree().process_frame
 
 
-func _measure(label: String, n := 120) -> void:
+func _measure(label: String, n := 40) -> void:
 	await _frames(20)
 	var rid := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(rid, true)
