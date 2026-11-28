@@ -121,9 +121,13 @@ func test_hovering_crosses_water_and_holes_and_lands_on_ground_after() -> void:
 	assert_false(Mover.blocks(g, water, 0, 2, false, 1, true), "a hovering unit crosses it")
 	assert_false(Mover.blocks(g, hole, 0, 2, false, 1, true), "and holes")
 	assert_true(Mover.blocks(g, Vector2i(-1, 7), 0, 2, false, 1, true), "never the map's outside")
+	hero.buffs.apply(db.buffs[&"jet_propulsion"], world.now)
 	hero.move.place(water)
 	world.step()
-	assert_ne(hero.tile(), water, "no hover over water: set on the nearest ground")
+	assert_eq(hero.tile(), water, "hovering over the water")
+	hero.buffs.remove(&"jet_propulsion")
+	world.step()
+	assert_ne(hero.tile(), water, "the hover ends: set on the nearest ground")
 
 
 func test_unbreakable_defense_takes_nothing_and_throws_half_back() -> void:

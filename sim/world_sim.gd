@@ -2258,12 +2258,17 @@ func _tick_periodic_buffs() -> void:
 					entry.next_point = now + d.point_every_seconds
 					var h := a as Hero
 					h.element_points = mini(h.element_points + 1, rules.element_points_max)
-		if a is Hero and not a.buffs.hovers(now) and not a.move.falling() and not a.move.gliding:
-			var t := a.tile()
+		if not a is Hero:
+			continue
+		var h := a as Hero
+		var hovering := h.buffs.hovers(now)
+		if h.was_hovering and not hovering and not h.move.falling() and not h.move.gliding:
+			var t := h.tile()
 			if not grid.has_tile(t) or (grid.hoverable(t) and not grid.is_walkable(t)):
 				var land := _nearest_ground(t)
 				if land != t:
-					a.move.place(land)
+					h.move.place(land)
+		h.was_hovering = hovering
 
 
 ## The nearest walkable tile to `t` (within 6), else `t`.

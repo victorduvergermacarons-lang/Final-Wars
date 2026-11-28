@@ -87,3 +87,24 @@ B = Circle, LB/RB = L1/R1, LT/RT = L2/R2, View = Share, Menu = Options.
       tiles at 1 s.
 - [ ] **Fire punches:** each punch steps the hero a little forward, toward where you aim
       (turn between punches to change it); the kick steps a bit further.
+## 8. Two stances per element and ultimates (2026-11-28)
+- [ ] R / R1 tapped: the wheel's note says the other stance (Fire / Blaze, Water / Ice,
+      Earth / Quake, Air / Gale). Tap again: back.
+- [ ] Hold R / R1: the note counts up to 100%, then the stance's ultimate starts its timing
+      bar; press Space / R2 in the green: it goes off (a miss still goes off, weaker).
+- [ ] Each of the 8 ultimates does what the Controls tab says (Escape menu → Controls).
+- [ ] **Blaze:** Square Blazing Combo; hold Triangle: a stream of fire while held, it stops
+      when let go and turns with your aim; Cross: jets on (faster, walk over a river), Cross
+      again: off; Circle: the next hit is stronger.
+- [ ] **Quake:** hold Triangle: a red cone grows; let go: enemies in it are slowed; Cross:
+      leap where you aim and hit around the landing; Circle: enemies 2 tiles ahead are stuck.
+- [ ] **Gale:** Square quick punches; hold Triangle: enemies pushed back while held; Cross:
+      the scooter (fast, over water); get hit: you fall off; Circle: spin and knock back.
+- [ ] Air ultimate in Gale (Suffocate): for 10 s, holding Square drains an enemy's health.
+- [ ] With a controller, out of combat next to someone: Square talks (no swing). In combat
+      Square attacks.
+- [ ] Open the book with the controller: a slot or button lights up; D-pad / stick move;
+      Cross on a bag item equips or uses it; L1 / R1 turn the pages; Circle closes. In the
+      Escape menu L1 / R1 switch tabs. The hero doesn't move while a menu is open.
+- [ ] The title menu has Exit Game, and it closes the game.
+- [ ] Old Tester characters now know the new moves.

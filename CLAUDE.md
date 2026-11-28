@@ -35,7 +35,7 @@ Punch instant; see that section and `docs/playtest-checklist-ability-animations.
 enemies, people, spawns, graveyards, objects, landmarks and doors; resize maps; link edges; make
 new maps; change their shape (maps need not be rectangles, 2026-11-17); see **Map editor** and `docs/map-editor.md`. **Critters, the stag, the Foreman, dungeon fixes** (branch
 `feature/critters-boss-fixes`, 2026-11-19): see that section. **Loot, boss rolls, binding, trading,
-duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2026-11-19): see those sections. **Controller support and Hades-style controls** (branch `feature/controller`, 2026-11-22): a 4-slot ability wheel, the same layout on keyboard and controller; see **Controller and Hades-style controls**. Tile steps, step
+duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2026-11-19): see those sections. **Controller support and Hades-style controls** (branch `feature/controller`, 2026-11-22): a 4-slot ability wheel, the same layout on keyboard and controller; see **Controller and Hades-style controls**. **Two stances per element and their ultimates** (branch `feature/stances-ultimates`, 2026-11-28), menus with a controller, Exit Game; see **Two stances per element, ultimates, menus with a controller**. Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -1794,6 +1794,67 @@ Checklist: `docs/playtest-checklist-controller.md` (section 7).
 - **Controller:** the touchpad (PlayStation) opens the inventory too; Menu / Options the menu.
 - Tests: `tests/unit/test_action_kits_sim.gd`, `tests/integration/test_element_kits.gd`; older tests
   follow the new shapes and counts.
+## Two stances per element, ultimates, menus with a controller (branch `feature/stances-ultimates`, 2026-11-28)
+
+User brief: a complete basic template of every element's moves, to tweak one by one later.
+Built on `V2.0.0-Dynamic-combat-and-controller` (user choice: stance-rework's 5 stances are
+left aside). Checklist: `docs/playtest-checklist-controller.md` (section 8). Numbers are
+first drafts, all in the sheet, the behavior files (`tools/once/make_stance_behaviors.js`) and
+`content/buffs/`.
+- **Buttons:** **R / R1** taps switch stance (each element's two modes), held 2 s it uses the
+  stance's ultimate (`PlayerInput.press_stance_button`, `STANCE_HOLD_SECONDS`; the wheel's
+  note shows the stance, the ultimate and the hold's %); the ultimate keeps its **timing
+  bar**, played with **Space / R2** (`AbilityDef.ultimate`: kept while combat is instant;
+  every ultimate has the same draft bar, 2 s, tap 0.8-1.4, crit 1.05-1.15). Space / RT no
+  longer switches Water / Ice. With a controller, **Square** talks (or picks up) out of
+  combat when someone is in reach, else attacks (`_square_talks`); LB still talks. A
+  stance whose kit sets X puts its own move on Square instead of the weapon.
+- **Kits** (`content/kits/element_kits.json`; new keys `held` (a channel while the button is
+  held, `AbilityDef.held`; letting go sends `cancel_cast`; it follows your aim), `while_buff`,
+  `ultimate`, `ultimate_in_front`, `in_front` as a distance):
+
+  | | Square (X) | Triangle (Y) | Cross (A) | Circle (B) | Ultimate (hold R1) |
+  |---|---|---|---|---|---|
+  | Fire | weapon | Fire Dart · hold Fire Whip | Flame Dash (2-6 tiles) | Punch, Punch, Kick | F18 Combustion Blast: 2.5-tile explosion around you |
+  | Blaze | F09 Blazing Combo (placeholder, user will pick a close move) | F12 Fire Stream while held (line 5, 4 s) | F11 Jet Propulsion on / off: +40% speed, hover | F04 Fire Breath: next attack +50%, no cost or cooldown | F17 Lightning Bolt: the nearest enemy, ricochets to 5 more within 4 tiles |
+  | Water | weapon | Water Whip | Water Pulse | Healing Touch | W23 Tidal Resurgence: revives fallen allies within 4 |
+  | Ice | weapon | Frost Shard | Ice Slide | Frost Ring | W13 Ice Prison: freezes enemies within 3 for 3 s (+25% damage taken) |
+  | Earth | weapon | Stone Fist · hold Rock Throw | Stone Skin · hold Seismic Stomp | Raise Pillar | E10 Unbreakable Defense: 3 s immune, half of each hit thrown back |
+  | Quake | E21 Stone Fist | E11 Earthquake, held: a cone growing longer and wider, slows 3 s | E22 Earth Leap: leap up to 4, damage within 1.5 of the landing | E06 Sinkhole 2 tiles ahead: stuck 2 s, the ground sinks | E20 Seismic Blast: the 9 tiles 2 ahead heave up 0.8 s, damage, stun 2 s |
+  | Air | weapon | Air Blast | Air Step | Air Palm | A10 Tornado: 5 s, every 0.5 s pulls enemies within 4 one tile in and hurts them |
+  | Gale | A22 Wind Fists (cone 1.8, 0.3 s) | A23 Airflow while held (line 4, pushes back) | A09 Air Scooter on / off: +80% speed, hover, a wind charge every 2 s, a hit knocks you off | A13 Cyclone Spin (knockback 2) | A12 Suffocate: 10 s during which Square is A24 Suffocating Grip, a drain held on one enemy (heals you 100%) |
+
+  Sheet rows reused where the names fit (Jet Propulsion, Fire Stream, Lightning Bolt,
+  Combustion Blast, Sinkhole, Earthquake, Air Scooter, Cyclone Spin, Tornado, Suffocate, Ice
+  Prison, Tidal Resurgence; Sun Warrior's Breath is the Fire Breath); renamed: E10 Fortress
+  Stance → **Unbreakable Defense**, E20 Tectonic Shift → **Seismic Blast**; new rows E22 Earth
+  Leap, A22 Wind Fists, A23 Airflow, A24 Suffocating Grip (`tools/once/stances_ultimates_sheet.ps1`).
+  152 abilities. The reused rows keep their tiers (most are tier 3-5), so only the Tester
+  characters (who master every kit ability; saved ones are topped up at start) can use
+  them all today.
+- **Engine** (new fields; tests `tests/unit/test_stance_ultimates.gd`):
+  `AbilityDef.toggle` (cast again while its buff is on: off, free), `chain_count` /
+  `chain_range` (`HitboxResolver._chain`), `sized` cones widen as well as lengthen;
+  `BuffDef.immune` (no damage, reflects still answer), `hover` (glide over water and holes at
+  your height: `GridModel.hoverable`, `ZoneDef.water_tiles` baked from the tileset's water
+  terrains, `Mover.blocks`; a hero whose hover ends over water or a hole is set on the
+  nearest ground), `ends_on_damage`, `point_every_seconds`, `aura_ability` /
+  `aura_tick_seconds` (`WorldSim._tick_periodic_buffs`); mass revives target dead allies
+  (`AbilityShapes.affects`).
+- **Menus with a controller** (`PadNavigation`, `ui/hud/pad_navigation.gd`): while a menu is
+  open (book, shop, conversation, Escape menu, roll, trade, request, quest prompt, act end)
+  and the controller is in use, its buttons and item slots take focus (FOCUS_NONE otherwise,
+  so Space never presses a button); D-pad / left stick move, **Cross** selects (an item slot:
+  what a right-click does), **Circle** closes, **L1 / R1** turn the book's pages or the Escape
+  menu's tabs; the focused item's tooltip shows beside it; the hero ignores the controller
+  meanwhile (`ClientState.pad_menu`). Godot's ui_* actions get the pad events they need
+  (`InputActions._ensure_ui_pad`).
+- **Title menu:** an **Exit Game** button (`MainMenu.quit_game`).
+- Not yet: art and effects for the new moves (they use the cast animation and existing
+  effects), ultimates' own bars, balance.
+- Tests: `tests/unit/test_stance_ultimates.gd`, `tests/integration/test_pad_menus.gd`, new
+  cases in `tests/integration/test_element_kits.gd`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -2652,6 +2713,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-28 | Two stances per element, each with an ultimate (R / R1 tap switches, hold 2 s, its timing bar on Space / R2); Square talks near people out of combat; menus with a controller; Exit Game | User brief and choices: build on V2.0.0, not stance-rework; Fire Breath on Circle, a close move on Square (to be found; Blazing Combo stands in); Square talks near NPCs out of combat, else attacks; R / Space / E on the keyboard. Mine: stance names Blaze, Quake, Gale (Water / Ice kept); sheet rows reused by name, E10 and E20 renamed, four new rows; every number (cooldowns 45-90 s for ultimates, one shared draft bar, speeds, radii, durations); toggles for Jet Propulsion and Air Scooter (stay on until pressed again; the scooter until hit); hover = water and holes only, keeping your height; Fire Stream / Airflow / the drain as channels while held that follow your aim; Seismic Blast 2 tiles ahead, Sinkhole 2 ahead with the ground sinking 1 level; Earthquake as a held growing cone; Suffocate swaps Square for a held drain; a tap under 0.2 s is a tap; menus: focus only while the controller is in use, Cross = right-click on items, Circle closes, focused item tooltips. |
 | 2026-11-22 | Held abilities show a red area that grows until they go off; let go early, they go off at that size; punches and the kick step forward; Flame Dash 2 tiles on a tap, up to 6 held | User request. Mine: a press under 0.2 s is still the tap; the area starts at 30%; what scales per shape (lengths, radii, a dash's distance; not damage); 5% size steps; the step comes after the hit (0.35 / 0.7 tiles), toward each press's aim; Flame Dash is a hold with no tap on the element hold time (1 s). |
 | 2026-11-22 | Dashes go the way you walk; weapon holds 2 s | User request (weapon holds were 3 s). Mine: a dash with no movement goes the way the hero faces; Lunge counts as a dash. |
 | 2026-11-22 | Element kits (Hades style): per-element buttons with taps, holds, combos and modes; attacks without targets; heals on allies in two presses; temporary instant hero combat; Stone Fist, Ice Slide, Frost Ring; stacking Stone Skin, charged Raise Pillar, a punch slides the pillar 5 tiles; Air Step a dash filling wind charges spent by Air Palm and Air Blast; four test characters | User brief and choices: Air Y Air Blast / B Air Palm, +30% damage and +1 knockback per charge with a stun at 3; holds 3 s for weapons and 1 s for elements; the punch slides the pillar 5 tiles; the hero stands still while choosing an ally. Mine: the kits in a JSON file; 'thrust chart' read as Frost Shard; the new abilities' numbers; Fire combo reset 1 s, Fire Punch 0.4 s and Fire Kick 1.2 s cooldowns; Stone Skin 0.3 s cooldown; pillar +1 level per 0.6 s up to +2; the slide's damage and knockback; Air Step 5 tiles every 2.5 s; a 0.25 s global cooldown while combat is instant; tests keep the classic rules; heroes without an element keep the plain wheel. |
