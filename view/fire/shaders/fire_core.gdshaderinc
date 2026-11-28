@@ -164,7 +164,7 @@ Cell inject(Ctx X) {
 	}
 	int ns = int(prm(0).w);
 	vec2 P = vec2(LC);
-	for (int s = 0; s < 32; s++) {
+	for (int s = 0; s < 64; s++) {
 		if (s >= ns) break;
 		vec4 a = texelFetch(t_src, ivec2(s * 4, SLOT), 0);
 		vec4 b = texelFetch(t_src, ivec2(s * 4 + 1, SLOT), 0);
@@ -731,7 +731,7 @@ Ground ginject(Ctx X) {
 	bool edge2 = LC.x < 2 || LC.y < 2 || LC.x > SW - 3 || LC.y > SW - 3;
 	int ns = int(prm(0).w);
 	vec2 P = vec2(LC);
-	for (int s = 0; s < 32; s++) {
+	for (int s = 0; s < 64; s++) {
 		if (s >= ns) break;
 		vec4 a = texelFetch(t_src, ivec2(s * 4, SLOT), 0);
 		vec4 b = texelFetch(t_src, ivec2(s * 4 + 1, SLOT), 0);
@@ -748,7 +748,7 @@ Ground ginject(Ctx X) {
 			if (g.st < 0.5 || g.st > 1.5) {
 				if (v > g.GU && g.wet < 0.3) { g.GU = v; g.GU0 = v; g.st = 0.0; }
 			}
-			if (d <= b.y && g.GU > 0.0 && g.st < 0.5) { g.st = 1.0; g.GH = 0.25; }
+			if (b.y > 0.0 && d <= b.y && g.GU > 0.0 && g.st < 0.5) { g.st = 1.0; g.GH = 0.25; } // ign 0: fuel only
 		} else if (type == 6) {
 			// water on the ground: no heat, no flame, wet
 			if (length(P - a.yz) > a.w) continue;

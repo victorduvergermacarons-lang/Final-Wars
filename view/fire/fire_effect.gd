@@ -94,8 +94,12 @@ func step(sim: FireSim) -> void:
 	if look.kind != "ground":
 		FireKinds.step(self, sim)
 	step_parts(sim)
-	for q in patches:
+	# Patches take the window's spare sources in turn (Inferno queues ~80 of them).
+	var start := (f * 13) % maxi(patches.size(), 1)
+	for k in patches.size():
+		var q: Dictionary = patches[(start + k) % patches.size()]
 		sim.patch(slot, q.x, q.y, q.r, q.sec, q.ign)
+	for q in patches:
 		q.left -= 1
 	patches = patches.filter(func(q): return q.left > 0)
 	if ground:

@@ -482,7 +482,7 @@ func _draw_parts(canvas: CanvasItem, item: Dictionary) -> void:
 	if (e.streak > 0.0 or e.beam > 0.0) and band_of(e.hero.x, e.hero.y) == b:
 		_draw_beam(canvas, top, e)
 	# Inferno's warning: the dotted, blinking outline of its blocks, on the floor
-	if not e.marker.is_empty() and float(e.marker.t) < 1.5:
+	if not e.marker.is_empty(): # blinking while warned, dim while it burns
 		_draw_marker(canvas, top, e, b)
 	var hd := e.head
 	if not hd.is_empty() and band_of(hd.x, hd.y) == b:

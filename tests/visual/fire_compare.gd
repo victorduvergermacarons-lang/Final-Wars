@@ -73,6 +73,14 @@ func _run() -> void:
 		canvas.queue_redraw()
 		await get_tree().process_frame
 		await get_tree().process_frame
+		if OS.get_environment("FIRE_DEBUG") == "1":
+			var fa := fe.sim.read("fa")
+			var lit := 0
+			for y in FireSim.SW:
+				for x in FireSim.SW:
+					if fa.get_pixel(x, y).r > 0.05:
+						lit += 1
+			print("compare %s step %d: %d burning cells, %d sources queued, %d parts" % [id, target, lit, e.patches.size(), e.parts.size()])
 		var img := vp.get_texture().get_image()
 		img.save_png("%s/gpu_%s_%d.png" % [out, id, target])
 	print("compare %s: %s steps done" % [id, steps])
