@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-242 of 244 stills done. Newest first. These are drafts: copy the
+244 of 244 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -196,6 +196,18 @@ keepers into the game's `assets/` folder by hand.
 ![TS-01-6](art/TS-01/TS-01-6_2026-11-28_1.png) ![TS-01-6](art/TS-01/TS-01-6_2026-11-28_2.png)
 
 <sub>Made from approved/TS-REF.png: Change the ground of all four tiles into flat cold gravel: grey-beige gravel with evenly scattered tiny pebbles, a perfectly flat top with nothing sticking up, four variants; the side faces show packed grey earth. Keep the same layout: four separate isometric blocks, one per quarter, same diamond to</sub>
+
+### AN-01-4 · Vael animals missing from the art branch (2026-11-28)
+
+![AN-01-4](art/AN-01/AN-01-4_2026-11-28.png)
+
+<sub>a saiga antelope: small stocky sandy-tan antelope with a big swollen drooping trunk-like nose that hangs over its mouth, two short straight upright waxy amber horns with rings, no antlers, thick pale winter coat, white belly, short thin legs. About 18 px tall on a 48x48 canvas. Single creature sprit</sub>
+
+### AN-01-5 · Vael animals missing from the art branch (2026-11-28)
+
+![AN-01-5](art/AN-01/AN-01-5_2026-11-28.png)
+
+<sub>a thunder yak: huge yak, very long shaggy dark brown-grey wool hanging like a skirt to the ground and hiding its legs, a high shoulder hump, pale upturned horns, a rolled white felt tent tied on its back, breath steaming. About 40 px tall on a 64x64 canvas. Single creature sprite, facing south-east </sub>
 
 ### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 

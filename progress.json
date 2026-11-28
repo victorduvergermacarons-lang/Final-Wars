@@ -8866,6 +8866,26 @@
       "usage": {
         "seconds": 16.964959144592285
       }
+    },
+    "AN-01-4": {
+      "date": "2026-11-28",
+      "files": [
+        "art/AN-01/AN-01-4_2026-11-28.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-01-5": {
+      "date": "2026-11-28",
+      "files": [
+        "art/AN-01/AN-01-5_2026-11-28.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {},
@@ -9903,6 +9923,15 @@
       "made": [
         "TS-01-5",
         "TS-01-6"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-28",
+      "made": [
+        "AN-01-4",
+        "AN-01-5"
       ],
       "failed": [],
       "stopped": ""
