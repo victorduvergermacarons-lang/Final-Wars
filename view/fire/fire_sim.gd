@@ -440,6 +440,7 @@ func run() -> void:
 	if _wall_dirty:
 		_wall_tex.update(_wall)
 		_wall_dirty = false
+	(_passes.band.get_child(0).material as ShaderMaterial).set_shader_parameter("use_occ", 1 if optimize else 0)
 	_keep_flip = not _keep_flip
 	var keep_now: String = "keep_a" if _keep_flip else "keep_b"
 	var keep_old: String = "keep_b" if _keep_flip else "keep_a"
@@ -671,8 +672,10 @@ func _build() -> void:
 	_pass("gi2", 31, A, gprev)
 	_pass("g1", 32, A, {"t_g1": "gi1", "t_g2": "gi2", "t_air": "air", "t_sol": "sol"})
 	_pass("g2", 33, A, {"t_g1": "gi1", "t_g2": "gi2", "t_air": "air", "t_sol": "sol"})
+	# What can draw where (the band pass skips the rest; fire-optimization, 2026-11-28).
+	_pass("occ", 35, Vector2i(COLS * 256, ROWS * BANDS), {"t_fa": "fa", "t_g1": "g1"}, {}, false)
 	_pass("floor", 34, Vector2i(COLS * BAND_W, ROWS * BANDS * FLOOR_H), {"t_g1": "g1", "t_g2": "g2"}, {}, false)
-	_pass("band", 29, Vector2i(COLS * BAND_W, ROWS * BANDS * BAND_H), {"t_fa": "fa", "t_fb": "fb", "t_fc": "fc", "t_g1": "g1", "t_air": "air"},
+	_pass("band", 29, Vector2i(COLS * BAND_W, ROWS * BANDS * BAND_H), {"t_fa": "fa", "t_fb": "fb", "t_fc": "fc", "t_g1": "g1", "t_air": "air", "t_occ": "occ"},
 			{"height_scale": height_scale}, false)
 	for n in _order:
 		var vp: SubViewport = _passes[n]

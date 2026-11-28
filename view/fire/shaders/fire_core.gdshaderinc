@@ -89,6 +89,8 @@ float z_of(float Z0, float ZH, float AH, float AG) {
 }
 
 uniform sampler2D t_tile : filter_nearest;
+uniform sampler2D t_occ : filter_nearest; // per slot, band and screen column: what can draw there (pass 35)
+uniform int use_occ = 1; // FireSim.optimize
 uniform sampler2D t_g1 : filter_nearest;
 uniform sampler2D t_g2 : filter_nearest;
 
@@ -648,6 +650,21 @@ void fragment() {
 	bool on_slot = prm(4).w > 0.5; // a slot not in use draws nothing
 	bool ground_on = prm(6).z > 0.5;
 	bool fluid_on = prm(5).z > 0.5; // a window whose flames are gone skips them (FireSim.FLUID_TAIL)
+	// The occupancy pass (35) says which screen columns of this band hold a flame (r) or a
+	// ground tongue (g): a pixel with neither near it draws nothing, so it skips the loops.
+	if (on_slot && use_occ == 1) {
+		bool near_ = false;
+		int orow = slot_row * 15 + band;
+		for (int d = -1; d <= 0; d++) {
+			int k = QX + d;
+			if (k >= -128 && k <= 127 && texelFetch(t_occ, ivec2(sx * 256 + k + 128, orow), 0).x > 0.5) near_ = true;
+		}
+		for (int d = -5; d <= 5; d++) {
+			int k = QX + d;
+			if (!near_ && k >= -128 && k <= 127 && texelFetch(t_occ, ivec2(sx * 256 + k + 128, orow), 0).y > 0.5) near_ = true;
+		}
+		on_slot = near_;
+	}
 	// A cell draws only at or above its ground row (s / 2), and at most UP px above it
 	// (heights x1.55 included): only the diagonals that can reach this pixel are read.
 	int s_lo = max(band * 16, 2 * QY - 1);
@@ -858,5 +875,36 @@ void fragment() {
 		}
 	}
 	COLOR = col;
+}
+#endif
+
+#if PASS == 35
+// ---- OCCUPANCY: per slot (256 x 15 texels), band and screen column k = gx - gy (+128):
+// r = 1 if a flame cell of that band and column would be drawn (F > 0.05), g = 1 if a
+// ground tongue would. The band pass reads it to skip the pixels with nothing near them.
+void fragment() {
+	ivec2 px = ivec2(floor(FRAGCOORD.xy));
+	int sx = px.x / 256, slot_row = px.y / 15;
+	int band = px.y - slot_row * 15;
+	int k = px.x - sx * 256 - 128;
+	Ctx X;
+	X.cell = px; X.lc = ivec2(0); X.so = ivec2(sx * SW, slot_row * SW); X.slot = sx + slot_row * 4;
+	float fl = 0.0, gr = 0.0;
+	if (prm(4).w > 0.5) {
+		bool fluid_on = prm(5).z > 0.5;
+		bool ground_on = prm(6).z > 0.5;
+		for (int s = band * 16; s <= band * 16 + 30; s++) {
+			if (((s + k) & 1) != 0) continue;
+			int gx = (s + k) / 2, gy = (s - k) / 2;
+			if (gx < 0 || gy < 0 || gx >= SW || gy >= SW || (gx >> 4) + (gy >> 4) != band) continue;
+			ivec2 lc = ivec2(gx, gy);
+			if (fluid_on && at(t_fa, lc).x > 0.05) fl = 1.0;
+			if (ground_on && ((gx * 5 + gy * 3) % 6) == 0) {
+				vec4 g1 = at(t_g1, lc);
+				if (g1.w > 0.5 && g1.w < 1.5 && g1.z > 0.08) gr = 1.0;
+			}
+		}
+	}
+	COLOR = vec4(fl, gr, 0.0, 1.0);
 }
 #endif
