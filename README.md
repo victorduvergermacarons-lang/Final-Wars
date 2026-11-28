@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-240 of 240 stills done. Newest first. These are drafts: copy the
+242 of 244 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -184,6 +184,18 @@ keepers into the game's `assets/` folder by hand.
 ![TS-01-4](art/TS-01/TS-01-4_2026-11-28_1.png) ![TS-01-4](art/TS-01/TS-01-4_2026-11-28_2.png)
 
 <sub>Made from approved/TS-REF.png: Change the ground of all four tiles into pale grey gravel desert: cold grey-beige gravel with small pebbles and a few dry cracks, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outlin</sub>
+
+### TS-01-5 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
+
+![TS-01-5](art/TS-01/TS-01-5_2026-11-28_1.png) ![TS-01-5](art/TS-01/TS-01-5_2026-11-28_2.png)
+
+<sub>Made from approved/TS-REF.png: Add hoarfrost to all four tiles: keep the same gold-green steppe grass texture and colours, only the grass tips turn white with frost and a few tiny white specks; it must still read clearly as grass, not ice or water. Keep the same layout: four separate isometric blocks, one per quarter, same diamon</sub>
+
+### TS-01-6 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
+
+![TS-01-6](art/TS-01/TS-01-6_2026-11-28_1.png) ![TS-01-6](art/TS-01/TS-01-6_2026-11-28_2.png)
+
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into flat cold gravel: grey-beige gravel with evenly scattered tiny pebbles, a perfectly flat top with nothing sticking up, four variants; the side faces show packed grey earth. Keep the same layout: four separate isometric blocks, one per quarter, same diamond to</sub>
 
 ### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 
