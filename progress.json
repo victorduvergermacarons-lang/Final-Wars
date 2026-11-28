@@ -8806,26 +8806,49 @@
         "type": "generations",
         "generations": 1.0
       }
-    }
-  },
-  "failures": {
+    },
     "TS-01-1": {
-      "count": 1,
-      "last_error": "HTTP 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"description\"],\"msg\":\"String should have at most 500 characters\",\"input\":\"Change the ground material of all four tiles into cold steppe grass: short, wind-flattened grass in muted gold-green with pale straw-coloured dry tufts, a little less saturated than the original green, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top"
+      "date": "2026-11-28",
+      "files": [
+        "art/TS-01/TS-01-1_2026-11-28_1.png",
+        "art/TS-01/TS-01-1_2026-11-28_2.png"
+      ],
+      "usage": {
+        "seconds": 16.055047273635864
+      }
     },
     "TS-01-2": {
-      "count": 1,
-      "last_error": "HTTP 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"description\"],\"msg\":\"String should have at most 500 characters\",\"input\":\"Change the ground material of all four tiles into frost-covered steppe grass: the same short grass with pale blue-white frost on the blade tips and a few small patches of thin snow, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side"
+      "date": "2026-11-28",
+      "files": [
+        "art/TS-01/TS-01-2_2026-11-28_1.png",
+        "art/TS-01/TS-01-2_2026-11-28_2.png"
+      ],
+      "usage": {
+        "seconds": 35.2039270401001
+      }
     },
     "TS-01-3": {
-      "count": 1,
-      "last_error": "HTTP 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"description\"],\"msg\":\"String should have at most 500 characters\",\"input\":\"Change the ground material of all four tiles into packed snow: smooth white snow with pale blue shadows, faint wind ripples and a few tiny ice glints, four slightly different variants; the side faces show compacted snow over frozen dark earth. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 dia"
+      "date": "2026-11-28",
+      "files": [
+        "art/TS-01/TS-01-3_2026-11-28_1.png",
+        "art/TS-01/TS-01-3_2026-11-28_2.png"
+      ],
+      "usage": {
+        "seconds": 18.629446268081665
+      }
     },
     "TS-01-4": {
-      "count": 1,
-      "last_error": "HTTP 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"description\"],\"msg\":\"String should have at most 500 characters\",\"input\":\"Change the ground material of all four tiles into pale grey gravel desert: cold grey-beige gravel with small scattered pebbles and a few dry cracks, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, "
+      "date": "2026-11-28",
+      "files": [
+        "art/TS-01/TS-01-4_2026-11-28_1.png",
+        "art/TS-01/TS-01-4_2026-11-28_2.png"
+      ],
+      "usage": {
+        "seconds": 45.83535718917847
+      }
     }
   },
+  "failures": {},
   "runs": [
     {
       "date": "2026-11-06",
@@ -9842,6 +9865,17 @@
         "TS-01-3",
         "TS-01-4"
       ],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-28",
+      "made": [
+        "TS-01-1",
+        "TS-01-2",
+        "TS-01-3",
+        "TS-01-4"
+      ],
+      "failed": [],
       "stopped": ""
     }
   ],

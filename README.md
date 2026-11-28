@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-236 of 240 stills done. Newest first. These are drafts: copy the
+240 of 240 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -111,13 +111,6 @@ keepers into the game's `assets/` folder by hand.
 - `approved/FX-16-40.png` unlocks the flame dragon head snaps its jaws and its flames flicker
 - `approved/FX-16-42.png` unlocks the flame tail flicks and flickers
 
-## Failed (retried next run, skipped after 3 tries)
-
-- **TS-01-1** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
-- **TS-01-2** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
-- **TS-01-3** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
-- **TS-01-4** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
-
 ## Drafts
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
@@ -167,6 +160,30 @@ keepers into the game's `assets/` folder by hand.
 ![AN-01-3](art/AN-01/AN-01-3_2026-11-28.png)
 
 <sub>a saiga antelope from the cold steppe of the world of Veyra: a small sandy-tan antelope with a large drooping bulbous nose, short pale amber ringed horns, thin legs, white belly, thick winter coat. About 20 px tall on a 48x48 canvas. Single creature sprite, facing south-east (front three-quarter iso</sub>
+
+### TS-01-1 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
+
+![TS-01-1](art/TS-01/TS-01-1_2026-11-28_1.png) ![TS-01-1](art/TS-01/TS-01-1_2026-11-28_2.png)
+
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into cold steppe grass: short wind-flattened grass, muted gold-green with pale straw-coloured dry tufts, four slightly different variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light an</sub>
+
+### TS-01-2 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
+
+![TS-01-2](art/TS-01/TS-01-2_2026-11-28_1.png) ![TS-01-2](art/TS-01/TS-01-2_2026-11-28_2.png)
+
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into frosted steppe grass: short grass with pale blue-white frost on the tips and small thin snow patches, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. N</sub>
+
+### TS-01-3 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
+
+![TS-01-3](art/TS-01/TS-01-3_2026-11-28_1.png) ![TS-01-3](art/TS-01/TS-01-3_2026-11-28_2.png)
+
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into packed snow: smooth white snow with pale blue shadows and faint wind ripples; sides show packed snow over frozen dark earth, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left li</sub>
+
+### TS-01-4 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
+
+![TS-01-4](art/TS-01/TS-01-4_2026-11-28_1.png) ![TS-01-4](art/TS-01/TS-01-4_2026-11-28_2.png)
+
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into pale grey gravel desert: cold grey-beige gravel with small pebbles and a few dry cracks, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outlin</sub>
 
 ### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 
