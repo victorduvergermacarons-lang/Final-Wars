@@ -8661,6 +8661,121 @@
       "preview": [
         "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-east_2026-11-27_preview.gif"
       ]
+    },
+    "PL-01-1+earth-stance-2-plants-the-feet-and-slams@north": {
+      "date": "2026-11-28",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_1.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_2.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_3.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_4.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_5.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_6.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_7.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_8.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.020732830577426486
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west": {
+      "date": "2026-11-28",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_1.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_2.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_3.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_4.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_5.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_6.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_7.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_8.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01834578667084376
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-2-plants-the-feet-and-slams@west": {
+      "date": "2026-11-28",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_1.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_2.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_3.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_4.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_5.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_6.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_7.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_8.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023746200104554492
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west": {
+      "date": "2026-11-28",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_1.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_2.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_3.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_4.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_5.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_6.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_7.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_8.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02027602629529105
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-2-plants-the-feet-and-slams@south": {
+      "date": "2026-11-28",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_1.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_2.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_3.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_4.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_5.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_6.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_7.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_8.png",
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019078475614388784
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_preview.gif"
+      ]
     }
   },
   "failures": {},
@@ -9651,6 +9766,18 @@
         "PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south",
         "PL-01-1+earth-stance-2-plants-the-feet-and-slams@east",
         "PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-east"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-28",
+      "made": [
+        "PL-01-1+earth-stance-2-plants-the-feet-and-slams@north",
+        "PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west",
+        "PL-01-1+earth-stance-2-plants-the-feet-and-slams@west",
+        "PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west",
+        "PL-01-1+earth-stance-2-plants-the-feet-and-slams@south"
       ],
       "failed": [],
       "stopped": ""

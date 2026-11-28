@@ -113,6 +113,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
+
+![PL-01-1+earth-stance-2-plants-the-feet-and-slams@north](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
+
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west · Hero base body (2026-11-28)
+
+![PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
+
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@west · Hero base body (2026-11-28)
+
+![PL-01-1+earth-stance-2-plants-the-feet-and-slams@west](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
+
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west · Hero base body (2026-11-28)
+
+![PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
+
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@south · Hero base body (2026-11-28)
+
+![PL-01-1+earth-stance-2-plants-the-feet-and-slams@south](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
+
 ### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west_2026-11-27_preview.gif)
