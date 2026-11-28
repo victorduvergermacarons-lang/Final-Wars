@@ -242,6 +242,7 @@ func _stress_bench(sim: WorldSim, t: Vector2i) -> void:
 	var times: Array = []
 	var cpu: Array = []
 	var gpu: Array = []
+	var per_pass := {}
 	view.fire.sim.measure(true)
 	var t_end := Time.get_ticks_msec() + int(seconds * 1000.0)
 	var next_cast := 0
@@ -266,6 +267,8 @@ func _stress_bench(sim: WorldSim, t: Vector2i) -> void:
 		times.append((now - last) / 1000.0)
 		cpu.append(FireEffects.cpu_us / 1000.0)
 		gpu.append(view.fire.sim.measured_ms())
+		for pm in view.fire.sim.measured_passes():
+			per_pass[pm[0]] = float(per_pass.get(pm[0], 0.0)) + float(pm[1])
 		last = now
 	times.sort()
 	var avg := 0.0
@@ -284,6 +287,20 @@ func _stress_bench(sim: WorldSim, t: Vector2i) -> void:
 	pass_cpu /= maxf(1.0, gpu.size())
 	pass_gpu /= maxf(1.0, gpu.size())
 	print("STRESS fire passes: %.2f ms GPU, %.2f ms CPU (render submission) a frame, as Godot measures them" % [pass_gpu, pass_cpu])
+	# The passes that cost the most, by group (the 16 pressure passes as one "a_j*" line).
+	var groups := {}
+	for n in per_pass:
+		var g: String = n
+		for pre in ["a_j", "e"]:
+			if n.begins_with(pre) and n.substr(pre.length()).is_valid_int():
+				g = pre + "*"
+		groups[g] = float(groups.get(g, 0.0)) + float(per_pass[n]) / maxf(1.0, gpu.size())
+	var ranked := groups.keys()
+	ranked.sort_custom(func(a, b): return groups[a] > groups[b])
+	var top := []
+	for g in ranked.slice(0, 10):
+		top.append("%s %.2f" % [g, groups[g]])
+	print("STRESS slowest fire passes (GPU ms a frame): " + ", ".join(top))
 	print("STRESS fire quality: %s (%s; adapter %s)" % ["Low" if FireSim.low_quality() else "High",
 			FireSim.Quality.keys()[FireSim.quality], RenderingServer.get_video_adapter_name()])
 	print("STRESS no fire: %.2f ms a frame" % ms_idle)

@@ -708,6 +708,14 @@ func measured_ms() -> Vector2:
 	return Vector2(c, g)
 
 
+## Each pass's last measured GPU time (ms), for the benches: [[name, ms], ...].
+func measured_passes() -> Array:
+	var out := []
+	for n in _order:
+		out.append([n, RenderingServer.viewport_get_measured_render_time_gpu(_passes[n].get_viewport_rid())])
+	return out
+
+
 func set_blue(on: bool) -> void:
 	blue_ramp = on
 	(_passes.band.get_child(0).material as ShaderMaterial).set_shader_parameter("blue_ramp", 1 if on else 0)
