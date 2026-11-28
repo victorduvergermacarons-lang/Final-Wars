@@ -3251,7 +3251,7 @@
    "act": "Zones",
    "prompts": [
     {
-     "subject": "Change the ground material of all four tiles into cold steppe grass: short, wind-flattened grass in muted gold-green with pale straw-coloured dry tufts, a little less saturated than the original green, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "subject": "Change the ground of all four tiles into cold steppe grass: short wind-flattened grass, muted gold-green with pale straw-coloured dry tufts, four slightly different variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outline. No plants, rocks or props.",
      "kind": "plain",
      "size": [
       64,
@@ -3263,7 +3263,7 @@
      "animations": []
     },
     {
-     "subject": "Change the ground material of all four tiles into frost-covered steppe grass: the same short grass with pale blue-white frost on the blade tips and a few small patches of thin snow, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "subject": "Change the ground of all four tiles into frosted steppe grass: short grass with pale blue-white frost on the tips and small thin snow patches, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outline. No plants, rocks or props.",
      "kind": "plain",
      "size": [
       64,
@@ -3275,7 +3275,7 @@
      "animations": []
     },
     {
-     "subject": "Change the ground material of all four tiles into packed snow: smooth white snow with pale blue shadows, faint wind ripples and a few tiny ice glints, four slightly different variants; the side faces show compacted snow over frozen dark earth. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "subject": "Change the ground of all four tiles into packed snow: smooth white snow with pale blue shadows and faint wind ripples; sides show packed snow over frozen dark earth, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outline. No plants, rocks or props.",
      "kind": "plain",
      "size": [
       64,
@@ -3287,7 +3287,7 @@
      "animations": []
     },
     {
-     "subject": "Change the ground material of all four tiles into pale grey gravel desert: cold grey-beige gravel with small scattered pebbles and a few dry cracks, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "subject": "Change the ground of all four tiles into pale grey gravel desert: cold grey-beige gravel with small pebbles and a few dry cracks, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outline. No plants, rocks or props.",
      "kind": "plain",
      "size": [
       64,
