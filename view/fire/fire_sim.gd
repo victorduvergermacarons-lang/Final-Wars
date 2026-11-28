@@ -38,6 +38,50 @@ const SHADER_PATH := "res://view/fire/shaders/fire_core.gdshaderinc"
 ## the flame within its run-to-run spread).
 @export var pressure_passes := 16
 @export var height_scale := 1.55
+
+## Fire quality (Escape menu, Gameplay test; saved per player, 2026-11-28). High: the
+## fluid as built. Low: 8 pressure passes instead of 16, 6 extension rings instead of 12,
+## and the flames redrawn every other frame (30 times a second at 60). Auto: Low on
+## integrated or software graphics (by the adapter's name: Godot can't tell the adapter's
+## type on the OpenGL renderer), High otherwise.
+enum Quality { AUTO, HIGH, LOW }
+static var quality := Quality.AUTO
+const LOW_PRESSURE := 8
+const LOW_EXTENSION := 6
+
+
+## Whether this machine's graphics count as integrated (or software).
+static func integrated_graphics() -> bool:
+	if _integrated < 0:
+		_integrated = 1 if _guess_integrated() else 0
+	return _integrated == 1
+
+
+static var _integrated := -1
+
+
+static func _guess_integrated() -> bool:
+	var t := RenderingServer.get_video_adapter_type()
+	if t == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU or t == RenderingDevice.DEVICE_TYPE_CPU:
+		return true
+	if t == RenderingDevice.DEVICE_TYPE_DISCRETE_GPU:
+		return false
+	var name := RenderingServer.get_video_adapter_name().to_lower()
+	if name.contains("llvmpipe") or name.contains("softpipe") or name.contains("swiftshader") or name.contains("microsoft basic"):
+		return true
+	if name.contains("intel") and not name.contains("arc"):
+		return true # Iris, UHD, HD Graphics
+	if name.contains("radeon(tm) graphics") or name.contains("radeon graphics") or name.contains("vega"):
+		return true # AMD processor graphics
+	return name.contains("mali") or name.contains("adreno") or name.contains("powervr") or name.contains("apple")
+
+
+static func low_quality() -> bool:
+	return quality == Quality.LOW or (quality == Quality.AUTO and integrated_graphics())
+
+
+var _wired_low := false
+var _skip := {} # passes that don't run at the current quality
 var blue_ramp := false
 ## The three optimizations of the fire-optimization branch (they don't change the look;
 ## off: every pass over every window in use, as before, for comparisons):
@@ -104,6 +148,7 @@ func _ready() -> void:
 	_tile.fill(Color(0, 0, 0, 0))
 	_tile_tex = ImageTexture.create_from_image(_tile)
 	_build()
+	_apply_quality()
 	_warm_up()
 
 
@@ -331,7 +376,26 @@ func _grow(slot: int, key: String, r: Rect2i) -> void:
 
 ## Uploads this frame's parameters and sources and renders the chain if any slot steps.
 ## Call after every effect has added its sources.
+## Wires the chain for the current quality: at Low the air's gradient reads the 8th
+## pressure pass and the extension's end the 6th ring; the passes after them don't run.
+func _apply_quality() -> void:
+	_wired_low = low_quality()
+	var jac := LOW_PRESSURE if _wired_low else pressure_passes
+	var ext := LOW_EXTENSION if _wired_low else extension_passes
+	_skip.clear()
+	for i in range(mini(jac, pressure_passes), pressure_passes):
+		_skip["a_j%d" % i] = true
+	for i in range(mini(ext, extension_passes) + 1, extension_passes + 1):
+		_skip["e%d" % i] = true
+	(_passes.air.get_child(0).material as ShaderMaterial).set_shader_parameter("t_a",
+			_passes["a_j%d" % (mini(jac, pressure_passes) - 1)].get_texture())
+	(_passes.ext.get_child(0).material as ShaderMaterial).set_shader_parameter("t_a",
+			_passes["e%d" % mini(ext, extension_passes)].get_texture())
+
+
 func run() -> void:
+	if low_quality() != _wired_low:
+		_apply_quality()
 	_ran = not _stepping.is_empty() or not _clear_pending.is_empty()
 	for s in SLOTS:
 		var st: bool = _stepping.has(s)
@@ -386,6 +450,10 @@ func run() -> void:
 		var vp: SubViewport = _passes[n]
 		if n == "keep_a" or n == "keep_b":
 			vp.render_target_update_mode = SubViewport.UPDATE_ONCE if (_ran and n == keep_now) else SubViewport.UPDATE_DISABLED
+		elif _skip.has(n):
+			vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		elif (n == "band" or n == "floor") and _wired_low and (frames_run % 2) == 1 and _clear_pending.is_empty():
+			vp.render_target_update_mode = SubViewport.UPDATE_DISABLED # Low: the flames redrawn every other frame
 		else:
 			vp.render_target_update_mode = SubViewport.UPDATE_ONCE if _ran else SubViewport.UPDATE_DISABLED
 	if _ran:

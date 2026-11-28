@@ -1853,6 +1853,23 @@ Checklist: `docs/playtest-checklist-fire-physics.md`.
   water (`WaterRopes.water_points`) cools flames in the air and puts the ground fire out where
   it lies, leaving it wet (dries over 10 s; won't catch above 0.3).
 - **Low graphics** (Escape menu, Gameplay test; saved per player): no fluid; the old sprites.
+- **Fire quality** (Escape menu, Gameplay test; saved per player, `FireSim.quality`, 2026-11-28):
+  High is the fluid as built; Low runs 8 pressure passes instead of 16 and 6 extension rings
+  instead of 12, and redraws the flames every other frame; Auto (the default) picks Low on
+  integrated or software graphics, judged from the adapter's name (Intel but not Arc, AMD
+  processor graphics, llvmpipe…: Godot can't tell the adapter type on OpenGL). Both pass the
+  GPU checks (Fire Stream: High 183 burning cells, Low 181; the reference 176–182).
+- **Performance (branch `fire-optimization`):** a window's fluid stops 600 steps after its last
+  flame or air source (burning-ground windows never run it); each window's passes cover only a
+  box round where its fire can reach; fluid and ground sources are separate lists; the chain is
+  drawn once at load (shaders compile then). `tests/fire_gpu/fire_opt_check.tscn` compares every
+  look with `FireSim.optimize` off and on (13 of 15 identical; Phoenix Kick ~21 px in one frame,
+  more of its drops getting through; Overheat up to 6 px). Tiles are drawn from one texture per
+  tileset (`TileArt`), decoration fills through its white square, and effect stills and loot
+  icons from shared pages (`TexturePacker`): the ground in town went from about 950 draw calls
+  a frame to a handful. `tools/perf/frame_profile.tscn` splits a frame without fire.
+- **Start-up timing:** debug builds print `STARTUP <stage>: <ms>` lines (content, world, view,
+  first frames) to the Output panel.
 - **The 15 abilities** (looks `FireKinds`; gameplay in `content/tree/behaviors/`): see the F
   rows of the Milestone 3 table. New or changed gameplay: Fire Stream (2 s channel, reach 2.25
   -> 5.75 tiles with Mastery, `AbilityDef.reach_by_mastery`), Overheat (a burn growing each
@@ -3070,6 +3087,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-28 | Fire quality setting (Auto / High / Low) and packed textures | User approval. Low: 8 pressure passes, 6 extension rings, flames redrawn every other frame; Auto = Low on integrated graphics. My choices: the passes Low skips are switched off and the chain re-wired at run time (no rebuild); "integrated" from the adapter's name; the GPU checks pin High (they would pick Low on the software renderer). Packing: tiles into one texture per tileset with a white square for decoration fills; effect stills and loot icons on shared pages, used only by plain rectangle draws (textured polygons, like ribbons, would need their UVs remapped); the content keeps its own textures (tooltips use the icons' file paths). Checked: a unit test (every packed region has its own pixels) and `SHOTS_COMPARE_ATLAS=1` screenshots (16 pairs, identical tiles). |
 | 2026-11-28 | Fire stances removed | User request and answers: Fire abilities cast with no stance; casting one leaves another element's stance; Fire Punch an ordinary ability; the stance looks' code and art deleted (ring, ribbon, heels, sun, fire dragon); the sheet's Key column kept as layout only. My choices: done when the sheet is turned into abilities (Fire's stance set to 0, kept as `sheet_stance`), so the bar's badges, the press-to-enter rule and the host's stance switch all drop out on their own; `FxDef.Path.COIL` kept as an unused value so saved paths keep their numbers. |
 | 2026-11-28 | Fire optimization, the first three (branch `fire-optimization`) | User approval, with the user's laptop (Iris Xe) as the minimum machine and 60 fps in normal fights, 30 at worst as targets. Built: (1) a window's fluid passes stop 180 steps after its last flame or air source (`FireSim.FLUID_TAIL`, as long as an ability window lives after its last emission), ground passes go on while it burns or wet ground dries (600 steps); (2) each window's passes run over a box that only grows (the sources' reach + 24 cells; the bands over the tile diagonals in it; the whole window for its first two frames); (3) fluid and ground sources in separate lists. Also: rects are only moved when they change, the chain is drawn once at load so the shaders compile then (a 1.7 s stall on the first cast on Iris Xe), and a new window no longer reads its last occupant's contact sums (a stray burst on its first step). Checked by `tests/fire_gpu/fire_opt_check.tscn`. Laptop stress bench: 85.3 → 48.4 ms average, 125 → 57 ms 95th percentile. |
 | 2026-11-28 | Fire physics phase 3: the 15 abilities' gameplay choices | Mine, inside the approved defaults: Fire Stream channels 2 s in 8 ticks (0.2 of the tier default each), its line 2.25 + 3.5 × Mastery / (180 + Mastery) tiles; Overheat 8 s, tick k of n deals 2k / (n + 1) of an even tick (`BuffDef.ramps`), then a burst within 1.5 tiles (`BuffDef.end_ability`) only when it runs out; Jet Propulsion flies 3 s (`BuffDef.flies`; walls and water up to a level above, never sight blockers) and lands on the nearest free walkable tile within 6; Phoenix Kick leaps 0.5 s (`AbilityEffect.duration_seconds` on LEAP) to 1 tile short of its target and hits within 1.5 tiles as it lands (`AbilityDef.landing_ability`); Inferno burns every tile holding a half-tile block of its 2.5-tile circle (`AbilityDef.block_circle`): 25 tiles when aimed at a tile's centre, 24–26 elsewhere (not 21 as first estimated), damage 0.5 per second for 4 s; Breath of Fire −15 Magic Defense for 8 s; Combustion Blast 2.2 × the tier default after its 1 s mark; Fire Whip cracks 0.75 s after the cast (`release_delay_fixed`: the look's draw-out 0.25 s + extension 0.5 s) and its look starts at the release; Fireball bursts at the aimed point (`AbilityDef.stops_at_aim`). Mana: Stream 15, Overheat 12, Jet 15, Phoenix 15, Wheel 12, Inferno 25, Breath 18, Combustion 25. |

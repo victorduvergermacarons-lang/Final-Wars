@@ -183,6 +183,21 @@ func _speed_tab() -> Control:
 	low_fire.set_pressed_no_signal(FireEffects.low_graphics)
 	low_fire.toggled.connect(func(on: bool): hud.set_fire_low_graphics(on))
 	page.add_child(low_fire)
+	# Fire quality: Low halves the fluid's pressure and extension passes and redraws the
+	# flames every other frame; Auto picks Low on integrated graphics.
+	var fq_row := HBoxContainer.new()
+	var fq_label := Label.new()
+	fq_label.text = "Fire quality:"
+	fq_row.add_child(fq_label)
+	var fq := OptionButton.new()
+	fq.focus_mode = Control.FOCUS_NONE
+	fq.add_item("Auto (now %s)" % ("Low: integrated graphics" if FireSim.integrated_graphics() else "High"), FireSim.Quality.AUTO)
+	fq.add_item("High", FireSim.Quality.HIGH)
+	fq.add_item("Low (faster: simpler swirl, flames redrawn 30 times a second)", FireSim.Quality.LOW)
+	fq.select(fq.get_item_index(FireSim.quality))
+	fq.item_selected.connect(func(i: int): hud.set_fire_quality(fq.get_item_id(i)))
+	fq_row.add_child(fq)
+	page.add_child(fq_row)
 	for d in [["Show water rope points (only on your screen)", "debug_rope_points"],
 			["Show the water rope's return path", "debug_rope_path"]]:
 		var box := CheckBox.new()

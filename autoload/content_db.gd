@@ -40,7 +40,9 @@ const TREE_TUNING_PATH := "res://content/tree/tuning.tres"
 
 
 func _init() -> void:
+	var t0 := Time.get_ticks_msec()
 	reload()
+	Startup.mark("content loaded (ContentDB)", t0)
 
 
 func reload() -> void:

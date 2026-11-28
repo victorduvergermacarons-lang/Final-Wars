@@ -28,6 +28,7 @@ func _steps(sim: FireSim, slot: int, n: int, each: Callable) -> void:
 
 
 func _run() -> void:
+	FireSim.quality = FireSim.Quality.LOW if OS.get_environment("FIRE_QUALITY") == "low" else FireSim.Quality.HIGH
 	var sim := FireSim.new()
 	add_child(sim)
 	await get_tree().process_frame

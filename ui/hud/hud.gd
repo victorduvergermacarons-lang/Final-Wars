@@ -144,6 +144,12 @@ func set_timing_bar_place(place: int) -> void:
 	SettingsStore.save_ui("timing_bar_place", place, settings_path)
 
 
+## The fire's quality (FireSim.Quality: Auto, High, Low), and saves the choice.
+func set_fire_quality(q: int) -> void:
+	FireSim.quality = q as FireSim.Quality
+	SettingsStore.save_ui("fire_quality", q, settings_path)
+
+
 ## Fire physics or the old flame sprites (FireEffects.low_graphics), and saves the choice.
 func set_fire_low_graphics(on: bool) -> void:
 	FireEffects.low_graphics = on
@@ -213,6 +219,8 @@ func _build() -> void:
 	# above the action bar.
 	timing_bar = TimingBarView.new(self)
 	FireEffects.low_graphics = bool(SettingsStore.load_ui("fire_low_graphics", false, settings_path))
+	var fq := int(SettingsStore.load_ui("fire_quality", FireSim.Quality.AUTO, settings_path))
+	FireSim.quality = (fq if fq in FireSim.Quality.values() else FireSim.Quality.AUTO) as FireSim.Quality
 	var saved_place := int(SettingsStore.load_ui("timing_bar_place", TimingBarView.Place.BELOW_HERO, settings_path))
 	timing_bar.place = saved_place if saved_place in TimingBarView.Place.values() else TimingBarView.Place.BELOW_HERO
 	var saved_mode := int(SettingsStore.load_ui("timing_bar_mode", TimingBarView.Mode.LENGTH, settings_path))

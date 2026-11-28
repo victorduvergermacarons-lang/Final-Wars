@@ -28,10 +28,15 @@ func start_solo(character: Dictionary) -> void:
 	var local := LocalSession.new()
 	local.name = "Session"
 	add_child(local)
+	var t0 := Time.get_ticks_msec()
 	local.start(_zones(), START_ZONE, ContentDB.rules, character, randi())
 	session = local
 	_load_world()
+	Startup.mark("world started", t0)
+	t0 = Time.get_ticks_msec()
 	_build_client(local.zone())
+	Startup.mark("view, HUD and fire built", t0)
+	_time_first_frames.call_deferred()
 
 
 func start_host(character: Dictionary, port: int) -> Error:
@@ -147,3 +152,12 @@ func _on_zone_changed(zone: ZoneDef) -> void:
 		sound.on_zone_changed(view)
 	client.target_id = -1
 	client.say("You enter %s." % zone.display_name)
+
+
+## Start-up timing: the first frames draw the map, the HUD and the fire's warm-up, which
+## is when the graphics driver compiles shaders.
+func _time_first_frames() -> void:
+	var t0 := Time.get_ticks_msec()
+	for i in 3:
+		await get_tree().process_frame
+	Startup.mark("first 3 frames drawn (shaders compiled)", t0)

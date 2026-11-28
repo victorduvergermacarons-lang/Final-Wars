@@ -284,6 +284,8 @@ func _stress_bench(sim: WorldSim, t: Vector2i) -> void:
 	pass_cpu /= maxf(1.0, gpu.size())
 	pass_gpu /= maxf(1.0, gpu.size())
 	print("STRESS fire passes: %.2f ms GPU, %.2f ms CPU (render submission) a frame, as Godot measures them" % [pass_gpu, pass_cpu])
+	print("STRESS fire quality: %s (%s; adapter %s)" % ["Low" if FireSim.low_quality() else "High",
+			FireSim.Quality.keys()[FireSim.quality], RenderingServer.get_video_adapter_name()])
 	print("STRESS no fire: %.2f ms a frame" % ms_idle)
 	print("STRESS 4 heroes, 2 Infernos: %.2f ms average, %.2f ms 95th percentile, %.2f ms worst (%d frames)" % [avg,
 			times[int(times.size() * 0.95)], times[times.size() - 1], times.size()])

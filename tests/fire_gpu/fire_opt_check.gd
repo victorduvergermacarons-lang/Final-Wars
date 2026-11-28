@@ -16,6 +16,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	FireSim.quality = FireSim.Quality.LOW if OS.get_environment("FIRE_QUALITY") == "low" else FireSim.Quality.HIGH
 	var args := OS.get_cmdline_user_args()
 	var ids: Array = []
 	if args.size() > 0 and args[0] != "all":
