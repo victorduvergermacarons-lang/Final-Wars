@@ -64,7 +64,7 @@ func _run() -> void:
 	# a fight: four wolves on the hero
 	var sim := world.zone_of(hero.id)
 	for k in 4:
-		sim.add_enemy(ContentDB.enemies[&"wolf"], hero.move.tile() + Vector2i(2 + k % 2, 1 - k))
+		sim.add_enemy(ContentDB.enemies[&"wolf"], hero.tile() + Vector2i(2 + k % 2, 1 - k))
 	hero.hp = 1000000
 	await _frames(60)
 	await _measure("town, 4 wolves fighting")
@@ -79,6 +79,11 @@ func _parts(view: WorldView, hud: Node, tag: String) -> void:
 		await _measure(tag + ": no HUD")
 		hud.visible = true
 		hud.set_process(true)
+	for c in view._chunks:
+		c.visible = false
+	await _measure(tag + ": cached ground hidden")
+	for c in view._chunks:
+		c.visible = true
 	view.visible = false
 	await _measure(tag + ": world view hidden")
 	view.visible = true
