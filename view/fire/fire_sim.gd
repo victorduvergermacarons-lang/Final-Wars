@@ -314,6 +314,8 @@ func _reach(slot: int, v: Array) -> Rect2i:
 			box = box.grow(float(v[3]) + float(v[5]) * 40.0)
 		4: # air
 			box = box.grow(float(v[3]))
+		3: # a lick on a unit: the burning body's flames spread round it (Overheat's 8 s)
+			box = box.grow(24.0)
 	var r := box.grow(BOX_MARGIN)
 	return Rect2i(Vector2i(r.position.floor()), Vector2i(r.size.ceil()) + Vector2i.ONE)
 
