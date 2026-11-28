@@ -139,11 +139,11 @@ class _Pen:
 		for q in points:
 			pts.append(at + q)
 		if clip_poly.is_empty():
-			canvas.draw_colored_polygon(pts, color)
+			TileArt.fill_polygon(canvas, pts, color)
 			return
 		for part in Geometry2D.intersect_polygons(pts, clip_poly):
 			if part.size() >= 3: # a convex box cuts no holes
-				canvas.draw_colored_polygon(part, color)
+				TileArt.fill_polygon(canvas, part, color)
 
 	func ellipse(center: Vector2, rx: float, ry: float, color: Color) -> void:
 		var pts := []

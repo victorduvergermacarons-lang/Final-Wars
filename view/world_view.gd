@@ -98,6 +98,7 @@ func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
 	_font = ThemeDB.fallback_font
 	_zone = zone
 	_art = TileArt.for_tileset(ContentDB.tilesets.get(zone.tileset)) if zone.has_terrain() else null
+	TexturePacker.prepare(ContentDB.effects, ContentDB.items) # effect sheets and item icons on shared pages
 	var grid: GridModel = session.grid()
 	for y in grid.depth:
 		for x in grid.width:
@@ -853,7 +854,7 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		var step := int(round(turn / TAU * fx.rot_steps)) % fx.rot_steps
 		var cell := float(fx.rot_sheet.get_height())
 		draw_set_transform(_fx_anchor(grid, item).round(), 0.0, Vector2(s, s))
-		draw_texture_rect_region(fx.rot_sheet, Rect2(-Vector2(cell, cell) * 0.5, Vector2(cell, cell)),
+		draw_texture_rect_region(TexturePacker.of(fx.rot_sheet), Rect2(-Vector2(cell, cell) * 0.5, Vector2(cell, cell)),
 				Rect2(step * cell, 0, cell, cell), color)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
@@ -863,7 +864,7 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		return
 	if half == 0:
 		draw_set_transform_matrix(xf)
-		draw_texture_rect_region(fx.sheet, Rect2(-fx.pivot, size), Rect2(Vector2(item.frame * size.x, 0), size), color)
+		draw_texture_rect_region(TexturePacker.of(fx.sheet), Rect2(-fx.pivot, size), Rect2(Vector2(item.frame * size.x, 0), size), color)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
 	# A split still: only the half of its screen box above (behind the actor) or below
@@ -1742,7 +1743,7 @@ func _draw_drops(grid: GridModel) -> void:
 			var k := maxi(floori(px * PixelCamera.ART_SCALE * 0.5 + 0.0001), 1)
 			var icon_size := Vector2(icon.get_size()) * k / maxf(px, 0.001)
 			var at := ((top - Vector2(icon_size.x * 0.5, icon_size.y * 0.7)) * px).round() / maxf(px, 0.001)
-			draw_texture_rect(icon, Rect2(at, icon_size), false)
+			draw_texture_rect(TexturePacker.of(icon), Rect2(at, icon_size), false)
 			label_at = Vector2(top.x, at.y + icon_size.y * 0.12)
 		var label := item.display_name + (" x%d" % d.count if d.count > 1 else "")
 		_draw_label(label_at, label, tag, 12)

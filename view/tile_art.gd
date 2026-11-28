@@ -23,10 +23,86 @@ static func for_tileset(ts: TilesetData) -> TileArt:
 
 
 func texture(tile_id: int) -> Texture2D:
+	if use_atlas:
+		if _atlas == null:
+			_build_atlas()
+		if _in_atlas.has(tile_id):
+			return _in_atlas[tile_id]
 	if not _textures.has(tile_id):
 		var path := data.tile_path(tile_id)
 		_textures[tile_id] = load(path) if ResourceLoader.exists(path) else null
 	return _textures[tile_id]
+
+
+## Every tile of the tileset packed into one texture (2026-11-28, fire-optimization
+## step 3): Godot merges consecutive draws only when they use the same texture, so with
+## one image per tile the ground cost a draw call a tile (about 950 a frame in town).
+## Each tile is an AtlasTexture region of it: the same pixels, drawn the same way.
+## Off: one texture per tile file, as before (comparisons).
+static var use_atlas := true
+const ATLAS_COLS := 16
+const ATLAS_GAP := 2 ## transparent pixels round each tile, so no neighbour can bleed in
+var _atlas: ImageTexture
+var _in_atlas := {} # tile id -> AtlasTexture
+## The last packed tileset and a UV inside its white square (null: none packed yet).
+static var solid: Texture2D
+static var solid_uv := Vector2.ZERO
+
+
+## Fills a polygon in one colour through the tiles' texture where there is one, so it
+## batches with the tiles drawn around it (Godot's own untextured fill otherwise).
+static func fill_polygon(canvas: CanvasItem, pts: PackedVector2Array, color: Color) -> void:
+	if solid == null or not use_atlas:
+		canvas.draw_colored_polygon(pts, color)
+		return
+	var uvs := PackedVector2Array()
+	uvs.resize(pts.size())
+	uvs.fill(solid_uv)
+	canvas.draw_colored_polygon(pts, color, uvs, solid)
+
+
+func _build_atlas() -> void:
+	var ids: Array = data.tiles.keys()
+	ids.sort()
+	var images := {}
+	var cell := data.cell_size
+	for id in ids:
+		var path := data.tile_path(int(id))
+		if not ResourceLoader.exists(path):
+			continue
+		var tex: Texture2D = load(path)
+		var img := tex.get_image()
+		if img == null or img.get_size() != cell:
+			continue # an odd one keeps its own texture
+		if img.is_compressed():
+			img.decompress()
+		img.convert(Image.FORMAT_RGBA8)
+		images[int(id)] = img
+	if images.is_empty():
+		_atlas = ImageTexture.new()
+		return
+	var step := cell + Vector2i(ATLAS_GAP, ATLAS_GAP) * 2
+	var rows := ceili(float(images.size() + 1) / ATLAS_COLS) # + the white square
+	var sheet := Image.create(step.x * ATLAS_COLS, step.y * rows, false, Image.FORMAT_RGBA8)
+	sheet.fill(Color(0, 0, 0, 0))
+	var places := {}
+	# Slot 0: white, for plain colour shapes drawn among the tiles (DecorPainter) so they
+	# share the tiles' texture and batch with them (white x colour = the colour).
+	sheet.fill_rect(Rect2i(Vector2i(ATLAS_GAP, ATLAS_GAP), cell), Color.WHITE)
+	var i := 1
+	for id in images:
+		var at := Vector2i((i % ATLAS_COLS) * step.x, (i / ATLAS_COLS) * step.y) + Vector2i(ATLAS_GAP, ATLAS_GAP)
+		sheet.blit_rect(images[id], Rect2i(Vector2i.ZERO, cell), at)
+		places[id] = at
+		i += 1
+	_atlas = ImageTexture.create_from_image(sheet)
+	solid = _atlas
+	solid_uv = (Vector2(ATLAS_GAP, ATLAS_GAP) + Vector2(cell) * 0.5) / Vector2(sheet.get_size())
+	for id in places:
+		var a := AtlasTexture.new()
+		a.atlas = _atlas
+		a.region = Rect2(Vector2(places[id]), Vector2(cell))
+		_in_atlas[id] = a
 
 
 ## Where a tile's image goes so that a block's top face is centred on
