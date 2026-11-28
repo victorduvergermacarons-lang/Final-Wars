@@ -3334,6 +3334,28 @@
      ],
      "rotate": false,
      "animations": []
+    },
+    {
+     "subject": "a saiga antelope: small stocky sandy-tan antelope with a big swollen drooping trunk-like nose that hangs over its mouth, two short straight upright waxy amber horns with rings, no antlers, thick pale winter coat, white belly, short thin legs. About 18 px tall on a 48x48 canvas. Single creature sprite, facing south-east (front three-quarter isometric view), full body, idle pose. Pixel art, isometric 2:1 view, no dark outline, limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "negative": "deer, antlers, branching horns, stag, elk",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "a thunder yak: huge yak, very long shaggy dark brown-grey wool hanging like a skirt to the ground and hiding its legs, a high shoulder hump, pale upturned horns, a rolled white felt tent tied on its back, breath steaming. About 40 px tall on a 64x64 canvas. Single creature sprite, facing south-east (front three-quarter isometric view), full body, idle pose. Pixel art, isometric 2:1 view, no dark outline, limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "negative": "bison, short fur, buffalo",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "rotate": false,
+     "animations": []
     }
    ]
   }
