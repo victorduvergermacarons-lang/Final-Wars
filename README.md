@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-233 of 233 stills done. Newest first. These are drafts: copy the
+236 of 240 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -111,6 +111,13 @@ keepers into the game's `assets/` folder by hand.
 - `approved/FX-16-40.png` unlocks the flame dragon head snaps its jaws and its flames flicker
 - `approved/FX-16-42.png` unlocks the flame tail flicks and flickers
 
+## Failed (retried next run, skipped after 3 tries)
+
+- **TS-01-1** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
+- **TS-01-2** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
+- **TS-01-3** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
+- **TS-01-4** (1x): HTTP 422: {"detail":[{"type":"string_too_long","loc":["body","description"],"msg":"String should have at most 500 characters","input":"Change the ground materia
+
 ## Drafts
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
@@ -142,6 +149,24 @@ keepers into the game's `assets/` folder by hand.
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@south](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_preview.gif)
 
 <sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
+
+### AN-01-1 · Vael animals missing from the art branch (2026-11-28)
+
+![AN-01-1](art/AN-01/AN-01-1_2026-11-28.png)
+
+<sub>a thunder yak from the cold steppe of the world of Veyra: a huge shaggy yak twice a person's height, long dark brown-grey wool hanging to its hooves, pale curved horns, a felt saddle blanket with a rolled felt tent tied on its back, breath steaming. About 44 px tall on a 64x64 canvas. Single creatur</sub>
+
+### AN-01-2 · Vael animals missing from the art branch (2026-11-28)
+
+![AN-01-2](art/AN-01/AN-01-2_2026-11-28.png)
+
+<sub>a ghost leopard from the frozen mountains of the world of Veyra: a snow leopard with thick smoky-white fur, faint grey rosettes, a very long thick tail, pale ice-blue eyes, a thin wisp of blizzard mist trailing from its fur. About 20 px tall and 36 px long on a 48x48 canvas. Single creature sprite, </sub>
+
+### AN-01-3 · Vael animals missing from the art branch (2026-11-28)
+
+![AN-01-3](art/AN-01/AN-01-3_2026-11-28.png)
+
+<sub>a saiga antelope from the cold steppe of the world of Veyra: a small sandy-tan antelope with a large drooping bulbous nose, short pale amber ringed horns, thin legs, white belly, thick winter coat. About 20 px tall on a 48x48 canvas. Single creature sprite, facing south-east (front three-quarter iso</sub>
 
 ### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 
