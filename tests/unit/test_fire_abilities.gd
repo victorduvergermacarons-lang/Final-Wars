@@ -182,3 +182,22 @@ func test_cast_events_carry_the_fire_look() -> void:
 	assert_eq(ev.size(), 1)
 	if ev.size() == 1:
 		assert_true(ev[0].has("from") and ev[0].has("to") and ev[0].has("mastery") and ev[0].has("at"))
+
+
+func test_fire_whip_hits_the_selected_enemy_wherever_the_mouse_is() -> void:
+	# Selected foe at (8, 5), the mouse far off to the side: the whip goes at the foe,
+	# follows it as it moves before the crack, hits it and pulls it (2026-11-28).
+	foe.move.place(Vector2i(8, 5))
+	assert_eq(_cast("F06", foe, Vector2(5, 12)), AbilityResolver.Result.OK)
+	world.advance(0.3)
+	foe.move.place(Vector2(8, 6)) # it steps aside before the crack
+	world.advance(0.6)
+	assert_gt(_lost(foe), 0.0, "hit")
+	assert_lt(foe.move.pos.distance_to(hero.move.pos), Vector2(8, 6).distance_to(hero.move.pos) - 0.5, "pulled toward the caster")
+
+
+func test_fire_whip_without_a_target_follows_the_mouse() -> void:
+	foe.move.place(Vector2i(8, 5))
+	assert_eq(_cast("F06", null, Vector2(5, 12)), AbilityResolver.Result.OK)
+	world.advance(1.0)
+	assert_eq(_lost(foe), 0.0, "aimed away from it: missed")

@@ -206,6 +206,13 @@ static func hit_shape(ctx: CombatContext, caster: Actor, ability: AbilityDef, or
 			nearest = v
 	if hb.shape == HitboxDef.Shape.RECT and not hb.pierce and victims.size() > 1:
 		victims = [nearest]
+	var locked := ctx.locked_target
+	if locked != null and locked.alive and _candidates(ctx, caster, ability).has(locked) \
+			and origin.distance_to(locked.move.pos) <= full + locked.move.radius:
+		# Locked on the selected enemy (Fire Whip): it is hit, and is the first one.
+		if not victims.has(locked):
+			victims.append(locked)
+		nearest = locked
 	ctx.first_victim = nearest
 	_apply_all(ctx, caster, ability, victims, events, MoveState.tile_of(point))
 	ctx.first_victim = null

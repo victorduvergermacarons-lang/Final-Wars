@@ -357,6 +357,13 @@ func use_ability(ability: AbilityDef, key: StringName = &"") -> void:
 			_buffered = {"ability": ability, "key": key, "until": session.now() + wait + BUFFER_GRACE}
 			return
 	_buffered = {}
+	if ability.prefers_target and hero != null:
+		# Fire Whip: at the selected enemy when it is in reach, else aimed at the mouse.
+		var sel: Actor = session.get_actor(client.target_id)
+		if sel != null and sel.alive and hero.is_hostile_to(sel) \
+				and hero.move.pos.distance_to(sel.move.pos) <= float(ability.max_range) + sel.move.radius + 0.5:
+			session.send_intent({"type": "cast", "ability": ability.id, "target": sel.id, "aim": sel.move.pos})
+			return
 	if AimPreview.is_aimed(ability) and aims_during_bar(ability):
 		_start_bar_aiming(ability)
 		return

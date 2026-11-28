@@ -905,6 +905,8 @@ func _release_now(hero: Hero, ability: AbilityDef, target: Actor, aim: Variant) 
 	var r := CastResolver.validate(ctx, hero, ability, target, aim)
 	if r != AbilityResolver.Result.OK:
 		return r
+	if _locks_on(hero, ability, target):
+		aim = target.move.pos # Fire Whip at the selected enemy
 	var point: Variant = CastResolver.aim_point(hero, target, aim)
 	CastResolver.face_cast(hero, ability, target, aim)
 	if ability.on_gcd:
@@ -920,6 +922,12 @@ func _release_now(hero: Hero, ability: AbilityDef, target: Actor, aim: Variant) 
 			"bonus": hero.buffs.damage_dealt_multiplier(ability.tree, now), "power": 1.0, "crit": false,
 			"at": now + ability.release_delay_seconds})
 	return AbilityResolver.Result.OK
+
+
+## Whether `ability` goes at `target` rather than the mouse (AbilityDef.prefers_target):
+## a living enemy of the caster.
+func _locks_on(caster: Actor, ability: AbilityDef, target: Actor) -> bool:
+	return ability.prefers_target and target != null and target != caster and target.alive and caster.is_hostile_to(target)
 
 
 ## Only heroes play timing bars (enemies cast those abilities straight away).
@@ -1228,7 +1236,12 @@ func _update_releases() -> void:
 		ctx.timing_power = r.power
 		ctx.release_locked = true
 		_release_events = []
+		var locked := get_actor(r.target)
+		if _locks_on(caster, r.ability, locked):
+			r.aim = locked.move.pos # where it is now: the whip follows it
+			ctx.locked_target = locked
 		var res := _finish_cast(caster, r.ability, get_actor(r.target), r.aim, CastResolver.Pay.COMPLETE, r.bonus)
+		ctx.locked_target = null
 		if caster is Hero and r.ability.water_back == AbilityDef.WaterBack.UNUSED_HEAL \
 				and (caster as Hero).water_out.get("ability", &"") == r.ability.id:
 			# Healing Touch: the share of the heal full health turned away comes back.

@@ -101,6 +101,10 @@ enum LineShape { LINE, CONE, ARC }
 ## The stance (1-5, = the tier) it is cast from; 0: not a stance ability (weapon arts,
 ## passives, enemy abilities; and Fire, which casts with no stance since 2026-11-28).
 var stance: int = 0
+## A mouse-aimed ability that goes at the selected enemy instead when one is in reach:
+## aimed at it as it goes off (wherever it moved), hit, and its "first unit" effects
+## land on it (Fire Whip, 2026-11-28). With no enemy selected, it follows the mouse.
+@export var prefers_target := false
 ## The sheet's stance where the game ignores it (Fire: layout only).
 var sheet_stance: int = 0
 ## Its branch key in that stance (1-4); 0 for an entry cast.

@@ -30,6 +30,8 @@ var cast_tiles: Array = []
 var continuous := false
 ## The first unit a cast hits (nearest the caster), for AbilityEffect.first_only.
 var first_victim: Actor = null
+## The selected enemy an ability locks on (AbilityDef.prefers_target), while it resolves.
+var locked_target: Actor = null
 var cast_point := Vector2.ZERO
 ## Where a cast leaves from and which way, when not from the caster: {"origin", "dir"}
 ## (Frost Shard thrown off a Water Shield). Set by WorldSim around one cast.
