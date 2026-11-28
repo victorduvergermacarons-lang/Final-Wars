@@ -39,11 +39,30 @@ const SHADER_PATH := "res://view/fire/shaders/fire_core.gdshaderinc"
 @export var pressure_passes := 16
 @export var height_scale := 1.55
 var blue_ramp := false
+## The three optimizations of the fire-optimization branch (they don't change the look;
+## off: every pass over every window in use, as before, for comparisons):
+## 1. a window whose flames are gone stops its fluid passes (ground passes and floor go on);
+## 2. each window's passes run only over the box where its fire can be (grows, never shrinks);
+## 3. fluid and ground sources are separate lists.
+@export var optimize := true
+## Steps after a window's last flame source before its fluid sleeps: as long as an effect
+## without ground fire keeps its window after its last emission (FireEffect.tail_steps).
+const FLUID_TAIL := 180
+## Steps after the last water on the ground before a window without ground fire stops
+## its ground passes: the time wet ground takes to dry (the ground step's 1/600).
+const WET_TAIL := 600
+## Cells added round every source's reach in the fluid's box.
+const BOX_MARGIN := 24
+## Frames a window is rendered whole after it is taken, so every pass outside its box holds
+## the values of an empty window.
+const FULL_FRAMES := 2
 
 ## slot -> {"rate", "acc", "steps", "air"} while in use
 var _slots := {}
 var _prm := Image.create(PRM_W, SLOTS, false, Image.FORMAT_RGBAF)
 var _src := Image.create(MAX_SOURCES * 4, SLOTS, false, Image.FORMAT_RGBAF)
+var _gsrc := Image.create(MAX_SOURCES * 4, SLOTS, false, Image.FORMAT_RGBAF)
+var _gsrc_tex: ImageTexture
 var _wall := Image.create(ATLAS.x, ATLAS.y, false, Image.FORMAT_R8)
 ## Per tile of every slot: steps the host's fire has left there (r) and its char fade (g).
 var _tile := Image.create(COLS * 8, ROWS * 8, false, Image.FORMAT_RGBAF)
@@ -54,9 +73,11 @@ var _wall_tex: ImageTexture
 var _wall_dirty := false
 var _passes := {}          # name -> SubViewport
 var _slot_rects: Array = [] # per atlas pass: its rect for each window
+var _slot_kind: Array = []  # per atlas pass: "sol", "fluid", "ground", "band" or "floor"
 var _order: Array = []     # names in render order
 var _keep_flip := false
-var _sources := {}         # slot -> Array of PackedFloat32Array(16) for this step
+var _sources := {}         # slot -> Array of PackedFloat32Array(16) for this step (the fluid's)
+var _gsources := {}        # slot -> the ground fire's sources this step (patches, water on the ground)
 var _params := {}          # slot -> Dictionary of P values
 var _units := {}           # slot -> Array of Vector3 (x, y, r) in local cells
 var _stepping := {}        # slot -> true when it steps this frame
@@ -70,6 +91,8 @@ func _ready() -> void:
 	_wall.fill(Color(0, 0, 0, 0))
 	_prm_tex = ImageTexture.create_from_image(_prm)
 	_src_tex = ImageTexture.create_from_image(_src)
+	_gsrc.fill(Color(0, 0, 0, 0))
+	_gsrc_tex = ImageTexture.create_from_image(_gsrc)
 	_wall_tex = ImageTexture.create_from_image(_wall)
 	_tile.fill(Color(0, 0, 0, 0))
 	_tile_tex = ImageTexture.create_from_image(_tile)
@@ -107,10 +130,12 @@ static func band_offset(b: int) -> Vector2:
 func alloc(rate: float = 1.0) -> int:
 	for s in SLOTS:
 		if not _slots.has(s):
-			_slots[s] = {"rate": rate, "acc": 0.0, "steps": 0}
+			_slots[s] = {"rate": rate, "acc": 0.0, "steps": 0, "frames": 0, "fluid_last": -100000, "wet_last": -100000,
+					"fbox": Rect2i(), "gbox": Rect2i()}
 			_params[s] = {}
 			_units[s] = []
 			_sources[s] = []
+			_gsources[s] = []
 			_clear_walls(s)
 			_clear_slot(s)
 			return s
@@ -122,6 +147,7 @@ func release(slot: int) -> void:
 	_params.erase(slot)
 	_units.erase(slot)
 	_sources.erase(slot)
+	_gsources.erase(slot)
 	_prm.set_pixel(4, slot, Color(0, 0, 0, 0))
 	_prm.set_pixel(0, slot, Color(0, 0, 0, 0))
 	_tile.fill_rect(Rect2i((slot % COLS) * 8, (slot / COLS) * 8, 8, 8), Color(0, 0, 0, 0))
@@ -165,6 +191,9 @@ func set_tiles(slot: int, left: PackedFloat32Array, fade: PackedFloat32Array) ->
 	for ty in 8:
 		for tx in 8:
 			_tile.set_pixel(ox + tx, oy + ty, Color(left[ty * 8 + tx], fade[ty * 8 + tx], 0, 0))
+			if left[ty * 8 + tx] > 0.0 and _slots.has(slot):
+				# fuel only goes on tiles the host burns: the ground fire stays in them
+				_grow(slot, "gbox", Rect2i(tx * 16 - 1, ty * 16 - 1, 18, 18))
 
 
 func _clear_walls(slot: int) -> void:
@@ -230,9 +259,51 @@ func air(slot: int, cx: float, cy: float, r: float, mode: int, k: float, ux: flo
 
 
 func _push(slot: int, v: Array) -> void:
-	if not _sources.has(slot) or _sources[slot].size() >= MAX_SOURCES:
+	if not _slots.has(slot):
 		return
-	_sources[slot].append(v)
+	var type := int(v[0])
+	var st: Dictionary = _slots[slot]
+	var now: int = st.steps + 1 # the step these sources go into
+	var to_fluid := type != 5 or not optimize
+	var to_ground := type == 5 or type == 6 or not optimize
+	if to_fluid and _sources[slot].size() < MAX_SOURCES:
+		_sources[slot].append(v)
+		if type <= 4: # flames and air wake the fluid; water only cools what is there
+			st.fluid_last = now
+			_grow(slot, "fbox", _reach(slot, v))
+	if to_ground and _gsources[slot].size() < MAX_SOURCES:
+		_gsources[slot].append(v)
+		if type == 6:
+			st.wet_last = now
+			var r := ceili(float(v[3])) + 2
+			_grow(slot, "gbox", Rect2i(floori(float(v[1])) - r, floori(float(v[2])) - r, 2 * r + 1, 2 * r + 1))
+
+
+## Where a fluid source's fire (and the air it moves) can get to, in local cells.
+func _reach(slot: int, v: Array) -> Rect2i:
+	var c := Vector2(float(v[1]), float(v[2]))
+	var box := Rect2(c, Vector2.ZERO)
+	match int(v[0]):
+		1: # emit: the flames fly along dir with launch, sped up by thrust for tts
+			var p: Dictionary = _params.get(slot, {})
+			var speed := float(v[7]) + maxf(float(p.get("thrust", 0.1)) * float(p.get("tts", 0.25)) * 60.0, 1.5)
+			var dir := Vector2(float(v[3]), float(v[4]))
+			box = box.expand(c + dir * speed * 45.0).grow(float(v[5]))
+		2: # pburst: the dome and how far its burst throws the flames
+			box = box.grow(float(v[3]) + float(v[5]) * 30.0)
+		4: # air
+			box = box.grow(float(v[3]))
+	var r := box.grow(BOX_MARGIN)
+	return Rect2i(Vector2i(r.position.floor()), Vector2i(r.size.ceil()) + Vector2i.ONE)
+
+
+func _grow(slot: int, key: String, r: Rect2i) -> void:
+	var st: Dictionary = _slots[slot]
+	var b: Rect2i = st[key]
+	r = r.intersection(Rect2i(0, 0, SW, SW))
+	if r.size.x <= 0 or r.size.y <= 0:
+		return
+	st[key] = r if b.size.x <= 0 else b.merge(r)
 
 
 ## Uploads this frame's parameters and sources and renders the chain if any slot steps.
@@ -249,8 +320,10 @@ func run() -> void:
 			steps = _slots[s].steps
 		var p: Dictionary = _params.get(s, {})
 		var srcs: Array = _sources.get(s, []) if st else []
+		var gsrcs: Array = _gsources.get(s, []) if st else []
 		var aim: Vector2 = p.get("aim", Vector2.RIGHT)
 		var units: Array = _units.get(s, [])
+		var fluid := used and _fluid_on(s)
 		_prm.set_pixel(0, s, Color(1.0 if st else 0.0, 1.0 if (steps % 2) == 1 else 0.0, float(steps), float(srcs.size())))
 		_prm.set_pixel(1, s, Color(float(p.get("heat", 0.0)), float(p.get("hts", 0.0)) * 60.0, float(p.get("thrust", 0.0)), float(p.get("tts", 0.0)) * 60.0))
 		_prm.set_pixel(2, s, Color(float(p.get("cool", 0.05)), float(p.get("widen", 0.1)), float(p.get("push", 2.0)), float(p.get("fade", 0.02))))
@@ -266,14 +339,16 @@ func run() -> void:
 			var v: Array = srcs[i]
 			for t in 4:
 				_src.set_pixel(i * 4 + t, s, Color(v[t * 4], v[t * 4 + 1], v[t * 4 + 2], v[t * 4 + 3]))
-		if _clear_pending.has(s):
-			# A slot taken anew starts empty: its state passes see "clear" and write zeros.
-			_prm.set_pixel(5, s, Color(1, 0, 0, 0))
-		else:
-			_prm.set_pixel(5, s, Color(0, 0, 0, 0))
-	_clear_pending.clear()
+		for i in gsrcs.size():
+			var v: Array = gsrcs[i]
+			for t in 4:
+				_gsrc.set_pixel(i * 4 + t, s, Color(v[t * 4], v[t * 4 + 1], v[t * 4 + 2], v[t * 4 + 3]))
+		# t5: (a slot taken anew starts empty: its state passes write zeros; ground sources;
+		# the fluid is awake: the bands draw its flames)
+		_prm.set_pixel(5, s, Color(1.0 if _clear_pending.has(s) else 0.0, float(gsrcs.size()), 1.0 if fluid else 0.0, 0.0))
 	_prm_tex.update(_prm)
 	_src_tex.update(_src)
+	_gsrc_tex.update(_gsrc)
 	_tile_tex.update(_tile)
 	if _wall_dirty:
 		_wall_tex.update(_wall)
@@ -292,12 +367,90 @@ func run() -> void:
 			vp.render_target_update_mode = SubViewport.UPDATE_ONCE if _ran else SubViewport.UPDATE_DISABLED
 	if _ran:
 		frames_run += 1
-		for rects in _slot_rects:
-			for k in SLOTS:
-				rects[k].visible = _slots.has(k)
+		for k in SLOTS:
+			_place_rects(k)
+			if _slots.has(k):
+				_slots[k].frames += 1
+	_clear_pending.clear()
 	_stepping.clear()
 	for s in _sources:
 		_sources[s] = []
+	for s in _gsources:
+		_gsources[s] = []
+
+
+## Whether a window's fluid runs this frame (optimization 1): while taken anew, and until
+## FLUID_TAIL steps after its last flame or air source.
+func _fluid_on(slot: int) -> bool:
+	var st: Dictionary = _slots[slot]
+	if not optimize or _clear_pending.has(slot) or st.frames < FULL_FRAMES:
+		return true
+	return st.steps - int(st.fluid_last) <= FLUID_TAIL
+
+
+## Whether a window's ground passes run: while taken anew, while it has ground fire, and
+## while water it got on the ground dries.
+func _ground_on(slot: int) -> bool:
+	var st: Dictionary = _slots[slot]
+	if not optimize or _clear_pending.has(slot) or st.frames < FULL_FRAMES:
+		return true
+	return bool(_params.get(slot, {}).get("ground", false)) or st.steps - int(st.wet_last) <= WET_TAIL
+
+
+## Sizes and shows this window's rect in every per-window pass (optimization 2).
+func _place_rects(k: int) -> void:
+	var used := _slots.has(k)
+	var whole := used and (not optimize or _clear_pending.has(k) or int(_slots[k].frames) < FULL_FRAMES)
+	var fluid := used and _fluid_on(k)
+	var ground := used and _ground_on(k)
+	var fbox: Rect2i = Rect2i(0, 0, SW, SW) if whole else (_slots[k].fbox if used else Rect2i())
+	var gbox: Rect2i = Rect2i(0, 0, SW, SW) if whole else (_slots[k].gbox if used else Rect2i())
+	# the bands and floor draw the boxes of what runs
+	var draw := Rect2i()
+	if fluid and fbox.size.x > 0:
+		draw = fbox
+	var with_ground: bool = used and (whole or bool(_params.get(k, {}).get("ground", false)))
+	if with_ground and gbox.size.x > 0:
+		draw = gbox if draw.size.x <= 0 else draw.merge(gbox)
+	var col := k % COLS
+	var row := k / COLS
+	for i in _slot_rects.size():
+		var r: ColorRect = _slot_rects[i][k]
+		var n: String = _slot_kind[i]
+		var box: Rect2i
+		var on := used
+		match n:
+			"sol":
+				box = Rect2i(0, 0, SW, SW)
+			"ground":
+				box = gbox
+				on = ground
+			"band", "floor":
+				on = used and draw.size.x > 0 and (n == "band" or with_ground)
+				if on:
+					# a band holds the cells of one tile diagonal; across, a column is at gx - gy
+					var b0 := (draw.position.x >> 4) + (draw.position.y >> 4)
+					var b1 := ((draw.end.x - 1) >> 4) + ((draw.end.y - 1) >> 4)
+					var x0 := clampi(draw.position.x - (draw.end.y - 1) - 12 + 128, 0, BAND_W)
+					var x1 := clampi((draw.end.x - 1) - draw.position.y + 12 + 128, 0, BAND_W)
+					var hh := BAND_H if n == "band" else FLOOR_H
+					if whole:
+						b0 = 0
+						b1 = BANDS - 1
+						x0 = 0
+						x1 = BAND_W
+					r.position = Vector2(col * BAND_W + x0, (row * BANDS + b0) * hh)
+					r.size = Vector2(x1 - x0, (b1 - b0 + 1) * hh)
+				r.visible = on
+				continue
+			_:
+				box = fbox
+				on = fluid
+		on = on and box.size.x > 0
+		if on:
+			r.position = Vector2(col * SW + box.position.x, row * SW + box.position.y)
+			r.size = Vector2(box.size)
+		r.visible = on
 
 
 func ran_this_frame() -> bool:
@@ -353,6 +506,7 @@ func _pass(name: String, pass_id: int, size: Vector2i, inputs: Dictionary, extra
 		rects.append(r)
 	if per_slot:
 		_slot_rects.append(rects)
+		_slot_kind.append("sol" if name == "sol" else "ground" if name in ["gi1", "gi2", "g1", "g2"] else name if name in ["band", "floor"] else "fluid")
 	add_child(vp)
 	_passes[name] = vp
 	_order.append(name)
@@ -429,6 +583,7 @@ func _build() -> void:
 			m.set_shader_parameter(k, _passes[ins[k]].get_texture())
 		m.set_shader_parameter("t_prm", _prm_tex)
 		m.set_shader_parameter("t_src", _src_tex)
+		m.set_shader_parameter("t_gsrc", _gsrc_tex)
 		m.set_shader_parameter("t_wall", _wall_tex)
 		m.set_shader_parameter("t_tile", _tile_tex)
 		m.set_shader_parameter("t_keep", _passes.keep_a.get_texture())

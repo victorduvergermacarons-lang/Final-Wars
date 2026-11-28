@@ -15,7 +15,8 @@ uniform sampler2D t_fc : filter_nearest;   // ZH
 uniform sampler2D t_air : filter_nearest;  // u, v (and pass data in z, w)
 uniform sampler2D t_sol : filter_nearest;  // sol (0 open, 1 solid unit or wall, 2 slot border), edge factor
 uniform sampler2D t_prm : filter_nearest;  // per-slot parameters, row = slot
-uniform sampler2D t_src : filter_nearest;  // per-slot sources, row = slot, 4 texels each
+uniform sampler2D t_src : filter_nearest;  // per-slot fluid sources, row = slot, 4 texels each (count prm(0).w)
+uniform sampler2D t_gsrc : filter_nearest; // per-slot ground sources (patches, water on the ground; count prm(5).y)
 uniform sampler2D t_keep : filter_nearest; // last stepped contact sums, 2 texels per slot
 uniform sampler2D t_wall : filter_nearest; // walls per cell (red > 0.5)
 uniform sampler2D t_a : filter_nearest;    // generic inputs, named per pass
@@ -645,6 +646,7 @@ void fragment() {
 	vec4 col = vec4(0.0);
 	bool on_slot = prm(4).w > 0.5; // a slot not in use draws nothing
 	bool ground_on = prm(6).z > 0.5;
+	bool fluid_on = prm(5).z > 0.5; // a window whose flames are gone skips them (FireSim.FLUID_TAIL)
 	// A cell draws only at or above its ground row (s / 2), and at most UP px above it
 	// (heights x1.55 included): only the diagonals that can reach this pixel are read.
 	int s_lo = max(band * 16, 2 * QY - 1);
@@ -673,7 +675,7 @@ void fragment() {
 			if (q > 0.65 && BAY[((QX + 4096) & 3) | (((QY + 4096) & 3) << 2)] > (q > 0.85 ? 6 : 10)) continue;
 			col = vec4(ramp(q < 0.15 ? 1 : q < 0.4 ? 2 : q < 0.7 ? 3 : 4), 1.0);
 		}
-		for (int kk = 0; kk < 2; kk++) {
+		for (int kk = 0; fluid_on && kk < 2; kk++) {
 			int k = QX - 1 + kk;                    // gx - gy of the column (a column is 2 px wide)
 			if (((s + k) & 1) != 0) continue;
 			int gx = (s + k) / 2, gy = (s - k) / 2;
@@ -729,12 +731,12 @@ Ground ginject(Ctx X) {
 	if (!STEPPING) return g;
 	float left = tile_at(X, LC).x; // steps the host's fire has left on this tile (0: not burning)
 	bool edge2 = LC.x < 2 || LC.y < 2 || LC.x > SW - 3 || LC.y > SW - 3;
-	int ns = int(prm(0).w);
+	int ns = int(prm(5).y);
 	vec2 P = vec2(LC);
 	for (int s = 0; s < 64; s++) {
 		if (s >= ns) break;
-		vec4 a = texelFetch(t_src, ivec2(s * 4, SLOT), 0);
-		vec4 b = texelFetch(t_src, ivec2(s * 4 + 1, SLOT), 0);
+		vec4 a = texelFetch(t_gsrc, ivec2(s * 4, SLOT), 0);
+		vec4 b = texelFetch(t_gsrc, ivec2(s * 4 + 1, SLOT), 0);
 		int type = int(a.x + 0.5);
 		if (type == 5) {
 			// gpatch(cx, cy, R, sec, ign): fuel in a noisy disc, lit within `ign`
