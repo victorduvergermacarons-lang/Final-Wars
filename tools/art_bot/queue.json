@@ -3380,6 +3380,18 @@
      ],
      "rotate": false,
      "animations": []
+    },
+    {
+     "subject": "Turn this deer into a saiga antelope: remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous trunk that droops over the mouth; slightly stockier body, thick pale sandy winter coat. Same pose, size, view and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "base": "AN-REF",
+     "base_file": "art/AN-01/AN-01-4_2026-11-28.png",
+     "rotate": false,
+     "animations": []
     }
    ]
   }
