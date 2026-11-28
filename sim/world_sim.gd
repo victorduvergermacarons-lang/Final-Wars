@@ -1398,7 +1398,7 @@ func _finish_cast(caster: Actor, ability: AbilityDef, target: Actor, aim: Varian
 ## [{"source", "ability", "tiles", "at"}].
 func pending_hits() -> Array:
 	var out := _pending_hits.map(func(h): return {"source": h.caster, "ability": h.ability.id,
-			"tiles": h.tiles, "at": h.at, "outline": h.get("outline", PackedVector2Array()),
+			"tiles": h.get("tiles", []), "at": h.at, "outline": h.get("outline", PackedVector2Array()),
 			"from": h.get("from", Vector2.ZERO), "start": h.get("start", h.at),
 			"to": h.circle[0] if h.has("circle") else Vector2.ZERO})
 	# Wind-ups aimed at the ground (Grizzlehide's Charge) or swipes (Crushing Blow,

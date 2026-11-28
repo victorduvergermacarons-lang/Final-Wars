@@ -121,6 +121,10 @@ func test_jet_propulsion_flies_then_lands_on_walkable_ground() -> void:
 func test_phoenix_kick_lands_a_tile_short_and_hits_around_when_it_lands() -> void:
 	foe.move.place(Vector2i(10, 5))
 	assert_eq(_cast("F15", foe), AbilityResolver.Result.OK)
+	# The landing waits as a pending hit: a snapshot must carry it (it has no tiles: it crashed, 2026-11-28).
+	assert_eq(world.pending_hits().size(), 1, "the landing hit is pending")
+	var snap := Snapshot.capture(world, hero.id)
+	assert_not_null(snap)
 	assert_eq(_lost(foe), 0.0, "nothing until it comes down")
 	world.advance(0.6)
 	assert_almost_eq(hero.move.pos.distance_to(foe.move.pos), 1.0, 0.2, "a tile short of it")

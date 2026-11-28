@@ -34,6 +34,14 @@ func texture(tile_id: int) -> Texture2D:
 	return _textures[tile_id]
 
 
+## A tile's own file (not packed), for animated textures.
+func file_texture(tile_id: int) -> Texture2D:
+	if not _textures.has(tile_id):
+		var path := data.tile_path(tile_id)
+		_textures[tile_id] = load(path) if ResourceLoader.exists(path) else null
+	return _textures[tile_id]
+
+
 ## Every tile of the tileset packed into one texture (2026-11-28, fire-optimization
 ## step 3): Godot merges consecutive draws only when they use the same texture, so with
 ## one image per tile the ground cost a draw call a tile (about 950 a frame in town).
@@ -188,7 +196,9 @@ func _looping(anim_name: String, frames: Array, blanks: int, phase: int) -> Anim
 		tex.frames = frames.size() + blanks
 		var fps := float(data.animations[anim_name].fps)
 		for i in tex.frames:
-			tex.set_frame_texture(i, texture(frames[i]) if i < frames.size() else _blank)
+			# Each frame from the tile's own file: an animated texture draws a frame's whole
+			# image, so a packed region would show the whole atlas (2026-11-28).
+			tex.set_frame_texture(i, file_texture(frames[i]) if i < frames.size() else _blank)
 			tex.set_frame_duration(i, 1.0 / fps)
 		tex.current_frame = phase
 		tex.pause = freeze_water

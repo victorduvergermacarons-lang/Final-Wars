@@ -39,3 +39,18 @@ func test_tiles_come_from_one_texture_with_their_own_pixels() -> void:
 		assert_eq(tex.get_image().get_data(), img.get_data(), "tile %d: the same pixels" % id)
 	assert_eq(pages.size(), 1, "one texture for the tileset")
 	assert_not_null(TileArt.solid, "the white square for plain shapes")
+
+
+func test_water_animations_use_each_tiles_own_image() -> void:
+	# An animated texture draws a frame's whole image: a packed region would show the
+	# whole atlas (the river was a patchwork of tiny tiles, 2026-11-28).
+	for ts in ContentDB.tilesets.values():
+		var art := TileArt.for_tileset(ts)
+		for anim_name in ts.animations:
+			var frames: Array = ts.animations[anim_name].get("frames", [])
+			if frames.is_empty():
+				continue
+			var tex := art.animated_texture(anim_name, Vector2i(3, 5)) as AnimatedTexture
+			assert_not_null(tex, anim_name)
+			for i in frames.size():
+				assert_false(tex.get_frame_texture(i) is AtlasTexture, "%s frame %d" % [anim_name, i])
