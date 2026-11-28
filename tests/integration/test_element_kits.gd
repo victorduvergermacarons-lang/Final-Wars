@@ -226,3 +226,91 @@ func test_punches_and_the_kick_step_forward() -> void:
 	await _tap(B)
 	var kick := hero.move.to_point.distance_to(from) if hero.move.gliding else hero.move.pos.distance_to(from)
 	assert_gt(kick, punch + 0.2, "the kick steps further")
+
+
+# --- Two stances per element (2026-11-28) -----------------------------------------
+
+func test_the_stance_button_switches_on_a_tap() -> void:
+	assert_eq(input.mode_name(), "Fire")
+	input.press_stance_button()
+	input.release_stance_button()
+	assert_eq(input.mode_name(), "Blaze", "tap: the other stance")
+	input.press_stance_button()
+	input.release_stance_button()
+	assert_eq(input.mode_name(), "Fire", "and back")
+
+
+func test_holding_the_stance_button_two_seconds_uses_the_ultimate() -> void:
+	ContentDB.rules.timing_bars_enabled = true
+	input.press_stance_button()
+	input._stance_down -= 1.0
+	input._update_stance_button()
+	assert_almost_eq(input.stance_progress(), 0.5, 0.05, "halfway there")
+	input._stance_down -= 1.1
+	input._update_stance_button()
+	await wait_physics_frames(3)
+	assert_eq(hero.casting.get("kind"), "timing", "Combustion Blast starts its timing bar")
+	assert_eq(input.mode_name(), "Fire", "no switch after an ultimate")
+	input.release_stance_button()
+	assert_eq(input.mode_name(), "Fire", "letting go after it doesn't switch either")
+
+
+func test_every_element_has_two_stances_each_with_an_ultimate() -> void:
+	for e in TestCharacters.ELEMENTS:
+		_element(e)
+		var modes := ElementKits.modes(e)
+		assert_eq(modes.size(), 2, String(e))
+		for m in modes.size():
+			assert_not_null(ElementKits.ultimate(hero, m), "%s %s has an ultimate" % [e, modes[m]])
+			assert_true(ElementKits.ultimate(hero, m).ultimate)
+
+
+func test_the_second_stance_puts_its_own_move_on_square() -> void:
+	assert_true(input.kit_entry(X).weapon, "stance 1: the weapon")
+	client.kit_mode = 1
+	assert_false(input.kit_entry(X).weapon, "Blaze: its own move")
+	assert_eq(input.kit_entry(X).tap.id, &"F09")
+
+
+func test_a_held_stream_ends_when_the_button_is_let_go() -> void:
+	client.kit_mode = 1
+	input.press_button(Y)
+	await wait_physics_frames(3)
+	assert_eq(hero.casting.get("ability").id, &"F12", "Fire Stream while held")
+	input.release_button(Y)
+	await wait_physics_frames(3)
+	assert_true(hero.casting.is_empty(), "let go: it stops")
+
+
+func test_suffocate_turns_square_into_the_drain() -> void:
+	_element(&"air")
+	client.kit_mode = 1
+	assert_eq(input.kit_entry(X).tap.id, &"A22", "Wind Fists")
+	hero.buffs.apply(ContentDB.buffs[&"suffocating"], session.now())
+	assert_eq(input.kit_entry(X).held.id, &"A24", "during Suffocate: the drain while held")
+
+
+func test_square_talks_to_someone_close_out_of_combat_with_a_controller() -> void:
+	var npc: Actor = null
+	for a in session.actors():
+		if a is Npc:
+			npc = a
+			break
+	assert_not_null(npc, "someone to talk to at the Crossing")
+	hero.move.place(npc.tile() + Vector2i(1, 0))
+	await wait_physics_frames(2)
+	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
+	assert_true(input._square_talks(hero), "Square talks")
+	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
+	assert_false(_cooling(&"S01"), "no Slash")
+
+
+func test_testers_saved_before_get_the_new_abilities() -> void:
+	var store := CharacterStore.new("user://test_kit_testers")
+	var old := TestCharacters.make(&"earth", ContentDB)
+	old.mastered = (old.mastered as Array).filter(func(id): return id != "E22")
+	store.save(old)
+	TestCharacters.ensure(store, ContentDB)
+	assert_true((store.load_character(TestCharacters.name_for(&"earth")).mastered as Array).has("E22"), "topped up")
+	for e in TestCharacters.ELEMENTS:
+		store.delete(TestCharacters.name_for(e))

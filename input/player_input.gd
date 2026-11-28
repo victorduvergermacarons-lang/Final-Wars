@@ -71,7 +71,7 @@ func _physics_process(_delta: float) -> void:
 	# Typing in a text box (debug console) doesn't walk.
 	var typing := get_viewport().gui_get_focus_owner() is LineEdit if is_inside_tree() else false
 	_held = Vector2i.ZERO if typing else held_direction()
-	_stick = Vector2.ZERO if typing or _held != Vector2i.ZERO else InputDevice.left_stick()
+	_stick = Vector2.ZERO if typing or _held != Vector2i.ZERO or client.pad_menu else InputDevice.left_stick()
 	if not client.ally_select.is_empty():
 		_steer_ally_select(_held, _stick)
 		_held = Vector2i.ZERO # the hero stands still while choosing
@@ -139,6 +139,8 @@ func held_direction() -> Vector2i:
 func _unhandled_input(event: InputEvent) -> void:
 	if session == null:
 		return
+	if client.pad_menu and (event is InputEventJoypadButton or event is InputEventJoypadMotion):
+		return # a menu has the controller (PadNavigation)
 	# The timing button (Space, RT) during a timing bar is the press (before anything
 	# else uses it). So is the ability's own button again (_second_press).
 	if event.is_action_pressed(&"timing_press") and press_timing_bar():
@@ -1054,8 +1056,9 @@ func switch_mode() -> bool:
 
 ## Seconds the stance button must be held for the ultimate.
 const STANCE_HOLD_SECONDS := 2.0
-## The stance button held since (render time), or -1.
-var _stance_down := -1.0
+## The stance button held since (render time), while _stance_held.
+var _stance_down := 0.0
+var _stance_held := false
 
 
 func press_stance_button() -> void:
@@ -1064,20 +1067,21 @@ func press_stance_button() -> void:
 		client.error("You have no element stances")
 		return
 	_stance_down = session.render_time()
+	_stance_held = true
 
 
 func release_stance_button() -> void:
-	if _stance_down < 0.0:
+	if not _stance_held:
 		return
-	_stance_down = -1.0
+	_stance_held = false
 	switch_mode()
 
 
 ## The ultimate goes off once the stance button has been held long enough.
 func _update_stance_button() -> void:
-	if _stance_down < 0.0 or session.render_time() - _stance_down < STANCE_HOLD_SECONDS:
+	if not _stance_held or session.render_time() - _stance_down < STANCE_HOLD_SECONDS:
 		return
-	_stance_down = -1.0
+	_stance_held = false
 	var ult := ElementKits.ultimate(session.local_hero(), client.kit_mode)
 	if ult == null:
 		client.error("This stance has no ultimate yet")
@@ -1087,7 +1091,7 @@ func _update_stance_button() -> void:
 
 ## How far the stance button's hold toward the ultimate has come (0..1), or -1.
 func stance_progress() -> float:
-	if _stance_down < 0.0:
+	if not _stance_held:
 		return -1.0
 	return clampf((session.render_time() - _stance_down) / STANCE_HOLD_SECONDS, 0.0, 1.0)
 

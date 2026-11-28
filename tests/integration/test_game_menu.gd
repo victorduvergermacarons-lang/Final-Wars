@@ -60,7 +60,7 @@ func test_the_controls_tab_lists_keyboard_and_controller() -> void:
 	var text: String = hud.game_menu._controls.text
 	assert_string_contains(text, "Left click", "slot 1 on the mouse")
 	assert_string_contains(text, "RT", "the timing bar on the controller")
-	assert_string_contains(text, "Element power")
+	assert_string_contains(text, "Switch stance")
 
 
 func test_the_book_arrows_turn_through_the_menus() -> void:

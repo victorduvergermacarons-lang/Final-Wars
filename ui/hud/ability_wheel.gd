@@ -45,10 +45,24 @@ func _init(p_hud: Hud) -> void:
 
 
 func _process(_delta: float) -> void:
-	var mode: String = hud.input.mode_name() if hud.input != null else ""
-	var hero: Hero = hud.session.local_hero()
-	var switch := hero != null and ElementKits.modes(hero.element).size() > 1
-	var text := "%s: %s mode (switch)" % [InputActions.hint(&"timing_press"), mode] if switch \
-			else "Element %s" % InputActions.hint(&"element_power")
+	var text := note_text()
 	if text != _note.text:
 		_note.text = text
+
+
+## The line under the wheel (2026-11-28): the stance and what the stance button
+## does (tap: switch, hold: the ultimate, with how far the hold has come).
+func note_text() -> String:
+	var mode: String = hud.input.mode_name() if hud.input != null else ""
+	var hero: Hero = hud.session.local_hero()
+	if hero == null or mode == "":
+		return ""
+	var ult := ElementKits.ultimate(hero, hud.client.kit_mode)
+	var key := InputActions.hint(&"element_power")
+	var held: float = hud.input.stance_progress() if hud.input != null else -1.0
+	if held >= 0.0 and ult != null:
+		return "%s: %d%%" % [ult.display_name, int(held * 100.0)]
+	var text := "%s stance  %s: switch" % [mode, key]
+	if ult != null:
+		text += ", hold: %s" % ult.display_name
+	return text

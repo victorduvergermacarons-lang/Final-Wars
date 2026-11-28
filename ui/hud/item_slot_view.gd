@@ -74,7 +74,13 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if on_page:
 		_draw_on_page()
-		return
+	else:
+		_draw_box()
+	if has_focus(): # a controller is on this slot (PadNavigation)
+		draw_rect(Rect2(Vector2.ONE, size - Vector2(2, 2)), Color(1.0, 0.85, 0.3), false, 3.0)
+
+
+func _draw_box() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
 	draw_rect(rect, Color(0.08, 0.08, 0.1, 0.9))
 	var it := item()
@@ -176,6 +182,10 @@ func _notification(what: int) -> void:
 		hud.hovered_item = null
 	elif what == NOTIFICATION_DRAG_END:
 		hud.dragged_item = null
+	elif what == NOTIFICATION_FOCUS_ENTER or what == NOTIFICATION_FOCUS_EXIT:
+		queue_redraw() # the controller's focus ring
+		if kind == Kind.BAG:
+			hud.hovered_item = item() if what == NOTIFICATION_FOCUS_ENTER else null
 
 
 func _make_custom_tooltip(_for_text: String) -> Object:
@@ -188,17 +198,20 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton) or not event.pressed:
+	# Cross with a controller (the slot has focus): what a right-click does.
+	var pad_select := event.is_action_pressed(&"ui_accept") and not (event is InputEventKey)
+	if not pad_select and (not (event is InputEventMouseButton) or not event.pressed):
 		return
 	var it := item()
 	if it == null:
 		return
-	if event.button_index == MOUSE_BUTTON_RIGHT:
+	if pad_select or event.button_index == MOUSE_BUTTON_RIGHT:
+		var ctrl: bool = event.ctrl_pressed if event is InputEventMouseButton else false
 		if kind == Kind.LEARNING:
 			hud.session.send_intent({"type": "stop_learning"})
 		elif kind == Kind.EQUIP:
 			hud.session.send_intent({"type": "unequip", "slot": index})
-		elif event.ctrl_pressed:
+		elif ctrl:
 			hud.inventory_window.confirm_destroy(index)
 		elif hud.vendor_window.visible:
 			hud.vendor_window.sell(index)

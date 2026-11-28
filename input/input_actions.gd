@@ -112,6 +112,45 @@ static func ensure_registered() -> void:
 		m.axis = STICKS[action][0]
 		m.axis_value = STICKS[action][1]
 		InputMap.action_add_event(action, m)
+	_ensure_ui_pad()
+
+
+## Menus with a controller (PadNavigation, 2026-11-28): Godot's ui_* actions answer
+## the D-pad and the left stick (move between buttons), Cross (select) and Circle
+## (back), whatever the project's defaults hold.
+const UI_PAD := {
+	&"ui_up": [JOY_BUTTON_DPAD_UP, [JOY_AXIS_LEFT_Y, -1.0]],
+	&"ui_down": [JOY_BUTTON_DPAD_DOWN, [JOY_AXIS_LEFT_Y, 1.0]],
+	&"ui_left": [JOY_BUTTON_DPAD_LEFT, [JOY_AXIS_LEFT_X, -1.0]],
+	&"ui_right": [JOY_BUTTON_DPAD_RIGHT, [JOY_AXIS_LEFT_X, 1.0]],
+	&"ui_accept": [JOY_BUTTON_A, null],
+	&"ui_cancel": [JOY_BUTTON_B, null],
+}
+
+
+static func _ensure_ui_pad() -> void:
+	for action in UI_PAD:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action, 0.5)
+		var has_button := false
+		var has_axis := false
+		for e in InputMap.action_get_events(action):
+			if e is InputEventJoypadButton and e.button_index == UI_PAD[action][0]:
+				has_button = true
+			if e is InputEventJoypadMotion and UI_PAD[action][1] != null and e.axis == UI_PAD[action][1][0] \
+					and signf(e.axis_value) == signf(UI_PAD[action][1][1]):
+				has_axis = true
+		if not has_button:
+			var b := InputEventJoypadButton.new()
+			b.device = -1
+			b.button_index = UI_PAD[action][0]
+			InputMap.action_add_event(action, b)
+		if not has_axis and UI_PAD[action][1] != null:
+			var m := InputEventJoypadMotion.new()
+			m.device = -1
+			m.axis = UI_PAD[action][1][0]
+			m.axis_value = UI_PAD[action][1][1]
+			InputMap.action_add_event(action, m)
 
 
 static func _add(action: StringName, keys: Array, pad: Array) -> void:

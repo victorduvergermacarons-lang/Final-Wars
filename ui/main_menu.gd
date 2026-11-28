@@ -78,6 +78,7 @@ func _ready() -> void:
 		box.add_child(_button("Map Editor", func(): map_editor_requested.emit()))
 	box.add_child(_button("Settings", func():
 		settings_window.visible = not settings_window.visible))
+	box.add_child(_button("Exit Game", quit_game))
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -96,6 +97,12 @@ func _page(page: Control) -> VBoxContainer:
 	box.add_theme_constant_override("separation", 10)
 	page.add_child(box)
 	return box
+
+
+## Exit Game (2026-11-28): closes the game from the title menu (nothing is running
+## yet, so there is nothing to save).
+func quit_game() -> void:
+	get_tree().quit()
 
 
 func show_status(text: String) -> void:

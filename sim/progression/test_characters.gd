@@ -32,11 +32,25 @@ static func make(element: StringName, content) -> Dictionary:
 	return CharacterData.capture(hero)
 
 
-## Saves whichever test characters `store` doesn't have yet. Returns their names.
+## Saves whichever test characters `store` doesn't have yet, and gives the ones it
+## has every kit ability added since they were made (2026-11-28: the second stances
+## and the ultimates). Returns the names of those made or topped up.
 static func ensure(store: CharacterStore, content) -> Array[String]:
 	var made: Array[String] = []
 	for e in ELEMENTS:
 		if not store.exists(name_for(e)):
 			store.save(make(e, content))
+			made.append(name_for(e))
+			continue
+		var saved := store.load_character(name_for(e))
+		var mastered: Array = saved.get("mastered", [])
+		var missing := false
+		for id in ElementKits.all_ability_ids(e):
+			if content.abilities.has(id) and not mastered.has(String(id)):
+				mastered.append(String(id))
+				missing = true
+		if missing:
+			saved.mastered = mastered
+			store.save(saved)
 			made.append(name_for(e))
 	return made

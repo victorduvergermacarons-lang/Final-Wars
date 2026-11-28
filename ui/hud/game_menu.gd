@@ -11,12 +11,12 @@ extends PanelContainer
 const CONTROL_ROWS := [
 	["Move", "WASD (two keys walk along the grid)", "Left stick (any angle)"],
 	["Aim", "The mouse", "Right stick, or auto-lock (Gameplay test tab)"],
-	["Weapon (tap; hold 2 s for its second move)", &"action_slot_1"],
-	["Element move (Y)", &"action_slot_2"],
-	["Element move (A)", &"action_slot_3"],
-	["Element move (B)", &"action_slot_4"],
-	["Switch mode (Water / Ice)", &"timing_press"],
-	["Element power", &"element_power"],
+	["Square: weapon or stance move (talks near people out of combat)", &"action_slot_1"],
+	["Stance move (Y / Triangle)", &"action_slot_2"],
+	["Stance move (A / Cross)", &"action_slot_3"],
+	["Stance move (B / Circle)", &"action_slot_4"],
+	["Switch stance (tap); hold 2 s: the stance's ultimate", &"element_power"],
+	["Timing bar (an ultimate's bar)", &"timing_press"],
 	["Talk, use, pick up; release when dead", &"interact"],
 	["Next target", &"target_next"],
 	["Clear target, cancel aim", &"cancel_aim"],
@@ -26,15 +26,23 @@ const CONTROL_ROWS := [
 	["Cancel cast, close menus, this menu", &"target_clear"],
 ]
 
-const CONTROLS_NOTES := """[b]Your element's moves[/b] (the wheel, bottom right, shows them)
-Fire: Y Fire Dart (hold 1 s: Fire Whip) · A Flame Dash · B Punch, Punch, Kick
-Water: Y Water Whip · A Water Pulse · B Healing Touch · switch to Ice: Y Frost Shard · A Ice Slide · B Frost Ring
-Earth: Y Stone Fist (hold: Rock Throw; punch your pillar to slide it) · A Stone Skin, tap up to 3 times (hold: taunt) · B hold to raise a pillar in front, taller the longer
-Air: Y Air Blast · A Air Step, a long dash that fills a wind dot · B Air Palm; Palm and Blast spend the dots for more damage and push (3: a stun)
+const CONTROLS_NOTES := """[b]Your element's stances[/b] (the wheel, bottom right, shows them; R / R1 switches, held 2 s: the ultimate, then Space / R2 in its timing bar)
+Fire: Y Fire Dart (hold 1 s: Fire Whip) · A Flame Dash (tap 2 tiles, hold up to 6) · B Punch, Punch, Kick · ultimate Combustion Blast
+Blaze: Square Blazing Combo · Y Fire Stream while held · A Jet Propulsion on / off (faster, glide over water and holes) · B Fire Breath (next attack +50%) · ultimate Lightning Bolt (ricochets)
+Water: Y Water Whip · A Water Pulse · B Healing Touch · ultimate Tidal Resurgence (revives allies around you)
+Ice: Y Frost Shard · A Ice Slide · B Frost Ring · ultimate Ice Prison (freezes enemies around you)
+Earth: Y Stone Fist (hold: Rock Throw; punch your pillar to slide it) · A Stone Skin, tap up to 3 times (hold: taunt) · B hold to raise a pillar in front · ultimate Unbreakable Defense
+Quake: Square Stone Fist · Y hold: a seismic wave growing wider and longer (slows) · A Earth Leap · B Sinkhole in front (holds enemies 2 s) · ultimate Seismic Blast (the 9 tiles in front)
+Air: Y Air Blast · A Air Step, a long dash that fills a wind dot · B Air Palm; Palm and Blast spend the dots · ultimate Tornado (pulls enemies in, 5 s)
+Gale: Square Wind Fists · Y Airflow while held (pushes back) · A Air Scooter on / off (a hit knocks you off) · B Cyclone Spin · ultimate Suffocate (10 s: hold Square to drain an enemy)
 Heals on allies: press, choose an ally with the left stick or arrows, press again.
-Weapons on X: sword Slash (hold: Lunge), bow Quick Shot (hold: Aimed Shot), hammer Smash (hold: Ground Slam).
+Weapons on Square (first stances): sword Slash (hold: Lunge), bow Quick Shot (hold: Aimed Shot), hammer Smash (hold: Ground Slam).
+Held moves show their area in red as it grows; let go early and it goes off at that size.
 Attacks go where you aim: no target needed. Dashes go the way you walk.
 Mouse wheel: zoom.
+
+[b]Menus with a controller[/b]
+D-pad or left stick: move between buttons and items · Cross: select (an item: equip, use, learn, sell in a shop) · Circle: close · L1 / R1: the book's pages or this menu's tabs
 
 [b]Menus[/b] (the menu book)
 P Spellbook · T Ability trees · C Character · B Inventory · L Quests
@@ -67,6 +75,7 @@ static func controls_text() -> String:
 	return "[b]Controls[/b] (keyboard and mouse · controller)\n" + table + "[/table]\n\n" + CONTROLS_NOTES
 
 var hud: Hud
+var _tabs: TabContainer
 var _log: RichTextLabel
 var _shown_lines := -1
 var _controls: RichTextLabel
@@ -101,6 +110,7 @@ func _init(p_hud: Hud) -> void:
 	buttons.add_child(_button("Resume (Esc)", func(): visible = false))
 	buttons.add_child(_button("Leave game", func(): hud.leave_requested.emit()))
 	var tabs := TabContainer.new()
+	_tabs = tabs
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(tabs)
 	_log = _text_tab(tabs, "Log")
@@ -113,6 +123,12 @@ func _init(p_hud: Hud) -> void:
 	tabs.add_child(sound)
 	tabs.add_child(_speed_tab())
 	visible = false
+
+
+## L1 / R1 with a controller: the previous / next tab, wrapping around.
+func turn_tab(direction: int) -> void:
+	if _tabs != null and _tabs.get_tab_count() > 0:
+		_tabs.current_tab = posmod(_tabs.current_tab + direction, _tabs.get_tab_count())
 
 
 ## "Gameplay test": the game speed (CombatRules.game_speed), as a slider

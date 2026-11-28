@@ -95,6 +95,8 @@ var _tracker_fold: Button
 var _tracker_dragging := false
 ## The Escape menu (log, controls, keybinds, leave game).
 var game_menu: GameMenu
+## Menus with a controller (focus, Cross to select, L1 / R1 to turn pages).
+var pad_nav: PadNavigation
 var timing_bar: TimingBarView
 var _action_bar: AbilityWheel
 var _spellbook: SpellbookPanel
@@ -352,6 +354,8 @@ func _build() -> void:
 	_root.add_child(game_menu)
 	act_end = ActEndScreen.new(self)
 	_root.add_child(act_end)
+	pad_nav = PadNavigation.new(self)
+	add_child(pad_nav)
 
 
 func _process(_delta: float) -> void:
@@ -406,6 +410,25 @@ func _sync_party(me: Hero) -> void:
 		if not present.has(id):
 			_party_frames[id].queue_free()
 			_party_frames.erase(id)
+
+
+## A controller in a menu: L1 / R1 turn pages or tabs, Circle closes (before the
+## focused control or the game sees them).
+func _input(event: InputEvent) -> void:
+	if pad_nav != null and pad_nav.handle(event):
+		get_viewport().set_input_as_handled()
+
+
+## Circle with a controller in a menu: what Esc does (close the menu, the shop,
+## the conversation, the Escape menu).
+func escape_pressed() -> void:
+	if not _escape():
+		client.target_id = -1
+
+
+## The previous (-1) or next (+1) menu of the book (its arrows; L1 / R1).
+func turn_page(direction: int) -> void:
+	_turn_page(direction)
 
 
 func _unhandled_input(event: InputEvent) -> void:
