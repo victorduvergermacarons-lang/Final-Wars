@@ -1532,6 +1532,17 @@ two CSV maps, contact sheets and every sliced icon). Helper: `Icons` (`data/icon
 
 ## Stances (branch `feature/stance-rework`, 2026-11-23)
 
+**Fire has no stances since 2026-11-28** (branch `fire-optimization`, user request): Fire
+abilities cast as soon as their key is pressed (`AbilityDef.stance` 0 for Fire,
+`TreeContent.STANCELESS_TREES`; the sheet's stance stays as layout only,
+`AbilityDef.sheet_stance`, and the importer still checks Fire's 5 x 4 grid). Fire Punch is an
+ordinary ability (no entry cast). Casting a Fire ability while holding another element's
+stance leaves that stance (Water's water goes back to the pouch). A Fire stance intent is
+refused (`WorldSim.STANCE_TREES`: Earth, Water, Air). Fire slots have no stance badge. The
+Fire stance looks (ring of fire, flame ribbon, heel flames, small sun, the stance 5 fire
+dragon and its uncoil on a cast) and their files are gone. The rest of this section is as
+built in 2026-11-23 and still holds for Earth, Water and Air.
+
 User brief, five phases. Abilities are learned and cast through **stances**: each
 bending element (Fire, Earth, Water, Air) has 5 stances with 4 branch abilities each.
 Checklist: `docs/playtest-checklist-stances-and-effects.md`.
@@ -1587,7 +1598,7 @@ Checklist: `docs/playtest-checklist-stances-and-effects.md`.
 
   | | 1 | 2 | 3 | 4 | 5 |
   |---|---|---|---|---|---|
-  | Fire | ring of fire FX-15-2 (turns, flat) | flame ribbon FX-15-1 (spins) | heel flames FX-15-3 (flicker) | small sun FX-15-4 (bobs) | the fire dragon (code ribbon, see below) |
+  | Fire | — (no Fire stances since 2026-11-28; the ring, ribbon, heels, sun and dragon are gone) | | | | |
   | Earth | stone ¼ | ½ | ¾ | all stone | faint ring (FX-15-9 not approved) |
   | Water | faint ring (FX-15-10) | hoop FX-15-11 (bobs) | sphere FX-15-12 (orbits) | faint ring (FX-15-13) | octopus arms FX-13-21 (behind, sways) |
   | Air | faint ring (FX-15-14) | faint ring (FX-15-15) | air ball FX-14-5 (orbits) | faint ring (FX-15-16) | wind column FX-15-17 (see-through, flickers) |
@@ -1944,9 +1955,7 @@ frame from small pieces on FxDef / FxPainter / WorldView's back-to-front pass.
   (pillars, walls) have no extra effect. Bloodbending draws nothing.
 - **Particles:** embers, drops and sparks off ribbons and fronts from a fixed pool of 384
   (`view/fx_particles.gd`), cosmetic and each player's own.
-- **The fire dragon** (Fire stance 5): a flame ribbon (FX-16-4 stands in for FX-16-40/41/42,
-  not approved) coiled around the hero; a stance-5 Fire cast uncoils it toward the aim
-  over 0.4 s, it fades, and returns coiled.
+- **The fire dragon** (Fire stance 5): removed with the Fire stances (2026-11-28).
 - **Network:** the host adds to each effect event what a shape needs
   (`WorldSim.shape_fx_data`): a ribbon's end (clipped at the first unit or blocker), the
   ability's reach and a seed (from the cast, not the combat dice); a front's rays with
@@ -3061,6 +3070,8 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-28 | Fire stances removed | User request and answers: Fire abilities cast with no stance; casting one leaves another element's stance; Fire Punch an ordinary ability; the stance looks' code and art deleted (ring, ribbon, heels, sun, fire dragon); the sheet's Key column kept as layout only. My choices: done when the sheet is turned into abilities (Fire's stance set to 0, kept as `sheet_stance`), so the bar's badges, the press-to-enter rule and the host's stance switch all drop out on their own; `FxDef.Path.COIL` kept as an unused value so saved paths keep their numbers. |
+| 2026-11-28 | Fire optimization, the first three (branch `fire-optimization`) | User approval, with the user's laptop (Iris Xe) as the minimum machine and 60 fps in normal fights, 30 at worst as targets. Built: (1) a window's fluid passes stop 180 steps after its last flame or air source (`FireSim.FLUID_TAIL`, as long as an ability window lives after its last emission), ground passes go on while it burns or wet ground dries (600 steps); (2) each window's passes run over a box that only grows (the sources' reach + 24 cells; the bands over the tile diagonals in it; the whole window for its first two frames); (3) fluid and ground sources in separate lists. Also: rects are only moved when they change, the chain is drawn once at load so the shaders compile then (a 1.7 s stall on the first cast on Iris Xe), and a new window no longer reads its last occupant's contact sums (a stray burst on its first step). Checked by `tests/fire_gpu/fire_opt_check.tscn`. Laptop stress bench: 85.3 → 48.4 ms average, 125 → 57 ms 95th percentile. |
 | 2026-11-28 | Fire physics phase 3: the 15 abilities' gameplay choices | Mine, inside the approved defaults: Fire Stream channels 2 s in 8 ticks (0.2 of the tier default each), its line 2.25 + 3.5 × Mastery / (180 + Mastery) tiles; Overheat 8 s, tick k of n deals 2k / (n + 1) of an even tick (`BuffDef.ramps`), then a burst within 1.5 tiles (`BuffDef.end_ability`) only when it runs out; Jet Propulsion flies 3 s (`BuffDef.flies`; walls and water up to a level above, never sight blockers) and lands on the nearest free walkable tile within 6; Phoenix Kick leaps 0.5 s (`AbilityEffect.duration_seconds` on LEAP) to 1 tile short of its target and hits within 1.5 tiles as it lands (`AbilityDef.landing_ability`); Inferno burns every tile holding a half-tile block of its 2.5-tile circle (`AbilityDef.block_circle`): 25 tiles when aimed at a tile's centre, 24–26 elsewhere (not 21 as first estimated), damage 0.5 per second for 4 s; Breath of Fire −15 Magic Defense for 8 s; Combustion Blast 2.2 × the tier default after its 1 s mark; Fire Whip cracks 0.75 s after the cast (`release_delay_fixed`: the look's draw-out 0.25 s + extension 0.5 s) and its look starts at the release; Fireball bursts at the aimed point (`AbilityDef.stops_at_aim`). Mana: Stream 15, Overheat 12, Jet 15, Phoenix 15, Wheel 12, Inferno 25, Breath 18, Combustion 25. |
 | 2026-11-28 | Fire physics phases 1–2: how it's built | GPU passes on SubViewports (about 60 a step, half floats), 8 windows of 8 × 8 tiles; the window's corner is a tile corner so its tile diagonals are the world's, and the fire is drawn as one strip per diagonal in the back-to-front pass. Jacobi needs 16 pressure passes to match the reference's 8 Gauss-Seidel sweeps (checked against the reference run in node); the velocity extension runs 12 rings (the reference up to 18). At most one fluid step a rendered frame. Ground fire: char fades 30 s on grass, bushes, steppe, thatch and on logs and stumps, 5 s on everything else (earth counts as stone); wet ground dries over 10 s and won't catch below 0.3; nothing burns on water tiles; air abilities push the fire's air for a third of a second; bent water cools flames in the air (35% a step) and puts the ground fire out where it lies. Looks start from the host's cast events, which carry the cast point, the caster's Fire Mastery and the time. |
 | 2026-11-28 | Fire physics pass (branch `feature/fire-physics` from `main`), the plan and the user's answers | User brief, `fire-physics-abilities.md` and `fire-ability-reference.html` (the source of truth for the look). Answers: (1) the fluid and ground fire run as GPU shader passes on half-float textures in the current Compatibility renderer (no compute shaders there; a chain of offscreen passes, one per step of the reference); (2) the 8 Fire abilities with no gameplay yet (Fire Stream, Overheat, Jet Propulsion, Phoenix Kick, Flame Wheel, Inferno, Breath of Fire, Combustion Blast) get it now from the sheet with tier defaults (Jet Propulsion moves like the drake flies and lands on the nearest walkable tile; Overheat's burn stacks once a second; Flame Wheel's Flame Dash bonus waits for Flame Dash); (3) Combustion Blast explodes 1 s after the cast (my reading: the beam starts at 0.65 s instead of 0.85, keeping its travel 0.2 s and hold 0.15 s); Fire Stream's gameplay line follows the flame's reach by mastery; Breath of Fire follows the doc (about 5 tiles); Fireball bursts at the aimed point or the first unit; Inferno's gameplay is the half-tile block circle (a unit is hit if its centre is in a block; burning tiles are those with any block in it, 21 tiles); (4) the sheet's stance placement wins over the doc's; (5) the draft timing bars of Fire Kick, Fire Dart, Fire Whip, Fireball and Blazing Combo go; (6) heights ×1.55 (our hero is ~36 art px, the bench's ~23), widths 1:1 (our tile is the bench's 32 × 16 art px); (7) burnt ground fades in 5 s on stone, 30 s on grass and wood, and flowers and tall grass burn away and grow back (my reading of "after min": 1 minute after the fire ends); (8) every burning ground zone (Burning Ground, Flame Dash, the drake's burns, the hound's Ember Trail) switches to the fluid ground fire now. My choice for the grid: one 128 × 128-cell grid per fire effect (8 × 8 tiles), all packed in one shared texture, so each effect keeps its own playback speed and the approved values' grid. |

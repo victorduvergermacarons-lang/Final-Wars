@@ -139,7 +139,8 @@ Cell inject(Ctx X) {
 	if (p4.z != 0.0) { k.u += (-p4.z - k.u) * 0.03; }
 	// boom (the reference's boom(), from the contact sums of the last step)
 	vec4 c1 = texelFetch(t_keep, ivec2(SLOT * 2, 0), 0), c2 = texelFetch(t_keep, ivec2(SLOT * 2 + 1, 0), 0);
-	if (c1.x > 0.0 && p3.y > 0.0 && !edge2) {
+	// (not in a slot taken anew: the sums are its last occupant's)
+	if (c1.x > 0.0 && p3.y > 0.0 && !edge2 && prm(5).x < 0.5) {
 		float EE = c1.x;
 		vec2 c = vec2(c1.y, c1.z) / EE + vec2(64.0) - vec2(ax, ay) * 2.0;
 		float En = min(EE, 30.0), Tin = c1.w / EE, zz = c2.x / EE, bm = p3.y;

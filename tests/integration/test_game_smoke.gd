@@ -58,11 +58,12 @@ func test_solo_game_runs_with_hud() -> void:
 	await wait_physics_frames(6)
 	assert_gt(hero.cooldowns.gcd_remaining(session.now()), 0.0, "the second press casts")
 	assert_eq(hero.stance, 1, "still in the stance")
-	# Fire Punch belongs to Fire stance 1: its key switches stance, nothing more.
+	# Fire has no stances (2026-11-28): Fire Punch's key never enters one (with nobody next
+	# to the hero it isn't cast either; test_stances casts it at a wolf).
 	TreeRules.master(hero, ContentDB.abilities[&"F01"]) # its scroll left the learning slot
 	input.use_slot(0)
 	await wait_physics_frames(6)
-	assert_eq([hero.stance_tree, hero.stance], ["Fire", 1])
+	assert_ne(hero.stance_tree, "Fire", "no Fire stance")
 	session.send_intent({"type": "stance", "tree": "", "stance": 0})
 	await wait_physics_frames(4)
 

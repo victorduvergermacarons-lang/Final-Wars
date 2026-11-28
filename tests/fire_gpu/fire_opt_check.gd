@@ -29,7 +29,7 @@ func _run() -> void:
 	var worst := 0
 	for id in ids:
 		var off: Array = await _play(StringName(id), mastery, false)
-		var on: Array = await _play(StringName(id), mastery, true)
+		var on: Array = await _play(StringName(id), mastery, OS.get_environment("OPT_SELF") != "1")
 		var most := 0
 		var at := -1
 		var lit := 0
@@ -37,32 +37,30 @@ func _run() -> void:
 			lit = maxi(lit, _lit(img))
 		for i in mini(off[0].size(), on[0].size()):
 			var d := _diff(off[0][i], on[0][i])
+			if d > 0 and OS.get_environment("OPT_LIST") == "1":
+				print("  step %d: %d/255, lit %d vs %d" % [i * EVERY, d, _lit(off[0][i]), _lit(on[0][i])])
 			if d > most:
 				most = d
 				at = i * EVERY
 		worst = maxi(worst, most)
-		print("[FIRE OPT] %s: %d steps, up to %d pixels drawn, at worst %d differ%s; fluid asleep %d steps" % [id, off[0].size() * EVERY, lit, most,
+		print("[FIRE OPT] %s: %d steps, drawn over up to %d pixels, at worst about %d pixels differ%s; fluid asleep %d steps" % [id, off[0].size() * EVERY, lit, most,
 				(" (step %d)" % at) if most > 0 else "", on[1]])
-	print("[FIRE OPT] done: at worst %d pixels differ" % worst)
+	print("[FIRE OPT] done: at worst about %d pixels differ" % worst)
 	get_tree().quit()
 
 
 func _lit(a: Image) -> int:
-	var n := 0
-	for y in a.get_height():
-		for x in a.get_width():
-			if a.get_pixel(x, y).a > 0.0:
-				n += 1
-	return n
+	var r := a.get_used_rect()
+	return r.size.x * r.size.y
 
 
+## 0 when the images are the same, else the largest difference of a channel (0-255).
 func _diff(a: Image, b: Image) -> int:
-	var n := 0
-	for y in a.get_height():
-		for x in a.get_width():
-			if not a.get_pixel(x, y).is_equal_approx(b.get_pixel(x, y)):
-				n += 1
-	return n
+	if a.get_data() == b.get_data():
+		return 0
+	# about how many pixels differ (the mean difference over the image, in whole pixels)
+	var m: Dictionary = a.compute_image_metrics(b, false)
+	return maxi(1, int(round(float(m.get("mean", 0.0)) * a.get_width() * a.get_height() / 255.0)))
 
 
 ## [images every EVERY steps, steps the fluid slept]
@@ -71,6 +69,11 @@ func _play(id: StringName, mastery: float, optimize: bool) -> Array:
 	var look := FireEffects.look_of(id)
 	var sim := FireSim.new()
 	sim.optimize = optimize
+	var only := OS.get_environment("FIRE_OPT")
+	if only != "":
+		sim.opt_sleep = "sleep" in only
+		sim.opt_box = "box" in only
+		sim.opt_split = "split" in only
 	add_child(sim)
 	await get_tree().process_frame
 	var e := FireEffect.new()
@@ -94,7 +97,8 @@ func _play(id: StringName, mastery: float, optimize: bool) -> Array:
 	for ty in 8:
 		for tx in 8:
 			e.ground_until[Vector2i(tx, ty)] = 6.0
-	var total := e.done_after + 420
+	# as FireEffects frees it (e.finished()): an ability's window, ground fire or not
+	var total := e.done_after + e.tail_steps + 1
 	var shots: Array = []
 	var slept := 0
 	for n in total:

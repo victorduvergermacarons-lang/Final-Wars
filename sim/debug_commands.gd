@@ -78,7 +78,7 @@ static func _fx(world: WorldSim, hero: Hero, args: Array, content, aim) -> Dicti
 	if text.contains(":"):
 		var tree := _tree_name(text.get_slice(":", 0))
 		var n := int(text.get_slice(":", 1))
-		if not WorldSim.BENDING_TREES.has(tree) or n < 1 or n > 5:
+		if not WorldSim.STANCE_TREES.has(tree) or n < 1 or n > 5:
 			return _fail("Usage: fx <Fire|Earth|Water|Air>:<1-5>")
 		world.set_stance(hero, tree, n)
 		return _ok("Holding %s stance %d (Shift leaves it)." % [tree, n])

@@ -6,6 +6,8 @@ extends RefCounted
 ## shape, effects, ranges…). Abilities without behavior are marked unimplemented.
 
 const BEHAVIOR_DIR := "res://content/tree/behaviors"
+## Trees whose abilities cast without a stance (the sheet's stances are layout only).
+const STANCELESS_TREES := ["Fire"]
 
 
 ## {"abilities": {id: AbilityDef}, "items": {id: ItemDef}}.
@@ -35,6 +37,12 @@ static func build(data: AbilityTreeData, tuning: TreeTuning, behavior_dir: Strin
 		ability.stance = int(row.get("stance", 0))
 		ability.branch_key = int(row.get("branch_key", 0))
 		ability.entry_cast = bool(row.get("entry_cast", false))
+		if STANCELESS_TREES.has(String(row.tree)):
+			# Fire casts with no stance (2026-11-28, user): the sheet's stance and branch stay
+			# as layout only; Fire Punch, stance 1's entry cast, is an ordinary ability.
+			ability.sheet_stance = ability.stance
+			ability.stance = 0
+			ability.entry_cast = false
 		ability.passive = bool(row.get("passive", false))
 		ability.upgrades = StringName(row.get("upgrades", ""))
 		ability.mastery_levels = row.get("mastery_levels", [])

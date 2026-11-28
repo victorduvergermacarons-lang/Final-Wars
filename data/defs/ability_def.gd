@@ -99,11 +99,13 @@ enum LineShape { LINE, CONE, ARC }
 
 # --- Stances (2026-11-23; from the sheet's Key column, set by TreeContent) ---
 ## The stance (1-5, = the tier) it is cast from; 0: not a stance ability (weapon arts,
-## passives, enemy abilities).
+## passives, enemy abilities; and Fire, which casts with no stance since 2026-11-28).
 var stance: int = 0
+## The sheet's stance where the game ignores it (Fire: layout only).
+var sheet_stance: int = 0
 ## Its branch key in that stance (1-4); 0 for an entry cast.
 var branch_key: int = 0
-## Cast on entering its stance (Fire Punch, Seismic Stomp, Octopus Form).
+## Cast on entering its stance (Seismic Stomp, Octopus Form; Fire Punch was until 2026-11-28).
 var entry_cast: bool = false
 ## Always on once learned: never cast. A passive upgrade changes `upgrades`.
 var passive: bool = false

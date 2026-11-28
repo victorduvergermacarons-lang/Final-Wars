@@ -1541,7 +1541,6 @@ func _on_events(events: Array) -> void:
 	_fx.on_events(events, ContentDB.effects)
 	ropes.on_events(events, ContentDB.effects)
 	fire.on_events(events, ContentDB.abilities, session.grid())
-	_fx.on_casts(events, ContentDB.abilities)
 	var t: float = session.render_time()
 	for e in events:
 		match e.type:

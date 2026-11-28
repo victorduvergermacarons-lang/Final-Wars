@@ -11,7 +11,7 @@ extends Node
 ## debuff icon (st3_scorch).
 ## Phase 4: code-drawn effects through `fx` (st4_<name>): ribbons, fronts (open
 ## ground and against a pillar), tile effects, an L-shaped burning area, Seismic
-## Sense, the fire dragon coiled and uncoiling. SHOTS_ONLY=p4 takes only these.
+## Sense. SHOTS_ONLY=p4 takes only these.
 ## Phase 5 (SHOTS_ONLY=p5): both whips at 1, 3 and 5 tiles in the four grid facings
 ## and a diagonal (st5_<whip>_<facing>_<d>), Seismic Stomp on grass and on stone,
 ## Fireball and Fire Dart flying at 0, 22.5 and 45 degrees on screen.
@@ -113,7 +113,7 @@ func phase2_looks(session: LocalSession, hero: Hero) -> void:
 	await _frames(20)
 	view.camera.follow(view.actor_screen_pos(hero), 0.0, true)
 	await _shot("st2_bar_and_panel")
-	for tree in ["Fire", "Earth", "Water", "Air"]:
+	for tree in WorldSim.STANCE_TREES: # Fire has no stances since 2026-11-28
 		for n in range(1, 6):
 			sim.set_stance(hero, tree, n)
 			# Let the motion run a moment (host time).
@@ -245,13 +245,6 @@ func phase4_code_effects(session: LocalSession, hero: Hero) -> void:
 	await _console(session, hero, "fx E13", hero.move.pos, 1.2)
 	await _shot("st4_seismic_sense")
 	await _console(session, hero, "heal", hero.move.pos, 6.5)
-	# The fire dragon coiled, then uncoiling toward an aim (a stance-5 Fire cast).
-	await _console(session, hero, "fx Fire:5", hero.move.pos, 0.5)
-	await _crop("st4_dragon_coiled", 480, 380)
-	view._fx.on_casts([{"type": "cast", "source": hero.id, "ability": &"F16", "at": session.render_time(),
-			"point": hero.move.pos + Vector2(3, 1)}], ContentDB.abilities)
-	await _console(session, hero, "heal", hero.move.pos, 0.2)
-	await _crop("st4_dragon_uncoiling", 480, 380)
 	sim.set_stance(hero, "", 0)
 	ContentDB.rules.game_speed = 1.0
 
@@ -335,7 +328,7 @@ func phase2_behind_house(session: LocalSession, hero: Hero) -> void:
 	for where in spots:
 		hero.move.place(spots[where])
 		hero.move.ground_h = 0
-		for look in [["Water", 2], ["Fire", 1]]:
+		for look in [["Water", 2], ["Air", 3]]:
 			sim.set_stance(hero, look[0], look[1])
 			await _frames(8)
 			view.camera.follow(view.actor_screen_pos(hero), 0.0, true)

@@ -45,6 +45,10 @@ var blue_ramp := false
 ## 2. each window's passes run only over the box where its fire can be (grows, never shrinks);
 ## 3. fluid and ground sources are separate lists.
 @export var optimize := true
+## Each optimization alone (benches and checks): FIRE_OPT=sleep,box,split picks them.
+var opt_sleep := true
+var opt_box := true
+var opt_split := true
 ## Steps after a window's last flame source before its fluid sleeps: as long as an effect
 ## without ground fire keeps its window after its last emission (FireEffect.tail_steps).
 const FLUID_TAIL := 180
@@ -97,6 +101,19 @@ func _ready() -> void:
 	_tile.fill(Color(0, 0, 0, 0))
 	_tile_tex = ImageTexture.create_from_image(_tile)
 	_build()
+	_warm_up()
+
+
+## Draws every pass once while the world loads, so the driver compiles the fire's shaders
+## then and not on the first Fire cast (a stall of a second or more on integrated graphics):
+## an empty window is taken, stepped once (its clear frame) and given back.
+func _warm_up() -> void:
+	var s := alloc(1.0)
+	_stepping[s] = true
+	run()
+	release(s)
+
+
 
 
 ## The band image atlas (art px, transparent where nothing burns).
@@ -264,8 +281,9 @@ func _push(slot: int, v: Array) -> void:
 	var type := int(v[0])
 	var st: Dictionary = _slots[slot]
 	var now: int = st.steps + 1 # the step these sources go into
-	var to_fluid := type != 5 or not optimize
-	var to_ground := type == 5 or type == 6 or not optimize
+	var split := optimize and opt_split
+	var to_fluid := type != 5 or not split
+	var to_ground := type == 5 or type == 6 or not split
 	if to_fluid and _sources[slot].size() < MAX_SOURCES:
 		_sources[slot].append(v)
 		if type <= 4: # flames and air wake the fluid; water only cools what is there
@@ -383,7 +401,7 @@ func run() -> void:
 ## FLUID_TAIL steps after its last flame or air source.
 func _fluid_on(slot: int) -> bool:
 	var st: Dictionary = _slots[slot]
-	if not optimize or _clear_pending.has(slot) or st.frames < FULL_FRAMES:
+	if not optimize or not opt_sleep or _clear_pending.has(slot) or st.frames < FULL_FRAMES:
 		return true
 	return st.steps - int(st.fluid_last) <= FLUID_TAIL
 
@@ -392,7 +410,7 @@ func _fluid_on(slot: int) -> bool:
 ## while water it got on the ground dries.
 func _ground_on(slot: int) -> bool:
 	var st: Dictionary = _slots[slot]
-	if not optimize or _clear_pending.has(slot) or st.frames < FULL_FRAMES:
+	if not optimize or not opt_sleep or _clear_pending.has(slot) or st.frames < FULL_FRAMES:
 		return true
 	return bool(_params.get(slot, {}).get("ground", false)) or st.steps - int(st.wet_last) <= WET_TAIL
 
@@ -400,7 +418,7 @@ func _ground_on(slot: int) -> bool:
 ## Sizes and shows this window's rect in every per-window pass (optimization 2).
 func _place_rects(k: int) -> void:
 	var used := _slots.has(k)
-	var whole := used and (not optimize or _clear_pending.has(k) or int(_slots[k].frames) < FULL_FRAMES)
+	var whole := used and (not optimize or not opt_box or _clear_pending.has(k) or int(_slots[k].frames) < FULL_FRAMES)
 	var fluid := used and _fluid_on(k)
 	var ground := used and _ground_on(k)
 	var fbox: Rect2i = Rect2i(0, 0, SW, SW) if whole else (_slots[k].fbox if used else Rect2i())
@@ -439,18 +457,26 @@ func _place_rects(k: int) -> void:
 						b1 = BANDS - 1
 						x0 = 0
 						x1 = BAND_W
-					r.position = Vector2(col * BAND_W + x0, (row * BANDS + b0) * hh)
-					r.size = Vector2(x1 - x0, (b1 - b0 + 1) * hh)
-				r.visible = on
+					_set_rect(r, Vector2(col * BAND_W + x0, (row * BANDS + b0) * hh), Vector2(x1 - x0, (b1 - b0 + 1) * hh))
+				if r.visible != on:
+					r.visible = on
 				continue
 			_:
 				box = fbox
 				on = fluid
 		on = on and box.size.x > 0
 		if on:
-			r.position = Vector2(col * SW + box.position.x, row * SW + box.position.y)
-			r.size = Vector2(box.size)
-		r.visible = on
+			_set_rect(r, Vector2(col * SW + box.position.x, row * SW + box.position.y), Vector2(box.size))
+		if r.visible != on:
+			r.visible = on
+
+
+## Moves a pass's rect only when it changes: every write redraws its canvas item.
+static func _set_rect(r: ColorRect, pos: Vector2, size: Vector2) -> void:
+	if r.position != pos:
+		r.position = pos
+	if r.size != size:
+		r.size = size
 
 
 func ran_this_frame() -> bool:

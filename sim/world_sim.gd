@@ -2011,6 +2011,8 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 			return ""
 	if ability.water_whole_rope and WaterBending.uses_stance_water(ability) and not hero.shield_out.is_empty():
 		recall_shield(hero) # it needs the whole rope: the shield's water comes back first
+	if TreeContent.STANCELESS_TREES.has(ability.tree) and hero.stance > 0 and ability.stance == 0:
+		set_stance(hero, "", 0, "cast") # a Fire ability drops any stance held (its water goes home)
 	var walking: Variant = hero.walk_target
 	hero.walk_target = null # casting ends an automatic walk (held keys still cancel casts)
 	hero.stance_busy_at = now # using an ability keeps a Water stance up
@@ -2027,15 +2029,18 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 ## cast its four abilities, the hero stays in it after casting. Shift (a "stance"
 ## intent with 0), death and crowd control (stun, silence, sleep, root, a fall, a
 ## knockback or pull) drop it. Entering never starts the global cooldown; a stance's
-## entry cast (Fire Punch, Seismic Stomp, Octopus Form) goes off as it is entered when
+## entry cast (Seismic Stomp, Octopus Form) goes off as it is entered when
 ## the hero has it and it is off cooldown.
 
 const BENDING_TREES := ["Fire", "Earth", "Water", "Air"]
+## The elements with stances: Fire has none since 2026-11-28 (user: its abilities cast
+## straight away, and casting one drops another element's stance).
+const STANCE_TREES := ["Earth", "Water", "Air"]
 
 
 ## "" if `hero` can take up a stance of `tree` now, else why not.
 func can_hold_stance(hero: Hero, tree: String) -> String:
-	if not BENDING_TREES.has(tree):
+	if not STANCE_TREES.has(tree):
 		return "no_such_stance"
 	if not hero.alive:
 		return "dead"

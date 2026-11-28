@@ -111,7 +111,7 @@ func hit_seconds() -> float:
 @export var ribbon: bool = false
 ## LINE: straight (streams, jets, cables, lightning). WHIP: a curve that reaches out,
 ## snaps and pulls back. FIGURE8: an infinity sign around the caster (Lightning
-## Redirection). COIL: loops around the caster (the fire dragon). ROPE: the caster's
+## Redirection). COIL: unused (it was the fire dragon of Fire stance 5, removed 2026-11-28; kept so saved paths keep their numbers). ROPE: the caster's
 ## Water stance 1 rope is thrown at the target (the Water Whip since 2026-11-26; see
 ## WaterRope, drawn by WaterRopes): the event only says when and where; its hit frame
 ## at its fps is the hit (30 at 60 = 0.5 s).
