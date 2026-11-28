@@ -50,6 +50,9 @@ func _spot(sim: WorldSim, reach: int) -> Vector2i:
 
 
 func _run() -> void:
+	# The node's settings (from the editor) pick the mode, so they're read first.
+	if ability_id != "":
+		ability = StringName(ability_id)
 	game = Game.new()
 	game.settings_path = "user://fire_bench.cfg"
 	add_child(game)
@@ -84,8 +87,6 @@ func _run() -> void:
 		return
 	var look: FireLookDef = load("res://content/effects/fire/%s.tres" % ability)
 	stress = stress or OS.get_environment("FIRE_STRESS") == "1" or "--stress" in OS.get_cmdline_user_args()
-	if ability_id != "":
-		ability = StringName(ability_id)
 	var ms_idle := await _frame_ms(20)
 	print("frame time with no fire: %.2f ms" % ms_idle)
 	var dists := [look.near, look.far] if OS.get_environment("FIRE_QUICK") != "1" else [look.near]
