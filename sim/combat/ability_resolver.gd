@@ -496,6 +496,10 @@ static func deal_damage(ctx: CombatContext, source: Actor, target: Actor, abilit
 				return
 	if not Actor.damage_allowed(source, target):
 		return # a duel keeps everyone else out of it
+	if target.buffs.is_immune(ctx.now):
+		events.append({"type": "immune", "source": source.id if source != null else -1, "target": target.id,
+				"ability": ability_id})
+		return
 	if target is Enemy and (target as Enemy).invulnerable:
 		events.append({"type": "immune", "source": source.id if source != null else -1, "target": target.id,
 				"ability": ability_id})
@@ -515,6 +519,9 @@ static func deal_damage(ctx: CombatContext, source: Actor, target: Actor, abilit
 		yielded = true
 	target.hp -= dmg
 	target.buffs.wake()
+	if dmg > 0.0:
+		for gone in target.buffs.break_on_damage():
+			events.append({"type": "buff_end", "target": target.id, "buff": gone})
 	var e := {"type": "damage", "source": source.id if source != null else -1, "target": target.id,
 			"ability": ability_id, "amount": dmg, "crit": crit, "flank": flank}
 	if taken - through > 0.0:

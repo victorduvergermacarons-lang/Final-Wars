@@ -144,9 +144,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"timing_press") and press_timing_bar():
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(&"timing_press") and switch_mode():
-		get_viewport().set_input_as_handled()
-		return
 	if not _aiming.is_empty() and _aim_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -167,8 +164,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		use_potion("health")
 	elif event.is_action_pressed(&"potion_mana"):
 		use_potion("mana")
-	elif event.is_action_pressed(&"element_power"):
-		client.error("Element powers aren't in the game yet")
+	elif event.is_action_pressed(&"element_power", false, true):
+		press_stance_button()
 	elif _player_menu(event):
 		pass
 	else:
@@ -298,6 +295,8 @@ func _input(event: InputEvent) -> void:
 		for i in ActionBarModel.SLOT_COUNT:
 			if event.is_action_released(InputActions.slot_action(i)):
 				release_button(i)
+		if event.is_action_released(&"element_power"):
+			release_stance_button()
 	# So does letting go of the hotkey that played the bar (a second press).
 	if session != null and _bar_key != &"" and event.is_action_released(_bar_key):
 		_bar_key = &""
@@ -561,6 +560,7 @@ func is_aiming_bar() -> bool:
 
 func _process(_delta: float) -> void:
 	_update_holds()
+	_update_stance_button()
 	_go_off_at_bar_end()
 	if _aiming.get("during_bar", false):
 		_follow_bar_aiming()
@@ -861,6 +861,12 @@ func press_button(slot: int) -> void:
 		else:
 			end_ally_select()
 		return
+	if slot == 0 and InputDevice.using_pad() and _square_talks(hero):
+		return
+	if e.has("held"):
+		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": true, "channel": e.held}
+		kit_fire(e.held, e)
+		return
 	if e.has("combo"):
 		var combo: Array = e.combo
 		var step := 0
@@ -882,6 +888,9 @@ func release_button(slot: int) -> void:
 	var p: Dictionary = _pressed.get(slot, {})
 	_pressed.erase(slot)
 	_clear_hold_aim()
+	if p.has("channel"):
+		_end_channel(p.channel)
+		return
 	if p.is_empty() or p.fired:
 		return
 	var held: float = session.render_time() - float(p.start)
@@ -950,7 +959,7 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		if g.is_empty():
 			return false
 		ability = (g.ability as AbilityDef).sized(g.size)
-	point = _in_front_tile(hero) if p.entry.get("in_front", false) else point_for(ability)
+	point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
 	var pv := AimPreview.preview(session.grid(), session.rules(), session.actors(), hero, ability, point,
 			null, session.now())
 	client.aim = {"ability": ability, "tiles": pv.tiles, "point": point, "valid": true, "hold": true,
@@ -984,13 +993,13 @@ func hold_progress(slot: int) -> float:
 
 
 ## The tile in front of the hero, the way it aims (in_front abilities).
-func _in_front_tile(hero: Hero) -> Vector2:
+func _in_front_tile(hero: Hero, distance := 1) -> Vector2:
 	var facing := _sent_angle if absf(_sent_angle) <= PI else hero.aim_angle
 	if InputDevice.using_pad() and InputDevice.right_stick() != Vector2.ZERO:
 		facing = Mover.stick_to_grid(InputDevice.right_stick()).angle()
 	elif not InputDevice.using_pad() and view != null:
 		facing = mouse_angle(hero, world_mouse())
-	return Vector2(MoveState.tile_of(hero.move.position_at(session.render_time()) + Vector2.from_angle(facing)))
+	return Vector2(MoveState.tile_of(hero.move.position_at(session.render_time()) + Vector2.from_angle(facing) * distance))
 
 
 ## Uses a kit ability: aimed where the hero aims (the cursor, or the controller's
@@ -1012,7 +1021,7 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 			and ability.hitbox.shape in [HitboxDef.Shape.NONE, HitboxDef.Shape.SELF_CIRCLE]):
 		intent.target = hero.id
 	elif e.get("in_front", false):
-		intent.aim = _in_front_tile(hero)
+		intent.aim = _in_front_tile(hero, _front_distance(e))
 	else:
 		intent.aim = point_for(ability)
 		var picked := _target_for(hero, ability)
@@ -1037,6 +1046,79 @@ func switch_mode() -> bool:
 	_pressed.clear()
 	_combo = {}
 	return true
+
+
+# --- The stance button (R / R1, 2026-11-28) ----------------------------------------
+# A tap switches stance (the element's modes); held STANCE_HOLD_SECONDS it uses the
+# current stance's ultimate, whose timing bar Space / R2 then plays.
+
+## Seconds the stance button must be held for the ultimate.
+const STANCE_HOLD_SECONDS := 2.0
+## The stance button held since (render time), or -1.
+var _stance_down := -1.0
+
+
+func press_stance_button() -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null or ElementKits.modes(hero.element).is_empty():
+		client.error("You have no element stances")
+		return
+	_stance_down = session.render_time()
+
+
+func release_stance_button() -> void:
+	if _stance_down < 0.0:
+		return
+	_stance_down = -1.0
+	switch_mode()
+
+
+## The ultimate goes off once the stance button has been held long enough.
+func _update_stance_button() -> void:
+	if _stance_down < 0.0 or session.render_time() - _stance_down < STANCE_HOLD_SECONDS:
+		return
+	_stance_down = -1.0
+	var ult := ElementKits.ultimate(session.local_hero(), client.kit_mode)
+	if ult == null:
+		client.error("This stance has no ultimate yet")
+	else:
+		kit_fire(ult, ElementKits.ultimate_entry(session.local_hero(), client.kit_mode))
+
+
+## How far the stance button's hold toward the ultimate has come (0..1), or -1.
+func stance_progress() -> float:
+	if _stance_down < 0.0:
+		return -1.0
+	return clampf((session.render_time() - _stance_down) / STANCE_HOLD_SECONDS, 0.0, 1.0)
+
+
+## Square with a controller: out of combat, next to someone to talk to (or a drop
+## to pick up), it talks instead of attacking. True if it did.
+func _square_talks(hero: Hero) -> bool:
+	if hero == null or not hero.alive or hero.in_combat(session.now()):
+		return false
+	if not nearest_drop().is_empty():
+		return pick_up_nearest()
+	if interaction(session).is_empty():
+		return false
+	talk_to_nearest()
+	return true
+
+
+## Letting go of a held channel's button ends it (Fire Stream, Airflow, the drain).
+func _end_channel(ability: AbilityDef) -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	var c = hero.casting.get("ability")
+	if c is AbilityDef and (c as AbilityDef).id == ability.id:
+		session.send_intent({"type": "cancel_cast"})
+
+
+## How far in front an in_front ability lands (its kit entry's number; true = 1).
+static func _front_distance(e: Dictionary) -> int:
+	var v = e.get("in_front", false)
+	return int(v) if (v is int or v is float) and float(v) >= 1.0 else 1
 
 
 ## The current mode's name ("Ice"), or "".

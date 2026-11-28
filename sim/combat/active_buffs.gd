@@ -131,6 +131,44 @@ func _active_defs(now: float) -> Array:
 	return out
 
 
+## True if a buff makes the owner immune to damage.
+func is_immune(now: float) -> bool:
+	return _active_defs(now).any(func(d): return d.immune)
+
+
+## True if a buff lets the owner glide over water and holes.
+func hovers(now: float) -> bool:
+	return _active_defs(now).any(func(d): return d.hover)
+
+
+## Damage taken ends the buffs that end on damage. Returns their ids.
+func break_on_damage() -> Array[StringName]:
+	var gone: Array[StringName] = []
+	for id in _active.keys():
+		if _active[id].def.ends_on_damage:
+			gone.append(id)
+			_active.erase(id)
+	return gone
+
+
+## The buff a toggle ability turns on (its first caster buff), if it is on.
+func toggled(ability: AbilityDef, now: float) -> BuffDef:
+	for e in ability.effects:
+		if e != null and e.kind == AbilityEffect.Kind.BUFF and e.buff != null and has(e.buff.id, now):
+			return e.buff
+	return null
+
+
+## Active buffs with periodic jobs (auras, point gains): [{"def", "entry"}].
+func periodic(now: float) -> Array:
+	var out: Array = []
+	for id in _active:
+		var d: BuffDef = _active[id].def
+		if has(id, now) and (d.aura_ability != null or d.point_every_seconds > 0.0):
+			out.append({"def": d, "entry": _active[id]})
+	return out
+
+
 ## Product of active step-cooldown multipliers (slows, haste).
 func step_multiplier(now: float) -> float:
 	var m := 1.0

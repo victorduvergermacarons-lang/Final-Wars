@@ -98,6 +98,8 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 				# A locked-on throw (Hurled Sunstone) reaches its target wherever it went.
 				if target == caster or ability.locks_on or ctx.release_locked or Hitbox.gap(caster, target) <= reach + 0.05:
 					AbilityResolver.apply_effects(ctx, caster, ability, target, events)
+					if ability.chain_count > 0:
+						_chain(ctx, caster, ability, target, events)
 				else:
 					events.append({"type": "whiff", "source": caster.id, "ability": ability.id, "tile": target.tile()})
 			AbilityResolver.apply_area_effects(ctx, caster, ability,
@@ -171,6 +173,31 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 		HitboxDef.Shape.TILES:
 			pass # handled as a GROUND ability on the tile grid (CastResolver)
 	ctx.continuous = false
+
+
+## A chained hit (Lightning Bolt): from `first`, jumps to the nearest affected unit
+## not yet hit within chain_range, up to chain_count times (a "chain" event per jump).
+static func _chain(ctx: CombatContext, caster: Actor, ability: AbilityDef, first: Actor,
+		events: Array[Dictionary]) -> void:
+	var hit := {first.id: true}
+	var from := first
+	for i in ability.chain_count:
+		var best: Actor = null
+		var best_d := INF
+		for a in _candidates(ctx, caster, ability):
+			if hit.has(a.id) or a == caster:
+				continue
+			var d := a.move.pos.distance_to(from.move.pos)
+			if d <= ability.chain_range and d < best_d \
+					and Hitbox.has_los(ctx.grid, from.move.pos, a.move.pos, ctx.rules.los_height_tolerance):
+				best = a
+				best_d = d
+		if best == null:
+			return
+		events.append({"type": "chain", "source": caster.id, "from": from.id, "target": best.id, "ability": ability.id})
+		AbilityResolver.apply_effects(ctx, caster, ability, best, events)
+		hit[best.id] = true
+		from = best
 
 
 ## Every unit the cone or rectangle touches (that the caster can see); a

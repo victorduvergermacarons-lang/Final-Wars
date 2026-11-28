@@ -381,6 +381,7 @@ func step() -> Array[Dictionary]:
 	_update_pending_hits()
 	_update_terrain_and_zones()
 	_tick_heals_over_time()
+	_tick_periodic_buffs()
 	_update_combat_state()
 	drops.expire(now)
 	_update_rolls()
@@ -510,7 +511,7 @@ func _walk_wish(hero: Hero, dt: float) -> Vector2:
 	if d.length() <= reach or now > hero.walk_deadline:
 		if d.length() <= reach and Mover.speed_of(hero, rules, now) > 0.0:
 			m.pos = hero.walk_target
-			Mover.resolve_terrain(hero, grid)
+			Mover.resolve_terrain(hero, grid, false, now)
 		m.vel = Vector2.ZERO
 		hero.walk_target = null
 		return Vector2.ZERO
@@ -579,7 +580,7 @@ func _separate_units() -> void:
 			Mover.separate_pair(h, other, h.move.gliding or (h is Enemy and not h.casting.is_empty()), fixed)
 	for h in list:
 		if not h.move.gliding:
-			Mover.resolve_terrain(h, grid, h is Enemy and (h as Enemy).airborne(now))
+			Mover.resolve_terrain(h, grid, h is Enemy and (h as Enemy).airborne(now), now)
 
 
 # --- Dungeons: party wipes ---------------------------------------------------------
@@ -846,14 +847,15 @@ func cast(caster: Actor, ability: AbilityDef, target: Actor, aim: Variant = null
 func _cast_targeted(caster: Actor, ability: AbilityDef, target: Actor, aim: Variant) -> AbilityResolver.Result:
 	var timed := ability.cast_seconds > 0.0 or ability.windup_seconds > 0.0 or ability.channel_seconds > 0.0 \
 			or _has_timing_bar(caster, ability)
-	if timed and not (rules.action_combat and caster is Hero):
+	# Instant hero combat keeps only ultimates' bars and held channels.
+	if timed and not (rules.action_combat and caster is Hero and not ability.ultimate and not ability.held):
 		return _start_timed_cast(caster, ability, target, aim)
 	return _finish_cast(caster, ability, target, aim, CastResolver.Pay.INSTANT)
 
 
 ## Only heroes play timing bars (enemies cast those abilities straight away).
 func _has_timing_bar(caster: Actor, ability: AbilityDef) -> bool:
-	return caster is Hero and ability.timing_bar != null and rules.timing_bars_enabled and not rules.action_combat
+	return caster is Hero and ability.timing_bar != null and rules.timing_bars_enabled 			and (not rules.action_combat or ability.ultimate)
 
 
 ## Starts a cast time, wind-up, channel or timing bar (see AbilityDef). Cast times
@@ -952,6 +954,9 @@ func _update_casts() -> void:
 			"channel":
 				while not a.casting.is_empty() and now + 0.0001 >= c.next_tick and c.next_tick <= c.end + 0.0001:
 					c.next_tick += ability.channel_tick_seconds
+					if ability.held and ability.uses_hitbox() and ability.hitbox.is_aimed():
+						# A held stream (Fire Stream, Airflow) follows where its caster aims.
+						c.aim = a.move.pos + Vector2.from_angle(a.aim_angle) * maxf(ability.hitbox.reach, 1.0)
 					_finish_cast(a, ability, target, c.aim, CastResolver.Pay.FREE, c.bonus)
 				if not a.casting.is_empty() and now + 0.0001 >= c.end:
 					a.casting = {}
@@ -1852,6 +1857,13 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 	var ability := hero.find_ability(ability_id)
 	if ability == null:
 		return "unknown_ability"
+	# A toggle (Jet Propulsion, Air Scooter) already on turns off, free.
+	if ability.toggle:
+		var on := hero.buffs.toggled(ability, now)
+		if on != null:
+			hero.buffs.remove(on.id)
+			emit({"type": "buff_end", "target": hero.id, "buff": on.id})
+			return ""
 	# A held ability let go before full size goes off at the size it had grown to.
 	if size < 1.0:
 		ability = ability.sized(size)
@@ -2222,6 +2234,51 @@ func _on_death(actor: Actor) -> void:
 
 
 ## Heal-over-time and damage-over-time ticks.
+## Buffs with periodic jobs (2026-11-22): auras (the Tornado pulls and hurts
+## enemies around its bearer) and element point gains (Air Scooter). Also: a hero
+## whose hover ended over water or a hole is set on the nearest ground.
+func _tick_periodic_buffs() -> void:
+	for id in _sorted(ctx.actors):
+		var a: Actor = ctx.actors[id]
+		if not a.alive:
+			continue
+		for p in a.buffs.periodic(now):
+			var d: BuffDef = p.def
+			var entry: Dictionary = p.entry
+			if d.aura_ability != null:
+				if now + 0.0001 >= float(entry.get("next_aura", 0.0)):
+					entry.next_aura = now + d.aura_tick_seconds
+					var events: Array[Dictionary] = []
+					HitboxResolver.resolve(ctx, a, d.aura_ability, a, a.move.pos, {"events": events})
+					_emit_resolved(events)
+			if d.point_every_seconds > 0.0 and a is Hero:
+				if not entry.has("next_point"):
+					entry.next_point = now + d.point_every_seconds
+				elif now + 0.0001 >= float(entry.next_point):
+					entry.next_point = now + d.point_every_seconds
+					var h := a as Hero
+					h.element_points = mini(h.element_points + 1, rules.element_points_max)
+		if a is Hero and not a.buffs.hovers(now) and not a.move.falling() and not a.move.gliding:
+			var t := a.tile()
+			if not grid.has_tile(t) or (grid.hoverable(t) and not grid.is_walkable(t)):
+				var land := _nearest_ground(t)
+				if land != t:
+					a.move.place(land)
+
+
+## The nearest walkable tile to `t` (within 6), else `t`.
+func _nearest_ground(t: Vector2i) -> Vector2i:
+	for r in range(1, 7):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue
+				var q := t + Vector2i(dx, dy)
+				if grid.has_tile(q) and grid.is_walkable(q):
+					return q
+	return t
+
+
 func _tick_heals_over_time() -> void:
 	for id in _sorted(ctx.actors):
 		var a: Actor = ctx.actors[id]

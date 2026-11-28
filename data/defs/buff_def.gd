@@ -59,3 +59,19 @@ extends Resource
 @export var counter_ability: AbilityDef
 ## Negate / counter only melee hits.
 @export var melee_only: bool = true
+## No damage reaches the bearer (counters such as reflect_fraction still answer the
+## hit, from the damage it would have taken): Unbreakable Defense.
+@export var immune: bool = false
+
+@export_group("Stance moves (2026-11-22)")
+## The bearer glides over water and holes in the map (Jet Propulsion, Air
+## Scooter), keeping its height over them.
+@export var hover: bool = false
+## Ends as soon as the bearer takes damage (Air Scooter).
+@export var ends_on_damage: bool = false
+## The bearer gains an element point (Air's wind charges) every this many seconds; 0 = none.
+@export var point_every_seconds: float = 0.0
+## The bearer uses this ability for free every aura_tick_seconds while the buff lasts,
+## centred on itself (Tornado: pulls and hurts enemies around it).
+@export var aura_ability: AbilityDef
+@export var aura_tick_seconds: float = 0.5

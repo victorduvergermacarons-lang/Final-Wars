@@ -32,22 +32,27 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 		return {}
 	var raw: Dictionary = {}
 	var weapon := false
-	if slot == 0:
+	var buttons := _mode(hero, mode)
+	if slot == 0 and not buttons.has("X"):
 		var tree := weapon_tree(hero)
 		raw = data().weapons.get(tree, {})
 		weapon = not raw.is_empty()
 	else:
-		var kit: Dictionary = data().elements.get(String(hero.element), {})
-		var names: Array = kit.get("modes", [])
-		if names.is_empty():
+		if buttons.is_empty():
 			return {}
-		raw = kit.get(names[clampi(mode, 0, names.size() - 1)], {}).get(BUTTONS[slot], {})
+		raw = buttons.get(BUTTONS[slot], {})
+	# A button can change while a buff is on (Suffocate turns Square into the drain).
+	var ids := hero.buffs.ids()
+	for buff_id in raw.get("while_buff", {}):
+		if ids.has(StringName(buff_id)):
+			raw = raw.while_buff[buff_id]
+			break
 	if raw.is_empty():
 		return {}
-	var out := {"weapon": weapon, "in_front": bool(raw.get("in_front", false))}
+	var out := {"weapon": weapon, "in_front": raw.get("in_front", false)}
 	if raw.has("min"):
 		out.min = float(raw.min)
-	for key in ["tap", "hold", "charge", "grow"]:
+	for key in ["tap", "hold", "charge", "grow", "held"]:
 		var a: AbilityDef = ContentDB.abilities.get(StringName(raw.get(key, "")))
 		if a != null:
 			out[key] = a
@@ -59,6 +64,29 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 	if not combo.is_empty():
 		out.combo = combo
 	return out
+
+
+## The buttons of `hero`'s element in `mode` ({} without a kit).
+static func _mode(hero: Hero, mode: int) -> Dictionary:
+	var kit: Dictionary = data().elements.get(String(hero.element), {})
+	var names: Array = kit.get("modes", [])
+	if names.is_empty():
+		return {}
+	return kit.get(names[clampi(mode, 0, names.size() - 1)], {})
+
+
+## The ultimate of `hero`'s stance `mode` (held R / R1), or null.
+static func ultimate(hero: Hero, mode: int) -> AbilityDef:
+	if hero == null:
+		return null
+	return ContentDB.abilities.get(StringName(_mode(hero, mode).get("ultimate", "")))
+
+
+## How the ultimate of stance `mode` is aimed: {"in_front": n} (Seismic Blast: the
+## tiles that many ahead), else {}.
+static func ultimate_entry(hero: Hero, mode: int) -> Dictionary:
+	var n = _mode(hero, mode).get("ultimate_in_front") if hero != null else null
+	return {"in_front": n} if n != null else {}
 
 
 ## Seconds a button must be held for its "hold" ability.
@@ -92,8 +120,17 @@ static func all_ability_ids(element: StringName) -> Array[StringName]:
 	var out: Array[StringName] = []
 	var kit: Dictionary = data().elements.get(String(element), {})
 	for mode in kit.get("modes", []):
-		for b in kit.get(mode, {}).values():
-			for key in ["tap", "hold", "charge", "grow"]:
+		var buttons: Dictionary = kit.get(mode, {})
+		if buttons.has("ultimate") and not out.has(StringName(buttons.ultimate)):
+			out.append(StringName(buttons.ultimate))
+		var entries: Array = []
+		for k in buttons:
+			if buttons[k] is Dictionary:
+				entries.append(buttons[k])
+				for alt in buttons[k].get("while_buff", {}).values():
+					entries.append(alt)
+		for b in entries:
+			for key in ["tap", "hold", "charge", "grow", "held"]:
 				if b.has(key) and not out.has(StringName(b[key])):
 					out.append(StringName(b[key]))
 			for id in b.get("combo", []):

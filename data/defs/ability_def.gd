@@ -147,6 +147,19 @@ var sheet_hitbox: HitboxDef
 ## The caster steps this far (tiles) toward the aim as it goes off (Fire Punch,
 ## Fire Kick), stopping at walls and units; it hits from where it started.
 @export var lunge_tiles: float = 0.0
+## A stance's ultimate (2026-11-22): it keeps its timing bar while combat is
+## instant (CombatRules.action_combat), played with Space / R2.
+@export var ultimate: bool = false
+## A channel that lasts while its button is held (Fire Stream, Airflow, the
+## Suffocate drain): kept while combat is instant; letting go ends it (cancel_cast).
+@export var held: bool = false
+## Casting it again while its buff is on the caster turns the buff off, free
+## (Jet Propulsion, Air Scooter).
+@export var toggle: bool = false
+## A targeted hit then jumps to the nearest enemy not yet hit within chain_range
+## tiles, up to chain_count more times (Lightning Bolt).
+@export var chain_count: int = 0
+@export var chain_range: float = 4.0
 
 
 ## Extra levels for holding its button seconds (0 if it isn't charged).
@@ -173,7 +186,10 @@ func sized(fraction: float) -> AbilityDef:
 	var a: AbilityDef = duplicate(false)
 	var hb: HitboxDef = hitbox.duplicate()
 	match hb.shape:
-		HitboxDef.Shape.CONE, HitboxDef.Shape.RECT, HitboxDef.Shape.PROJECTILE, HitboxDef.Shape.DASH:
+		HitboxDef.Shape.CONE:
+			hb.reach *= f
+			hb.angle = maxf(hb.angle * f, 20.0) # it widens as it grows
+		HitboxDef.Shape.RECT, HitboxDef.Shape.PROJECTILE, HitboxDef.Shape.DASH:
 			hb.reach *= f
 		HitboxDef.Shape.CIRCLE, HitboxDef.Shape.SELF_CIRCLE, HitboxDef.Shape.LEAP:
 			hb.radius *= f

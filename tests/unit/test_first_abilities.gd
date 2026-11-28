@@ -6,7 +6,10 @@ const ContentDBScript := preload("res://autoload/content_db.gd")
 const FIRST := ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09",
 		"W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09",
 		"A01", "A02", "A03", "A05", "E01", "E02", "E03", "E04", "E05",
-		"S01", "S04", "B01", "B02", "H01", "H02", "E21", "W24", "W25"]
+		"S01", "S04", "B01", "B02", "H01", "H02", "E21", "W24", "W25",
+		# 2026-11-28: the second stances and the ultimates
+		"F11", "F12", "F17", "F18", "W13", "W23", "E06", "E10", "E11", "E20", "E22",
+		"A09", "A10", "A12", "A13", "A22", "A23", "A24"]
 
 var db
 var world: WorldSim
@@ -65,7 +68,7 @@ func test_the_first_abilities_are_implemented_and_the_rest_are_not() -> void:
 	for id in FIRST:
 		assert_true(_a(id).implemented, id)
 	var others: Array = db.tree.ids().filter(func(id): return not String(id) in FIRST)
-	assert_eq(others.size(), 148 - FIRST.size())
+	assert_eq(others.size(), 152 - FIRST.size())
 	for id in others:
 		assert_false(db.abilities[StringName(id)].implemented, String(id))
 
@@ -111,31 +114,23 @@ func test_fire_kick_burns_over_time() -> void:
 	assert_gt(_lost(foe), up_front, "the burn ticks")
 
 
-func test_kindle_boosts_the_next_three_fire_abilities() -> void:
-	world.cast(hero, _a("F01"), foe)
-	var plain := _lost(foe)
-	world.cast(hero, _a("F04"), hero)
-	assert_true(hero.buffs.has(&"kindled", world.now), "Kindle doesn't use its own charge")
-	for i in 3:
-		world.advance(2.1)
-		var before := _lost(foe)
-		world.cast(hero, _a("F01"), foe)
-		assert_gt(_lost(foe) - before, plain, "boosted hit %d" % (i + 1))
-	assert_false(hero.buffs.has(&"kindled", world.now), "three charges used")
-
-
-func test_sun_warriors_breath_restores_mana_over_10s() -> void:
+## Since 2026-11-28 Sun Warrior's Breath is the Blaze stance's Fire Breath: no
+## cost, no cooldown, the next attack deals +50%.
+func test_fire_breath_boosts_the_next_attack_only() -> void:
 	assert_eq(_a("F04").display_name, "Sun Warrior's Breath")
 	assert_eq(ContentDB_items_name("sun_warriors_breath_scroll"), "Sun Warrior's Breath Scroll")
-	world.rules.in_combat_mana_regen_percent = 0.0
-	world.rules.out_of_combat_mana_regen_percent = 0.0
-	hero.mana = 100.0
+	world.cast(hero, _a("F01"), foe)
+	var plain := _lost(foe)
+	var mana := hero.mana
 	world.cast(hero, _a("F04"), hero)
-	var after_cost := hero.mana
-	world.advance(10.5)
-	assert_almost_eq(hero.mana - after_cost, 50.0, 1.5, "10% of 500 max Mana")
-	world.advance(5.0)
-	assert_almost_eq(hero.mana - after_cost, 50.0, 1.5, "and no more after 10 s")
+	assert_eq(hero.mana, mana, "no mana")
+	assert_true(hero.buffs.has(&"fire_breath", world.now), "the breath doesn't use its own charge")
+	assert_true(hero.cooldowns.can_use(_a("F04"), world.now + 0.3), "no cooldown")
+	world.advance(2.1)
+	var before := _lost(foe)
+	world.cast(hero, _a("F01"), foe)
+	assert_almost_eq(_lost(foe) - before, plain * 1.5, 2.0, "+50% on the next hit")
+	assert_false(hero.buffs.has(&"fire_breath", world.now), "used up")
 
 
 func ContentDB_items_name(id: String) -> String:
@@ -323,7 +318,11 @@ func test_each_ability_has_the_planned_hitbox() -> void:
 		"W07": H.PROJECTILE, "W08": H.TARGETED, "W09": H.TILES, "A01": H.CONE, "A02": H.PROJECTILE,
 		"A03": H.DASH, "A05": H.PROJECTILE, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
 		"E05": H.TILES, "S01": H.CONE, "S04": H.DASH, "B01": H.PROJECTILE, "B02": H.PROJECTILE,
-		"H01": H.CONE, "H02": H.SELF_CIRCLE, "E21": H.CONE, "W24": H.DASH, "W25": H.SELF_CIRCLE}
+		"H01": H.CONE, "H02": H.SELF_CIRCLE, "E21": H.CONE, "W24": H.DASH, "W25": H.SELF_CIRCLE,
+		"F11": H.NONE, "F12": H.RECT, "F17": H.TARGETED, "F18": H.SELF_CIRCLE, "W13": H.SELF_CIRCLE,
+		"W23": H.SELF_CIRCLE, "E06": H.CIRCLE, "E10": H.NONE, "E11": H.CONE, "E20": H.TILES, "E22": H.LEAP,
+		"A09": H.NONE, "A10": H.NONE, "A12": H.NONE, "A13": H.SELF_CIRCLE, "A22": H.CONE, "A23": H.RECT,
+		"A24": H.TARGETED}
 	assert_eq(want.size(), FIRST.size())
 	for id in FIRST:
 		var hb: HitboxDef = _a(id).hitbox
