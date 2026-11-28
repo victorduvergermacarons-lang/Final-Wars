@@ -3244,6 +3244,98 @@
      "negative": "ground tile, isometric tile, floor, platform, base, pedestal, plinth, slab, dirt, grass, wall, pillar, column, scenery, landscape, cave, room, background, person, character, human, figure, dark outline"
     }
    ]
+  },
+  {
+   "id": "TS-01",
+   "asset": "Vael ground tiles (edits of the iso_basic tileset)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Change the ground material of all four tiles into cold steppe grass: short, wind-flattened grass in muted gold-green with pale straw-coloured dry tufts, a little less saturated than the original green, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "TS-REF",
+     "base_file": "reference/tiles/vael_steppe_ref.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change the ground material of all four tiles into frost-covered steppe grass: the same short grass with pale blue-white frost on the blade tips and a few small patches of thin snow, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "TS-REF",
+     "base_file": "reference/tiles/vael_frost_ref.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change the ground material of all four tiles into packed snow: smooth white snow with pale blue shadows, faint wind ripples and a few tiny ice glints, four slightly different variants; the side faces show compacted snow over frozen dark earth. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "TS-REF",
+     "base_file": "reference/tiles/vael_snow_ref.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change the ground material of all four tiles into pale grey gravel desert: cold grey-beige gravel with small scattered pebbles and a few dry cracks, four slightly different variants. Keep exactly the same tile layout: four separate isometric blocks, one in each quarter of the picture, each with the same 32x16 diamond top, the same 8 px side faces, the same size, position, light from the top-left and the same soft pixel shading as now. No dark outline: edges come from a darker tone of each block's own colour. Nothing else on the tiles: no plants, rocks, people or props.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "TS-REF",
+     "base_file": "reference/tiles/vael_gravel_ref.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "AN-01",
+   "asset": "Vael animals missing from the art branch",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "a thunder yak from the cold steppe of the world of Veyra: a huge shaggy yak twice a person's height, long dark brown-grey wool hanging to its hooves, pale curved horns, a felt saddle blanket with a rolled felt tent tied on its back, breath steaming. About 44 px tall on a 64x64 canvas. Single creature sprite, facing south-east (front three-quarter isometric view), full body, standing on the ground, idle pose. Pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style. For scale: a standing person in this game is 32 px tall and 16 px wide.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "a ghost leopard from the frozen mountains of the world of Veyra: a snow leopard with thick smoky-white fur, faint grey rosettes, a very long thick tail, pale ice-blue eyes, a thin wisp of blizzard mist trailing from its fur. About 20 px tall and 36 px long on a 48x48 canvas. Single creature sprite, facing south-east (front three-quarter isometric view), full body, standing on the ground, idle pose. Pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style. For scale: a standing person in this game is 32 px tall and 16 px wide.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "a saiga antelope from the cold steppe of the world of Veyra: a small sandy-tan antelope with a large drooping bulbous nose, short pale amber ringed horns, thin legs, white belly, thick winter coat. About 20 px tall on a 48x48 canvas. Single creature sprite, facing south-east (front three-quarter isometric view), full body, standing on the ground, idle pose. Pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style. For scale: a standing person in this game is 32 px tall and 16 px wide.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
