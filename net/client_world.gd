@@ -134,7 +134,7 @@ func predict_tick(t: float) -> void:
 func _step_local(hero: Hero, wish: Vector2, face: float, t: float) -> void:
 	if not hero.alive or hero.move.gliding:
 		return
-	Mover.step(hero, wish, rules.tick_seconds, grid, rules, t)
+	Mover.step(hero, wish, rules.tick_seconds, grid, rules, t, hero.buffs.is_flying(t))
 	for a in _actors.values():
 		if a != hero and a.alive:
 			Mover.separate_pair(hero, a, false, true)

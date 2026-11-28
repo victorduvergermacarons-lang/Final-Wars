@@ -1,5 +1,6 @@
 class_name Mover
 extends RefCounted
+
 ## Free movement for one unit over one tick: acceleration toward the wished
 ## direction, sliding collision against the terrain, height rules, and falls under
 ## gravity. Pure: the host (WorldSim) and a client predicting its own hero run the
@@ -17,6 +18,10 @@ extends RefCounted
 ## Speed (tiles/s) the actor may move at now: its base (heroes: walk_speed,
 ## enemies: their own), the combat factor, Speed (each point = 1% faster, up to 3×),
 ## slows and Haste (the buffs' step multiplier), nothing while rooted or stunned.
+## How far above the ground it took off from a flying hero (Jet Propulsion) can still
+## fly over: rocks, props, water, low walls; not a house wall (user, 2026-11-28).
+const HERO_FLY_RISE := 2
+
 static func speed_of(actor: Actor, rules: CombatRules, now: float) -> float:
 	if actor.buffs.is_rooted(now) or actor.buffs.is_stunned(now):
 		return 0.0
@@ -157,9 +162,13 @@ static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flyin
 
 ## Whether the tile `t` stops a unit standing at height `from_h` with `jump`.
 static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying: bool, fly_rise := 1,
-		glide := false) -> bool:
+		glide := false, over_props := false) -> bool:
 	if not grid.has_tile(t): # off the map, or a hole in its shape (a glider crosses holes)
 		return not (glide and grid.in_bounds(t))
+	if flying and over_props:
+		# A hero's flight (Jet Propulsion): over rocks, props and water alike, but not over
+		# anything more than HERO_FLY_RISE levels above (a house wall).
+		return grid.height_at(t) - from_h > HERO_FLY_RISE
 	if flying:
 		return grid.blocks_sight(t) or (not grid.is_walkable(t) and grid.height_at(t) - from_h > fly_rise)
 	if not grid.is_walkable(t):
@@ -171,6 +180,7 @@ static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying:
 ## velocity into the wall (so it slides along it).
 static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glide := false) -> void:
 	var m := actor.move
+	var over_props := flying and actor is Hero
 	var r := m.radius
 	var jump := StatCalc.jump_levels(actor.stats)
 	var from_h := m.ground_h + int(ceilf(m.z)) if m.falling() else m.ground_h
@@ -180,7 +190,7 @@ static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glid
 		for dy in range(-reach, reach + 1):
 			for dx in range(-reach, reach + 1):
 				var t := c + Vector2i(dx, dy)
-				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, glide):
+				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, glide, over_props):
 					continue
 				var lo := Vector2(t) - Vector2(0.5, 0.5)
 				var hi := Vector2(t) + Vector2(0.5, 0.5)
