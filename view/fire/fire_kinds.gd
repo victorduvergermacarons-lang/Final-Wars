@@ -217,13 +217,17 @@ static func step(e: FireEffect, sim: FireSim) -> void:
 			var L := maxf(4.0, float(p.wspin) * 60.0)
 			if ct < L:
 				var k := float(ct) / (L - 1.0)
-				var th := e.aim + PI * 0.5 + k * float(p.wrev) * TAU
-				var cx := HX + cos(th) * float(p.wrad)
-				var cy := HY + sin(th) * float(p.wrad)
-				var tn := Vector2(-sin(th), cos(th))
-				var on := Vector2(cos(th), sin(th))
-				var d := (tn * float(p.wtan) + on * (1.0 - float(p.wtan))).normalized()
-				sim.emit(s, cx, cy, d.x, d.y, float(p.frad), float(p.temp), float(p.launch), 0.0, float(p.kz0) - ZC, 0.0, 0.0, 0.0)
+				# `wn` sources evenly round the circle, so the whole ring burns at once
+				# (360 degrees, 2026-11-28; the bench swept one).
+				var n := maxi(int(p.get("wn", 1)), 1)
+				for j in n:
+					var th := e.aim + PI * 0.5 + k * float(p.wrev) * TAU + TAU * float(j) / float(n)
+					var cx := HX + cos(th) * float(p.wrad)
+					var cy := HY + sin(th) * float(p.wrad)
+					var tn := Vector2(-sin(th), cos(th))
+					var on := Vector2(cos(th), sin(th))
+					var d := (tn * float(p.wtan) + on * (1.0 - float(p.wtan))).normalized()
+					sim.emit(s, cx, cy, d.x, d.y, float(p.frad), float(p.temp), float(p.launch), 0.0, float(p.kz0) - ZC, 0.0, 0.0, 0.0)
 		"inferno":
 			_inferno(e, sim, p)
 		"breathfire":
