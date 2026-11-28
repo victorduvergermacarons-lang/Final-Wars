@@ -8886,6 +8886,16 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "AN-01-6": {
+      "date": "2026-11-28",
+      "files": [
+        "art/AN-01/AN-01-6_2026-11-28_1.png",
+        "art/AN-01/AN-01-6_2026-11-28_2.png"
+      ],
+      "usage": {
+        "seconds": 20.60419464111328
+      }
     }
   },
   "failures": {},
@@ -9932,6 +9942,14 @@
       "made": [
         "AN-01-4",
         "AN-01-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-28",
+      "made": [
+        "AN-01-6"
       ],
       "failed": [],
       "stopped": ""

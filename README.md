@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-244 of 244 stills done. Newest first. These are drafts: copy the
+245 of 245 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -208,6 +208,12 @@ keepers into the game's `assets/` folder by hand.
 ![AN-01-5](art/AN-01/AN-01-5_2026-11-28.png)
 
 <sub>a thunder yak: huge yak, very long shaggy dark brown-grey wool hanging like a skirt to the ground and hiding its legs, a high shoulder hump, pale upturned horns, a rolled white felt tent tied on its back, breath steaming. About 40 px tall on a 64x64 canvas. Single creature sprite, facing south-east </sub>
+
+### AN-01-6 · Vael animals missing from the art branch (2026-11-28)
+
+![AN-01-6](art/AN-01/AN-01-6_2026-11-28_1.png) ![AN-01-6](art/AN-01/AN-01-6_2026-11-28_2.png)
+
+<sub>Made from approved/AN-REF.png: Turn this deer into a saiga antelope: remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous trunk that droops over the mouth; slightly stockier body, thick pale sandy winter coat. Same pose, size, view and pixel sty</sub>
 
 ### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 
