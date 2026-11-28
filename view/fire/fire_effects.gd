@@ -84,6 +84,10 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 	if dir.length() < 0.01:
 		dir = Vector2.RIGHT
 	e.origin = FireEffect.place_origin(pos, dir)
+	if look.kind == "combust":
+		# Its explosion is at the target, up to 12 tiles off (its beam is drawn in code):
+		# the window is centred there, or a far explosion fell outside it (2026-11-28).
+		e.origin = Vector2i(roundi(at.x - 3.5), roundi(at.y - 3.5))
 	e.mastery = mastery
 	e.place_dir = dir.normalized()
 	e.base_h = h

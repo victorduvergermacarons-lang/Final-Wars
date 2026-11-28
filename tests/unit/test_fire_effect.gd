@@ -52,3 +52,13 @@ func test_a_fire_drop_falls_lands_and_licks_the_floor() -> void:
 		e.step_parts(sim)
 	assert_eq(e.parts.size(), 0, "the ember ran out")
 	sim.free()
+
+
+func test_combustion_blast_window_holds_a_far_target() -> void:
+	# Its explosion is at the target, up to 12 tiles away: it must fall in the window.
+	var fe := FireEffects.new()
+	fe.sim = FireSim.new()
+	add_child_autofree(fe.sim)
+	var e := fe.start(FireEffects.look_of(&"F18"), 1, Vector2(5, 5), 0.0, Vector2(16, 13), 0.0)
+	assert_not_null(e)
+	assert_true(Rect2(8, 8, 112, 112).has_point(e.tg), "the target well inside the window: %s" % e.tg)
