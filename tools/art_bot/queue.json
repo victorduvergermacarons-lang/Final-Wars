@@ -3297,6 +3297,30 @@
      "base_file": "reference/tiles/vael_gravel_ref.png",
      "rotate": false,
      "animations": []
+    },
+    {
+     "subject": "Add hoarfrost to all four tiles: keep the same gold-green steppe grass texture and colours, only the grass tips turn white with frost and a few tiny white specks; it must still read clearly as grass, not ice or water. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outline. No plants, rocks or props.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "TS-REF",
+     "base_file": "reference/tiles/vael_frost_ref2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change the ground of all four tiles into flat cold gravel: grey-beige gravel with evenly scattered tiny pebbles, a perfectly flat top with nothing sticking up, four variants; the side faces show packed grey earth. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outline. No plants, rocks or props.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "TS-REF",
+     "base_file": "reference/tiles/vael_gravel_ref2.png",
+     "rotate": false,
+     "animations": []
     }
    ]
   },
