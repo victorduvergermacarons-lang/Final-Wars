@@ -34,7 +34,7 @@ tier = 2
 script = ExtResource("1_achvs")
 kind = 17
 applies = 2
-duration_seconds = 3.0
+duration_seconds = 6.0
 zone_ability = SubResource("Resource_ttld7")
 
 [resource]

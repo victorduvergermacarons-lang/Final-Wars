@@ -34,6 +34,8 @@ const AIM_COLOR := Color(0.2, 0.6, 1.0, 0.6)
 const AIM_BAD_COLOR := Color(1.0, 0.25, 0.2, 0.55)
 const TELEGRAPH_COLOR := Color(1.0, 0.15, 0.1)
 const ZONE_COLOR := Color(1.0, 0.55, 0.1, 0.4)
+## The outline of a Fire ground ability being aimed (where it will burn).
+const FIRE_OUTLINE_COLOR := Color(1.0, 0.62, 0.18, 0.95)
 
 var session # LocalSession or a networked session with the same API
 var client: ClientState
@@ -1378,6 +1380,8 @@ func _draw_outlines(grid: GridModel) -> void:
 			var left := clampf(float(h.at) - now, 0.0, 1.5)
 			var a := 0.45 - 0.2 * left / 1.5 + 0.08 * sin(_pulse_ms() / 80.0)
 			_draw_ground_poly(grid, poly, Color(TELEGRAPH_COLOR, a))
+	if _fire_aim():
+		_draw_tiles_outline(grid, client.aim.tiles, FIRE_OUTLINE_COLOR if client.aim.valid else AIM_BAD_COLOR)
 	if client != null and not client.aim.is_empty():
 		var poly: PackedVector2Array = client.aim.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
@@ -1631,6 +1635,8 @@ func _tile_marks() -> Dictionary:
 	var marks := {}
 	var now: float = session.now()
 	for z in session.ground_zones():
+		if _fire_drawn(StringName(z.get("ability", ""))):
+			continue # the fire physics draws it: no orange tiles over the flames (2026-11-28)
 		for t in z.tiles:
 			_mark(marks, t, ZONE_COLOR)
 	# Large bodies (Sunscale Drake) show the tiles they cover: their hitbox.
@@ -1643,11 +1649,45 @@ func _tile_marks() -> Dictionary:
 		var c := Color(TELEGRAPH_COLOR, 0.65 - 0.3 * left / 1.5 + 0.1 * sin(_pulse_ms() / 80.0))
 		for t in h.tiles:
 			_mark(marks, t, c)
-	if client != null and not client.aim.is_empty():
+	if client != null and not client.aim.is_empty() and not _fire_aim():
 		var c := AIM_COLOR if client.aim.valid else AIM_BAD_COLOR
 		for t in client.aim.tiles:
 			_mark(marks, t, c)
 	return marks
+
+
+## Whether the fire physics draws this zone's burning ground.
+static func _fire_drawn(ability_id: StringName) -> bool:
+	return not FireEffects.low_graphics and FireEffects.GROUND_LOOKS.has(ability_id)
+
+
+## Whether the local player is aiming a Fire ability that sets tiles burning (Burning
+## Ground, Inferno): its preview is the outline of the fire to come, in orange lines.
+func _fire_aim() -> bool:
+	if client == null or client.aim.is_empty():
+		return false
+	var a: AbilityDef = client.aim.get("ability")
+	return a != null and a.tree == "Fire" and _fire_drawn(a.id) and not client.aim.get("tiles", []).is_empty()
+
+
+## The outer edge of a set of tiles, drawn on their surfaces (the fire's outline).
+func _draw_tiles_outline(grid: GridModel, tiles: Array, color: Color) -> void:
+	var inside := {}
+	for t in tiles:
+		inside[t] = true
+	var sides := [[Vector2i(1, 0), Vector2(0.5, -0.5), Vector2(0.5, 0.5)], [Vector2i(-1, 0), Vector2(-0.5, -0.5), Vector2(-0.5, 0.5)],
+			[Vector2i(0, 1), Vector2(-0.5, 0.5), Vector2(0.5, 0.5)], [Vector2i(0, -1), Vector2(-0.5, -0.5), Vector2(0.5, -0.5)]]
+	for t in tiles:
+		if not grid.in_bounds(t):
+			continue
+		var h := grid.height_at(t)
+		for sd in sides:
+			if inside.has(t + sd[0]):
+				continue
+			var a := Iso.to_screen(Vector2(t) + sd[1], h)
+			var b := Iso.to_screen(Vector2(t) + sd[2], h)
+			draw_line(a, b, Color(0.05, 0.05, 0.1, 0.6), 3.5)
+			draw_line(a, b, color, 1.5)
 
 
 static func _mark(marks: Dictionary, tile: Vector2i, color: Color) -> void:

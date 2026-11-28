@@ -236,3 +236,22 @@ func test_fire_stream_stops_when_mana_runs_out() -> void:
 	hero.mana = 10.0
 	world.advance(1.5)
 	assert_true(hero.casting.is_empty(), "out of mana")
+
+
+func test_flame_dash_burns_from_under_its_feet_along_the_whole_dash_for_6_s() -> void:
+	foe.move.place(Vector2i(15, 15))
+	TreeRules.master(hero, _a("F05"))
+	var start := hero.tile()
+	assert_eq(_cast("F05", null, Vector2(start) + Vector2(3, 0)), AbilityResolver.Result.OK)
+	world.advance(0.6)
+	var tiles := {}
+	var until := 0.0
+	for z in world.ground_zones():
+		if z.get("ability", &"") == &"F05":
+			for t in z.tiles:
+				tiles[t] = true
+			until = maxf(until, float(z.until))
+	assert_true(tiles.has(start), "under its feet where it started")
+	for k in range(1, 3):
+		assert_true(tiles.has(start + Vector2i(k, 0)), "along the dash: %d" % k)
+	assert_almost_eq(until - world.now, 6.0 - 0.6, 0.3, "burns 6 s")

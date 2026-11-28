@@ -22,6 +22,9 @@ static var low_graphics := false
 ## Ground zones that burn (by the ability that made them) and how their fire looks:
 ## spread speed (cells/s) and flame height (px). Inferno and Fireball use their own
 ## look's settings. The host owns which tiles burn and until when; this is the look.
+## Zones laid along a path: lit on every tile at once (Flame Dash: the fire starts under
+## the hero's feet and catches all along the dash, 2026-11-28), not from their middle.
+const TRAIL_LOOKS := [&"F05"]
 const GROUND_LOOKS := {
 	&"F05": {"gspread": 12.0, "gh": 7.0},        # Flame Dash's trail
 	&"F08": {"gspread": 14.0, "gh": 10.0},       # Burning Ground
@@ -180,7 +183,10 @@ func sync_ground(zones: Array, now: float, grid: GridModel, zone: ZoneDef) -> Ar
 				if not burnt.has(t):
 					changed.append(t)
 				burnt[t] = maxf(float(burnt.get(t, 0.0)), float(z.until) + REGROW_SECONDS)
-		e.ground_light.append(_middle(tiles))
+		if TRAIL_LOOKS.has(ab):
+			e.ground_light.append_array(tiles) # a trail catches on every tile it crossed, from where it started
+		else:
+			e.ground_light.append(_middle(tiles))
 		e.done_after = maxi(e.done_after, e.ct + int((float(z.until) - now) * 60.0) + 60)
 		e.tail_steps = maxi(e.tail_steps, int((CHAR_FADE_LONG + 3.0) * 60.0))
 	for t in burnt.keys():
