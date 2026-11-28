@@ -38,7 +38,10 @@ effects; see **Stances**, **Ability effects from the approved art**, **Code-draw
 2026-11-28, all 5 phases): render fixes, every ability on the bar (pressing enters its stance), a
 bar per character, water as a resource, the stance 2 hoop, the five water abilities on the rope, then follow-ups (the shield holds the
 rope, Frost Shard drawn in code, input buffering); see
-**Water as a resource**, **Water abilities** and `docs/playtest-checklist-water-physics.md`. **Map editor**
+**Water as a resource**, **Water abilities** and `docs/playtest-checklist-water-physics.md`. **Fire physics**
+(branch `feature/fire-physics`, 2026-11-28, all 5 phases): the fire is a fluid on the GPU, ground
+fire spreads on the host's burning tiles, the 15 Fire abilities' looks and the 8 unbuilt ones'
+gameplay; see **Fire physics** and `docs/playtest-checklist-fire-physics.md`. **Map editor**
 (2026-11-16, branch `feature/map-editor`): paint ground, heights and props; place and edit
 enemies, people, spawns, graveyards, objects, landmarks and doors; resize maps; link edges; make
 new maps; change their shape (maps need not be rectangles, 2026-11-17); see **Map editor** and `docs/map-editor.md`. **Critters, the stag, the Foreman, dungeon fixes** (branch
@@ -170,14 +173,22 @@ values live in `content/rules/default_rules.tres` and `content/tree/tuning.tres`
 | ID | Ability | Item | Targeting | Effect (power × tier default) | Mana | CD |
 |----|---------|------|-----------|-------------------------------|------|----|
 | F01 | Fire Punch | Ember Fist Scroll | Targeted, adjacent, **instant** (no bar since 2026-11-21; damage as the key is pressed) | 1.0 magical | 4 | 2 |
-| F02 | Fire Kick | Cinder Kick Scroll | Targeted, adjacent; fire_kick + a flame arc (2026-11-21) | 0.8 + burn 0.6 over 3 s | 8 | 4 |
-| F03 | Fire Dart | Spark Scroll | Skillshot, any angle, 4, 16 t/s | 1.0 | 10 | 2 |
+| F02 | Fire Kick | Cinder Kick Scroll | Targeted, adjacent; no bar (fire physics, 2026-11-28) | 0.8 + burn 0.6 over 3 s | 8 | 4 |
+| F03 | Fire Dart | Spark Scroll | Skillshot, any angle, 6.5, 16 t/s; no bar (2026-11-28) | 1.0 | 10 | 2 |
 | F04 | Sun Warrior's Breath | Sun Warrior's Breath Scroll | Self | next 3 Fire casts +30% (20 s), +10% max Mana over 10 s, off GCD | 10 | 20 |
 | F05 | Flame Dash | Scroll of Burning Feet | Ground 8-way, 3 | dash 3, trail burns 3 s (0.4/s); charges 1 +1/300 | 10 | 8 |
-| F06 | Fire Whip | Lash of Embers Scroll | Skillshot 8-way line 3, pierce | 1.1 | 10 | 6 |
-| F07 | Fireball | Scroll of the Fireball | Ground 5, 3×3, 0.4 s telegraph | 1.2 | 15 | 8 |
+| F06 | Fire Whip | Lash of Embers Scroll | Skillshot line 5, pierce; no bar; cracks 0.75 s after the cast (2026-11-28) | 1.1, first enemy pulled 1 | 10 | 6 |
+| F07 | Fireball | Scroll of the Fireball | Projectile 7, 12 t/s, bursts at the aimed point or the first unit, radius 1.5; no bar (2026-11-28) | 1.2 | 15 | 8 |
 | F08 | Burning Ground | Scorched Earth Scroll | Ground 4, 3×3 zone 6 s | 0.35 per s | 15 | 14 |
-| F09 | Blazing Combo | Blazing Fist Scroll | Targeted, adjacent | 3 × 0.5, knockback 1 | 12 | 10 |
+| F09 | Blazing Combo | Blazing Fist Scroll | Targeted, adjacent; no bar (2026-11-28) | 3 × 0.5, knockback 1 | 12 | 10 |
+| F10 | Flame Wheel | (sheet) | Self circle 1.5 (fire physics, 2026-11-28) | 1.0 | 12 | 10 |
+| F11 | Jet Propulsion | (sheet) | Self: flies 3 s, lands on the nearest walkable tile | — | 15 | 25 |
+| F12 | Fire Stream | (sheet) | Skillshot line, 2 s channel (8 ticks), reach 2.25 → 5.75 tiles with Fire Mastery | 8 × 0.2 | 15 | 12 |
+| F14 | Breath of Fire | (sheet) | Skillshot cone 60°, 5 tiles, 8-way | 1.2 + Magic Defense −15 for 8 s | 18 | 14 |
+| F15 | Phoenix Kick | (sheet) | Targeted 6: a 0.5 s leap to 1 tile short of it, then a crash within 1.5 | 1.3 | 15 | 18 |
+| F16 | Inferno | (sheet) | Ground 8, warned 0.75 s, the tiles of a 2.5-tile half-tile block circle burn 4 s | 0.5 per s | 25 | 30 |
+| F18 | Combustion Blast | (sheet) | Ground 12, marked 1 s, then within 1.5 | 2.2 | 25 | 24 |
+| F23 | Overheat | (sheet) | Targeted 6: a burn growing each second for 8 s, then a burst within 1.5 | 1.2 in all + 0.8 | 12 | 14 |
 | W01 | Healing Touch | Mender's Scroll | Targeted ally, 4; no bar, the whole rope, lands 1.2 s after the cast (water physics, 2026-11-28) | heal 1.5 | 8 | 3 |
 | W02 | Water Whip | River Lash Scroll | Targeted, 5; **instant** since 2026-11-28: the whole rope thrown, the hit 0.5 s later, a second press within 1.5 s calls the water back (see **Water abilities**) | 1.0 | 6 | 2 |
 | W03 | Flow State | Scroll of the Current | Targeted ally, 3 | Haste 30 s | 10 | 20 |
@@ -1786,6 +1797,66 @@ ability data and the sheet (`tools/once/water_physics_sheet.py`); rope numbers i
   it, or while the rope still forms); red only with no water at all (stance, shield,
   water out, pouch, no water tile near). Ally abilities (Healing Touch, Water Shield) are
   judged on the target a press would use: yourself when an enemy or no one is targeted.
+
+## Fire physics (branch `feature/fire-physics`, 2026-11-28)
+
+User brief, `fire-physics-abilities.md` and `fire-ability-reference.html` (the approved bench:
+the source of truth for the look). Look only: gameplay comes from hitboxes, shapes and data.
+Checklist: `docs/playtest-checklist-fire-physics.md`.
+- **The fluid on the GPU** (`view/fire/`): the bench's two-fluid step (flame and air) as a chain
+  of shader passes on SubViewports (`FireSim`, `shaders/fire_core.gdshaderinc`, one `#define
+  PASS` per pass, about 60 a step): inject (sources, last step's contact explosion), forces,
+  smoothing, velocity extension (12 rings), air (curl, vorticity, advection, 16 Jacobi pressure
+  passes), trace, BFECC advection and the end of step, contact sums, ground fire, floor and
+  band drawing. Half-float textures, 12 windows of 128 x 128 cells (8 x 8 tiles, 16 cells a
+  tile) in one atlas; a window's corner is a tile corner. Unused windows aren't drawn. 60 steps
+  per second of game time (the game speed slider scales it), at most one a rendered frame;
+  each effect has its own playback speed (`FireLookDef.time_scale`), gameplay times stay real.
+- **Units:** our tile is the bench's (32 x 16 art px): 1 bench px = 1 art px = 2 world px, a
+  cell is 1/16 tile. Heights are drawn x1.55 (`FireSim.height_scale`): the chest (bench 13 px)
+  is about 20 art px. Temperature 1.0 = a normal flame; above 0.72 is white-hot.
+- **Drawing:** the bench's ramps (blue as a switch, `FireSim.set_blue`), 4 x 4 Bayer dither,
+  no smoke. Each window's fire is cut into one strip per tile diagonal and drawn in the
+  back-to-front pass on a tile of that diagonal, so walls and units in front cover it; the
+  burnt and burning floor is a strip under what stands there. Particles, projectile heads, the
+  whip, the beam and Inferno's outline are drawn in code (`FireEffects`); Overheat's heat haze
+  is a screen shader; Jet Propulsion and Phoenix Kick lift the hero as drawn.
+- **Look data:** `content/effects/fire/<ID>.tres` (`FireLookDef`): every setting at Fire
+  Mastery 0 and at the limit, from the bench. At Mastery x a setting is s0 + (m1 - s0) x g,
+  g = x / (180 + x) (0.5 at 180, 0.85 at 1000).
+- **Network:** a Fire ability's `cast` (or, for one released ahead of its hit, `release`)
+  event carries `fire`, `from`, `to` (the mouse's floor point, else the target), `mastery`,
+  `h` and `at` (`WorldSim._add_fire_look`); each player runs the look on their own GPU. The
+  host owns the burning tiles (ground zones with their end time, in every snapshot), so late
+  joiners get them too. Check: `tests/net/run_party_check.sh fire`.
+- **Ground fire:** the bench's spreading front (fuel, heat, burning, burnt, char, embers,
+  wetness) on the GPU. Fuel only on the host's burning tiles and never past their end time
+  (`FireSim.set_tiles`); lit at the zone's middle (or as a trail is laid), spreading with the
+  wind. Every burning zone uses it (`FireEffects.GROUND_LOOKS`: Burning Ground, Flame Dash,
+  Inferno, Fireball, Combustion Blast, Phoenix Kick's drops, Jet Propulsion's splash, the
+  drake's breath and dive, the hound's Ember Trail). Char fades in 30 s on grass, bushes,
+  steppe, thatch, logs and stumps, 5 s elsewhere; flowers, weeds, tall and dense grass burn
+  away and grow back a minute after the tile's fire (`FireEffects.burnt`). Nothing burns on
+  water.
+- **Hooks:** Air abilities push the fire's air along their line for a third of a second; bent
+  water (`WaterRopes.water_points`) cools flames in the air and puts the ground fire out where
+  it lies, leaving it wet (dries over 10 s; won't catch above 0.3).
+- **Low graphics** (Escape menu, Gameplay test; saved per player): no fluid; the old sprites.
+- **The 15 abilities** (looks `FireKinds`; gameplay in `content/tree/behaviors/`): see the F
+  rows of the Milestone 3 table. New or changed gameplay: Fire Stream (2 s channel, reach 2.25
+  -> 5.75 tiles with Mastery, `AbilityDef.reach_by_mastery`), Overheat (a burn growing each
+  second, `BuffDef.ramps`; a burst when it runs out, `BuffDef.end_ability`), Jet Propulsion
+  (flies 3 s, `BuffDef.flies`; lands on the nearest walkable tile), Phoenix Kick (a 0.5 s leap
+  to a tile short of its target, then `AbilityDef.landing_ability`), Flame Wheel, Inferno
+  (`AbilityDef.block_circle`: every tile holding a half-tile block of its 2.5-tile circle, as
+  drawn), Breath of Fire (5-tile cone, Magic Defense down), Combustion Blast (1 s); Fire Whip
+  cracks 0.75 s after the cast near or far; Fireball bursts at the aimed point
+  (`AbilityDef.stops_at_aim`); no draft bars on Fire Kick, Fire Dart, Fire Whip, Fireball,
+  Blazing Combo (`tools/once/fire_physics_sheet.py`).
+- **Benches and checks:** `tests/visual/fire_bench.tscn` (`FIRE_ABILITY=F12|all|ground|stress`;
+  the node's Stress / Ability settings in the editor) and `tests/visual/fire_compare.tscn`
+  (our fire beside the bench, cast for cast); `tests/fire_gpu/run_fire_gpu_checks.sh` (needs a
+  renderer); unit tests `test_fire_effect.gd`, `test_fire_ground.gd`, `test_fire_abilities.gd`.
 
 ## Ability effects from the approved art (stance rework phase 3, 2026-11-23)
 
