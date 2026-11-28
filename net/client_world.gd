@@ -235,7 +235,7 @@ func _apply_actor(a: Actor, d: Dictionary) -> void:
 	var c: Dictionary = d.get("cast", {})
 	var cast_ability: AbilityDef = content.abilities.get(StringName(c.get("ability", ""))) if not c.is_empty() else null
 	a.casting = {} if cast_ability == null else {"ability": cast_ability, "kind": c.kind, "start": c.start,
-			"end": c.end, "target": -1, "aim": null, "next_tick": INF, "bonus": 1.0}
+			"end": c.end, "target": -1, "aim": c.get("aim"), "next_tick": INF, "bonus": 1.0}
 	a.buffs.clear()
 	for id in d.buffs:
 		var buff: BuffDef = content.buffs.get(StringName(id))

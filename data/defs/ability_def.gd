@@ -101,6 +101,13 @@ enum LineShape { LINE, CONE, ARC }
 ## The stance (1-5, = the tier) it is cast from; 0: not a stance ability (weapon arts,
 ## passives, enemy abilities; and Fire, which casts with no stance since 2026-11-28).
 var stance: int = 0
+## A channel that drains this much mana a second while it flows (stops when out), and
+## follows the aim the caster sends meanwhile (`channel_aim` intents): Fire Stream.
+@export var channel_mana_per_second := 0.0
+## While channelling, its aim follows the caster's mouse (channel_aim intents).
+@export var channel_follows_aim := false
+## The channel runs while its key is held: letting go stops it (a cancel_cast intent).
+@export var channel_held := false
 ## A mouse-aimed ability that goes at the selected enemy instead when one is in reach:
 ## aimed at it as it goes off (wherever it moved), hit, and its "first unit" effects
 ## land on it (Fire Whip, 2026-11-28). With no enemy selected, it follows the mouse.

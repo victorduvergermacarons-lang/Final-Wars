@@ -64,6 +64,9 @@ var p_punch := {}          # Blazing Combo: the punches' and the kick's own look
 var p_kick := {}
 var p_now := {}
 var units: Array = []      # Vector3 (x, y, r) this step
+var mastery := 0.0         # the caster's Fire Mastery (a stream handed to a new window keeps it)
+var place_dir := Vector2.RIGHT # the direction the window was placed for (world)
+var handed_over := false   # a stream that went on in another window
 ## Ground patches waiting for the host's tiles: re-sent for a while, since fuel only
 ## goes where the host's zone says (it may arrive a frame later than the cast).
 var patches: Array = []

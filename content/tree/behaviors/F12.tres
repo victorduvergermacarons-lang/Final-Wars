@@ -14,9 +14,12 @@ can_crit = false
 [resource]
 script = ExtResource("d")
 id = &"F12"
-mana_cost = 15.0
+mana_cost = 0.0
 effects = Array[ExtResource("e")]([SubResource("a")])
 targeting = 2
-channel_seconds = 2.0
+channel_seconds = 10.0
+channel_mana_per_second = 15.0
+channel_follows_aim = true
+channel_held = true
 channel_tick_seconds = 0.25
 reach_by_mastery = Vector2(2.25, 5.75)

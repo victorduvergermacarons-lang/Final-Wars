@@ -201,3 +201,38 @@ func test_fire_whip_without_a_target_follows_the_mouse() -> void:
 	assert_eq(_cast("F06", null, Vector2(5, 12)), AbilityResolver.Result.OK)
 	world.advance(1.0)
 	assert_eq(_lost(foe), 0.0, "aimed away from it: missed")
+
+
+func test_fire_stream_flows_up_to_10_s_draining_15_mana_a_second() -> void:
+	foe.move.place(Vector2i(7, 5))
+	hero.mana = 900.0
+	assert_eq(world.cast(hero, _a("F12"), null, Vector2(7, 5)), AbilityResolver.Result.OK)
+	world.advance(4.0)
+	assert_almost_eq(hero.mana, 900.0 - 60.0, 4.0, "15 a second")
+	assert_false(hero.casting.is_empty(), "still flowing at 4 s")
+	world.advance(6.5)
+	assert_true(hero.casting.is_empty(), "over at 10 s")
+
+
+func test_fire_stream_follows_the_aim_and_stops_when_let_go() -> void:
+	var other := world.add_enemy(foe.def, Vector2i(5, 7))
+	foe.move.place(Vector2i(7, 5))
+	hero.mana = 900.0
+	assert_eq(world.cast(hero, _a("F12"), null, Vector2(7, 5)), AbilityResolver.Result.OK)
+	world.advance(1.0)
+	assert_gt(_lost(foe), 0.0, "burning the first")
+	assert_eq(_lost(other), 0.0)
+	world.submit(hero.id, {"type": "channel_aim", "aim": Vector2(5, 7)})
+	world.advance(1.0)
+	assert_gt(_lost(other), 0.0, "turned onto the other")
+	world.submit(hero.id, {"type": "cancel_cast"})
+	world.step()
+	assert_true(hero.casting.is_empty(), "let go: it stops")
+
+
+func test_fire_stream_stops_when_mana_runs_out() -> void:
+	foe.move.place(Vector2i(7, 5))
+	assert_eq(world.cast(hero, _a("F12"), null, Vector2(7, 5)), AbilityResolver.Result.OK)
+	hero.mana = 10.0
+	world.advance(1.5)
+	assert_true(hero.casting.is_empty(), "out of mana")

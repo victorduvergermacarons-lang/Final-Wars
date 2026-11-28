@@ -30,6 +30,9 @@ const STOP_RESEND_SECONDS := 0.5
 ## &"" when started by clicking the bar: then a left click fires), "mouse" (where
 ## the mouse was when aiming started)}.
 var _aiming := {}
+## A held channel that follows the mouse (Fire Stream): {"ability", "key", "sent"}.
+var _channel := {}
+const CHANNEL_AIM_EVERY := 0.1
 
 
 func setup(p_session, p_client: ClientState, p_view: WorldView) -> void:
@@ -357,6 +360,15 @@ func use_ability(ability: AbilityDef, key: StringName = &"") -> void:
 			_buffered = {"ability": ability, "key": key, "until": session.now() + wait + BUFFER_GRACE}
 			return
 	_buffered = {}
+	if ability.channel_held and hero != null:
+		# Fire Stream: flows at once toward the mouse while its key is held (2026-11-28);
+		# a press while it flows (or a click on its slot again) stops it.
+		if not _channel.is_empty() and _channel.ability == ability:
+			_stop_channel()
+			return
+		session.send_intent({"type": "cast", "ability": ability.id, "target": -1, "aim": mouse_point(ability)})
+		_channel = {"ability": ability, "key": key, "sent": session.render_time(), "started": session.render_time()}
+		return
 	if ability.prefers_target and hero != null:
 		# Fire Whip: at the selected enemy when it is in reach, else aimed at the mouse.
 		var sel: Actor = session.get_actor(client.target_id)
@@ -633,12 +645,38 @@ func _fire_buffered() -> void:
 
 
 func _process(_delta: float) -> void:
+	_follow_channel()
 	_fire_buffered()
 	_go_off_at_bar_end()
 	if _aiming.get("during_bar", false):
 		_follow_bar_aiming()
 	elif not _aiming.is_empty():
 		_update_aim()
+
+
+## While a held channel flows: the mouse goes to the host every CHANNEL_AIM_EVERY s;
+## letting go of its key stops it; it is forgotten once the host's channel is over.
+func _follow_channel() -> void:
+	if _channel.is_empty() or session == null:
+		return
+	var hero: Hero = session.local_hero()
+	var t: float = session.render_time()
+	var key: StringName = _channel.key
+	if key != &"" and InputMap.has_action(key) and not Input.is_action_pressed(key):
+		_stop_channel()
+		return
+	var flowing: bool = hero != null and not hero.casting.is_empty() and hero.casting.get("ability") == _channel.ability
+	if not flowing and t - float(_channel.started) > 0.5:
+		_channel = {} # ended on the host (10 s, out of mana, stunned, moved off)
+		return
+	if t - float(_channel.sent) >= CHANNEL_AIM_EVERY:
+		_channel.sent = t
+		session.send_intent({"type": "channel_aim", "aim": mouse_point(_channel.ability)})
+
+
+func _stop_channel() -> void:
+	_channel = {}
+	session.send_intent({"type": "cancel_cast"})
 
 
 ## Where the aimed ability points now (a tile position, as Vector2): always the

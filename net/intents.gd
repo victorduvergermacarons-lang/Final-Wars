@@ -152,6 +152,13 @@ static func sanitize(raw: Variant) -> Dictionary:
 			if typeof(on) != TYPE_BOOL:
 				return {}
 			out.on = on
+		"channel_aim":
+			var caim = raw.get("aim")
+			if typeof(caim) == TYPE_VECTOR2I:
+				caim = Vector2(caim)
+			if typeof(caim) != TYPE_VECTOR2 or not caim.is_finite() or absf(caim.x) > 10000.0 or absf(caim.y) > 10000.0:
+				return {}
+			out.aim = caim
 		"timing_press", "timing_release":
 			var at = raw.get("at")
 			if (typeof(at) != TYPE_FLOAT and typeof(at) != TYPE_INT) or not is_finite(float(at)):

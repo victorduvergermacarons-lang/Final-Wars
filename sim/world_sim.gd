@@ -1032,6 +1032,14 @@ func _update_casts() -> void:
 			"channel":
 				while not a.casting.is_empty() and now + 0.0001 >= c.next_tick and c.next_tick <= c.end + 0.0001:
 					c.next_tick += ability.channel_tick_seconds
+					if ability.channel_mana_per_second > 0.0:
+						# Fire Stream drains its mana as it flows; out of mana, it stops.
+						var cost := ability.channel_mana_per_second * ability.channel_tick_seconds
+						if a.mana + 0.0001 < cost:
+							a.casting = {}
+							emit({"type": "channel_end", "source": a.id, "ability": ability.id, "why": "mana"})
+							break
+						a.mana -= cost
 					var tick_ok := _finish_cast(a, ability, target, c.aim, CastResolver.Pay.FREE, c.bonus)
 					if a is Hero and ability.water_per_tick > 0 and tick_ok == AbilityResolver.Result.OK:
 						_to_pouch(a as Hero, ability.water_per_tick) # Leeching Tide draws water home
@@ -1077,6 +1085,16 @@ func _intent_timing_press(hero: Hero, at: float, aim: Variant = null) -> String:
 ## Esc: the hero stops casting (walking no longer does). A cast or timing bar has
 ## paid nothing yet, so its global cooldown is given back; a wind-up or channel was
 ## paid up front and stays paid.
+## The mouse while a channel that follows it flows (Fire Stream): its aim and facing.
+func _intent_channel_aim(hero: Hero, aim: Vector2) -> String:
+	var c: Dictionary = hero.casting
+	if c.is_empty() or c.kind != "channel" or not c.ability.channel_follows_aim:
+		return ""
+	c.aim = aim
+	CastResolver.face_cast(hero, c.ability, null, aim)
+	return ""
+
+
 func _intent_cancel_cast(hero: Hero) -> String:
 	var c: Dictionary = hero.casting
 	if c.is_empty():
@@ -1831,6 +1849,8 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_timing_release(hero, intent.get("at", 0.0), intent.get("aim"))
 		"cancel_cast":
 			reason = _intent_cancel_cast(hero)
+		"channel_aim":
+			reason = _intent_channel_aim(hero, intent.aim)
 		"stance":
 			reason = _intent_stance(hero, intent.get("tree", ""), intent.get("stance", 0), intent.get("target", -1),
 					intent.get("aim"))

@@ -81,6 +81,8 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 	if dir.length() < 0.01:
 		dir = Vector2.RIGHT
 	e.origin = FireEffect.place_origin(pos, dir)
+	e.mastery = mastery
+	e.place_dir = dir.normalized()
 	e.base_h = h
 	e.hero = e.to_local(pos)
 	e.start = e.hero
@@ -96,6 +98,7 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 
 
 static var _has_look := {}
+var _grid: GridModel # the map's grid, for windows started mid-way (a stream turning)
 
 
 ## Whether the fire physics draws this ability (then its old sprite effects are skipped,
@@ -148,6 +151,7 @@ func start_from_event(ev: Dictionary, abilities: Dictionary, grid: GridModel) ->
 ## (a window already there takes it when they fit). Returns the tiles whose plants just
 ## burnt or grew back (WorldView redraws them).
 func sync_ground(zones: Array, now: float, grid: GridModel, zone: ZoneDef) -> Array:
+	_grid = grid
 	var changed := []
 	if sim == null:
 		return changed
@@ -359,8 +363,38 @@ func _follow(e: FireEffect, actors: Array) -> void:
 	for a in actors:
 		if a.id == e.caster_id and a.alive:
 			e.hero = e.to_local(a.move.pos)
+			if e.look.kind == "stream":
+				_follow_channel(e, a)
 		elif a.id == e.target_id and a.alive and e.target_id >= 0:
 			e.tg = e.to_local(a.move.pos)
+
+
+## Fire Stream follows its caster's mouse while the host's channel flows (its aim is in
+## the caster's cast state) and stops when the channel ends (let go, out of mana).
+func _follow_channel(e: FireEffect, a: Actor) -> void:
+	var c: Dictionary = a.casting
+	if not c.is_empty() and c.get("ability") != null and String(c.ability.tree) == "Fire" and c.get("aim") is Vector2:
+		var d: Vector2 = e.to_local(c.aim) - e.hero
+		if d.length() > 0.5:
+			e.aim_t = d.angle()
+		e.tg = e.to_local(c.aim)
+		# Turned well away from the way its window faces: the stream goes on in a new window
+		# placed for the new direction, and this one burns out.
+		if d.length() > 0.5 and absf(d.angle_to(e.place_dir)) > 0.9 and e.ct < e.hold_steps and not e.handed_over:
+			e.handed_over = true
+			var n := start(e.look, e.caster_id, a.move.pos, e.base_h, c.aim, e.mastery)
+			if n != null:
+				if _grid != null:
+					set_walls(n, _grid)
+				n.target_id = e.target_id
+				n.hold_steps = maxi(e.hold_steps - e.ct, 1)
+				n.done_after = n.hold_steps
+				n.ct = 0
+			e.hold_steps = e.ct
+			e.done_after = e.ct
+	elif e.ct > 30 and e.ct < e.hold_steps:
+		e.hold_steps = e.ct # the channel ended early: the stream stops flowing
+		e.done_after = e.ct
 
 
 func _units(e: FireEffect, actors: Array) -> Array:
