@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-353 of 353 stills done. Newest first. These are drafts: copy the
+356 of 356 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -760,6 +760,24 @@ keepers into the game's `assets/` folder by hand.
 ![HL-01-12](art/HL-01/HL-01-12_2026-11-29_1.png) ![HL-01-12](art/HL-01/HL-01-12_2026-11-29_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into a wooden signpost with two arrow-shaped boards pointing different ways. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-02-1 · Heartland buildings, round 2 (roofed massings) (2026-11-29)
+
+![HL-02-1](art/HL-02/HL-02-1_2026-11-29_1.png) ![HL-02-1](art/HL-02/HL-02-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into the Floor Guild Hall: big grey dressed-stone hall, dark blue slate roof, an arched oak double door in the gable end with blue guild banners either side, tall narrow windows along the long wall. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block</sub>
+
+### HL-02-2 · Heartland buildings, round 2 (roofed massings) (2026-11-29)
+
+![HL-02-2](art/HL-02/HL-02-2_2026-11-29_1.png) ![HL-02-2](art/HL-02/HL-02-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into the Crossed Keys Inn: two storeys, cream plaster walls with dark timber framing, golden thatched roof with a chimney and two dormers, warm lit windows, a door in the gable end with a hanging sign of two crossed keys, barrels by the door. Keep the exact footprint, wall corners, roof sh</sub>
+
+### HL-02-3 · Heartland buildings, round 2 (roofed massings) (2026-11-29)
+
+![HL-02-3](art/HL-02/HL-02-3_2026-11-29_1.png) ![HL-02-3](art/HL-02/HL-02-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a village cottage: whitewashed stone walls with dark timber beams, golden thatched roof, wooden door and two shuttered windows, a flower box. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. S</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
