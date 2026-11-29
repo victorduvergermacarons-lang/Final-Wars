@@ -4056,6 +4056,374 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "TR-03",
+   "asset": "Tidereach round 2",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Cover each tile top with flat tangled brown mangrove roots running across the ground and leaving at the middle of every edge, so neighbouring tiles join into one root network; green moss between roots; no stumps or trunks. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/tr_roots.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change the ground into wet dark mud with patches of bright green moss and small puddles, greener and mossier than plain mud, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/tr_mudmoss1.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change the ground into swampy mossy mud: mostly green moss with dark mud showing through, a few fallen leaves, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/tr_mudmoss2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Swamp plants: top-left tall swamp grass block, top-right clump of reeds with cattails, bottom-left dense wet sedge grass block, bottom-right low swamp grass tuft. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/tr_swampgrass.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Remove the wooden hut and window from the turtle's back: the shell is now covered in thick moss, ferns, reeds and a few small flowers, like a floating island. Same turtle, pose, size and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/TR-02/TR-02-2_2026-11-29.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A tall kapok tree towering over the rainforest: huge pale grey trunk with wide buttress roots, a broad flat dark-green crown high up, vines hanging from the branches, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      128
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A mangrove tree growing in swamp water: twisted grey trunk standing on many arching prop roots, drooping weeping branches of bright lime-green leaves, a mossy green pool at its base. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      96
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A smaller mangrove tree on arching stilt roots, dark grey bark, a rounded crown of drooping bright green leaves with hanging moss strands. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      80
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A tall rainforest canopy tree with a slim trunk and several layered wide crowns of dark green leaves, bromeliads and vines on the branches, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      112
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A broad jungle canopy tree, short thick trunk with a very wide umbrella-shaped crown of layered green leaves and hanging lianas, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      96
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A swamp alligator lying low on a muddy bank, long dark olive-green armoured body, ridged back, long snout with teeth showing, short legs, facing south-east in a three-quarter isometric view, about 40 px long. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dolphin, fish, dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "VA-04",
+   "asset": "Vael round 3",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/VA-03/VA-03-1_2026-11-29_1.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/VA-03/VA-03-2_2026-11-29_1.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/VA-03/VA-03-3_2026-11-29_1.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Redraw these four props so each sits squarely on the isometric 2:1 grid, seen from the same high three-quarter angle as the game's tiles: cairn with prayer scarves, felt hitching post, wind chime on a pole, stone fire ring. Same style, size and colours, no dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/VA-02/VA-02-5_2026-11-29_1.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Cover this pine tree with snow: thick snow resting on every layer of branches, frost on the needles, a little snow at the base. Same tree shape, size, view and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      48,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/BE-01/BE-01-9_2026-11-29.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "AS-03",
+   "asset": "Ashkara ground round 2",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Change all four stone tiles into ash-grey volcanic ground: grey stone and gravel under a layer of fine pale ash, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/as_ash2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change all four stone tiles into sulfur flats: pale grey stone crusted with bright yellow sulfur crystals and cracks, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/as_sulfur2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change all four stone tiles into black obsidian: glossy black volcanic glass with sharp facets and faint dark red reflections, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/as_obsidian2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change all four stone tiles into charred ground: blackened stone and earth with grey ash and a few glowing orange embers, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/as_charred2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A small cinder vulture, black with ash-grey wingtips, bare red neck and glowing ember eyes, standing, about 18 px tall and 14 px wide, small in the middle of the canvas with empty space around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "large, big, tile, ground, dark outline, text",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A tiny ember moth, about 9 px wide, dark wings with glowing orange spots and a soft glow, small in the middle of the canvas with lots of empty space around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "large, big, tile, ground, dark outline, text",
+     "rotate": false,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "BU-01",
+   "asset": "Bedrun underground tileset",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Underground cave floor: rough damp dark grey stone with pebbles; one variant with glowing teal lichen patches. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_floor.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Cave wall blocks of dark grey rock: top-left plain, top-right with a glowing gold Sunstone seam, bottom-left with a purple crystal vein, bottom-right with a wooden mine support beam. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_walls.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Mine floor tiles: top-left straight rail track on wooden sleepers, top-right rail track turning a corner, bottom-left wooden plank floor, bottom-right grey stone floor with rail crossing. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_mine.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Floors of an underground clan city carved in stone: polished red-grey stone tiles with carved clan patterns, one with a bronze inlay, one with a glowing amber channel, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_city.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Crystal caverns: top-left purple crystal block, top-right floor of teal crystal shards, bottom-left floor with glowing blue lichen, bottom-right block of black-gold Sunstone ore. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_crystal.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Mine props: top-left small wooden mine cart full of ore, top-right timber support frame, bottom-left carved stone ancestor pillar with a lamp, bottom-right pile of grey ore rocks. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_props.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Cave props: top-left tall stalagmite, top-right cluster of glowing blue mushrooms, bottom-left purple crystal cluster, bottom-right iron lantern on a short post. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_props2.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
