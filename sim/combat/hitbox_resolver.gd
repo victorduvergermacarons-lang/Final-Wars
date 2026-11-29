@@ -195,6 +195,10 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 
 ## A chained hit (Lightning Bolt): from `first`, jumps to the nearest affected unit
 ## not yet hit within chain_range, up to chain_count times (a "chain" event per jump).
+## The time between two hops of a chained hit (Lightning Bolt's ricochet).
+const CHAIN_HOP_SECONDS := 0.09
+
+
 static func _chain(ctx: CombatContext, caster: Actor, ability: AbilityDef, first: Actor,
 		events: Array[Dictionary]) -> void:
 	var hit := {first.id: true}
@@ -212,8 +216,9 @@ static func _chain(ctx: CombatContext, caster: Actor, ability: AbilityDef, first
 				best_d = d
 		if best == null:
 			return
-		events.append({"type": "chain", "source": caster.id, "from": from.id, "target": best.id, "ability": ability.id})
-		AbilityResolver.apply_effects(ctx, caster, ability, best, events)
+		# Each hop lands CHAIN_HOP_SECONDS after the one before (WorldSim._land_chain_hops).
+		ctx.chain_hops.append({"caster": caster.id, "ability": ability, "from": from.id, "target": best.id,
+				"at": ctx.now + CHAIN_HOP_SECONDS * (i + 1)})
 		hit[best.id] = true
 		from = best
 

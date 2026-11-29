@@ -185,12 +185,26 @@ func hoop_n() -> int:
 	return maxi(maxi(target_count, M()), 3)
 
 
+## The hoop's radius: smaller as its water goes (user, 2026-11-29: each spell that
+## spends the hoop's water makes the ring smaller), from HR when full (33) down to
+## HOOP_MIN_SCALE of it; it eases there (_hoop_r) so a shard's 4 points shrink it smoothly.
+const HOOP_MIN_SCALE := 0.45
+var _hoop_r := -1.0
+
+
+func hoop_radius() -> float:
+	var want := s.HR * lerpf(HOOP_MIN_SCALE, 1.0, clampf(float(target_count) / float(WaterBending.full(2)), 0.0, 1.0))
+	if _hoop_r < 0.0:
+		_hoop_r = want
+	return _hoop_r
+
+
 ## Point `id`'s place on the hoop: round the chest, breathing and tilting.
 func hoop_t(id: float) -> Vector3:
 	var n := hoop_n()
 	var a := phase - id * TAU / n
 	var br := sin(fr * TAU / (s.BREATH_T * 60.0))
-	var r := s.HR + s.BREATH * br
+	var r := hoop_radius() + s.BREATH * br
 	return Vector3(cos(a) * r, sin(a) * r, s.HZ + s.BREATH * 0.6 * br + s.HOOP_TILT * sin(a - fr * s.HOOP_TILT_SPEED))
 
 
@@ -202,7 +216,7 @@ func target_t(id: int) -> Vector3:
 
 ## How far apart neighbouring points sit: the rope's spacing, or the hoop's.
 func seg_len() -> float:
-	return lerpf(s.SEG, TAU * s.HR / hoop_n(), ramp(sb, 1.0))
+	return lerpf(s.SEG, TAU * hoop_radius() / hoop_n(), ramp(sb, 1.0))
 
 
 func orbit_t(id: float) -> Vector3:
@@ -1216,6 +1230,9 @@ func _add_point(linked: bool) -> void:
 # --- One frame ----------------------------------------------------------------------
 
 func step() -> void:
+	# The hoop eases toward the size its water gives it (hoop_radius).
+	var want_r := s.HR * lerpf(HOOP_MIN_SCALE, 1.0, clampf(float(target_count) / float(WaterBending.full(2)), 0.0, 1.0))
+	_hoop_r = want_r if _hoop_r < 0.0 else move_toward(_hoop_r, want_r, 0.25)
 	tt += 1
 	sim_t += 1
 	fr += 1

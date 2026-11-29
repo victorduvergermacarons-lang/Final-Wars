@@ -414,6 +414,7 @@ func step() -> Array[Dictionary]:
 	_update_terrain_and_zones()
 	_tick_heals_over_time()
 	_tick_periodic_buffs()
+	_land_chain_hops()
 	_update_combat_state()
 	drops.expire(now)
 	_update_rolls()
@@ -439,9 +440,7 @@ func step() -> Array[Dictionary]:
 		owner.buffs.expire(now)
 		# A buff's end ability (Overheat's burst), from whoever applied it, on the owner.
 		for en in owner.buffs.ended:
-			if get_actor(int(en.source)) != null:
-				_pending_hits.append({"caster": int(en.source), "ability": en.ability, "at": now, "bonus": 1.0,
-						"circle": [owner.move.pos, float(en.radius)]})
+			_end_buff_ability(owner, en)
 		owner.buffs.ended.clear()
 	_record_history()
 	ctx.record_positions()
@@ -2171,6 +2170,9 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 		if on != null:
 			hero.buffs.remove(on.id)
 			emit({"type": "buff_end", "target": hero.id, "buff": on.id})
+			if on.end_ability != null:
+				# Turned off by hand: its end comes now (Jet Propulsion lands, 2026-11-29).
+				_end_buff_ability(hero, {"ability": on.end_ability, "radius": on.end_radius, "source": hero.id})
 			return ""
 	# A held ability let go before full size goes off at the size it had grown to.
 	if size < 1.0:
@@ -2535,7 +2537,8 @@ func _intent_fill_water(hero: Hero) -> String:
 	return ""
 
 
-## Fills the pouch while the hero stands still and takes no damage.
+## Fills the pouch while the hero takes no damage and stays within water_fill_reach
+## of water (2026-11-29, user: walking no longer stops it; 2 tiles).
 func _update_pouch_fill(hero: Hero, dt: float) -> void:
 	if hero.pouch_fill.is_empty():
 		return
@@ -2543,7 +2546,7 @@ func _update_pouch_fill(hero: Hero, dt: float) -> void:
 	var stop := ""
 	if not hero.alive:
 		stop = "dead"
-	elif hero.move.pos.distance_to(f.pos) > 0.05:
+	elif WaterTiles.nearest(WaterTiles.of(zone), hero.move.pos, rules.water_fill_reach) == null:
 		stop = "moved"
 	elif hero.hp < int(f.hp):
 		stop = "hit"
@@ -2978,6 +2981,51 @@ func _on_death(actor: Actor) -> void:
 ## Buffs with periodic jobs (2026-11-22): auras (the Tornado pulls and hurts
 ## enemies around its bearer) and element point gains (Air Scooter). Also: a hero
 ## whose hover ended over water or a hole is set on the nearest ground.
+## A buff's end ability ({"ability", "radius", "source"}) on its owner: a circle hit
+## from whoever applied it (Overheat's burst, Jet Propulsion's landing), and its
+## landing effect there.
+func _end_buff_ability(owner: Actor, en: Dictionary) -> void:
+	if get_actor(int(en.source)) == null:
+		return
+	_pending_hits.append({"caster": int(en.source), "ability": en.ability, "at": now, "bonus": 1.0,
+			"circle": [owner.move.pos, float(en.radius)]})
+	var ab: AbilityDef = en.ability
+	if ab.fx_land != &"":
+		emit({"type": "fx", "fx": ab.fx_land, "source": owner.id, "ability": ab.id, "from": owner.move.pos,
+				"to": owner.move.pos, "at": now, "target": -1})
+
+
+## Chained hits whose time has come (HitboxResolver._chain): the hop lands on its
+## target if it is still up, with the bolt drawn from the enemy before it.
+func _land_chain_hops() -> void:
+	if ctx.chain_hops.is_empty():
+		return
+	var keep: Array = []
+	var due: Array = []
+	for h in ctx.chain_hops:
+		(due if now >= float(h.at) else keep).append(h)
+	ctx.chain_hops = keep
+	for h in due:
+		var caster: Actor = get_actor(int(h.caster))
+		var target: Actor = get_actor(int(h.target))
+		var from: Actor = get_actor(int(h.from))
+		if caster == null or target == null or not target.alive:
+			continue
+		var ability: AbilityDef = h.ability
+		var events: Array[Dictionary] = []
+		events.append({"type": "chain", "source": caster.id, "from": int(h.from), "target": target.id, "ability": ability.id})
+		AbilityResolver.apply_effects(ctx, caster, ability, target, events)
+		for e in events:
+			emit(e)
+		if ability.fx_cast != &"":
+			var start: Vector2 = from.move.pos if from != null else caster.move.pos
+			# No source: the bolt starts at the enemy it leaps from, not at a hand.
+			var fx := {"type": "fx", "fx": ability.fx_cast, "source": -1, "by": caster.id, "ability": ability.id, "from": start,
+					"to": target.move.pos, "at": now, "target": target.id}
+			fx.merge({"reach": start.distance_to(target.move.pos), "seed": absi(hash([ability.id, target.id, roundi(now * 1000.0)])) % 100000}, true)
+			emit(fx)
+
+
 func _tick_periodic_buffs() -> void:
 	for id in _sorted(ctx.actors):
 		var a: Actor = ctx.actors[id]

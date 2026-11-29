@@ -49,9 +49,9 @@ func on_events(events: Array, effects: Dictionary) -> void:
 			_codes.append({"code": str(e.code), "on": int(e.get("on", -1)), "at": float(e.get("at", 0.0)),
 					"for": float(e.get("for", 2.0))})
 			continue
-		if FireEffects.draws(StringName(e.get("ability", ""))):
-			continue # the fire physics draws it (FireEffects)
 		var fx: FxDef = effects.get(StringName(e.get("fx", "")))
+		if FireEffects.draws(StringName(e.get("ability", ""))) and not (fx != null and fx.with_fire_look):
+			continue # the fire physics draws it (FireEffects)
 		if fx == null:
 			continue
 		if fx.tile_mode == FxDef.TileMode.SENSE:

@@ -27,3 +27,4 @@ effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("Resour
 targeting = 3
 aim = 1
 builds_points = true
+charges_base = 3

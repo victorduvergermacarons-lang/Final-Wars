@@ -702,7 +702,10 @@ func _fire_buffered() -> void:
 	var b := _buffered
 	_buffered = {}
 	_buffering = true
-	use_ability(b.ability, b.key)
+	if b.get("kit", false):
+		kit_fire(b.ability, b.e, b.charge, b.size)
+	else:
+		use_ability(b.ability, b.key)
 	_buffering = false
 
 
@@ -1202,6 +1205,15 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 	if needs_stance(hero, ability) and not casts_from_hoop(hero, ability):
 		enter_stance(ability.tree, ability.stance)
 		return
+	# Input buffering for the kits too (2026-11-29: the Fire combo's kick, pressed
+	# during the punch's global cooldown, was refused): pressed up to BUFFER_SECONDS
+	# early, it waits and goes off by itself.
+	if not _buffering:
+		var wait := ready_in(hero, ability)
+		if wait > 0.0 and wait <= BUFFER_SECONDS:
+			_buffered = {"kit": true, "ability": ability, "e": e, "charge": charge, "size": size,
+					"until": session.now() + wait + BUFFER_GRACE}
+			return
 	if ability.target in [AbilityDef.TargetType.ALLY, AbilityDef.TargetType.DEAD_ALLY] \
 			and ability.targeting == AbilityDef.TargetingMode.TARGETED:
 		_start_ally_select(ability, e)

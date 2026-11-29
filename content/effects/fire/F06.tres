@@ -6,8 +6,8 @@
 script = ExtResource("1")
 id = &"F06"
 kind = "whip"
-time_scale = 1.0
-time_scale_after = 1.0
+time_scale = 2.0
+time_scale_after = 2.0
 near = 40
 far = 80
 s0 = {"wout": 0.25, "wprep": 16.0, "wext": 0.5, "wret": 0.3, "waccel": 2.2, "wloop": 6.0, "wtilt": 0.1, "wthick": 2.0, "wtip": 0.6, "wtug": 5.0, "shed": 0.25, "stemp": 0.8, "popT": 1.0, "popR": 5.0, "popS": 0.8, "cool": 0.07, "fade": 0.03}

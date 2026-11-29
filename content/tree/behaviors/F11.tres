@@ -17,3 +17,4 @@ max_range = 0
 mana_cost = 15.0
 effects = Array[ExtResource("e")]([SubResource("a")])
 targeting = 4
+toggle = true

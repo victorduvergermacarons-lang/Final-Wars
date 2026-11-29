@@ -85,8 +85,11 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 		dir = Vector2.RIGHT
 	e.origin = FireEffect.place_origin(pos, dir)
 	if look.kind == "wheel":
-		# A full ring round the hero: the window is centred on them (2026-11-28).
+		# A full ring round the hero: the window is centred on them (2026-11-28) and
+		# follows them as drawn (2026-11-29).
 		e.origin = Vector2i(roundi(pos.x - 3.5), roundi(pos.y - 3.5))
+		e.follows = true
+		e.cast_pos = pos
 	if look.kind == "combust":
 		# Its explosion is at the target, up to 12 tiles off (its beam is drawn in code):
 		# the window is centred there, or a far explosion fell outside it (2026-11-28).
@@ -374,7 +377,9 @@ func advance(dt: float, actors: Array) -> void:
 ## The caster and the target move: the look follows them.
 func _follow(e: FireEffect, actors: Array) -> void:
 	for a in actors:
-		if a.id == e.caster_id and a.alive:
+		if a.id == e.caster_id and a.alive and e.follows:
+			e.follow = a.move.pos - e.cast_pos # the ring rides with its caster; its centre stays put in the window
+		elif a.id == e.caster_id and a.alive:
 			e.hero = e.to_local(a.move.pos)
 			if e.look.kind == "stream":
 				_follow_channel(e, a)
@@ -415,7 +420,7 @@ func _units(e: FireEffect, actors: Array) -> Array:
 	for a in actors:
 		if a.id == e.caster_id or not a.alive:
 			continue
-		var lp := e.to_local(a.move.pos)
+		var lp := e.to_local(a.move.pos - e.follow)
 		if lp.x < -8 or lp.y < -8 or lp.x > FireSim.SW + 8 or lp.y > FireSim.SW + 8:
 			continue
 		out.append(Vector3(lp.x, lp.y, a.move.radius * FireEffect.UNIT_CELLS_PER_TILE))
@@ -427,7 +432,8 @@ func _units(e: FireEffect, actors: Array) -> Array:
 func items(grid: GridModel) -> Array:
 	var out := []
 	for e in effects:
-		var top := Iso.to_screen(Vector2(e.origin) - Vector2(0.5, 0.5), e.base_h)
+		var top := Iso.to_screen(Vector2(e.origin) - Vector2(0.5, 0.5) + e.follow, e.base_h)
+		var moved := Vector2i(roundi(e.follow.x), roundi(e.follow.y))
 		for b in FireSim.BANDS:
 			var tile := Vector2i(-1, -1)
 			var i0 := clampi(b / 2, maxi(0, b - 7), mini(7, b))
@@ -436,7 +442,7 @@ func items(grid: GridModel) -> Array:
 					var i: int = i0 + int(sgn) * k
 					if i < maxi(0, b - 7) or i > mini(7, b):
 						continue
-					var t := e.origin + Vector2i(i, b - i)
+					var t := e.origin + moved + Vector2i(i, b - i)
 					if grid == null or grid.in_bounds(t):
 						tile = t
 						break

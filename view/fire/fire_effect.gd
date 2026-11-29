@@ -16,6 +16,12 @@ var look: FireLookDef
 var p: Dictionary          # the settings at the caster's mastery
 var slot := -1
 var origin := Vector2i.ZERO
+## A ring round its caster (kind "wheel": Flame Wheel, Combustion Blast) is drawn
+## following them (2026-11-29, user: it stayed boxed in its window where it started):
+## the window keeps its fluid in place and is drawn `follow` tiles from where it was cast.
+var follows := false
+var cast_pos := Vector2.ZERO
+var follow := Vector2.ZERO
 var base_h := 0.0          # the ground height the fire sits on (levels)
 var caster_id := -1
 var hero := Vector2.ZERO   # the caster, local cells

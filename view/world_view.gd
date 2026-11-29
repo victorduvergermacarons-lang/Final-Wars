@@ -432,7 +432,15 @@ func _unhandled_input(event: InputEvent) -> void:
 func actor_screen_pos(actor: Actor) -> Vector2:
 	# Jet Propulsion's lift and Phoenix Kick's arc (the fire looks) raise the hero as drawn.
 	return Iso.to_screen(actor.move.position_at(session.render_time()), actor_draw_height(actor)) \
-			- Vector2(0, fire.lift_px(actor.id) * PixelCamera.ART_SCALE)
+			- Vector2(0, (fire.lift_px(actor.id) + ride_lift_px(actor)) * PixelCamera.ART_SCALE)
+
+
+## Riding the Air Scooter, the hero sits on its ball (2026-11-29): art pixels up.
+const SCOOTER_LIFT_PX := 6.0
+
+
+func ride_lift_px(actor: Actor) -> float:
+	return SCOOTER_LIFT_PX if actor.buffs.has(&"air_scooter", session.render_time()) else 0.0
 
 
 ## The height (levels) an actor's feet are drawn at now.
@@ -1420,6 +1428,8 @@ func _draw_projectiles(grid: GridModel) -> void:
 			continue # drawn with its sprite in the back-to-front pass (FxPainter)
 		if WaterRopes.draws_projectile(p):
 			continue # Frost Shard: drawn in code by WaterRopes
+		if ability != null and ability.fx_cast != &"" and ContentDB.effects.has(ability.fx_cast) 				and ContentDB.effects[ability.fx_cast].front:
+			continue # its wind front shows it (Air Blast, Gust: no bullet, 2026-11-29)
 		if p.has("from"):
 			# Free movement: from its start point along its direction.
 			var at: Vector2 = p.from + p.dirv * clampf((t - p.start) * p.speed, 0.0, p.length)

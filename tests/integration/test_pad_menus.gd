@@ -142,3 +142,28 @@ func test_a_controller_works_the_title_menu_and_the_element_screen() -> void:
 	await wait_process_frames(3)
 	assert_null(menu.element_screen, "Circle: back")
 	menu.free()
+
+
+func test_the_d_pad_moves_between_the_title_menu_s_buttons() -> void:
+	var menu := MainMenu.new()
+	menu.store = CharacterStore.new("user://test_pad_menus_chars")
+	add_child(menu)
+	await wait_process_frames(2)
+	get_viewport().gui_release_focus()
+	var seen := {}
+	for i in 6:
+		var down := InputEventJoypadButton.new()
+		down.button_index = JOY_BUTTON_DPAD_DOWN
+		down.pressed = true
+		Input.parse_input_event(down)
+		await wait_process_frames(2)
+		var up := InputEventJoypadButton.new()
+		up.button_index = JOY_BUTTON_DPAD_DOWN
+		up.pressed = false
+		Input.parse_input_event(up)
+		await wait_process_frames(2)
+		var owner := get_viewport().gui_get_focus_owner()
+		if owner != null:
+			seen[owner] = true
+	assert_gt(seen.size(), 3, "the D-pad walks through several buttons")
+	menu.free()

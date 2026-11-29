@@ -7,6 +7,9 @@ extends Resource
 
 ## Where it sits: at the caster (toward its target or aim) or at a point (a landing).
 enum Anchor { CASTER, POINT }
+## Drawn even for an ability the fire physics draws (FireEffects.draws: its other
+## sprites give way to the fire): Sun Warrior's Breath's ring of flames (2026-11-29).
+@export var with_fire_look := false
 
 @export var id: StringName = &""
 @export var sheet: Texture2D

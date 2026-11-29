@@ -16,6 +16,10 @@ var damage_bonus: float = 1.0
 var spent_points := 0
 ## Extra levels from holding a charged ability's button (AbilityDef.charge_levels).
 var charge_levels := 0
+## Chained hits (Lightning Bolt) waiting their turn: {"caster", "ability", "from",
+## "target", "at"}; WorldSim lands each at its time (2026-11-29: the ricochet shows
+## hop by hop instead of every enemy hit at once).
+var chain_hops: Array = []
 ## Every hit of the ability being resolved right now is a critical strike (a
 ## timing bar's yellow zone). Set like damage_bonus.
 var force_crit: bool = false
