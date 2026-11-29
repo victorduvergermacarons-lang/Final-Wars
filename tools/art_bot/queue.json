@@ -4681,6 +4681,25 @@
      "color_file": "art/VA-02/VA-02-5_2026-11-29_1.png"
     }
    ]
+  },
+  {
+   "id": "ZR-04",
+   "asset": "Drifthorn fix",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous nose drooping over the mouth; a slightly stockier body. Same pose, facing, size, colours and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/va_se_3.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
