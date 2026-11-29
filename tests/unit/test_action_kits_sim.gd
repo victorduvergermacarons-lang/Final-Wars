@@ -176,3 +176,15 @@ func test_the_stance_button_s_pose_is_seen_by_everyone() -> void:
 	world.submit(hero.id, {"type": "pose", "mode": "Ice"})
 	var events := world.step()
 	assert_eq(hero.anim.act, &"pose:Blaze", "not a Fire mode: refused")
+
+
+func test_air_step_has_three_charges() -> void:
+	hero.mastered[&"A03"] = ContentDB.abilities[&"A03"]
+	var used := 0
+	for i in 4:
+		var from := hero.move.pos
+		_cast(&"A03", from + Vector2(0, -3 if i % 2 == 0 else 3))
+		world.advance(0.4)
+		if hero.move.pos.distance_to(from) > 0.5:
+			used += 1
+	assert_eq(used, 3, "three dashes in a row, the fourth waits")

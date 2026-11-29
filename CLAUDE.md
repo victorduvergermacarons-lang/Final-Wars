@@ -2472,6 +2472,45 @@ User requests after the fire / water merge. Tests: new cases in `test_element_ki
   facing south-east only: the right-hand facings use it as drawn, the left-hand ones mirrored,
   until the art bot makes their directions (running the script again picks them up).
 
+## Kit round 2 (2026-11-29)
+
+User requests and choices (fix only Circle's kick; Combustion 30% smaller in size; Fireball for
+the "meteor throw"; the ultimate as a 5th slot). Tests: new cases in `test_element_kits.gd`,
+`test_action_kits_sim.gd`, `test_stance_ultimates.gd`, `test_pad_menus.gd`.
+- **Menus:** focused buttons have a gold outline (`UiPalette.focus_box`; the paper theme's
+  focus style was empty, so a controller moved through the title menu with nothing showing).
+- **Water Pouch:** fills while walking, as long as water is within `water_fill_reach` (2 tiles).
+- **The Ice hoop shrinks** with its water: radius from HR (33 points) down to 45% of it
+  (`WaterRope.hoop_radius`, easing 0.25 px a frame).
+- **Kit presses are buffered** (up to 0.3 s early, as the action bar's): the Fire combo's kick,
+  pressed during the punch's global cooldown, was refused.
+- **Sun Warrior's Breath** shows a ring of flames round the hero (`sun_breath_ring`, the
+  flame_wheel still; `FxDef.with_fire_look` keeps it drawn beside the fire physics).
+- **Lightning Bolt's ricochet** lands hop by hop, 0.09 s apart (`HitboxResolver.CHAIN_HOP_SECONDS`,
+  `CombatContext.chain_hops`, `WorldSim._land_chain_hops`), each with its own bolt from the enemy
+  before.
+- **Flame Dash** 2/3 as long (1.3 tiles tapped, up to 4 held); **Fire Whip** twice as fast (hit at
+  0.375 s, its look at time_scale 2); **Combustion Blast** 1.75 tiles and its ring's look 30%
+  smaller; **ring looks follow their caster** (kind "wheel": `FireEffect.follows`, the window drawn
+  `follow` tiles from where it was cast).
+- **Jet Propulsion** is a toggle again (pressed again: down at once) and every landing bursts round
+  the hero (`jet_landing`, the buff's end ability, Phoenix Kick's ring still `jet_landing_ring`);
+  a buff turned off by hand fires its end ability too (`WorldSim._end_buff_ability`).
+- **Blaze Square:** Fireball (F07) instead of Blazing Combo.
+- **Air Step:** 3 charges, each back 2 s after use. **Air Blast:** half its wind, and no bullet
+  for projectiles with a wind front (Air Blast, Gust). **Air Scooter:** a 24 px ball
+  (`air_scooter_ball_small.png`), the hero drawn 6 art px above it (`WorldView.ride_lift_px`).
+- **Cyclone Spin:** the hero turns round twice (`ability_anims` "spin", the cast animation) with
+  its cyclone (`cyclone_spin_burst`; the held cyclone never showed: the spin has no buff).
+- **Ultimate slot** above the wheel (`UltimateSlot`): icon, cooldown, the R hold's ring, its name.
+- **Earth's toughness** under the hero: Stone Skin's stacks "n/3" (`WorldView._draw_toughness`;
+  stacks now sent in snapshots, `ActiveBuffs.stacks_dict`).
+- **Earth Leap** (Quake's Cross) is held: its landing moves forward from the hero as it grows
+  (kit keys `forward`, `seconds` 1.6; `PlayerInput.forward_point`; a sized leap reaches further),
+  and its landing lifts the tiles in a ring (`stomp_ring`, `fx_land`).
+- **Seismic Stomp** shows a red area that blinks (`taunt_area`, `FxDef.Motion.BLINK`) instead of
+  lifting the tiles.
+
 ## Two stances per element, ultimates, menus with a controller (branch `feature/stances-ultimates`, 2026-11-28)
 
 User brief: a complete basic template of every element's moves, to tweak one by one later.

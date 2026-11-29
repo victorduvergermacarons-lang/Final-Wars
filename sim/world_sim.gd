@@ -2986,7 +2986,7 @@ func _on_death(actor: Actor) -> void:
 ## landing effect there.
 func _end_buff_ability(owner: Actor, en: Dictionary) -> void:
 	if get_actor(int(en.source)) == null:
-		return
+		en.source = owner.id # a buff on yourself (Jet Propulsion) has no source: its owner's
 	_pending_hits.append({"caster": int(en.source), "ability": en.ability, "at": now, "bonus": 1.0,
 			"circle": [owner.move.pos, float(en.radius)]})
 	var ab: AbilityDef = en.ability

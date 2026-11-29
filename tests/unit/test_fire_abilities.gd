@@ -72,13 +72,14 @@ func test_no_draft_bars_on_kick_dart_whip_fireball_combo() -> void:
 		assert_null(_a(id).timing_bar, id)
 
 
-func test_fire_whip_cracks_0_75_s_after_the_cast_near_or_far() -> void:
+func test_fire_whip_cracks_0_375_s_after_the_cast_near_or_far() -> void:
+	# Twice as fast since 2026-11-29 (user; was 0.75 s).
 	for spot in [Vector2i(6, 5), Vector2i(9, 5)]:
 		foe.move.place(spot)
 		foe.hp = foe.current_stats(world.now).hp
 		hero.cooldowns = Cooldowns.new()
 		assert_eq(_cast("F06", null, Vector2(spot)), AbilityResolver.Result.OK)
-		world.advance(0.7)
+		world.advance(0.32)
 		assert_eq(_lost(foe), 0.0, "not yet at %s" % spot)
 		world.advance(0.1)
 		assert_gt(_lost(foe), 0.0, "cracked at %s" % spot)

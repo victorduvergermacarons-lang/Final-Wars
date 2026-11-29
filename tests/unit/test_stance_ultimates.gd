@@ -109,8 +109,19 @@ func test_jet_propulsion_flies_for_3_s() -> void:
 	hero.mastered[&"F11"] = _a("F11")
 	world.cast(hero, _a("F11"), hero)
 	assert_true(hero.buffs.is_flying(world.now), "flying")
-	world.advance(3.1)
+	world.advance(3.2)
 	assert_false(hero.buffs.is_flying(world.now), "3 s later it lands")
+	assert_gt(_lost(foe), 0.0, "and the landing burns what is around (2026-11-29)")
+	var hp := foe.hp
+	world.advance(1.0)
+	hero.cooldowns = Cooldowns.new()
+	world.cast(hero, _a("F11"), hero)
+	world.advance(0.2)
+	world.submit(hero.id, {"type": "cast", "ability": &"F11", "target": hero.id})
+	world.step()
+	world.step()
+	assert_false(hero.buffs.is_flying(world.now), "pressed again: down at once")
+	assert_lt(foe.hp, hp, "with its burst")
 
 
 func test_hovering_crosses_water_and_holes_and_lands_on_ground_after() -> void:
@@ -177,7 +188,11 @@ func test_lightning_ricochets_to_nearby_enemies() -> void:
 	world.rules.timing_bars_enabled = false
 	world.cast(hero, _a("F17"), foe)
 	assert_gt(_lost(foe), 0.0)
+	assert_eq(_lost(b), 0.0, "the ricochet comes a moment later (2026-11-29)")
+	world.advance(0.1)
 	assert_gt(_lost(b), 0.0, "first jump")
+	assert_eq(_lost(c), 0.0, "one hop at a time")
+	world.advance(0.1)
 	assert_gt(_lost(c), 0.0, "second jump")
 	assert_eq(_lost(far), 0.0, "too far to jump to")
 

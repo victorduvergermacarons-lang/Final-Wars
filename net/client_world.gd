@@ -241,6 +241,9 @@ func _apply_actor(a: Actor, d: Dictionary) -> void:
 		var buff: BuffDef = content.buffs.get(StringName(id))
 		if buff != null:
 			a.buffs.set_expiry(buff, d.buffs[id])
+	var stacks: Dictionary = d.get("stacks", {})
+	for id in stacks:
+		a.buffs.set_stacks(StringName(id), int(stacks[id]))
 	if a is Hero:
 		_apply_hero_extras(a as Hero, d)
 	elif a is Enemy:

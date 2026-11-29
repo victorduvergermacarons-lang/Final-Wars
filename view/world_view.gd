@@ -1108,6 +1108,7 @@ func _draw_actor(a: Actor) -> void:
 			_draw_bar(top + Vector2(-14, -10), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
 			_draw_cast_bar(a, feet, now)
 			_draw_points(a as Hero, top + Vector2(0, -34))
+			_draw_toughness(a as Hero, feet, now)
 		return
 	if a is Hero:
 		var color: Color = HERO_COLORS[(a.id - 1) % HERO_COLORS.size()]
@@ -1490,6 +1491,28 @@ func _draw_facing(feet: Vector2, facing: Vector2, color: Color) -> void:
 
 ## Air's wind charges (Hero.element_points): a row of dots over the name, filled for
 ## each charge (2026-11-22). Air heroes always show them, others once they have one.
+## Earth's toughness under the hero (2026-11-29): Stone Skin's stacks, 0 to 3, as a
+## number on a stone badge, while the hero is an Earth bender or has some.
+func _draw_toughness(h: Hero, feet: Vector2, now: float) -> void:
+	var n := h.buffs.stacks(&"stone_skin", now)
+	if h.element != &"earth" and n <= 0:
+		return
+	var most := 3
+	var buff: BuffDef = ContentDB.buffs.get(&"stone_skin")
+	if buff != null:
+		most = buff.max_stacks
+	var at := feet + Vector2(0, 14)
+	_overlay.append(func():
+		var box := Rect2(at - Vector2(13, 8), Vector2(26, 15))
+		draw_rect(box, Color(0.28, 0.27, 0.25, 0.9) if n > 0 else Color(0.1, 0.1, 0.1, 0.6))
+		draw_rect(box, Color(0.78, 0.77, 0.74) if n > 0 else Color(0.5, 0.5, 0.5), false, 1.0)
+		var t := "%d/%d" % [n, most]
+		var f := ThemeDB.fallback_font
+		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		draw_string_outline(f, at + Vector2(-w * 0.5, 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color.BLACK)
+		draw_string(f, at + Vector2(-w * 0.5, 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 0.95, 0.85)))
+
+
 func _draw_points(h: Hero, center: Vector2) -> void:
 	var most: int = session.rules().element_points_max
 	if most <= 0 or (h.element != &"air" and h.element_points <= 0):

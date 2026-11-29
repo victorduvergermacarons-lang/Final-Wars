@@ -57,7 +57,8 @@ enum Anchor { CASTER, POINT }
 ## mirrors it now and then (flames), SWAY rocks it a little either way.
 ## PULSE breathes its opacity (70-100%), DROP falls from `motion_amount` levels
 ## above onto its place over the first 40% of its time (a dropped boulder).
-enum Motion { NONE, SPIN, BOB, ORBIT, FLICKER, SWAY, PULSE, DROP }
+## BLINK (2026-11-29): on and off motion_hz times a second (Seismic Stomp's red area).
+enum Motion { NONE, SPIN, BOB, ORBIT, FLICKER, SWAY, PULSE, DROP, BLINK }
 @export var motion: Motion = Motion.NONE
 ## Cycles per second (turns for SPIN and ORBIT).
 @export var motion_hz: float = 0.5

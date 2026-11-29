@@ -223,12 +223,13 @@ func _dash_distance(seconds: float) -> float:
 	return (hero.move.to_point if hero.move.gliding else hero.move.pos).distance_to(from)
 
 
-func test_flame_dash_goes_two_tiles_on_a_tap_and_up_to_six_held() -> void:
+func test_flame_dash_goes_a_third_of_its_reach_on_a_tap_and_up_to_four_held() -> void:
+	# 2/3 as long since 2026-11-29 (user): 1.3 tiles on a tap, up to 4 held (was 2 and 6).
 	var tap := await _dash_distance(0.0)
-	assert_almost_eq(tap, 2.0, 0.3, "a tap: 2 tiles")
+	assert_almost_eq(tap, 1.33, 0.3, "a tap: about 1.3 tiles")
 	await wait_seconds(0.3)
 	var held := await _dash_distance(1.1)
-	assert_gt(held, tap + 1.5, "held: further (up to 6)")
+	assert_gt(held, tap + 1.2, "held: further (up to 4)")
 
 
 func test_punches_and_the_kick_step_forward() -> void:
@@ -286,7 +287,7 @@ func test_the_second_stance_puts_its_own_move_on_square() -> void:
 	assert_true(input.kit_entry(X).weapon, "stance 1: the weapon")
 	client.kit_mode = 1
 	assert_false(input.kit_entry(X).weapon, "Blaze: its own move")
-	assert_eq(input.kit_entry(X).tap.id, &"F09")
+	assert_eq(input.kit_entry(X).tap.id, &"F07", "Fireball (2026-11-29; Blazing Combo before)")
 
 
 func test_a_held_stream_ends_when_the_button_is_let_go() -> void:
@@ -356,3 +357,26 @@ func test_water_whip_picks_the_nearest_enemy_itself() -> void:
 	await _tap(Y)
 	await wait_seconds(0.8)
 	assert_lt(wolf.hp, hp, "the rope found the wolf behind the hero")
+
+
+func test_fast_presses_still_do_the_whole_fire_combo() -> void:
+	# 2026-11-29: the kick, pressed during the punch's global cooldown, waits for it.
+	hero.mana = 999.0
+	for i in 3:
+		await _tap(B)
+		await wait_seconds(0.12)
+	await wait_seconds(0.5)
+	assert_true(_cooling(&"F02"), "the third press kicked")
+
+
+func test_earth_leap_s_landing_moves_forward_while_held() -> void:
+	_element(&"earth")
+	assert_true(input.switch_mode())
+	assert_eq(input.mode_name(), "Quake")
+	input.press_button(A)
+	input._pressed[A].start -= 0.5
+	var near := input.forward_point(hero, (input._growing(input._pressed[A]).ability as AbilityDef).sized(input._growing(input._pressed[A]).size))
+	input._pressed[A].start -= 0.9
+	var far := input.forward_point(hero, (input._growing(input._pressed[A]).ability as AbilityDef).sized(input._growing(input._pressed[A]).size))
+	assert_gt(far.distance_to(hero.move.pos), near.distance_to(hero.move.pos), "held longer: further ahead")
+	input.release_button(A)

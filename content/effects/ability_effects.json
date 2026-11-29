@@ -14,7 +14,7 @@
 	"A05": {"cast": "air_blast_wind"},
 	"F08": {"tiles": "burning_ground"},
 	"E06": {"tiles": "sinkhole_sand"},
-	"E04": {"cast": "stomp_ring"},
+	"E04": {"cast": "taunt_area"},
 	"E08": {"cast": "stomp_ring"},
 	"E11": {"tiles": "quake_cracks"},
 	"E20": {"tiles": "quake_cracks"},
@@ -54,6 +54,6 @@
 	"A16": {"cast": "updraft"},
 	"A12": {"held": "suffocate_ring"},
 	"A10": {"projectile": "tornado"},
-	"A13": {"held": "cyclone_spin"},
+	"A13": {"cast": "cyclone_spin_burst"},
 	"A15": {"tiles": "hurricane"}
 }

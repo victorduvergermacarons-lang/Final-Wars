@@ -49,7 +49,9 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 			break
 	if raw.is_empty():
 		return {}
-	var out := {"weapon": weapon, "in_front": raw.get("in_front", false)}
+	var out := {"weapon": weapon, "in_front": raw.get("in_front", false), "forward": bool(raw.get("forward", false))}
+	if raw.has("seconds"):
+		out.seconds = float(raw.seconds) # its own hold time (Earth Leap)
 	if raw.has("min"):
 		out.min = float(raw.min)
 	for key in ["tap", "hold", "charge", "grow", "held"]:

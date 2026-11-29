@@ -51,6 +51,11 @@ func _pick_hero(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
 	var acted := t - float(times.get("act_at", Hero.NEVER))
 	var first := action_first_frame(hero, art)
 	if act != "" and acted >= 0.0 and acted < (art.frame_count(act) - first) / art.anim_fps(act):
+		var turns := float(_own(hero, art, StringName(hero.anim.act)).get("spin", 0.0)) if hero != null else 0.0
+		if turns > 0.0:
+			# A spin (Cyclone Spin, 2026-11-29): the hero turns round `spin` times over it.
+			var length := (art.frame_count(act) - first) / art.anim_fps(act)
+			dir = art.direction_for_angle(actor.facing_angle + TAU * turns * acted / maxf(length, 0.01), actor.facing)
 		return _from(art, act, dir, first, acted)
 	var entry := _stance_entry(hero, art, dir, t)
 	if not entry.is_empty():

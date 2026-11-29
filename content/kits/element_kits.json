@@ -52,7 +52,7 @@
 			"Quake": {
 				"X": {"tap": "E25"},
 				"Y": {"grow": "E11", "min": 0.3},
-				"A": {"tap": "E26"},
+				"A": {"grow": "E26", "min": 0.25, "forward": true, "seconds": 1.6},
 				"B": {"tap": "E06", "in_front": 2},
 				"ultimate": "E20",
 				"ultimate_in_front": 2

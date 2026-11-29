@@ -1094,7 +1094,7 @@ func release_button(slot: int) -> void:
 ## (Flame Dash) from its "min" as soon as it is pressed.
 func _growing(p: Dictionary) -> Dictionary:
 	var held: float = session.render_time() - float(p.start)
-	var full := ElementKits.hold_seconds(p.entry.weapon)
+	var full := float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon)))
 	if p.entry.has("grow"):
 		var lo := float(p.entry.get("min", ElementKits.hold_min_size()))
 		return {"ability": p.entry.grow, "size": lerpf(lo, 1.0, clampf(held / full, 0.0, 1.0))}
@@ -1118,7 +1118,7 @@ func _update_holds() -> void:
 		if p.fired:
 			continue
 		var held: float = session.render_time() - float(p.start)
-		if (p.entry.has("hold") or p.entry.has("grow")) and held >= ElementKits.hold_seconds(p.entry.weapon):
+		if (p.entry.has("hold") or p.entry.has("grow")) and held >= float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))):
 			p.fired = true
 			_clear_hold_aim()
 			kit_fire(p.entry.get("hold", p.entry.get("grow")), p.entry)
@@ -1143,7 +1143,10 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		if g.is_empty():
 			return false
 		ability = (g.ability as AbilityDef).sized(g.size)
-	point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
+	if p.entry.get("forward", false):
+		point = forward_point(hero, ability)
+	else:
+		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
 	var pv := AimPreview.preview(session.grid(), session.rules(), session.actors(), hero, ability, point,
 			null, session.now())
 	client.aim = {"ability": ability, "tiles": pv.tiles, "point": point, "valid": true, "hold": true,
@@ -1168,7 +1171,7 @@ func hold_progress(slot: int) -> float:
 		return -1.0
 	var held: float = session.render_time() - float(p.start)
 	if p.entry.has("hold") or p.entry.has("grow"):
-		return clampf(held / ElementKits.hold_seconds(p.entry.weapon), 0.0, 1.0)
+		return clampf(held / float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))), 0.0, 1.0)
 	if p.entry.has("charge"):
 		var a: AbilityDef = p.entry.charge
 		var full := a.charge_seconds_per_level * maxf(a.charge_max_extra, 1)
@@ -1222,6 +1225,8 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 	if ability.targeting == AbilityDef.TargetingMode.SELF or (ability.hitbox != null \
 			and ability.hitbox.shape in [HitboxDef.Shape.NONE, HitboxDef.Shape.SELF_CIRCLE]):
 		intent.target = hero.id
+	elif e.get("forward", false):
+		intent.aim = forward_point(hero, ability.sized(size) if size < 1.0 else ability)
 	elif e.get("in_front", false):
 		intent.aim = _in_front_tile(hero, _front_distance(e))
 	else:
@@ -1325,6 +1330,19 @@ func _end_channel(ability: AbilityDef) -> void:
 	var c = hero.casting.get("ability")
 	if c is AbilityDef and (c as AbilityDef).id == ability.id:
 		session.send_intent({"type": "cancel_cast"})
+
+
+## A held leap's landing (Earth Leap, 2026-11-29): straight ahead the way the hero
+## aims, as far as the hold has grown its reach (the sized ability).
+func forward_point(hero: Hero, ability: AbilityDef) -> Vector2:
+	var facing := _sent_angle if absf(_sent_angle) <= PI else hero.aim_angle
+	if InputDevice.using_pad() and InputDevice.right_stick() != Vector2.ZERO:
+		facing = Mover.stick_to_grid(InputDevice.right_stick()).angle()
+	elif InputDevice.using_pad() and _stick != Vector2.ZERO:
+		facing = Mover.stick_to_grid(_stick).angle()
+	elif not InputDevice.using_pad() and view != null:
+		facing = mouse_angle(hero, world_mouse())
+	return hero.move.position_at(session.render_time()) + Vector2.from_angle(facing) * _reach(ability)
 
 
 ## How far in front an in_front ability lands (its kit entry's number; true = 1).

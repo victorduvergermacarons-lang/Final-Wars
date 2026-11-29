@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-300 keys, 13 with a file, 287 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+302 keys, 13 with a file, 289 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -247,6 +247,8 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `fire_inferno_burn_hit` | Inferno: its ground zone hurts someone standing in it | **missing** |
 | `fire_inferno_cast` | Inferno is used | **missing** |
 | `fire_jet_propulsion_cast` | Jet Propulsion is used | **missing** |
+| `fire_jet_propulsion_landing_cast` | Jet Propulsion landing is used | **missing** |
+| `fire_jet_propulsion_landing_hit` | Jet Propulsion landing lands on someone | **missing** |
 | `fire_kick_cast` | Fire Kick is used | **missing** |
 | `fire_kick_hit` | Fire Kick lands on someone | **missing** |
 | `fire_lightning_bolt_cast` | Lightning Bolt is used | **missing** |

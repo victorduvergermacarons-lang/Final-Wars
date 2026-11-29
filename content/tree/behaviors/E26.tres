@@ -18,6 +18,7 @@ power = 1.2
 [resource]
 script = ExtResource("2_def")
 id = &"E26"
+fx_land = &"stomp_ring"
 max_range = 4
 mana_cost = 8
 targeting = 3

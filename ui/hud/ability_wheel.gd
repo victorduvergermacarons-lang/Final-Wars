@@ -16,6 +16,10 @@ const NOTE_HEIGHT := 18.0
 
 var hud: Hud
 var slots: Array[SlotButton] = []
+## The stance's ultimate, above the wheel (2026-11-29).
+var ultimate: UltimateSlot
+## Room above the wheel for it (its square and its name).
+const ULT_ROW := 76.0
 var _note: Label
 var _shown_revision := -1
 
@@ -26,16 +30,19 @@ func _init(p_hud: Hud) -> void:
 	# Each square has its name under it (2026-11-29): rows are that much taller.
 	var step := SlotButton.SIZE + Vector2(GAP, GAP + SlotButton.NAME_HEIGHT)
 	custom_minimum_size = Vector2(SlotButton.SIZE.x * 3.0 + GAP * 2.0,
-			step.y * 3.0 - GAP + NOTE_HEIGHT)
+			ULT_ROW + step.y * 3.0 - GAP + NOTE_HEIGHT)
 	size = custom_minimum_size
 	for i in ActionBarModel.SLOT_COUNT:
 		var b := SlotButton.new(i, hud)
-		b.position = PLACES[i] * step
+		b.position = PLACES[i] * step + Vector2(0, ULT_ROW)
 		b.size = SlotButton.SIZE
 		add_child(b)
 		slots.append(b)
 	_note = Label.new()
-	_note.position = Vector2(0, step.y * 3.0 - GAP)
+	_note.position = Vector2(0, ULT_ROW + step.y * 3.0 - GAP)
+	ultimate = UltimateSlot.new(hud)
+	ultimate.position = Vector2((custom_minimum_size.x - UltimateSlot.SIZE.x) * 0.5, 0)
+	add_child(ultimate)
 	_note.size = Vector2(custom_minimum_size.x, NOTE_HEIGHT)
 	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_note.add_theme_font_size_override("font_size", 11)
@@ -64,7 +71,5 @@ func note_text() -> String:
 	var held: float = hud.input.stance_progress() if hud.input != null else -1.0
 	if held >= 0.0 and ult != null:
 		return "%s: %d%%" % [ult.display_name, int(held * 100.0)]
-	var text := "%s stance  %s: switch" % [mode, key]
-	if ult != null:
-		text += ", hold: %s" % ult.display_name
-	return text
+	# The ultimate has its own slot above the wheel (2026-11-29): only the stance here.
+	return "%s stance  %s: switch" % [mode, key]

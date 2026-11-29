@@ -314,6 +314,8 @@ static func apply_motion(item: Dictionary, fx: FxDef, since: float) -> Dictionar
 			item.lift = float(item.lift) + sin(phase * TAU) * fx.motion_amount
 		FxDef.Motion.FLICKER:
 			item.mirror = int(floor(phase)) % 2 == 1
+		FxDef.Motion.BLINK:
+			alpha *= 1.0 if fmod(phase, 1.0) < 0.5 else 0.2
 		FxDef.Motion.SWAY:
 			item.angle = sin(phase * TAU) * fx.motion_amount
 			item.rotate = true

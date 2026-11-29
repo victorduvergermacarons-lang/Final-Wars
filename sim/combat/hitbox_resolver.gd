@@ -188,6 +188,12 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 				AbilityResolver.apply_area_effects(ctx, caster, ability, ctx.cast_tiles, events)
 			elif hb.radius > 0.0 and AbilityResolver.has_target_effects(ability):
 				hit_circle_at(ctx, caster, ability, end, hb.radius, events)
+			if hb.shape == HitboxDef.Shape.LEAP and ability.fx_land != &"":
+				# Its landing effect where it comes down, as it lands (Earth Leap's ring of
+				# lifting tiles, 2026-11-29).
+				events.append({"type": "fx", "fx": ability.fx_land, "source": caster.id, "ability": ability.id,
+						"from": end, "to": end, "at": ctx.now + 0.35, # (the leap takes 0.35 s)
+						"radius": maxf(hb.radius, 1.0)})
 		HitboxDef.Shape.TILES:
 			pass # handled as a GROUND ability on the tile grid (CastResolver)
 	ctx.continuous = false

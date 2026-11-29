@@ -200,7 +200,7 @@ ability_anims = {
 &"A09": {"anim": "scooter_ride"},
 &"A10": {"anim": "bend_storm", "strike": 5},
 &"A12": {"anim": "bend_control", "strike": 5},
-&"A13": {"anim": "bend_spin"},
+&"A13": {"anim": "cast", "spin": 2.0},
 &"A24": {"anim": "air_palm", "strike": 4},
 &"A25": {"anim": "bend_push", "strike": 3},
 &"A26": {"anim": "bend_control", "strike": 4},

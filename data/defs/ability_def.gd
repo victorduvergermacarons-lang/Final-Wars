@@ -245,8 +245,10 @@ func sized(fraction: float) -> AbilityDef:
 			hb.angle = maxf(hb.angle * f, 20.0) # it widens as it grows
 		HitboxDef.Shape.RECT, HitboxDef.Shape.PROJECTILE, HitboxDef.Shape.DASH:
 			hb.reach *= f
-		HitboxDef.Shape.CIRCLE, HitboxDef.Shape.SELF_CIRCLE, HitboxDef.Shape.LEAP:
+		HitboxDef.Shape.CIRCLE, HitboxDef.Shape.SELF_CIRCLE:
 			hb.radius *= f
+		HitboxDef.Shape.LEAP:
+			hb.reach *= f # a held leap goes further; its landing area stays (2026-11-29)
 		HitboxDef.Shape.LOB:
 			hb.reach *= f
 			hb.radius = maxf(hb.radius * f, 0.3)

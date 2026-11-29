@@ -152,6 +152,7 @@ func ability_anim(ability_id: StringName) -> Dictionary:
 		return {"anim": str(e.get("anim", "")), "weapon": str(e.get("weapon", "")), "strike": int(e.get("strike", 0)),
 				"windup": str(e.get("windup", "")), "loop": str(e.get("loop", "")),
 				"from_start": bool(e.get("from_start", false)), "launch": e.get("launch", {}),
+				"spin": float(e.get("spin", 0.0)),
 				"hand_behind": e.get("hand_behind", [])}
 	return {}
 

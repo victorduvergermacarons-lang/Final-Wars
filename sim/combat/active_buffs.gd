@@ -123,6 +123,22 @@ func stacks(id: StringName, now: float) -> int:
 	return int(_active[id].get("stacks", 1)) if has(id, now) else 0
 
 
+## Stacks of the buffs with more than one, for replication: {id: n} (2026-11-29:
+## Stone Skin's toughness shows under the hero on every screen).
+func stacks_dict() -> Dictionary:
+	var d := {}
+	for id in _active:
+		var n := int(_active[id].get("stacks", 1))
+		if n > 1:
+			d[id] = n
+	return d
+
+
+func set_stacks(id: StringName, n: int) -> void:
+	if _active.has(id):
+		_active[id].stacks = n
+
+
 ## Plain data for replication: {id: expires}.
 func to_dict() -> Dictionary:
 	var d := {}
