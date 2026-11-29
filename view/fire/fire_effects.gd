@@ -481,6 +481,13 @@ static func band_of(x: float, y: float) -> int:
 	return (int(floor(x)) >> 4) + (int(floor(y)) >> 4)
 
 
+## The band Combustion Blast's beam is drawn with: the caster's, kept inside the window.
+## The window is centred on the target (up to 12 tiles off), so a caster more than about
+## 4 tiles away stands outside it, in a band no item draws: the beam never showed.
+static func beam_band(e: FireEffect) -> int:
+	return clampi(band_of(e.hero.x, e.hero.y), 0, FireSim.BANDS - 1)
+
+
 func _px(canvas: CanvasItem, top: Vector2, x: float, y: float, c: Color, w := 1, h := 1) -> void:
 	var s := PixelCamera.ART_SCALE
 	canvas.draw_rect(Rect2(top + Vector2(roundf(x), roundf(y)) * s, Vector2(w, h) * s), c)
@@ -526,7 +533,7 @@ func _draw_parts(canvas: CanvasItem, item: Dictionary) -> void:
 		_line(canvas, top, p0 - Vector2(0, wt >> 1), p1 - Vector2(0, wt >> 1), _ramp(3), wt + 1)
 		_line(canvas, top, p0, p1, _ramp(1), maxi(1, wt - 1))
 	# Combustion Blast: the first laser and the beam, from the eyes, drawn with the hero's band
-	if (e.streak > 0.0 or e.beam > 0.0) and band_of(e.hero.x, e.hero.y) == b:
+	if (e.streak > 0.0 or e.beam > 0.0) and beam_band(e) == b:
 		_draw_beam(canvas, top, e)
 	# Inferno's warning: the dotted, blinking outline of its blocks, on the floor
 	if not e.marker.is_empty(): # blinking while warned, dim while it burns
