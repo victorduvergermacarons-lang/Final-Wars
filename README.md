@@ -951,6 +951,288 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
 
+### EN-05-1+idle-breathing-slowly-tail-swaying@south-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+idle-breathing-slowly-tail-swaying@south-east](art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: idle, breathing slowly, tail swaying</sub>
+
+### EN-05-1+idle-breathing-slowly-tail-swaying@north-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+idle-breathing-slowly-tail-swaying@north-east](art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: idle, breathing slowly, tail swaying</sub>
+
+### EN-05-1+running-fast@south-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+running-fast@south-east](art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: running fast</sub>
+
+### EN-05-1+running-fast@north-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+running-fast@north-east](art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: running fast</sub>
+
+### EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east](art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: pouncing forward and swiping with a front paw</sub>
+
+### EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east](art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: pouncing forward and swiping with a front paw</sub>
+
+### EN-05-1+collapsing-to-the-ground-and-dying@south-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+collapsing-to-the-ground-and-dying@south-east](art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: collapsing to the ground and dying</sub>
+
+### EN-05-1+collapsing-to-the-ground-and-dying@north-east · Moon jaguars (2026-11-29)
+
+![EN-05-1+collapsing-to-the-ground-and-dying@north-east](art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-05-1.png: collapsing to the ground and dying</sub>
+
+### EN-07-1+idle-standing-still-runes-glowing-softly@south-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+idle-standing-still-runes-glowing-softly@south-east](art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: idle, standing still, runes glowing softly</sub>
+
+### EN-07-1+idle-standing-still-runes-glowing-softly@north-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+idle-standing-still-runes-glowing-softly@north-east](art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: idle, standing still, runes glowing softly</sub>
+
+### EN-07-1+walking-forward-with-heavy-steps@south-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+walking-forward-with-heavy-steps@south-east](art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: walking forward with heavy steps</sub>
+
+### EN-07-1+walking-forward-with-heavy-steps@north-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+walking-forward-with-heavy-steps@north-east](art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: walking forward with heavy steps</sub>
+
+### EN-07-1+raising-both-fists-and-slamming-them-ont@south-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+raising-both-fists-and-slamming-them-ont@south-east](art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: raising both fists and slamming them onto the ground</sub>
+
+### EN-07-1+raising-both-fists-and-slamming-them-ont@north-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+raising-both-fists-and-slamming-them-ont@north-east](art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: raising both fists and slamming them onto the ground</sub>
+
+### EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east](art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: crumbling apart into a pile of rubble</sub>
+
+### EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east · Stone sentinels (2026-11-29)
+
+![EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east](art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/EN-07-1.png: crumbling apart into a pile of rubble</sub>
+
+### TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east · Tidereach animals (2026-11-29)
+
+![TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east](art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-02-3.png: idle, throat pulsing and its spots glowing</sub>
+
+### TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east · Tidereach animals (2026-11-29)
+
+![TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east](art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-02-3.png: idle, throat pulsing and its spots glowing</sub>
+
+### TR-02-3+hopping-forward@south-east · Tidereach animals (2026-11-29)
+
+![TR-02-3+hopping-forward@south-east](art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-02-3.png: hopping forward</sub>
+
+### TR-02-3+hopping-forward@north-east · Tidereach animals (2026-11-29)
+
+![TR-02-3+hopping-forward@north-east](art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-02-3.png: hopping forward</sub>
+
+### BE-02-3+idle-breathing-slowly@north-east · Bedrun animals (2026-11-29)
+
+![BE-02-3+idle-breathing-slowly@north-east](art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/BE-02-3.png: idle, breathing slowly</sub>
+
+### BE-02-3+walking-slowly-forward@north-east · Bedrun animals (2026-11-29)
+
+![BE-02-3+walking-slowly-forward@north-east](art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/BE-02-3.png: walking slowly forward</sub>
+
+### TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east](art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-5.png: idle, breathing slowly, head bobbing gently</sub>
+
+### TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east](art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-5.png: idle, breathing slowly, head bobbing gently</sub>
+
+### TR-03-5+walking-slowly-forward@south-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-5+walking-slowly-forward@south-east](art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-5.png: walking slowly forward</sub>
+
+### TR-03-5+walking-slowly-forward@north-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-5+walking-slowly-forward@north-east](art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-5.png: walking slowly forward</sub>
+
+### TR-03-11+idle-lying-still-tail-swaying-slightly@south-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+idle-lying-still-tail-swaying-slightly@south-east](art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: idle, lying still, tail swaying slightly</sub>
+
+### TR-03-11+idle-lying-still-tail-swaying-slightly@north-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+idle-lying-still-tail-swaying-slightly@north-east](art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: idle, lying still, tail swaying slightly</sub>
+
+### TR-03-11+crawling-forward-low-to-the-ground@south-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+crawling-forward-low-to-the-ground@south-east](art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: crawling forward low to the ground</sub>
+
+### TR-03-11+crawling-forward-low-to-the-ground@north-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+crawling-forward-low-to-the-ground@north-east](art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: crawling forward low to the ground</sub>
+
+### TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east](art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: lunging forward and snapping its jaws shut</sub>
+
+### TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east](art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: lunging forward and snapping its jaws shut</sub>
+
+### TR-03-11+rolling-onto-its-back-and-dying@south-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+rolling-onto-its-back-and-dying@south-east](art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: rolling onto its back and dying</sub>
+
+### TR-03-11+rolling-onto-its-back-and-dying@north-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+rolling-onto-its-back-and-dying@north-east](art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: rolling onto its back and dying</sub>
+
+### AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east](art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AS-03-6.png: flying in place, wings flapping, embers glowing</sub>
+
+### AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east](art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AS-03-6.png: flying in place, wings flapping, embers glowing</sub>
+
+### AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east](art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-6.png: rising up out of a hole in the ground, dirt spraying</sub>
+
+### AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east](art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-6.png: rising up out of a hole in the ground, dirt spraying</sub>
+
+### AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east](art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-6.png: rearing back and firing sharp green crystal shards from its back</sub>
+
+### AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east](art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-6.png: rearing back and firing sharp green crystal shards from its back</sub>
+
+### AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east](art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-6.png: idle, swaying slowly, mouth opening and closing</sub>
+
+### AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east](art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-6.png: idle, swaying slowly, mouth opening and closing</sub>
+
+### AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east](art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: idle, breathing, smoke rising from its back</sub>
+
+### AN-02-7+running-fast@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+running-fast@north-east](art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: running fast</sub>
+
+### AN-02-7+biting-forward@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+biting-forward@north-east](art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: biting forward</sub>
+
+### AN-02-7+crouching-and-pouncing-forward@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+crouching-and-pouncing-forward@north-east](art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: crouching and pouncing forward</sub>
+
+### AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east](art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
+
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@north](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_preview.gif)

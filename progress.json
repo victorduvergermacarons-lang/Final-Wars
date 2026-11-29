@@ -10477,16 +10477,1083 @@
       "preview": [
         "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f_2026-11-29_preview.gif"
       ]
+    },
+    "EN-05-1+idle-breathing-slowly-tail-swaying@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018937716570165422
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-05-1+idle-breathing-slowly-tail-swaying@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02358185379372703
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-05-1+running-fast@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018488375233279335
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-05-1+running-fast@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019004681136873033
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023690779434310062
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019239635288715362
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-05-1+collapsing-to-the-ground-and-dying@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01889256343576643
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-05-1+collapsing-to-the-ground-and-dying@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_1.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_2.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_3.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_4.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_5.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_6.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_7.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_8.png",
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02701613536145952
+      },
+      "preview": [
+        "art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+idle-standing-still-runes-glowing-softly@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.025356103347407448
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+idle-standing-still-runes-glowing-softly@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.020287319666809505
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+walking-forward-with-heavy-steps@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023949061473210652
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+walking-forward-with-heavy-steps@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01922232968939675
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+raising-both-fists-and-slamming-them-ont@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019899815016322667
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+raising-both-fists-and-slamming-them-ont@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02072414231300354
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018666669070720673
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_1.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_2.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_3.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_4.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_5.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_6.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_7.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_8.png",
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01927295079496172
+      },
+      "preview": [
+        "art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_1.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_2.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_3.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_4.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_5.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_6.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_7.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_8.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02079480879836612
+      },
+      "preview": [
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_1.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_2.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_3.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_4.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_5.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_6.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_7.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_8.png",
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02395324691798952
+      },
+      "preview": [
+        "art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-02-3+hopping-forward@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_1.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_2.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_3.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_4.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_5.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_6.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_7.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_8.png",
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018655615654256608
+      },
+      "preview": [
+        "art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-02-3+hopping-forward@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_1.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_2.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_3.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_4.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_5.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_6.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_7.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_8.png",
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019255770365397135
+      },
+      "preview": [
+        "art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "BE-02-3+idle-breathing-slowly@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_1.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_2.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_3.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_4.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_5.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_6.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_7.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_8.png",
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02659108307626512
+      },
+      "preview": [
+        "art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "BE-02-3+walking-slowly-forward@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_1.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_2.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_3.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_4.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_5.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_6.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_7.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_8.png",
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01881712274418937
+      },
+      "preview": [
+        "art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.024510874695248073
+      },
+      "preview": [
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019354282253318363
+      },
+      "preview": [
+        "art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-5+walking-slowly-forward@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.027650901317596434
+      },
+      "preview": [
+        "art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-5+walking-slowly-forward@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.022331856290499368
+      },
+      "preview": [
+        "art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+idle-lying-still-tail-swaying-slightly@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019731273896164366
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+idle-lying-still-tail-swaying-slightly@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02381363605128394
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+crawling-forward-low-to-the-ground@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.029304351488749186
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+crawling-forward-low-to-the-ground@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02388459385765923
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018791459514035116
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019128587186336518
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+rolling-onto-its-back-and-dying@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01894643570979436
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+rolling-onto-its-back-and-dying@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01886284883154763
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_1.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_2.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_3.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_4.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_5.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01828671887848112
+      },
+      "preview": [
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_1.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_2.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_3.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_4.png",
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_5.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01831756724251641
+      },
+      "preview": [
+        "art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018992442084683314
+      },
+      "preview": [
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018635335557990605
+      },
+      "preview": [
+        "art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018963051809204948
+      },
+      "preview": [
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01934718410836326
+      },
+      "preview": [
+        "art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019225472887357077
+      },
+      "preview": [
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019088108307785456
+      },
+      "preview": [
+        "art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023853464371628233
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+running-fast@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01681395180357827
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+biting-forward@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01891670775413513
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+crouching-and-pouncing-forward@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02680633434984419
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01934890255000856
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_preview.gif"
+      ]
     }
   },
   "failures": {},
   "runs": [
-    {
-      "date": "2026-11-14",
-      "made": [],
-      "failed": [],
-      "stopped": "out of generations"
-    },
     {
       "date": "2026-11-14",
       "made": [
@@ -11664,6 +12731,60 @@
         "AN-02-7+8dir",
         "AN-02-7+running-fast",
         "AN-02-7+collapsing-and-dying-its-glowing-spots-f"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-29",
+      "made": [
+        "EN-05-1+idle-breathing-slowly-tail-swaying@south-east",
+        "EN-05-1+idle-breathing-slowly-tail-swaying@north-east",
+        "EN-05-1+running-fast@south-east",
+        "EN-05-1+running-fast@north-east",
+        "EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east",
+        "EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east",
+        "EN-05-1+collapsing-to-the-ground-and-dying@south-east",
+        "EN-05-1+collapsing-to-the-ground-and-dying@north-east",
+        "EN-07-1+idle-standing-still-runes-glowing-softly@south-east",
+        "EN-07-1+idle-standing-still-runes-glowing-softly@north-east",
+        "EN-07-1+walking-forward-with-heavy-steps@south-east",
+        "EN-07-1+walking-forward-with-heavy-steps@north-east",
+        "EN-07-1+raising-both-fists-and-slamming-them-ont@south-east",
+        "EN-07-1+raising-both-fists-and-slamming-them-ont@north-east",
+        "EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east",
+        "EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east",
+        "TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east",
+        "TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east",
+        "TR-02-3+hopping-forward@south-east",
+        "TR-02-3+hopping-forward@north-east",
+        "BE-02-3+idle-breathing-slowly@north-east",
+        "BE-02-3+walking-slowly-forward@north-east",
+        "TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east",
+        "TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east",
+        "TR-03-5+walking-slowly-forward@south-east",
+        "TR-03-5+walking-slowly-forward@north-east",
+        "TR-03-11+idle-lying-still-tail-swaying-slightly@south-east",
+        "TR-03-11+idle-lying-still-tail-swaying-slightly@north-east",
+        "TR-03-11+crawling-forward-low-to-the-ground@south-east",
+        "TR-03-11+crawling-forward-low-to-the-ground@north-east",
+        "TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east",
+        "TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east",
+        "TR-03-11+rolling-onto-its-back-and-dying@south-east",
+        "TR-03-11+rolling-onto-its-back-and-dying@north-east",
+        "AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east",
+        "AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east",
+        "AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east",
+        "AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east",
+        "AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east",
+        "AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east",
+        "AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east",
+        "AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east",
+        "AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east",
+        "AN-02-7+running-fast@north-east",
+        "AN-02-7+biting-forward@north-east",
+        "AN-02-7+crouching-and-pouncing-forward@north-east",
+        "AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east"
       ],
       "failed": [],
       "stopped": ""
