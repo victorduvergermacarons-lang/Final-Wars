@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-340 of 340 stills done. Newest first. These are drafts: copy the
+341 of 341 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -682,6 +682,12 @@ keepers into the game's `assets/` folder by hand.
 ![ZR-03-5](art/ZR-03/ZR-03-5_2026-11-29.png)
 
 <sub>A bronze wind chime hanging from a wooden pole, seen from above at a 2:1 isometric angle, the pole's short arm pointing diagonally toward the bottom-right, a few bronze tubes hanging, small shadow on the ground. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person i</sub>
+
+### ZR-04-1 · Drifthorn fix (2026-11-29)
+
+![ZR-04-1](art/ZR-04/ZR-04-1_2026-11-29_1.png) ![ZR-04-1](art/ZR-04/ZR-04-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous nose drooping over the mouth; a slightly stockier body. Same pose, facing, size, colours and pixel style, no dark outline.</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
