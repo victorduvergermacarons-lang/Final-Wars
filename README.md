@@ -1289,13 +1289,13 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly a</sub>
 
-### AN-03-2 · Re-faced creature bases (Nov 29 review) (2026-11-29)
+### AN-03-2 · Re-faced creature bases (Nov 29 review) (2026-11-29) ✓ approved
 
 ![AN-03-2](art/AN-03/AN-03-2_2026-11-29.png)
 
 <sub>A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly a</sub>
 
-### AN-03-3 · Re-faced creature bases (Nov 29 review) (2026-11-29)
+### AN-03-3 · Re-faced creature bases (Nov 29 review) (2026-11-29) ✓ approved
 
 ![AN-03-3](art/AN-03/AN-03-3_2026-11-29.png)
 
@@ -1384,6 +1384,54 @@ keepers into the game's `assets/` folder by hand.
 ![TX-01-15](art/TX-01/TX-01-15_2026-11-29_1.png) ![TX-01-15](art/TX-01/TX-01-15_2026-11-29_2.png)
 
 <sub>isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes</sub>
+
+### AN-03-2+8dir · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+8dir](art/AN-03/AN-03-2+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/AN-03-2.png: 8 directions of the approved picture</sub>
+
+### AN-03-2+idle-breathing-slowly-tail-swaying · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+idle-breathing-slowly-tail-swaying](art/AN-03/AN-03-2+idle-breathing-slowly-tail-swaying_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: idle, breathing slowly, tail swaying</sub>
+
+### AN-03-2+running-fast · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+running-fast](art/AN-03/AN-03-2+running-fast_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: running fast</sub>
+
+### AN-03-2+pouncing-forward-and-swiping-with-a-fron · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+pouncing-forward-and-swiping-with-a-fron](art/AN-03/AN-03-2+pouncing-forward-and-swiping-with-a-fron_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: pouncing forward and swiping with a front paw</sub>
+
+### AN-03-2+collapsing-to-the-ground-and-dying · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+collapsing-to-the-ground-and-dying](art/AN-03/AN-03-2+collapsing-to-the-ground-and-dying_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: collapsing to the ground and dying</sub>
+
+### AN-03-3+8dir · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-3+8dir](art/AN-03/AN-03-3+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/AN-03-3.png: 8 directions of the approved picture</sub>
+
+### AN-03-3+idle-throat-pulsing-and-its-spots-glowin · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-3+idle-throat-pulsing-and-its-spots-glowin](art/AN-03/AN-03-3+idle-throat-pulsing-and-its-spots-glowin_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-3.png: idle, throat pulsing and its spots glowing</sub>
+
+### AN-03-3+hopping-forward-crouches-lifts-both-fron · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-3+hopping-forward-crouches-lifts-both-fron](art/AN-03/AN-03-3+hopping-forward-crouches-lifts-both-fron_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
