@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-296 of 296 stills done. Newest first. These are drafts: copy the
+325 of 325 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -418,6 +418,180 @@ keepers into the game's `assets/` folder by hand.
 ![ZR-01-6](art/ZR-01/ZR-01-6_2026-11-29.png)
 
 <sub>A cinder vulture: a black vulture with ash-grey wingtips, a bare red neck and glowing ember eyes, standing with wings half open, no ground or tile under it. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-l</sub>
+
+### TR-03-1 · Tidereach round 2 (2026-11-29)
+
+![TR-03-1](art/TR-03/TR-03-1_2026-11-29_1.png) ![TR-03-1](art/TR-03/TR-03-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Cover each tile top with flat tangled brown mangrove roots running across the ground and leaving at the middle of every edge, so neighbouring tiles join into one root network; green moss between roots; no stumps or trunks. Keep four separate isometric tiles, one per quarter, same shape, size, top-le</sub>
+
+### TR-03-2 · Tidereach round 2 (2026-11-29)
+
+![TR-03-2](art/TR-03/TR-03-2_2026-11-29_1.png) ![TR-03-2](art/TR-03/TR-03-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change the ground into wet dark mud with patches of bright green moss and small puddles, greener and mossier than plain mud, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### TR-03-3 · Tidereach round 2 (2026-11-29)
+
+![TR-03-3](art/TR-03/TR-03-3_2026-11-29_1.png) ![TR-03-3](art/TR-03/TR-03-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change the ground into swampy mossy mud: mostly green moss with dark mud showing through, a few fallen leaves, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### TR-03-4 · Tidereach round 2 (2026-11-29)
+
+![TR-03-4](art/TR-03/TR-03-4_2026-11-29_1.png) ![TR-03-4](art/TR-03/TR-03-4_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Swamp plants: top-left tall swamp grass block, top-right clump of reeds with cattails, bottom-left dense wet sedge grass block, bottom-right low swamp grass tuft. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dar</sub>
+
+### TR-03-5 · Tidereach round 2 (2026-11-29)
+
+![TR-03-5](art/TR-03/TR-03-5_2026-11-29_1.png) ![TR-03-5](art/TR-03/TR-03-5_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Remove the wooden hut and window from the turtle's back: the shell is now covered in thick moss, ferns, reeds and a few small flowers, like a floating island. Same turtle, pose, size and pixel style, no dark outline.</sub>
+
+### TR-03-6 · Tidereach round 2 (2026-11-29)
+
+![TR-03-6](art/TR-03/TR-03-6_2026-11-29.png)
+
+<sub>A tall kapok tree towering over the rainforest: huge pale grey trunk with wide buttress roots, a broad flat dark-green crown high up, vines hanging from the branches, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shadin</sub>
+
+### TR-03-7 · Tidereach round 2 (2026-11-29)
+
+![TR-03-7](art/TR-03/TR-03-7_2026-11-29.png)
+
+<sub>A mangrove tree growing in swamp water: twisted grey trunk standing on many arching prop roots, drooping weeping branches of bright lime-green leaves, a mossy green pool at its base. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, li</sub>
+
+### TR-03-8 · Tidereach round 2 (2026-11-29)
+
+![TR-03-8](art/TR-03/TR-03-8_2026-11-29.png)
+
+<sub>A smaller mangrove tree on arching stilt roots, dark grey bark, a rounded crown of drooping bright green leaves with hanging moss strands. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark </sub>
+
+### TR-03-9 · Tidereach round 2 (2026-11-29)
+
+![TR-03-9](art/TR-03/TR-03-9_2026-11-29.png)
+
+<sub>A tall rainforest canopy tree with a slim trunk and several layered wide crowns of dark green leaves, bromeliads and vines on the branches, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, lim</sub>
+
+### TR-03-10 · Tidereach round 2 (2026-11-29)
+
+![TR-03-10](art/TR-03/TR-03-10_2026-11-29.png)
+
+<sub>A broad jungle canopy tree, short thick trunk with a very wide umbrella-shaped crown of layered green leaves and hanging lianas, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palett</sub>
+
+### TR-03-11 · Tidereach round 2 (2026-11-29)
+
+![TR-03-11](art/TR-03/TR-03-11_2026-11-29.png)
+
+<sub>A swamp alligator lying low on a muddy bank, long dark olive-green armoured body, ridged back, long snout with teeth showing, short legs, facing south-east in a three-quarter isometric view, about 40 px long. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32</sub>
+
+### VA-04-1 · Vael round 3 (2026-11-29)
+
+![VA-04-1](art/VA-04/VA-04-1_2026-11-29_1.png) ![VA-04-1](art/VA-04/VA-04-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.</sub>
+
+### VA-04-2 · Vael round 3 (2026-11-29)
+
+![VA-04-2](art/VA-04/VA-04-2_2026-11-29_1.png) ![VA-04-2](art/VA-04/VA-04-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.</sub>
+
+### VA-04-3 · Vael round 3 (2026-11-29)
+
+![VA-04-3](art/VA-04/VA-04-3_2026-11-29_1.png) ![VA-04-3](art/VA-04/VA-04-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.</sub>
+
+### VA-04-4 · Vael round 3 (2026-11-29)
+
+![VA-04-4](art/VA-04/VA-04-4_2026-11-29_1.png) ![VA-04-4](art/VA-04/VA-04-4_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Redraw these four props so each sits squarely on the isometric 2:1 grid, seen from the same high three-quarter angle as the game's tiles: cairn with prayer scarves, felt hitching post, wind chime on a pole, stone fire ring. Same style, size and colours, no dark outline.</sub>
+
+### VA-04-5 · Vael round 3 (2026-11-29)
+
+![VA-04-5](art/VA-04/VA-04-5_2026-11-29_1.png) ![VA-04-5](art/VA-04/VA-04-5_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Cover this pine tree with snow: thick snow resting on every layer of branches, frost on the needles, a little snow at the base. Same tree shape, size, view and pixel style, no dark outline.</sub>
+
+### AS-03-1 · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-1](art/AS-03/AS-03-1_2026-11-29_1.png) ![AS-03-1](art/AS-03/AS-03-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into ash-grey volcanic ground: grey stone and gravel under a layer of fine pale ash, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### AS-03-2 · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-2](art/AS-03/AS-03-2_2026-11-29_1.png) ![AS-03-2](art/AS-03/AS-03-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into sulfur flats: pale grey stone crusted with bright yellow sulfur crystals and cracks, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### AS-03-3 · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-3](art/AS-03/AS-03-3_2026-11-29_1.png) ![AS-03-3](art/AS-03/AS-03-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into black obsidian: glossy black volcanic glass with sharp facets and faint dark red reflections, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### AS-03-4 · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-4](art/AS-03/AS-03-4_2026-11-29_1.png) ![AS-03-4](art/AS-03/AS-03-4_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into charred ground: blackened stone and earth with grey ash and a few glowing orange embers, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### AS-03-5 · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-5](art/AS-03/AS-03-5_2026-11-29.png)
+
+<sub>A small cinder vulture, black with ash-grey wingtips, bare red neck and glowing ember eyes, standing, about 18 px tall and 14 px wide, small in the middle of the canvas with empty space around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. So</sub>
+
+### AS-03-6 · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-6](art/AS-03/AS-03-6_2026-11-29.png)
+
+<sub>A tiny ember moth, about 9 px wide, dark wings with glowing orange spots and a soft glow, small in the middle of the canvas with lots of empty space around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limi</sub>
+
+### BU-01-1 · Bedrun underground tileset (2026-11-29)
+
+![BU-01-1](art/BU-01/BU-01-1_2026-11-29_1.png) ![BU-01-1](art/BU-01/BU-01-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Underground cave floor: rough damp dark grey stone with pebbles; one variant with glowing teal lichen patches. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### BU-01-2 · Bedrun underground tileset (2026-11-29)
+
+![BU-01-2](art/BU-01/BU-01-2_2026-11-29_1.png) ![BU-01-2](art/BU-01/BU-01-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Cave wall blocks of dark grey rock: top-left plain, top-right with a glowing gold Sunstone seam, bottom-left with a purple crystal vein, bottom-right with a wooden mine support beam. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outli</sub>
+
+### BU-01-3 · Bedrun underground tileset (2026-11-29)
+
+![BU-01-3](art/BU-01/BU-01-3_2026-11-29_1.png) ![BU-01-3](art/BU-01/BU-01-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Mine floor tiles: top-left straight rail track on wooden sleepers, top-right rail track turning a corner, bottom-left wooden plank floor, bottom-right grey stone floor with rail crossing. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark </sub>
+
+### BU-01-4 · Bedrun underground tileset (2026-11-29)
+
+![BU-01-4](art/BU-01/BU-01-4_2026-11-29_1.png) ![BU-01-4](art/BU-01/BU-01-4_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Floors of an underground clan city carved in stone: polished red-grey stone tiles with carved clan patterns, one with a bronze inlay, one with a glowing amber channel, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outli</sub>
+
+### BU-01-5 · Bedrun underground tileset (2026-11-29)
+
+![BU-01-5](art/BU-01/BU-01-5_2026-11-29_1.png) ![BU-01-5](art/BU-01/BU-01-5_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Crystal caverns: top-left purple crystal block, top-right floor of teal crystal shards, bottom-left floor with glowing blue lichen, bottom-right block of black-gold Sunstone ore. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### BU-01-6 · Bedrun underground tileset (2026-11-29)
+
+![BU-01-6](art/BU-01/BU-01-6_2026-11-29_1.png) ![BU-01-6](art/BU-01/BU-01-6_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Mine props: top-left small wooden mine cart full of ore, top-right timber support frame, bottom-left carved stone ancestor pillar with a lamp, bottom-right pile of grey ore rocks. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, sof</sub>
+
+### BU-01-7 · Bedrun underground tileset (2026-11-29)
+
+![BU-01-7](art/BU-01/BU-01-7_2026-11-29_1.png) ![BU-01-7](art/BU-01/BU-01-7_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Cave props: top-left tall stalagmite, top-right cluster of glowing blue mushrooms, bottom-left purple crystal cluster, bottom-right iron lantern on a short post. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dark</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
