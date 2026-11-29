@@ -369,11 +369,12 @@ static func _apply_effect(ctx: CombatContext, caster: Actor, ability: AbilityDef
 					return
 				caster.casting = {}
 				var secs := (effect.duration_seconds if effect.duration_seconds > 0.0 else 0.35) if effect.kind == AbilityEffect.Kind.LEAP else 0.0
+				var leap_from := caster.move.pos # (read before the move starts: after, it is the landing)
 				caster.move.begin(spot, ctx.now, secs)
 				if effect.kind == AbilityEffect.Kind.BLINK:
 					caster.move.place(spot)
 				events.append({"type": "dash", "source": caster.id, "target": caster.id, "ability": ability.id,
-						"from": caster.tile(), "to": MoveState.tile_of(spot), "end": spot, "seconds": secs})
+						"from": MoveState.tile_of(leap_from), "from_pos": leap_from, "to": MoveState.tile_of(spot), "end": spot, "seconds": secs})
 				return
 			var to := ctx.cast_aim
 			if not caster.alive or not ctx.grid.in_bounds(to) or not ctx.grid.is_walkable(to) or _occupied(ctx, to, caster):

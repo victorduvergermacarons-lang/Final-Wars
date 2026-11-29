@@ -225,6 +225,12 @@ var release_delay_seconds: float = 0.0
 ## where the caster comes down; the leap's own time later.
 @export var landing_ability: AbilityDef
 @export var landing_radius: float = 1.5
+## A leap's burning ground (Phoenix Kick, 2026-11-28): tiles along the leap and within
+## landing_radius of where it lands burn this long, ticking landing_zone_ability each
+## second on enemies there (as Flame Dash's trail). The zones are the ability's own, so its
+## fire look lays its fuel on them.
+@export var landing_zone_ability: AbilityDef
+@export var landing_zone_seconds := 0.0
 ## An area of half-tile blocks (Inferno): every tile with a block whose centre is within
 ## this many tiles of the aimed point burns, as the look draws it. 0: not used.
 @export var block_circle: float = 0.0

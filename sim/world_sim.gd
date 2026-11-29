@@ -286,6 +286,28 @@ func add_npc(def: NpcDef, tile: Vector2i, facing: Vector2i = Vector2i.DOWN) -> N
 
 ## A ground zone owned by `source` (an encounter's greyed tiles): applies
 ## `zone_ability` to whoever stands on `tiles` every `tick` seconds until `until`.
+## The tiles a segment crosses (a leap's path), in order from `a`.
+func _segment_tiles(a: Vector2, b: Vector2) -> Array:
+	var out := []
+	var n := maxi(ceili(a.distance_to(b) / 0.25), 1)
+	for i in n + 1:
+		var t := MoveState.tile_of(a.lerp(b, float(i) / n))
+		if grid.in_bounds(t) and grid.has_tile(t) and not out.has(t):
+			out.append(t)
+	return out
+
+
+## A leap's burning ground where it went and where it landed (AbilityDef.landing_zone_ability).
+func _landing_zone(caster: Actor, ability: AbilityDef, trail: Array, center: Vector2, radius: float) -> void:
+	var tiles: Array = trail.duplicate()
+	for t in Hitbox.tiles_in(grid, Hitbox.outline("circle", center, Vector2.RIGHT, radius, 0.0, center)):
+		if not tiles.has(t):
+			tiles.append(t)
+	tiles = tiles.filter(func(t): return grid.is_walkable(t))
+	if not tiles.is_empty():
+		add_ground_zone(caster.id, tiles, ability, ability.landing_zone_ability, 1.0, now + ability.landing_zone_seconds)
+
+
 func add_ground_zone(source: int, tiles: Array, ability: AbilityDef, zone_ability: AbilityDef, tick: float,
 		until: float) -> void:
 	ctx.requests.append({"type": "zone", "source": source, "tiles": tiles, "ability": ability,
@@ -1419,8 +1441,11 @@ func _finish_cast(caster: Actor, ability: AbilityDef, target: Actor, aim: Varian
 	if ability.landing_ability != null:
 		for ev in out.events:
 			if str(ev.get("type", "")) == "dash" and ev.has("end"):
-				_pending_hits.append({"caster": caster.id, "ability": ability.landing_ability, "at": now + float(ev.get("seconds", 0.35)),
-						"bonus": 1.0, "circle": [Vector2(ev.end), ability.landing_radius]})
+				var hit := {"caster": caster.id, "ability": ability.landing_ability, "at": now + float(ev.get("seconds", 0.35)),
+						"bonus": 1.0, "circle": [Vector2(ev.end), ability.landing_radius]}
+				if ability.landing_zone_ability != null and ability.landing_zone_seconds > 0.0:
+					hit.zone = {"ability": ability, "trail": _segment_tiles(Vector2(ev.get("from_pos", ev.get("from", caster.move.pos))), Vector2(ev.end))}
+				_pending_hits.append(hit)
 	if not ctx.release_locked:
 		_emit_fx(caster, ability, ability.fx_cast, target, aim) # released ones played theirs at the release
 	return out.result
@@ -1475,6 +1500,8 @@ func _update_pending_hits() -> void:
 			ctx.cast_vec = (h.circle[0] - caster.move.pos).normalized() if h.circle[0] != caster.move.pos else Vector2.RIGHT
 			HitboxResolver.hit_circle(ctx, caster, h.ability, h.circle[0], h.circle[1], events)
 			ctx.continuous = false
+			if h.has("zone"):
+				_landing_zone(caster, h.zone.ability, h.zone.trail, h.circle[0], h.circle[1])
 		else:
 			CastResolver.hit_tiles(ctx, caster, h.ability, h.tiles, h.grace, events)
 		ctx.damage_bonus = 1.0

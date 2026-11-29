@@ -255,3 +255,23 @@ func test_flame_dash_burns_from_under_its_feet_along_the_whole_dash_for_6_s() ->
 	for k in range(1, 3):
 		assert_true(tiles.has(start + Vector2i(k, 0)), "along the dash: %d" % k)
 	assert_almost_eq(until - world.now, 6.0 - 0.6, 0.3, "burns 6 s")
+
+
+func test_phoenix_kick_sets_its_path_and_landing_burning_for_4_s() -> void:
+	foe.move.place(Vector2i(10, 5))
+	var start := hero.tile()
+	assert_eq(_cast("F15", foe), AbilityResolver.Result.OK)
+	world.advance(0.6)
+	var tiles := {}
+	var until := 0.0
+	for z in world.ground_zones():
+		if z.get("ability", &"") == &"F15":
+			for t in z.tiles:
+				tiles[t] = true
+			until = maxf(until, float(z.until))
+	assert_true(tiles.has(start + Vector2i(1, 0)), "along the leap")
+	assert_true(tiles.has(hero.tile()), "where it landed")
+	assert_almost_eq(until - world.now, 4.0 - 0.1, 0.3, "burns 4 s")
+	var after_land := _lost(foe)
+	world.advance(2.0)
+	assert_gt(_lost(foe), after_land, "the fire hurts the foe beside the landing")

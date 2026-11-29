@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
 [ext_resource type="Resource" path="res://content/abilities/phoenix_kick_landing.tres" id="land"]
+[ext_resource type="Resource" path="res://content/abilities/phoenix_kick_burn.tres" id="burn"]
 
 [sub_resource type="Resource" id="a"]
 script = ExtResource("e")
@@ -20,3 +21,5 @@ effects = Array[ExtResource("e")]([SubResource("a")])
 targeting = 1
 landing_ability = ExtResource("land")
 landing_radius = 1.5
+landing_zone_ability = ExtResource("burn")
+landing_zone_seconds = 4.0

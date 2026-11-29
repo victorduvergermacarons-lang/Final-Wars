@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-268 keys, 13 with a file, 255 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+270 keys, 13 with a file, 257 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -253,6 +253,8 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `fire_overheat_burst_hit` | Overheat burst lands on someone | **missing** |
 | `fire_overheat_cast` | Overheat is used | **missing** |
 | `fire_phoenix_kick_cast` | Phoenix Kick is used | **missing** |
+| `fire_phoenix_kick_fire_cast` | Phoenix Kick fire is used | **missing** |
+| `fire_phoenix_kick_fire_hit` | Phoenix Kick fire lands on someone | **missing** |
 | `fire_phoenix_kick_landing_cast` | Phoenix Kick landing is used | **missing** |
 | `fire_phoenix_kick_landing_hit` | Phoenix Kick landing lands on someone | **missing** |
 | `fire_punch_cast` | Fire Punch is used | **missing** |
