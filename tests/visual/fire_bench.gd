@@ -85,6 +85,10 @@ func _run() -> void:
 		await _ground_bench(sim, t)
 		get_tree().quit()
 		return
+	if ability == &"far_beam":
+		await _far_beam_bench(sim, t)
+		get_tree().quit()
+		return
 	var look: FireLookDef = load("res://content/effects/fire/%s.tres" % ability)
 	stress = stress or OS.get_environment("FIRE_STRESS") == "1" or "--stress" in OS.get_cmdline_user_args()
 	var ms_idle := await _frame_ms(20)
@@ -130,6 +134,27 @@ func _shot(name: String, centre: Vector2) -> void:
 	var c := Vector2i(img.get_size() / 2) + Vector2i(140, -40)
 	var r := Rect2i(c.x - 300, c.y - 170, 600, 300).intersection(Rect2i(Vector2i.ZERO, img.get_size()))
 	img.get_region(r).save_png(out_dir + name + ".png")
+
+
+## FIRE_ABILITY=far_beam: Combustion Blast (F18) cast for real at the dummy 10 tiles away
+## (its window is centred on the target, the caster far outside it); full-screen shots as
+## the laser and the beam cross and as it explodes. The beam must reach from the hero.
+func _far_beam_bench(sim: WorldSim, t: Vector2i) -> void:
+	TreeRules.master(hero, ContentDB.abilities[&"F18"])
+	Mastery.add_permanent(hero, "Fire", 500)
+	hero.mana = 9999.0
+	var at := Vector2(t) + DIR.normalized() * 10.0
+	dummy.move.place(at)
+	dummy.move.pos = at
+	view.camera.step_zoom(-1) # hero and target both on screen
+	await _frames(5)
+	world.submit(hero.id, {"type": "cast", "ability": &"F18", "target": -1, "aim": at})
+	for when in [0.5, 0.75, 0.85, 1.05]:
+		while world.zone_of(hero.id).now < float(when) + _cast_at(sim):
+			await _frames(1)
+		await _frames(1)
+		get_viewport().get_texture().get_image().save_png(out_dir + "far_beam_F18_%.2fs.png" % when)
+		print("far beam %.2f s" % when)
 
 
 ## FIRE_ABILITY=ground: the hero casts Burning Ground (F08) on the dummy's spot; shots
