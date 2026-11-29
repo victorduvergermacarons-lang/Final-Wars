@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-325 of 325 stills done. Newest first. These are drafts: copy the
+335 of 335 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -592,6 +592,66 @@ keepers into the game's `assets/` folder by hand.
 ![BU-01-7](art/BU-01/BU-01-7_2026-11-29_1.png) ![BU-01-7](art/BU-01/BU-01-7_2026-11-29_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Cave props: top-left tall stalagmite, top-right cluster of glowing blue mushrooms, bottom-left purple crystal cluster, bottom-right iron lantern on a short post. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dark</sub>
+
+### ZR-02-1 · Round 2 retries (2026-11-29)
+
+![ZR-02-1](art/ZR-02/ZR-02-1_2026-11-29.png)
+
+<sub>A windmane: a stocky wild steppe horse, bay brown coat, long flowing pale mane and tail with faint blue sparks, standing, facing south-east in a three-quarter view. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left</sub>
+
+### ZR-02-2 · Round 2 retries (2026-11-29)
+
+![ZR-02-2](art/ZR-02/ZR-02-2_2026-11-29.png)
+
+<sub>A thunder yak: huge bulky yak, long shaggy dark brown wool hanging to the ground, high shoulder hump, pale curved horns, standing, facing south-east in a three-quarter view. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from</sub>
+
+### ZR-02-3 · Round 2 retries (2026-11-29)
+
+![ZR-02-3](art/ZR-02/ZR-02-3_2026-11-29.png)
+
+<sub>A drifthorn: small stocky sandy-tan antelope, two short straight upright amber horns, big swollen drooping nose, thick pale winter coat, standing, facing south-east in a three-quarter view. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft sha</sub>
+
+### ZR-02-4 · Round 2 retries (2026-11-29)
+
+![ZR-02-4](art/ZR-02/ZR-02-4_2026-11-29.png)
+
+<sub>A nomad cairn: a neat stack of flat grey stones on the ground, a short stick on top with blue prayer scarves, isometric view from above at the game's angle. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limite</sub>
+
+### ZR-02-5 · Round 2 retries (2026-11-29)
+
+![ZR-02-5](art/ZR-02/ZR-02-5_2026-11-29.png)
+
+<sub>A wooden hitching post for horses: two upright posts and a crossbar wrapped in felt, standing on the ground, isometric view from above at the game's angle, the crossbar running diagonally along the grid. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px </sub>
+
+### ZR-02-6 · Round 2 retries (2026-11-29)
+
+![ZR-02-6](art/ZR-02/ZR-02-6_2026-11-29.png)
+
+<sub>A bronze wind chime hanging from a wooden pole with a short arm, isometric view from above at the game's angle, the arm pointing diagonally along the grid. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited</sub>
+
+### ZR-02-7 · Round 2 retries (2026-11-29)
+
+![ZR-02-7](art/ZR-02/ZR-02-7_2026-11-29.png)
+
+<sub>A ring of grey stones around a small campfire with embers, isometric view from above at the game's angle, the ring an ellipse twice as wide as it is tall. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited </sub>
+
+### ZR-02-8 · Round 2 retries (2026-11-29)
+
+![ZR-02-8](art/ZR-02/ZR-02-8_2026-11-29_1.png) ![ZR-02-8](art/ZR-02/ZR-02-8_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Draw thin flat brown mangrove roots lying on the mossy ground, like veins running across each tile top from edge to edge, so neighbouring tiles connect. Completely flat: nothing sticks up, no stumps or trunks. Keep four separate isometric tiles, one per quarter, same shape, size and shading. No dark</sub>
+
+### ZR-02-9 · Round 2 retries (2026-11-29)
+
+![ZR-02-9](art/ZR-02/ZR-02-9_2026-11-29.png)
+
+<sub>A giant kapok tree that fills the whole canvas from the bottom edge to the top edge: a massive pale grey trunk as wide as two people, huge buttress roots at the base, a broad dark-green crown at the very top, vines hanging down. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamon</sub>
+
+### ZR-02-10 · Round 2 retries (2026-11-29)
+
+![ZR-02-10](art/ZR-02/ZR-02-10_2026-11-29.png)
+
+<sub>A tall rainforest canopy tree that fills the whole canvas from the bottom edge to the top edge: a thick trunk and three layered wide crowns of dark green leaves stacked up its height, bromeliads and lianas on the branches. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 

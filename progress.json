@@ -9696,22 +9696,110 @@
       "usage": {
         "seconds": 35.42609095573425
       }
+    },
+    "ZR-02-1": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-1_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-2": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-2_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-3": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-3_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-4": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-4_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-5": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-5_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-6": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-6_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-7": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-7_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-8": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-8_2026-11-29_1.png",
+        "art/ZR-02/ZR-02-8_2026-11-29_2.png"
+      ],
+      "usage": {
+        "seconds": 36.26608610153198
+      }
+    },
+    "ZR-02-9": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-9_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "ZR-02-10": {
+      "date": "2026-11-29",
+      "files": [
+        "art/ZR-02/ZR-02-10_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {},
   "runs": [
-    {
-      "date": "2026-11-06",
-      "made": [
-        "FX-02-2",
-        "FX-03-1",
-        "FX-03-2",
-        "FX-05-1",
-        "FX-05-2"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-07",
       "made": [
@@ -10827,6 +10915,23 @@
         "BU-01-5",
         "BU-01-6",
         "BU-01-7"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-29",
+      "made": [
+        "ZR-02-1",
+        "ZR-02-2",
+        "ZR-02-3",
+        "ZR-02-4",
+        "ZR-02-5",
+        "ZR-02-6",
+        "ZR-02-7",
+        "ZR-02-8",
+        "ZR-02-9",
+        "ZR-02-10"
       ],
       "failed": [],
       "stopped": ""
