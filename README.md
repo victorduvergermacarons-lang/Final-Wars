@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-361 of 361 stills done. Newest first. These are drafts: copy the
+368 of 368 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -24,11 +24,9 @@ keepers into the game's `assets/` folder by hand.
 - `approved/EN-03-1.png` unlocks 8 directions, idle, run, bite, death
 - `approved/EN-04-1.png` unlocks 8 directions, fly, dive, death
 - `approved/BO-02-1.png` unlocks 8 directions, idle, slam, winding up a big attack, burn, death
-- `approved/EN-05-1.png` unlocks 8 directions, idle, run, pounce, death
 - `approved/EN-06-1.png` unlocks 8 directions, fly, dive, death
 - `approved/BO-03-1.png` unlocks 8 directions, rise, bite, coil, submerge, death
 - `approved/NP-09-1.png` unlocks 8 directions, idle, talking, earth cast, death
-- `approved/EN-07-1.png` unlocks 8 directions, idle, walk, slam, death
 - `approved/NP-10-1.png` unlocks 8 directions, idle, talking, meditate
 - `approved/NP-11-1.png` unlocks 8 directions, idle, walk, attack, death
 - `approved/EN-08-1.png` unlocks 8 directions, idle, move, attack
@@ -110,6 +108,20 @@ keepers into the game's `assets/` folder by hand.
 - `approved/FX-16-39.png` unlocks the corner flames flicker in a seamless loop
 - `approved/FX-16-40.png` unlocks the flame dragon head snaps its jaws and its flames flicker
 - `approved/FX-16-42.png` unlocks the flame tail flicks and flickers
+- `approved/AN-02-6.png` unlocks 8 directions, rising up out of a hole in the ground, dirt spraying, rearing back and firing sharp green crystal shards from its back, idle, swaying slowly, mouth opening and closing
+- `approved/AN-02-7.png` unlocks 8 directions, running fast, collapsing and dying, its glowing spots fading
+
+## Failed (retried next run, skipped after 3 tries)
+
+- **EN-05-1+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **EN-07-1+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **VA-03-1+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **TR-02-3+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **BE-02-2+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **BE-02-3+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **TR-03-5+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **TR-03-11+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
+- **AS-03-6+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
 
 ## Drafts
 
@@ -149,7 +161,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A lone larch tree bent by the steppe wind, thin trunk leaning, sparse yellow-green needles, a little snow on the branches, standing on its own with no ground tile. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light fro</sub>
 
-### VA-03-1 · Vael animals, from the stag (2026-11-29)
+### VA-03-1 · Vael animals, from the stag (2026-11-29) ✓ approved
 
 ![VA-03-1](art/VA-03/VA-03-1_2026-11-29_1.png) ![VA-03-1](art/VA-03/VA-03-1_2026-11-29_2.png)
 
@@ -227,7 +239,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A giant river turtle the size of a house, mossy domed shell carrying a small wooden hut and a tiny garden on its back, wide flippers, calm old face. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, lim</sub>
 
-### TR-02-3 · Tidereach animals (2026-11-29)
+### TR-02-3 · Tidereach animals (2026-11-29) ✓ approved
 
 ![TR-02-3](art/TR-02/TR-02-3_2026-11-29.png)
 
@@ -359,13 +371,13 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Turn this stag into a moleback ox: a broad heavy ox with a low humped back, short grey-brown fur, small eyes, big digging front claws, short curved horns, no antlers. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.</sub>
 
-### BE-02-2 · Bedrun animals (2026-11-29)
+### BE-02-2 · Bedrun animals (2026-11-29) ✓ approved
 
 ![BE-02-2](art/BE-02/BE-02-2_2026-11-29_1.png) ![BE-02-2](art/BE-02/BE-02-2_2026-11-29_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this stag into a cliff goat: a nimble mountain goat with shaggy cream and grey coat, a beard and curled back horns, no antlers. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.</sub>
 
-### BE-02-3 · Bedrun animals (2026-11-29)
+### BE-02-3 · Bedrun animals (2026-11-29) ✓ approved
 
 ![BE-02-3](art/BE-02/BE-02-3_2026-11-29.png)
 
@@ -443,7 +455,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Swamp plants: top-left tall swamp grass block, top-right clump of reeds with cattails, bottom-left dense wet sedge grass block, bottom-right low swamp grass tuft. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dar</sub>
 
-### TR-03-5 · Tidereach round 2 (2026-11-29)
+### TR-03-5 · Tidereach round 2 (2026-11-29) ✓ approved
 
 ![TR-03-5](art/TR-03/TR-03-5_2026-11-29_1.png) ![TR-03-5](art/TR-03/TR-03-5_2026-11-29_2.png)
 
@@ -479,7 +491,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A broad jungle canopy tree, short thick trunk with a very wide umbrella-shaped crown of layered green leaves and hanging lianas, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palett</sub>
 
-### TR-03-11 · Tidereach round 2 (2026-11-29)
+### TR-03-11 · Tidereach round 2 (2026-11-29) ✓ approved
 
 ![TR-03-11](art/TR-03/TR-03-11_2026-11-29.png)
 
@@ -545,7 +557,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A small cinder vulture, black with ash-grey wingtips, bare red neck and glowing ember eyes, standing, about 18 px tall and 14 px wide, small in the middle of the canvas with empty space around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. So</sub>
 
-### AS-03-6 · Ashkara ground round 2 (2026-11-29)
+### AS-03-6 · Ashkara ground round 2 (2026-11-29) ✓ approved
 
 ![AS-03-6](art/AS-03/AS-03-6_2026-11-29.png)
 
@@ -808,6 +820,60 @@ keepers into the game's `assets/` folder by hand.
 ![HL-03-5](art/HL-03/HL-03-5_2026-11-29.png)
 
 <sub>A wooden guild notice board on two posts with a small shingled roof, pinned parchment notices and a blue Floor Guild pennant, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, </sub>
+
+### AN-02-1 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-1](art/AN-02/AN-02-1_2026-11-29.png)
+
+<sub>A giant jungle hornet nest: a big grey papery nest of curved layered shells hanging from a short thick mossy mangrove branch, a dark entrance hole near the bottom, two large yellow-and-black hornets flying beside it. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds </sub>
+
+### AN-02-2 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-2](art/AN-02/AN-02-2_2026-11-29.png)
+
+<sub>A giant swamp hornet, about 16 px long: yellow and black striped body, long stinger, clear wings spread, hovering. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-</sub>
+
+### AN-02-3 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-3](art/AN-02/AN-02-3_2026-11-29.png)
+
+<sub>A moundmaker anteater: a big shaggy giant anteater with a long tube snout, grey-brown fur with a black and white stripe, huge digging claws caked in red clay, small clay mounds growing on its back. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 </sub>
+
+### AN-02-4 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-4](art/AN-02/AN-02-4_2026-11-29.png)
+
+<sub>A wellkeeper axolotl: a large pale blue cave axolotl the size of a dog, feathery pink-violet gills glowing softly, smooth wet skin with faint water-ripple markings, standing on four short legs. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px t</sub>
+
+### AN-02-5 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-5](art/AN-02/AN-02-5_2026-11-29.png)
+
+<sub>A lodebeast: a huge six-legged armoured burrowing beast, part mole and part rhino, broad digging claws, a blunt stone horn, thick grey stone plates on its back with glowing gold Sunstone crystals growing between them, wearing a simple leather harness. Pixel art creature for an isometric 2:1 game whe</sub>
+
+### AN-02-6 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6](art/AN-02/AN-02-6_2026-11-29.png)
+
+<sub>Burrowing wyrm turned from the side view to the game camera</sub>
+
+### AN-02-7 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7](art/AN-02/AN-02-7_2026-11-29.png)
+
+<sub>Salamander hound south-east frame from the game, base for its missing actions and directions</sub>
+
+### BE-02-3+idle-breathing-slowly · Bedrun animals (2026-11-29)
+
+![BE-02-3+idle-breathing-slowly](art/BE-02/BE-02-3+idle-breathing-slowly_2026-11-29_preview.gif)
+
+<sub>Made from approved/BE-02-3.png: idle, breathing slowly</sub>
+
+### BE-02-3+walking-slowly-forward · Bedrun animals (2026-11-29)
+
+![BE-02-3+walking-slowly-forward](art/BE-02/BE-02-3+walking-slowly-forward_2026-11-29_preview.gif)
+
+<sub>Made from approved/BE-02-3.png: walking slowly forward</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
@@ -3503,7 +3569,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a black vulture with ash-grey wingtips and glowing ember eyes, from the Ashkara region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, small to medium creature on a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no </sub>
 
-### EN-05-1 · Moon jaguars (2026-11-15)
+### EN-05-1 · Moon jaguars (2026-11-15) ✓ approved
 
 ![EN-05-1](art/EN-05/EN-05-1_2026-11-15.png)
 
@@ -3515,7 +3581,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a giant harpy eagle with a grey crest crown and powerful talons, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, small to medium creature on a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view,</sub>
 
-### EN-07-1 · Stone sentinels (2026-11-15)
+### EN-07-1 · Stone sentinels (2026-11-15) ✓ approved
 
 ![EN-07-1](art/EN-07/EN-07-1_2026-11-15.png)
 
