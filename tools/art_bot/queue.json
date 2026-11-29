@@ -3684,7 +3684,8 @@
      "view": "low top-down",
      "every_direction": [
       "idle, throat pulsing and its spots glowing",
-      "hopping forward"
+      "hopping forward",
+      "hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands"
      ],
      "directions": [
       "south-east",
@@ -4257,7 +4258,8 @@
       "idle, lying still, tail swaying slightly",
       "crawling forward low to the ground",
       "lunging forward and snapping its jaws shut",
-      "rolling onto its back and dying"
+      "rolling onto its back and dying",
+      "walking forward, body and tail swinging from side to side in an S-shaped wave like a real alligator, the tail trailing straight behind and never curling back toward the body"
      ],
      "directions": [
       "south-east",
@@ -5183,7 +5185,12 @@
       "running fast",
       "biting forward",
       "crouching and pouncing forward",
-      "collapsing and dying, its glowing spots fading"
+      "collapsing and dying, its glowing spots fading",
+      "idle breathing, smoke rising (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots",
+      "running fast, long tail swinging (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots",
+      "biting forward hard (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots",
+      "crouching then pouncing forward (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots",
+      "collapsing and dying, spots fading (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots"
      ]
     },
     {
@@ -5288,6 +5295,345 @@
       "view": "side",
       "isometric": false
      }
+    }
+   ]
+  },
+  {
+   "id": "TX-01",
+   "asset": "Ground tile methods test (isometric tile endpoint, tiles pro, scene cut)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "init_image_strength": 350,
+      "seed": 11
+     },
+     "files": {
+      "init_image": "reference/tiles2/roots.png",
+      "color_image": "reference/tiles2/pal_roots.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "init_image_strength": 350,
+      "seed": 23
+     },
+     "files": {
+      "init_image": "reference/tiles2/roots.png",
+      "color_image": "reference/tiles2/pal_roots.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "init_image_strength": 350,
+      "seed": 37
+     },
+     "files": {
+      "init_image": "reference/tiles2/roots.png",
+      "color_image": "reference/tiles2/pal_roots.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "init_image_strength": 350,
+      "seed": 5
+     },
+     "files": {
+      "init_image": "reference/tiles2/cave.png",
+      "color_image": "reference/tiles2/pal_crystal.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "init_image_strength": 350,
+      "seed": 19
+     },
+     "files": {
+      "init_image": "reference/tiles2/cave.png",
+      "color_image": "reference/tiles2/pal_crystal.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "init_image_strength": 350,
+      "seed": 7
+     },
+     "files": {
+      "init_image": "reference/tiles2/city.png",
+      "color_image": "reference/tiles2/pal_city.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "init_image_strength": 350,
+      "seed": 29
+     },
+     "files": {
+      "init_image": "reference/tiles2/city.png",
+      "color_image": "reference/tiles2/pal_city.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-tiles-pro",
+     "fetch": "/tiles-pro",
+     "extra": {
+      "description": "dark rainforest mud ground with thin twisting tree roots crossing it, irregular, no repeated shapes",
+      "tile_type": "isometric",
+      "tile_size": 32,
+      "tile_view": "low top-down",
+      "seed": 3
+     },
+     "files": {
+      "style_images": [
+       "reference/tiles2/mud.png",
+       "reference/tiles2/orig_grass.png"
+      ]
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A flat isometric diamond-shaped patch of dark rainforest mud ground, about 4 by 4 tiles, with thin twisting tree roots snaking across it, small puddles and moss, no objects standing on it. Isometric 2:1 pixel art, seen from above at the angle of a game where ground tiles are 32x16 diamonds. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      96
+     ],
+     "negative": "dark outline, trees, rocks, objects, text",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "view": "high top-down"
+     },
+     "color_file": "reference/tiles2/pal_roots.png"
+    }
+   ]
+  },
+  {
+   "id": "AN-03",
+   "asset": "Re-faced creature bases (Nov 29 review)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, side view",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     },
+     "color_file": "approved/EN-05-1.png"
+    },
+    {
+     "subject": "A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, side view",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down",
+      "seed": 42
+     },
+     "color_file": "approved/EN-05-1.png"
+    },
+    {
+     "subject": "A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, side view",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, side view",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down",
+      "seed": 42
+     },
+     "color_file": "approved/TR-02-3.png"
     }
    ]
   }

@@ -95,6 +95,9 @@ def load_queue(path: Path) -> list[dict]:
                 # "use": take base_file as it is (no generation), so it can be approved and animated
                 "op": prompt.get("op") or ("edit" if prompt.get("base") else "generate"),
                 "turn": prompt.get("turn", {}),
+                "endpoint": prompt.get("endpoint", ""),
+                "fetch": prompt.get("fetch", ""),
+                "files": prompt.get("files", {}),
                 # which way the picture faces, and the camera view, for the 8 directions
                 "facing": prompt.get("facing", "south-east"),
                 "view": prompt.get("view", "low top-down"),
@@ -329,6 +332,32 @@ def post(endpoint: str, body: dict, secret: str) -> dict:
 def generate(entry: dict, secret: str, approved: dict[str, Path]) -> tuple[list[bytes], dict]:
     op = entry["op"]
     w, h = entry["width"], entry["height"]
+    if op == "endpoint":
+        # any PixelLab endpoint: "endpoint" + body in "extra"; files in "files": {field: path or [paths]}
+        body = dict(entry.get("extra") or {})
+        body.setdefault("description", entry["description"])
+        for field, paths in (entry.get("files") or {}).items():
+            if isinstance(paths, list):
+                body[field] = [{"image": image_obj((DRAFTS / p).read_bytes())} for p in paths]
+            else:
+                body[field] = image_obj((DRAFTS / paths).read_bytes())
+        _, first = request("POST", entry["endpoint"], secret, body)
+        result = wait_for_job(first, secret)
+        pngs = [to_png(im, w, h) for im in find_images(result)]
+        if not pngs:
+            # Some endpoints (tiles pro, isometric tiles) store results: fetch them by id
+            for key, path in (("tile_id", entry.get("fetch", "")),):
+                tid = first.get(key) or result.get(key)
+                if tid and path:
+                    _, got = request("GET", f"{path}/{tid}", secret)
+                    pngs = [to_png(im, w, h) for im in find_images(got)]
+                    urls = got.get("storage_urls") or {}
+                    for u in (urls.values() if isinstance(urls, dict) else urls):
+                        with urllib.request.urlopen(u, timeout=120) as r:
+                            pngs.append(r.read())
+        if not pngs:
+            raise ApiError(0, f"no pictures in the reply: {json.dumps(result)[:300]}")
+        return pngs, {}
     if op == "generate":
         body = {"description": entry["description"], "image_size": {"width": w, "height": h}}
         if entry["no_background"]:
