@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-368 of 368 stills done. Newest first. These are drafts: copy the
+370 of 370 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -108,20 +108,6 @@ keepers into the game's `assets/` folder by hand.
 - `approved/FX-16-39.png` unlocks the corner flames flicker in a seamless loop
 - `approved/FX-16-40.png` unlocks the flame dragon head snaps its jaws and its flames flicker
 - `approved/FX-16-42.png` unlocks the flame tail flicks and flickers
-- `approved/AN-02-6.png` unlocks 8 directions, rising up out of a hole in the ground, dirt spraying, rearing back and firing sharp green crystal shards from its back, idle, swaying slowly, mouth opening and closing
-- `approved/AN-02-7.png` unlocks 8 directions, running fast, collapsing and dying, its glowing spots fading
-
-## Failed (retried next run, skipped after 3 tries)
-
-- **EN-05-1+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **EN-07-1+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **VA-03-1+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **TR-02-3+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **BE-02-2+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **BE-02-3+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **TR-03-5+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **TR-03-11+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
-- **AS-03-6+8dir** (1x): HTTP 422: {"detail":"view is only used with direction_images: a single sprite is rotated as drawn. Drop view or add direction_images."}
 
 ## Drafts
 
@@ -851,13 +837,13 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A lodebeast: a huge six-legged armoured burrowing beast, part mole and part rhino, broad digging claws, a blunt stone horn, thick grey stone plates on its back with glowing gold Sunstone crystals growing between them, wearing a simple leather harness. Pixel art creature for an isometric 2:1 game whe</sub>
 
-### AN-02-6 · Stage 1 creature changes (Nov 29) (2026-11-29)
+### AN-02-6 · Stage 1 creature changes (Nov 29) (2026-11-29) ✓ approved
 
 ![AN-02-6](art/AN-02/AN-02-6_2026-11-29.png)
 
 <sub>Burrowing wyrm turned from the side view to the game camera</sub>
 
-### AN-02-7 · Stage 1 creature changes (Nov 29) (2026-11-29)
+### AN-02-7 · Stage 1 creature changes (Nov 29) (2026-11-29) ✓ approved
 
 ![AN-02-7](art/AN-02/AN-02-7_2026-11-29.png)
 
@@ -874,6 +860,96 @@ keepers into the game's `assets/` folder by hand.
 ![BE-02-3+walking-slowly-forward](art/BE-02/BE-02-3+walking-slowly-forward_2026-11-29_preview.gif)
 
 <sub>Made from approved/BE-02-3.png: walking slowly forward</sub>
+
+### AN-02-8 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-8](art/AN-02/AN-02-8_2026-11-29.png)
+
+<sub>A moundmaker anteater: a giant anteater with a long low body, a very long thin tapered snout pointing forward and down close to the ground, a huge bushy fan tail, coarse grey-brown fur with a black and white shoulder stripe, big curved digging claws caked in red clay, walking on its knuckles. Pixel </sub>
+
+### AN-02-9 · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-9](art/AN-02/AN-02-9_2026-11-29.png)
+
+<sub>A wellkeeper axolotl: a big salamander-like cave axolotl the size of a dog, walking on four short legs with small hands, a wide flat head with three feathery pink-violet gills sticking out on each side, pale blue smooth wet skin with faint ripple markings, a long finned tail. Pixel art creature for </sub>
+
+### EN-05-1+8dir · Moon jaguars (2026-11-29)
+
+![EN-05-1+8dir](art/EN-05/EN-05-1+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/EN-05-1.png: 8 directions of the approved picture</sub>
+
+### EN-07-1+8dir · Stone sentinels (2026-11-29)
+
+![EN-07-1+8dir](art/EN-07/EN-07-1+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/EN-07-1.png: 8 directions of the approved picture</sub>
+
+### VA-03-1+8dir · Vael animals, from the stag (2026-11-29)
+
+![VA-03-1+8dir](art/VA-03/VA-03-1+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/VA-03-1.png: 8 directions of the approved picture</sub>
+
+### TR-02-3+8dir · Tidereach animals (2026-11-29)
+
+![TR-02-3+8dir](art/TR-02/TR-02-3+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/TR-02-3.png: 8 directions of the approved picture</sub>
+
+### BE-02-2+8dir · Bedrun animals (2026-11-29)
+
+![BE-02-2+8dir](art/BE-02/BE-02-2+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/BE-02-2.png: 8 directions of the approved picture</sub>
+
+### BE-02-3+8dir · Bedrun animals (2026-11-29)
+
+![BE-02-3+8dir](art/BE-02/BE-02-3+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/BE-02-3.png: 8 directions of the approved picture</sub>
+
+### TR-03-5+8dir · Tidereach round 2 (2026-11-29)
+
+![TR-03-5+8dir](art/TR-03/TR-03-5+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/TR-03-5.png: 8 directions of the approved picture</sub>
+
+### TR-03-11+8dir · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+8dir](art/TR-03/TR-03-11+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/TR-03-11.png: 8 directions of the approved picture</sub>
+
+### AS-03-6+8dir · Ashkara ground round 2 (2026-11-29)
+
+![AS-03-6+8dir](art/AS-03/AS-03-6+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/AS-03-6.png: 8 directions of the approved picture</sub>
+
+### AN-02-6+8dir · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-6+8dir](art/AN-02/AN-02-6+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/AN-02-6.png: 8 directions of the approved picture</sub>
+
+### AN-02-7+8dir · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+8dir](art/AN-02/AN-02-7+8dir_2026-11-29_sheet.png)
+
+<sub>Made from approved/AN-02-7.png: 8 directions of the approved picture</sub>
+
+### AN-02-7+running-fast · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+running-fast](art/AN-02/AN-02-7+running-fast_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: running fast</sub>
+
+### AN-02-7+collapsing-and-dying-its-glowing-spots-f · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+collapsing-and-dying-its-glowing-spots-f](art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
