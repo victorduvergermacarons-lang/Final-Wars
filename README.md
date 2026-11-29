@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-290 of 290 stills done. Newest first. These are drafts: copy the
+296 of 296 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -382,6 +382,42 @@ keepers into the game's `assets/` folder by hand.
 ![BE-02-5](art/BE-02/BE-02-5_2026-11-29.png)
 
 <sub>A blind cave fish: pale pinkish-white translucent fish with no eyes, long fins, a faint glow, swimming. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark outline, transparent ba</sub>
+
+### ZR-01-1 · Zone retries (2026-11-29)
+
+![ZR-01-1](art/ZR-01/ZR-01-1_2026-11-29_1.png) ![ZR-01-1](art/ZR-01/ZR-01-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Scatter three or four small irregular patches of white snow across the middle of each grassy tile top, with gold grass showing between them. No snow rim along the edges, no icicles. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outlin</sub>
+
+### ZR-01-2 · Zone retries (2026-11-29)
+
+![ZR-01-2](art/ZR-01/ZR-01-2_2026-11-29_1.png) ![ZR-01-2](art/ZR-01/ZR-01-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this rock pile into a nomad cairn: a neat stack of flat grey stones narrowing upward, a short stick on top with blue cloth prayer scarves fluttering. Same size and place in the cell, top-left light, soft shading, no dark outline.</sub>
+
+### ZR-01-3 · Zone retries (2026-11-29)
+
+![ZR-01-3](art/ZR-01/ZR-01-3_2026-11-29_1.png) ![ZR-01-3](art/ZR-01/ZR-01-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change the ground into cool highland grass: clearly green grass, a little darker than meadow grass, with a few fallen brown pine needles. It must stay green grass, not dark or blue. Four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading.</sub>
+
+### ZR-01-4 · Zone retries (2026-11-29)
+
+![ZR-01-4](art/ZR-01/ZR-01-4_2026-11-29_1.png) ![ZR-01-4](art/ZR-01/ZR-01-4_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Set this ash tree on fire: the orange leaves become bright flames and smoke, the trunk glows at the base. Same tree shape, size, view and pixel style, no dark outline.</sub>
+
+### ZR-01-5 · Zone retries (2026-11-29)
+
+![ZR-01-5](art/ZR-01/ZR-01-5_2026-11-29_1.png) ![ZR-01-5](art/ZR-01/ZR-01-5_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Make this ash tree charred and dead after a forest fire: no leaves, black burnt trunk and bare branches with a few glowing embers, grey ash at the base. Same shape, size, view and pixel style, no dark outline.</sub>
+
+### ZR-01-6 · Zone retries (2026-11-29)
+
+![ZR-01-6](art/ZR-01/ZR-01-6_2026-11-29.png)
+
+<sub>A cinder vulture: a black vulture with ash-grey wingtips, a bare red neck and glowing ember eyes, standing with wings half open, no ground or tile under it. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-l</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
