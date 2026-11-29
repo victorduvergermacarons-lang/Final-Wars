@@ -42,6 +42,7 @@ func _ready() -> void:
 	back.text = "Back"
 	back.pressed.connect(func(): cancelled.emit())
 	pages[1].add_child(back)
+	add_child(PadMenuFocus.new(self, func(): cancelled.emit())) # Circle: Back
 
 
 func _page(page: Control) -> VBoxContainer:

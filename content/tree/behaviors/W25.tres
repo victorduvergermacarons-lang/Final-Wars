@@ -14,6 +14,7 @@ script = ExtResource("2_def")
 id = &"W25"
 max_range = 4
 mana_cost = 6.0
+water_cost = 3
 requires_line_of_sight = false
 effects = Array[ExtResource("1_eff")]([SubResource("eff_0")])
 targeting = 3

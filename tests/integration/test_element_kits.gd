@@ -331,3 +331,28 @@ func test_testers_saved_before_get_the_new_abilities() -> void:
 	assert_true((store.load_character(TestCharacters.name_for(&"earth")).mastered as Array).has("E26"), "topped up")
 	for e in TestCharacters.ELEMENTS:
 		store.delete(TestCharacters.name_for(e))
+
+
+func test_blaze_y_held_streams_fire_until_let_go() -> void:
+	assert_true(input.switch_mode())
+	assert_eq(input.mode_name(), "Blaze")
+	hero.mana = 999.0
+	input.press_button(Y)
+	await wait_seconds(0.5)
+	var c = hero.casting.get("ability")
+	assert_true(c is AbilityDef and c.id == &"F12", "Fire Stream flows while held (%s)" % [hero.casting])
+	input.release_button(Y)
+	await wait_seconds(0.3)
+	assert_true(hero.casting.is_empty(), "let go: it stops")
+
+
+func test_water_whip_picks_the_nearest_enemy_itself() -> void:
+	# User, 2026-11-29: no target needed; with nobody near the aim, the nearest enemy.
+	_element(&"water")
+	var wolf := session.world.zone_of(hero.id).add_enemy(ContentDB.enemies[&"wolf"], hero.tile() + Vector2i(3, 0))
+	var hp := wolf.hp
+	input.mouse_override = Iso.to_screen(hero.move.pos + Vector2(0, -4), session.grid().height_at(hero.tile()))
+	client.target_id = -1
+	await _tap(Y)
+	await wait_seconds(0.8)
+	assert_lt(wolf.hp, hp, "the rope found the wolf behind the hero")

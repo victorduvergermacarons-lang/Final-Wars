@@ -108,3 +108,37 @@ func test_the_title_menu_has_an_exit_button() -> void:
 	var found := menu.find_children("*", "Button", true, false).any(func(b): return b.text == "Exit Game")
 	assert_true(found)
 	menu.free()
+
+
+func test_a_controller_works_the_title_menu_and_the_element_screen() -> void:
+	# 2026-11-29 (user): the first pad press puts the focus on the menu's first
+	# button; Circle on the element screen goes back.
+	var menu := MainMenu.new()
+	menu.store = CharacterStore.new("user://test_pad_menus_chars")
+	add_child(menu)
+	await wait_process_frames(2)
+	get_viewport().gui_release_focus()
+	var down := InputEventJoypadButton.new()
+	down.button_index = JOY_BUTTON_DPAD_DOWN
+	down.pressed = true
+	Input.parse_input_event(down)
+	await wait_process_frames(2)
+	var owner := get_viewport().gui_get_focus_owner()
+	assert_not_null(owner, "a button took the focus")
+	assert_true(owner != null and menu.is_ancestor_of(owner), "in the title menu")
+	menu._new_name.text = "Padtest"
+	menu._on_create()
+	await wait_process_frames(2)
+	assert_not_null(menu.element_screen, "the element screen is open")
+	get_viewport().gui_release_focus()
+	Input.parse_input_event(down)
+	await wait_process_frames(2)
+	owner = get_viewport().gui_get_focus_owner()
+	assert_true(owner != null and menu.element_screen.is_ancestor_of(owner), "the element screen has the pad")
+	var back := InputEventJoypadButton.new()
+	back.button_index = JOY_BUTTON_B
+	back.pressed = true
+	Input.parse_input_event(back)
+	await wait_process_frames(3)
+	assert_null(menu.element_screen, "Circle: back")
+	menu.free()

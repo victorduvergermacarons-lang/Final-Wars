@@ -983,7 +983,7 @@ func _target_for(hero: Hero, ability: AbilityDef) -> Actor:
 	var aim := pad_point(ability) if InputDevice.using_pad() else Iso.from_screen(world_mouse(),
 			session.grid().height_at(hero.tile()) if session.grid().in_bounds(hero.tile()) else 0)
 	var reach := _reach(ability) + 1.0
-	var best: Actor = null
+	var best: Actor = null # (the nearest to the aim)
 	var best_d := INF
 	for a in session.actors():
 		var fits: bool = _is_foe(hero, a) if enemy_ability else (a is Hero and hero.is_ally_of(a) \
@@ -999,6 +999,12 @@ func _target_for(hero: Hero, ability: AbilityDef) -> Actor:
 		if d < best_d:
 			best = a
 			best_d = d
+	if best == null and enemy_ability:
+		# Nobody near the aim: the enemy nearest the hero within reach (user, 2026-11-29:
+		# Water Whip never needs a target picked by hand).
+		for a in session.actors():
+			if _is_foe(hero, a) and a.move.position_at(t).distance_to(at) <= reach 					and (best == null or a.move.position_at(t).distance_to(at) < best.move.position_at(t).distance_to(at)):
+				best = a
 	return best if best != null else chosen
 
 # --- Element kits (2026-11-22, Hades style) ----------------------------------------
@@ -1211,6 +1217,9 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 		var picked := _target_for(hero, ability)
 		if picked != null and ability.targeting == AbilityDef.TargetingMode.TARGETED:
 			intent.target = picked.id
+		elif ability.targeting == AbilityDef.TargetingMode.TARGETED and ability.target == AbilityDef.TargetType.ENEMY 				and (not ability.uses_hitbox() or ability.hitbox.shape == HitboxDef.Shape.TARGETED):
+			client.error("No enemy in reach")
+			return
 	if charge > 0.0:
 		intent.charge = charge
 	if size < 1.0:
@@ -1227,6 +1236,7 @@ func switch_mode() -> bool:
 		return false
 	client.kit_mode = (client.kit_mode + 1) % names.size()
 	client.say("%s mode" % names[client.kit_mode])
+	session.send_intent({"type": "pose", "mode": names[client.kit_mode]})
 	if WorldSim.STANCE_TREES.has(String(hero.element).capitalize()):
 		# Water's modes are host stances (Water: the rope; Ice: the hoop, which needs
 		# water enough or is refused, "Not enough water").

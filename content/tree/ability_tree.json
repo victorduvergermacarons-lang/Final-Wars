@@ -4501,9 +4501,9 @@
 			"role": "Mobility",
 			"item_type": "Scroll",
 			"taught_by": "Featherstep Scroll",
-			"effect": "Long dash up to 5 tiles. Each dash fills a wind charge (up to 3), spent by Air Palm and Air Blast.",
+			"effect": "Short dash (1.7 tiles) where you walk that glides over gaps. Each dash fills a wind charge (up to 3), spent by Air Palm and Air Blast.",
 			"targeting": "Ground",
-			"targeting_details": "No target.",
+			"targeting_details": "Dash up to 1.7 tiles where you walk",
 			"mastery_required_text": "Air Mastery 25",
 			"prerequisites_text": "—",
 			"scales_with_text": "Air Mastery",
@@ -4534,7 +4534,7 @@
 			},
 			"hitbox": {
 				"shape": "Dash",
-				"range": 5.0,
+				"range": 1.7,
 				"width": 0.6,
 				"pierce": false
 			},

@@ -124,7 +124,7 @@ func test_the_whip_cracks_at_the_same_time_near_or_far() -> void:
 
 func test_playback_speed_slows_after_the_moment() -> void:
 	var e := FireEffect.new()
-	e.look = load("res://content/effects/fire/F18.tres")
+	e.look = load("res://content/effects/fire/combust_beam.tres") # their Combustion Blast beam, kept
 	e.p = e.look.settings(0.0)
 	assert_eq(FireKinds.rate(e), 1.0)
 	e.ct = int(FireKinds.cboom(e.p) * 60.0) + 1

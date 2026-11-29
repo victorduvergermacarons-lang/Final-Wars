@@ -86,6 +86,13 @@ static func sanitize(raw: Variant) -> Dictionary:
 				if typeof(aim) != TYPE_VECTOR2 or not aim.is_finite() or absf(aim.x) > 10000.0 or absf(aim.y) > 10000.0:
 					return {}
 				out.aim = aim
+		"pose":
+			# The stance button switched the element kit's mode (its name): the host plays
+			# its pose for everyone (2026-11-29).
+			var mode = raw.get("mode", "")
+			if typeof(mode) != TYPE_STRING or mode.length() > 24:
+				return {}
+			out.mode = mode
 		"release", "cancel_bar", "cancel_cast", "fill_water", "water_return":
 			pass
 		"talk":

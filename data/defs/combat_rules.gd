@@ -58,6 +58,10 @@ const GAME_SPEED_MAX := 2.0
 ## (tests/pre_run.gd) unless they turn it on.
 @export var action_combat: bool = false
 @export var action_gcd_seconds: float = 0.25
+## Every ability's mana cost (and a channel's mana per second) times this, applied
+## to the content once at load (ContentDB). 0.25 in default_rules.tres (user,
+## 2026-11-29: a quarter of the costs).
+@export var mana_cost_scale: float = 1.0
 ## Element points (Air's wind charges; AbilityDef.builds_points / spends_points).
 @export var element_points_max: int = 3
 ## Damage per point spent (+30% each).

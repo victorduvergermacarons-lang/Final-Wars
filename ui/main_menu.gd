@@ -23,6 +23,7 @@ var settings_window: SettingsWindow
 func _ready() -> void:
 	Audio.set_context(MusicTrackDef.Context.TITLE)
 	Audio.set_ambience(&"")
+	add_child(PadMenuFocus.new(self)) # a controller can work the menu (2026-11-29)
 	# Written in the menu book: the title and your character on the left page,
 	# how to play on the right.
 	var book := BookView.new(false)
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_new_name = LineEdit.new()
 	_new_name.placeholder_text = "New character name"
 	_new_name.max_length = 16
+	_new_name.focus_mode = Control.FOCUS_CLICK # the D-pad skips text fields
 	_new_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	create_row.add_child(_new_name)
 	create_row.add_child(_button("Create", _on_create))
@@ -203,6 +205,7 @@ func _field(parent: Control, label_text: String, value: String) -> LineEdit:
 	parent.add_child(label)
 	var edit := LineEdit.new()
 	edit.text = value
+	edit.focus_mode = Control.FOCUS_CLICK # the D-pad skips text fields
 	parent.add_child(edit)
 	return edit
 

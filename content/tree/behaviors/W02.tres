@@ -22,4 +22,4 @@ water_whole_rope = true
 water_back = 1
 ranged = true
 effects = Array[ExtResource("1_h3ta4")]([SubResource("Resource_6d6di")])
-targeting = 2
+targeting = 1

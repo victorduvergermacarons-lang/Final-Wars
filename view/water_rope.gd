@@ -309,13 +309,21 @@ func set_count(n: int) -> void:
 	if n == target_count:
 		return
 	target_count = n
-	if st in ["idle", "wrap"]:
-		while M() > n:
-			var p: Pt = R.pop_back()
-			_splash(p.p, 2, p.p - p.q)
-			if conn.size() > maxi(M() - 1, 0):
-				conn.resize(maxi(M() - 1, 0))
-				strength.resize(maxi(M() - 1, 0))
+
+
+## Fewer points than the host's water (an ability spent some): the tail's points spill
+## off one by one while it idles (step: every SHED_EVERY frames), so the rope or hoop
+## visibly shrinks with each spell (user, 2026-11-29; they used to go all at once, and
+## only while idle at the very moment the count changed).
+const SHED_EVERY := 2
+
+
+func _shed_point() -> void:
+	var p: Pt = R.pop_back()
+	_splash(p.p, 2, p.p - p.q)
+	if conn.size() > maxi(M() - 1, 0):
+		conn.resize(maxi(M() - 1, 0))
+		strength.resize(maxi(M() - 1, 0))
 
 
 ## Leaving the stance: the water flows back where it came from, the tail first, over
@@ -1292,6 +1300,8 @@ func step() -> void:
 			var every := s.FORM_EVERY if forming else s.HOOP_ADD_EVERY if goal == 2 else s.REFILL_EVERY
 			if st == "idle" and M() < target_count and tt % every == 0:
 				_add_point(true)
+			elif st in ["idle", "wrap"] and M() > target_count and tt % SHED_EVERY == 0:
+				_shed_point()
 			if forming and M() >= target_count:
 				forming = false
 			if st == "spin" and tt >= Ts:

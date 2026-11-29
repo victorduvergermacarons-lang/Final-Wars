@@ -92,7 +92,7 @@ func test_air_step_dashes_and_fills_a_wind_charge() -> void:
 	var from := hero.move.pos
 	_cast(&"A03", from + Vector2(5, 0))
 	world.advance(0.6)
-	assert_gt(hero.move.pos.distance_to(from), 3.0, "a long dash")
+	assert_almost_eq(hero.move.pos.distance_to(from), 1.7, 0.3, "a short dash: a third of 5 tiles (user, 2026-11-29)")
 	assert_eq(hero.element_points, 1)
 	for i in 4:
 		world.advance(2.6)
@@ -151,3 +151,28 @@ func test_ice_mode_abilities_work() -> void:
 	_cast(&"W25", from + Vector2(0, 4))
 	world.advance(0.6)
 	assert_gt(hero.move.pos.distance_to(from), 2.0, "Ice Slide dashes")
+
+
+func test_mana_costs_are_scaled_once() -> void:
+	# User, 2026-11-29: a quarter of every mana cost in the game (default_rules.tres).
+	var shipped: CombatRules = ResourceLoader.load("res://content/rules/default_rules.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
+	assert_eq(shipped.mana_cost_scale, 0.25)
+	var dart: AbilityDef = ContentDB.abilities[&"F03"]
+	var base := dart.mana_cost
+	ContentDB.rules.mana_cost_scale = 0.25
+	ContentDB._scale_mana_costs()
+	ContentDB._scale_mana_costs() # a reload never scales twice
+	assert_almost_eq(dart.mana_cost, base * 0.25, 0.001)
+	ContentDB.rules.mana_cost_scale = 1.0
+	ContentDB._scale_mana_costs()
+	assert_almost_eq(dart.mana_cost, base, 0.001)
+
+
+func test_the_stance_button_s_pose_is_seen_by_everyone() -> void:
+	hero.element = &"fire"
+	world.submit(hero.id, {"type": "pose", "mode": "Blaze"})
+	world.step()
+	assert_eq(hero.anim.act, &"pose:Blaze")
+	world.submit(hero.id, {"type": "pose", "mode": "Ice"})
+	var events := world.step()
+	assert_eq(hero.anim.act, &"pose:Blaze", "not a Fire mode: refused")

@@ -23,8 +23,10 @@ var _shown_revision := -1
 func _init(p_hud: Hud) -> void:
 	hud = p_hud
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var step := SlotButton.SIZE + Vector2(GAP, GAP)
-	custom_minimum_size = SlotButton.SIZE * 3.0 + Vector2(GAP, GAP) * 2.0 + Vector2(0, NOTE_HEIGHT)
+	# Each square has its name under it (2026-11-29): rows are that much taller.
+	var step := SlotButton.SIZE + Vector2(GAP, GAP + SlotButton.NAME_HEIGHT)
+	custom_minimum_size = Vector2(SlotButton.SIZE.x * 3.0 + GAP * 2.0,
+			step.y * 3.0 - GAP + NOTE_HEIGHT)
 	size = custom_minimum_size
 	for i in ActionBarModel.SLOT_COUNT:
 		var b := SlotButton.new(i, hud)
@@ -33,7 +35,7 @@ func _init(p_hud: Hud) -> void:
 		add_child(b)
 		slots.append(b)
 	_note = Label.new()
-	_note.position = Vector2(0, SlotButton.SIZE.y * 3.0 + GAP * 2.0)
+	_note.position = Vector2(0, step.y * 3.0 - GAP)
 	_note.size = Vector2(custom_minimum_size.x, NOTE_HEIGHT)
 	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_note.add_theme_font_size_override("font_size", 11)

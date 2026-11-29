@@ -7,3 +7,7 @@ extends GutHookScript
 
 func run() -> void:
 	ContentDB.rules.action_combat = false
+	# Tests are written for the abilities' own mana costs; the game uses a quarter of
+	# them (mana_cost_scale, 2026-11-29). A test of the scale sets it back itself.
+	ContentDB.rules.mana_cost_scale = 1.0
+	ContentDB._scale_mana_costs()

@@ -2419,6 +2419,59 @@ decided). Everything below the kits (the sections **Stances**, **Water as a reso
 - Not carried over: their input buffering for kit presses (the wheel's own slots buffer),
   their hotbar tests.
 
+## Kit fixes, the art bot's hero moves, the title menu with a controller (2026-11-29)
+
+User requests after the fire / water merge. Tests: new cases in `test_element_kits.gd`,
+`test_action_kits_sim.gd`, `test_pad_menus.gd`, `test_hero_animator.gd`.
+- **Water Whip and Leeching Tide** are targeted again (the merge had left them as skillshots
+  while their hitbox needs a target, so the whip went off at nothing). Kit attacks that need a
+  target pick the enemy nearest the aim, else the enemy nearest the hero within reach
+  (`PlayerInput._target_for`); none: "No enemy in reach".
+- **Mana:** every cost (and a channel's mana per second) times `CombatRules.mana_cost_scale`,
+  0.25 in `default_rules.tres`, applied once at load (`ContentDB._scale_mana_costs`, from each
+  ability's own cost). Tests run at 1 (`tests/pre_run.gd`).
+- **The wheel:** each square has its ability's name under it (`SlotButton._draw_name`); held
+  moves (Fire Stream, Airflow) show their name and cooldown (they showed nothing).
+- **Combustion Blast** (F18, the Fire ultimate) looks like Flame Wheel's ring, bigger (2.5
+  tiles) and hotter, centred on the hero (`content/effects/fire/F18.tres`, kind "wheel"); their
+  beam look is kept as `combust_beam.tres` (its tests use it).
+- **Air Step** a third as long: 1.7 tiles (`tools/once/kit_tweaks_sheet.ps1`, A03.tres).
+- **Water:** the kit moves cost water (Water Pulse 4, Ice Slide 3, Frost Ring 6, Tidal
+  Resurgence and Ice Prison 10), and the rope or hoop sheds a point every 2 frames down to the
+  host's count (`WaterRope._shed_point`), so it visibly shrinks with each spell. Filling the
+  pouch: the interact button (E / LB) within 3 tiles of water (`water_fill_reach`, was 1.6);
+  prompts name the device's button ("[LB] Fill Water Pouch").
+- **Title menu with a controller** (`PadMenuFocus`, `ui/pad_menu_focus.gd`, on MainMenu and
+  ElementScreen): the first pad press focuses the first button; D-pad / stick move, Cross
+  presses, Circle on the element screen is Back; text fields are skipped by the D-pad.
+- **Hero moves from the art bot** (`tools/once/make_kit_hero_sheets.gd`, GDScript since there
+  is no Python here; frames copied to `art/heroes/PL-01/`): 23 sheets in `assets/heroes/pl01/`,
+  wired in `pl01_art.tres`:
+
+  | Move | Animation | Move | Animation |
+  |---|---|---|---|
+  | Combustion Blast | combustion_focus | Lightning Bolt | lightning_bend |
+  | Fire Stream | bend_channel | Jet Propulsion | bend_flight (loops while flying) |
+  | Fire Breath | bend_breath | Flame Dash, Air Step, Ice Slide | bend_dash |
+  | Tidal Resurgence | bend_revive | Ice Prison, Suffocate, Suffocating Grip | bend_control |
+  | Water Pulse, Air Blast, Airflow | bend_push | Frost Ring, Sinkhole, Earthquake | bend_press |
+  | Seismic Blast | bend_slam | Earth Leap | bend_leap |
+  | Seismic Stomp | bend_taunt | Unbreakable Defense | earth_root |
+  | Air Scooter | scooter_ride (loops while riding) | Cyclone Spin | bend_spin |
+  | Tornado | bend_storm | Wind Fists | air_palm |
+  | Stone Fist | earth_punch | | |
+
+  With a "strike" frame, a cast, channel or timing bar shows the frames before it, the rest
+  plays as it goes off. **Stance poses:** the stance button sends a `pose` intent; the host plays
+  "pose:<mode>" for everyone (`WorldSim._intent_pose`): Blaze fire_stance_2, Water
+  water_stance_1, Ice water_stance_2, Earth earth_root, Quake earth_stance_2, Air air_stance_1,
+  Gale air_stance_2 (Fire: none drawn, the cast). **Loops while a buff lasts:**
+  `CreatureArtDef.buff_anims`. Not used yet: bend_blessing, and the drafts of the other stance
+  poses (Fire 3-5, Earth 3-5, Water 3-5, Air 3-5).
+  **Only fire_stance_2 and earth_stance_2 are drawn in all eight directions;** the others exist
+  facing south-east only: the right-hand facings use it as drawn, the left-hand ones mirrored,
+  until the art bot makes their directions (running the script again picks them up).
+
 ## Two stances per element, ultimates, menus with a controller (branch `feature/stances-ultimates`, 2026-11-28)
 
 User brief: a complete basic template of every element's moves, to tweak one by one later.
@@ -2649,7 +2702,7 @@ sim/             world (all zones), world_sim (one zone) + grid/ stats/ combat/ 
 net/             intents, snapshot, server_session, client_session
 data/defs/       Resource scripts (*_def.gd, stat_block.gd, combat_rules.gd)
 content/         items/ abilities/ buffs/ enemies/ loot/ npcs/ quests/ heroes/ zones/ encounters/ rules/ audio/ (.tres),
-                 dialogue/act1.json (every line of dialogue, by id)
+				 dialogue/act1.json (every line of dialogue, by id)
 audio/           music/ (OGG), ambience/ (OGG), sfx/<category>/ (WAV); see AUDIO_SPEC.md
 assets/tiles/    tilesets: one folder each (tile images + tileset.json)
 assets/creatures/ creature sprite sheets (one folder per creature; art data in content/creatures/)
@@ -2666,9 +2719,9 @@ editor/          map editor (ZoneEdit, ZoneSaver, ZoneCheck, EditorSession, MapE
 input/           player input → intents
 scenes/          main.tscn and other top-level scenes
 tools/           ability spreadsheet importer (xlsx reader, converter, CLI), behavior generator,
-                 write_audio_spec.gd (sound key list in AUDIO_SPEC.md), write_quest_list.gd (docs/quests.md)
+				 write_audio_spec.gd (sound key list in AUDIO_SPEC.md), write_quest_list.gd (docs/quests.md)
 design/          Ability_Tree.xlsx (source of truth for abilities); Item_Database.xlsx (generated: every item,
-                 its stats, growth and every source: tools/item_database.tscn + tools/make_item_database.py)
+				 its stats, growth and every source: tools/item_database.tscn + tools/make_item_database.py)
 tools/once/      one-off content conversions and generators (kept for the record)
 tools/perf/      headless profilers: frame time per map, sim cost per tick
 tests/           unit/ integration/ balance/ (GUT, test_*.gd; balance builds in balance_scenarios.gd), net/run_party_check.sh (loot, rolls, binding, trades, duels with 3 processes),
@@ -3339,6 +3392,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-29 | Water Whip picks the nearest enemy; mana x1/4; names under the wheel; Combustion Blast as a big Flame Wheel; Air Step 1/3; water costs and a shrinking rope; L1 fills the pouch; the title menu with a controller; the art bot's hero moves wired | User requests and choices (mana and dash read as x1/4 and x1/3; Flame Wheel's look, bigger). Mine: water costs per move, shedding every 2 frames, fill reach 3 tiles, which animation goes with which move, south-east-only drafts filled from that facing (mirrored on the left), a pose intent for the stance button, buff loops for the flight and the scooter. See **Kit fixes, the art bot's hero moves**. |
 | 2026-11-29 | Frost Shard is thrown from the hoop (Ice mode); Water Shield, Leeching Tide and Soothing Mist left off the kits for now | User choices. To remind the user of those three when the Water / Ice kits are next changed. |
 | 2026-11-29 | Fire and water physics merged into the stances branch (a full merge of `fire-optimization`, kits on top) | User choices: full merge; water rules and looks; their Jet Propulsion; Fire Stream 4 s with Mastery reach; Combustion Blast undecided (mine kept for now). Mine: only Water keeps host stances (Water = rope, Ice = hoop), Fire / Earth / Air stanceless; Water Whip and Leeching Tide targeted again; my new abilities renumbered where their ids clash, a "Kit" key for moves outside their grid; their sheet as the base with my edits replayed by script; their bar UI and stance badges dropped; per-character layouts kept. See **Merge with the fire and water physics**. |
 | 2026-11-28 | Two stances per element, each with an ultimate (R / R1 tap switches, hold 2 s, its timing bar on Space / R2); Square talks near people out of combat; menus with a controller; Exit Game | User brief and choices: build on V2.0.0, not stance-rework; Fire Breath on Circle, a close move on Square (to be found; Blazing Combo stands in); Square talks near NPCs out of combat, else attacks; R / Space / E on the keyboard. Mine: stance names Blaze, Quake, Gale (Water / Ice kept); sheet rows reused by name, E10 and E20 renamed, four new rows; every number (cooldowns 45-90 s for ultimates, one shared draft bar, speeds, radii, durations); toggles for Jet Propulsion and Air Scooter (stay on until pressed again; the scooter until hit); hover = water and holes only, keeping your height; Fire Stream / Airflow / the drain as channels while held that follow your aim; Seismic Blast 2 tiles ahead, Sinkhole 2 ahead with the ground sinking 1 level; Earthquake as a held growing cone; Suffocate swaps Square for a held drain; a tap under 0.2 s is a tap; menus: focus only while the controller is in use, Cross = right-click on items, Circle closes, focused item tooltips. |

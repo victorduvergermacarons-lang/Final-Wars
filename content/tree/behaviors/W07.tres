@@ -21,4 +21,4 @@ channel_tick_seconds = 0.5
 water_per_tick = 4
 ranged = true
 effects = Array[ExtResource("1_0j1f1")]([SubResource("Resource_sktws")])
-targeting = 2
+targeting = 1

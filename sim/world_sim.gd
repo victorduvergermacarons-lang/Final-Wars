@@ -1988,6 +1988,8 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_timing_release(hero, intent.get("at", 0.0), intent.get("aim"))
 		"cancel_cast":
 			reason = _intent_cancel_cast(hero)
+		"pose":
+			reason = _intent_pose(hero, str(intent.get("mode", "")))
 		"channel_aim":
 			reason = _intent_channel_aim(hero, intent.aim)
 		"stance":
@@ -2208,6 +2210,16 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 		hero.walk_target = walking
 	if result != AbilityResolver.Result.OK:
 		return AbilityResolver.Result.keys()[result].to_lower()
+	return ""
+
+
+## The stance button switched the hero's kit mode (2026-11-29): its pose plays for
+## every player (CreatureArtDef.ability_anims "pose:<mode>", through Hero.anim.act).
+func _intent_pose(hero: Hero, mode: String) -> String:
+	if not hero.alive or not ElementKits.modes(hero.element).has(mode):
+		return "no_such_stance"
+	hero.anim.act = StringName("pose:" + mode)
+	hero.anim.act_at = now
 	return ""
 
 

@@ -61,7 +61,7 @@ func _kit() -> Dictionary:
 func _kit_ability(e: Dictionary) -> AbilityDef:
 	if e.has("combo"):
 		return e.combo[0]
-	return e.get("tap", e.get("charge", e.get("grow", e.get("hold"))))
+	return e.get("tap", e.get("held", e.get("charge", e.get("grow", e.get("hold")))))
 
 
 func _ability() -> AbilityDef:
@@ -156,6 +156,22 @@ func _draw() -> void:
 	var p: float = hud.input.hold_progress(index) if hud.input != null else -1.0
 	if p >= 0.0:
 		draw_arc(rect.get_center(), size.x * 0.46, -PI / 2.0, -PI / 2.0 + TAU * p, 32, Color(1, 0.85, 0.3), 3.0)
+	# Its name under the square (user, 2026-11-29), centred, cut to NAME_WIDTH.
+	if ability != null:
+		_draw_name(ability.display_name if ability.display_name != "" else String(ability.id))
+
+
+## Room under each square for its name (the wheel leaves it free).
+const NAME_HEIGHT := 14.0
+const NAME_WIDTH := 92.0
+const NAME_FONT := 11
+
+
+func _draw_name(n: String) -> void:
+	while n.length() > 3 and _font.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_FONT).x > NAME_WIDTH:
+		n = n.left(n.length() - 2) + "."
+	var w := _font.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_FONT).x
+	_text(n, Vector2((size.x - w) * 0.5, size.y + NAME_HEIGHT - 2.0), NAME_FONT, Color(1, 0.95, 0.8))
 
 
 func _draw_sweep(rect: Rect2, fraction: float) -> void:

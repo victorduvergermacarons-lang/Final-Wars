@@ -402,13 +402,13 @@ func test_gust_interrupts_a_cast() -> void:
 	assert_true(foe.casting.is_empty())
 
 
-func test_air_step_is_a_long_dash_that_fills_a_wind_charge() -> void:
-	# 2026-11-22: a dash, not a burst of speed.
+func test_air_step_is_a_short_dash_that_fills_a_wind_charge() -> void:
+	# 2026-11-22: a dash, not a burst of speed; a third as long since 2026-11-29 (user).
 	foe.move.place(Vector2i(5, 9))
 	var from := hero.move.pos
 	world.cast(hero, _a("A03"), null, from + Vector2(0, -5))
 	world.advance(0.6)
-	assert_gt(from.distance_to(hero.move.pos), 3.5)
+	assert_almost_eq(from.distance_to(hero.move.pos), 1.7, 0.3)
 	assert_eq(hero.element_points, 1)
 
 

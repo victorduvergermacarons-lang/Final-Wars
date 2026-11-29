@@ -55,6 +55,11 @@ func _pick_hero(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
 	var entry := _stance_entry(hero, art, dir, t)
 	if not entry.is_empty():
 		return entry
+	for buff_id in art.buff_anims:
+		var loop := str(art.buff_anims[buff_id])
+		if art.sheets.has(loop) and actor.buffs.has(StringName(buff_id), t):
+			var n := maxi(art.frame_count(loop), 1)
+			return {"anim": loop, "dir": dir, "frame": int(t * art.anim_fps(loop)) % n}
 	var windup := _windup(hero, art, dir, t)
 	if not windup.is_empty():
 		return windup

@@ -59,7 +59,7 @@ func test_combustion_blast_window_holds_a_far_target() -> void:
 	var fe := FireEffects.new()
 	fe.sim = FireSim.new()
 	add_child_autofree(fe.sim)
-	var e := fe.start(FireEffects.look_of(&"F18"), 1, Vector2(5, 5), 0.0, Vector2(16, 13), 0.0)
+	var e := fe.start(FireEffects.look_of(&"combust_beam"), 1, Vector2(5, 5), 0.0, Vector2(16, 13), 0.0)
 	assert_not_null(e)
 	assert_true(Rect2(8, 8, 112, 112).has_point(e.tg), "the target well inside the window: %s" % e.tg)
 
@@ -70,7 +70,7 @@ func test_combustion_blast_beam_is_drawn_from_a_far_caster() -> void:
 	var fe := FireEffects.new()
 	fe.sim = FireSim.new()
 	add_child_autofree(fe.sim)
-	var e := fe.start(FireEffects.look_of(&"F18"), 1, Vector2(5, 5), 0.0, Vector2(16, 13), 0.0)
+	var e := fe.start(FireEffects.look_of(&"combust_beam"), 1, Vector2(5, 5), 0.0, Vector2(16, 13), 0.0)
 	assert_not_null(e)
 	var own := FireEffects.band_of(e.hero.x, e.hero.y)
 	assert_true(own < 0 or own >= FireSim.BANDS, "the far caster's own band is outside the window: %d" % own)
@@ -78,5 +78,5 @@ func test_combustion_blast_beam_is_drawn_from_a_far_caster() -> void:
 	assert_between(b, 0, FireSim.BANDS - 1, "the beam is drawn with one of the window's bands")
 	assert_eq(b, 0, "the caster is behind the window (up-left of it): its back band")
 	# A caster inside the window keeps its own band.
-	var near := fe.start(FireEffects.look_of(&"F18"), 1, Vector2(14, 12), 0.0, Vector2(16, 13), 0.0)
+	var near := fe.start(FireEffects.look_of(&"combust_beam"), 1, Vector2(14, 12), 0.0, Vector2(16, 13), 0.0)
 	assert_eq(FireEffects.beam_band(near), FireEffects.band_of(near.hero.x, near.hero.y))

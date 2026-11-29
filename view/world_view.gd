@@ -1860,12 +1860,14 @@ func _draw_talk_prompt() -> void:
 	var what := PlayerInput.interaction(session)
 	if what.is_empty():
 		return
+	# The interact button of the device in use: E, or LB on a controller (2026-11-29).
+	var key := "[%s]" % InputActions.hint(&"interact")
 	if what.kind == "examine":
-		_draw_label(surface_point(session.grid(), what.tile) + Vector2(0, -34), "[E] Examine", Color(0.75, 1, 1), 13, true)
+		_draw_label(surface_point(session.grid(), what.tile) + Vector2(0, -34), key + " Examine", Color(0.75, 1, 1), 13, true)
 		return
 	if what.kind == "fill":
 		var me: Hero = session.local_hero()
-		var verb := "Filling Water Pouch" if not me.pouch_fill.is_empty() else "[E] Fill Water Pouch"
+		var verb := "Filling Water Pouch" if not me.pouch_fill.is_empty() else key + " Fill Water Pouch"
 		_draw_label(actor_screen_pos(me) + Vector2(0, -70), "%s (%d / %d)"
 				% [verb, me.water, session.rules().water_pouch_capacity], Color(0.6, 0.85, 1), 13, true)
 		return
@@ -1873,4 +1875,4 @@ func _draw_talk_prompt() -> void:
 	var marker: String = client.npc_markers.get(npc.def.id, "") if client != null else ""
 	var y := -70.0 if marker != "" else -54.0
 	var verb := "Use" if npc.def.kind == NpcDef.Kind.OBJECT else ("Read" if npc.def.kind == NpcDef.Kind.BOARD else "Talk")
-	_draw_label(actor_screen_pos(npc) + Vector2(0, y), "[E] %s" % verb, Color(1, 0.95, 0.6), 13, true)
+	_draw_label(actor_screen_pos(npc) + Vector2(0, y), "%s %s" % [key, verb], Color(1, 0.95, 0.6), 13, true)

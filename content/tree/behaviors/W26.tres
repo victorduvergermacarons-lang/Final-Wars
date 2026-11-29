@@ -20,6 +20,7 @@ script = ExtResource("2_def")
 id = &"W26"
 max_range = 0
 mana_cost = 10.0
+water_cost = 6
 effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("eff_1")])
 targeting = 4
 area_radius = 2
