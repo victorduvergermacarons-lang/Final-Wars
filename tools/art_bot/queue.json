@@ -4894,6 +4894,68 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "HL-03",
+   "asset": "Heartland trees and guild board",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "A broad old oak tree, thick gnarled brown trunk, a big rounded crown of layered fresh green leaves that fills the whole canvas, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      80
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A small apple tree for a village orchard, short trunk, a round crown of green leaves dotted with red apples, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      56
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A slender silver birch tree, white bark with dark marks, a light airy crown of yellow-green leaves, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      40,
+      72
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A twisted thorn tree from a dark wood, crooked black-brown trunk and branches covered in long thorns, a sparse crown of dark green leaves, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      56,
+      72
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A wooden guild notice board on two posts with a small shingled roof, pinned parchment notices and a blue Floor Guild pennant, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      40,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
