@@ -3978,6 +3978,84 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "ZR-01",
+   "asset": "Zone retries",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Scatter three or four small irregular patches of white snow across the middle of each grassy tile top, with gold grass showing between them. No snow rim along the edges, no icicles. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones/va_steppe_for_snow.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this rock pile into a nomad cairn: a neat stack of flat grey stones narrowing upward, a short stick on top with blue cloth prayer scarves fluttering. Same size and place in the cell, top-left light, soft shading, no dark outline.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones/va_cairn.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change the ground into cool highland grass: clearly green grass, a little darker than meadow grass, with a few fallen brown pine needles. It must stay green grass, not dark or blue. Four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones/be_pine2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Set this ash tree on fire: the orange leaves become bright flames and smoke, the trunk glows at the base. Same tree shape, size, view and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      48,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/AS-01/AS-01-9_2026-11-29.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Make this ash tree charred and dead after a forest fire: no leaves, black burnt trunk and bare branches with a few glowing embers, grey ash at the base. Same shape, size, view and pixel style, no dark outline.",
+     "kind": "plain",
+     "size": [
+      48,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "art/AS-01/AS-01-9_2026-11-29.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A cinder vulture: a black vulture with ash-grey wingtips, a bare red neck and glowing ember eyes, standing with wings half open, no ground or tile under it. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "tile, ground, floor, stone base, dark outline",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
