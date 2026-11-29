@@ -41,7 +41,7 @@ func _big(k: int) -> ZoneDef:
 				s.tile = Vector2i(x, y)
 				spawns.append(s)
 				count += 1
-	z.enemy_spawns = spawns
+	z.enemy_spawns = spawns if OS.get_environment("NO_WOLVES") != "1" else ([] as Array[EnemySpawn])
 	return z
 
 
@@ -72,6 +72,10 @@ func _one(k: int) -> void:
 	t0 = Time.get_ticks_usec()
 	await _frames(60)
 	var frame_ms := (Time.get_ticks_usec() - t0) / 1000.0 / 60.0
+	var proc_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+	var calls := Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	var objs := Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)
+	print("[MAP]   frame detail: process %.2f ms, draw calls %d, objects %d" % [proc_ms, calls, objs])
 	var world: World = game.session.world
 	var sim := world.zone_of(world.heroes()[0].id)
 	t0 = Time.get_ticks_usec()
