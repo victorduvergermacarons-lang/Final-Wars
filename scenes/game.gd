@@ -15,22 +15,32 @@ var store: CharacterStore = null
 ## Where the host keeps world state (one-time events); null disables it (tests).
 var world_store: WorldStore = null
 
+## The local character's name: its action bar is its own (SettingsStore).
+var hotbar_owner := ""
+
 const AUTOSAVE_SECONDS := 60.0
 var _since_save := 0.0
 
 
 func start_solo(character: Dictionary) -> void:
+	hotbar_owner = str(character.get("name", ""))
 	InputActions.ensure_registered()
 	var local := LocalSession.new()
 	local.name = "Session"
 	add_child(local)
-	local.start(_zones(), START_ZONE, ContentDB.rules, character, randi())
+	var t0 := Time.get_ticks_msec()
+	local.start(_zones(), start_zone, ContentDB.rules, character, randi())
 	session = local
 	_load_world()
+	Startup.mark("world started", t0)
+	t0 = Time.get_ticks_msec()
 	_build_client(local.zone())
+	Startup.mark("view, HUD and fire built", t0)
+	_time_first_frames.call_deferred()
 
 
 func start_host(character: Dictionary, port: int) -> Error:
+	hotbar_owner = str(character.get("name", ""))
 	InputActions.ensure_registered()
 	var host := ServerSession.new()
 	host.name = "Session"
@@ -47,6 +57,7 @@ func start_host(character: Dictionary, port: int) -> Error:
 
 ## Connects; the world appears once the host has welcomed us and sent state.
 func start_join(character: Dictionary, address: String, port: int) -> Error:
+	hotbar_owner = str(character.get("name", ""))
 	InputActions.ensure_registered()
 	var joiner := ClientSession.new()
 	joiner.name = "Session"
@@ -88,6 +99,8 @@ func _load_world() -> void:
 
 ## Every zone in the game; players start (and join) in town.
 const START_ZONE := &"town"
+## Where a solo game starts (benches start elsewhere).
+var start_zone: StringName = START_ZONE
 
 
 func _zones() -> Array:
@@ -108,7 +121,7 @@ func _build_client(zone: ZoneDef) -> void:
 	var hud := Hud.new()
 	hud.name = "Hud"
 	add_child(hud)
-	hud.setup(session, client, input, settings_path)
+	hud.setup(session, client, input, settings_path, hotbar_owner)
 	hud.leave_requested.connect(func(): ended.emit("Your hero is saved."))
 	hud.act_completed.connect(func(_act): save_now()) # Act I complete: saved at once
 	var sound := SoundDirector.new()
@@ -141,3 +154,12 @@ func _on_zone_changed(zone: ZoneDef) -> void:
 		sound.on_zone_changed(view)
 	client.target_id = -1
 	client.say("You enter %s." % zone.display_name)
+
+
+## Start-up timing: the first frames draw the map, the HUD and the fire's warm-up, which
+## is when the graphics driver compiles shaders.
+func _time_first_frames() -> void:
+	var t0 := Time.get_ticks_msec()
+	for i in 3:
+		await get_tree().process_frame
+	Startup.mark("first 3 frames drawn (shaders compiled)", t0)

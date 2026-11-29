@@ -21,7 +21,7 @@ func apply(buff: BuffDef, now: float, tick_amount: float = 0.0, source: int = -1
 	_active[buff.id] = {"stacks": stacks, "def": buff, "expires": now + duration, "tick_amount": tick_amount,
 			"tick_damage": opts.get("tick_damage", false), "damage_type": opts.get("damage_type", 0),
 			"next_tick": now + buff.tick_seconds, "source": source, "shield": float(opts.get("shield", 0.0)),
-			"charges": buff.charges}
+			"shield_max": float(opts.get("shield", 0.0)), "charges": buff.charges}
 
 
 ## Restores a buff with a known expiry time (client mirrors).
@@ -87,8 +87,16 @@ func expire(now: float) -> Array[StringName]:
 		if not has(id, now):
 			gone.append(id)
 	for id in gone:
+		var d: BuffDef = _active[id].def
+		if d.end_ability != null:
+			ended.append({"ability": d.end_ability, "radius": d.end_radius, "source": _active[id].source})
 		_active.erase(id)
 	return gone
+
+
+## Buffs with an end ability that ran out (expire): [{"ability", "radius", "source"}];
+## the world uses and clears them.
+var ended: Array = []
 
 
 ## `stats` with every active buff applied: all flat bonuses, then all multipliers.
@@ -177,11 +185,13 @@ func step_multiplier(now: float) -> float:
 	return m
 
 
-## Product of active cooldown multipliers (haste).
-func cooldown_multiplier(now: float) -> float:
+## Product of active cooldown multipliers (haste). With `tree`, buffs limited to that
+## tree count too (Solar Zenith); without one (the GCD), only those for every cooldown.
+func cooldown_multiplier(now: float, tree := "") -> float:
 	var m := 1.0
 	for d in _active_defs(now):
-		m *= d.cooldown_multiplier
+		if d.cooldown_tree == "" or (tree != "" and d.cooldown_tree == tree):
+			m *= d.cooldown_multiplier
 	return m
 
 
@@ -199,6 +209,14 @@ func zone_seconds_bonus(now: float) -> float:
 	for d in _active_defs(now):
 		s += d.zone_seconds_bonus
 	return s
+
+
+func is_flying(now: float) -> bool:
+	return _active_defs(now).any(func(d): return d.flies)
+
+
+func is_gliding(now: float) -> bool:
+	return _active_defs(now).any(func(d): return d.glides)
 
 
 func is_rooted(now: float) -> bool:
@@ -277,6 +295,11 @@ func consume_on_cast(tree: String, now: float, before: Dictionary = {}) -> void:
 
 
 ## Soaks damage with shields (oldest first). Returns what gets through.
+## Shields broken by `absorb` whose buff does something when it breaks (Water
+## Shield's splash): [{"def", "source"}]; AbilityResolver takes them.
+var broken: Array = []
+
+
 func absorb(amount: float) -> float:
 	var left := amount
 	for id in _active.keys():
@@ -289,7 +312,27 @@ func absorb(amount: float) -> float:
 			left -= used
 			if b.shield <= 0.0:
 				_active.erase(id)
+				if b.def.break_ability != null:
+					broken.append({"def": b.def, "source": int(b.get("source", -1))})
 	return left
+
+
+## The share of buff `id`'s shield still left (0–1), or -1 without that buff.
+## Multiplies what is left of shield `id` by `f` (Frost Shard thrown off a Water
+## Shield takes its share of the absorb). Returns what is left.
+func scale_shield(id: StringName, f: float) -> float:
+	if not _active.has(id):
+		return 0.0
+	var b: Dictionary = _active[id]
+	b.shield = maxf(0.0, float(b.get("shield", 0.0)) * f)
+	return b.shield
+
+
+func shield_left(id: StringName, now: float) -> float:
+	if not has(id, now):
+		return -1.0
+	var b: Dictionary = _active[id]
+	return clampf(b.shield / b.shield_max, 0.0, 1.0) if float(b.get("shield_max", 0.0)) > 0.0 else 0.0
 
 
 func shield_total() -> float:
@@ -307,7 +350,12 @@ func due_ticks(now: float) -> Array:
 		var b: Dictionary = _active[id]
 		while b.tick_amount > 0.0 and b.next_tick <= now + Cooldowns.EPSILON \
 				and b.next_tick <= b.expires + Cooldowns.EPSILON:
-			out.append({"buff": id, "amount": b.tick_amount, "source": b.source,
+			var amount: float = b.tick_amount
+			if b.def.ramps:
+				var n := maxf(1.0, roundf(b.def.duration_seconds / maxf(b.def.tick_seconds, 0.01)))
+				b["k"] = int(b.get("k", 0)) + 1
+				amount *= 2.0 * minf(float(b.k), n) / (n + 1.0)
+			out.append({"buff": id, "amount": amount, "source": b.source,
 					"damage": b.tick_damage, "damage_type": b.damage_type})
 			b.next_tick += b.def.tick_seconds
 	return out

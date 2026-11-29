@@ -40,7 +40,9 @@ const TREE_TUNING_PATH := "res://content/tree/tuning.tres"
 
 
 func _init() -> void:
+	var t0 := Time.get_ticks_msec()
 	reload()
+	Startup.mark("content loaded (ContentDB)", t0)
 
 
 func reload() -> void:
@@ -68,8 +70,23 @@ func reload() -> void:
 	var built := TreeContent.build(tree, tree_tuning)
 	abilities.merge(built.abilities)
 	items.merge(built.items)
+	# Water kit moves are cast from the stance of their kit mode (Water: the rope,
+	# Ice: the hoop), whatever stance the sheet gives them.
+	var kit_stances := ElementKits.water_stances()
+	for id in kit_stances:
+		if abilities.has(id):
+			abilities[id].stance = kit_stances[id]
 	_link_tree_items()
+	_link_ability_effects()
 	_time_releases()
+	# One warning per item or bending ability without an icon file (it shows the
+	# placeholder; see Icons), the way missing sound files warn and play nothing.
+	# Once per run (tests reload the content many times).
+	if not _icons_checked:
+		_icons_checked = true
+		for id in Icons.missing(items, abilities):
+			push_warning("No icon for %s: add it with tools/pull_icons.py (until then it shows %s)"
+					% [id, "its name" if Icons.KEEP_NAME.has(StringName(id.get_slice(" ", 1))) else "the placeholder"])
 	if OS.is_debug_build():
 		for w in CastResolver.dodge_warnings(abilities.values(), rules):
 			print("DODGE WARNING: " + w)
@@ -77,9 +94,12 @@ func reload() -> void:
 
 ## Abilities whose hit follows their art (AbilityDef.release_delay_from): the rock
 ## leaves on the hero's strike frame, the whip lands on the lash's snap.
+static var _icons_checked := false
+
+
 func _time_releases() -> void:
 	for a in abilities.values():
-		a.release_delay_seconds = 0.0
+		a.release_delay_seconds = a.release_delay_fixed
 		match a.release_delay_from:
 			"anim":
 				for h in heroes.values():
@@ -89,6 +109,38 @@ func _time_releases() -> void:
 				var fx: FxDef = effects.get(a.fx_cast)
 				if fx != null:
 					a.release_delay_seconds = fx.hit_seconds()
+
+
+const ABILITY_EFFECTS_PATH := "res://content/effects/ability_effects.json"
+const FX_ROLES := {"cast": "fx_cast", "land": "fx_land", "projectile": "fx_projectile", "hands": "fx_hands",
+	"tiles": "fx_tiles", "held": "fx_held"}
+
+
+## Each ability's effects from content/effects/ability_effects.json (a role its
+## behaviour file sets wins); a held effect goes on the buffs it applies.
+func _link_ability_effects() -> void:
+	var table = JSON.parse_string(FileAccess.get_file_as_string(ABILITY_EFFECTS_PATH)) \
+			if FileAccess.file_exists(ABILITY_EFFECTS_PATH) else {}
+	if not table is Dictionary:
+		push_warning("Can't read %s" % ABILITY_EFFECTS_PATH)
+		return
+	for id in table:
+		var a: AbilityDef = abilities.get(StringName(id))
+		if a == null or not table[id] is Dictionary:
+			continue
+		for role in table[id]:
+			var fx := StringName(table[id][role])
+			if not FX_ROLES.has(role) or not effects.has(fx):
+				push_warning("ability_effects.json: %s %s -> %s is unknown" % [id, role, fx])
+				continue
+			if a.get(FX_ROLES[role]) == &"":
+				a.set(FX_ROLES[role], fx)
+	for a in abilities.values():
+		if a.fx_held == &"":
+			continue
+		for e in a.effects:
+			if e.buff != null and e.buff.fx == &"":
+				e.buff.fx = a.fx_held
 
 
 ## Again after the map editor reloaded some files (safe to repeat).

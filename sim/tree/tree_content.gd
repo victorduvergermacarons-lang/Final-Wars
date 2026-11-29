@@ -6,6 +6,12 @@ extends RefCounted
 ## shape, effects, ranges…). Abilities without behavior are marked unimplemented.
 
 const BEHAVIOR_DIR := "res://content/tree/behaviors"
+## Trees whose abilities cast without a stance (the sheet's stances are layout only).
+## Fire since 2026-11-28 (the other branch); Earth and Air since the merge with the
+## element kits (2026-11-29): their two stances are the kits' modes, on the client.
+## Water keeps host stances for its water (the rope, the hoop): its kit moves take the
+## stance of their mode (ElementKits.water_stances, applied by ContentDB).
+const STANCELESS_TREES := ["Fire", "Earth", "Air"]
 
 
 ## {"abilities": {id: AbilityDef}, "items": {id: ItemDef}}.
@@ -32,6 +38,19 @@ static func build(data: AbilityTreeData, tuning: TreeTuning, behavior_dir: Strin
 		if row.has("mana_cost"):
 			ability.mana_cost = float(row.mana_cost)
 		ability.sheet = row
+		ability.stance = int(row.get("stance", 0))
+		ability.branch_key = int(row.get("branch_key", 0))
+		ability.entry_cast = bool(row.get("entry_cast", false))
+		if STANCELESS_TREES.has(String(row.tree)):
+			# Fire casts with no stance (2026-11-28, user): the sheet's stance and branch stay
+			# as layout only; Fire Punch, stance 1's entry cast, is an ordinary ability.
+			ability.sheet_stance = ability.stance
+			ability.stance = 0
+			ability.entry_cast = false
+		ability.passive = bool(row.get("passive", false))
+		ability.upgrades = StringName(row.get("upgrades", ""))
+		ability.mastery_levels = row.get("mastery_levels", [])
+		ability.icon = Icons.load_icon(row.get("icon", ""))
 		_apply_timing(ability, row.get("timing", {}))
 		# Walking while casting it: the sheet's percentage, else the rules' default.
 		ability.cast_move_speed = float(row.cast_move_speed_pct) / 100.0 if row.has("cast_move_speed_pct") else -1.0
@@ -48,6 +67,7 @@ static func build(data: AbilityTreeData, tuning: TreeTuning, behavior_dir: Strin
 		var item := ItemDef.new()
 		item.id = StringName(row.item_id)
 		item.display_name = row.taught_by
+		item.icon = Icons.load_icon(Icons.item_path(item.id))
 		item.tree = row.tree
 		item.tier = row.tier
 		item.is_scroll = row.item_type == "Scroll"

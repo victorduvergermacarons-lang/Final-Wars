@@ -27,7 +27,10 @@ func can_use(ability: AbilityDef, now: float, max_charges: int = 1, check_gcd: b
 ## Starts the ability's cooldown (× `multiplier`, e.g. haste) and, if it uses the
 ## GCD and `gcd_seconds` > 0, the GCD. With charges, one charge starts recharging
 ## after the ones already recharging.
-func trigger(ability: AbilityDef, now: float, gcd_seconds: float, multiplier: float = 1.0, max_charges: int = 1) -> void:
+## `gcd_multiplier` (default: `multiplier`) for the GCD alone: a tree's own cooldown
+## buff (Solar Zenith) leaves the GCD as it is.
+func trigger(ability: AbilityDef, now: float, gcd_seconds: float, multiplier: float = 1.0, max_charges: int = 1,
+		gcd_multiplier: float = -1.0) -> void:
 	var key := ability.cooldown_key()
 	var duration := ability.cooldown_seconds * multiplier
 	if max_charges > 1 and duration > 0.0:
@@ -45,7 +48,7 @@ func trigger(ability: AbilityDef, now: float, gcd_seconds: float, multiplier: fl
 	elif duration > 0.0:
 		_abilities[key] = Vector2(now, duration)
 	if ability.on_gcd and gcd_seconds > 0.0:
-		_gcd = Vector2(now, gcd_seconds * multiplier)
+		_gcd = Vector2(now, gcd_seconds * (multiplier if gcd_multiplier < 0.0 else gcd_multiplier))
 
 
 ## Charges available now (abilities with charges).

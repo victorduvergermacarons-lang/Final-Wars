@@ -31,12 +31,35 @@ enum TargetType {
 
 @export var id: StringName = &""
 @export var display_name: String = ""
+## Its icon (assets/icons/abilities/<ID>.png, 33x33; see Icons): tree abilities
+## from the sheet's Icon column (TreeContent).
+@export var icon: Texture2D
 @export_multiline var description: String = ""
 @export var shape: Shape = Shape.TARGETED
 @export var target: TargetType = TargetType.ENEMY
 @export var min_range: int = 0
 @export var max_range: int = 1
 @export var mana_cost: float = 0.0
+## Water points a cast takes from the Water Pouch (none near water) and the Water
+## stance 1 rope it needs (Water Whip 4; 2026-11-26).
+@export var water_cost: int = 0
+## Water physics (2026-11-28): the cast sends the whole stance water out (Water Whip,
+## Healing Touch, Water Shield); `water_cost` is then the least it needs. What comes
+## back depends on the ability (WorldSim "Water as a resource").
+@export var water_whole_rope: bool = false
+## What brings the water sent out (water_whole_rope) back:
+## LOST: none of it; SECOND_PRESS: the share the second press decides (Water Whip,
+## WaterBending.whip_share); UNUSED_HEAL: the share of the heal full health turned away
+## (Healing Touch); SHIELD_LEFT: the share of the shield left when it ends, none if it
+## breaks (Water Shield).
+enum WaterBack { LOST, SECOND_PRESS, UNUSED_HEAL, SHIELD_LEFT }
+@export var water_back: WaterBack = WaterBack.LOST
+## A fixed time between the release and the hit (Healing Touch: the rope winds round
+## the target for 1.2 s), instead of one from its art (`release_delay_from`).
+@export var release_delay_fixed: float = 0.0
+## Water drawn into the caster's pouch on each channel tick that lands (Leeching
+## Tide: 4 per 0.5 s tick, 24 over its 3 s; capped by the pouch).
+@export var water_per_tick: int = 0
 @export var cooldown_seconds: float = 0.0
 ## Whether using it triggers (and is blocked by) the global cooldown.
 @export var on_gcd: bool = true
@@ -69,6 +92,37 @@ enum LineShape { LINE, CONE, ARC }
 @export var line_shape: LineShape = LineShape.LINE
 ## SKILLSHOT: keeps going through units instead of stopping at the first one.
 @export var pierce: bool = false
+## A projectile that explodes where it stops (the first unit it hits, a blocker or
+## the end of its flight): every affected unit within this many tiles of that point
+## takes its effects, area effects on the tiles there (Fireball; 0 = no explosion).
+@export var impact_radius: float = 0.0
+
+# --- Stances (2026-11-23; from the sheet's Key column, set by TreeContent) ---
+## The stance (1-5, = the tier) it is cast from; 0: not a stance ability (weapon arts,
+## passives, enemy abilities; and Fire, which casts with no stance since 2026-11-28).
+var stance: int = 0
+## A channel that drains this much mana a second while it flows (stops when out), and
+## follows the aim the caster sends meanwhile (`channel_aim` intents): Fire Stream.
+@export var channel_mana_per_second := 0.0
+## While channelling, its aim follows the caster's mouse (channel_aim intents).
+@export var channel_follows_aim := false
+## The channel runs while its key is held: letting go stops it (a cancel_cast intent).
+@export var channel_held := false
+## A mouse-aimed ability that goes at the selected enemy instead when one is in reach:
+## aimed at it as it goes off (wherever it moved), hit, and its "first unit" effects
+## land on it (Fire Whip, 2026-11-28). With no enemy selected, it follows the mouse.
+@export var prefers_target := false
+## The sheet's stance where the game ignores it (Fire: layout only).
+var sheet_stance: int = 0
+## Its branch key in that stance (1-4); 0 for an entry cast.
+var branch_key: int = 0
+## Cast on entering its stance (Seismic Stomp, Octopus Form; Fire Punch was until 2026-11-28).
+var entry_cast: bool = false
+## Always on once learned: never cast. A passive upgrade changes `upgrades`.
+var passive: bool = false
+var upgrades: StringName = &""
+## A passive's Mastery steps (its strength goes up at each).
+var mastery_levels: Array = []
 ## SKILLSHOT: lobbed instead of flying (e.g. Rock Throw): lands on the aimed tile
 ## after this many seconds, over obstacles; hits whoever is on it then.
 @export var arc_seconds: float = 0.0
@@ -224,6 +278,14 @@ const WHEEL_SLOTS := ["X", "Y", "A", "B"]
 ## Sprite of what it throws while it flies (a lob: the rock), and while it waits
 ## beside the caster during its bar ("" = drawn as before).
 @export var fx_carried: StringName = &""
+## Sprite of what it fires while it flies (a projectile), turned to its flight.
+@export var fx_projectile: StringName = &""
+## Held at the caster's hands while it casts (a cast bar, wind-up or timing bar).
+@export var fx_hands: StringName = &""
+## On each tile it affects: its ground zones while they last, its landing tiles once.
+@export var fx_tiles: StringName = &""
+## Around whoever has one of its buffs, while the buff lasts (BuffDef.fx).
+@export var fx_held: StringName = &""
 ## A timing bar with no press goes off at the bar's end with the cursor's aim (the
 ## client presses for the player): Rock Throw throws itself.
 @export var bar_goes_off_at_end: bool = false
@@ -242,6 +304,26 @@ var release_delay_seconds: float = 0.0
 @export var tier: int = 0
 ## Tree abilities without behavior data yet can't be learned or used.
 @export var implemented: bool = true
+
+# --- Fire physics (2026-11-28) ---
+## Hit when a leap lands (Phoenix Kick), on everyone within `landing_radius` tiles of
+## where the caster comes down; the leap's own time later.
+@export var landing_ability: AbilityDef
+@export var landing_radius: float = 1.5
+## A leap's burning ground (Phoenix Kick, 2026-11-28): tiles along the leap and within
+## landing_radius of where it lands burn this long, ticking landing_zone_ability each
+## second on enemies there (as Flame Dash's trail). The zones are the ability's own, so its
+## fire look lays its fuel on them.
+@export var landing_zone_ability: AbilityDef
+@export var landing_zone_seconds := 0.0
+## An area of half-tile blocks (Inferno): every tile with a block whose centre is within
+## this many tiles of the aimed point burns, as the look draws it. 0: not used.
+@export var block_circle: float = 0.0
+## A line's reach grows with Fire Mastery like the flame's look (Fire Stream): from x at
+## none to y at the limit, by Mastery / (180 + Mastery). (0, 0): the hitbox's range.
+@export var reach_by_mastery := Vector2.ZERO
+## A projectile that bursts at the aimed point if it hits nothing first (Fireball).
+@export var stops_at_aim: bool = false
 ## The spreadsheet row (see AbilityTreeData): prerequisites, Mastery values, texts.
 var sheet: Dictionary = {}
 

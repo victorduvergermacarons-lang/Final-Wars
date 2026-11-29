@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="2_def"]
+[ext_resource type="Resource" path="res://content/buffs/air_glide.tres" id="5_glide"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("1_eff")
 kind = 13
 applies = 1
 base_amount = 5.0
+
+[sub_resource type="Resource" id="Resource_glide"]
+script = ExtResource("1_eff")
+kind = 4
+applies = 1
+buff = ExtResource("5_glide")
 
 [resource]
 script = ExtResource("2_def")
@@ -16,7 +23,7 @@ max_range = 5
 mana_cost = 6.0
 on_gcd = false
 requires_line_of_sight = false
-effects = Array[ExtResource("1_eff")]([SubResource("eff_0")])
+effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("Resource_glide")])
 targeting = 3
 aim = 1
 builds_points = true

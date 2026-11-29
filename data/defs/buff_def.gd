@@ -9,6 +9,20 @@ extends Resource
 ## A look the hero wears while it lasts (CreatureArtDef.looks, e.g. &"stone": the
 ## sprite tinted grey-stone by a shader; "" = none).
 @export var look: StringName = &""
+## An effect (FxDef id) held around the unit while it lasts (Water Shield's bubble);
+## set from its ability's `fx_held` at load when empty.
+@export var fx: StringName = &""
+## A look drawn in code around the unit while it lasts ("flames": Scorch's small
+## orange flames, until its own art is approved).
+@export var code_fx: String = ""
+## A shield buff: used by the one who put it on, on every enemy within
+## `break_radius` tiles of the shielded unit when the shield is used up (Water
+## Shield splashes). Not when it runs out of time.
+@export var break_ability: AbilityDef
+@export var break_radius: float = 1.5
+## Its icon on unit frames (with `icon_text` beside it, e.g. "+15%").
+@export var icon: Texture2D
+@export var icon_text: String = ""
 ## The hero animation played once when it ends (e.g. "stone_shatter"; "" = none).
 @export var end_anim: String = ""
 @export var modifiers: Array[StatModifier] = []
@@ -30,6 +44,20 @@ extends Resource
 @export_group("Crowd control")
 ## No stepping and no abilities.
 @export var stuns: bool = false
+## Gliding (Air Step, stance rework): the unit crosses gaps (holes in the map) at
+## the height it left from, and drops from any height without falling.
+@export var glides: bool = false
+## Flies while it lasts (Jet Propulsion): crosses any walkable tile whatever its height,
+## and walls, hedges and water up to a level above, like the Sunscale Drake; lands on the
+## nearest walkable tile when it ends.
+@export var flies: bool = false
+## A damage over time that grows tick by tick (Overheat: stacks once a second): tick k of
+## n deals 2k / (n + 1) of an even tick, so the total is unchanged.
+@export var ramps: bool = false
+## Used on the owner's position by whoever applied the buff when it runs out (not when
+## dispelled or on death): Overheat's burst on every tile within 1 of the target.
+@export var end_ability: AbilityDef
+@export var end_radius: float = 1.5
 ## No spells (element abilities, heals, magical attacks); weapon arts still work.
 @export var silences: bool = false
 ## Like a stun, but any damage wakes the unit up.
@@ -38,6 +66,9 @@ extends Resource
 @export_group("Modifiers")
 ## Ability cooldowns and the GCD are multiplied by this when triggered (Haste 0.75).
 @export var cooldown_multiplier: float = 1.0
+## Limits cooldown_multiplier to one ability tree's cooldowns, and leaves the GCD alone
+## (Solar Zenith: Fire cooldowns halved). "" = every cooldown and the GCD.
+@export var cooldown_tree: String = ""
 ## Damage the owner deals × this (only abilities of `affects_tree`, if set).
 @export var damage_dealt_multiplier: float = 1.0
 ## Damage the owner takes × this.

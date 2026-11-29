@@ -30,12 +30,23 @@ checklist `docs/playtest-checklist-act1-full.md`. **Free movement** (branch
 attacks aim at the mouse with hitbox shapes, enemies path and telegraph; see **Free movement**,
 `docs/FREE_MOVEMENT_PLAN.md` and `docs/playtest-checklist-free-movement.md`. **Ability animations and effects** (branch
 `feature/ability-animations`, 2026-11-21): Rock Throw's two presses, Stone Skin's stone look, Fire
-Punch instant; see that section and `docs/playtest-checklist-ability-animations.md`. **Map editor**
+Punch instant; see that section and `docs/playtest-checklist-ability-animations.md`. **Icons** (branch `feature/icons`, 2026-11-22):
+every bending ability and nearly every item; see **Icons**. **Stances and effects** (branch `feature/stance-rework`,
+2026-11-23, all 5 phases): stance controls and looks, effects from the approved art, code-drawn
+effects; see **Stances**, **Ability effects from the approved art**, **Code-drawn effects** and
+`docs/playtest-checklist-stances-and-effects.md`. **Water physics** (branch `feature/water-physics`,
+2026-11-28, all 5 phases): render fixes, every ability on the bar (pressing enters its stance), a
+bar per character, water as a resource, the stance 2 hoop, the five water abilities on the rope, then follow-ups (the shield holds the
+rope, Frost Shard drawn in code, input buffering); see
+**Water as a resource**, **Water abilities** and `docs/playtest-checklist-water-physics.md`. **Fire physics**
+(branch `feature/fire-physics`, 2026-11-28, all 5 phases): the fire is a fluid on the GPU, ground
+fire spreads on the host's burning tiles, the 15 Fire abilities' looks and the 8 unbuilt ones'
+gameplay; see **Fire physics** and `docs/playtest-checklist-fire-physics.md`. **Map editor**
 (2026-11-16, branch `feature/map-editor`): paint ground, heights and props; place and edit
 enemies, people, spawns, graveyards, objects, landmarks and doors; resize maps; link edges; make
 new maps; change their shape (maps need not be rectangles, 2026-11-17); see **Map editor** and `docs/map-editor.md`. **Critters, the stag, the Foreman, dungeon fixes** (branch
 `feature/critters-boss-fixes`, 2026-11-19): see that section. **Loot, boss rolls, binding, trading,
-duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2026-11-19): see those sections. **Controller support and Hades-style controls** (branch `feature/controller`, 2026-11-22): a 4-slot ability wheel, the same layout on keyboard and controller; see **Controller and Hades-style controls**. **Two stances per element and their ultimates** (branch `feature/stances-ultimates`, 2026-11-28), menus with a controller, Exit Game; see **Two stances per element, ultimates, menus with a controller**. Tile steps, step
+duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2026-11-19): see those sections. **Controller support and Hades-style controls** (branch `feature/controller`, 2026-11-22): a 4-slot ability wheel, the same layout on keyboard and controller; see **Controller and Hades-style controls**. **Two stances per element and their ultimates** (branch `feature/stances-ultimates`, 2026-11-28), menus with a controller, Exit Game; see **Two stances per element, ultimates, menus with a controller**. **The fire and water physics merged in** (2026-11-29, from `fire-optimization`, which holds `main`: the stance rework, icons, threat, water and fire physics): see **Merge with the fire and water physics**. Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -64,7 +75,7 @@ wording.
 - Combat is fully real-time and never pauses. There is no turn order.
   - Every single step in combat has a short cooldown (step cooldown).
   - Every ability has its own cooldown, plus a short global cooldown (GCD) after any
-    ability, like WoW.
+	ability, like WoW.
 - Height matters: a Jump stat limits how many height levels a hero can climb per step.
   Ranged abilities may get bonuses from higher ground (keep it configurable).
 - Death works like WoW: at 0 HP the hero dies. An ally with a resurrection ability can
@@ -162,31 +173,46 @@ values live in `content/rules/default_rules.tres` and `content/tree/tuning.tres`
 | ID | Ability | Item | Targeting | Effect (power × tier default) | Mana | CD |
 |----|---------|------|-----------|-------------------------------|------|----|
 | F01 | Fire Punch | Ember Fist Scroll | Targeted, adjacent, **instant** (no bar since 2026-11-21; damage as the key is pressed) | 1.0 magical | 4 | 2 |
-| F02 | Fire Kick | Cinder Kick Scroll | Targeted, adjacent; fire_kick + a flame arc (2026-11-21) | 0.8 + burn 0.6 over 3 s | 8 | 4 |
-| F03 | Fire Dart | Spark Scroll | Skillshot, any angle, 4, 16 t/s | 1.0 | 10 | 2 |
+| F02 | Fire Kick | Cinder Kick Scroll | Targeted, adjacent; no bar (fire physics, 2026-11-28) | 0.8 + burn 0.6 over 3 s | 8 | 4 |
+| F03 | Fire Dart | Spark Scroll | Skillshot, any angle, 6.5, 16 t/s; no bar (2026-11-28) | 1.0 | 10 | 2 |
 | F04 | Sun Warrior's Breath | Sun Warrior's Breath Scroll | Self | next 3 Fire casts +30% (20 s), +10% max Mana over 10 s, off GCD | 10 | 20 |
-| F05 | Flame Dash | Scroll of Burning Feet | Ground 8-way, 3 | dash 3, trail burns 3 s (0.4/s); charges 1 +1/300 | 10 | 8 |
-| F06 | Fire Whip | Lash of Embers Scroll | Skillshot 8-way line 3, pierce | 1.1 | 10 | 6 |
-| F07 | Fireball | Scroll of the Fireball | Ground 5, 3×3, 0.4 s telegraph | 1.2 | 15 | 8 |
+| F05 | Flame Dash | Scroll of Burning Feet | Ground 8-way, 3 | dash 3, trail burns 6 s (0.4/s; was 3 s until 2026-11-28), from the start tile, catching on every tile at once; charges 1 +1/300 | 10 | 8 |
+| F06 | Fire Whip | Lash of Embers Scroll | At the selected enemy in reach (follows it until the crack; `AbilityDef.prefers_target`), else a skillshot line 5 toward the mouse, pierce; no bar; cracks 0.75 s after the cast (2026-11-28) | 1.1, that enemy (or the first) pulled 1 | 10 | 6 |
+| F07 | Fireball | Scroll of the Fireball | Projectile 7, 12 t/s, bursts at the aimed point or the first unit, radius 1.5; no bar (2026-11-28) | 1.2 | 15 | 8 |
 | F08 | Burning Ground | Scorched Earth Scroll | Ground 4, 3×3 zone 6 s | 0.35 per s | 15 | 14 |
-| F09 | Blazing Combo | Blazing Fist Scroll | Targeted, adjacent | 3 × 0.5, knockback 1 | 12 | 10 |
-| W01 | Healing Touch | Mender's Scroll | Targeted ally, 2; water_heal (2026-11-21) | heal 1.0 | 8 | 3 |
-| W02 | Water Whip | River Lash Scroll | Targeted, 3, **3 s timing bar** (hold 0.45–2.75 s since 2026-11-21; was 0.75); the lash's hit lands on its snap, 0.29 s after the release | 1.0 | 6 | 2 |
+| F09 | Blazing Combo | Blazing Fist Scroll | Targeted, adjacent; no bar (2026-11-28) | 3 × 0.5, knockback 1 | 12 | 10 |
+| F10 | Flame Wheel | (sheet) | Self circle 1.5 (fire physics, 2026-11-28); look: a full ring at once, bigger and hotter | 1.0 | 12 | 10 |
+| F11 | Jet Propulsion | (sheet) | Self: flies 3 s over rocks, props and water up to 2 levels above its ground (not house walls; 2026-11-28), lands on the nearest walkable tile | — | 15 | 25 |
+| F12 | Fire Stream | (sheet) | Skillshot line, a channel while its key is held, up to 10 s, following the mouse (`channel_aim` intents), ticks every 0.25 s, reach 2.25 → 5.75 tiles with Fire Mastery (2026-11-28) | 0.2 a tick | 15 a second while it flows (none up front; out of mana, it stops) | 12 |
+| F14 | Breath of Fire | (sheet) | Skillshot cone 60°, 5 tiles, 8-way | 1.2 + Magic Defense −15 for 8 s | 18 | 14 |
+| F15 | Phoenix Kick | (sheet) | Targeted 6: a 0.5 s leap to 1 tile short of it, then a crash within 1.5; the leap's path and the landing burn 4 s (`AbilityDef.landing_zone_ability`, 0.4 a second, 2026-11-28) | 1.3 | 15 | 18 |
+| F16 | Inferno | (sheet) | Ground 8, warned 0.75 s, the tiles of a 2.5-tile half-tile block circle burn 4 s | 0.5 per s | 25 | 30 |
+| F18 | Combustion Blast | (sheet) | Ground 12, marked 1 s, then within 1.5 | 2.2 | 25 | 24 |
+| F21 | Solar Zenith | Codex of the Zenith Sun | Self, off GCD (2026-11-28) | 12 s: Fire abilities used meanwhile get half their cooldown (`BuffDef.cooldown_tree`; other cooldowns and the GCD unchanged); the approved halo on the hero | 25 | 120 |
+| F23 | Overheat | (sheet) | Targeted 6: a burn growing each second for 8 s, then a burst within 1.5 | 1.2 in all + 0.8 | 12 | 14 |
+| W01 | Healing Touch | Mender's Scroll | Targeted ally, 4; no bar, the whole rope, lands 1.2 s after the cast (water physics, 2026-11-28) | heal 1.5 | 8 | 3 |
+| W02 | Water Whip | River Lash Scroll | Targeted, 5; **instant** since 2026-11-28: the whole rope thrown, the hit 0.5 s later, a second press within 1.5 s calls the water back (see **Water abilities**) | 1.0 | 6 | 2 |
 | W03 | Flow State | Scroll of the Current | Targeted ally, 3 | Haste 30 s | 10 | 20 |
-| W04 | Frost Shard | Frost Shard Scroll | Skillshot, 4, 12 t/s | 0.9 + slow ×1.5 2 s | 8 | 4 |
+| W04 | Frost Shard | Frost Shard Scroll | Skillshot, 6, 12 t/s; instant, 4 water points (2026-11-28); off the Water Shield while it holds the rope | 0.3 + slow ×1.5 2 s | 8 | 0.5 |
 | W05 | Soothing Mist | Mist Scroll | Targeted ally, 4 | heal 1.5 over 12 s | 12 | 8 |
 | W06 | Water Pulse | Wave Scroll | Skillshot 8-way line 3, pierce | 0.9 + push 1 along the wave | 12 | 8 |
-| W07 | Leeching Tide | Leech Tide Scroll | Targeted, 3 | 1.0, heals you 50% | 12 | 10 |
+| W07 | Leeching Tide | Leech Tide Scroll | Targeted, 5; Water stance 2; a 3 s channel, 6 ticks (2026-11-28) | 1.0 in all, no heal; 4 water a tick into the pouch | 12 | 10 |
 | W08 | Tidal Blessing | Tidal Scroll | Targeted ally, 3 | +20 PhysDef/MagDef 45 s | 12 | 25 |
 | W09 | Ice Spikes | Glacier Scroll | Ground 4, 3×3, 0.4 s telegraph | 1.0 + slow ×1.5 3 s | 15 | 10 |
+| W12 | Water Shield | (sheet) | Targeted ally, 5; yourself with no ally targeted (2026-11-25) | shield 20 s (tier default + sheet stats); used up: splashes enemies within 1.5 tiles for 10 + 0.6×MagAtk (`BuffDef.break_ability`) | 10 | 20 |
 | A01 | Air Palm | Open Palm Scroll | Targeted, adjacent; air_palm + a wind spiral (2026-11-21) | 0.6 + knockback 1 | 6 | 4 |
 | A02 | Gust | Breeze Scroll | Targeted, 3; air_gust + a wind spiral (2026-11-21) | 0.5 + interrupt, off GCD | 8 | 10 |
 | A03 | Air Step | Featherstep Scroll | Self | +40% speed for 4 s (free movement), off GCD | 8 | 10 |
 | A05 | Air Blast | Gale Scroll | Targeted, 3 | 0.6 + knockback 3, +25 on impact | 12 | 10 |
-| E01 | Rock Throw | Pebble Scroll | **Two presses** (2026-11-21): a 3 s bar while the rock waits (rooted), the second press throws it (lob 0.3 s to the cursor, range 6); no press: it throws itself at the bar's end | 1.0 physical | 6 | 3 |
+| E01 | Rock Throw | Pebble Scroll | **Two presses** (2026-11-21): a 3 s bar while the rock waits (rooted), the second press throws it (lob 0.3 s to the cursor, range 6); no press: it throws itself at the bar's end | 1.0 physical, **threat ×3** | 6 | 3 |
+| E02 | Stone Skin | Granite Skin Scroll | Self | +20 PhysDef 10 s | 8 | sheet |
 | E03 | Raise Pillar | Pillar Scroll | Ground 3 | +1 level 15 s (+1 from 500 Earth) | 8 | 6 |
-| E04 | Seismic Stomp | Stomp Scroll | Self, 3×3 | taunt | 8 | 10 |
+| E04 | Seismic Stomp | Stomp Scroll | Self, 3×3 (stance 1 entry cast) | taunt, forced 4 s, + 0.7 physical | 8 | 10 |
 | E05 | Earth Wall | Bulwark Scroll | Ground 4 | 3-tile wall +2 (climbable with Jump 2), 12 s (+1 tile / 300 Earth); lifts units on it, enemies take 10 + 0.02 per Earth Mastery | 15 | 15 |
+| E07 | Boulder Shield | (sheet) | Self | shield (heal default + PhysDef) 12 s | 12 | sheet |
+| E08 | Rumbling Taunt | (sheet) | Self, within 2 | taunt, forced 5 s | 12 | 15 |
+| E14 | Earth Armor | (sheet) | Self | +50 PhysDef, steps ×2 (half speed), 15 s (the recast to Fortress isn't built) | 15 | sheet |
+| E15 | Metalbending | (sheet) | Targeted, 4 | −20 PhysDef and speed halved, 8 s (since the stance rework: no pull, no taunt) | 15 | sheet |
 | S01 | Slash | Rusty Shortsword | Targeted, adjacent, **1 s timing bar** (see **Timing bars**) | 1.0 physical | — | 2 |
 | S04 | Lunge | Traveler's Longsword | Targeted, 3 | dash 2, then 1.1 if adjacent | — | 8 |
 | B01 | Quick Shot | Hunter's Shortbow | Targeted, 5 | 0.9 | — | 2 |
@@ -267,11 +293,11 @@ table). Numbers as built:
     Dart / Burning Ground / Rock Throw / Earth Wall 6, Fireball / Quick Shot 7, Aimed
     Shot 9.
   - Water's heals (Healing Touch, Soothing Mist, Spirit Water, Healing Rain): 0.45 Magic
-    Atk + 0.55 Phys Def.
+	Atk + 0.55 Phys Def.
   - Air: Phys Atk instead of Magic Atk; control and defense (Gust, Wind Snare, Stolen
-    Breath, Air Sphere, Suffocate, Storm Front, Pressure Lock): 0.6 Phys Atk + 0.4 Magic Def.
+	Breath, Air Sphere, Suffocate, Storm Front, Pressure Lock): 0.6 Phys Atk + 0.4 Magic Def.
   - Scales With takes a coefficient before a stat ("0.45 Magic Atk"; without one,
-    `CombatRules.sheet_stat_coefficient`).
+	`CombatRules.sheet_stat_coefficient`).
 
 ## Element set rewards (branch `feature/element-rewards`, 2026-11-20)
 
@@ -328,13 +354,13 @@ User brief, five parts. Built on `feature/element-start`.
   41x30, bottom-aligned so the feet (frame height - 2) sit at (20.5, 28) in every row;
   stag 32x41, feet (16, 39).
   - **Boar** (`content/creatures/boar_art.tres`): idle 7 fps, run 12 fps (both loop).
-    Behaviour, stats, loot and spawns unchanged.
+	Behaviour, stats, loot and spawns unchanged.
   - Walks listed in `fps` ("run", "walk") play by time at that rate
-    (`CreatureArtDef.run_frame`); art with a walk walks out of a fight and runs in one.
+	(`CreatureArtDef.run_frame`); art with a walk walks out of a fight and runs in one.
   - **Fallbacks for missing art** (`CreatureArtDef` "Missing animations"; used only
-    while the sheet is missing, so real sheets drop in by adding them): no attack
-    sheet: the wind-up holds the last run frame, then a 6 art px lunge toward its facing
-    on the hit (0.2 s); no death sheet: idle's first frame tips over (0.35 s), lies 4 s,
+	while the sheet is missing, so real sheets drop in by adding them): no attack
+	sheet: the wind-up holds the last run frame, then a 6 art px lunge toward its facing
+	on the hit (0.2 s); no death sheet: idle's first frame tips over (0.35 s), lies 4 s,
     fades 1 s. Hits use the usual white flash.
   - Screenshots: `tests/visual/critter_shots.tscn`.
 - **Stag** (`content/enemies/stag.tres`, neutral): level 3, HP 260, PhysAtk 13, PhysDef 8,
@@ -342,16 +368,16 @@ User brief, five parts. Built on `feature/element-start`.
   Thrust (`stag_antler_thrust`: 80° cone, 1.3 tiles, 8 + 1.0 x PhysAtk, 2.5 s, 0.3 s
   wind-up); loot 1-4 g, Stag Hide 60% (8 g), Stag Antler 35% (10 g).
   - `EnemyDef.neutral`: never aggros on a hero coming close (even touching it), isn't
-    called by pack howls, and Tab skips it unless it is fighting
-    (`PlayerInput._peaceful`). Damage puts it in combat (only the one hit), it fights
-    through the usual threat table, and resets as any enemy does (its attacker dies or
-    drags it past its leash: it walks home, heals to full, neutral again).
+	called by pack howls, and Tab skips it unless it is fighting
+	(`PlayerInput._peaceful`). Damage puts it in combat (only the one hit), it fights
+	through the usual threat table, and resets as any enemy does (its attacker dies or
+	drags it past its leash: it walks home, heals to full, neutral again).
   - `EnemyDef.wander_radius` (4) and `graze_seconds_min/max` (4-10 s): idle without a
-    patrol it grazes (idle animation) a random while, then walks (40% speed, walk
-    animation) to a random reachable tile within 4 of its spawn; each one rolls its own
-    times (the zone's seeded random numbers).
+	patrol it grazes (idle animation) a random while, then walks (40% speed, walk
+	animation) to a random reachable tile within 4 of its spawn; each one rolls its own
+	times (the zone's seeded random numbers).
   - **Windsteppe:** four stags at (23, 25), (24, 28) by Tsaga's Camp and (42, 30),
-    (44, 33) by the south camp, in place of the two "Herd" groups (7 animal shapes).
+	(44, 33) by the south camp, in place of the two "Herd" groups (7 animal shapes).
   - Tests: `tests/unit/test_stag.gd`.
 - **The Foreman** (as built on top of `feature/element-start`): damage x2 on every attack
   (base and Physical Attack coefficient: Hurled Sunstone 36 + 1.8, Ground Slam 24 + 1.2,
@@ -377,10 +403,38 @@ User brief, five parts. Built on `feature/element-start`.
   - **Way out** (`ZoneDef.cleared_exit`): once every enemy in the copy is dead (summoned
     adds aside), an exit opens (`WorldSim.way_out_open`, a `way_out` event, sent in
     snapshots): a pulsing golden ring of light with "Way out" over it, a message ("A way
-    out glows open in the Foreman's chamber") and the key `world_way_out`. Stepping on it
+	out glows open in the Foreman's chamber") and the key `world_way_out`. Stepping on it
     works for every hero, like any exit. Silent Shaft: (52, 17) in the Foreman's chamber
     to Deepcut (34, 12), just outside the mine entrance.
   - Tests in `tests/unit/test_dungeons.gd`.
+## Threat and tanking (branch `feature/threat-tanking`, 2026-11-17)
+
+User brief: WoW-style tanking. Tests: `tests/unit/test_threat_table.gd`,
+`test_threat_tanking.gd`, `test_earth_tanking.gd`, taunt cases in `test_ability_resolver.gd`.
+- **Overtake** (`ThreatTable.update`, called each tick by `EnemyBrain.pick_target`): an
+  enemy keeps its target until someone passes 110% of the target's threat within melee
+  range (`melee_overtake_percent`, gap ≤ `melee_overtake_range` 1 tile, edge to edge) or
+  130% farther away (`ranged_overtake_percent`). With no target yet, or when it leaves
+  the table: the highest threat; ties go to whoever was added first. `top()` is gone
+  (`target()`).
+- **Forced taunt:** `AbilityEffect.taunt_seconds` (default 3): top threat +10% and the
+  enemy stays on the taunter for that long whatever the threat; ends early if the taunter
+  dies or leaves the table; a second taunt by the same hero extends it.
+  `taunt_requires_buffs`: the taunt only lands while the caster has one of those buffs.
+- **Physical Defense raises heroes' threat** (`AbilityResolver.defense_threat_multiplier`):
+  × (1 + current PhysDef / `threat_def_divisor` 40), at most `max_def_threat_multiplier`
+  3.0; heroes only, buffs count, on damage and healing threat; an effect's
+  `threat_multiplier` stacks on top. Base 10 PhysDef → ×1.25; a geared tank (~60) → ×2.5;
+  with Stone Skin or Earth Armor up → the cap.
+- **Earth** (behaviors in `content/tree/behaviors/`, buffs `stone_skin`, `earth_armor`,
+  `boulder_shield`, `metalbent`; sheet patched by `tools/once/earth_tanking.py`): see the
+  E rows of the table above. Other Earth abilities make normal threat.
+- **Since the stance rework (merged 2026-11-25):** the stance sheet's Effect, Cooldown and
+  keys win (the newer design): Seismic Stomp (stance 1 entry cast) cooldown 10 s, Rumbling
+  Taunt 15 s, Boulder Shield 18 s, Earth Armor 40 s; **Metalbending** lowers Physical
+  Defense by 20 and halves its target's speed for 8 s, without the pull (moved to Metal
+  Cable) or the taunt. Earth Armor's recast (Fortress: 40% less damage, rooted, 6 s) isn't
+  built. Stone Skin turns a quarter of the body to stone. Sheet: `tools/once/earth_tanking_stances.py`.
 
 ## Map art (tileset, 2026-10-16)
 
@@ -852,14 +906,14 @@ quest system to carry the story and adds dialogue. How to edit: `docs/quests-and
     within 6 tiles; it's on the heroes' side meanwhile (enemies aggro on it,
     heroes heal it). At the last point the objective is done for party members
     within 15 tiles; it goes home 30 s later. If it dies, the quest **fails** for
-    everyone on it in the zone (state `failed`, saved), the giver shows "!" again
-    ("(try again)", line `restart`), and it's back home 5 s later.
+	everyone on it in the zone (state `failed`, saved), the giver shows "!" again
+	("(try again)", line `restart`), and it's back home 5 s later.
   - **Deliver:** talk to `npc` with the items in your bag; they're handed over and
     party members nearby on the quest get the credit (their own copies of a
     handed-over item go too).
   - **Interact:** use an object (`NpcDef` of kind Object) with E.
   - **Investigate:** examine every spot in `spots` with E (within 1 tile); spots glow
-    (a cyan ring with "?") until examined; each counts once, for party members
+	(a cyan ring with "?") until examined; each counts once, for party members
     nearby; which ones were found is saved (`found`).
 - **Co-op:** a quest is the party's: when someone accepts at the giver, everyone else
   in the zone who can take it gets a prompt (`QuestPrompt`, top of the screen: Join /
@@ -1065,8 +1119,8 @@ Checklist: `docs/playtest-checklist-act1-full.md`.
     a rush and 8 + 0.6×PhysAtk, 15 s). Values as of the free-movement balance pass. Threat decides his target: the
     tank holds him (taunts work).
   - **The Grey Heart** (level 10, 300 HP solo, +45% per extra hero, `immobile`, drawn as a cracked black-gold
-    crystal leaking smoke, `EnemyDef.Look.CRYSTAL`): fights beside him, shielded ("Immune",
-    "Shielded by the Foreman") until phase 3.
+	crystal leaking smoke, `EnemyDef.Look.CRYSTAL`): fights beside him, shielded ("Immune",
+	"Shielded by the Foreman") until phase 3.
   - **Phase 1** (100–60%): slams and charges; tank and spread.
   - **Phase 2** (below 60%): the Heart pulses every 12 s: one Grey Husk climbs out (90 HP solo,
     at most 2) and 6 tiles around the heroes turn grey for 12 s (`greyed`: steps ×1.5, −3% of
@@ -1124,7 +1178,7 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     screen), two keys walk exactly along a grid line (W+A grid left, W+D grid up, S+D
     grid right, S+A grid down; since 2026-11-15, they used to cut across at 45° on
     screen and drift off the row); diagonals no faster. Sent
-    as `{"type": "move", "dir": Vector2i (screen), "face": angle}` with the mouse's
+	as `{"type": "move", "dir": Vector2i (screen), "face": angle}` with the mouse's
     grid-space angle. In combat the hero faces the mouse, otherwise where it walks;
     `facing` is the nearest of the 4 grid directions (sprites).
   - Collisions: unwalkable tiles and the map's outside are solid squares; a tile more
@@ -1134,6 +1188,20 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     fall under gravity (40 levels/s², 60% of the speed carried, no steering, casts
     cancelled, a shadow on the ground below); more than 3 levels hurts 10% of max HP per
     extra level, at most 60%, never below 1 HP unless `fall_damage_can_kill`.
+  - **Going over a ledge** (2026-11-28, user: walking off the back of a ledge looked like
+    clipping through it):
+    - **Covered by drawn height:** a tile in front covers a unit only when its top is
+      above the unit's feet as drawn (`WorldView.actor_draw_height`, `_covers`); it used
+      the ground tile's height, so a ledge cut off the legs of a hero still level with it.
+    - **1-level steps are a ramp** 0.3 tiles wide centred on the edge (`Mover.ramp_height`,
+      `MovementDef.step_ramp_width`): the body goes down (or up) while crossing, halfway at
+      the edge, by distance not time. Changes the ramp doesn't explain (terrain rising
+      under a unit, a teleport) still ease in at `step_smooth_rate`.
+    - **Falls start moving down** at `fall_start_speed` (3 levels/s), so leaving a ledge is
+      one arc. The ground still changes when the centre crosses; fall damage and landing
+      are the host's as before.
+    - Screenshots: `tests/visual/ledge_shots.tscn` (steps and falls, away from the camera
+      and toward it, a shot every 0.05 s). Tests in `tests/unit/test_mover.gd`.
   - `{"type": "step", "to": tile}` walks to a tile's centre (tests, later click-to-move);
     a cast ends such a walk, a held key cancels a cast bar.
   - Map edges: pushing against a side that leads somewhere leaves through it.
@@ -1176,7 +1244,7 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     (`WorldView._draw_outlines`). Tiles abilities keep the tile preview.
   - **Spreadsheet:** eight columns at the end of the Abilities tab (Hitbox Shape,
     Hitbox Range, Hitbox Angle, Hitbox Width, Hitbox Radius, Projectile Speed,
-    Projectile Size, Pierce) and a "Hitbox Rules" note on the Timing Rules tab, filled
+	Projectile Size, Pierce) and a "Hitbox Rules" note on the Timing Rules tab, filled
     for all 145 abilities from the plan's tables (`tools/once/fill_hitbox_columns.py`;
     it patches the file's XML, because openpyxl would drop the cached results of the
     sheet's formulas, which the importer reads). The importer checks the shape name,
@@ -1227,7 +1295,7 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     its tile lane (`CHARGE_THROUGH`), and Ember Trail on the tiles the hound leaves.
   - Escorted NPCs walk their route the same way (0.7 s per tile, 1.43 tiles/s).
   - **Removed:** tile stepping for everyone (`WorldSim.try_step`, step cooldowns, the
-    "free steps" buff field). `combat_step_seconds` and `walk_tile_seconds` stay in
+	"free steps" buff field). `combat_step_seconds` and `walk_tile_seconds` stay in
     the data files unused; `combat_step_base_seconds / combat_step_min_seconds` caps
     how much the Speed stat can raise walking speed (×3).
   - Dodge warnings (debug builds, at load) now compare against the time to move a tile
@@ -1253,7 +1321,7 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     (`EnemyDef.party_hp_per_hero`).
   - A unit mid-attack stands firm: pushes from other units don't move it.
   - **Bots** (`BalanceSim.bot_turn`) move continuously: close in to each ability's reach
-    (`bot_reach`), aim at positions, never swing at empty air; with "dodge" they run out of
+	(`bot_reach`), aim at positions, never swing at empty air; with "dodge" they run out of
     telegraph outlines (sidestepping when straight back is blocked), step off burning
     ground and wait rather than walk into a marked shape. The level-5 group's damage
     dealers and healer dodge; tanks hold still.
@@ -1277,7 +1345,7 @@ and two clients on localhost; each passes).
     straight into the bag; what doesn't fit drops at their feet.
   - Everything else is rolled for each fighter and **drops on the ground** for that hero only,
     scattered within 0.8 tiles: only they are sent it (Snapshot private `drops`), only they can
-    pick it up (E within 1.6 tiles, `pick_up` intent). Drops last 300 s. The old "bag full"
+	pick it up (E within 1.6 tiles, `pick_up` intent). Drops last 300 s. The old "bag full"
     loot window is gone (leftovers lie on the ground instead).
   - Drawn as a light beam in the rarity's colour (white, green, blue, purple, gold;
     `Rarity.BEAM_COLORS`) with the item's name in your colour.
@@ -1305,12 +1373,12 @@ and two clients on localhost; each passes).
 - **Binding** (`Binding`, `sim/loot/binding.gd`; a bag stack's `bind`):
   - Bind on Pickup: scrolls, and boss key items won in a roll; bound once they're yours. A
     looted one can still be traded to a member of the fight it dropped in for 20 min (its
-    `until` and `fight`), shown in the tooltip ("Tradeable to Ana, Bo for 19:42").
+	`until` and `fight`), shown in the tooltip ("Tradeable to Ana, Bo for 19:42").
   - Bind on Equip: other gear; free in the bag, bound once worn (everything worn is bound; it
     comes back to the bag bound).
   - Unbound: materials, consumables, quest items, gold.
   - Tooltips show the state ("Bind on Pickup" / "Bind on Equip" / "Not bound" /
-    "Soulbound"). Bound and free stacks never merge. Saves keep "bound" and drop the trade
+	"Soulbound"). Bound and free stacks never merge. Saves keep "bound" and drop the trade
     window (it ran on that session's clock).
 - **Trading** (`Trades`, `sim/social/trades.gd`; `TradeWindow`, `RequestWindow`):
   - Right-click another player (their unit frame, or the hero in the world): Trade / Duel.
@@ -1333,11 +1401,11 @@ and two clients on localhost; each passes).
     (`Actor.damage_allowed`), and idle enemies don't aggro on them. Pets / companions don't
     exist yet.
   - The duel ends when a duelist would drop to 1 HP: they stay at 1 HP, alive, and yield.
-    Also: leaving the boundary shows "Return to the duel area: N" and forfeits after 10 s;
+	Also: leaving the boundary shows "Return to the duel area: N" and forfeits after 10 s;
     a disconnect or leaving the zone forfeits; dying to something else ends it.
   - At the end: the buffs and debuffs each put on the other are removed; health, cooldowns,
-    items, gold and XP are untouched. Players within 30 tiles of the flag read "<Winner> has
-    defeated <Loser> in a duel." The flag stays 3 s.
+	items, gold and XP are untouched. Players within 30 tiles of the flag read "<Winner> has
+	defeated <Loser> in a duel." The flag stays 3 s.
 - Tests: `tests/unit/test_loot.gd`, `test_loot_rolls.gd`, `test_binding.gd`, `test_trades.gd`,
   `test_duels.gd`; screenshots `tests/visual/loot_shots.tscn` (beams, boss summary, roll
   window, request, trade window, contract, duel flag, the Wilds).
@@ -1405,6 +1473,518 @@ network check's brute-dodging guest now does it in the Wilds. As it was:
   - projectiles, telegraphs, ground zones and raised terrain are cleared
   - every buff and debuff in the zone is removed, and heroes there leave combat
 
+## Icons (branch `feature/icons`, 2026-11-22)
+
+Every Fire, Earth, Water and Air ability (85) and almost every item (172) has an icon,
+cut from four bought sprite sheets on the `art-drafts` branch (`icons/`, with a README,
+two CSV maps, contact sheets and every sliced icon). Helper: `Icons` (`data/icons.gd`).
+- **Where they live:** `assets/icons/abilities/<ID>.png` (33×33: a 32 px tile plus a 1 px
+  shadow; named by ability ID, so renaming an ability keeps its icon) and
+  `assets/icons/items/<item_id>.png` (36×36, with room around the art for glows), plus
+  `assets/icons/placeholder.png` (a "?" tile).
+- **In the data:**
+  - Abilities: the **Icon** column at the end of the Abilities tab of
+    `design/Ability_Tree.xlsx` (a path such as `assets/icons/abilities/F07.png`; added by
+    `tools/once/add_icon_column.py`), read by the importer (an error if it isn't a .png
+    under `assets/icons/`, a warning if the file is missing) into `ability_tree.json`
+    (`icon`), and set as `AbilityDef.icon` by `TreeContent`. Sword, Bow and Hammer rows are
+    empty: those abilities keep showing their name.
+  - Items: `ItemDef.icon`. The item files in `content/items/` point at their PNG
+    (`tools/once/link_item_icons.py`); scrolls and tree weapons (built from the sheet) get
+    `assets/icons/items/<item_id>.png` by id in `TreeContent`. The six retired items have
+    icons too. `design/Item_Database.xlsx` has an **Icon** column (`tools/item_database.gd`).
+- **Missing:** the placeholder, and one warning per missing id when the content first
+  loads (`ContentDB`, once per run), never a crash. Exceptions: weapon-tree abilities
+  (their name) and the five Legs items in `Icons.KEEP_NAME` (their name). Known gaps
+  today (`tests/unit/test_icons.gd`): those five Legs items (the sheets have no trousers)
+  and the 20 element set pieces of 2026-11-20 (the placeholder).
+- **Import settings** (pixel art): lossless (`compress/mode=0`), no mipmaps, no
+  fix-alpha-border, in each icon's `.import` file. Godot has no per-folder import presets,
+  so `tools/pull_icons.py` writes these for every icon it copies, and a test checks every
+  file. Nearest filtering is the project's default for every texture.
+- **Drawing:** never stretched; always a whole number of **screen** pixels per art pixel,
+  centred (`Icons.fit_rect` / `draw_fitted`, `screen_scale_of` counts the window's stretch,
+  like the world camera). In text (`Icons.bbcode`): k screen pixels per art pixel, k = the
+  whole part of the window's stretch.
+
+  | Where | 1280×720 | 1920×1080 |
+  |-------|----------|-----------|
+  | Action bar (56 UI px; under the cooldown and global sweep; key and potion count kept) | 1× | 2× |
+  | Ability tree nodes (44 UI px square left of the text; greyscale and dimmed while locked or not in the game) | 1× | 2× |
+  | Bag slots on the book page (art frame 26) | 1× | 2× |
+  | Equipment and learning slots (inside the rarity border) | 1× | 2× |
+  | Dark item slots (64 UI px) | 1× | 2× |
+  | Spellbook rows, item buttons (quest reward choices) | 1× | 1× |
+  | Text: item tooltips, ability tooltips (action bar, tree, spellbook), shop, trade and roll rows, quest rewards, boss loot summary, loot feed (Log tab) | 1× | 1× (24 UI px) |
+  | Loot on the ground (at the beam's top, half the world art's pixel size) | 1× | 2× |
+
+  Tree nodes are 14 UI px apart (were 22) with 12 px text beside an icon, so names keep
+  a word per line.
+- **Add or swap an icon:** change it on `art-drafts` (`icons/abilities/` or
+  `icons/items/`, cut from `icons/sliced/`), then
+  `git fetch origin art-drafts && python3 tools/pull_icons.py [IDs…]` and
+  `godot --headless --path . --import`. A new ability also needs its Icon cell on the
+  sheet (then re-import the sheet); a new item file, `icon = ExtResource(...)` (or run
+  `tools/once/link_item_icons.py`). Take a gap off `KNOWN_GAPS` in the test once its art
+  is in. Never merge `art-drafts`.
+- Tests: `tests/unit/test_icons.gd`. Screenshots: `tests/visual/icon_shots.tscn` (action
+  bar, trees, inventory with every rarity, tooltips, spellbook, ground loot, boss
+  summary, roll and trade windows, at both sizes).
+
+## Stances (branch `feature/stance-rework`, 2026-11-23)
+
+**Fire has no stances since 2026-11-28** (branch `fire-optimization`, user request): Fire
+abilities cast as soon as their key is pressed (`AbilityDef.stance` 0 for Fire,
+`TreeContent.STANCELESS_TREES`; the sheet's stance stays as layout only,
+`AbilityDef.sheet_stance`, and the importer still checks Fire's 5 x 4 grid). Fire Punch is an
+ordinary ability (no entry cast). Casting a Fire ability while holding another element's
+stance leaves that stance (Water's water goes back to the pouch). A Fire stance intent is
+refused (`WorldSim.STANCE_TREES`: Earth, Water, Air). Fire slots have no stance badge. The
+Fire stance looks (ring of fire, flame ribbon, heel flames, small sun, the stance 5 fire
+dragon and its uncoil on a cast) and their files are gone. The rest of this section is as
+built in 2026-11-23 and still holds for Earth, Water and Air.
+
+User brief, five phases. Abilities are learned and cast through **stances**: each
+bending element (Fire, Earth, Water, Air) has 5 stances with 4 branch abilities each.
+Checklist: `docs/playtest-checklist-stances-and-effects.md`.
+- **The sheet** (`design/Ability_Tree.xlsx`, importer `tools/ability_tree_importer.gd`):
+  columns **Key (stance → branch)** (e.g. `2 → 3`; a stance-entry cast or a passive is
+  marked there), **Unlock Step** and the Tiers tab's **Step Points**; `AbilityDef.stance`,
+  `branch_key`, `entry_cast`, `passive`, `upgrades` (its first prerequisite ability),
+  `mastery_levels` ("X Mastery 200 / 400 / 600"). Removed ids F13, E10, E12, A08 (merged;
+  their scrolls become the merge target's, `CharacterData.RENAMED_ITEMS`). The importer
+  checks the 5 × 4 grid per element, entry casts, passives (no cooldown, no timing bar;
+  a hitbox is a warning) and the step rule.
+- **Tier rule (new):** Mastery Required = tier base 0 / 100 / 225 / 375 / 550 + Unlock
+  Step × the tier's step points 25 / 30 / 35 / 40 / 50. Fire, Earth and Air copy Water's
+  steps (2026-11-23). New characters start with 25 permanent Mastery in their element
+  (`StartingElementDef.starting_mastery`).
+- **Act I gives tier 1 only;** beating the Silent Shaft (the Foreman) gives the first
+  tier-2 scrolls (`tools/once/act1_tier1_rewards.py`).
+- **Since 2026-11-28 (water physics, phase 2) the controls below are replaced:** every
+  learned ability sits on the action bar again (stance entries are gone; old ones are
+  dropped on load and their abilities placed again). Pressing a bending ability while not
+  in its stance enters that stance instead of casting (`PlayerInput.needs_stance`); the
+  next press casts; one from another stance switches stance. A press during the ability's
+  own timing bar still plays the bar. A corner badge on each bending slot shows its stance
+  number in the element's colour, lit while that stance is held; the stance panel is
+  hidden. Unchanged: the hero stays in the stance after casting; Shift and crowd control
+  leave it; entering doesn't start the global cooldown; entry casts still fire when off
+  cooldown; stances are host-validated intents in each hero's snapshot (the host still
+  switches stance itself when a cast arrives from another one). **Each character keeps its
+  own action bar** (`SettingsStore` section `action_bar.<name>`; a new character starts
+  empty with the shared layout's keybinds), and the main menu's **Delete** removes a
+  character after a confirmation ("Delete <name>? This can't be undone."), with its bar.
+  Tests: `tests/unit/test_hotbar_stances.gd`; screenshots `tests/visual/hotbar_shots.tscn`.
+- **Controls as built 2026-11-23** (`PlayerInput`, `ActionBarModel`):
+  - Out of a stance, 1–0 are the action bar. Stances are bar entries
+	(`stance:<Tree>:<n>`); your element's 1–5 start in slots 1–5, other elements' in
+    free slots; any stance can go in any slot. Bending abilities left the bar once.
+  - A stance key enters that stance (entering never starts the GCD); in a stance keys
+    1–4 cast its branches (`WorldSim.stance_ability`) and you stay in it; 5–0 keep their
+    slots (another stance key switches). **Shift** leaves. Bar pages are **Ctrl+1–6**.
+  - Entry casts when entered and off cooldown: Fire 1 Fire Punch, Earth 1 Seismic Stomp,
+    Water 5 Octopus Form.
+  - Crowd control drops the stance: stun, silence, root, sleep, knockback, pull, a fall;
+    so does death. Casting a bending ability from the bar takes its stance.
+- **Network:** a `stance` intent (tree, n, target, aim); the host validates and keeps
+  `Hero.stance_tree / stance / stance_at`, sent in snapshots (`stance`).
+- **Stance panel** (`ui/hud/stance_panel.gd`) above the action bar: element, stance number,
+  the 4 branches with icons and cooldowns. Stance slots draw the element's colour.
+  Branches not in the game yet are crossed out ("not built"); hovering lists the four.
+- **Entry animations:** one table, `CreatureArtDef.stance_anims` (`pl01_art.tres`): Fire 1
+  fire_punch, Earth 1 earth_root then earth_hold, otherwise cast (`stance_anim_default`).
+- **Stance looks** (`CreatureArtDef.stance_looks`, drawn while held, from the host time
+  the stance was taken):
+
+  | | 1 | 2 | 3 | 4 | 5 |
+  |---|---|---|---|---|---|
+  | Fire | — (no Fire stances since 2026-11-28; the ring, ribbon, heels, sun and dragon are gone) | | | | |
+  | Earth | stone ¼ | ½ | ¾ | all stone | faint ring (FX-15-9 not approved) |
+  | Water | faint ring (FX-15-10) | hoop FX-15-11 (bobs) | sphere FX-15-12 (orbits) | faint ring (FX-15-13) | octopus arms FX-13-21 (behind, sways) |
+  | Air | faint ring (FX-15-14) | faint ring (FX-15-15) | air ball FX-14-5 (orbits) | faint ring (FX-15-16) | wind column FX-15-17 (see-through, flickers) |
+
+  Earth's stone covers the body from the feet up: `coverage` in
+  `view/shaders/creature_recolor.gdshader` (looks `stone_25`, `stone_50`, `stone_75`,
+  `stone`); the Stone Guard buffs use the same levels (Stone Skin ¼ today; Boulder
+  Shield ½, Mountain's Stand ¾, Earth Armor full once built). A buff and a stance: the
+  one with more stone shows. Rings around the hero are split: the back half behind the
+  hero, the front half after the ground it lies on.
+- **Scorch (F22)**, the example new stance-1 ability: enemy within 5, burns 6 s (small
+  damage each second) and +15% damage taken (`scorched`); flames drawn in code
+  (`BuffDef.code_fx` "flames") and a debuff icon on unit frames (`BuffDef.icon`,
+  `icon_text`; `assets/icons/buffs/scorched.png`).
+- Tests: `tests/unit/test_stances.gd`, `test_ability_import.gd`, `test_first_abilities.gd`.
+  Screenshots: `tests/visual/stance_shots.tscn` (phases 1–5; `SHOTS_ONLY=rot|p4|p5`).
+
+## Water stance 1 rope, Water Whip and the Water Pouch (branch `feature/stance-rework`, 2026-11-26)
+
+User brief: physics-driven water, ported from `docs/reference/water_whip_reference.html` (the
+source of truth). Waterbending: the water never attaches to the hand; it lives in the
+bender's space. Replaces the Verlet whip of 2026-11-25 (removed).
+- **The rope** (`view/water_rope.gd`, `WaterRope`): 24 Verlet points in 2.5D (ground x, y and
+  height z; screen = (x, y × 0.5 − z) × WATER_SCALE, our 2:1 view instead of the reference's
+  0.4), the reference's states in order: idle (Water stance 1: a loop every 3 s at waist
+  height, radius 24, a ripple rolling along it) → spin (near throws) → fly (a timed Catmull-Rom
+  throw, pull-back over the shoulder when near, accelerating, impact 30 frames = 0.5 s after the
+  cast, near or far) → pour (whole until point 12 arrives, each point splashing off) → fall →
+  regroup (the farthest point becomes the front; strays over 12 px soak in, keeping at least 8)
+  → rise → return (one Bézier, out to the hero's left, into the entry point on the right along
+  the orbit's tangent, speed by length, rebuilt on the way and whole before the mark) → wrap
+  (the orbit brakes to its 3 s loop) → idle. Plus `drain`: leaving the stance, the water flows
+  back to where it came from. A cast while the water is still out snaps it onto its orbit and
+  throws at once (the cooldown is shorter than a return).
+- **Every constant** under the reference's name: `content/effects/water_rope_settings.tres`
+  (`WaterRopeSettings`), plus `WATER_SCALE` (1.0: the reference hero is ~36 px, ours ~34 art px),
+  `K` (0.5), `HIP_Z` (12), `FORM_EVERY` (3) and `REBUILD_EVERY` (4).
+- **Water comes from** the hips (the pouch) or, within 3 tiles of a water tile, from the
+  water itself: the orbit forms point by point from there; lost points are rebuilt from there
+  on the way home, chasing the tail at the rope's own speed.
+- **Per hero** (`view/water_ropes.gd`, `WaterRopes`, owned by WorldView): a rope while the host
+  says the hero has one (`Hero.rope`, in snapshots); Water Whip's effect event
+  (`water_whip`, `FxDef.Path.ROPE`) throws it at its host time. 60 steps per second of game
+  time in `_physics_process` (the game speed slows it too); heroes off screen aren't
+  simulated and come back on their orbit. Cosmetic: each player simulates their own.
+- **Drawing:** whole art pixels, four colours (outline #0C447C, body #378ADD, highlight
+  #9DC5EE, droplets #85B7EB) and grey shadows: rippled slices lit by a sun at the top left
+  (dark rim on the shaded side, highlight rows, the second rows inside the body), lit balls
+  for the tip and loose points, splash pixels, puddles fading. Each piece is filed under the
+  tile it is over; on the hero's tile the water behind the hero goes before it.
+- **The Water Pouch** (`content/items/water_pouch.tres`, a bag item, no icon yet): 200 water
+  points (`Hero.water`, saved; private in snapshots). Forming the orbit away from water takes
+  24 (`CombatRules.water_rope_points`), given back when the stance is left; Water Whip takes 4
+  (`AbilityDef.water_cost`, paid when it goes off). Within 3 tiles of water
+  (`water_near_tiles`) water is free. No water: no orbit ("No water for the orbit") and Water
+  Whip is refused (`NO_WATER`, "No water"). **E** at water (within 1.6 tiles,
+  `water_fill_reach`; "[E] Fill Water Pouch") fills it to 200 (`fill_water` intent). New Water
+  heroes start with a full one (`StartingElementDef.bag_ids`); older Water heroes get one on
+  load; Odo and Tamsin sell it (20 g). Water tiles: `WaterTiles` (`sim/world/water_tiles.gd`,
+  also used by the water sound).
+- **Water Whip:** damage, mana 6, range 5, cooldown 2 s and the timing bar unchanged; the hit
+  lands **0.5 s** after the release (was 0.29 s).
+- **Debug:** Escape menu → Gameplay test: "Show water rope points" and "Show the water rope's
+  return path". `tests/visual/water_lab.tscn`: a Water hero in stance 1, a near and a far
+  dummy, click to throw (the `fx` command), the reference's four sliders, Points / Return
+  path / Slow (×1/3), and its readouts; `WATER_SHOTS=<dir>` takes screenshots.
+- Tests: `tests/unit/test_water_rope.gd`, `tests/unit/test_water_pouch.gd`.
+- **Body anchors** (from 2026-11-25, kept): `content/heroes/pl01_anchors.json` and
+  `tools/hand_anchors.py` (guesses, or magenta pixels from the marked Aseprite file).
+
+## Water as a resource (water physics phase 3, branch `feature/water-physics`, 2026-11-28)
+
+User brief and answers. Replaces the rope's water rules of 2026-11-26 (the orbit taking 24
+and giving them back, free water near a river for abilities, the instant pouch fill).
+Rules in `WorldSim` "Water as a resource" and `WaterBending` (`sim/combat/water_bending.gd`).
+- **Two places, both counted by the host and sent in snapshots:** the **stance water**
+  (`Hero.stance_water`, public: the Water stance 1 rope, full at 24; the stance 2 hoop,
+  full at 33) and the **reserve** (`Hero.water`, private: the Water Pouch, 200).
+- **Entering** stance 1 takes nothing at once: the rope builds by the refill below (24
+  points in 3.4 s; user rule, 2026-11-28, twice as fast since the follow-ups); stance 2 takes stance water first, then the
+  pouch, up to 33, and needs 27 in all (`WaterBending.STANCE_2_ENTRY`; refused with "Not
+  enough water", also when a stance 2 ability's key is pressed). 27–32 points are spread
+  evenly round the same hoop. Within 3 tiles of a water tile the water is free and comes
+  from it (drawn flowing from the nearest water tile).
+- **Stance 1 refills** one point every 8.5 frames (0.142 s; was 17 until the follow-ups)
+  from water nearby or the pouch; with the pouch empty the rope stops growing. Stance 2
+  doesn't refill, nor stance 1 while any of its water is out (a whip, a heal, a shield).
+- **A stance 1 ability pressed in stance 2** (follow-ups, user): the hoop turns back into
+  the rope (the stance switch) and the ability goes off 0.25 s after the press
+  (`WorldSim.HOOP_TO_ROPE_CAST_SECONDS`, `_delayed_casts`; the client sends the cast
+  without entering the stance first, `PlayerInput.casts_from_hoop`). A throw, heal or
+  shield leaving the hoop first puts the points back at the rope's spacing
+  (`WaterRope.leave_hoop_now`; they flew out about twice as long). **The other way:** a
+  stance 2 ability pressed in stance 1, with water enough for the hoop (27 in all), rises
+  into the hoop and goes off 0.5 s later (`ROPE_TO_HOOP_CAST_SECONDS`); without, the
+  press only tries to enter stance 2 ("Not enough water").
+- **How new water reaches the orbit** (second follow-ups, user; `WaterRope._forming_goal`,
+  settings `FORM_T` 36 frames, `FORM_SPIRAL` half a turn, `FORM_R0` 4 px, `FORM_K`,
+  `FORM_LIFT`): from the pouch, each point leaves the waist close in and spirals out the
+  orbit's way into its place; from a river, it rises out of the water and flows over on a
+  low arc. It is part of the rope from the start (linked and drawn, not pulled by its
+  links until it arrives), so the rope streams out rather than loose drops drifting in.
+  Drops are two pixels, lit (`WaterRopes.draw`).
+- **The rope is drawn while in a Water stance** (`Hero.rope`), even empty, so water still
+  out (a heal's mist, a whip, a shield) keeps being drawn and comes home to it.
+- **Leaving:** stance 2 → 1 sheds the points above 24 into the pouch (they spill as
+  droplets); leaving the Water stances (Shift, crowd control, death, another element, or
+  20 s out of combat without casting: `WATER_STANCE_IDLE_SECONDS`, 10 until the second
+  follow-ups; Water stances only)
+  puts all the stance water back in the pouch (capped at 200); the rope flows back to the
+  hip, tail first, over 0.5 s (`WaterRope.drain`).
+- **Abilities** of Water stances 1–2 (`WaterBending.uses_stance_water`) need at least 1
+  point and at least their `water_cost` in the stance ("Not enough water", `NO_WATER`);
+  the water they use is gone. **Power** = 0.2 + 0.8 × stance points ÷ full, from the
+  points the ability was cast with (`Hero.cast_water`, recorded when paid), applied to
+  damage, healing and shields in `AbilityPower.amount`; tooltips show "Water: x / full in
+  stance n, power y%".
+- **The pouch at water (E):** fills at 20 points a second (10 s from empty, less from
+  part full); moving or losing health stops it ("Filling Water Pouch" over the hero).
+- **The hoop** (`WaterRope` `goal`, `sb`, `wrap`; settings "Stance 2 hoop" in
+  `WaterRopeSettings`, from `water_stance2_demo_approved.html`): the rope rises to the
+  chest over 48 frames, points join every 4 frames, it closes once every point is there
+  (the closing link fades in over 20 frames), one lap every 4 s, breathing and tilting,
+  ripples fitted round it, a shadow a pixel wider. The FX-15-11 sprite is no longer drawn.
+  Uses the existing hero art (no arm pose).
+- Tests: `tests/unit/test_water_pouch.gd`; screenshots `tests/visual/water_resource_shots.tscn`.
+
+## Water abilities (water physics phase 4, branch `feature/water-physics`, 2026-11-28)
+
+User brief, `water-physics-abilities.md` and the approved demos (`healing_touch_demo.html`,
+`water_shield_demo_approved.html`, `frost_shard_demo.html`, `leeching_tide_demo.html`).
+Gameplay uses fixed timings; players see the same rope from host events (`water_return`,
+`release`, `cast_start`, `projectile`, `shield_out` in snapshots). Numbers are in the
+ability data and the sheet (`tools/once/water_physics_sheet.py`); rope numbers in
+`WaterRopeSettings` (groups Healing Touch, Water Shield, Frost Shard, Leeching Tide).
+- **Water Whip (W02):** instant (no bar), the whole rope thrown (`AbilityDef.water_whole_rope`;
+  needs 4), the hit 0.5 s after the throw (`_release_now`). A **second press** (its key,
+  Space or right-click) within 1.5 s calls the water back (`water_return` intent;
+  `WaterBending.whip_share`): 50% at once, 100% at 0.5 s, 0% at 1.5 s or no press; a bar
+  ("Call the water back", green to 1 s, yellow at 0.5 s) shows the window. Pressed after
+  the water has landed (0.5 s), it waits regrouped on the ground (`WaterRope` "ground")
+  until the press; the share comes home off the front, the tail soaks in. No refill
+  while it's out (`Hero.water_out`). A press before the hit is kept (`water_out.pressed`)
+  and settled once the hit is paid (it used to settle at once, so the hit sent out the
+  refilled rope again, which was then lost).
+- **Healing Touch (W01):** no bar; healing ×1.5 (effect power 1.5); the whole rope winds
+  round the target (orbit arc → travel arc → helix, `WaterRope.heal`), the heal lands
+  1.2 s after the cast (`release_delay_fixed`), each point turns to mist at the top. The
+  share of the heal full health turned away (`heal` event `full`) comes home off the
+  tail (`WaterBack.UNUSED_HEAL`); the rest climbs on into mist. When the whole heal is
+  used, all of the rope climbs to the top and turns to mist. What comes home spirals
+  back down round the target, turning the way it climbed (the orbit's way), then joins
+  the orbit (`WaterRope._start_home_spiral`, one turn down, `HEAL_DOWN_LOOPS`): from an
+  ally it leaves the bottom of the spiral along its heading and curves onto your orbit;
+  round yourself the spiral widens straight into it. Effect FX `water_heal_helix`.
+- **Water Shield (W12):** the whole rope (all of it goes into the bubble); up 0.8 s
+  after the cast; absorb = the power rule (the tooltip shows the number). Its water
+  (`Hero.shield_out`) holds the rope: stance 1 doesn't rebuild while it is out
+  (follow-ups, user; the client rope's count goes to 0 when its points leave, so it
+  doesn't regrow on screen either). Thin water (the stretched bubble, the rope's
+  tapered ends) gets the demo's single highlight pixel. **Recall** (`WorldSim.recall_shield`): another whole-rope ability
+  (Water Whip, Healing Touch, a new shield) or entering a Water stance (the hoop) ends
+  the shield on its target and brings its water home × the share left (all of it before
+  it is up); the client's throw waits up to 0.6 s for the bubble's rope to get home
+  (`WaterRopes.RECALL_WAIT`), which becomes the rope again. **Frost Shard off the
+  shield** (`WaterBending.from_shield`): thrown from the bubble, 0.45 tiles from its
+  holder's centre (`WorldSim.SHIELD_BUBBLE_TILES`): toward the aim round yourself; round
+  an ally, on the far side, along you → ally, onward (the aim is ignored). It takes 4
+  points: the absorb shrinks by that share (`ActiveBuffs.scale_shield`); its power is the
+  shield's water. The bubble's water follows the shield left: the bubble is that share of its stretched
+  length; broken (`shield_break`): all lost (burst, fall, soak in; no regroup); run out:
+  that share comes home (overflow into the pouch). The bubble: `WaterShieldRope`
+  (great circle round the target's chest, tilted 0.45 rad, drifting; stretching ×2 and
+  thinning to 67% over 4 s; dents, splashes, ripples on hits; strained below 50%, gaps
+  below 25%). Duration stays the sheet's 20 s (the demo had 10).
+- **Frost Shard (W04):** instant, 4 points, cooldown 0.5 s and a third of the damage
+  (effect power 0.3; follow-ups, user). The 4 points of the orbit (or of the shield's
+  bubble) facing the cast break off (`WaterRope.break_piece`; the ends re-link), bulge
+  and lean for 9 frames (visual only), fly along the host's projectile and pull together
+  into the shard over 9 frames. **Drawn in code as in the demo** (no sprite since the
+  follow-ups; `WaterRopes` draws W04's projectile, `draws_projectile`): an ice spindle
+  9 art px long, 1.5 half-wide (`shard_pixels`: pointed ahead, rounder behind; outline,
+  ice body, shade on the side away from the sun, highlight on its lit edges; ice colours
+  `ICE_SHADE` / `ICE_BODY` / `ICE_HI`), 3 sparkles as it freezes, and where it hits or at
+  its range (`projectile_end`) 8 fragments and 2 drops that fall and settle.
+- **Leeching Tide (W07, stance 2):** no bar; a 3 s channel ticking every 0.5 s (damage power
+  1/6 a tick: the same total), no heal; each tick that lands puts 4 water in the pouch
+  (`AbilityDef.water_per_tick`, 24 in all, capped; shown in the tooltip). The hoop opens
+  and reaches the target in 0.4 s, latches, a stream flows home drawing dark water out of
+  the target (leech tint, fading back over 2 s on the hoop); when the channel ends the
+  rest flows in and the hoop closes again (`WaterRope` "reach" / "leech").
+- **Not used any more:** FX-13-1 (`heal_ball`), FX-13-2 (`heal_splash`), FX-13-3 (`water_shield`
+  held on the buff), FX-16-14 (`leech_target`) and FX-16-15 (`leech_self`, through
+  `leeching_tide_ribbon`): their files stay (the `fx` debug command can still show them).
+- Tests: `tests/unit/test_water_abilities.gd`, rope cases in `test_water_rope.gd`, whip
+  cases in `test_water_pouch.gd`; screenshots `tests/visual/water_ability_shots.tscn`
+  (`SHOTS_ONLY=whip|heal|healseq|shield|selfshield|shard|shieldplay|leech`).
+- **Input buffering** (follow-ups, user: 0.3 s): an ability pressed up to 0.3 s before it
+  could go (its cooldown, the global cooldown, or a cast, wind-up or channel still
+  running) waits and goes off by itself the moment it can (`PlayerInput.BUFFER_SECONDS`,
+  `ready_in`; kept 0.25 s past the expected moment). A newer press replaces it. Aimed
+  abilities without a bar aren't buffered (the press only starts aiming). Every ability,
+  not only Water's. Test: `tests/integration/test_input_buffer.gd`.
+- **Hilda** sells the Water Pouch too (follow-ups).
+- **Action bar** (second follow-ups, user; `Targeting._water_usability`): a Water ability
+  shows ready while there is water to be had (out of the stance, where pressing enters
+  it, or while the rope still forms); red only with no water at all (stance, shield,
+  water out, pouch, no water tile near). Ally abilities (Healing Touch, Water Shield) are
+  judged on the target a press would use: yourself when an enemy or no one is targeted.
+
+## Fire physics (branch `feature/fire-physics`, 2026-11-28)
+
+User brief, `fire-physics-abilities.md` and `fire-ability-reference.html` (the approved bench:
+the source of truth for the look). Look only: gameplay comes from hitboxes, shapes and data.
+Checklist: `docs/playtest-checklist-fire-physics.md`.
+- **The fluid on the GPU** (`view/fire/`): the bench's two-fluid step (flame and air) as a chain
+  of shader passes on SubViewports (`FireSim`, `shaders/fire_core.gdshaderinc`, one `#define
+  PASS` per pass, about 60 a step): inject (sources, last step's contact explosion), forces,
+  smoothing, velocity extension (12 rings), air (curl, vorticity, advection, 16 Jacobi pressure
+  passes), trace, BFECC advection and the end of step, contact sums, ground fire, floor and
+  band drawing. Half-float textures, 12 windows of 128 x 128 cells (8 x 8 tiles, 16 cells a
+  tile) in one atlas; a window's corner is a tile corner. Unused windows aren't drawn. 60 steps
+  per second of game time (the game speed slider scales it), at most one a rendered frame;
+  each effect has its own playback speed (`FireLookDef.time_scale`), gameplay times stay real.
+- **Units:** our tile is the bench's (32 x 16 art px): 1 bench px = 1 art px = 2 world px, a
+  cell is 1/16 tile. Heights are drawn x1.55 (`FireSim.height_scale`): the chest (bench 13 px)
+  is about 20 art px. Temperature 1.0 = a normal flame; above 0.72 is white-hot.
+- **Drawing:** the bench's ramps (blue as a switch, `FireSim.set_blue`), 4 x 4 Bayer dither,
+  no smoke. Each window's fire is cut into one strip per tile diagonal and drawn in the
+  back-to-front pass on a tile of that diagonal, so walls and units in front cover it; the
+  burnt and burning floor is a strip under what stands there. Particles, projectile heads, the
+  whip, the beam and Inferno's outline are drawn in code (`FireEffects`); Overheat's heat haze
+  is a screen shader; Jet Propulsion and Phoenix Kick lift the hero as drawn.
+- **Look data:** `content/effects/fire/<ID>.tres` (`FireLookDef`): every setting at Fire
+  Mastery 0 and at the limit, from the bench. At Mastery x a setting is s0 + (m1 - s0) x g,
+  g = x / (180 + x) (0.5 at 180, 0.85 at 1000).
+- **Network:** a Fire ability's `cast` (or, for one released ahead of its hit, `release`)
+  event carries `fire`, `from`, `to` (the mouse's floor point, else the target), `mastery`,
+  `h` and `at` (`WorldSim._add_fire_look`); each player runs the look on their own GPU. The
+  host owns the burning tiles (ground zones with their end time, in every snapshot), so late
+  joiners get them too. Check: `tests/net/run_party_check.sh fire`.
+- **Ground fire:** the bench's spreading front (fuel, heat, burning, burnt, char, embers,
+  wetness) on the GPU. Fuel only on the host's burning tiles and never past their end time
+  (`FireSim.set_tiles`); lit at the zone's middle (or as a trail is laid), spreading with the
+  wind. Every burning zone uses it (`FireEffects.GROUND_LOOKS`: Burning Ground, Flame Dash,
+  Inferno, Fireball, Combustion Blast, Phoenix Kick's drops, Jet Propulsion's splash, the
+  drake's breath and dive, the hound's Ember Trail). Char fades in 30 s on grass, bushes,
+  steppe, thatch, logs and stumps, 5 s elsewhere; flowers, weeds, tall and dense grass burn
+  away and grow back a minute after the tile's fire (`FireEffects.burnt`). Nothing burns on
+  water.
+- **Hooks:** Air abilities push the fire's air along their line for a third of a second; bent
+  water (`WaterRopes.water_points`) cools flames in the air and puts the ground fire out where
+  it lies, leaving it wet (dries over 10 s; won't catch above 0.3).
+- **Low graphics** (Escape menu, Gameplay test; saved per player): no fluid; the old sprites.
+- **Fire quality** (Escape menu, Gameplay test; saved per player, `FireSim.quality`, 2026-11-28):
+  High is the fluid as built; Low runs 8 pressure passes instead of 16 and 6 extension rings
+  instead of 12, and redraws the flames every other frame; Auto (the default) picks Low on
+  integrated or software graphics, judged from the adapter's name (Intel but not Arc, AMD
+  processor graphics, llvmpipe…: Godot can't tell the adapter type on OpenGL). Both pass the
+  GPU checks (Fire Stream: High 183 burning cells, Low 181; the reference 176–182).
+- **Performance (branch `fire-optimization`):** a window's fluid stops 600 steps after its last
+  flame or air source (burning-ground windows never run it); each window's passes cover only a
+  box round where its fire can reach; fluid and ground sources are separate lists; the chain is
+  drawn once at load (shaders compile then). `tests/fire_gpu/fire_opt_check.tscn` compares every
+  look with `FireSim.optimize` off and on (13 of 15 identical; Phoenix Kick ~21 px in one frame,
+  more of its drops getting through; Overheat up to 6 px). Tiles are drawn from one texture per
+  tileset (`TileArt`), decoration fills through its white square, and effect stills and loot
+  icons from shared pages (`TexturePacker`): the ground in town went from about 950 draw calls
+  a frame to a handful. `tools/perf/frame_profile.tscn` splits a frame without fire.
+- **Start-up timing:** debug builds print `STARTUP <stage>: <ms>` lines (content, world, view,
+  first frames) to the Output panel.
+- **The 15 abilities** (looks `FireKinds`; gameplay in `content/tree/behaviors/`): see the F
+  rows of the Milestone 3 table. New or changed gameplay: Fire Stream (2 s channel, reach 2.25
+  -> 5.75 tiles with Mastery, `AbilityDef.reach_by_mastery`), Overheat (a burn growing each
+  second, `BuffDef.ramps`; a burst when it runs out, `BuffDef.end_ability`), Jet Propulsion
+  (flies 3 s, `BuffDef.flies`; lands on the nearest walkable tile), Phoenix Kick (a 0.5 s leap
+  to a tile short of its target, then `AbilityDef.landing_ability`), Flame Wheel, Inferno
+  (`AbilityDef.block_circle`: every tile holding a half-tile block of its 2.5-tile circle, as
+  drawn), Breath of Fire (5-tile cone, Magic Defense down), Combustion Blast (1 s; its window
+  is centred on the target, so a caster more than ~4 tiles off stands outside it: the beam is
+  drawn with the window's band nearest the caster, `FireEffects.beam_band`, 2026-11-29); Fire Whip
+  cracks 0.75 s after the cast near or far; Fireball bursts at the aimed point
+  (`AbilityDef.stops_at_aim`); no draft bars on Fire Kick, Fire Dart, Fire Whip, Fireball,
+  Blazing Combo (`tools/once/fire_physics_sheet.py`).
+- **Benches and checks:** `tests/visual/fire_bench.tscn` (`FIRE_ABILITY=F12|all|ground|stress|far_beam`;
+  the node's Stress / Ability settings in the editor) and `tests/visual/fire_compare.tscn`
+  (our fire beside the bench, cast for cast); `tests/fire_gpu/run_fire_gpu_checks.sh` (needs a
+  renderer); unit tests `test_fire_effect.gd`, `test_fire_ground.gd`, `test_fire_abilities.gd`.
+
+## Ability effects from the approved art (stance rework phase 3, 2026-11-23)
+
+- **Source:** only `approved/<KEY>.png` on `art-drafts`; animation frames
+  (`art/<ID>/<KEY>+<action>_<date>_<n>.png`) are used automatically once the art bot makes
+  them. `tools/once/make_effect_sheets.py` copies them to `assets/effects/` and writes
+  missing `content/effects/<name>.tres`. No piece has frames yet: every still moves in code
+  (`FxDef.motion`: spin, bob, orbit, flicker, sway, pulse, drop; `fade_out`, `hold_seconds`).
+- **Which ability shows what, by role:** `content/effects/ability_effects.json` (cast,
+  hands, projectile, land, tiles, held; a role set in a behaviour file wins), linked at
+  load by ContentDB (`AbilityDef.fx_cast / fx_hands / fx_projectile / fx_land / fx_tiles /
+  fx_held`; a held effect goes on the ability's buffs as `BuffDef.fx`).
+
+  | Element | Effects (approved key → ability) |
+  |---|---|
+  | Fire | FX-11-1 Fire Punch / Blazing Combo burst · FX-11-2 Fire Dart · FX-11-8 Flame Dash trail · FX-11-10 Jet Propulsion · FX-11-12 Phoenix Kick ring · FX-11-13 Fireball · FX-11-14 Solar Zenith halo · FX-11-16 Flame Wheel · FX-11-17 Inferno / Burning Ground flames · FX-11-19 Combustion Blast |
+  | Earth | FX-12-3 Metal Shards · FX-12-10 Boulder Crush (drops) |
+  | Water | FX-13-1 Healing Touch ball, FX-13-2 splash · FX-13-3 Water Shield · FX-13-4 Frost Shard · FX-13-8 Ice Prison · FX-13-9 Revive / Tidal Resurgence · FX-13-12 Ice Wall · FX-13-13 Spirit Water · FX-13-15 Steam Veil · FX-13-19 Rising Tide · FX-13-20 Ice Spikes · FX-13-21 Octopus Form |
+  | Air | FX-14-1 Air Blade · FX-14-2 Air Step puff · FX-14-4 Stolen Breath · FX-14-5 Air Scooter · FX-14-8 Air Sphere · FX-14-9 Wind Walk · FX-14-10 Vortex / Eye of the Storm · FX-14-11 Updraft · FX-14-12 Suffocate · FX-14-14 Tornado · FX-14-15 Cyclone Spin · FX-14-18 Hurricane |
+
+- **Projectiles** turn to their flight without blurring: 32 pre-rotated cells made with
+  RotSprite (`<name>_rot.png`; `FxDef.drawn_angle`, `rot_sheet`, `rot_steps`). Drawn
+  directions: Fireball and Fire Dart south (90°), Frost Shard north (−90°), Metal Shards
+  right (0°), Air Blade 30°. The Tornado is drawn upright. Everything else is never turned.
+- **`fx <ability id or name>`** (debug console): plays an ability's effects from your hero
+  toward the cursor, no damage or cooldown; `fx <Tree>:<n>` holds a stance.
+- Most of these abilities aren't built yet: their effects show only through `fx`.
+
+## Code-drawn effects (stance rework phase 4, 2026-11-23)
+
+Effects that change shape with distance, angle or terrain, or need no art, built each
+frame from small pieces on FxDef / FxPainter / WorldView's back-to-front pass.
+- **Draw order:** no Line2D or particle nodes. A ribbon is cut into quads, one strip copy
+  at a time (`RibbonPath.quads`); every piece (quad, front piece, particle, shaded tile) is
+  filed under the tile it is over and drawn with that tile's actors, so walls and pillars
+  in front cover them. Ground pieces (wet, sand, cracks, the shock ring) go before the
+  tile's actors, back halves of rings too, front halves after. Since 2026-11-25 (user
+  report: looks cut off by the ground) bare ground at or below a tile's height never
+  covers what stands there (`WorldView._covers`: only higher tiles, props, objects and
+  graveyard markers are drawn again over actors and effects), so feet, rings and
+  effects on open ground show whole and walls and houses in front still hide them.
+  Seismic Sense is a screen shader on a canvas layer over the world, under the HUD.
+- **FxDef fields** (`data/defs/fx_def.gd`):
+  - Ribbon: `ribbon`, `path` (LINE / WHIP / FIGURE8 / COIL), `strip_rect`, `tip_fx`,
+	`head_fx`, `impact_fx`, `hand_fx`, `thickness` (whole pixels), `scroll_speed`, `curl`,
+	`extend_frames` / `snap_frame` / `retract_frames`, `jag_seconds` / `jag_amount`, `tint`.
+  - Front: `front`, `ray_spacing` (0.25), `front_speed`, `trail_fx`, `trail_fade_seconds`,
+	`blocked_fx`, `piece_scale`, `wets`.
+  - Tiles: `tile_mode` (WET, BURNING, SAND, RING, CRACKS, SANDSTORM, SENSE, RAIN),
+	`tile_tint`, `tile_seconds`.
+  - Effect data: `tools/once/make_code_effects.py` (writes missing files).
+- **Hand points by hand** (2026-11-25, user request): `tools/once/make_hand_point_aseprite.py`
+  writes `art/heroes/PL-01/<anim>_hand_points.aseprite` (the game's 48×48 cells, feet on
+  (24, 38), a tag per facing, an empty "Hand <FACING> (#FF00FF)" layer per facing, the
+  palette magenta) for the user to mark the hand; water_whip first.
+- **Hand points** (`CreatureArtDef.hand_points`, `hand_point`): measured on the strike
+  frame of water_whip, air_palm, fire_punch, water_heal, air_gust and fire_kick, for six
+  facings (the furthest opaque pixel toward the facing in the body band); south and north
+  hide the hand, so they are midway between their diagonals; other animations use
+  water_whip's.
+- **Ribbons** (`view/ribbon_path.gd`): whips (Water Whip, Fire Whip) curve to the side the
+  seed picks, deep close up and nearly straight at full range, reaching out, snapping
+  (Water Whip's hit lands on the snap: `hit_frame` 7 at 24 fps) and pulling back; streams
+  and jets (Fire Stream, Water Jet) straight, doubled, flowing, with a head and an impact;
+  Leeching Tide flows back to you; Metal Cable taut with sparks (its hook FX-16-17 isn't
+  approved); Lightning Bolt re-jagged every 0.05 s; Lightning Redirection a figure 8 from
+  the centre, up first. Strips (`tools/once/make_effect_sheets.py` STRIPS): each cut to
+  its most seamless span (the columns whose ends match best, empty end columns excluded):
+  water whip 10 px (cut from the lash's left bar, FX-09-1), fire 49 px (FX-16-4), cable
+  52 px (FX-16-16), lightning 50 px (FX-16-19), Air Blade trail 29 px (FX-16-35).
+- **Fronts:** Breath of Fire (FX-16-23, blocked FX-16-24), Tidal Wave (FX-16-28), Water
+  Pulse (FX-16-25, blocked FX-16-29), Gust (FX-16-30) and Air Blast (Gust's at double
+  size). The host fans rays across the cone, or lays them across the line's width, a
+  quarter tile apart (`FrontRays`); each stops where `Hitbox.clear_distance` stops a shot,
+  so a pillar in the cone leaves a gap. Pieces at the tips, a fading trail, the blocked
+  piece where a ray stops; near-duplicates (within a sixth of a tile) dropped. Waves wet
+  the tiles behind them. Gust and Air Blast lost their FX-08-5 spirals (Air Palm keeps its).
+- **Tiles and the screen:** wet ground (a glossy tint; FX-16-37 not approved), burning
+  ground (Burning Ground, Inferno: FX-11-17 flames on each tile, each side's edge at the
+  average of its two neighbours, full where they burn, 25% where open; FX-16-38/39 not
+  approved), Sinkhole sand (a tint; FX-12-5 not approved), Seismic Stomp / Rumbling Taunt
+  (a ring lifting and brightening the real tiles), Earthquake / Tectonic Shift (cracks,
+  shaking), Sandstorm (swirling sand), Healing Rain (drops + wet ground; FX-13-17 not
+  approved), Seismic Sense (greyscale and rings of light from the hero). Height changes
+  (pillars, walls) have no extra effect. Bloodbending draws nothing.
+- **Particles:** embers, drops and sparks off ribbons and fronts from a fixed pool of 384
+  (`view/fx_particles.gd`), cosmetic and each player's own.
+- **The fire dragon** (Fire stance 5): removed with the Fire stances (2026-11-28).
+- **Network:** the host adds to each effect event what a shape needs
+  (`WorldSim.shape_fx_data`): a ribbon's end (clipped at the first unit or blocker), the
+  ability's reach and a seed (from the cast, not the combat dice); a front's rays with
+  where each stopped; a ring's radius. Clients decide nothing that changes a shape.
+- Used in play today: Water Whip, Fire Whip, Water Pulse, Leeching Tide, Gust, Air Blast,
+  Burning Ground, Seismic Stomp (and Stone Skin's stone level). The others through `fx`.
+- Tests: `tests/unit/test_code_effects.gd` (whip curve, stream stops, front rays and the
+  pillar gap, burning edges, clients rebuilding the same shapes), `test_ability_effects.gd`.
+
 ## Menu book (branch `ui-book-menus`, 2026-10-21; work in progress)
 
 - **Art:** `art/menu_book.aseprite` (the user's "livre menu", still being drawn; marks
@@ -1424,7 +2004,8 @@ network check's brute-dodging guest now does it in the Wilds. As it was:
   Accessory (165, 140), boots = Feet (130, 178) (confirmed by the user). An empty slot
   draws nothing (the picture shows). A filled equipment slot covers its picture with
   paper and shows the full rarity border, centred as drawn; a filled bag slot is tinted
-  30% with the rarity's colour. Then the item name in ink, until items have icons.
+  30% with the rarity's colour. Then the item's icon (since 2026-11-22; the name in ink
+  for items with no art).
   "Equipment" and "Bag" head the pages; the learning text sits left of the boots, gold
   centred under the bag. Other menus (loot) keep the dark slots.
 - **Item tooltips** (`ItemTooltip.text` / `label`, text 13, 280 wide; every tooltip opens
@@ -1794,6 +2375,45 @@ Checklist: `docs/playtest-checklist-controller.md` (section 7).
 - **Controller:** the touchpad (PlayStation) opens the inventory too; Menu / Options the menu.
 - Tests: `tests/unit/test_action_kits_sim.gd`, `tests/integration/test_element_kits.gd`; older tests
   follow the new shapes and counts.
+## Merge with the fire and water physics (branch `feature/stances-ultimates`, 2026-11-29)
+
+User request: merge the fire and water effects into the stances branch; user choices: a full
+merge of `fire-optimization` (which contains `main`: the stance rework, icons, threat and
+tanking, water physics, fire physics and its optimisation), the element kits and controls on
+top; Water's rules as well as its looks; their Jet Propulsion; Fire Stream 4 s with its reach
+growing with Mastery; Combustion Blast kept as the Fire ultimate for now (the user hasn't
+decided). Everything below the kits (the sections **Stances**, **Water as a resource**,
+**Water abilities**, **Fire physics**, **Code-drawn effects**) holds, except:
+- **Controls:** the wheel, kits and stance button stay; their 10-slot bar, its pages, the
+  stance badges and right-click as a bar press are not used. Each character keeps its own
+  wheel layout (`SettingsStore` `action_bar.<name>`, from their side).
+- **Stances on the host: Water only** (`WorldSim.STANCE_TREES`). Fire, Earth and Air cast with
+  no stance (`TreeContent.STANCELESS_TREES`), so their 5-stance looks (Earth's stone, Air's
+  rings and ball) don't show; their two stances are the kits' modes on the client. Water's kit
+  moves are cast from their mode's stance (`ElementKits.water_stances`, applied by ContentDB):
+  **Water mode = stance 1, the rope**; **Ice mode = stance 2, the hoop** (needs 27 water, else
+  "Not enough water"). R / R1 switching Water / Ice sends the stance; a Water move pressed out
+  of its stance takes the stance first and the next press casts (as on their bar), except a
+  move from the other one of rope / hoop, which the host casts after the switch.
+- **Water Whip and Leeching Tide stay targeted** (the rope flies to a target); the kit picks
+  the enemy nearest where you aim. Water Whip's button again within 1.5 s calls the water back.
+- **The sheet:** theirs, with my edits replayed by `tools/once/merge_fire_water_sheet.ps1`
+  (after `add_wheel_slot_column.ps1` and `add_manual_aim_column.ps1`). Their ids won where
+  both sides had added one; mine moved: Stone Fist E25, Earth Leap E26, Unbreakable Defense
+  E27 (E10 is a removed id there), Ice Slide W25, Frost Ring W26, Wind Fists A24, Airflow A25,
+  Suffocating Grip A26. These and Tidal Resurgence (a passive upgrade on their sheet) take the
+  new Key **Kit** (`AbilityTreeImporter.KIT_KEY`: a kit move outside the 5 x 4 grid). 158
+  abilities. Characters saved before with Stone Fist, Ice Slide or Frost Ring know E21, W24 or
+  W25, which are Metal Shards, Ice Wall and an empty id now (the Testers are topped up).
+- **Movement:** their gliding (Air Step's glide over gaps) and hero flight (Jet Propulsion over
+  rocks, props and water) beside my hover (Air Scooter: water and holes).
+- **Fire Stream** (F12): their stream (mana 15 a second, reach 2.25 to 5.75 tiles with
+  Mastery, follows the aim), held on Triangle in Blaze, at most 4 s.
+- **Air Step** (A03): my 5-tile dash filling a wind charge, plus their glide.
+- **Stone Skin:** stacks to 3 (mine) with their quarter-stone look.
+- Not carried over: their input buffering for kit presses (the wheel's own slots buffer),
+  their hotbar tests.
+
 ## Two stances per element, ultimates, menus with a controller (branch `feature/stances-ultimates`, 2026-11-28)
 
 User brief: a complete basic template of every element's moves, to tweak one by one later.
@@ -1819,16 +2439,16 @@ first drafts, all in the sheet, the behavior files (`tools/once/make_stance_beha
   | Blaze | F09 Blazing Combo (placeholder, user will pick a close move) | F12 Fire Stream while held (line 5, 4 s) | F11 Jet Propulsion on / off: +40% speed, hover | F04 Fire Breath: next attack +50%, no cost or cooldown | F17 Lightning Bolt: the nearest enemy, ricochets to 5 more within 4 tiles |
   | Water | weapon | Water Whip | Water Pulse | Healing Touch | W23 Tidal Resurgence: revives fallen allies within 4 |
   | Ice | weapon | Frost Shard | Ice Slide | Frost Ring | W13 Ice Prison: freezes enemies within 3 for 3 s (+25% damage taken) |
-  | Earth | weapon | Stone Fist · hold Rock Throw | Stone Skin · hold Seismic Stomp | Raise Pillar | E10 Unbreakable Defense: 3 s immune, half of each hit thrown back |
-  | Quake | E21 Stone Fist | E11 Earthquake, held: a cone growing longer and wider, slows 3 s | E22 Earth Leap: leap up to 4, damage within 1.5 of the landing | E06 Sinkhole 2 tiles ahead: stuck 2 s, the ground sinks | E20 Seismic Blast: the 9 tiles 2 ahead heave up 0.8 s, damage, stun 2 s |
+  | Earth | weapon | Stone Fist · hold Rock Throw | Stone Skin · hold Seismic Stomp | Raise Pillar | E27 Unbreakable Defense: 3 s immune, half of each hit thrown back |
+  | Quake | E25 Stone Fist | E11 Earthquake, held: a cone growing longer and wider, slows 3 s | E26 Earth Leap: leap up to 4, damage within 1.5 of the landing | E06 Sinkhole 2 tiles ahead: stuck 2 s, the ground sinks | E20 Seismic Blast: the 9 tiles 2 ahead heave up 0.8 s, damage, stun 2 s |
   | Air | weapon | Air Blast | Air Step | Air Palm | A10 Tornado: 5 s, every 0.5 s pulls enemies within 4 one tile in and hurts them |
-  | Gale | A22 Wind Fists (cone 1.8, 0.3 s) | A23 Airflow while held (line 4, pushes back) | A09 Air Scooter on / off: +80% speed, hover, a wind charge every 2 s, a hit knocks you off | A13 Cyclone Spin (knockback 2) | A12 Suffocate: 10 s during which Square is A24 Suffocating Grip, a drain held on one enemy (heals you 100%) |
+  | Gale | A24 Wind Fists (cone 1.8, 0.3 s) | A25 Airflow while held (line 4, pushes back) | A09 Air Scooter on / off: +80% speed, hover, a wind charge every 2 s, a hit knocks you off | A13 Cyclone Spin (knockback 2) | A12 Suffocate: 10 s during which Square is A26 Suffocating Grip, a drain held on one enemy (heals you 100%) |
 
   Sheet rows reused where the names fit (Jet Propulsion, Fire Stream, Lightning Bolt,
   Combustion Blast, Sinkhole, Earthquake, Air Scooter, Cyclone Spin, Tornado, Suffocate, Ice
   Prison, Tidal Resurgence; Sun Warrior's Breath is the Fire Breath); renamed: E10 Fortress
   Stance → **Unbreakable Defense**, E20 Tectonic Shift → **Seismic Blast**; new rows E22 Earth
-  Leap, A22 Wind Fists, A23 Airflow, A24 Suffocating Grip (`tools/once/stances_ultimates_sheet.ps1`).
+  Leap, A24 Wind Fists, A23 Airflow, A24 Suffocating Grip (`tools/once/stances_ultimates_sheet.ps1`).
   152 abilities. The reused rows keep their tiers (most are tier 3-5), so only the Tester
   characters (who master every kit ability; saved ones are topped up at start) can use
   them all today.
@@ -2030,6 +2650,7 @@ assets/tiles/    tilesets: one folder each (tile images + tileset.json)
 assets/creatures/ creature sprite sheets (one folder per creature; art data in content/creatures/)
 assets/heroes/   hero sprite sheets (art data in content/heroes/; source frames in art/heroes/)
 assets/effects/  effect sprite sheets (FxDef data in content/effects/; source frames in art/effects/)
+assets/icons/    ability and item icons (pixel art; tools/pull_icons.py brings them from art-drafts)
 assets/ui/       interface art (the menu book)
 art/             uploaded source art (zips, .aseprite, audio/ masters; ignored by Godot, never exported)
 view/            world view, iso tile renderer, actor views, camera, decor painter (placeholder objects)
@@ -2713,12 +3334,36 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-29 | Fire and water physics merged into the stances branch (a full merge of `fire-optimization`, kits on top) | User choices: full merge; water rules and looks; their Jet Propulsion; Fire Stream 4 s with Mastery reach; Combustion Blast undecided (mine kept for now). Mine: only Water keeps host stances (Water = rope, Ice = hoop), Fire / Earth / Air stanceless; Water Whip and Leeching Tide targeted again; my new abilities renumbered where their ids clash, a "Kit" key for moves outside their grid; their sheet as the base with my edits replayed by script; their bar UI and stance badges dropped; per-character layouts kept. See **Merge with the fire and water physics**. |
 | 2026-11-28 | Two stances per element, each with an ultimate (R / R1 tap switches, hold 2 s, its timing bar on Space / R2); Square talks near people out of combat; menus with a controller; Exit Game | User brief and choices: build on V2.0.0, not stance-rework; Fire Breath on Circle, a close move on Square (to be found; Blazing Combo stands in); Square talks near NPCs out of combat, else attacks; R / Space / E on the keyboard. Mine: stance names Blaze, Quake, Gale (Water / Ice kept); sheet rows reused by name, E10 and E20 renamed, four new rows; every number (cooldowns 45-90 s for ultimates, one shared draft bar, speeds, radii, durations); toggles for Jet Propulsion and Air Scooter (stay on until pressed again; the scooter until hit); hover = water and holes only, keeping your height; Fire Stream / Airflow / the drain as channels while held that follow your aim; Seismic Blast 2 tiles ahead, Sinkhole 2 ahead with the ground sinking 1 level; Earthquake as a held growing cone; Suffocate swaps Square for a held drain; a tap under 0.2 s is a tap; menus: focus only while the controller is in use, Cross = right-click on items, Circle closes, focused item tooltips. |
 | 2026-11-22 | Held abilities show a red area that grows until they go off; let go early, they go off at that size; punches and the kick step forward; Flame Dash 2 tiles on a tap, up to 6 held | User request. Mine: a press under 0.2 s is still the tap; the area starts at 30%; what scales per shape (lengths, radii, a dash's distance; not damage); 5% size steps; the step comes after the hit (0.35 / 0.7 tiles), toward each press's aim; Flame Dash is a hold with no tap on the element hold time (1 s). |
 | 2026-11-22 | Dashes go the way you walk; weapon holds 2 s | User request (weapon holds were 3 s). Mine: a dash with no movement goes the way the hero faces; Lunge counts as a dash. |
 | 2026-11-22 | Element kits (Hades style): per-element buttons with taps, holds, combos and modes; attacks without targets; heals on allies in two presses; temporary instant hero combat; Stone Fist, Ice Slide, Frost Ring; stacking Stone Skin, charged Raise Pillar, a punch slides the pillar 5 tiles; Air Step a dash filling wind charges spent by Air Palm and Air Blast; four test characters | User brief and choices: Air Y Air Blast / B Air Palm, +30% damage and +1 knockback per charge with a stun at 3; holds 3 s for weapons and 1 s for elements; the punch slides the pillar 5 tiles; the hero stands still while choosing an ally. Mine: the kits in a JSON file; 'thrust chart' read as Frost Shard; the new abilities' numbers; Fire combo reset 1 s, Fire Punch 0.4 s and Fire Kick 1.2 s cooldowns; Stone Skin 0.3 s cooldown; pillar +1 level per 0.6 s up to +2; the slide's damage and knockback; Air Step 5 tiles every 2.5 s; a 0.25 s global cooldown while combat is instant; tests keep the classic rules; heroes without an element keep the plain wheel. |
 | 2026-11-22 | Wheel slots by role: the weapon on X, ranged attacks on Y, a dash (Fire, Air) or Earth's resistance buff on A, the rest on B | User request. Mine: a Wheel Slot column in the sheet (weapon arts need none); the Y and A lists; Air Step counts as Air's dash; a newcomer takes its slot back from an auto-placed ability that doesn't belong there, never from one the player dragged; no-role abilities go B, X, Y, A; older saved layouts start over. |
 | 2026-11-22 | Controller support and a Hades-style layout on both devices: four face-button slots on a wheel (bottom right), Space / RT for timing bars, Auto-lock or Twin-stick aiming, a Manual Aim column | User choices: abilities on the face buttons (X attack, Y special, A cast, B for the fourth since there is no universal dash), 4 slots to start, the keyboard switches too, aim mode an option with some abilities always aimed by hand, RT for timing bars, a 4-slot wheel on the right with abilities and cooldowns instead of the action bar. Mine: LB interact, RB element power (placeholder), LT / Tab next target, D-pad potions and target, View the book, Menu = Esc; left click / right click / Q / Shift for the slots; the stick's push sets the speed; old saves keep 4 slots; keybind mode removed (fixed layout for now); targeted abilities pick the foe nearest the aim; right-click Trade / Duel only out of combat; the Manual Aim draft list; the lock's ranges and angle. See **Controller and Hades-style controls**. |
+| 2026-11-29 | Fixed: Combustion Blast's beam was never drawn when cast from more than ~4 tiles away | User report (a trailer cast from 10 tiles showed the explosion but no laser; not line of sight: the hit always landed). Cause: its fire window (8 × 8 tiles) is centred on the target since the playtest round, and the beam was drawn only with the caster's own band, which lies outside the window's 15 bands for a far caster, so no item drew it. Now `FireEffects.beam_band` keeps that band inside the window (0–14): behind the window the beam takes its back band, in front its front band. Test `test_combustion_blast_beam_is_drawn_from_a_far_caster` (fails without the fix: band −13); screenshots `FIRE_ABILITY=far_beam` in the fire bench. |
+| 2026-11-28 | Fire playtest round: Fire Whip at the selected enemy, Fire Stream held up to 10 s, Flame Dash's fire, burning ground without orange tiles, Combustion Blast's far explosions, Flame Wheel's ring, Phoenix Kick's burning ground | User requests and answers: Fire Stream flows while its key is held (stops on release, at 10 s, out of mana, or crowd control), following the mouse, 15 mana a second; Flame Wheel stronger in look only; Phoenix Kick's ground fire hurts like Flame Dash's; Fire Whip with no enemy selected aims at the mouse. My choices: the stream ticks 0.2 power every 0.25 s as before, no mana up front; a stream turned more than ~50 degrees from its fire window goes on in a new one; Flame Dash's trail lights on every tile at once (it already started under the hero); the aim preview of Fire ground abilities is the outline of the tiles in orange lines, and no orange tiles are drawn on fire-drawn ground (low graphics fire keeps them); Combustion Blast's window is centred on its target (its explosion fell outside the window past ~6 tiles); Flame Wheel: three sources round the ring, radius 7-8 cells, hotter, the window centred on the hero; Phoenix Kick's leap path and landing circle burn 4 s at 0.4 power a second (the leap event's `from` was its landing; fixed). |
+| 2026-11-28 | Playtest fixes: Phoenix Kick crash, river mosaic, Jet Propulsion over rocks and rivers, Solar Zenith built as a self cast | User reports. Phoenix Kick's landing (and Overheat's burst) are pending circle hits without tiles, which snapshots read: crashed. The river's animated textures drew the whole packed tile atlas (an AnimatedTexture shows a frame's whole image): frames now use the tiles' own files. Jet flight: the pass pushing units out of walls (and the client's prediction) didn't count a flying hero as flying; my rule for hero flight: over anything up to 2 levels above its ground (`Mover.HERO_FLY_RISE`), house walls still stop it; the drake keeps its rules. Solar Zenith from the sheet (12 s, Fire cooldowns halved, 120 s); my choices: 25 mana like the other tier-4 Fire abilities, off the GCD like Sun Warrior's Breath, the GCD itself not shortened. |
+| 2026-11-28 | Fire quality setting (Auto / High / Low) and packed textures | User approval. Low: 8 pressure passes, 6 extension rings, flames redrawn every other frame; Auto = Low on integrated graphics. My choices: the passes Low skips are switched off and the chain re-wired at run time (no rebuild); "integrated" from the adapter's name; the GPU checks pin High (they would pick Low on the software renderer). Packing: tiles into one texture per tileset with a white square for decoration fills; effect stills and loot icons on shared pages, used only by plain rectangle draws (textured polygons, like ribbons, would need their UVs remapped); the content keeps its own textures (tooltips use the icons' file paths). Checked: a unit test (every packed region has its own pixels) and `SHOTS_COMPARE_ATLAS=1` screenshots (16 pairs, identical tiles). |
+| 2026-11-28 | Fire stances removed | User request and answers: Fire abilities cast with no stance; casting one leaves another element's stance; Fire Punch an ordinary ability; the stance looks' code and art deleted (ring, ribbon, heels, sun, fire dragon); the sheet's Key column kept as layout only. My choices: done when the sheet is turned into abilities (Fire's stance set to 0, kept as `sheet_stance`), so the bar's badges, the press-to-enter rule and the host's stance switch all drop out on their own; `FxDef.Path.COIL` kept as an unused value so saved paths keep their numbers. |
+| 2026-11-28 | Fire optimization, the first three (branch `fire-optimization`) | User approval, with the user's laptop (Iris Xe) as the minimum machine and 60 fps in normal fights, 30 at worst as targets. Built: (1) a window's fluid passes stop 180 steps after its last flame or air source (`FireSim.FLUID_TAIL`, as long as an ability window lives after its last emission), ground passes go on while it burns or wet ground dries (600 steps); (2) each window's passes run over a box that only grows (the sources' reach + 24 cells; the bands over the tile diagonals in it; the whole window for its first two frames); (3) fluid and ground sources in separate lists. Also: rects are only moved when they change, the chain is drawn once at load so the shaders compile then (a 1.7 s stall on the first cast on Iris Xe), and a new window no longer reads its last occupant's contact sums (a stray burst on its first step). Checked by `tests/fire_gpu/fire_opt_check.tscn`. Laptop stress bench: 85.3 → 48.4 ms average, 125 → 57 ms 95th percentile. |
+| 2026-11-28 | Fire physics phase 3: the 15 abilities' gameplay choices | Mine, inside the approved defaults: Fire Stream channels 2 s in 8 ticks (0.2 of the tier default each), its line 2.25 + 3.5 × Mastery / (180 + Mastery) tiles; Overheat 8 s, tick k of n deals 2k / (n + 1) of an even tick (`BuffDef.ramps`), then a burst within 1.5 tiles (`BuffDef.end_ability`) only when it runs out; Jet Propulsion flies 3 s (`BuffDef.flies`; walls and water up to a level above, never sight blockers) and lands on the nearest free walkable tile within 6; Phoenix Kick leaps 0.5 s (`AbilityEffect.duration_seconds` on LEAP) to 1 tile short of its target and hits within 1.5 tiles as it lands (`AbilityDef.landing_ability`); Inferno burns every tile holding a half-tile block of its 2.5-tile circle (`AbilityDef.block_circle`): 25 tiles when aimed at a tile's centre, 24–26 elsewhere (not 21 as first estimated), damage 0.5 per second for 4 s; Breath of Fire −15 Magic Defense for 8 s; Combustion Blast 2.2 × the tier default after its 1 s mark; Fire Whip cracks 0.75 s after the cast (`release_delay_fixed`: the look's draw-out 0.25 s + extension 0.5 s) and its look starts at the release; Fireball bursts at the aimed point (`AbilityDef.stops_at_aim`). Mana: Stream 15, Overheat 12, Jet 15, Phoenix 15, Wheel 12, Inferno 25, Breath 18, Combustion 25. |
+| 2026-11-28 | Fire physics phases 1–2: how it's built | GPU passes on SubViewports (about 60 a step, half floats), 8 windows of 8 × 8 tiles; the window's corner is a tile corner so its tile diagonals are the world's, and the fire is drawn as one strip per diagonal in the back-to-front pass. Jacobi needs 16 pressure passes to match the reference's 8 Gauss-Seidel sweeps (checked against the reference run in node); the velocity extension runs 12 rings (the reference up to 18). At most one fluid step a rendered frame. Ground fire: char fades 30 s on grass, bushes, steppe, thatch and on logs and stumps, 5 s on everything else (earth counts as stone); wet ground dries over 10 s and won't catch below 0.3; nothing burns on water tiles; air abilities push the fire's air for a third of a second; bent water cools flames in the air (35% a step) and puts the ground fire out where it lies. Looks start from the host's cast events, which carry the cast point, the caster's Fire Mastery and the time. |
+| 2026-11-28 | Fire physics pass (branch `feature/fire-physics` from `main`), the plan and the user's answers | User brief, `fire-physics-abilities.md` and `fire-ability-reference.html` (the source of truth for the look). Answers: (1) the fluid and ground fire run as GPU shader passes on half-float textures in the current Compatibility renderer (no compute shaders there; a chain of offscreen passes, one per step of the reference); (2) the 8 Fire abilities with no gameplay yet (Fire Stream, Overheat, Jet Propulsion, Phoenix Kick, Flame Wheel, Inferno, Breath of Fire, Combustion Blast) get it now from the sheet with tier defaults (Jet Propulsion moves like the drake flies and lands on the nearest walkable tile; Overheat's burn stacks once a second; Flame Wheel's Flame Dash bonus waits for Flame Dash); (3) Combustion Blast explodes 1 s after the cast (my reading: the beam starts at 0.65 s instead of 0.85, keeping its travel 0.2 s and hold 0.15 s); Fire Stream's gameplay line follows the flame's reach by mastery; Breath of Fire follows the doc (about 5 tiles); Fireball bursts at the aimed point or the first unit; Inferno's gameplay is the half-tile block circle (a unit is hit if its centre is in a block; burning tiles are those with any block in it, 21 tiles); (4) the sheet's stance placement wins over the doc's; (5) the draft timing bars of Fire Kick, Fire Dart, Fire Whip, Fireball and Blazing Combo go; (6) heights ×1.55 (our hero is ~36 art px, the bench's ~23), widths 1:1 (our tile is the bench's 32 × 16 art px); (7) burnt ground fades in 5 s on stone, 30 s on grass and wood, and flowers and tall grass burn away and grow back (my reading of "after min": 1 minute after the fire ends); (8) every burning ground zone (Burning Ground, Flame Dash, the drake's burns, the hound's Ember Trail) switches to the fluid ground fire now. My choice for the grid: one 128 × 128-cell grid per fire effect (8 × 8 tiles), all packed in one shared texture, so each effect keeps its own playback speed and the approved values' grid. |
+| 2026-11-28 | Going over a ledge: covered by the drawn height; 1-level steps drawn as a ramp across the edge; falls start moving down | User report and approval of both parts of the proposal. My numbers: the ramp is 0.3 tiles wide (halfway at the edge); falls start at 3 levels/s down; the drawn height follows the ramp exactly unless it jumps by more than 0.8 of a level in a tick (then it eases at 8 levels/s as before). The ramp is used by every unit that moves with the Mover (heroes, enemies, client prediction); it is drawing only, so the host's ground, falls and damage don't change apart from falls landing a little sooner. |
+| 2026-11-28 | Water physics second follow-ups: the shield's rope doesn't regrow on screen; highlights on thin water; Healing Touch's water spirals back down before joining the orbit; stances drop after 20 s idle; new water spirals out of the waist (pouch) or flows over from the river, linked into the rope as it comes; bigger drops; the action bar shows Water abilities ready while water can be had; the whip from the hoop isn't twice as long; stance 2 abilities from the rope | User report and requests. My choices: the heal's water turns once on the way down; a stance 2 ability from stance 1 goes off 0.5 s after the press (the hoop rising), only with 27 water in all, else the press just tries stance 2; new water takes 0.6 s to reach its place, starting half a turn behind it, 4 px from the waist; red on the bar only when the hero has no water at all (in the stance, a shield or a throw, the pouch, or a water tile within 3 tiles); the cause of the double-length whip: the hoop's points were still at its wider spacing when thrown. |
+| 2026-11-28 | Water physics follow-ups: Hilda sells the pouch; stance 1 twice as fast; Frost Shard a third of the cooldown and damage, drawn as in the demo; stance 1 abilities from the hoop; the Water Shield holds the whole rope; Healing Touch's mist and return arc; the whip's early press; input buffering | User request. User answers: twice as fast for both entering and the refill (8.5 frames a point); a stance 1 ability pressed in stance 2 goes off 0.25 s after the press; Frost Shard off a shield round an ally goes along you → ally, onward; input buffer 0.3 s. User rules: no stance 1 rebuild while the shield is out; another whole-rope ability or a stance recalls it; shards off the shield cost it points and absorb. My choices: a recalled shield ends on its target and its water comes home × the share left (all of it before it is up, and it never goes up); a shard leaves the bubble 0.45 tiles from its holder's centre; a shard taking the last of the shield ends it (its water lost); the client throw waits up to 0.6 s for a recalled bubble's rope to get home; a hero in a Water stance always keeps a rope to draw (the cause of "half the water disappears" and of the whole-heal mist being cut: the rope was dropped when the stance water hit 0); buffering covers every ability except aimed ones without a bar, and only cooldowns, the GCD and casts (not range or mana). Whip bug: a second press before the hit settled the water at once, so the hit sent the refilled rope out again and lost it; now kept and settled after the hit. |
+| 2026-11-28 | Balance target "a starter + healer pair always beats 2 Wolves, under 75% HP lost" dropped | User decision. With Healing Touch sending the whole rope (about 7 s to grow back) the bots won 5 of 6 with 93% lost. The solo check (2 Wolves usually kill a lone starter) stays. |
+| 2026-11-28 | Water physics phase 4: Water Whip, Healing Touch, Water Shield, Frost Shard, Leeching Tide | User brief (see **Water abilities**). My choices, to confirm: Healing Touch and Leeching Tide lost their (AI-drafted) bars, since the demos fix their timings; Water Shield keeps the sheet's 20 s (the demo's 10 s was a demo value); the rope refills while a shield is up (its water is kept apart and overflows into the pouch on return), but not while the whip's or the heal's water is out; the whip needs at least 4 points and throws the whole rope; Leeching Tide's damage is split over its 6 ticks (power 1/6 each); a whip pressed after landing brings its share home from the regrouped water's front; Frost Shard's piece keeps the projectile's flight (no gameplay wind-up), so its 9-frame bulge plays as it leaves; the shard sprite was halved by 2×2 blocks keeping the outline; the shield bubble's radius is the demo's × 36/26 for every hero (allies are heroes too). |
+| 2026-11-28 | Water physics phase 3: water as a resource (stance water + pouch), the stance 2 hoop | User brief and answers (see **Water as a resource**). User answer (2026-11-28): entering stance 1 builds the rope by the 17-frame refill only (7 s is fine; my first build took 24 at once). My choices, to confirm: only stance 1 refills (stance 2's refill isn't in the brief); the 10 s idle drop applies to the Water stances only and a cast bar or combat keeps the stance up; power uses the stance water at the moment the ability is paid; the pouch fills at capacity ÷ 10 per second, stopped by moving or losing health; without a pouch, water put back is lost; the hoop's new points come from the hips (or the river), not from the tail as in the demo; test heroes and balance bots that use Water abilities now carry a full pouch. |
+| 2026-11-28 | Water physics phase 2: stances off the hotbar; a bar per character; deleting characters | User brief and requests. My choices: the second press of a timing bar is unchanged (same key, Space or right-click while that ability's bar runs; it never re-enters the stance); bending slots get a small stance badge (element colour, stance number, lit while held) and the stance panel is hidden; the host keeps switching stance on a cast from another stance (old clients, tests) while the client only switches; a new character's bar starts empty and takes the shared layout's keybinds; keybinds are saved with each character's bar; deleting a character also forgets its bar. Abilities whose stance can't be entered (stance 2 without water, phase 3) will show blue like "not enough mana" with "Not enough water". |
+| 2026-11-28 | Water physics pass (branch `feature/water-physics` from `feature/stance-rework`), phase 1: render fixes | User brief and screenshot. Shadow: black at 30% (`WaterRopeSettings.SHADOW_DARKEN`), which darkens what's under it by 30%, each screen pixel once a frame (`WaterRopes._shadow_seen`). The wall showing through in a box round the hero, and the flower bed's lower faces: the terrain cache redraws a covering tile (a wall, a prop) whole, including lower faces the cached picture hides under the bare ground in front; since 2026-11-25 that ground was never redrawn, so they showed (the rope's pieces filed behind the hero pulled the redraw box back to the house). Now the bare tiles in front of a redrawn tile are put back right after it, before anything in front is drawn (`WorldView._collect_cover` `patch`). The faint stance ring under Water stance 1 is gone (the rope is its look). User answers for later phases: the river stays a water source and stance water visibly flows from the nearest water tile when entering a stance; the pouch stays and refills fully in 10 s, interrupted by damage or moving; "Not enough water" counts the stance's water; stance 2's pose uses existing hero art; the whip's 1.5 s bar also decides when the water returns (no press by 0.5 s: the water stays on the ground until the press); Frost Shard's sprite scaled 50%; delete characters from the main menu with a confirmation; hotbars saved per character. |
+| 2026-11-25 | Playtest fixes: Water Shield built; bare ground no longer covers effects; unbuilt branches marked; a hand-point Aseprite file | User report and requests. My choices: Water Shield's shield size from the tier default and the sheet's Scales With (like Boulder Shield), its splash 10 + 0.6 Magic Attack to enemies within 1.5 tiles when the shield is used up (not when it times out), 10 mana; covering rule: only tiles higher than the ground an actor or effect stands on, or holding a prop, object or graveyard marker, are drawn again over it (the ground bucketing of ring halves removed); unbuilt stance branches crossed out with "not built" and a hover list; the Aseprite file has one empty layer per facing, a tag per facing, the palette set to #FF00FF. |
+| 2026-11-25 | Threat and tanking merged into the stance rework (`feature/threat-tanking` into `feature/stance-rework`; the art bot and Eloi's branch left out) | User request. My choices where the two designs differ: the stance sheet wins (it is the newer design): cooldowns from the sheet; Metalbending is the sheet's debuff (−20 Physical Defense, speed halved, 8 s) without the pull or the Stone Skin taunt; Seismic Stomp keeps the threat branch's light damage (it keeps threat after the taunt; the sheet's text only says taunt); Earth Armor's recast (Fortress) isn't built; Rock Throw keeps threat ×3. See **Threat and tanking**. |
+| 2026-11-23 | Stance rework, phases 2–5: stance controls and looks, effects from the approved art, code-drawn effects, tests and docs | User brief and choices: other elements' stances can go in any of slots 1–0; Shift leaves; pages on Ctrl+1–6; "start it" for phases 3, 4 and 5 after the phase 4 fields and draw order were shown. My choices: Stone Skin turns a quarter of the body to stone (the Stone Guard levels); rings around the hero split behind / in front; Octopus Form drawn upright behind the hero (flat on the ground it was cut by the tiles beside it); unapproved looks are a faint ring in the element's colour; code motion per still (listed in **Ability effects from the approved art**); 32 RotSprite turns per projectile, made offline; one JSON table of effects by role; Scorch's icon drawn by hand (16 × 16); `fx` also holds stances; strips cut to their most seamless span automatically; burning edges at the average of their two neighbours' sides; Gust and Air Blast lose their spirals; ribbon seeds from the cast, not the combat dice; the dragon's polished transformation proposed (the ability's effect from its head), not built. See **Stances**, **Ability effects from the approved art**, **Code-drawn effects**. |
+| 2026-11-23 | Stance rework, phase 1 follow-up: Act I gives tier 1 only; Fire, Earth and Air copy Water's unlock steps; dodging and Lunge balance targets removed | User decisions. Every Act I loot table's scrolls are built tier-1 ones of the same element (`tools/once/act1_tier1_rewards.py`: Fire Whip → Fire Dart, Flame Dash → Sun Warrior's Breath, Fireball → Scorch, Burning Ground → Fire Kick, Blazing Combo → Fire Punch, Soothing Mist → Healing Touch, Leeching Tide and Water Pulse → Water Whip, Tidal Blessing and Ice Spikes → Frost Shard, Air Blast → Gust, Earth Wall → Raise Pillar; chances kept); the Foreman (beating the Silent Shaft) drops the built tier-2 scrolls, 20% each (Blazing Combo, Burning Ground, Soothing Mist, Leeching Tide, Tidal Blessing); shops sell Scorch Scroll instead of Scroll of the Current; quest 1-04 gives Water Frost Shard, 1-06 gives Water and Air no scroll (no third built tier-1 one yet), the finales (1-07, The Beast of Greenfields) offer Scorch, Frost Shard, Raise Pillar or Air Step. Unlock steps: each Fire, Earth and Air ability unlocks like the Water ability in its stance slot (`tools/once/stance_copy_water_steps.py`; only stance 1 changed: Fire Kick, Stone Skin, Gust 0; Sun Warrior's Breath, Raise Pillar, Air Step 25; Scorch, Metal Shards 50; Air Blade 50). Removed from `tests/balance/test_balance.gd`: dodging halves the HP lost, heals + dodges beat the Brute, level-4 Lunge beats a Skirmisher (the report still measures them). The 25 starting Mastery stays (the starting kit no longer needs it; it opens the step-1 abilities). |
+| 2026-11-23 | Stance rework, phase 1: importer and abilities (branch `feature/stance-rework`, from `design/stance-rework` + the icons branch) | User brief and choices ("all the recommendations look good"): new characters start with 25 permanent Mastery in their element (`StartingElementDef.starting_mastery`; Fire Kick, Stone Skin and Gust unlock at 25 now); the four merged abilities' scrolls become their merge target's scroll (`CharacterData.RENAMED_ITEMS`; no AP kept, none were in the game); Ocean Spirit uses the Abilities row (225 / 375 / 550); Overheat's prerequisite "Spark" is Scorch (sheet fix). My choices: provisional Projectile Speed / Size for the four new projectiles (Fireball 12 / 0.4, Metal Shards 16 / 0.25, Metal Cable 18 / 0.2, Air Blade 18 / 0.3; `tools/once/stance_sheet_fixes.py`), to confirm; a passive with a hitbox (Ocean Spirit, Tidal Resurgence, Eye of the Storm) is a warning, not an error; Fireball also explodes where its flight ends or terrain stops it (impact radius 1); Fire Whip's pull uses the usual weight rule; Earth Wall's trench lowers the row just in front of the wall for its 12 s; Air Step's glide (10 s, a second buff) crosses holes in the map at the height it left from and turns drops into glides (no fall); Scorch: 0.3 × the tier default over 6 s (ticks each second), 6 mana, +15% damage taken from all sources (`scorched`). Shop, loot and quest fixes wait for the user (phase 1 report). |
+| 2026-11-22 | Icons for every bending ability and item, from the art-drafts icons/ folder | User brief and choices ("go with your recommendations"): the 20 element set pieces with no art are known gaps showing the placeholder (with a warning), like the five Legs items (which keep their name); whole-number scales count screen pixels (1× at 720p, 2× at 1080p where a slot fits it); 1× rich-text icons accepted in the loot feed and lists (taller lines). My choices: an Icon column on the sheet; `ItemDef.icon` / `AbilityDef.icon`; per-file import settings (Godot has no folder presets) written by `tools/pull_icons.py` and checked by a test; the action bar shows the icon instead of the name (weapon arts keep their name); tree nodes closer together (14) with 12 px text beside the icon; locked or not-in-game abilities in greyscale; ground loot icons at half the world art's pixel size (full size covered the hero); a warning once per run. **Need art:** `acolytes_leggings`, `emberstitch_trousers`, `riverweave_breeches`, `quarrymans_trousers`, `breezecloth_leggings` (no leg art in the sheets), and the 20 element set pieces (`quarrymans_gloves`, `_hood`, `_boots`, `granite_ring`, `bedrock_charm`; `riverweave_gloves`, `_hood`, `_sandals`, `tidestone_ring`, `pearl_pendant`; `emberstitch_gloves`, `_cap`, `_boots`, `cinder_ring`, `ashglass_pendant`; `breezecloth_wraps`, `_hood`, `_shoes`, `gale_ring`, `feather_charm`). |
 | 2026-11-21 | First sound effects, zone music and water near the hero (branch `audio/new-sounds`) | User brief. Theirs: the files (trimmed, levelled; music at -18 LUFS so zones never jump in volume); Healing Touch, Water Whip and Air Palm on `_hit` (their `_cast` plays when the timing bar starts), Gust on `_cast` (no bar); the Mixkit wolf bite shared with the iron wolf (free for games, no credit); the stag's first bellow cut from a 6 s take; "Millbrook / Greenfields" for town and explore in those two zones, "The Crossing", the draft kept for the title screen and zones with no track; the water emitters (approved): radius 10, at most 3, every 0.5 s, 1 s fades, client side, Ambience bus, numbers in AudioConfig. Mine: water = terrains whose tiles the catalog puts in "water" (fords and rocks in water are stone); clusters touch diagonally; a spot that moves under 3 tiles glides (walking along a river would otherwise fade every half second), further it crossfades; level from the grid distance with falloff 1.5 and 0 dB at the water; emitters kept outside the world view so they fade out on a zone change; every enemy pulled into a fight by damage sends `aggro` (not only the stag), once per fight. |
 | 2026-11-21 | Pressing an ability's key again during its timing bar plays the bar again, alongside right-click and Space | User request after testing the ability animations: the second press had been removed that morning (Space added instead). Both stay: right-click, Space or the key; letting go of the key ends a hold, as before. |
 | 2026-11-21 | Ability animations and effects; Rock Throw two presses; Stone Skin's look and shatter; Fire Punch instant; Water Whip from 0.45 s | User brief (all eight facings, user choice; "defaults fine": the phase model, walking shows the ability's pose, stone look on Stone Skin, my frame rates). My choices: strike frames read off the art (table in **Ability animations and effects**); hits on strike frames without delaying taps, by playing the frames before the strike during the bar and the rest from the strike when it goes off (heroes had no strike timing before: only creatures' `timed_abilities`); Rock Throw keeps a timing bar, adapted (3 s, tap 0.6–2.6, crit 0.9–1.1, no press throws at miss power through a client press at the end, Cast Move Speed 0); the throw and the whip go off after a release delay taken from the art (0.15 s, 0.29 s), paying mana and cooldown then and not re-checking range; the flying rock is the still moved and spun in code (FX-10-2 barely tumbles); effects drawn in the back-to-front pass on the tile under them; stone tint baked once per sheet; the mound cut from stone_shatter by height and colours (thin scraps remain). |
@@ -2744,6 +3389,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 | 2026-11-17 | Starting elements, the Foreman's guaranteed hit, faster enemy attacks, eight-facing hero art, a walk that keeps pace on screen, ability rebalance | User brief (seven parts; part 2 waits for the OK on its reward table). My choices: elements as data files; old characters and tool-made ones keep the old kit; shirt / pants numbers; Stone Skin ported from the threat-tanking branch; the Foreman's new ability Hurled Sunstone rather than changing slam, charge or pick, interruptible; wind-up floors 0.63 s for dodgeable attacks (the dodge warning) and 0.2 s for bites, boss telegraphs kept; eight facings by 45° slices of the facing angle; the walk by screen distance with per-facing measured strides; range +2 on every ranged ability (dashes excluded), only the first range number in each text cell; Air control and defense abilities 0.6 Phys Atk + 0.4 Magic Def. See **Starting elements, faster enemies, rebalance**. |
 | 2026-11-17 | The user's map edits merged: Greenfields, the Silent Shaft, Millbrook, Windsteppe, Deepcut, the Road to Deepcut, the Crossing | User's own edits in the map editor. User choices: the Foreman stays at his own level 10 (the edit had set level 1); Greenfields stays as edited: no Goblin Shamans, Fen Skirmishers or graveyard (a release there goes to its hero spawn), so Goblin Fetishes can only be done in the testing grounds for now (to rework later). Mine: the Silent Shaft's top row was trimmed, so the encounter's victory spot and quest 1-07's two places move up a row; tests describing the old maps follow the new ones. |
 | 2026-11-17 | Maps need not be rectangles: a Shape tool removes and adds tiles; a missing tile is a wall that shots fly over | User request and choice (a hole is a wall like the map's outside, not a pit). My choices: a space in `height_rows`/`terrain_rows` marks a missing tile, so existing maps are unchanged; maps stay stored as their bounding rectangle; adding past a side grows the map with 3 spare rows of holes and saving trims every empty side; new tiles take the Ground list's choice at the Level box's height; things already on removed tiles stay and are warned about; holes can't be painted or hold things; a map keeps at least one tile; fliers can't cross holes either; ground areas and terrain changes skip them. |
+| 2026-11-17 | WoW-style threat: overtake 110% in melee / 130% at range, forced taunts, Physical Defense threat multiplier, Earth tanking abilities | User brief. User choices: Metalbending's threat multiplier stays 0 (so the ×3 has no effect); Boulder Shield built. My choices: divisor 40 and cap 3.0 (cloth ×1.25, geared tank ~60 PhysDef ×2.5, Stone Skin or Earth Armor reach the cap); melee range 1 tile edge to edge; Seismic Stomp damage 0.7 × Rock Throw's; Stone Skin +20 PhysDef 10 s; Earth Armor +50 and half speed 15 s; Metalbent −20 for 8 s; Boulder Shield the tier heal default + PhysDef, 12 s; taunt durations don't scale with Mastery; the Earth abilities live as tree behaviors (`content/tree/behaviors/`), not `content/abilities/` (legacy only; `taunt.tres` got `taunt_seconds` 3). The footstep sound test now waits for the first footstep (it was timing-flaky). |
 | 2026-11-16 | The hero shows PL-01-1 in all four facings, with the PL-02 sword and bow attacks; frames picked from host times | User brief (replaces the 2026-11-15 mirrored south-east art and back stills). User choices: downed for stuns as well as while dead; animations play when the ability goes off, not over the timing bar; hammer arts and potions play the plain cast until they have their own; revived also after a release at a graveyard; death take 1 (was take 4). |
 | 2026-11-16 | Hero art measurements and fixes | Mine: facings shifted onto one feet point (24, 38) by whole pixels; the PL-02 bodies lined up by overlaying their stills on PL-01-1's (a scabbard below the feet fooled the sole test); walk 8 frames per tile from the stride, not a planted foot (the generated walk has no planted foot); while dead, death then downed's last frame held, not downed replayed or looped (both animations fall from standing); 20 / 18 / 20 / 15 fps for slash, lunge, quick shot, aimed shot; the source frames live in `art/heroes/PL-01`, `PL-02` (the old `art/heroes/PL-01-1` sheets and `make_pl01_sheets.py` removed). |
 | 2026-11-16 | Map editor part 2: things, map size, connections, new maps; saving through Godot's resource writer | User request and choices: each person placed once in the whole game; a New map button; a one-time re-save of every map (format only); all three parts. My choices: a Things tool and a Select tool (click again cycles a tile's things, drag moves, Delete removes); patrols start where the enemy stands; a resize keeps things on their ground and moves every reference to the map's coordinates in other files on save (quests, doors, edges, the encounter); this map's edges decide the partner's (opposite side and offset); doors pick their arrival on the destination map; warnings (asked, not refused) for one-way doors, edges landing on blocked ground, and quests losing a person or every enemy of a kind; new maps start with a spawn and a graveyard and regenerate `AUDIO_SPEC.md`. |

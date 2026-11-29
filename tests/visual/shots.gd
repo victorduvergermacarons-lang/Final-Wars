@@ -52,9 +52,29 @@ func _shot(name: String, frames: int = 8) -> void:
 		await get_tree().process_frame
 	if OS.get_environment("SHOTS_COMPARE_CACHE") == "1":
 		await _shot_both_ways(name)
+	elif OS.get_environment("SHOTS_COMPARE_ATLAS") == "1":
+		await _shot_atlas_both_ways(name)
 	else:
 		get_viewport().get_texture().get_image().save_png(out_dir + name + ".png")
 	print("shot ", name)
+
+
+## SHOTS_COMPARE_ATLAS=1: the same moment with the tiles drawn from one packed texture
+## (<name>.png) and from their own files (<name>_files.png). The two must match.
+func _shot_atlas_both_ways(name: String) -> void:
+	var view: WorldView = await _view()
+	var session: Node = game.session
+	session.process_mode = Node.PROCESS_MODE_DISABLED
+	for on in [true, false]:
+		TileArt.use_atlas = on
+		view.set_terrain_cache(true) # the cached ground is drawn again with them
+		for i in 3:
+			view.camera.follow(view.actor_screen_pos(game.session.local_hero()), 0.0, true)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir + name + ("" if on else "_files") + ".png")
+	TileArt.use_atlas = true
+	view.set_terrain_cache(true)
+	session.process_mode = Node.PROCESS_MODE_INHERIT
 
 
 ## SHOTS_COMPARE_CACHE=1: the world's clock stops, then the same moment is saved

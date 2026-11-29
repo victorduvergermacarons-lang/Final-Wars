@@ -115,6 +115,29 @@ static func weapon_tree(hero: Hero) -> String:
 	return w.tree if w != null and w.tree in ["Sword", "Bow", "Hammer"] else ""
 
 
+## Water's kit moves and the host stance each is cast from: {id: n}, n = its mode's
+## index + 1 (Water 1, the rope; Ice 2, the hoop). Weapon arts aren't included.
+static func water_stances() -> Dictionary:
+	var out := {}
+	var kit: Dictionary = data().elements.get("water", {})
+	var names: Array = kit.get("modes", [])
+	for i in names.size():
+		var buttons: Dictionary = kit.get(names[i], {})
+		var ids: Array = []
+		if buttons.has("ultimate"):
+			ids.append(buttons.ultimate)
+		for k in buttons:
+			if buttons[k] is Dictionary:
+				for key in ["tap", "hold", "charge", "grow", "held"]:
+					if buttons[k].has(key):
+						ids.append(buttons[k][key])
+				ids.append_array(buttons[k].get("combo", []))
+		for id in ids:
+			if not out.has(StringName(id)):
+				out[StringName(id)] = i + 1
+	return out
+
+
 ## Every ability in every kit (test characters master them).
 static func all_ability_ids(element: StringName) -> Array[StringName]:
 	var out: Array[StringName] = []

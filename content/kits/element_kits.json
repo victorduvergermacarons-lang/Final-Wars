@@ -36,23 +36,23 @@
 			},
 			"Ice": {
 				"Y": {"tap": "W04"},
-				"A": {"tap": "W24"},
-				"B": {"tap": "W25"},
+				"A": {"tap": "W25"},
+				"B": {"tap": "W26"},
 				"ultimate": "W13"
 			}
 		},
 		"earth": {
 			"modes": ["Earth", "Quake"],
 			"Earth": {
-				"Y": {"tap": "E21", "hold": "E01"},
+				"Y": {"tap": "E25", "hold": "E01"},
 				"A": {"tap": "E02", "hold": "E04"},
 				"B": {"charge": "E03", "in_front": true},
-				"ultimate": "E10"
+				"ultimate": "E27"
 			},
 			"Quake": {
-				"X": {"tap": "E21"},
+				"X": {"tap": "E25"},
 				"Y": {"grow": "E11", "min": 0.3},
-				"A": {"tap": "E22"},
+				"A": {"tap": "E26"},
 				"B": {"tap": "E06", "in_front": 2},
 				"ultimate": "E20",
 				"ultimate_in_front": 2
@@ -67,8 +67,8 @@
 				"ultimate": "A10"
 			},
 			"Gale": {
-				"X": {"tap": "A22", "while_buff": {"suffocating": {"held": "A24"}}},
-				"Y": {"held": "A23"},
+				"X": {"tap": "A24", "while_buff": {"suffocating": {"held": "A26"}}},
+				"Y": {"held": "A25"},
 				"A": {"tap": "A09"},
 				"B": {"tap": "A13"},
 				"ultimate": "A12"

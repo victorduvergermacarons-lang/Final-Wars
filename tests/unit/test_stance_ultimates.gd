@@ -62,6 +62,13 @@ func _a(id: String) -> AbilityDef:
 	return db.abilities[StringName(id)]
 
 
+## In the Water stance of a kit mode (1 the rope, 2 the hoop), full of water.
+func _water(n: int) -> void:
+	hero.stance_tree = "Water"
+	hero.stance = n
+	hero.stance_water = WaterBending.full(n)
+
+
 func _lost(actor: Actor) -> float:
 	return actor.current_stats(world.now).hp - actor.hp
 
@@ -77,7 +84,7 @@ func test_an_ultimate_keeps_its_timing_bar_while_combat_is_instant() -> void:
 
 
 func test_every_ultimate_has_a_bar_and_a_cooldown() -> void:
-	for id in ["F18", "F17", "W23", "W13", "E10", "E20", "A10", "A12"]:
+	for id in ["F18", "F17", "W23", "W13", "E27", "E20", "A10", "A12"]:
 		var a := _a(id)
 		assert_true(a.ultimate, id)
 		assert_not_null(a.timing_bar, "%s has a timing bar" % id)
@@ -97,17 +104,13 @@ func test_a_held_stream_lasts_while_held_and_ends_when_let_go() -> void:
 	assert_eq(_lost(foe), mid, "nothing more once let go")
 
 
-func test_jet_propulsion_toggles_on_and_off() -> void:
+func test_jet_propulsion_flies_for_3_s() -> void:
+	# The fire physics version (user choice in the merge, 2026-11-29): a 3 s flight.
 	hero.mastered[&"F11"] = _a("F11")
-	var mana := hero.mana
 	world.cast(hero, _a("F11"), hero)
-	assert_true(hero.buffs.has(&"jet_propulsion", world.now), "on")
-	assert_true(hero.buffs.hovers(world.now))
-	world.advance(1.1)
-	world.submit(hero.id, {"type": "cast", "ability": &"F11", "target": hero.id})
-	world.step()
-	assert_false(hero.buffs.has(&"jet_propulsion", world.now), "pressed again: off")
-	assert_eq(hero.mana, mana - _a("F11").mana_cost, "turning it off is free")
+	assert_true(hero.buffs.is_flying(world.now), "flying")
+	world.advance(3.1)
+	assert_false(hero.buffs.is_flying(world.now), "3 s later it lands")
 
 
 func test_hovering_crosses_water_and_holes_and_lands_on_ground_after() -> void:
@@ -118,20 +121,20 @@ func test_hovering_crosses_water_and_holes_and_lands_on_ground_after() -> void:
 	var hole := Vector2i(8, 7)
 	g.remove_tile(hole)
 	assert_true(Mover.blocks(g, water, 0, 2, false), "water stops a walker")
-	assert_false(Mover.blocks(g, water, 0, 2, false, 1, true), "a hovering unit crosses it")
-	assert_false(Mover.blocks(g, hole, 0, 2, false, 1, true), "and holes")
-	assert_true(Mover.blocks(g, Vector2i(-1, 7), 0, 2, false, 1, true), "never the map's outside")
-	hero.buffs.apply(db.buffs[&"jet_propulsion"], world.now)
+	assert_false(Mover.blocks(g, water, 0, 2, false, 1, false, false, true), "a hovering unit crosses it")
+	assert_false(Mover.blocks(g, hole, 0, 2, false, 1, false, false, true), "and holes")
+	assert_true(Mover.blocks(g, Vector2i(-1, 7), 0, 2, false, 1, false, false, true), "never the map's outside")
+	hero.buffs.apply(db.buffs[&"air_scooter"], world.now)
 	hero.move.place(water)
 	world.step()
 	assert_eq(hero.tile(), water, "hovering over the water")
-	hero.buffs.remove(&"jet_propulsion")
+	hero.buffs.remove(&"air_scooter")
 	world.step()
 	assert_ne(hero.tile(), water, "the hover ends: set on the nearest ground")
 
 
 func test_unbreakable_defense_takes_nothing_and_throws_half_back() -> void:
-	world.cast(hero, _a("E10"), hero)
+	world.cast(hero, _a("E27"), hero)
 	hero.casting = {}
 	hero.buffs.apply(db.buffs[&"unbreakable"], world.now, 0.0, hero.id)
 	var hp := hero.hp
@@ -185,6 +188,7 @@ func test_tidal_resurgence_revives_fallen_allies_around_you() -> void:
 	friend.hp = 0.0
 	friend.die()
 	world.rules.timing_bars_enabled = false
+	_water(1)
 	world.cast(hero, _a("W23"), hero)
 	assert_true(friend.alive, "back on their feet")
 	assert_gt(friend.hp, 0.0)
@@ -193,6 +197,7 @@ func test_tidal_resurgence_revives_fallen_allies_around_you() -> void:
 func test_ice_prison_freezes_enemies_around_you() -> void:
 	var far := world.add_enemy(_dummy(), Vector2i(12, 5))
 	world.rules.timing_bars_enabled = false
+	_water(2)
 	world.cast(hero, _a("W13"), hero)
 	assert_true(foe.buffs.is_stunned(world.now), "frozen")
 	assert_false(far.buffs.is_stunned(world.now), "out of reach")

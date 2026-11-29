@@ -1,5 +1,6 @@
 class_name Mover
 extends RefCounted
+
 ## Free movement for one unit over one tick: acceleration toward the wished
 ## direction, sliding collision against the terrain, height rules, and falls under
 ## gravity. Pure: the host (WorldSim) and a client predicting its own hero run the
@@ -17,6 +18,10 @@ extends RefCounted
 ## Speed (tiles/s) the actor may move at now: its base (heroes: walk_speed,
 ## enemies: their own), the combat factor, Speed (each point = 1% faster, up to 3×),
 ## slows and Haste (the buffs' step multiplier), nothing while rooted or stunned.
+## How far above the ground it took off from a flying hero (Jet Propulsion) can still
+## fly over: rocks, props, water, low walls; not a house wall (user, 2026-11-28).
+const HERO_FLY_RISE := 2
+
 static func speed_of(actor: Actor, rules: CombatRules, now: float) -> float:
 	if actor.buffs.is_rooted(now) or actor.buffs.is_stunned(now):
 		return 0.0
@@ -52,10 +57,12 @@ static func step(actor: Actor, wish: Vector2, dt: float, grid: GridModel, rules:
 	var out := {"landed": 0, "fell": false}
 	if m.gliding or grid == null:
 		return out
+	# Gliding (Air Step): over gaps at the height it left from, drops without falling.
+	var glide := actor.buffs.is_gliding(now)
 	if m.falling():
 		m.vz += md.gravity * dt
 		m.z -= m.vz * dt
-		_slide(actor, m.vel * dt, grid, md, flying, now)
+		_slide(actor, m.vel * dt, grid, md, flying, glide, now)
 		if m.z <= 0.0:
 			out.landed = m.fall_from - m.ground_h
 			m.z = 0.0
@@ -71,47 +78,81 @@ static func step(actor: Actor, wish: Vector2, dt: float, grid: GridModel, rules:
 	else:
 		var full := maxf(speed, actor.base_move_speed(rules))
 		m.vel = m.vel.move_toward(Vector2.ZERO, full / maxf(md.decel_time, 0.001) * friction * dt)
-	var started := _slide(actor, m.vel * dt, grid, md, flying, now)
+	var started := _slide(actor, m.vel * dt, grid, md, flying, glide, now)
 	if started:
 		out.fell = true
 	if not m.falling():
-		m.draw_h = move_toward(m.draw_h, float(m.ground_h), md.step_smooth_rate * dt)
+		var want := ramp_height(grid, m.pos, m.ground_h, md, flying)
+		# Following the ramp exactly; anything it doesn't explain eases in.
+		m.draw_h = want if absf(want - m.draw_h) <= 0.8 else move_toward(m.draw_h, want, md.step_smooth_rate * dt)
 	else:
 		m.draw_h = m.ground_h + m.z
 	return out
 
 
+## The height a unit at `pos` (standing on ground `ground_h`) is drawn at: its ground,
+## except within step_ramp_width / 2 of an edge onto a walkable tile 1 level up or down,
+## where it ramps to halfway at the edge itself. Drawing only: the ground (`ground_h`)
+## still changes when the centre crosses.
+static func ramp_height(grid: GridModel, pos: Vector2, ground_h: int, md: MovementDef, flying := false) -> float:
+	var w := md.step_ramp_width * 0.5
+	if w <= 0.0 or grid == null or flying:
+		return float(ground_h)
+	var t := MoveState.tile_of(pos)
+	var h := float(ground_h)
+	var off := pos - Vector2(t)
+	for axis in 2:
+		var d: float = off[axis]
+		if absf(d) <= 0.5 - w:
+			continue
+		var n := t
+		n[axis] += 1 if d > 0.0 else -1
+		if not grid.in_bounds(n) or not grid.has_tile(n) or not grid.is_walkable(n):
+			continue
+		var dh := grid.height_at(n) - ground_h
+		if absi(dh) != 1:
+			continue
+		# 0 at the start of the band, 0.5 at the edge.
+		var k := (absf(d) - (0.5 - w)) / (2.0 * w)
+		h += dh * k * k * (3.0 - 2.0 * k) # smoothstep over the whole band, half of it on this side
+	return h
+
+
 ## Moves by `delta` in sub-steps, pushing out of solid tiles after each and
 ## tracking the ground. True if a fall started.
-static func _slide(actor: Actor, delta: Vector2, grid: GridModel, md: MovementDef, flying: bool, now := 0.0) -> bool:
+static func _slide(actor: Actor, delta: Vector2, grid: GridModel, md: MovementDef, flying: bool,
+		glide := false, now := 0.0) -> bool:
 	var m := actor.move
 	var n := maxi(ceili(delta.length() / maxf(md.substep, 0.01)), 1)
 	var fell := false
 	for i in n:
 		var before := m.pos
 		m.pos += delta / n
-		resolve_terrain(actor, grid, flying, now)
+		resolve_terrain(actor, grid, flying, glide, now)
 		m.odometer += before.distance_to(m.pos)
 		m.screen_odometer += MoveState.screen_length(m.pos - before)
-		if _update_ground(actor, grid, md, flying, now):
+		if _update_ground(actor, grid, md, flying, glide, now):
 			fell = true
 	return fell
 
 
 ## When the centre enters a new tile: the ground under it changes; a big enough
 ## drop starts a fall. True if a fall started.
-static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flying: bool, now := 0.0) -> bool:
+static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flying: bool, glide := false,
+		now := 0.0) -> bool:
 	var m := actor.move
+	if glide and not grid.has_tile(m.to_tile):
+		return false # over a gap: it keeps the height it left from
 	if grid.hoverable(m.to_tile) and actor.buffs.hovers(now) and not m.falling():
-		return false # gliding over water or a hole keeps its height
+		return false # hovering over water or a hole keeps its height
 	var h := grid.height_at(m.to_tile)
 	if h == m.ground_h:
 		return false
 	var drop := m.ground_h - h
-	if not flying and drop >= md.fall_min_levels and not m.falling():
+	if not flying and not glide and drop >= md.fall_min_levels and not m.falling():
 		m.fall_from = m.ground_h
 		m.z = float(drop)
-		m.vz = 0.0
+		m.vz = md.fall_start_speed # already on its way down: one arc off the edge
 		m.vel *= md.fall_carry
 		m.ground_h = h
 		return true
@@ -124,11 +165,15 @@ static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flyin
 
 ## Whether the tile `t` stops a unit standing at height `from_h` with `jump`.
 static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying: bool, fly_rise := 1,
-		hover := false) -> bool:
+		glide := false, over_props := false, hover := false) -> bool:
 	if hover and grid.hoverable(t):
-		return false # gliding over water or a hole (Jet Propulsion, Air Scooter)
-	if not grid.has_tile(t): # off the map, or a hole in its shape
-		return true
+		return false # hovering over water or a hole (Air Scooter)
+	if not grid.has_tile(t): # off the map, or a hole in its shape (a glider crosses holes)
+		return not (glide and grid.in_bounds(t))
+	if flying and over_props:
+		# A hero's flight (Jet Propulsion): over rocks, props and water alike, but not over
+		# anything more than HERO_FLY_RISE levels above (a house wall).
+		return grid.height_at(t) - from_h > HERO_FLY_RISE
 	if flying:
 		return grid.blocks_sight(t) or (not grid.is_walkable(t) and grid.height_at(t) - from_h > fly_rise)
 	if not grid.is_walkable(t):
@@ -138,8 +183,9 @@ static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying:
 
 ## Pushes the actor's circle out of every solid tile around it, removing the
 ## velocity into the wall (so it slides along it).
-static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, now := 0.0) -> void:
+static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glide := false, now := 0.0) -> void:
 	var m := actor.move
+	var over_props := flying and actor is Hero
 	var hover := actor.buffs.hovers(now)
 	var r := m.radius
 	var jump := StatCalc.jump_levels(actor.stats)
@@ -150,7 +196,7 @@ static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, now 
 		for dy in range(-reach, reach + 1):
 			for dx in range(-reach, reach + 1):
 				var t := c + Vector2i(dx, dy)
-				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, hover):
+				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, glide, over_props, hover):
 					continue
 				var lo := Vector2(t) - Vector2(0.5, 0.5)
 				var hi := Vector2(t) + Vector2(0.5, 0.5)

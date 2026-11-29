@@ -134,11 +134,11 @@ func predict_tick(t: float) -> void:
 func _step_local(hero: Hero, wish: Vector2, face: float, t: float) -> void:
 	if not hero.alive or hero.move.gliding:
 		return
-	Mover.step(hero, wish, rules.tick_seconds, grid, rules, t)
+	Mover.step(hero, wish, rules.tick_seconds, grid, rules, t, hero.buffs.is_flying(t))
 	for a in _actors.values():
 		if a != hero and a.alive:
 			Mover.separate_pair(hero, a, false, true)
-	Mover.resolve_terrain(hero, grid)
+	Mover.resolve_terrain(hero, grid, false, hero.buffs.is_gliding(t), t)
 	if hero.in_combat(t):
 		if not hero.holds_cast_facing(t):
 			hero.face_angle(face)
@@ -235,7 +235,7 @@ func _apply_actor(a: Actor, d: Dictionary) -> void:
 	var c: Dictionary = d.get("cast", {})
 	var cast_ability: AbilityDef = content.abilities.get(StringName(c.get("ability", ""))) if not c.is_empty() else null
 	a.casting = {} if cast_ability == null else {"ability": cast_ability, "kind": c.kind, "start": c.start,
-			"end": c.end, "target": -1, "aim": null, "next_tick": INF, "bonus": 1.0}
+			"end": c.end, "target": -1, "aim": c.get("aim"), "next_tick": INF, "bonus": 1.0}
 	a.buffs.clear()
 	for id in d.buffs:
 		var buff: BuffDef = content.buffs.get(StringName(id))
@@ -256,6 +256,15 @@ func _apply_hero_extras(h: Hero, d: Dictionary) -> void:
 	h.level = d.level
 	h.element = StringName(d.get("element", ""))
 	h.element_points = int(d.get("points", 0))
+	var st: Array = d.get("stance", ["", 0, Hero.NEVER])
+	h.stance_tree = str(st[0])
+	h.stance = int(st[1])
+	h.stance_at = float(st[2])
+	h.stance_water = int(d.get("stance_water", 0))
+	h.shield_out = d.get("shield_out", {})
+	var out: Dictionary = d.get("water_out", {})
+	if out.is_empty() or out.get("at") != h.water_out.get("at"):
+		h.water_out = out.duplicate() # keeps "called" while it is the same throw
 	var anim: Dictionary = d.get("anim", {})
 	for k in ["died", "down", "up", "hit", "act_at", "buff_end"]:
 		h.anim[k] = float(anim.get(k, Hero.NEVER))
@@ -287,6 +296,9 @@ func _apply_hero_extras(h: Hero, d: Dictionary) -> void:
 	h.quest_state = p.quests
 	h.drops = p.get("drops", [])
 	h.loot_bonus = int(p.get("loot_bonus", 0))
+	h.water = int(p.get("water", 0))
+	h.near_water = bool(p.get("near_water", false))
+	h.pouch_fill = {"on": true} if bool(p.get("filling", false)) else {}
 	h.social = p.get("social", {"trade": {}, "requests": []})
 	var mine: Dictionary = h.social.get("trade", {}).get("mine", {})
 	h.escrow = mine.get("items", [])

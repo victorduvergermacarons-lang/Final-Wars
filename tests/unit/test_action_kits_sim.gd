@@ -13,7 +13,7 @@ func before_each() -> void:
 	ContentDB.rules.action_combat = true
 	world = World.new(ContentDB.zones.values(), ContentDB.rules, 5, &"town", ContentDB.quests)
 	hero = world.add_saved_hero(CharacterData.new_character("Kit", ContentDB.heroes[&"adventurer"]), ContentDB)
-	for id in [&"F01", &"W02", &"E02", &"E03", &"E21", &"A01", &"A03", &"A05", &"W24", &"W25"]:
+	for id in [&"F01", &"W02", &"E02", &"E03", &"E25", &"A01", &"A03", &"A05", &"W25", &"W26"]:
 		hero.mastered[id] = ContentDB.abilities[id]
 	sim = world.zone_of(hero.id)
 	hero.move.place(Vector2i(6, 7))
@@ -53,12 +53,23 @@ func test_hero_attacks_go_off_at_once_with_a_short_gcd() -> void:
 	assert_almost_eq(hero.cooldowns.gcd_remaining(world.now), ContentDB.rules.action_gcd_seconds - 0.05, 0.06)
 
 
-func test_water_whip_flies_without_a_target() -> void:
+## Water in the stance of its kit mode (1 the rope, 2 the hoop), full.
+func _water(n: int) -> void:
+	hero.stance_tree = "Water"
+	hero.stance = n
+	hero.stance_water = WaterBending.full(n)
+
+
+func test_water_whip_throws_the_rope_at_its_target() -> void:
+	# Targeted again since the merge with the water physics (the rope flies to a
+	# target; the kit picks the enemy nearest the aim).
 	_wolf_at(Vector2i(3, 0))
+	_water(1)
 	var hp := wolf.hp
-	_cast(&"W02", wolf.move.pos)
-	world.advance(0.5)
-	assert_lt(wolf.hp, hp, "a projectile now")
+	world.submit(hero.id, {"type": "cast", "ability": &"W02", "target": wolf.id, "aim": wolf.move.pos})
+	world.step()
+	world.advance(0.6)
+	assert_lt(wolf.hp, hp, "the rope lands")
 
 
 func test_stone_skin_stacks_a_third_each_press() -> void:
@@ -117,7 +128,7 @@ func test_stone_fist_slides_your_pillar_five_tiles() -> void:
 	_cast(&"E03", Vector2(t))
 	assert_eq(sim.grid.height_at(t), ground + 1)
 	world.advance(0.3)
-	_cast(&"E21", Vector2(t) + Vector2(1, 0))
+	_cast(&"E25", Vector2(t) + Vector2(1, 0))
 	world.advance(1.0)
 	assert_eq(sim.grid.height_at(t), ground, "it left its tile")
 	var moved := false
@@ -130,12 +141,13 @@ func test_stone_fist_slides_your_pillar_five_tiles() -> void:
 
 func test_ice_mode_abilities_work() -> void:
 	_wolf_at(Vector2i(1, 0))
+	_water(2)
 	var hp := wolf.hp
-	_cast(&"W25", hero.move.pos)
+	_cast(&"W26", hero.move.pos)
 	assert_lt(wolf.hp, hp, "Frost Ring hits around you")
 	assert_true(wolf.buffs.has(&"frost_ring_chill", world.now), "and chills")
 	var from := hero.move.pos
 	world.advance(0.5)
-	_cast(&"W24", from + Vector2(0, 4))
+	_cast(&"W25", from + Vector2(0, 4))
 	world.advance(0.6)
 	assert_gt(hero.move.pos.distance_to(from), 2.0, "Ice Slide dashes")

@@ -18,6 +18,10 @@ const REASONS := {
 	"out_of_range": "Out of range",
 	"no_line_of_sight": "Target not in line of sight",
 	"not_enough_mana": "Not enough mana",
+	"no_water": "Not enough water",
+	"not_enough_water": "Not enough water",
+	"pouch_full": "Your Water Pouch is full",
+	"no_pouch": "You have no Water Pouch",
 	"on_cooldown": "Not ready yet",
 	"invalid_target": "Invalid target",
 	"in_combat": "You can't do that in combat",
@@ -60,6 +64,8 @@ var client: ClientState
 var input: PlayerInput
 var settings_path := SettingsStore.DEFAULT_PATH
 
+## Whose action bar this is (the character's name): each character keeps its own.
+var hotbar_owner := ""
 ## The bag item under the mouse, and the item being dragged (ItemSlotView): the
 ## equipment slots it would go in light up.
 var hovered_item: ItemDef
@@ -107,12 +113,14 @@ var _death: PanelContainer
 var _error: Label
 
 
-func setup(p_session, p_client: ClientState, p_input: PlayerInput, p_settings_path: String = SettingsStore.DEFAULT_PATH) -> void:
+func setup(p_session, p_client: ClientState, p_input: PlayerInput, p_settings_path: String = SettingsStore.DEFAULT_PATH,
+		p_hotbar_owner: String = "") -> void:
 	session = p_session
 	client = p_client
 	input = p_input
 	settings_path = p_settings_path
-	SettingsStore.load_action_bar(client.action_bar, settings_path)
+	hotbar_owner = p_hotbar_owner
+	SettingsStore.load_action_bar(client.action_bar, settings_path, hotbar_owner)
 	var aim := int(SettingsStore.load_ui("pad_aim", ClientState.PadAim.AUTO_LOCK, settings_path))
 	client.pad_aim = aim if aim in ClientState.PadAim.values() else ClientState.PadAim.AUTO_LOCK
 	client.action_bar.changed.connect(_on_bar_changed)
@@ -144,6 +152,18 @@ func set_pad_aim(mode: int) -> void:
 func set_timing_bar_place(place: int) -> void:
 	timing_bar.place = place
 	SettingsStore.save_ui("timing_bar_place", place, settings_path)
+
+
+## The fire's quality (FireSim.Quality: Auto, High, Low), and saves the choice.
+func set_fire_quality(q: int) -> void:
+	FireSim.quality = q as FireSim.Quality
+	SettingsStore.save_ui("fire_quality", q, settings_path)
+
+
+## Fire physics or the old flame sprites (FireEffects.low_graphics), and saves the choice.
+func set_fire_low_graphics(on: bool) -> void:
+	FireEffects.low_graphics = on
+	SettingsStore.save_ui("fire_low_graphics", on, settings_path)
 
 
 ## The timing bar's mode (TimingBarView.Mode: the bar's length follows the ability,
@@ -191,6 +211,9 @@ func _build() -> void:
 	# The local hero's timing bar (right-click on its zones), under the hero or
 	# above the action bar.
 	timing_bar = TimingBarView.new(self)
+	FireEffects.low_graphics = bool(SettingsStore.load_ui("fire_low_graphics", false, settings_path))
+	var fq := int(SettingsStore.load_ui("fire_quality", FireSim.Quality.AUTO, settings_path))
+	FireSim.quality = (fq if fq in FireSim.Quality.values() else FireSim.Quality.AUTO) as FireSim.Quality
 	var saved_place := int(SettingsStore.load_ui("timing_bar_place", TimingBarView.Place.BELOW_HERO, settings_path))
 	timing_bar.place = saved_place if saved_place in TimingBarView.Place.values() else TimingBarView.Place.BELOW_HERO
 	var saved_mode := int(SettingsStore.load_ui("timing_bar_mode", TimingBarView.Mode.LENGTH, settings_path))
@@ -358,6 +381,10 @@ func _build() -> void:
 	add_child(pad_nav)
 
 
+static func _is_bending(a: AbilityDef) -> bool:
+	return a != null and WorldSim.BENDING_TREES.has(a.tree)
+
+
 func _process(_delta: float) -> void:
 	if not _act_end_pending.is_empty() and not dialogue.visible:
 		close_menus()
@@ -368,9 +395,12 @@ func _process(_delta: float) -> void:
 	var hero: Hero = session.local_hero()
 	if hero == null:
 		return
+	# Every learned ability sits on the bar (as before the stance rework; since
+	# 2026-11-28): pressing one of another stance enters that stance first.
 	var ids: Array[StringName] = []
 	for a in hero.available_abilities():
-		ids.append(a.id)
+		if not a.passive:
+			ids.append(a.id)
 	client.action_bar.auto_place(ids, wheel_slot_of)
 	_death.visible = not hero.alive
 	_sync_party(hero)
@@ -593,7 +623,7 @@ func _close_menu(w: Control) -> void:
 
 
 func _on_bar_changed() -> void:
-	SettingsStore.save_action_bar(client.action_bar, settings_path)
+	SettingsStore.save_action_bar(client.action_bar, settings_path, hotbar_owner)
 
 
 func _on_events(events: Array) -> void:
@@ -679,6 +709,26 @@ func _on_events(events: Array) -> void:
 					client.error(REASONS[e.reason] % int(e.get("need", 3)))
 				elif e.reason != "not_ready":
 					client.error(REASONS.get(e.reason, String(e.reason).capitalize()))
+			"pouch_filled":
+				if int(e.get("target", -1)) == session.local_hero_id:
+					client.say("Water Pouch filled (%d / %d)." % [int(e.water), session.rules().water_pouch_capacity])
+			"no_water":
+				if int(e.get("target", -1)) == session.local_hero_id:
+					client.error("Not enough water: fill your Water Pouch at water with E" if e.get("pouch", false)
+							else "Not enough water: you have no Water Pouch")
+			"water_return":
+				if int(e.get("source", -1)) == session.local_hero_id and e.get("ability", &"") == &"W02":
+					var share := float(e.get("share", 0.0))
+					timing_bar.show_result("perfect" if share >= 0.95 else ("miss" if share <= 0.0 else "good"),
+							float(e.get("t", -1.0)) if share > 0.0 else -1.0, share)
+					client.say("%d of %d water came back." % [int(e.points), int(e.sent)])
+			"pouch_filling":
+				if int(e.get("target", -1)) == session.local_hero_id:
+					if e.on:
+						client.say("Filling your Water Pouch… (stand still)")
+					else:
+						client.error({"moved": "You moved: the pouch stopped filling",
+								"hit": "You were hit: the pouch stopped filling"}.get(e.get("why", ""), "The pouch stopped filling"))
 			"act_complete":
 				_act_end_pending = e # opens once the hand-in conversation is over
 				client.say("%s is complete." % ActEndScreen.TITLES.get(int(e.act), "Act %d" % int(e.act)))
@@ -700,19 +750,20 @@ func _on_events(events: Array) -> void:
 					parts.append("%d gold" % e.gold)
 				for pair in e.items:
 					var item: ItemDef = ContentDB.items.get(StringName(str(pair[0])))
-					parts.append((item.display_name if item else str(pair[0])) + (" ×%d" % pair[1] if pair[1] > 1 else ""))
+					parts.append(_icon_of(item) + (item.display_name if item else str(pair[0])) + (" ×%d" % pair[1] if pair[1] > 1 else ""))
 				if not parts.is_empty():
 					client.say("You loot " + ", ".join(parts) + ".")
 			"looted":
 				# The party feed: "<Player> looted <Item> [Rarity]".
 				var it: ItemDef = ContentDB.items.get(StringName(str(e.item)))
 				if it != null:
-					client.say("%s looted %s%s [%s]" % [e.name, it.display_name,
+					client.say("%s looted %s%s%s [%s]" % [e.name, _icon_of(it), it.display_name,
 							" x%d" % e.count if int(e.count) > 1 else "", Rarity.NAMES[it.rarity]])
 			"drop":
 				var dropped: ItemDef = ContentDB.items.get(StringName(str(e.item)))
 				if dropped != null and dropped.rarity >= Rarity.Id.RARE:
-					client.say("A %s item dropped for you: %s." % [Rarity.NAMES[dropped.rarity], dropped.display_name])
+					client.say("A %s item dropped for you: %s%s." % [Rarity.NAMES[dropped.rarity], _icon_of(dropped),
+							dropped.display_name])
 			"boss_loot":
 				boss_loot.show_summary(e)
 			"request_declined":
@@ -813,6 +864,12 @@ func ask(hero_id: int, kind: String) -> void:
 	var other: Actor = session.get_actor(hero_id)
 	if other != null:
 		client.say("You ask %s to %s." % [other.display_name, "trade" if kind == "trade" else "duel"])
+
+
+## An item's icon for a feed line in the Escape menu's Log (rich text), with a space.
+static func _icon_of(item: ItemDef) -> String:
+	var icon := Icons.of_item(item)
+	return Icons.bbcode(icon) + " " if icon != null else ""
 
 
 ## The party feed lines of a settled boss roll: "Mara: Need 87 (+25) = 112" for

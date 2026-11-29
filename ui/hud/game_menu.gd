@@ -28,7 +28,7 @@ const CONTROL_ROWS := [
 
 const CONTROLS_NOTES := """[b]Your element's stances[/b] (the wheel, bottom right, shows them; R / R1 switches, held 2 s: the ultimate, then Space / R2 in its timing bar)
 Fire: Y Fire Dart (hold 1 s: Fire Whip) · A Flame Dash (tap 2 tiles, hold up to 6) · B Punch, Punch, Kick · ultimate Combustion Blast
-Blaze: Square Blazing Combo · Y Fire Stream while held · A Jet Propulsion on / off (faster, glide over water and holes) · B Fire Breath (next attack +50%) · ultimate Lightning Bolt (ricochets)
+Blaze: Square Blazing Combo · Y Fire Stream while held · A Jet Propulsion (fly 3 s over rocks, rivers and holes) · B Fire Breath (next attack +50%) · ultimate Lightning Bolt (ricochets)
 Water: Y Water Whip · A Water Pulse · B Healing Touch · ultimate Tidal Resurgence (revives allies around you)
 Ice: Y Frost Shard · A Ice Slide · B Frost Ring · ultimate Ice Prison (freezes enemies around you)
 Earth: Y Stone Fist (hold: Rock Throw; punch your pillar to slide it) · A Stone Skin, tap up to 3 times (hold: taunt) · B hold to raise a pillar in front · ultimate Unbreakable Defense
@@ -217,6 +217,41 @@ func _speed_tab() -> Control:
 	_dungeon_testing.toggled.connect(func(on: bool):
 		hud.session.send_intent({"type": "dungeon_testing", "on": on}))
 	page.add_child(_dungeon_testing)
+	# Fire physics: low graphics keeps the old flame sprites (saved per player).
+	var low_fire := CheckBox.new()
+	low_fire.focus_mode = Control.FOCUS_NONE
+	low_fire.text = "Low graphics fire: flame sprites instead of the fire physics"
+	low_fire.set_pressed_no_signal(FireEffects.low_graphics)
+	low_fire.toggled.connect(func(on: bool): hud.set_fire_low_graphics(on))
+	page.add_child(low_fire)
+	# Fire quality: Low halves the fluid's pressure and extension passes and redraws the
+	# flames every other frame; Auto picks Low on integrated graphics.
+	var fq_row := HBoxContainer.new()
+	var fq_label := Label.new()
+	fq_label.text = "Fire quality:"
+	fq_row.add_child(fq_label)
+	var fq := OptionButton.new()
+	fq.focus_mode = Control.FOCUS_NONE
+	fq.add_item("Auto (now %s)" % ("Low: integrated graphics" if FireSim.integrated_graphics() else "High"), FireSim.Quality.AUTO)
+	fq.add_item("High", FireSim.Quality.HIGH)
+	fq.add_item("Low (faster: simpler swirl, flames redrawn 30 times a second)", FireSim.Quality.LOW)
+	fq.select(fq.get_item_index(FireSim.quality))
+	fq.item_selected.connect(func(i: int): hud.set_fire_quality(fq.get_item_id(i)))
+	fq_row.add_child(fq)
+	page.add_child(fq_row)
+	for d in [["Show water rope points (only on your screen)", "debug_rope_points"],
+			["Show the water rope's return path", "debug_rope_path"]]:
+		var box := CheckBox.new()
+		box.focus_mode = Control.FOCUS_NONE
+		box.text = d[0]
+		var key: String = d[1]
+		box.set_pressed_no_signal(WorldView.debug_rope_points if key == "debug_rope_points" else WorldView.debug_rope_path)
+		box.toggled.connect(func(on: bool):
+			if key == "debug_rope_points":
+				WorldView.debug_rope_points = on
+			else:
+				WorldView.debug_rope_path = on)
+		page.add_child(box)
 	show_speed(hud.session.rules().game_speed)
 	# Dragging sends only on release, so the host isn't flooded while dragging.
 	_speed_slider.value_changed.connect(func(v: float): _speed_box.set_value_no_signal(v))

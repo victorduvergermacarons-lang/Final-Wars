@@ -36,6 +36,9 @@ const STICK_STEP := 0.05
 ## &"" when started by clicking the bar: then a left click fires), "mouse" (where
 ## the mouse was when aiming started)}.
 var _aiming := {}
+## A held channel that follows the mouse (Fire Stream): {"ability", "key", "sent"}.
+var _channel := {}
+const CHANNEL_AIM_EVERY := 0.1
 
 
 func setup(p_session, p_client: ClientState, p_view: WorldView) -> void:
@@ -142,8 +145,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if client.pad_menu and (event is InputEventJoypadButton or event is InputEventJoypadMotion):
 		return # a menu has the controller (PadNavigation)
 	# The timing button (Space, RT) during a timing bar is the press (before anything
-	# else uses it). So is the ability's own button again (_second_press).
-	if event.is_action_pressed(&"timing_press") and press_timing_bar():
+	# else uses it); after a Water Whip it calls the water back. So is the ability's own
+	# button again (_second_press).
+	if event.is_action_pressed(&"timing_press") and (press_timing_bar() or call_water_back()):
 		get_viewport().set_input_as_handled()
 		return
 	if not _aiming.is_empty() and _aim_input(event):
@@ -307,12 +311,18 @@ func _input(event: InputEvent) -> void:
 
 ## Fires whatever ability is in action bar slot i. `key` is the action that was
 ## pressed (aimed abilities fire when it's released); "" for a click on the bar.
+
+
 func use_slot(i: int, key: StringName = &"") -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
 	var id := client.action_bar.slots[i]
 	if id == &"":
 		return
-	var hero: Hero = session.local_hero()
-	if hero == null:
+	if ActionBarModel.is_stance_slot(id):
+		var st := ActionBarModel.stance_of(id)
+		enter_stance(st[0], st[1])
 		return
 	if ActionBarModel.is_item_slot(id):
 		use_item(ActionBarModel.item_id_of(id))
@@ -321,7 +331,62 @@ func use_slot(i: int, key: StringName = &"") -> void:
 	if ability == null:
 		client.error("You can't use that right now")
 		return
+	# A bending ability of another stance (or out of any stance) enters that stance
+	# instead of casting; the next press casts (2026-11-28). A press during the
+	# ability's own timing bar still plays the bar.
+	if needs_stance(hero, ability) and not _bar_running_for(hero, ability) and not casts_from_hoop(hero, ability):
+		enter_stance(ability.tree, ability.stance)
+		return
 	use_ability(ability, key)
+
+
+## A stance 1 Water ability pressed while holding the hoop (Water stance 2) is cast:
+## the host turns the hoop back into the rope and casts it 0.25 s later (2026-11-28).
+static func casts_from_hoop(hero: Hero, ability: AbilityDef) -> bool:
+	if ability.tree != "Water" or hero.stance_tree != "Water":
+		return false
+	if ability.stance == 1 and hero.stance == 2:
+		return true
+	# The other way (2026-11-28, user): a stance 2 ability from the rope, when there is
+	# water enough for the hoop; else pressing just tries to enter stance 2 (refused).
+	return ability.stance == 2 and hero.stance == 1 and WaterBending.total(hero) >= WaterBending.STANCE_2_ENTRY
+
+
+## Whether `ability` is cast from a stance the hero isn't in.
+static func needs_stance(hero: Hero, ability: AbilityDef) -> bool:
+	return ability.stance > 0 and WorldSim.BENDING_TREES.has(ability.tree) \
+			and (hero.stance_tree != ability.tree or hero.stance != ability.stance)
+
+
+## Water Whip's second press (its key again, right-click or Space) within its 1.5 s
+## window: the host decides how much of the thrown water comes back by when it came
+## (WaterBending.whip_share). True if the whip's water was out.
+func call_water_back() -> bool:
+	var hero: Hero = session.local_hero()
+	if hero == null or hero.water_out.get("ability", &"") != &"W02" or hero.water_out.get("called", false):
+		return false
+	if session.render_time() - float(hero.water_out.get("at", 0.0)) >= WaterBending.WHIP_WINDOW:
+		return false
+	hero.water_out.called = true # once (until the host's next snapshot settles it)
+	session.send_intent({"type": "water_return"})
+	return true
+
+
+func _bar_running_for(hero: Hero, ability: AbilityDef) -> bool:
+	return not hero.casting.is_empty() and hero.casting.get("kind", "") == "timing" \
+			and hero.casting.get("ability") == ability
+
+
+## Enters (or switches to) a bending stance; its entry cast, if any, goes at the
+## current target and the cursor.
+func enter_stance(tree: String, n: int) -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	if hero.stance_tree == tree and hero.stance == n:
+		return
+	session.send_intent({"type": "stance", "tree": tree, "stance": n, "target": client.target_id,
+			"aim": mouse_point(null)})
 
 
 ## Uses one of the named consumable from the bag.
@@ -341,9 +406,37 @@ var _bar_key: StringName = &""
 
 
 func use_ability(ability: AbilityDef, key: StringName = &"") -> void:
+	# Water Whip's key again while its water is out calls it back (water physics).
+	var me: Hero = session.local_hero() if session != null else null
+	if me != null and me.water_out.get("ability", &"") == ability.id and call_water_back():
+		return
 	var hero: Hero = session.local_hero()
 	if hero != null and _second_press(hero, ability, key):
 		return
+	# Input buffering (2026-11-28): pressed up to BUFFER_SECONDS before it could go, it
+	# waits and goes off the moment it can (a newer press replaces it).
+	if hero != null and not _buffering and not _starts_aiming(ability):
+		var wait := ready_in(hero, ability)
+		if wait > 0.0 and wait <= BUFFER_SECONDS:
+			_buffered = {"ability": ability, "key": key, "until": session.now() + wait + BUFFER_GRACE}
+			return
+	_buffered = {}
+	if ability.channel_held and hero != null:
+		# Fire Stream: flows at once toward the mouse while its key is held (2026-11-28);
+		# a press while it flows (or a click on its slot again) stops it.
+		if not _channel.is_empty() and _channel.ability == ability:
+			_stop_channel()
+			return
+		session.send_intent({"type": "cast", "ability": ability.id, "target": -1, "aim": mouse_point(ability)})
+		_channel = {"ability": ability, "key": key, "sent": session.render_time(), "started": session.render_time()}
+		return
+	if ability.prefers_target and hero != null:
+		# Fire Whip: at the selected enemy when it is in reach, else aimed at the mouse.
+		var sel: Actor = session.get_actor(client.target_id)
+		if sel != null and sel.alive and hero.is_hostile_to(sel) \
+				and hero.move.pos.distance_to(sel.move.pos) <= float(ability.max_range) + sel.move.radius + 0.5:
+			session.send_intent({"type": "cast", "ability": ability.id, "target": sel.id, "aim": sel.move.pos})
+			return
 	if AimPreview.is_aimed(ability) and aims_during_bar(ability):
 		_start_bar_aiming(ability)
 		return
@@ -397,6 +490,8 @@ func talk_to_nearest() -> void:
 		client.error("There's no one to talk to here")
 	elif what.kind == "examine":
 		session.send_intent({"type": "examine", "tile": what.tile})
+	elif what.kind == "fill":
+		session.send_intent({"type": "fill_water"})
 	else:
 		session.send_intent({"type": "talk", "npc": what.npc.id})
 
@@ -417,7 +512,12 @@ static func interaction(session) -> Dictionary:
 			best_spot = p
 	if best_spot != null:
 		return {"kind": "examine", "tile": best_spot}
-	return {"kind": "talk", "npc": npc} if npc != null else {}
+	if npc != null:
+		return {"kind": "talk", "npc": npc}
+	if hero.has_water_pouch() and hero.water < session.rules().water_pouch_capacity and WaterTiles.nearest(WaterTiles.of(session.zone()), hero.move.pos,
+			session.rules().water_fill_reach) != null:
+		return {"kind": "fill"}
+	return {}
 
 
 ## The NPC E would talk to: the one in front of the local hero, else the nearest
@@ -560,14 +660,87 @@ func is_aiming_bar() -> bool:
 	return _aiming.get("during_bar", false)
 
 
+## Input buffering: how early a press can come and still go off by itself.
+const BUFFER_SECONDS := 0.3
+## …and how long past the expected moment it is kept (a late snapshot).
+const BUFFER_GRACE := 0.25
+var _buffered := {}
+var _buffering := false
+
+
+## Seconds until `ability` could go: its cooldown, the global cooldown, or a cast,
+## wind-up or channel still running (a timing bar doesn't count: another key stops
+## it). 0 when it could go now.
+func ready_in(hero: Hero, ability: AbilityDef) -> float:
+	var now: float = session.now()
+	var wait := hero.cooldowns.ability_remaining(ability.cooldown_key(), now)
+	if ability.on_gcd:
+		wait = maxf(wait, hero.cooldowns.gcd_remaining(now))
+	var c: Dictionary = hero.casting
+	if not c.is_empty() and c.get("kind", "") != "timing":
+		wait = maxf(wait, float(c.get("end", now)) - now)
+	return maxf(wait, 0.0)
+
+
+## Aimed abilities without a bar start aiming on the press; only the release casts,
+## so they aren't buffered (melee cones swing at once and are).
+func _starts_aiming(ability: AbilityDef) -> bool:
+	if not AimPreview.is_aimed(ability) or aims_during_bar(ability):
+		return false
+	return not (ability.uses_hitbox() and ability.hitbox.shape == HitboxDef.Shape.CONE)
+
+
+func _fire_buffered() -> void:
+	if _buffered.is_empty() or session == null:
+		return
+	var hero: Hero = session.local_hero()
+	if hero == null or not hero.alive or session.now() > float(_buffered.until):
+		_buffered = {}
+		return
+	if ready_in(hero, _buffered.ability) > 0.0:
+		return
+	var b := _buffered
+	_buffered = {}
+	_buffering = true
+	use_ability(b.ability, b.key)
+	_buffering = false
+
+
 func _process(_delta: float) -> void:
 	_update_holds()
 	_update_stance_button()
+	_follow_channel()
+	_fire_buffered()
 	_go_off_at_bar_end()
 	if _aiming.get("during_bar", false):
 		_follow_bar_aiming()
 	elif not _aiming.is_empty():
 		_update_aim()
+
+
+## While a held channel flows: the mouse goes to the host every CHANNEL_AIM_EVERY s;
+## letting go of its key stops it; it is forgotten once the host's channel is over.
+func _follow_channel() -> void:
+	if _channel.is_empty() or session == null:
+		return
+	var hero: Hero = session.local_hero()
+	var t: float = session.render_time()
+	var key: StringName = _channel.key
+	if key != &"" and InputMap.has_action(key) and not Input.is_action_pressed(key):
+		_stop_channel()
+		return
+	var flowing: bool = hero != null and not hero.casting.is_empty() and hero.casting.get("ability") == _channel.ability
+	if not flowing and t - float(_channel.started) > 0.5:
+		_channel = {} # ended on the host (10 s, out of mana, stunned, moved off)
+		return
+	if t - float(_channel.sent) >= CHANNEL_AIM_EVERY:
+		_channel.sent = t
+		session.send_intent({"type": "channel_aim", "aim": mouse_point(_channel.ability)})
+
+
+func _stop_channel() -> void:
+	_channel = {}
+	session.send_intent({"type": "cancel_cast"})
 
 
 ## Where the aimed ability points now (a tile position, as Vector2): always the
@@ -636,7 +809,7 @@ func mouse_point(ability: AbilityDef) -> Vector2:
 	var height: int = session.grid().height_at(tile) if tile != null \
 			else session.grid().height_at(hero.tile()) if session.grid().in_bounds(hero.tile()) else 0
 	var point := Iso.from_screen(mouse, height)
-	if ability.uses_hitbox():
+	if ability == null or ability.uses_hitbox():
 		return point
 	return Vector2(tile) if tile != null else Vector2(MoveState.tile_of(point))
 
@@ -1014,6 +1187,15 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 	if hero.find_ability(ability.id) == null:
 		client.error("You haven't learned %s" % ability.display_name)
 		return
+	# Water Whip's button again while its water is out calls it back (water physics).
+	if hero.water_out.get("ability", &"") == ability.id and call_water_back():
+		return
+	# A Water move out of its stance (the rope for Water, the hoop for Ice) takes the
+	# stance first, as on the action bar: the next press casts (casts_from_hoop: the
+	# host switches between rope and hoop itself and casts a moment later).
+	if needs_stance(hero, ability) and not casts_from_hoop(hero, ability):
+		enter_stance(ability.tree, ability.stance)
+		return
 	if ability.target in [AbilityDef.TargetType.ALLY, AbilityDef.TargetType.DEAD_ALLY] \
 			and ability.targeting == AbilityDef.TargetingMode.TARGETED:
 		_start_ally_select(ability, e)
@@ -1045,6 +1227,10 @@ func switch_mode() -> bool:
 		return false
 	client.kit_mode = (client.kit_mode + 1) % names.size()
 	client.say("%s mode" % names[client.kit_mode])
+	if WorldSim.STANCE_TREES.has(String(hero.element).capitalize()):
+		# Water's modes are host stances (Water: the rope; Ice: the hoop, which needs
+		# water enough or is refused, "Not enough water").
+		enter_stance(String(hero.element).capitalize(), client.kit_mode + 1)
 	_pressed.clear()
 	_combo = {}
 	return true

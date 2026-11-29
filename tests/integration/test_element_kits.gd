@@ -47,6 +47,19 @@ func _element(id: StringName) -> void:
 	for a in ElementKits.all_ability_ids(id):
 		hero.mastered[a] = ContentDB.abilities[a]
 	client.kit_mode = 0
+	if id == &"water":
+		_water()
+
+
+## Water: in the rope (stance 1, full) with a full Water Pouch (merge with the
+## water physics, 2026-11-29: Water mode is stance 1, Ice mode the hoop, stance 2).
+func _water() -> void:
+	if not hero.has_water_pouch():
+		hero.bag.add(ContentDB.items[Hero.WATER_POUCH])
+	hero.water = 200
+	hero.stance_tree = "Water"
+	hero.stance = 1
+	hero.stance_water = WaterBending.full(1)
 
 
 func _cooling(id: StringName) -> bool:
@@ -74,6 +87,7 @@ func test_fire_y_tap_is_fire_dart_and_hold_is_fire_whip() -> void:
 	assert_false(_cooling(&"F06"))
 	await wait_seconds(0.3)
 	await _hold(Y, 1.1)
+	await wait_seconds(0.8) # it cracks 0.75 s after the cast (fire physics); paid then
 	assert_true(_cooling(&"F06"), "held 1 s: Fire Whip")
 
 
@@ -109,8 +123,10 @@ func test_water_switches_to_ice_with_rt() -> void:
 	assert_eq(input.mode_name(), "Water")
 	assert_true(input.switch_mode())
 	assert_eq(input.mode_name(), "Ice")
+	await wait_physics_frames(3)
+	assert_eq(hero.stance, 2, "Ice is the hoop")
 	await _tap(B)
-	assert_true(_cooling(&"W25"), "Ice B: Frost Ring")
+	assert_true(_cooling(&"W26"), "Ice B: Frost Ring")
 	await wait_seconds(0.3)
 	await _tap(Y)
 	assert_true(_cooling(&"W04"), "Ice Y: Frost Shard")
@@ -125,6 +141,7 @@ func test_healing_touch_takes_two_presses_and_the_hero_stands_still() -> void:
 	assert_false(_cooling(&"W01"), "nothing cast yet")
 	await _tap(B)
 	assert_true(client.ally_select.is_empty())
+	await wait_seconds(1.3) # the water winds round and heals 1.2 s after the cast (water physics)
 	assert_true(_cooling(&"W01"), "second press: healed")
 
 
@@ -285,9 +302,9 @@ func test_a_held_stream_ends_when_the_button_is_let_go() -> void:
 func test_suffocate_turns_square_into_the_drain() -> void:
 	_element(&"air")
 	client.kit_mode = 1
-	assert_eq(input.kit_entry(X).tap.id, &"A22", "Wind Fists")
+	assert_eq(input.kit_entry(X).tap.id, &"A24", "Wind Fists")
 	hero.buffs.apply(ContentDB.buffs[&"suffocating"], session.now())
-	assert_eq(input.kit_entry(X).held.id, &"A24", "during Suffocate: the drain while held")
+	assert_eq(input.kit_entry(X).held.id, &"A26", "during Suffocate: the drain while held")
 
 
 func test_square_talks_to_someone_close_out_of_combat_with_a_controller() -> void:
@@ -308,9 +325,9 @@ func test_square_talks_to_someone_close_out_of_combat_with_a_controller() -> voi
 func test_testers_saved_before_get_the_new_abilities() -> void:
 	var store := CharacterStore.new("user://test_kit_testers")
 	var old := TestCharacters.make(&"earth", ContentDB)
-	old.mastered = (old.mastered as Array).filter(func(id): return id != "E22")
+	old.mastered = (old.mastered as Array).filter(func(id): return id != "E26")
 	store.save(old)
 	TestCharacters.ensure(store, ContentDB)
-	assert_true((store.load_character(TestCharacters.name_for(&"earth")).mastered as Array).has("E22"), "topped up")
+	assert_true((store.load_character(TestCharacters.name_for(&"earth")).mastered as Array).has("E26"), "topped up")
 	for e in TestCharacters.ELEMENTS:
 		store.delete(TestCharacters.name_for(e))

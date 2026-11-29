@@ -145,6 +145,11 @@ func load_dict(d: Dictionary) -> void:
 const ITEM_PREFIX := "item:"
 
 
+## Whether `entry` sits in any slot.
+func has_anywhere(entry: StringName) -> bool:
+	return slots.has(entry)
+
+
 static func is_item_slot(entry: StringName) -> bool:
 	return String(entry).begins_with(ITEM_PREFIX)
 
@@ -155,3 +160,24 @@ static func item_id_of(entry: StringName) -> StringName:
 
 static func item_entry(item_id: StringName) -> StringName:
 	return StringName(ITEM_PREFIX + String(item_id))
+
+
+# --- Stances -----------------------------------------------------------------------
+## From 2026-11-23 to 2026-11-28 a slot could hold a stance ("stance:<Tree>:<n>").
+## Since then every learned ability sits on the bar and pressing one of another stance
+## enters that stance (PlayerInput.use_slot); old stance entries are dropped on load.
+const STANCE_PREFIX := "stance:"
+
+
+static func stance_entry(tree: String, n: int) -> StringName:
+	return StringName("%s%s:%d" % [STANCE_PREFIX, tree, n])
+
+
+static func is_stance_slot(entry: StringName) -> bool:
+	return String(entry).begins_with(STANCE_PREFIX)
+
+
+## [tree, n] of a stance slot.
+static func stance_of(entry: StringName) -> Array:
+	var parts := String(entry).trim_prefix(STANCE_PREFIX).split(":")
+	return [parts[0], int(parts[1])] if parts.size() == 2 else ["", 0]

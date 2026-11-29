@@ -18,6 +18,16 @@ extends RefCounted
 ## - TILES: the tile under the aim (terrain, ground zones), as before.
 
 
+## How far a shape reaches: its hitbox's reach, or for a line that grows with Mastery
+## (Fire Stream, AbilityDef.reach_by_mastery) the flame's reach at the caster's Mastery.
+static func reach_of(ctx: CombatContext, caster: Actor, ability: AbilityDef) -> float:
+	var r := ability.reach_by_mastery
+	if r == Vector2.ZERO or not (caster is Hero):
+		return ability.hitbox.reach
+	var g := FireLookDef.growth(Mastery.total(caster, ability.tree, ctx.now))
+	return r.x + (r.y - r.x) * g
+
+
 ## Why the cast can't go off (Result), checked before paying.
 static func validate(ctx: CombatContext, caster: Actor, ability: AbilityDef, target: Actor, aim: Variant) -> AbilityResolver.Result:
 	var hb := ability.hitbox
@@ -75,6 +85,10 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 	var point: Vector2 = aim_point(caster, target, aim) if aim_point(caster, target, aim) != null \
 			else origin + caster.facing_vector()
 	var dir := (point - origin).normalized() if point.distance_to(origin) > 0.001 else caster.facing_vector()
+	if not ctx.cast_from.is_empty(): # thrown off something else (a Water Shield)
+		origin = ctx.cast_from.origin
+		dir = ctx.cast_from.dir
+		point = origin + dir * hb.reach
 	ctx.continuous = true
 	ctx.cast_point = point
 	ctx.cast_vec = dir
@@ -133,12 +147,16 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 			hit_circle(ctx, caster, ability, origin, hb.radius, events, ability.target == AbilityDef.TargetType.ALLY)
 		HitboxDef.Shape.PROJECTILE:
 			AbilityResolver.apply_caster_effects(ctx, caster, ability, events)
-			var reach := Hitbox.clear_distance(ctx.grid, origin, dir, hb.reach, ctx.rules.los_height_tolerance)
+			var far := hb.reach
+			if ability.stops_at_aim:
+				# Fireball: it bursts at the aimed point if nothing is hit before it
+				far = clampf(origin.distance_to(point), 0.5, hb.reach)
+			var reach := Hitbox.clear_distance(ctx.grid, origin, dir, far, ctx.rules.los_height_tolerance)
 			var p := Projectile.new()
 			p.caster_id = caster.id
 			p.ability = ability
 			p.continuous = true
-			p.origin = caster.tile()
+			p.origin = MoveState.tile_of(origin)
 			p.from = origin
 			p.dirv = dir
 			p.max_dist = reach
@@ -205,8 +223,9 @@ static func _chain(ctx: CombatContext, caster: Actor, ability: AbilityDef, first
 static func hit_shape(ctx: CombatContext, caster: Actor, ability: AbilityDef, origin: Vector2, dir: Vector2,
 		point: Vector2, events: Array[Dictionary]) -> void:
 	var hb := ability.hitbox
-	var reach := Hitbox.clear_distance(ctx.grid, origin, dir, hb.reach, ctx.rules.los_height_tolerance) \
-			if hb.shape == HitboxDef.Shape.RECT else hb.reach
+	var full := reach_of(ctx, caster, ability)
+	var reach := Hitbox.clear_distance(ctx.grid, origin, dir, full, ctx.rules.los_height_tolerance) \
+			if hb.shape == HitboxDef.Shape.RECT else full
 	var victims: Array[Actor] = []
 	for a in _candidates(ctx, caster, ability):
 		var c := a.move.pos
@@ -214,10 +233,22 @@ static func hit_shape(ctx: CombatContext, caster: Actor, ability: AbilityDef, or
 				else Hitbox.in_rect(origin, dir, reach, hb.width, c, a.move.radius)
 		if inside and (a == caster or Hitbox.has_los(ctx.grid, origin, c, ctx.rules.los_height_tolerance)):
 			victims.append(a)
+	var nearest: Actor = null
+	for v in victims:
+		if nearest == null or v.move.pos.distance_to(origin) < nearest.move.pos.distance_to(origin):
+			nearest = v
 	if hb.shape == HitboxDef.Shape.RECT and not hb.pierce and victims.size() > 1:
-		victims.sort_custom(func(x, y): return x.move.pos.distance_to(origin) < y.move.pos.distance_to(origin))
-		victims = [victims[0]]
+		victims = [nearest]
+	var locked := ctx.locked_target
+	if locked != null and locked.alive and _candidates(ctx, caster, ability).has(locked) \
+			and origin.distance_to(locked.move.pos) <= full + locked.move.radius:
+		# Locked on the selected enemy (Fire Whip): it is hit, and is the first one.
+		if not victims.has(locked):
+			victims.append(locked)
+		nearest = locked
+	ctx.first_victim = nearest
 	_apply_all(ctx, caster, ability, victims, events, MoveState.tile_of(point))
+	ctx.first_victim = null
 	AbilityResolver.apply_area_effects(ctx, caster, ability,
 			Hitbox.tiles_in(ctx.grid, shape_outline(ctx, caster, ability, point)), events)
 

@@ -37,6 +37,7 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 	var ability := _ability()
 	var item := _item()
+	var entry := hud.client.action_bar.slots[index]
 	if item != null:
 		tooltip_text = "%s\n%s" % [item.display_name, item.description]
 	else:
@@ -68,7 +69,7 @@ func _ability() -> AbilityDef:
 	if not kit.is_empty():
 		return _kit_ability(kit)
 	var id := hud.client.action_bar.slots[index]
-	if id == &"":
+	if id == &"" or ActionBarModel.is_stance_slot(id):
 		return null
 	if ActionBarModel.is_item_slot(id):
 		var item := _item()
@@ -78,8 +79,27 @@ func _ability() -> AbilityDef:
 	return known if known != null else ContentDB.abilities.get(id)
 
 
+## Element colours for stance slots and the stance panel.
+const STANCE_COLORS := {"Fire": Color(0.85, 0.35, 0.15), "Water": Color(0.25, 0.5, 0.95),
+	"Earth": Color(0.6, 0.45, 0.25), "Air": Color(0.7, 0.82, 0.88)}
+
+
+## A stance slot: the element's colour, its initial and the stance number; brighter
+## while that stance is held.
+func _draw_stance(rect: Rect2, entry: StringName, hero: Hero) -> void:
+	var st := ActionBarModel.stance_of(entry)
+	var c: Color = STANCE_COLORS.get(st[0], Color.GRAY)
+	var held: bool = hero != null and hero.stance_tree == st[0] and hero.stance == st[1]
+	draw_rect(rect, c.darkened(0.25 if held else 0.65))
+	draw_rect(rect, c.lightened(0.4) if held else c, false, 3.0 if held else 1.0)
+	_text(String(st[0]).left(1), Vector2(6, 22), 18, c.lightened(0.5))
+	_text(str(st[1]), Vector2(size.x * 0.5 - 4, size.y - 9), 22, Color.WHITE)
+	_text(InputActions.hint(InputActions.slot_action(index)), Vector2(size.x - 14, 13), 11, Color(0.85, 0.85, 0.9))
+
+
 func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
+	var entry := hud.client.action_bar.slots[index]
 	var ability := _ability()
 	var hero: Hero = hud.session.local_hero()
 	var now: float = hud.session.now()
@@ -95,11 +115,20 @@ func _draw() -> void:
 	draw_rect(rect, TINTS[usable] if ability != null else Color(0.1, 0.1, 0.12, 0.8))
 	draw_rect(rect, Color(0.5, 0.5, 0.55), false, 1.0)
 	if ability != null:
-		var name := ability.display_name if ability.display_name != "" else String(ability.id)
+		# Its icon (a potion's item icon) at a whole screen scale, centred; the
+		# ability's name only where there is no icon (Sword, Bow, Hammer arts).
+		var icon := Icons.of_item(item) if item != null else Icons.of_ability(ability)
+		if icon != null:
+			Icons.draw_fitted(self, icon, rect.grow(-2.0),
+					Color(1, 1, 1) if usable in [Targeting.Usability.READY, Targeting.Usability.COOLDOWN]
+					else TINTS[usable].lightened(0.55))
+		else:
+			var name := ability.display_name if ability.display_name != "" else String(ability.id)
+			if item != null:
+				name = item.display_name.trim_prefix("Minor ")
+			_text(name.left(8), Vector2(4, size.y - 8), 11, Color.WHITE)
 		if item != null:
-			name = item.display_name.trim_prefix("Minor ")
-			_text(str(held), Vector2(size.x - 14, size.y - 20), 12, Color(1, 1, 0.7))
-		_text(name.left(10), Vector2(4, size.y - 8), 11, Color.WHITE)
+			_text(str(held), Vector2(size.x - 14, size.y - 6), 12, Color(1, 1, 0.7))
 		if hero != null:
 			var cd := hero.cooldowns.ability_remaining(ability.cooldown_key(), now)
 			var frac := hero.cooldowns.ability_fraction(ability.cooldown_key(), now)
@@ -143,6 +172,13 @@ func _draw_sweep(rect: Rect2, fraction: float) -> void:
 func _text(t: String, pos: Vector2, font_size: int, color: Color) -> void:
 	draw_string_outline(_font, pos, t, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, Color.BLACK)
 	draw_string(_font, pos, t, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+
+
+func _make_custom_tooltip(for_text: String) -> Object:
+	var ability := _ability()
+	var item := _item()
+	var icon := Icons.of_item(item) if item != null else Icons.of_ability(ability)
+	return Icons.tooltip(self, icon, for_text)
 
 
 static func _tooltip(a: AbilityDef) -> String:

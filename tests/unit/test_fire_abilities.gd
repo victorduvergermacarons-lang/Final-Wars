@@ -1,0 +1,280 @@
+extends GutTest
+## Fire physics, phase 3: the gameplay of the Fire abilities built with the look
+## (Fire Stream, Overheat, Jet Propulsion, Phoenix Kick, Flame Wheel, Inferno, Breath of
+## Fire, Combustion Blast) and the changed ones (Fire Whip's constant hit time, Fireball
+## at the aimed point, no draft bars).
+
+const ContentDBScript := preload("res://autoload/content_db.gd")
+
+var db
+var world: WorldSim
+var hero: Hero
+var foe: Enemy
+
+
+func before_all() -> void:
+	db = ContentDBScript.new()
+
+
+func after_all() -> void:
+	db.free()
+
+
+func before_each() -> void:
+	var rules: CombatRules = db.rules.duplicate()
+	rules.out_of_combat_hp_regen_percent = 0.0
+	rules.out_of_combat_mana_regen_percent = 0.0
+	rules.in_combat_mana_regen_percent = 0.0
+	rules.party_scaling = false
+	var zone := ZoneDef.new()
+	zone.id = &"arena"
+	var heights: PackedStringArray = []
+	var walk: PackedStringArray = []
+	for y in 20:
+		heights.append("0".repeat(20))
+		walk.append(".".repeat(20))
+	zone.height_rows = heights
+	zone.walk_rows = walk
+	zone.graveyards = [Vector2i(0, 0)]
+	zone.hero_spawns = [Vector2i(5, 5)]
+	world = WorldSim.new(zone, rules, 3)
+	var def := EnemyDef.new()
+	def.id = &"dummy"
+	def.stats = StatBlock.make({Stat.Id.HP: 5000})
+	def.aggro_radius = 0
+	def.immobile = true
+	foe = world.add_enemy(def, Vector2i(8, 5))
+	var hd := HeroDef.new()
+	hd.base_stats = StatBlock.make({Stat.Id.HP: 500, Stat.Id.MANA: 900, Stat.Id.MAG_ATK: 10, Stat.Id.JUMP: 2})
+	hero = world.add_hero(hd)
+	for id in ["F06", "F07", "F10", "F11", "F12", "F14", "F15", "F16", "F18", "F23"]:
+		TreeRules.master(hero, _a(id))
+	hero.growth.set_stat(Stat.Id.FIRE_MASTERY, 0) # learning them gave Fire Mastery: start at none
+	hero.refresh_stats()
+	world.step()
+
+
+func _a(id: String) -> AbilityDef:
+	return db.abilities[StringName(id)]
+
+
+func _lost(actor: Actor) -> float:
+	return actor.current_stats(world.now).hp - actor.hp
+
+
+func _cast(id: String, target: Actor = null, aim: Variant = null) -> AbilityResolver.Result:
+	hero.mana = 900.0
+	return world.cast(hero, _a(id), target, aim)
+
+
+func test_no_draft_bars_on_kick_dart_whip_fireball_combo() -> void:
+	for id in ["F02", "F03", "F06", "F07", "F09"]:
+		assert_null(_a(id).timing_bar, id)
+
+
+func test_fire_whip_cracks_0_75_s_after_the_cast_near_or_far() -> void:
+	for spot in [Vector2i(6, 5), Vector2i(9, 5)]:
+		foe.move.place(spot)
+		foe.hp = foe.current_stats(world.now).hp
+		hero.cooldowns = Cooldowns.new()
+		assert_eq(_cast("F06", null, Vector2(spot)), AbilityResolver.Result.OK)
+		world.advance(0.7)
+		assert_eq(_lost(foe), 0.0, "not yet at %s" % spot)
+		world.advance(0.1)
+		assert_gt(_lost(foe), 0.0, "cracked at %s" % spot)
+
+
+func test_fire_stream_reaches_further_with_fire_mastery() -> void:
+	foe.move.place(Vector2i(9, 5)) # 4 tiles away
+	_cast("F12", null, Vector2(9, 5))
+	world.advance(2.1)
+	assert_eq(_lost(foe), 0.0, "about 2.25 tiles at no Mastery")
+	hero.growth.set_stat(Stat.Id.FIRE_MASTERY, 1000)
+	hero.refresh_stats()
+	hero.cooldowns = Cooldowns.new()
+	_cast("F12", null, Vector2(9, 5))
+	world.advance(2.1)
+	assert_gt(_lost(foe), 0.0, "about 5.2 tiles at 1000")
+
+
+func test_overheat_grows_each_second_then_bursts_around_the_target() -> void:
+	var near := world.add_enemy(foe.def, Vector2i(9, 6))
+	assert_eq(_cast("F23", foe), AbilityResolver.Result.OK)
+	world.advance(1.05)
+	var first := _lost(foe)
+	world.advance(1.0)
+	var second := _lost(foe) - first
+	assert_gt(second, first, "the second tick burns more than the first")
+	assert_eq(_lost(near), 0.0, "the burst waits for the end")
+	world.advance(6.5)
+	assert_gt(_lost(near), 0.0, "the end bursts on the tiles around it")
+
+
+func test_jet_propulsion_flies_then_lands_on_walkable_ground() -> void:
+	assert_eq(_cast("F11"), AbilityResolver.Result.OK)
+	assert_true(hero.buffs.is_flying(world.now))
+	world.advance(3.2)
+	assert_false(hero.buffs.is_flying(world.now))
+	assert_true(world.grid.is_walkable(hero.tile()))
+
+
+func test_phoenix_kick_lands_a_tile_short_and_hits_around_when_it_lands() -> void:
+	foe.move.place(Vector2i(10, 5))
+	assert_eq(_cast("F15", foe), AbilityResolver.Result.OK)
+	# The landing waits as a pending hit: a snapshot must carry it (it has no tiles: it crashed, 2026-11-28).
+	assert_eq(world.pending_hits().size(), 1, "the landing hit is pending")
+	var snap := Snapshot.capture(world, hero.id)
+	assert_not_null(snap)
+	assert_eq(_lost(foe), 0.0, "nothing until it comes down")
+	world.advance(0.6)
+	assert_almost_eq(hero.move.pos.distance_to(foe.move.pos), 1.0, 0.2, "a tile short of it")
+	assert_gt(_lost(foe), 0.0, "the crash")
+
+
+func test_flame_wheel_hits_everyone_around() -> void:
+	foe.move.place(Vector2i(6, 5))
+	var other := world.add_enemy(foe.def, Vector2i(4, 5))
+	assert_eq(_cast("F10"), AbilityResolver.Result.OK)
+	world.advance(0.1)
+	assert_gt(_lost(foe), 0.0)
+	assert_gt(_lost(other), 0.0)
+
+
+func test_inferno_burns_the_tiles_of_its_block_circle() -> void:
+	var tiles := CastResolver.block_circle_tiles(world.grid, Vector2(10, 10), 2.5)
+	assert_eq(tiles.size(), 25, "centred on a tile: 25 tiles hold a block of the 2.5-tile circle")
+	assert_true(Vector2i(12, 10) in tiles and not (Vector2i(13, 10) in tiles))
+	foe.move.place(Vector2i(8, 6))
+	assert_eq(_cast("F16", null, Vector2(8, 8)), AbilityResolver.Result.OK)
+	world.advance(0.5)
+	assert_eq(_lost(foe), 0.0, "warned 0.75 s first")
+	world.advance(2.0)
+	assert_gt(_lost(foe), 0.0, "then it burns")
+
+
+func test_breath_of_fire_reaches_5_tiles_and_lowers_magic_defense() -> void:
+	foe.move.place(Vector2i(10, 5)) # 5 tiles
+	assert_eq(_cast("F14", null, Vector2(10, 5)), AbilityResolver.Result.OK)
+	world.advance(0.1)
+	assert_gt(_lost(foe), 0.0)
+	assert_true(foe.buffs.has(&"breath_scorched", world.now))
+
+
+func test_fireball_bursts_at_the_aimed_point() -> void:
+	foe.move.place(Vector2i(9, 7)) # off the line, but beside the aimed point
+	assert_eq(_cast("F07", null, Vector2(9, 6)), AbilityResolver.Result.OK)
+	world.advance(1.0)
+	assert_gt(_lost(foe), 0.0, "it burst where it was aimed, catching the dummy beside it")
+
+
+func test_combustion_blast_explodes_after_1_s() -> void:
+	pending("Combustion Blast is the Fire ultimate (an explosion around you) until the user decides between the two (merge, 2026-11-29)")
+	return
+	foe.move.place(Vector2i(14, 5))
+	assert_eq(_cast("F18", null, Vector2(14, 5)), AbilityResolver.Result.OK)
+	world.advance(0.9)
+	assert_eq(_lost(foe), 0.0)
+	world.advance(0.2)
+	assert_gt(_lost(foe), 0.0)
+
+
+func test_cast_events_carry_the_fire_look() -> void:
+	_cast("F10")
+	var ev: Array = world._events.filter(func(e): return e.get("type", "") == "cast" and e.get("fire", false))
+	assert_eq(ev.size(), 1)
+	if ev.size() == 1:
+		assert_true(ev[0].has("from") and ev[0].has("to") and ev[0].has("mastery") and ev[0].has("at"))
+
+
+func test_fire_whip_hits_the_selected_enemy_wherever_the_mouse_is() -> void:
+	# Selected foe at (8, 5), the mouse far off to the side: the whip goes at the foe,
+	# follows it as it moves before the crack, hits it and pulls it (2026-11-28).
+	foe.move.place(Vector2i(8, 5))
+	assert_eq(_cast("F06", foe, Vector2(5, 12)), AbilityResolver.Result.OK)
+	world.advance(0.3)
+	foe.move.place(Vector2(8, 6)) # it steps aside before the crack
+	world.advance(0.6)
+	assert_gt(_lost(foe), 0.0, "hit")
+	assert_lt(foe.move.pos.distance_to(hero.move.pos), Vector2(8, 6).distance_to(hero.move.pos) - 0.5, "pulled toward the caster")
+
+
+func test_fire_whip_without_a_target_follows_the_mouse() -> void:
+	foe.move.place(Vector2i(8, 5))
+	assert_eq(_cast("F06", null, Vector2(5, 12)), AbilityResolver.Result.OK)
+	world.advance(1.0)
+	assert_eq(_lost(foe), 0.0, "aimed away from it: missed")
+
+
+func test_fire_stream_flows_up_to_4_s_draining_15_mana_a_second() -> void:
+	# 4 s since the merge with the element kits (user, 2026-11-29; was 10 s).
+	foe.move.place(Vector2i(7, 5))
+	hero.mana = 900.0
+	assert_eq(world.cast(hero, _a("F12"), null, Vector2(7, 5)), AbilityResolver.Result.OK)
+	world.advance(3.5)
+	assert_almost_eq(hero.mana, 900.0 - 52.5, 4.0, "15 a second")
+	assert_false(hero.casting.is_empty(), "still flowing at 3.5 s")
+	world.advance(1.0)
+	assert_true(hero.casting.is_empty(), "over at 4 s")
+
+
+func test_fire_stream_follows_the_aim_and_stops_when_let_go() -> void:
+	var other := world.add_enemy(foe.def, Vector2i(5, 7))
+	foe.move.place(Vector2i(7, 5))
+	hero.mana = 900.0
+	assert_eq(world.cast(hero, _a("F12"), null, Vector2(7, 5)), AbilityResolver.Result.OK)
+	world.advance(1.0)
+	assert_gt(_lost(foe), 0.0, "burning the first")
+	assert_eq(_lost(other), 0.0)
+	world.submit(hero.id, {"type": "channel_aim", "aim": Vector2(5, 7)})
+	world.advance(1.0)
+	assert_gt(_lost(other), 0.0, "turned onto the other")
+	world.submit(hero.id, {"type": "cancel_cast"})
+	world.step()
+	assert_true(hero.casting.is_empty(), "let go: it stops")
+
+
+func test_fire_stream_stops_when_mana_runs_out() -> void:
+	foe.move.place(Vector2i(7, 5))
+	assert_eq(world.cast(hero, _a("F12"), null, Vector2(7, 5)), AbilityResolver.Result.OK)
+	hero.mana = 10.0
+	world.advance(1.5)
+	assert_true(hero.casting.is_empty(), "out of mana")
+
+
+func test_flame_dash_burns_from_under_its_feet_along_the_whole_dash_for_6_s() -> void:
+	foe.move.place(Vector2i(15, 15))
+	TreeRules.master(hero, _a("F05"))
+	var start := hero.tile()
+	assert_eq(_cast("F05", null, Vector2(start) + Vector2(3, 0)), AbilityResolver.Result.OK)
+	world.advance(0.6)
+	var tiles := {}
+	var until := 0.0
+	for z in world.ground_zones():
+		if z.get("ability", &"") == &"F05":
+			for t in z.tiles:
+				tiles[t] = true
+			until = maxf(until, float(z.until))
+	assert_true(tiles.has(start), "under its feet where it started")
+	for k in range(1, 3):
+		assert_true(tiles.has(start + Vector2i(k, 0)), "along the dash: %d" % k)
+	assert_almost_eq(until - world.now, 6.0 - 0.6, 0.3, "burns 6 s")
+
+
+func test_phoenix_kick_sets_its_path_and_landing_burning_for_4_s() -> void:
+	foe.move.place(Vector2i(10, 5))
+	var start := hero.tile()
+	assert_eq(_cast("F15", foe), AbilityResolver.Result.OK)
+	world.advance(0.6)
+	var tiles := {}
+	var until := 0.0
+	for z in world.ground_zones():
+		if z.get("ability", &"") == &"F15":
+			for t in z.tiles:
+				tiles[t] = true
+			until = maxf(until, float(z.until))
+	assert_true(tiles.has(start + Vector2i(1, 0)), "along the leap")
+	assert_true(tiles.has(hero.tile()), "where it landed")
+	assert_almost_eq(until - world.now, 4.0 - 0.1, 0.3, "burns 4 s")
+	var after_land := _lost(foe)
+	world.advance(2.0)
+	assert_gt(_lost(foe), after_land, "the fire hurts the foe beside the landing")
