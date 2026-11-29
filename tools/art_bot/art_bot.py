@@ -110,6 +110,7 @@ def load_queue(path: Path) -> list[dict]:
                 # init_image_strength...) and a drafts-branch picture to start from (init_file)
                 "extra": prompt.get("extra", {}),
                 "init_file": prompt.get("init_file", ""),
+                "color_file": prompt.get("color_file", ""),  # a drafts-branch picture whose colours to use
             })
     return entries
 
@@ -312,6 +313,8 @@ def generate(entry: dict, secret: str, approved: dict[str, Path]) -> tuple[list[
         body.update(entry.get("extra") or {})
         if entry.get("init_file"):
             body["init_image"] = image_obj((DRAFTS / entry["init_file"]).read_bytes())
+        if entry.get("color_file"):
+            body["color_image"] = image_obj((DRAFTS / entry["color_file"]).read_bytes())
         try:
             result = post(GENERATE_ENDPOINT, body, secret)
         except ApiError as err:

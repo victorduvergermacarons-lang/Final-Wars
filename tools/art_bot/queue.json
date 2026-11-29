@@ -4594,6 +4594,93 @@
      }
     }
    ]
+  },
+  {
+   "id": "ZR-03",
+   "asset": "Vael facing, round 3",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "A windmane, a stocky wild steppe horse, seen in three-quarter view from the front-left and slightly above: its head and chest point toward the bottom-right corner of the canvas, its body runs diagonally back toward the top-left. Bay brown coat, long flowing pale mane and tail with faint blue sparks. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "side view, profile, facing right, dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     },
+     "color_file": "art/VA-03/VA-03-1_2026-11-29_1.png"
+    },
+    {
+     "subject": "A thunder yak, a huge bulky yak, seen in three-quarter view from the front-left and slightly above: its head and horns point toward the bottom-right corner, its body runs diagonally back toward the top-left. Long shaggy dark brown wool hanging to the ground, high shoulder hump, pale curved horns. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "side view, profile, facing right, dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     },
+     "color_file": "art/VA-03/VA-03-2_2026-11-29_1.png"
+    },
+    {
+     "subject": "A drifthorn antelope seen in three-quarter view from the front-left and slightly above: its head points toward the bottom-right corner, its body runs diagonally back toward the top-left. Small stocky sandy-tan antelope, two short straight upright amber horns, big swollen drooping nose, thick pale winter coat. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "side view, profile, facing right, dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     },
+     "color_file": "art/VA-03/VA-03-3_2026-11-29_1.png"
+    },
+    {
+     "subject": "A wooden hitching post seen from above at a 2:1 isometric angle: two upright posts and a crossbar wrapped in grey felt, the crossbar running diagonally from the top-left to the bottom-right, small shadow on the ground. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "side view, profile, facing right, dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "view": "high top-down"
+     },
+     "color_file": "art/VA-02/VA-02-5_2026-11-29_1.png"
+    },
+    {
+     "subject": "A bronze wind chime hanging from a wooden pole, seen from above at a 2:1 isometric angle, the pole's short arm pointing diagonally toward the bottom-right, a few bronze tubes hanging, small shadow on the ground. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "side view, profile, facing right, dark outline, black outline, text, ground tile",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "view": "high top-down"
+     },
+     "color_file": "art/VA-02/VA-02-5_2026-11-29_1.png"
+    }
+   ]
   }
  ]
 }
