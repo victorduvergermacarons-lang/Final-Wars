@@ -5791,14 +5791,31 @@
       48
      ],
      "negative": "dark outline, black outline, text, ground tile, shadow, background, side view",
-     "rotate": false,
-     "animations": [],
+     "rotate": true,
+     "animations": [
+      "idle, breathing slowly, tail swaying",
+      "running fast",
+      "pouncing forward and swiping with a front paw",
+      "collapsing to the ground and dying"
+     ],
      "extra": {
       "direction": "south-east",
       "view": "low top-down",
       "seed": 42
      },
-     "color_file": "approved/EN-05-1.png"
+     "color_file": "approved/EN-05-1.png",
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, breathing slowly, tail swaying",
+      "running fast",
+      "pouncing forward and swiping with a front paw",
+      "collapsing to the ground and dying"
+     ],
+     "directions": [
+      "north-east"
+     ],
+     "frames": 8
     },
     {
      "subject": "A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
@@ -5808,13 +5825,26 @@
       32
      ],
      "negative": "dark outline, black outline, text, ground tile, shadow, background, side view",
-     "rotate": false,
-     "animations": [],
+     "rotate": true,
+     "animations": [
+      "idle, throat pulsing and its spots glowing",
+      "hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands"
+     ],
      "extra": {
       "direction": "south-east",
       "view": "low top-down"
      },
-     "color_file": "approved/TR-02-3.png"
+     "color_file": "approved/TR-02-3.png",
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, throat pulsing and its spots glowing",
+      "hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands"
+     ],
+     "directions": [
+      "north-east"
+     ],
+     "frames": 8
     },
     {
      "subject": "A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
