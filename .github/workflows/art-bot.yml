@@ -15,6 +15,9 @@ on:
         description: "Only list what would be made"
         type: boolean
         default: false
+      only:
+        description: "Only these keys (comma-separated prefixes, e.g. AN-02,EN-05-1)"
+        default: ""
       balance_only:
         description: "Only check the PixelLab balance"
         type: boolean
@@ -60,6 +63,7 @@ jobs:
           args="--drafts drafts --count ${{ github.event.inputs.count || '5' }}"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
           if [ "${{ github.event.inputs.balance_only }}" = "true" ]; then args="$args --balance"; fi
+          if [ -n "${{ github.event.inputs.only }}" ]; then args="$args --only ${{ github.event.inputs.only }}"; fi
           python3 tools/art_bot/art_bot.py $args
 
       - name: Save the drafts

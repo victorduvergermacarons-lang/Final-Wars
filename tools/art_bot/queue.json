@@ -975,12 +975,21 @@
       48,
       48
      ],
-     "animations": [
-      "idle",
-      "run",
-      "pounce",
-      "death"
-     ]
+     "animations": [],
+     "rotate": true,
+     "facing": "west",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, breathing slowly, tail swaying",
+      "running fast",
+      "pouncing forward and swiping with a front paw",
+      "collapsing to the ground and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     }
    ]
   },
@@ -1082,12 +1091,21 @@
       48,
       48
      ],
-     "animations": [
-      "idle",
-      "walk",
-      "slam",
-      "death"
-     ]
+     "animations": [],
+     "rotate": true,
+     "facing": "south",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, standing still, runes glowing softly",
+      "walking forward with heavy steps",
+      "raising both fists and slamming them onto the ground",
+      "crumbling apart into a pile of rubble"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     }
    ]
   },
@@ -3487,8 +3505,11 @@
      ],
      "base": "ZONE-REF",
      "base_file": "reference/zones/stag48.png",
-     "rotate": false,
-     "animations": []
+     "rotate": true,
+     "animations": [],
+     "facing": "east",
+     "view": "low top-down",
+     "every_direction": []
     },
     {
      "subject": "Turn this stag into a thunder yak: a huge bulky yak filling most of the canvas, long shaggy dark brown wool hanging to the ground, high shoulder hump, pale curved horns, no antlers. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.",
@@ -3653,8 +3674,19 @@
       32
      ],
      "negative": "dark outline, black outline, text",
-     "rotate": false,
-     "animations": []
+     "rotate": true,
+     "animations": [],
+     "facing": "south-west",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, throat pulsing and its spots glowing",
+      "hopping forward"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     }
    ]
   },
@@ -3941,8 +3973,11 @@
      ],
      "base": "ZONE-REF",
      "base_file": "reference/zones/stag48.png",
-     "rotate": false,
-     "animations": []
+     "rotate": true,
+     "animations": [],
+     "facing": "east",
+     "view": "low top-down",
+     "every_direction": []
     },
     {
      "subject": "A granite tortoise: a very old tortoise whose shell is made of grey granite slabs with moss and a few small crystals, thick stone-grey legs. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark outline, transparent background.",
@@ -3952,8 +3987,22 @@
       48
      ],
      "negative": "dark outline, black outline, text",
-     "rotate": false,
-     "animations": []
+     "rotate": true,
+     "animations": [
+      "idle, breathing slowly",
+      "walking slowly forward"
+     ],
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, breathing slowly",
+      "walking slowly forward"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     },
     {
      "subject": "A burrowing wyrm: a long armoured earth worm-serpent with ochre plated segments and a round digging mouth, half its body coming up out of a hole in rocky ground. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark outline, transparent background.",
@@ -4119,8 +4168,19 @@
      ],
      "base": "ZONE-REF",
      "base_file": "art/TR-02/TR-02-2_2026-11-29.png",
-     "rotate": false,
-     "animations": []
+     "rotate": true,
+     "animations": [],
+     "facing": "south-west",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, breathing slowly, head bobbing gently",
+      "walking slowly forward"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     },
     {
      "subject": "A tall kapok tree towering over the rainforest: huge pale grey trunk with wide buttress roots, a broad flat dark-green crown high up, vines hanging from the branches, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
@@ -4185,8 +4245,21 @@
       48
      ],
      "negative": "dolphin, fish, dark outline, black outline, text, ground tile",
-     "rotate": false,
-     "animations": []
+     "rotate": true,
+     "animations": [],
+     "facing": "south-west",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, lying still, tail swaying slightly",
+      "crawling forward low to the ground",
+      "lunging forward and snapping its jaws shut",
+      "rolling onto its back and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     }
    ]
   },
@@ -4329,8 +4402,18 @@
       32
      ],
      "negative": "large, big, tile, ground, dark outline, text",
-     "rotate": false,
-     "animations": []
+     "rotate": true,
+     "animations": [],
+     "facing": "south",
+     "view": "low top-down",
+     "every_direction": [
+      "flying in place, wings flapping, embers glowing"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 4
     }
    ]
   },
@@ -4954,6 +5037,149 @@
      "negative": "dark outline, black outline, text, ground tile",
      "rotate": false,
      "animations": []
+    }
+   ]
+  },
+  {
+   "id": "AN-02",
+   "asset": "Stage 1 creature changes (Nov 29)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "A giant jungle hornet nest: a big grey papery nest of curved layered shells hanging from a short thick mossy mangrove branch, a dark entrance hole near the bottom, two large yellow-and-black hornets flying beside it. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      64
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down",
+      "isometric": false
+     }
+    },
+    {
+     "subject": "A giant swamp hornet, about 16 px long: yellow and black striped body, long stinger, clear wings spread, hovering. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "A moundmaker anteater: a big shaggy giant anteater with a long tube snout, grey-brown fur with a black and white stripe, huge digging claws caked in red clay, small clay mounds growing on its back. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "A wellkeeper axolotl: a large pale blue cave axolotl the size of a dog, feathery pink-violet gills glowing softly, smooth wet skin with faint water-ripple markings, standing on four short legs. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "A lodebeast: a huge six-legged armoured burrowing beast, part mole and part rhino, broad digging claws, a blunt stone horn, thick grey stone plates on its back with glowing gold Sunstone crystals growing between them, wearing a simple leather harness. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Burrowing wyrm turned from the side view to the game camera",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "op": "turn",
+     "base_file": "reference/creatures/wyrm_ref.png",
+     "turn": {
+      "from_view": "side",
+      "from_direction": "west",
+      "to_view": "low top-down",
+      "to_direction": "south-east"
+     },
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "directions": [
+      "north-east"
+     ],
+     "frames": 8,
+     "animations": [
+      "rising up out of a hole in the ground, dirt spraying",
+      "rearing back and firing sharp green crystal shards from its back",
+      "idle, swaying slowly, mouth opening and closing"
+     ],
+     "every_direction": [
+      "rising up out of a hole in the ground, dirt spraying",
+      "rearing back and firing sharp green crystal shards from its back",
+      "idle, swaying slowly, mouth opening and closing"
+     ]
+    },
+    {
+     "subject": "Salamander hound south-east frame from the game, base for its missing actions and directions",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "use",
+     "base_file": "reference/creatures/hound_se.png",
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "directions": [
+      "north-east"
+     ],
+     "frames": 8,
+     "animations": [
+      "running fast",
+      "collapsing and dying, its glowing spots fading"
+     ],
+     "every_direction": [
+      "idle, breathing, smoke rising from its back",
+      "running fast",
+      "biting forward",
+      "crouching and pouncing forward",
+      "collapsing and dying, its glowing spots fading"
+     ]
     }
    ]
   }

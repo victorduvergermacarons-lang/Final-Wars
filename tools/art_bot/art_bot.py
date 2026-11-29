@@ -41,6 +41,7 @@ GENERATE_ENDPOINT = "/create-image-pixflux"
 EDIT_ENDPOINT = "/edit-image-pixen"       # keeps the pose and style, changes what the text asks
 EDIT_FALLBACK_ENDPOINT = "/edit-image"
 ROTATE_ENDPOINT = "/generate-8-rotations-v3"
+TURN_ENDPOINT = "/rotate"  # one picture from one view/direction to another
 ANIMATE_ENDPOINT = "/animate-with-text-v3"
 USER_AGENT = "final-wars-art-bot/1.1"
 POLL_SECONDS = int(os.environ.get("ART_BOT_POLL", "5"))
@@ -90,7 +91,15 @@ def load_queue(path: Path) -> list[dict]:
                 "id": item["id"],
                 "asset": item["asset"],
                 "act": item["act"],
-                "op": "edit" if prompt.get("base") else "generate",
+                # "turn": re-draw base_file from one view/direction to another (/rotate);
+                # "use": take base_file as it is (no generation), so it can be approved and animated
+                "op": prompt.get("op") or ("edit" if prompt.get("base") else "generate"),
+                "turn": prompt.get("turn", {}),
+                # which way the picture faces, and the camera view, for the 8 directions
+                "facing": prompt.get("facing", "south-east"),
+                "view": prompt.get("view", "low top-down"),
+                # every_direction animations are only made in these directions (all 8 if empty)
+                "directions": prompt.get("directions", []),
                 "base": prompt.get("base", ""),
                 # optional: edit this drafts-branch file instead of approved/<base>.png
                 # (still waits for <base> to be approved)
@@ -115,9 +124,15 @@ def load_queue(path: Path) -> list[dict]:
     return entries
 
 
-# Order of the 8 views the rotation endpoint returns (checked on Caedan, 2026-11-20): the
-# input view (south-east) first, then counter-clockwise.
-ROTATION_ORDER = ["south-east", "east", "north-east", "north", "north-west", "west", "south-west", "south"]
+# Order of the 8 views the rotation endpoint returns: the input's direction first, then on
+# around this list (PixelLab docs; the same order checked on Caedan, 2026-11-20).
+COMPASS = ["south", "south-east", "east", "north-east", "north", "north-west", "west", "south-west"]
+ROTATION_ORDER = COMPASS[1:] + COMPASS[:1]  # for a south-east input
+
+
+def rotation_order(facing: str) -> list[str]:
+    i = COMPASS.index(facing)
+    return COMPASS[i:] + COMPASS[:i]
 
 
 def followups(stills: list[dict], approved: dict[str, Path], progress: dict | None = None) -> list[dict]:
@@ -130,17 +145,21 @@ def followups(stills: list[dict], approved: dict[str, Path], progress: dict | No
         common = {"id": s["id"], "asset": s["asset"], "act": s["act"], "base": s["key"],
                   "width": s["width"], "height": s["height"], "no_background": True,
                   "animations": [], "rotate": False}
+        common["facing"], common["view"] = s.get("facing", "south-east"), s.get("view", "low top-down")
         if s["rotate"]:
             out.append({**common, "key": f"{s['key']}+8dir", "op": "rotate8",
                         "description": "8 directions of the approved picture"})
-        for action in s["animations"]:
+        # animations from the approved picture itself only when it faces south-east
+        for action in (s["animations"] if common["facing"] == "south-east" else []):
             out.append({**common, "key": f"{s['key']}+{slug(action)}", "op": "animate",
                         "description": action, "frames": s["frames"]})
         views = ((progress or {}).get("done", {}).get(f"{s['key']}+8dir") or {}).get("files", [])
         if s.get("every_direction") and len(views) >= 8:
             for action in s["every_direction"]:
-                for direction, view in zip(ROTATION_ORDER, views):
-                    if direction == "south-east":  # the approved picture already faces south-east
+                for direction, view in zip(rotation_order(common["facing"]), views):
+                    if direction == "south-east" and common["facing"] == "south-east":
+                        continue  # made from the approved picture itself
+                    if s.get("directions") and direction not in s["directions"]:
                         continue
                     out.append({**common, "key": f"{s['key']}+{slug(action)}@{direction}", "op": "animate",
                                 "description": action, "frames": s["frames"], "base_file": view})
@@ -344,8 +363,21 @@ def generate(entry: dict, secret: str, approved: dict[str, Path]) -> tuple[list[
                 body["image_size"] = {"width": bw, "height": bh}
                 result = post(EDIT_FALLBACK_ENDPOINT, body, secret)
         elif op == "rotate8":
-            result = post(ROTATE_ENDPOINT, {"first_frame": image_obj(base_png), "no_background": True}, secret)
+            result = post(ROTATE_ENDPOINT, {"first_frame": image_obj(base_png), "no_background": True,
+                                            "first_frame_direction": entry.get("facing", "south-east"),
+                                            "view": entry.get("view", "low top-down")}, secret)
             w, h = bw, bh
+        elif op == "turn":
+            t = entry["turn"]
+            side = max(bw, bh)
+            side = next(n for n in (16, 32, 64, 128) if n >= side)
+            body = {"from_image": image_obj(pad_square(base_png, side)), "image_size": {"width": side, "height": side},
+                    "from_view": t.get("from_view", "side"), "to_view": t.get("to_view", "low top-down"),
+                    "from_direction": t.get("from_direction", "east"), "to_direction": t.get("to_direction", "south-east")}
+            result = post(TURN_ENDPOINT, body, secret)
+            w, h = side, side
+        elif op == "use":
+            return [base_png], {}
         elif op == "animate":
             result = post(ANIMATE_ENDPOINT, {"first_frame": image_obj(base_png), "action": entry["description"],
                                              "frame_count": entry.get("frames", DEFAULT_FRAMES),
@@ -358,6 +390,18 @@ def generate(entry: dict, secret: str, approved: dict[str, Path]) -> tuple[list[
         raise ApiError(0, f"no image in the answer: {json.dumps(result)[:400]}")
     usage = result.get("usage") if isinstance(result, dict) else None
     return [to_png(i, w, h) for i in images], (usage or {})
+
+
+def pad_square(png: bytes, side: int) -> bytes:
+    """Centre a picture on a transparent square canvas, feet kept at the bottom."""
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(BytesIO(png)).convert("RGBA")
+    out = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    out.alpha_composite(im, ((side - im.width) // 2, side - im.height))
+    buf = BytesIO()
+    out.save(buf, "PNG")
+    return buf.getvalue()
 
 
 def make_sheet_and_gif(pngs: list[bytes], folder: Path, stem: str, gif: bool) -> list[str]:
@@ -449,6 +493,8 @@ def main() -> int:
     ap.add_argument("--count", type=int, default=int(os.environ.get("DAILY_GENERATIONS", "5")))
     ap.add_argument("--dry-run", action="store_true", help="show what would be made, call nothing")
     ap.add_argument("--balance", action="store_true", help="only print the PixelLab balance")
+    ap.add_argument("--only", default=os.environ.get("ART_BOT_ONLY", ""),
+                    help="comma-separated key prefixes: only make these (e.g. AN-02,EN-05-1)")
     args = ap.parse_args()
 
     if args.balance:
@@ -467,7 +513,15 @@ def main() -> int:
     approved = load_approved(drafts)
     progress_path = drafts / "progress.json"
     progress = load_progress(progress_path)
-    todo, waiting = plan(stills, approved, progress, args.count)
+    if args.only:
+        prefixes = tuple(x.strip() for x in args.only.split(",") if x.strip())
+        keep = lambda k: any(k == p or k.startswith(p + "+") or k.startswith(p + "-") for p in prefixes)
+        progress_view = progress
+        todo, waiting = plan(stills, approved, progress_view, 100000)
+        todo = [e for e in todo if keep(e["key"])][:args.count]
+        waiting = [e for e in waiting if keep(e["key"])]
+    else:
+        todo, waiting = plan(stills, approved, progress, args.count)
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
 
     print(f"Queue: {len(stills)} stills, {len(progress['done'])} drafts done, "
