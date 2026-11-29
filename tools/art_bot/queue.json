@@ -5864,6 +5864,47 @@
      "color_file": "approved/TR-02-3.png"
     }
    ]
+  },
+  {
+   "id": "AN-04",
+   "asset": "Salamander hound north-east base (redo)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "A red salamander hound: a low, long-bodied lizard-like dog with four short legs, a long thick tapering lizard tail held straight behind, glowing orange spots. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind and slightly above, walking away up-right along the diagonal of the ground grid (north-east). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, text, ground tile, shadow, background, curled tail, thin tail, mouse, rat",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "north-east",
+      "view": "low top-down",
+      "seed": 3
+     },
+     "color_file": "reference/creatures/hound_se.png"
+    },
+    {
+     "subject": "A red salamander hound: a low, long-bodied lizard-like dog with four short legs, a long thick tapering lizard tail held straight behind, glowing orange spots. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind and slightly above, walking away up-right along the diagonal of the ground grid (north-east). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, text, ground tile, shadow, background, curled tail, thin tail, mouse, rat",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "north-east",
+      "view": "low top-down",
+      "seed": 17
+     },
+     "color_file": "reference/creatures/hound_se.png"
+    }
+   ]
   }
  ]
 }
