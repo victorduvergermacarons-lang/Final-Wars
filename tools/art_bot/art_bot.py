@@ -106,6 +106,10 @@ def load_queue(path: Path) -> list[dict]:
                 # animations to make in all 8 directions, from this picture's 8-direction views
                 "every_direction": prompt.get("every_direction", []),
                 "frames": prompt.get("frames", DEFAULT_FRAMES),
+                # optional PixFlux settings passed through as they are (view, direction, isometric,
+                # init_image_strength...) and a drafts-branch picture to start from (init_file)
+                "extra": prompt.get("extra", {}),
+                "init_file": prompt.get("init_file", ""),
             })
     return entries
 
@@ -305,6 +309,9 @@ def generate(entry: dict, secret: str, approved: dict[str, Path]) -> tuple[list[
             body["no_background"] = True
         if entry.get("negative"):
             body["negative_description"] = entry["negative"]
+        body.update(entry.get("extra") or {})
+        if entry.get("init_file"):
+            body["init_image"] = image_obj((DRAFTS / entry["init_file"]).read_bytes())
         try:
             result = post(GENERATE_ENDPOINT, body, secret)
         except ApiError as err:
