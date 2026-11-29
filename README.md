@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-380 of 388 stills done. Newest first. These are drafts: copy the
+384 of 395 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -118,7 +118,10 @@ keepers into the game's `assets/` folder by hand.
 - **TX-01-5** (1x): HTTP 0: job 134d159e-4346-404b-ba7d-c6c050a4c9a3 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "134d159e-4346-404b-ba7d-c6c050a4c9a3", "status": "failed"
 - **TX-01-6** (1x): HTTP 0: job 6c295671-eef5-4520-8ccc-1f83c7599a09 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "6c295671-eef5-4520-8ccc-1f83c7599a09", "status": "failed"
 - **TX-01-7** (1x): HTTP 0: job 4d35c588-7ecc-46bc-92cb-4dd111e18fb3 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "4d35c588-7ecc-46bc-92cb-4dd111e18fb3", "status": "failed"
-- **TX-01-8** (1x): HTTP 422: {"detail":[{"type":"missing","loc":["body","style_images",0,"base64"],"msg":"Field required","input":{"image":{"type":"base64","base64":"iVBORw0KGgoAA
+- **TX-01-8** (2x): HTTP 422: {"detail":[{"type":"missing","loc":["body","style_images",0,"width"],"msg":"Field required","input":{"type":"base64","base64":"iVBORw0KGgoAAAANSUhEUgA
+- **TX-01-12** (1x): HTTP 0: job 7649a496-4251-4785-b422-6b453f83e99a failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "7649a496-4251-4785-b422-6b453f83e99a", "status": "failed"
+- **TX-01-14** (1x): HTTP 0: job ad3db092-0712-4947-9093-f06f2b92eddd failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "ad3db092-0712-4947-9093-f06f2b92eddd", "status": "failed"
+- **TX-01-16** (1x): HTTP 0: job ceb94183-3b48-44e7-9d32-87f9c98056b1 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "ceb94183-3b48-44e7-9d32-87f9c98056b1", "status": "failed"
 
 ## Drafts
 
@@ -1357,6 +1360,30 @@ keepers into the game's `assets/` folder by hand.
 ![AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east](art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_preview.gif)
 
 <sub>Made from approved/AN-02-7.png: collapsing and dying, spots fading (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
+
+### TX-01-10 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
+
+![TX-01-10](art/TX-01/TX-01-10_2026-11-29_1.png) ![TX-01-10](art/TX-01/TX-01-10_2026-11-29_2.png)
+
+<sub>isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture</sub>
+
+### TX-01-11 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
+
+![TX-01-11](art/TX-01/TX-01-11_2026-11-29_1.png) ![TX-01-11](art/TX-01/TX-01-11_2026-11-29_2.png)
+
+<sub>isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture</sub>
+
+### TX-01-13 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
+
+![TX-01-13](art/TX-01/TX-01-13_2026-11-29_1.png) ![TX-01-13](art/TX-01/TX-01-13_2026-11-29_2.png)
+
+<sub>isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes</sub>
+
+### TX-01-15 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
+
+![TX-01-15](art/TX-01/TX-01-15_2026-11-29_1.png) ![TX-01-15](art/TX-01/TX-01-15_2026-11-29_2.png)
+
+<sub>isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 

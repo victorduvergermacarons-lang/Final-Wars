@@ -11857,6 +11857,38 @@
       "preview": [
         "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_preview.gif"
       ]
+    },
+    "TX-01-10": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TX-01/TX-01-10_2026-11-29_1.png",
+        "art/TX-01/TX-01-10_2026-11-29_2.png"
+      ],
+      "usage": {}
+    },
+    "TX-01-11": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TX-01/TX-01-11_2026-11-29_1.png",
+        "art/TX-01/TX-01-11_2026-11-29_2.png"
+      ],
+      "usage": {}
+    },
+    "TX-01-13": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TX-01/TX-01-13_2026-11-29_1.png",
+        "art/TX-01/TX-01-13_2026-11-29_2.png"
+      ],
+      "usage": {}
+    },
+    "TX-01-15": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TX-01/TX-01-15_2026-11-29_1.png",
+        "art/TX-01/TX-01-15_2026-11-29_2.png"
+      ],
+      "usage": {}
     }
   },
   "failures": {
@@ -11889,17 +11921,23 @@
       "last_error": "HTTP 0: job 4d35c588-7ecc-46bc-92cb-4dd111e18fb3 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"4d35c588-7ecc-46bc-92cb-4dd111e18fb3\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:43.676503+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 138 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
     },
     "TX-01-8": {
+      "count": 2,
+      "last_error": "HTTP 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"style_images\",0,\"width\"],\"msg\":\"Field required\",\"input\":{\"type\":\"base64\",\"base64\":\"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAByElEQVR4Xu2WMU4CQRSGdwmVBYWxoLCwIsYDEAviEagtPIKlh7Cw9AAWFtacwBAKwwGMobKwoCAWFLaYf8w/+fcxw+4jJDb7JSTsm5n3v/nn7UBRtLS0tPwz5b76j3fjja6dzT+Kl+nCnc+9wArbIj6X6+Ks32tcTG0B11eDDZLejIc7zYIDYDQ8j/OauJItAMLMpEn35fZhktTaCkLYI4hdeubbQmIBu8720OjRlN4dE+/OLeyZDgb40IRUs3lhDjR317P4ELuGqNJhAMlZ2fNkHufwu8elFFhvxUHoAQ7gAiF2Msc8HZ+6pCxdFectBijIc"
+    },
+    "TX-01-12": {
       "count": 1,
-      "last_error": "HTTP 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"style_images\",0,\"base64\"],\"msg\":\"Field required\",\"input\":{\"image\":{\"type\":\"base64\",\"base64\":\"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAByElEQVR4Xu2WMU4CQRSGdwmVBYWxoLCwIsYDEAviEagtPIKlh7Cw9AAWFtacwBAKwwGMobKwoCAWFLaYf8w/+fcxw+4jJDb7JSTsm5n3v/nn7UBRtLS0tPwz5b76j3fjja6dzT+Kl+nCnc+9wArbIj6X6+Ks32tcTG0B11eDDZLejIc7zYIDYDQ8j/OauJItAMLMpEn35fZhktTaCkLYI4hdeubbQmIBu8720OjRlN4dE+/OLeyZDgb40IRUs3lhDjR317P4ELuGqNJhAMlZ2fNkHufwu8elFFhvxUHoAQ7gAiF2Msc8HZ+6pCx"
+      "last_error": "HTTP 0: job 7649a496-4251-4785-b422-6b453f83e99a failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"7649a496-4251-4785-b422-6b453f83e99a\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:59:43.631823+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 773 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TX-01-14": {
+      "count": 1,
+      "last_error": "HTTP 0: job ad3db092-0712-4947-9093-f06f2b92eddd failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"ad3db092-0712-4947-9093-f06f2b92eddd\", \"status\": \"failed\", \"created_at\": \"2026-11-29T09:00:22.524477+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 748 RGBA bytes, need 16384.\", \"detail\": \"Generation failed: Expected image of size 64x64 but got another size. Got 748 RGBA by"
+    },
+    "TX-01-16": {
+      "count": 1,
+      "last_error": "HTTP 0: job ceb94183-3b48-44e7-9d32-87f9c98056b1 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"ceb94183-3b48-44e7-9d32-87f9c98056b1\", \"status\": \"failed\", \"created_at\": \"2026-11-29T09:00:45.219551+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 777 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
     }
   },
   "runs": [
-    {
-      "date": "2026-11-15",
-      "made": [],
-      "failed": [],
-      "stopped": "out of generations"
-    },
     {
       "date": "2026-11-15",
       "made": [
@@ -13134,6 +13172,22 @@
         "TX-01-6",
         "TX-01-7",
         "TX-01-8"
+      ],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-29",
+      "made": [
+        "TX-01-10",
+        "TX-01-11",
+        "TX-01-13",
+        "TX-01-15"
+      ],
+      "failed": [
+        "TX-01-8",
+        "TX-01-12",
+        "TX-01-14",
+        "TX-01-16"
       ],
       "stopped": ""
     }
