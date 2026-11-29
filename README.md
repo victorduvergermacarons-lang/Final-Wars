@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-384 of 395 stills done. Newest first. These are drafts: copy the
+386 of 397 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -1430,6 +1430,54 @@ keepers into the game's `assets/` folder by hand.
 ### AN-03-3+hopping-forward-crouches-lifts-both-fron · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+hopping-forward-crouches-lifts-both-fron](art/AN-03/AN-03-3+hopping-forward-crouches-lifts-both-fron_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
+
+### AN-04-1 · Salamander hound north-east base (redo) (2026-11-29)
+
+![AN-04-1](art/AN-04/AN-04-1_2026-11-29.png)
+
+<sub>A red salamander hound: a low, long-bodied lizard-like dog with four short legs, a long thick tapering lizard tail held straight behind, glowing orange spots. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind and slightly above, walking away up-righ</sub>
+
+### AN-04-2 · Salamander hound north-east base (redo) (2026-11-29)
+
+![AN-04-2](art/AN-04/AN-04-2_2026-11-29.png)
+
+<sub>A red salamander hound: a low, long-bodied lizard-like dog with four short legs, a long thick tapering lizard tail held straight behind, glowing orange spots. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind and slightly above, walking away up-righ</sub>
+
+### AN-03-2+idle-breathing-slowly-tail-swaying@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+idle-breathing-slowly-tail-swaying@north-east](art/AN-03/AN-03-2+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: idle, breathing slowly, tail swaying</sub>
+
+### AN-03-2+running-fast@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+running-fast@north-east](art/AN-03/AN-03-2+running-fast@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: running fast</sub>
+
+### AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east](art/AN-03/AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: pouncing forward and swiping with a front paw</sub>
+
+### AN-03-2+collapsing-to-the-ground-and-dying@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2+collapsing-to-the-ground-and-dying@north-east](art/AN-03/AN-03-2+collapsing-to-the-ground-and-dying@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-2.png: collapsing to the ground and dying</sub>
+
+### AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east](art/AN-03/AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-03-3.png: idle, throat pulsing and its spots glowing</sub>
+
+### AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east](art/AN-03/AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_preview.gif)
 
 <sub>Made from approved/AN-03-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
