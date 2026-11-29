@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-356 of 356 stills done. Newest first. These are drafts: copy the
+361 of 361 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -778,6 +778,36 @@ keepers into the game's `assets/` folder by hand.
 ![HL-02-3](art/HL-02/HL-02-3_2026-11-29_1.png) ![HL-02-3](art/HL-02/HL-02-3_2026-11-29_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into a village cottage: whitewashed stone walls with dark timber beams, golden thatched roof, wooden door and two shuttered windows, a flower box. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. S</sub>
+
+### HL-03-1 · Heartland trees and guild board (2026-11-29)
+
+![HL-03-1](art/HL-03/HL-03-1_2026-11-29.png)
+
+<sub>A broad old oak tree, thick gnarled brown trunk, a big rounded crown of layered fresh green leaves that fills the whole canvas, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette</sub>
+
+### HL-03-2 · Heartland trees and guild board (2026-11-29)
+
+![HL-03-2](art/HL-03/HL-03-2_2026-11-29.png)
+
+<sub>A small apple tree for a village orchard, short trunk, a round crown of green leaves dotted with red apples, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, </sub>
+
+### HL-03-3 · Heartland trees and guild board (2026-11-29)
+
+![HL-03-3](art/HL-03/HL-03-3_2026-11-29.png)
+
+<sub>A slender silver birch tree, white bark with dark marks, a light airy crown of yellow-green leaves, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transpare</sub>
+
+### HL-03-4 · Heartland trees and guild board (2026-11-29)
+
+![HL-03-4](art/HL-03/HL-03-4_2026-11-29.png)
+
+<sub>A twisted thorn tree from a dark wood, crooked black-brown trunk and branches covered in long thorns, a sparse crown of dark green leaves, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limi</sub>
+
+### HL-03-5 · Heartland trees and guild board (2026-11-29)
+
+![HL-03-5](art/HL-03/HL-03-5_2026-11-29.png)
+
+<sub>A wooden guild notice board on two posts with a small shingled roof, pinned parchment notices and a blue Floor Guild pennant, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, </sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
