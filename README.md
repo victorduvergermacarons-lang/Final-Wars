@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-335 of 335 stills done. Newest first. These are drafts: copy the
+340 of 340 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -652,6 +652,36 @@ keepers into the game's `assets/` folder by hand.
 ![ZR-02-10](art/ZR-02/ZR-02-10_2026-11-29.png)
 
 <sub>A tall rainforest canopy tree that fills the whole canvas from the bottom edge to the top edge: a thick trunk and three layered wide crowns of dark green leaves stacked up its height, bromeliads and lianas on the branches. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and</sub>
+
+### ZR-03-1 · Vael facing, round 3 (2026-11-29)
+
+![ZR-03-1](art/ZR-03/ZR-03-1_2026-11-29.png)
+
+<sub>A windmane, a stocky wild steppe horse, seen in three-quarter view from the front-left and slightly above: its head and chest point toward the bottom-right corner of the canvas, its body runs diagonally back toward the top-left. Bay brown coat, long flowing pale mane and tail with faint blue sparks.</sub>
+
+### ZR-03-2 · Vael facing, round 3 (2026-11-29)
+
+![ZR-03-2](art/ZR-03/ZR-03-2_2026-11-29.png)
+
+<sub>A thunder yak, a huge bulky yak, seen in three-quarter view from the front-left and slightly above: its head and horns point toward the bottom-right corner, its body runs diagonally back toward the top-left. Long shaggy dark brown wool hanging to the ground, high shoulder hump, pale curved horns. Pi</sub>
+
+### ZR-03-3 · Vael facing, round 3 (2026-11-29)
+
+![ZR-03-3](art/ZR-03/ZR-03-3_2026-11-29.png)
+
+<sub>A drifthorn antelope seen in three-quarter view from the front-left and slightly above: its head points toward the bottom-right corner, its body runs diagonally back toward the top-left. Small stocky sandy-tan antelope, two short straight upright amber horns, big swollen drooping nose, thick pale wi</sub>
+
+### ZR-03-4 · Vael facing, round 3 (2026-11-29)
+
+![ZR-03-4](art/ZR-03/ZR-03-4_2026-11-29.png)
+
+<sub>A wooden hitching post seen from above at a 2:1 isometric angle: two upright posts and a crossbar wrapped in grey felt, the crossbar running diagonally from the top-left to the bottom-right, small shadow on the ground. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a p</sub>
+
+### ZR-03-5 · Vael facing, round 3 (2026-11-29)
+
+![ZR-03-5](art/ZR-03/ZR-03-5_2026-11-29.png)
+
+<sub>A bronze wind chime hanging from a wooden pole, seen from above at a 2:1 isometric angle, the pole's short arm pointing diagonally toward the bottom-right, a few bronze tubes hanging, small shadow on the ground. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person i</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
