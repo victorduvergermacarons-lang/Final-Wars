@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-341 of 341 stills done. Newest first. These are drafts: copy the
+353 of 353 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -688,6 +688,78 @@ keepers into the game's `assets/` folder by hand.
 ![ZR-04-1](art/ZR-04/ZR-04-1_2026-11-29_1.png) ![ZR-04-1](art/ZR-04/ZR-04-1_2026-11-29_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous nose drooping over the mouth; a slightly stockier body. Same pose, facing, size, colours and pixel style, no dark outline.</sub>
+
+### HL-01-1 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-1](art/HL-01/HL-01-1_2026-11-29_1.png) ![HL-01-1](art/HL-01/HL-01-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this block into a village cottage: whitewashed stone walls with dark timber beams, a steep golden thatched roof rising above into the empty space, a wooden door and two shuttered windows, a flower box. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, li</sub>
+
+### HL-01-2 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-2](art/HL-01/HL-01-2_2026-11-29_1.png) ![HL-01-2](art/HL-01/HL-01-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this block into a farm cottage: pale stone walls, a steep golden thatched roof with a stone chimney rising into the empty space, a small woodshed lean-to on one side, a round window, a wooden door. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light </sub>
+
+### HL-01-3 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-3](art/HL-01/HL-01-3_2026-11-29_1.png) ![HL-01-3](art/HL-01/HL-01-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this block into a small healer's hut: rough stone walls, a grey slate roof rising above, bundles of drying herbs hanging by the door, a small lantern. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-01-4 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-4](art/HL-01/HL-01-4_2026-11-29_1.png) ![HL-01-4](art/HL-01/HL-01-4_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this block into the Floor Guild Hall: a large grey stone hall with a tall dark slate roof rising into the empty space, a big arched double door, tall windows, blue banners with a gold open-hand emblem. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, li</sub>
+
+### HL-01-5 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-5](art/HL-01/HL-01-5_2026-11-29_1.png) ![HL-01-5](art/HL-01/HL-01-5_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this block into the Crossed Keys Inn: a big two-storey timber-framed inn, cream plaster walls, a thatched roof with two chimneys rising above, a hanging sign with two crossed keys, warm lit windows, barrels by the door. Keep the exact footprint, corners and wall height, same isometric 2:1 angle</sub>
+
+### HL-01-6 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-6](art/HL-01/HL-01-6_2026-11-29_1.png) ![HL-01-6](art/HL-01/HL-01-6_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a round stone village well with a small wooden roof, a crank and a bucket. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-01-7 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-7](art/HL-01/HL-01-7_2026-11-29_1.png) ![HL-01-7](art/HL-01/HL-01-7_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a market stall: a wooden counter with fruit and goods, a striped red and cream awning on four poles. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-01-8 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-8](art/HL-01/HL-01-8_2026-11-29_1.png) ![HL-01-8](art/HL-01/HL-01-8_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a market stall: a wooden counter with cloth and pots, a striped blue and cream awning on four poles. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-01-9 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-9](art/HL-01/HL-01-9_2026-11-29_1.png) ![HL-01-9](art/HL-01/HL-01-9_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a market stall: a wooden counter with herbs and potion bottles, a striped green and cream awning on four poles. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-01-10 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-10](art/HL-01/HL-01-10_2026-11-29_1.png) ![HL-01-10](art/HL-01/HL-01-10_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a small graveyard shrine: a carved stone altar with candles and flowers and a stone marker behind it. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-01-11 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-11](art/HL-01/HL-01-11_2026-11-29_1.png) ![HL-01-11](art/HL-01/HL-01-11_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a stack of wooden crates with a barrel and a grain sack. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
+
+### HL-01-12 · Heartland buildings and town props (2026-11-29)
+
+![HL-01-12](art/HL-01/HL-01-12_2026-11-29_1.png) ![HL-01-12](art/HL-01/HL-01-12_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a wooden signpost with two arrow-shaped boards pointing different ways. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
