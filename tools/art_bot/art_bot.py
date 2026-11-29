@@ -364,8 +364,7 @@ def generate(entry: dict, secret: str, approved: dict[str, Path]) -> tuple[list[
                 result = post(EDIT_FALLBACK_ENDPOINT, body, secret)
         elif op == "rotate8":
             result = post(ROTATE_ENDPOINT, {"first_frame": image_obj(base_png), "no_background": True,
-                                            "first_frame_direction": entry.get("facing", "south-east"),
-                                            "view": entry.get("view", "low top-down")}, secret)
+                                            "first_frame_direction": entry.get("facing", "south-east")}, secret)
             w, h = bw, bh
         elif op == "turn":
             t = entry["turn"]
