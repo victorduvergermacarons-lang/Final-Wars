@@ -5136,9 +5136,10 @@
       "to_direction": "south-east"
      },
      "rotate": true,
-     "facing": "south-east",
+     "facing": "south",
      "view": "low top-down",
      "directions": [
+      "south-east",
       "north-east"
      ],
      "frames": 8,
@@ -5180,6 +5181,36 @@
       "crouching and pouncing forward",
       "collapsing and dying, its glowing spots fading"
      ]
+    },
+    {
+     "subject": "A moundmaker anteater: a giant anteater with a long low body, a very long thin tapered snout pointing forward and down close to the ground, a huge bushy fan tail, coarse grey-brown fur with a black and white shoulder stripe, big curved digging claws caked in red clay, walking on its knuckles. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, trunk, elephant, ape",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "A wellkeeper axolotl: a big salamander-like cave axolotl the size of a dog, walking on four short legs with small hands, a wide flat head with three feathery pink-violet gills sticking out on each side, pale blue smooth wet skin with faint ripple markings, a long finned tail. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, fish, whale, dolphin",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down"
+     }
     }
    ]
   }
