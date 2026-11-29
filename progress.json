@@ -11600,16 +11600,300 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "TX-01-9": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TX-01/TX-01-9_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-03-1": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-03/AN-03-1_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-03-2": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-03/AN-03-2_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-03-3": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-03/AN-03-3_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-03-4": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-03/AN-03-4_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_1.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_2.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_3.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_4.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_5.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_6.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_7.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_8.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018833095795578427
+      },
+      "preview": [
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_1.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_2.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_3.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_4.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_5.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_6.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_7.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_8.png",
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.020190884715980954
+      },
+      "preview": [
+        "art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+walking-forward-body-and-tail-swinging-f@south-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.020405673232343463
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_preview.gif"
+      ]
+    },
+    "TR-03-11+walking-forward-body-and-tail-swinging-f@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_1.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_2.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_3.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_4.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_5.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_6.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_7.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_8.png",
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019016694049040474
+      },
+      "preview": [
+        "art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018881365054183537
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.020730472054746416
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018565787348482344
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02376157224840588
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_preview.gif"
+      ]
+    },
+    "AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east": {
+      "date": "2026-11-29",
+      "files": [
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_1.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_2.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_3.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_4.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_5.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_6.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_7.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_8.png",
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01943675414721171
+      },
+      "preview": [
+        "art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_preview.gif"
+      ]
     }
   },
-  "failures": {},
-  "runs": [
-    {
-      "date": "2026-11-15",
-      "made": [],
-      "failed": [],
-      "stopped": "out of generations"
+  "failures": {
+    "TX-01-1": {
+      "count": 1,
+      "last_error": "HTTP 0: job da4a6d11-cd93-46ec-a6e4-210010d00ea6 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"da4a6d11-cd93-46ec-a6e4-210010d00ea6\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:07.149033+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 159 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
     },
+    "TX-01-2": {
+      "count": 1,
+      "last_error": "HTTP 0: job b59515d7-f93b-4412-95cd-a7fbc2a68915 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"b59515d7-f93b-4412-95cd-a7fbc2a68915\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:13.262849+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 159 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TX-01-3": {
+      "count": 1,
+      "last_error": "HTTP 0: job d9e58dbf-16b2-479d-9440-7557d5dc09de failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"d9e58dbf-16b2-479d-9440-7557d5dc09de\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:19.386984+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 159 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TX-01-4": {
+      "count": 1,
+      "last_error": "HTTP 0: job 0bebd49f-cc9f-44f3-9540-08c80a1fe39f failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"0bebd49f-cc9f-44f3-9540-08c80a1fe39f\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:25.435496+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 166 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TX-01-5": {
+      "count": 1,
+      "last_error": "HTTP 0: job 134d159e-4346-404b-ba7d-c6c050a4c9a3 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"134d159e-4346-404b-ba7d-c6c050a4c9a3\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:31.485575+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 166 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TX-01-6": {
+      "count": 1,
+      "last_error": "HTTP 0: job 6c295671-eef5-4520-8ccc-1f83c7599a09 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"6c295671-eef5-4520-8ccc-1f83c7599a09\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:37.613220+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 138 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TX-01-7": {
+      "count": 1,
+      "last_error": "HTTP 0: job 4d35c588-7ecc-46bc-92cb-4dd111e18fb3 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"4d35c588-7ecc-46bc-92cb-4dd111e18fb3\", \"status\": \"failed\", \"created_at\": \"2026-11-29T08:46:43.676503+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 138 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TX-01-8": {
+      "count": 1,
+      "last_error": "HTTP 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"style_images\",0,\"base64\"],\"msg\":\"Field required\",\"input\":{\"image\":{\"type\":\"base64\",\"base64\":\"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAByElEQVR4Xu2WMU4CQRSGdwmVBYWxoLCwIsYDEAviEagtPIKlh7Cw9AAWFtacwBAKwwGMobKwoCAWFLaYf8w/+fcxw+4jJDb7JSTsm5n3v/nn7UBRtLS0tPwz5b76j3fjja6dzT+Kl+nCnc+9wArbIj6X6+Ks32tcTG0B11eDDZLejIc7zYIDYDQ8j/OauJItAMLMpEn35fZhktTaCkLYI4hdeubbQmIBu8720OjRlN4dE+/OLeyZDgb40IRUs3lhDjR317P4ELuGqNJhAMlZ2fNkHufwu8elFFhvxUHoAQ7gAiF2Msc8HZ+6pCx"
+    }
+  },
+  "runs": [
     {
       "date": "2026-11-15",
       "made": [],
@@ -12821,6 +13105,36 @@
         "CL-01-5"
       ],
       "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-29",
+      "made": [
+        "TX-01-9",
+        "AN-03-1",
+        "AN-03-2",
+        "AN-03-3",
+        "AN-03-4",
+        "TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east",
+        "TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east",
+        "TR-03-11+walking-forward-body-and-tail-swinging-f@south-east",
+        "TR-03-11+walking-forward-body-and-tail-swinging-f@north-east",
+        "AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east",
+        "AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east",
+        "AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east",
+        "AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east",
+        "AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east"
+      ],
+      "failed": [
+        "TX-01-1",
+        "TX-01-2",
+        "TX-01-3",
+        "TX-01-4",
+        "TX-01-5",
+        "TX-01-6",
+        "TX-01-7",
+        "TX-01-8"
+      ],
       "stopped": ""
     }
   ],

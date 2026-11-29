@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-375 of 375 stills done. Newest first. These are drafts: copy the
+380 of 388 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -108,6 +108,17 @@ keepers into the game's `assets/` folder by hand.
 - `approved/FX-16-39.png` unlocks the corner flames flicker in a seamless loop
 - `approved/FX-16-40.png` unlocks the flame dragon head snaps its jaws and its flames flicker
 - `approved/FX-16-42.png` unlocks the flame tail flicks and flickers
+
+## Failed (retried next run, skipped after 3 tries)
+
+- **TX-01-1** (1x): HTTP 0: job da4a6d11-cd93-46ec-a6e4-210010d00ea6 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "da4a6d11-cd93-46ec-a6e4-210010d00ea6", "status": "failed"
+- **TX-01-2** (1x): HTTP 0: job b59515d7-f93b-4412-95cd-a7fbc2a68915 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "b59515d7-f93b-4412-95cd-a7fbc2a68915", "status": "failed"
+- **TX-01-3** (1x): HTTP 0: job d9e58dbf-16b2-479d-9440-7557d5dc09de failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "d9e58dbf-16b2-479d-9440-7557d5dc09de", "status": "failed"
+- **TX-01-4** (1x): HTTP 0: job 0bebd49f-cc9f-44f3-9540-08c80a1fe39f failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "0bebd49f-cc9f-44f3-9540-08c80a1fe39f", "status": "failed"
+- **TX-01-5** (1x): HTTP 0: job 134d159e-4346-404b-ba7d-c6c050a4c9a3 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "134d159e-4346-404b-ba7d-c6c050a4c9a3", "status": "failed"
+- **TX-01-6** (1x): HTTP 0: job 6c295671-eef5-4520-8ccc-1f83c7599a09 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "6c295671-eef5-4520-8ccc-1f83c7599a09", "status": "failed"
+- **TX-01-7** (1x): HTTP 0: job 4d35c588-7ecc-46bc-92cb-4dd111e18fb3 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "4d35c588-7ecc-46bc-92cb-4dd111e18fb3", "status": "failed"
+- **TX-01-8** (1x): HTTP 422: {"detail":[{"type":"missing","loc":["body","style_images",0,"base64"],"msg":"Field required","input":{"image":{"type":"base64","base64":"iVBORw0KGgoAA
 
 ## Drafts
 
@@ -1262,6 +1273,90 @@ keepers into the game's `assets/` folder by hand.
 ![CL-01-5](art/CL-01/CL-01-5_2026-11-29.png)
 
 <sub>A curtain of ivy and tree roots hanging down a rock cliff face, thin and leafy, no rock drawn. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds. Soft shading, light from top-left, limited palette, no dark outline, transparent background.</sub>
+
+### TX-01-9 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
+
+![TX-01-9](art/TX-01/TX-01-9_2026-11-29.png)
+
+<sub>A flat isometric diamond-shaped patch of dark rainforest mud ground, about 4 by 4 tiles, with thin twisting tree roots snaking across it, small puddles and moss, no objects standing on it. Isometric 2:1 pixel art, seen from above at the angle of a game where ground tiles are 32x16 diamonds. Soft sha</sub>
+
+### AN-03-1 · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-1](art/AN-03/AN-03-1_2026-11-29.png)
+
+<sub>A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly a</sub>
+
+### AN-03-2 · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-2](art/AN-03/AN-03-2_2026-11-29.png)
+
+<sub>A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly a</sub>
+
+### AN-03-3 · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-3](art/AN-03/AN-03-3_2026-11-29.png)
+
+<sub>A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light fro</sub>
+
+### AN-03-4 · Re-faced creature bases (Nov 29 review) (2026-11-29)
+
+![AN-03-4](art/AN-03/AN-03-4_2026-11-29.png)
+
+<sub>A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light fro</sub>
+
+### TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east · Tidereach animals (2026-11-29)
+
+![TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east](art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-02-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
+
+### TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east · Tidereach animals (2026-11-29)
+
+![TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east](art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-02-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
+
+### TR-03-11+walking-forward-body-and-tail-swinging-f@south-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+walking-forward-body-and-tail-swinging-f@south-east](art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: walking forward, body and tail swinging from side to side in an S-shaped wave like a real alligator, the tail trailing straight behind and never curling back toward the body</sub>
+
+### TR-03-11+walking-forward-body-and-tail-swinging-f@north-east · Tidereach round 2 (2026-11-29)
+
+![TR-03-11+walking-forward-body-and-tail-swinging-f@north-east](art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/TR-03-11.png: walking forward, body and tail swinging from side to side in an S-shaped wave like a real alligator, the tail trailing straight behind and never curling back toward the body</sub>
+
+### AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east](art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: idle breathing, smoke rising (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
+
+### AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east](art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: running fast, long tail swinging (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
+
+### AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east](art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: biting forward hard (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
+
+### AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east](art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: crouching then pouncing forward (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
+
+### AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
+
+![AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east](art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_preview.gif)
+
+<sub>Made from approved/AN-02-7.png: collapsing and dying, spots fading (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
