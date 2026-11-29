@@ -29,7 +29,7 @@ func start_solo(character: Dictionary) -> void:
 	local.name = "Session"
 	add_child(local)
 	var t0 := Time.get_ticks_msec()
-	local.start(_zones(), START_ZONE, ContentDB.rules, character, randi())
+	local.start(_zones(), start_zone, ContentDB.rules, character, randi())
 	session = local
 	_load_world()
 	Startup.mark("world started", t0)
@@ -99,6 +99,8 @@ func _load_world() -> void:
 
 ## Every zone in the game; players start (and join) in town.
 const START_ZONE := &"town"
+## Where a solo game starts (benches start elsewhere).
+var start_zone: StringName = START_ZONE
 
 
 func _zones() -> Array:
