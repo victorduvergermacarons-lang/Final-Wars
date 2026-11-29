@@ -4851,6 +4851,49 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "HL-02",
+   "asset": "Heartland buildings, round 2 (roofed massings)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into the Floor Guild Hall: big grey dressed-stone hall, dark blue slate roof, an arched oak double door in the gable end with blue guild banners either side, tall narrow windows along the long wall. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      240,
+      240
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/guildhall_r.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into the Crossed Keys Inn: two storeys, cream plaster walls with dark timber framing, golden thatched roof with a chimney and two dormers, warm lit windows, a door in the gable end with a hanging sign of two crossed keys, barrels by the door. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      240,
+      232
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/inn_r.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a village cottage: whitewashed stone walls with dark timber beams, golden thatched roof, wooden door and two shuttered windows, a flower box. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      112,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/cottage_r.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
