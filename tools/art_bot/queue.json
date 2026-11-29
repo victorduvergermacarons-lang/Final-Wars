@@ -5561,6 +5561,204 @@
       "view": "high top-down"
      },
      "color_file": "reference/tiles2/pal_roots.png"
+    },
+    {
+     "subject": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 11
+     },
+     "files": {},
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 23
+     },
+     "files": {},
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture",
+      "image_size": {
+       "width": 64,
+       "height": 64
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 37,
+      "init_image_strength": 300
+     },
+     "files": {
+      "init_image": "reference/tiles2/roots_64.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 5
+     },
+     "files": {},
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes",
+      "image_size": {
+       "width": 64,
+       "height": 64
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 19,
+      "init_image_strength": 300
+     },
+     "files": {
+      "init_image": "reference/tiles2/cave_64.png"
+     },
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 7
+     },
+     "files": {},
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes",
+      "image_size": {
+       "width": 64,
+       "height": 64
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 29,
+      "init_image_strength": 300
+     },
+     "files": {
+      "init_image": "reference/tiles2/city_64.png"
+     },
+     "rotate": false,
+     "animations": []
     }
    ]
   },

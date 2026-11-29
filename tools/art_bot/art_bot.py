@@ -338,7 +338,7 @@ def generate(entry: dict, secret: str, approved: dict[str, Path]) -> tuple[list[
         body.setdefault("description", entry["description"])
         for field, paths in (entry.get("files") or {}).items():
             if isinstance(paths, list):
-                body[field] = [{"image": image_obj((DRAFTS / p).read_bytes())} for p in paths]
+                body[field] = [image_obj((DRAFTS / p).read_bytes()) for p in paths]
             else:
                 body[field] = image_obj((DRAFTS / paths).read_bytes())
         _, first = request("POST", entry["endpoint"], secret, body)
