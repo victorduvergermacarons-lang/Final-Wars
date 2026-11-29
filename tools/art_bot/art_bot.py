@@ -100,6 +100,7 @@ def load_queue(path: Path) -> list[dict]:
                 "view": prompt.get("view", "low top-down"),
                 # every_direction animations are only made in these directions (all 8 if empty)
                 "directions": prompt.get("directions", []),
+                "view_pick": prompt.get("view_pick", {}),
                 "base": prompt.get("base", ""),
                 # optional: edit this drafts-branch file instead of approved/<base>.png
                 # (still waits for <base> to be approved)
@@ -156,7 +157,12 @@ def followups(stills: list[dict], approved: dict[str, Path], progress: dict | No
         views = ((progress or {}).get("done", {}).get(f"{s['key']}+8dir") or {}).get("files", [])
         if s.get("every_direction") and len(views) >= 8:
             for action in s["every_direction"]:
-                for direction, view in zip(rotation_order(common["facing"]), views):
+                pairs = list(zip(rotation_order(common["facing"]), views))
+                # "view_pick": {"south-east": 6} uses the 8-direction picture at that index instead
+                # (PixelLab's rotations of side-view sprites don't always land on the named direction)
+                for direction, index in (s.get("view_pick") or {}).items():
+                    pairs = [(d, views[index] if d == direction else v) for d, v in pairs]
+                for direction, view in pairs:
                     if direction == "south-east" and common["facing"] == "south-east":
                         continue  # made from the approved picture itself
                     if s.get("directions") and direction not in s["directions"]:

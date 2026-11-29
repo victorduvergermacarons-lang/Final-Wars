@@ -989,7 +989,11 @@
       "south-east",
       "north-east"
      ],
-     "frames": 8
+     "frames": 8,
+     "view_pick": {
+      "south-east": 6,
+      "north-east": 4
+     }
     }
    ]
   },
