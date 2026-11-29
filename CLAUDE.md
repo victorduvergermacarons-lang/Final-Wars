@@ -2395,6 +2395,11 @@ decided). Everything below the kits (the sections **Stances**, **Water as a reso
   "Not enough water"). R / R1 switching Water / Ice sends the stance; a Water move pressed out
   of its stance takes the stance first and the next press casts (as on their bar), except a
   move from the other one of rope / hoop, which the host casts after the switch.
+- **Frost Shard** (user, 2026-11-29): Ice mode's Triangle, thrown from the hoop (4 of its points
+  break off; stance 2). Since entering the hoop brings a Water Shield home, it isn't thrown off
+  a shield any more (those two tests are pending until the shield is on a kit).
+- **Reminder (user):** their **Water Shield** (W12), **Leeching Tide** (W07) and **Soothing Mist**
+  (W05) are built but on no kit button: offer them when the Water and Ice kits are next changed.
 - **Water Whip and Leeching Tide stay targeted** (the rope flies to a target); the kit picks
   the enemy nearest where you aim. Water Whip's button again within 1.5 s calls the water back.
 - **The sheet:** theirs, with my edits replayed by `tools/once/merge_fire_water_sheet.ps1`
@@ -3334,6 +3339,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-29 | Frost Shard is thrown from the hoop (Ice mode); Water Shield, Leeching Tide and Soothing Mist left off the kits for now | User choices. To remind the user of those three when the Water / Ice kits are next changed. |
 | 2026-11-29 | Fire and water physics merged into the stances branch (a full merge of `fire-optimization`, kits on top) | User choices: full merge; water rules and looks; their Jet Propulsion; Fire Stream 4 s with Mastery reach; Combustion Blast undecided (mine kept for now). Mine: only Water keeps host stances (Water = rope, Ice = hoop), Fire / Earth / Air stanceless; Water Whip and Leeching Tide targeted again; my new abilities renumbered where their ids clash, a "Kit" key for moves outside their grid; their sheet as the base with my edits replayed by script; their bar UI and stance badges dropped; per-character layouts kept. See **Merge with the fire and water physics**. |
 | 2026-11-28 | Two stances per element, each with an ultimate (R / R1 tap switches, hold 2 s, its timing bar on Space / R2); Square talks near people out of combat; menus with a controller; Exit Game | User brief and choices: build on V2.0.0, not stance-rework; Fire Breath on Circle, a close move on Square (to be found; Blazing Combo stands in); Square talks near NPCs out of combat, else attacks; R / Space / E on the keyboard. Mine: stance names Blaze, Quake, Gale (Water / Ice kept); sheet rows reused by name, E10 and E20 renamed, four new rows; every number (cooldowns 45-90 s for ultimates, one shared draft bar, speeds, radii, durations); toggles for Jet Propulsion and Air Scooter (stay on until pressed again; the scooter until hit); hover = water and holes only, keeping your height; Fire Stream / Airflow / the drain as channels while held that follow your aim; Seismic Blast 2 tiles ahead, Sinkhole 2 ahead with the ground sinking 1 level; Earthquake as a held growing cone; Suffocate swaps Square for a held drain; a tap under 0.2 s is a tap; menus: focus only while the controller is in use, Cross = right-click on items, Circle closes, focused item tooltips. |
 | 2026-11-22 | Held abilities show a red area that grows until they go off; let go early, they go off at that size; punches and the kick step forward; Flame Dash 2 tiles on a tap, up to 6 held | User request. Mine: a press under 0.2 s is still the tap; the area starts at 30%; what scales per shape (lengths, radii, a dash's distance; not damage); 5% size steps; the step comes after the hit (0.35 / 0.7 tiles), toward each press's aim; Flame Dash is a hold with no tap on the element hold time (1 s). |
