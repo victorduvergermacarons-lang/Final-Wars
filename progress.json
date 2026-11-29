@@ -11550,38 +11550,60 @@
       "preview": [
         "art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_preview.gif"
       ]
+    },
+    "CL-01-1": {
+      "date": "2026-11-29",
+      "files": [
+        "art/CL-01/CL-01-1_2026-11-29_1.png",
+        "art/CL-01/CL-01-1_2026-11-29_2.png"
+      ],
+      "usage": {
+        "seconds": 12.27455186843872
+      }
+    },
+    "CL-01-2": {
+      "date": "2026-11-29",
+      "files": [
+        "art/CL-01/CL-01-2_2026-11-29_1.png",
+        "art/CL-01/CL-01-2_2026-11-29_2.png"
+      ],
+      "usage": {
+        "seconds": 48.60860800743103
+      }
+    },
+    "CL-01-3": {
+      "date": "2026-11-29",
+      "files": [
+        "art/CL-01/CL-01-3_2026-11-29_1.png",
+        "art/CL-01/CL-01-3_2026-11-29_2.png"
+      ],
+      "usage": {
+        "seconds": 14.108184337615967
+      }
+    },
+    "CL-01-4": {
+      "date": "2026-11-29",
+      "files": [
+        "art/CL-01/CL-01-4_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "CL-01-5": {
+      "date": "2026-11-29",
+      "files": [
+        "art/CL-01/CL-01-5_2026-11-29.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {},
   "runs": [
-    {
-      "date": "2026-11-14",
-      "made": [
-        "BO-01-1",
-        "BO-01-2",
-        "EN-02-1",
-        "FX-04-1",
-        "FX-04-2",
-        "IC-03-1",
-        "IC-03-2",
-        "NP-05-1",
-        "NP-05-2",
-        "NP-06-1",
-        "UI-03-1",
-        "UI-03-2",
-        "UI-04-1",
-        "UI-04-2",
-        "WO-02-1",
-        "WO-02-2",
-        "WO-03-1",
-        "WO-03-2",
-        "WO-04-1",
-        "WO-04-2"
-      ],
-      "failed": [],
-      "stopped": "",
-      "source": "pixellab.ai web app (by Claude, by hand)"
-    },
     {
       "date": "2026-11-15",
       "made": [],
@@ -12785,6 +12807,18 @@
         "AN-02-7+biting-forward@north-east",
         "AN-02-7+crouching-and-pouncing-forward@north-east",
         "AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-29",
+      "made": [
+        "CL-01-1",
+        "CL-01-2",
+        "CL-01-3",
+        "CL-01-4",
+        "CL-01-5"
       ],
       "failed": [],
       "stopped": ""

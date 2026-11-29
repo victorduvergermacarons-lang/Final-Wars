@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-370 of 370 stills done. Newest first. These are drafts: copy the
+375 of 375 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -1232,6 +1232,36 @@ keepers into the game's `assets/` folder by hand.
 ![AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east](art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_preview.gif)
 
 <sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
+
+### CL-01-1 · Heartland steep cliffs (map edges) (2026-11-29)
+
+![CL-01-1](art/CL-01/CL-01-1_2026-11-29_1.png) ![CL-01-1](art/CL-01/CL-01-1_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Make each block the top of a steep earth cliff: grass on top, and on the two side faces a band of dark soil with roots and grass blades hanging over the lip, rough grey-brown rock below. All four different, texture spread over the whole tile, no repeated shapes. Keep four separate isometric blocks, </sub>
+
+### CL-01-2 · Heartland steep cliffs (map edges) (2026-11-29)
+
+![CL-01-2](art/CL-01/CL-01-2_2026-11-29_1.png) ![CL-01-2](art/CL-01/CL-01-2_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Make the side faces of each block a natural steep cliff: rough grey-brown layered rock, uneven cracks, a few thin roots and moss patches. All four different, no bricks, no mortar lines, no repeated shapes. Top face plain rock. Keep four separate isometric blocks, one per quarter, same shape, size, t</sub>
+
+### CL-01-3 · Heartland steep cliffs (map edges) (2026-11-29)
+
+![CL-01-3](art/CL-01/CL-01-3_2026-11-29_1.png) ![CL-01-3](art/CL-01/CL-01-3_2026-11-29_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Make each block the foot of a cliff: rough grey-brown rock sides with scree, small fallen stones and grass tufts along the bottom; top face rocky ground with pebbles. All four different, no repeated shapes. Keep four separate isometric blocks, one per quarter, same shape, size, top-left light and so</sub>
+
+### CL-01-4 · Heartland steep cliffs (map edges) (2026-11-29)
+
+![CL-01-4](art/CL-01/CL-01-4_2026-11-29.png)
+
+<sub>A clump of bushes and ferns hanging over the edge of a grassy cliff top, leaves spilling down. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds. Soft shading, light from top-left, limited palette, no dark outline, transparent background.</sub>
+
+### CL-01-5 · Heartland steep cliffs (map edges) (2026-11-29)
+
+![CL-01-5](art/CL-01/CL-01-5_2026-11-29.png)
+
+<sub>A curtain of ivy and tree roots hanging down a rock cliff face, thin and leafy, no rock drawn. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds. Soft shading, light from top-left, limited palette, no dark outline, transparent background.</sub>
 
 ### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
