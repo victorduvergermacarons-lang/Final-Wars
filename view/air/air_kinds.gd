@@ -68,8 +68,8 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 					if n < 1.0 and rng.randf() > n:
 						break
 					n -= 1.0
-					var ang := aa + (rng.randf() - 0.5) * P.cone * PI / 180.0
-					var v := Vector2(cos(ang), sin(ang)) * P.spd
+					var ang: float = aa + (rng.randf() - 0.5) * float(P.cone) * PI / 180.0
+					var v: Vector2 = Vector2(cos(ang), sin(ang)) * float(P.spd)
 					air.add_el({"k": "blob", "x": hnd.x + v.x, "y": hnd.y + v.y, "vx": v.x, "vy": v.y, "dx": v.x, "dy": v.y, "str": 1.0,
 							"rc": P.size, "gam": (rng.randf() - 0.5) * 2.0 * P.curl, "life": maxi(1, roundi(P.range / P.spd)),
 							"fin": 4, "fout": 14, "side": side})
