@@ -70,9 +70,15 @@ func add_steam(x: float, y: float, z: float) -> void:
 		steam.append({"x": x, "y": y, "z": z, "vx": 0.0, "vy": 0.0, "life": 0.0, "max": 50.0 + rnd() * 40.0})
 
 
+## At most this much mist at once (air physics phase 4: a rope torn apart in a storm made
+## 800; the heal is the host's, the mist only shows it).
+const MAX_MIST := 256
+var _mist := 0
 func add_part(k: String, x: float, y: float, z: float, vx: float, vy: float, vz: float, L: float, own := 0.0) -> Dictionary:
-	if parts.size() >= MAX_PARTS:
+	if parts.size() >= MAX_PARTS or (k == "mist" and _mist >= MAX_MIST):
 		return {}
+	if k == "mist":
+		_mist += 1
 	var o := {"k": k, "x": x, "y": y, "z": z, "vx": vx, "vy": vy, "vz": vz, "l": 0, "L": L, "ph": rnd() * 6.0, "own": own}
 	parts.append(o)
 	return o
@@ -95,7 +101,9 @@ func clear() -> void:
 
 ## One step (the bench's partStep). `burning(x, y)` is true where the fire may be (a window
 ## holding flames): drops low down there cool it and turn to steam.
+static var prof := {}
 func step(air: AirField, burning: Callable = Callable()) -> void:
+	var t0 := Time.get_ticks_usec()
 	var R := rules
 	on_fire.clear()
 	for k in range(drops.size() - 1, -1, -1):
@@ -142,13 +150,19 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 		if d.z <= 0.0:
 			splash.append({"x": d.x, "y": d.y, "t": 8, "ice": d.ice})
 			drops.remove_at(k)
+	prof.drops = Time.get_ticks_usec() - t0
+	_mist = 0
+	for o in parts:
+		if o.k == "mist":
+			_mist += 1
+	t0 = Time.get_ticks_usec()
 	for k in range(splash.size() - 1, -1, -1):
 		splash[k].t -= 1
 		if splash[k].t <= 0:
 			splash.remove_at(k)
 	for k in range(steam.size() - 1, -1, -1):
 		var s: Dictionary = steam[k]
-		var a := air.sample(Vector2(s.x, s.y))
+		var a := air.sample_coarse(Vector2(s.x, s.y), 4)
 		s.vx += 0.25 * (a.w.x - s.vx) + (rnd() - 0.5) * 0.03
 		s.vy += 0.25 * (a.w.y - s.vy) + (rnd() - 0.5) * 0.03
 		s.x += s.vx; s.y += s.vy
@@ -158,9 +172,11 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 		s.life += 1.0
 		if s.life > s.max:
 			steam.remove_at(k)
+	prof.steam = Time.get_ticks_usec() - t0
+	t0 = Time.get_ticks_usec()
 	for k in range(parts.size() - 1, -1, -1):
 		var o: Dictionary = parts[k]
-		var a := air.sample(Vector2(o.x, o.y))
+		var a := air.sample_coarse(Vector2(o.x, o.y))
 		var w: Vector2 = a.w
 		var wl: float = a.lift
 		var sp: float = a.spin
@@ -192,7 +208,10 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 			o.z = 0.0; o.vz = 0.0
 		if int(o.l) >= int(o.L):
 			parts.remove_at(k)
+	prof.parts = Time.get_ticks_usec() - t0
+	t0 = Time.get_ticks_usec()
 	_step_tracers(air)
+	prof.tracers = Time.get_ticks_usec() - t0
 
 
 ## Healing mist (the bench's mist kinds): orbiting an air sphere (flung out when it flings),
@@ -279,14 +298,14 @@ func _step_tracers(air: AirField) -> void:
 			var b: Vector3 = boxes[rng.randi() % boxes.size()]
 			var x := b.x + (rnd() * 2.0 - 1.0) * b.z
 			var y := b.y + (rnd() * 2.0 - 1.0) * b.z
-			var a := air.sample(Vector2(x, y))
+			var a := air.sample_coarse(Vector2(x, y), 4)
 			var ws: float = a.w.length()
 			var wl: float = a.lift
 			if (ws > 0.3 or wl > 0.3) and rnd() < minf(1.0, (ws + wl) * 0.6):
 				tracers.append({"x": x, "y": y, "z": 2.0 + rnd() * 14.0, "h": PackedVector3Array(), "life": 0, "max": 22.0 + rnd() * 24.0, "s": ws})
 	for k in range(tracers.size() - 1, -1, -1):
 		var t: Dictionary = tracers[k]
-		var a := air.sample(Vector2(t.x, t.y))
+		var a := air.sample_coarse(Vector2(t.x, t.y), 4)
 		var h: PackedVector3Array = t.h
 		h.append(Vector3(t.x, t.y, t.z))
 		if h.size() > 5:

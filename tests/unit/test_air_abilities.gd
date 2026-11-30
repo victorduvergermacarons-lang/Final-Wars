@@ -100,7 +100,7 @@ func test_dragging_the_tornado_steers_it() -> void:
 
 
 func test_the_eye_of_the_storm_carries_enemies_in_and_stuns_them() -> void:
-	hero.mastered[&"A21"] = true
+	hero.mastered[&"A21"] = ContentDB.abilities[&"A21"]
 	var foe := _foe(Vector2(2, 0))
 	var c := hero.move.pos + Vector2(0.5, 0)
 	_cast(&"A15", c)

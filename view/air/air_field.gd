@@ -122,6 +122,7 @@ func advance(dt: float) -> int:
 ## carrying by spinning elements, wander; fronts travel, fade and end.
 func step() -> void:
 	frame += 1
+	_memo.clear()
 	_drop_old_pushes(30)
 	for i in range(runners.size() - 1, -1, -1):
 		var r: Callable = runners[i]
@@ -223,6 +224,21 @@ func sample(p: Vector2) -> Dictionary:
 		_front_at(q, p, acc)
 	return {"w": acc.w, "lift": acc.wl, "oxy": acc.oxy, "spin": acc.spn, "cut": acc.cut, "side": 1.0 if acc.side >= 0.0 else -1.0,
 			"tor": tor, "shell": shell, "updraft": updraft}
+
+
+## sample() on a grid of 2 cells (an eighth of a tile), remembered until the next step:
+## for looks that need no more (wind streaks, dust, wisps, feathers, steam), so a crowd of
+## them near each other costs one sample per spot (air physics phase 4).
+## `size`: the grid's spacing in cells (2, or 4 for wind streaks and steam).
+var _memo := {}
+func sample_coarse(p: Vector2, size := 2) -> Dictionary:
+	var f := 1.0 / float(size)
+	var key := Vector3i(floori(p.x * f), floori(p.y * f), size)
+	var s: Variant = _memo.get(key)
+	if s == null:
+		s = sample(Vector2(key.x, key.y) * float(size) + Vector2.ONE * float(size) * 0.5)
+		_memo[key] = s
+	return s
 
 
 func wind_at(p: Vector2) -> Vector2:

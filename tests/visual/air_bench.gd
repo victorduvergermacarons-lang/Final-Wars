@@ -103,6 +103,10 @@ func _run() -> void:
 	foe.move.place(_world(FOE))
 	foe.move.pos = _world(FOE)
 	await _frames(10)
+	if OS.get_environment("AIR_STRESS") == "1":
+		await _stress()
+		get_tree().quit()
+		return
 	var only := OS.get_environment("AIR_ONLY")
 	var ids: Array = [&"A01", &"A02", &"A05", &"A06"] if only == "" else Array(only.split(",")).map(func(x): return StringName(x))
 	var masteries := [0, 1000] if OS.get_environment("AIR_MASTERY") == "" else [int(OS.get_environment("AIR_MASTERY"))]
@@ -153,6 +157,59 @@ func _run() -> void:
 				await _frames(150)
 	print("AIR BENCH done. Screenshots in ", out_dir)
 	get_tree().quit()
+
+
+## Phase 4's heavy case: four heroes cast Hurricane (with the Eye), Tornado, Storm Front,
+## Cyclone Spin and a held Gust at once, beside two Fire Streams and a rope; frame times
+## and the air's CPU time, before and while.
+func _stress() -> void:
+	_water_on()
+	_stream_on()
+	var look: FireLookDef = load("res://content/effects/fire/F12.tres")
+	var s2 := view.fire.start(look, foe.id, foe.move.pos + Vector2(0, 2), float(foe.move.ground_h), hero.move.pos + Vector2(0, 2), 490.0)
+	view.fire.set_walls(s2, sim.grid)
+	s2.caster_id = -1
+	s2.side_fixed = -1.0
+	s2.hold_steps = 1000000
+	s2.done_after = 1000000
+	var casters: Array[Hero] = [hero]
+	for k in 3:
+		var h := world.add_saved_hero(CharacterData.new_character("Gale%d" % k, ContentDB.heroes[&"adventurer"], ContentDB.elements[&"air"]),
+				ContentDB, sim.zone.id)
+		h.move.place(_world(Vector2(-6 - k * 6, -16 + k * 10)))
+		casters.append(h)
+	for h in casters:
+		Mastery.add_permanent(h, "Air", 1000.0 - Mastery.permanent(h, "Air"))
+		h.refresh_stats()
+		h.mastered[&"A21"] = ContentDB.abilities[&"A21"]
+	await _frames(60)
+	var base := await _frame_ms(60)
+	print("AIR STRESS before: %.2f ms a frame (worst %.2f), air %.2f ms" % [base.x, base.y, FireEffects.air_us / 1000.0])
+	var tgt := _world(E_FIRE)
+	var casts := [[0, &"A15", tgt], [1, &"A10", tgt + Vector2(1, 0)], [2, &"A17", tgt], [3, &"A13", casters[3].move.pos], [0, &"A02", tgt]]
+	for c in casts:
+		world.submit(casters[c[0]].id, {"type": "debug", "line": "cast %s" % c[1], "aim": c[2]})
+		await _frames(2)
+	var worst_air := 0
+	var sum := Vector2.ZERO
+	for i in 6:
+		var d := await _frame_ms(30)
+		worst_air = maxi(worst_air, FireEffects.air_us)
+		sum += d
+		print("AIR STRESS +%d frames: %.2f ms a frame (worst %.2f); air %.2f ms; %d fronts, %d elements, %d tracers, %d drops, %d parts, %d windows" % [
+				(i + 1) * 30, d.x, d.y, FireEffects.air_us / 1000.0, view.fire.air.fronts.size(), view.fire.air.els.size(),
+				view.fire.air_parts.tracers.size(), view.fire.air_parts.drops.size(), view.fire.air_parts.parts.size(), view.fire.effects.size()])
+		print("   air time: ", FireEffects.prof, " particles: ", AirParticles.prof, " kinds: ", _kinds())
+		if i == 1:
+			await _shot("air_stress")
+	print("AIR STRESS while: %.2f ms a frame on average" % (sum.x / 6.0))
+
+
+func _kinds() -> Dictionary:
+	var n := {}
+	for o in view.fire.air_parts.parts:
+		n[o.k] = int(n.get(o.k, 0)) + 1
+	return n
 
 
 func _water_on() -> void:

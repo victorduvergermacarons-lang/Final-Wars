@@ -20,6 +20,10 @@ var viewer_id := -1
 ## CPU time (µs) the fire's GDScript side took this frame (syncing zones, stepping the
 ## looks, uploading their sources), and the most windows in use at once: for benches.
 static var cpu_us := 0
+## The air's share of cpu_us (its step, particles and looks), µs.
+static var air_us := 0
+## Where the air's time went last frame (µs): field step, particles, fire hooks, packing.
+static var prof := {"field": 0, "parts": 0, "on_fire": 0, "pack": 0}
 static var windows_peak := 0
 ## Looks that found every window taken (and were skipped).
 static var dropped := 0
@@ -452,7 +456,9 @@ func advance(dt: float, actors: Array) -> void:
 		return
 	var t0 := Time.get_ticks_usec()
 	_actors = actors
+	var ta := Time.get_ticks_usec()
 	var air_steps := air.advance(dt)
+	prof.field = Time.get_ticks_usec() - ta
 	if air_steps > 0:
 		air_parts.units = _air_units(actors)
 		var vw: Actor = null
@@ -460,13 +466,18 @@ func advance(dt: float, actors: Array) -> void:
 			if a.id == viewer_id:
 				vw = a
 		_glides(vw)
+	var tp := Time.get_ticks_usec()
 	for i in air_steps:
 		air_parts.step(air, _burning)
+	prof.parts = Time.get_ticks_usec() - tp
 	_air_water.clear()
 	for c in air_parts.on_fire:
 		_air_water.append({"pos": AirField.world_of(c), "ground": false})
+	tp = Time.get_ticks_usec()
 	if air_steps > 0 and not air.is_empty():
 		_air_on_fire()
+	prof.on_fire = Time.get_ticks_usec() - tp
+	air_us = Time.get_ticks_usec() - ta
 	var viewer: Actor = null
 	for a in actors:
 		if a.id == viewer_id:
@@ -478,7 +489,9 @@ func advance(dt: float, actors: Array) -> void:
 			continue
 		if sim.due(e.slot, dt) > 0:
 			e.owner = e.side_fixed if e.side_fixed != 0.0 else _side(e.caster_id, viewer, actors)
+			var tk := Time.get_ticks_usec()
 			var pk := air.pack(Vector2(e.origin) + e.follow, FireSim.MAX_AIR)
+			prof.pack = Time.get_ticks_usec() - tk
 			sim.set_air(e.slot, pk.items)
 			e.air_special = int(pk.special)
 			e.push = _push_for(e, actors)
