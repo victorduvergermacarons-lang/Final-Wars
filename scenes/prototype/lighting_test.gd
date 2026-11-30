@@ -16,7 +16,7 @@ func _ready() -> void:
 	game.start_solo(hero_data)
 	var world: World = game.session.world
 	var hero: Hero = world.heroes()[0]
-	for id in [&"F01", &"F03", &"F07"]: # Fire Punch, Fire Dart, Fireball
+	for id in [&"F01", &"F03", &"F07", &"F12", &"F10", &"F18"]: # Fire Punch, Dart, Fireball, Stream, Flame Wheel, Combustion Blast
 		if ContentDB.abilities.has(id):
 			TreeRules.master(hero, ContentDB.abilities[id])
 	world.zone_of(hero.id).request_zone_move(hero.id, &"lighting_test")

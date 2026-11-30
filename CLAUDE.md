@@ -2243,9 +2243,10 @@ One test map; no live zone changes. Checklist: `docs/playtest-checklist-lighting
 - **The map** (`content/prototype/zones/lighting_test.tres`, 30 x 30, `iso_basic`; written by
   `tools/once/make_lighting_test.py`, rows baked by `tools/once/bake_zone_rows.gd -- <file>`):
   grass (0), a terrace (3) behind a grey rock cliff with stairs (2, 1), a plateau (6) with
-  stairs (5, 4) and a one-way ledge (a 3-level drop; Jump is 2), a walled courtyard (walls 4
-  above the terrace: stone in front, wooden planks behind) entered under a stone archway,
-  trees, pillars, Sunstone lamps, a fire lamp, torches on walls and on the cliff face.
+  stairs (5, 4) and a one-way ledge (a 3-level drop; Jump is 2), a courtyard with two walls
+  4 above the terrace (wooden planks, the back ones; the two front walls were taken out so
+  the camera sees in), a free-standing stone archway on its east side, a torch on each wall,
+  trees, pillars, Sunstone lamps, a fire lamp, torches on the cliff face and plateau edge.
   Loaded only in debug builds (`ContentDB.PROTOTYPE_ZONES`, `is_prototype`; tests listing
   the game's zones use `game_zone_count`); linked to no map. Open it with
   `scenes/prototype/lighting_test.tscn` (F6) or `goto lighting_test`.
@@ -2268,11 +2269,14 @@ One test map; no live zone changes. Checklist: `docs/playtest-checklist-lighting
     sent in every snapshot (`day`), so every player sees the same hour. Debug: `time dawn |
     day | dusk | night | <0-1>`, `time hold <hour>`, `time run`; Escape menu buttons.
   - **Lights** (`LightKindDef`: colour, day and night energy, radius in tiles, flicker): a
-    PointLight2D per lamp or torch (`ZoneSprite.light`), squashed 2:1, set on the floor under
-    its source (Godot casts 2D shadows from the light's screen point; a light up on a lamp's
-    head was boxed in by the wall tops behind it). Fire abilities carry light: Fire
-    projectiles while they fly, a 0.55 s flash where a Fire ability goes off, longer where a
-    Fireball bursts (a pool of 8).
+    PointLight2D per lamp or torch (`ZoneSprite.light`), squashed 2:1. A lamp's light is set
+    on the floor under it (Godot casts 2D shadows from the light's screen point; a light up
+    on a lamp's head was boxed in by the wall tops behind it); a torch on a wall face sits up
+    the face, just under its flame and below the wall's top edge, so it lights the wall
+    around it and the floor in front (`sprite_light_anchor`). Fire abilities carry light:
+    Fire projectiles while they fly, a 0.55 s flash where a Fire ability goes off (longer
+    where a Fireball bursts), burning ground from Fire abilities while it burns, and a Fire
+    channel (Fire Stream) halfway along its aim (a pool of 12).
   - **Shadows:** LightOccluder2D lines along the top edges of every face 2 or more levels
     tall (walls, cliffs, pillars), from the heights: the face itself is lit, what is behind
     it (or below a cliff, lit from above) is dark. PCF5 soft edges.
@@ -2301,7 +2305,9 @@ One test map; no live zone changes. Checklist: `docs/playtest-checklist-lighting
   its shadows: to check on a real GPU before a rollout. Online, each player draws their own;
   only two numbers (`day`) travel in the snapshot.
 - **Screenshots:** `tests/visual/lighting_shots.tscn`; demo video `tests/visual/lighting_demo.tscn`
-  (three passes, three render modes; `--write-movie`). Tests: `tests/unit/test_lighting_height.gd`.
+  (three passes, three render modes, six Fire abilities named as they're cast; `--write-movie`;
+  `DEMO_PASS=<n>` records one pass). Since 2026-11-30 the branch carries the latest game
+  (`feature/stances-ultimates` merged in: element kits, fire physics). Tests: `tests/unit/test_lighting_height.gd`.
 
 ## Controller and Hades-style controls (branch `feature/controller`, 2026-11-22)
 
@@ -3503,6 +3509,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Lighting prototype on the latest game; the courtyard opened; wall torches lit from their flame; burning ground and Fire channels give light; six Fire abilities in the demo | User request: record on the latest version (`feature/stances-ultimates`, which holds `fire-optimization`, merged in), remove the two walls nearer the camera, make the building's two torches cast light, use five more Fire abilities. Mine: the archway stays as a free-standing gate; the building's torches moved onto the two back walls, facing the courtyard; the Sunstone lamp that stood in the courtyard moved to the top of the stairs (its light hid the torches'); torches stronger at night (2.2, 5 tiles); a wall torch's light sits 0.4 levels under its flame; the demo adds Fire Dart, Fireball, Fire Stream, Flame Wheel and Combustion Blast. |
 | 2026-11-30 | Lighting and height prototype (branch `prototype/lighting-height` from `main`): a test map, scenery pieces, day and night, lamps, fire lights, shadows, normal maps | User brief and answers: the grid keeps one height per tile, with draw-only walk-under pieces (approved); stand-in art from PixelLab through the art bot (approved; LT-01 made on a branch of its own, `art/lighting-prototype`, so the queue on `art/zone-ground-vael` was left alone); a script for the normal maps (approved; Laigter isn't installed). See **Lighting prototype**. My choices are in the next rows. |
 | 2026-11-30 | The test map is a zone file under `content/prototype/zones/`, loaded only in debug builds, plus a scene that starts in it | The brief suggested a scene file (`maps/prototype/lighting_test.tscn`); maps here are zone files, so the scene only starts a game on it. Tests that list the game's zones leave prototype maps out. Its ambience reuses Millbrook's key (no new sound key). |
 | 2026-11-30 | Scenery pieces (`ZoneSprite`) for art bigger than a tile cell: trees, the archway, lamps, torches | The tileset draws 32 x 32 cells only; a picture with a feet point slots into the same back-to-front pass. A torch on a wall is a piece on the wall tile, offset half a tile toward its face and lifted below its top. |

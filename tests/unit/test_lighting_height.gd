@@ -41,12 +41,15 @@ func test_scenery_bakes_into_walking() -> void:
 	assert_eq(grid.height_at(GATE), 3, "…at the terrace's height")
 	assert_false(grid.is_walkable(Vector2i(26, 3)), "a tree's trunk blocks")
 	assert_false(grid.is_walkable(Vector2i(5, 5)), "the Sunstone lamp's post blocks")
-	assert_true(grid.is_walkable(Vector2i(18, 11)), "a torch on a wall face leaves the ground in front free")
+	assert_true(grid.is_walkable(Vector2i(13, 14)), "a torch on a wall face leaves the ground in front free")
+	assert_true(grid.is_walkable(Vector2i(15, 12)), "…on either wall")
+	assert_true(grid.is_walkable(Vector2i(17, 14)), "the courtyard is open toward the camera (no front walls)")
+	assert_true(grid.is_walkable(Vector2i(14, 16)), "…on both sides")
 
 
 func test_what_covers_a_unit_depends_on_its_height() -> void:
 	var view := _view()
-	var wall := Vector2i(17, 14) # the courtyard's front wall, height 7 (no torch on it)
+	var wall := Vector2i(12, 12) # the courtyard's west wall, height 7 (no torch on it)
 	assert_true(view._covers(grid, wall, 3.0), "a wall covers a hero on the terrace behind it")
 	assert_false(view._covers(grid, wall, 7.0), "…not one level with its top")
 	var terrace := Vector2i(14, 18) # bare terrace ground, height 3
@@ -113,3 +116,15 @@ func test_the_stairs_lead_up_to_the_plateau() -> void:
 	world.advance(2.5)
 	assert_lte(MoveState.tile_of(hero.move.pos).x, 9, "up the stairs")
 	assert_eq(grid.height_at(MoveState.tile_of(hero.move.pos)), 6, "on the plateau")
+
+
+func test_the_building_s_two_torches_light_the_courtyard() -> void:
+	var torches := []
+	for sp: ZoneSprite in zone.sprites:
+		if sp.light == &"torch" and (sp.tile == Vector2i(12, 14) or sp.tile == Vector2i(15, 11)):
+			torches.append(sp)
+	assert_eq(torches.size(), 2, "a torch on each of the building's walls")
+	for sp: ZoneSprite in torches:
+		var floor_tile := sp.tile + Vector2i(roundi(sp.offset.x * 2.0), roundi(sp.offset.y * 2.0))
+		assert_true(grid.is_walkable(floor_tile), "its light sits on the courtyard floor in front of its wall")
+		assert_eq(grid.height_at(floor_tile), 3, "…at the terrace's height")

@@ -4,8 +4,10 @@ extends Node
 ##   1. as the game looks now (no lighting, no normal maps)
 ##   2. with the new lighting (day and night tint, lamps and torches, shadows)
 ##   3. with the new lighting and normal maps
-## A fixed camera at night; the hero walks along the terrace past the wall torch, under
-## the archway into the dark courtyard, and throws a Fire Punch at a training dummy.
+## A fixed camera at night; the hero walks along the terrace, under the archway into the
+## courtyard (lit by the two torches on its walls), and uses six Fire abilities on a
+## training dummy, each named on screen: Fire Punch, Fire Dart, Fireball, Fire Stream,
+## Flame Wheel and Combustion Blast.
 ## Record it with Godot's movie writer, then make an MP4:
 ##   godot --path . --write-movie demo.avi --fixed-fps 30 res://tests/visual/lighting_demo.tscn
 ##   ffmpeg -i demo.avi -c:v libx264 -pix_fmt yuv420p -crf 18 demo.mp4
@@ -19,6 +21,13 @@ const START := Vector2i(19, 9)
 ## The walk: tiles to reach in turn (each a "step" intent), then the punch.
 const PATH := [Vector2i(18, 10), Vector2i(18, 13), Vector2i(17, 13), Vector2i(15, 13)]
 const DUMMY := Vector2i(14, 13)
+## The ranged abilities are cast from a few tiles away, the ones around the hero up close.
+const RANGED_AT := Vector2i(17, 14)
+const CLOSE_AT := Vector2i(15, 14)
+## [ability id, seconds to watch it]: from where the walk ends (beside the dummy).
+const CLOSE_FIRST := [[&"F01", 2.0]]
+const RANGED := [[&"F03", 1.8], [&"F07", 2.6], [&"F12", 4.6]]
+const CLOSE := [[&"F10", 2.6], [&"F18", 4.0]]
 const CAMERA_AT := Vector2i(16, 12)
 
 var game: Game
@@ -27,6 +36,7 @@ var hero: Hero
 var sim: WorldSim
 var dummy: Enemy
 var label: Label
+var ability_label: Label
 
 
 func _ready() -> void:
@@ -65,7 +75,8 @@ func _run() -> void:
 	game.start_solo(CharacterData.new_character("Lumen", ContentDB.heroes[&"adventurer"], ContentDB.elements[&"fire"]))
 	world = game.session.world
 	hero = world.heroes()[0]
-	TreeRules.master(hero, ContentDB.abilities[&"F01"])
+	for e in CLOSE_FIRST + RANGED + CLOSE:
+		TreeRules.master(hero, ContentDB.abilities[e[0]])
 	world.zone_of(hero.id).request_zone_move(hero.id, &"lighting_test")
 	await _frames(10)
 	sim = world.zone_of(hero.id)
@@ -81,9 +92,19 @@ func _run() -> void:
 	label.add_theme_constant_override("outline_size", 10)
 	label.position = Vector2(440, 24)
 	layer.add_child(label)
+	ability_label = Label.new()
+	ability_label.add_theme_font_size_override("font_size", 30)
+	ability_label.add_theme_color_override("font_color", Color(1, 0.7, 0.35))
+	ability_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	ability_label.add_theme_constant_override("outline_size", 10)
+	ability_label.position = Vector2(440, 76)
+	layer.add_child(ability_label)
 	WorldView.camera_follows = false
-	for m in MODES:
-		await _pass(m)
+	# DEMO_PASS=<1-3> records only that pass (checks).
+	var only := OS.get_environment("DEMO_PASS")
+	for i in MODES.size():
+		if only == "" or only == str(i + 1):
+			await _pass(MODES[i])
 	get_tree().quit()
 
 
@@ -97,15 +118,38 @@ func _pass(m: Array) -> void:
 	hero.cooldowns = Cooldowns.new()
 	if dummy == null:
 		dummy = sim.add_enemy(ContentDB.enemies[&"training_dummy"], DUMMY)
+	ability_label.text = ""
 	await _seconds(2.0)
 	for t in PATH:
-		world.submit(hero.id, {"type": "step", "to": t})
-		for i in 150:
-			await _frames(1)
-			if MoveState.tile_of(hero.move.pos) == t and hero.move.vel.length() < 0.05:
-				break
+		await _walk(t)
 	await _seconds(0.4)
-	world.submit(hero.id, {"type": "cast", "ability": &"F01", "target": dummy.id})
-	await _seconds(2.2)
-	world.submit(hero.id, {"type": "cast", "ability": &"F01", "target": dummy.id})
-	await _seconds(2.8)
+	await _casts(CLOSE_FIRST)
+	await _walk(RANGED_AT)
+	await _casts(RANGED)
+	await _walk(CLOSE_AT)
+	await _casts(CLOSE)
+	ability_label.text = ""
+	await _seconds(1.0)
+
+
+func _walk(t: Vector2i) -> void:
+	world.submit(hero.id, {"type": "step", "to": t})
+	for i in 150:
+		await _frames(1)
+		if MoveState.tile_of(hero.move.pos) == t and hero.move.vel.length() < 0.05:
+			break
+
+
+func _casts(list: Array) -> void:
+	for e in list:
+		var id: StringName = e[0]
+		hero.mana = 999.0
+		hero.cooldowns = Cooldowns.new()
+		ability_label.text = ContentDB.abilities[id].display_name
+		world.submit(hero.id, {"type": "cast", "ability": id, "target": dummy.id,
+				"aim": Vector2(DUMMY)})
+		if OS.get_environment("DEMO_LOG") != "":
+			await _frames(2)
+			print("DEMO cast %s: casting=%s, mana=%.0f" % [id, hero.casting.get("kind", ""), hero.mana])
+			get_viewport().get_texture().get_image().save_png(OS.get_environment("DEMO_LOG").path_join("%s.png" % id))
+		await _seconds(e[1])

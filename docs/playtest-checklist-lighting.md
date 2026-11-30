@@ -6,7 +6,7 @@ shadows, stacked height levels) works for our game. Nothing in the real zones ch
 ## Getting there
 
 - [ ] In the Godot editor, open `scenes/prototype/lighting_test.tscn` and press **F6**.
-      You start as "Lumen", a Fire hero who knows Fire Punch, Fire Dart and Fireball, on
+      You start as "Lumen", a Fire hero who knows Fire Punch, Fire Dart, Fireball, Fire Stream, Flame Wheel and Combustion Blast, on
       the test map.
 - [ ] Or, in any game started from the editor: press **`** (the key under Esc) to open the
       console and type `goto lighting_test`.
@@ -23,10 +23,11 @@ shadows, stacked height levels) works for our game. Nothing in the real zones ch
       Try to walk back up the cliff: you can't (it's three levels, your Jump is two).
 - [ ] The terrace's cliff can't be climbed from the grass either; only the stairs work.
 - [ ] Walk behind a tree, a stone pillar, the lamp posts: they hide you.
-- [ ] Walk into the walled courtyard through the stone archway on its east wall. When
+- [ ] Walk into the courtyard through the stone archway on its east side. When
       you stand inside, just behind the arch, the arch is drawn in front of you; when
       you stand under it, its top covers your head; in front of it, you are in front.
-- [ ] Inside the courtyard the walls hide you from the south (camera) side.
+- [ ] The courtyard is open toward the camera: its two walls are the back ones. Walk
+      behind them (on the terrace to the north and west): they hide you.
 - [ ] Spawn an enemy (console: `spawn wolf`) and lead it behind the trees and the
       walls: it is hidden the same way.
 
@@ -43,19 +44,23 @@ shadows, stacked height levels) works for our game. Nothing in the real zones ch
 
 ## Lamps, torches and fire
 
-- [ ] At night the torches on the courtyard's walls, the torch on the cliff face and
-      the fire lamp on the grass throw a warm, flickering pool of light on the ground.
-- [ ] The Sunstone lamps (iron posts with a gold crystal: one by the archway, one on the
+- [ ] At night the two torches on the courtyard's walls light the wall around them and
+      the courtyard floor in front, warm and flickering; the torch on the cliff face and
+      the fire lamp on the grass throw a warm pool of light on the ground.
+- [ ] The Sunstone lamps (iron posts with a gold crystal: one at the top of the terrace's stairs, one on the
       plateau) glow gold and steady; they still give a little light by day.
 - [ ] Lights are much stronger at night than by day.
 - [ ] Throw a Fire Punch (target a dummy or a wolf next to you): a bright orange flash
       lights the ground and the people around it.
-- [ ] Cast Fireball: its light flies with it, and it flashes where it bursts.
+- [ ] Cast Fireball: its light flies with it, and it flashes where it bursts; its fire
+      on the ground keeps giving light while it burns (Burning Ground, Inferno and
+      Combustion Blast's fire too).
+- [ ] Hold Fire Stream: the ground between you and its target is lit while it flows.
 
 ## Shadows
 
-- [ ] Stand in front of the courtyard's east wall at night: its torches light the path
-      in front of the wall, but not the courtyard behind it.
+- [ ] Stand on the terrace behind the courtyard's walls at night (north or west of them):
+      the courtyard's torches light the inside, but not the terrace behind the walls.
 - [ ] From the plateau, the light of its Sunstone lamp stops at the cliff edge: the
       terrace below stays dark.
 - [ ] By day, the cliff, the walls, the pillars and the trees cast a soft shadow on the

@@ -1,7 +1,7 @@
 extends Node
 ## Screenshots of the lighting prototype (2026-11-30) on the lighting test map:
 ## day, dusk and night with normal maps on and off, the same view with no lighting,
-## the hero behind and under the archway, torchlight stopped by the courtyard wall,
+## the hero behind and under the archway, the building's torches lighting the courtyard (walls stop the light),
 ## and a Fire Punch at night (its light and the hero's shadow).
 ##   SHOTS_DIR=<dir> godot --path . res://tests/visual/lighting_shots.tscn
 ## (on a server: under xvfb). SHOTS_ONLY=<name part> takes only matching shots.
@@ -86,11 +86,11 @@ func _run() -> void:
 	await _shot("lt2_behind_archway")
 	await _place(Vector2i(17, 13))
 	await _shot("lt3_under_archway")
-	# Torchlight on the courtyard's front wall lights the path in front of it; the
-	# wall stops it, so the courtyard behind stays dark but for its own torch.
+	# The building's two torches at night light the courtyard in front of their walls;
+	# the walls stop the light, so the terrace behind them stays dark.
 	await _hour(0.8)
-	await _place(Vector2i(19, 14))
-	await _shot("lt4_torch_blocked_by_wall")
+	await _place(Vector2i(15, 14))
+	await _shot("lt4_building_torches")
 	# The plateau and its ledge at night, the Sunstone lamp up top.
 	await _place(Vector2i(6, 9))
 	await _shot("lt5_plateau_ledge_night")

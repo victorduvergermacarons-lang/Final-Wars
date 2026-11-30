@@ -179,6 +179,25 @@ func sprite_ground_point(sp: ZoneSprite) -> Vector2:
 	return Iso.to_screen(Vector2(sp.tile) + sp.offset * 1.25, float(h))
 
 
+## Where a scenery piece's light node stands. A free-standing lamp: the floor point
+## under it (above). A torch on a wall face: up the face, just under its flame and
+## below the wall's top edge (its shadow line), so the glow is centred on the torch
+## and lights the wall around it as well as the floor in front.
+func sprite_light_anchor(sp: ZoneSprite) -> Vector2:
+	if sp.offset == Vector2.ZERO:
+		return sprite_ground_point(sp)
+	var grid: GridModel = session.grid()
+	var floor_tile := sp.tile + Vector2i(roundi(sp.offset.x * 2.0), roundi(sp.offset.y * 2.0))
+	var floor_h := float(grid.height_at(floor_tile) if grid.in_bounds(floor_tile) else grid.height_at(sp.tile))
+	var top := float(grid.height_at(sp.tile))
+	var h := clampf(top + sp.lift - WALL_LIGHT_BELOW_FLAME, floor_h, top - 0.5)
+	return Iso.to_screen(Vector2(sp.tile) + sp.offset * 1.25, h)
+
+
+## Levels a wall torch's light sits under its flame.
+const WALL_LIGHT_BELOW_FLAME := 0.4
+
+
 func _build_map_lights() -> void:
 	var zone: ZoneDef = session.zone()
 	var i := 0
@@ -187,7 +206,7 @@ func _build_map_lights() -> void:
 			continue
 		var kind := def.kind(sp.light)
 		var l := _new_light(kind)
-		l.position = sprite_ground_point(sp)
+		l.position = sprite_light_anchor(sp)
 		_map_lights.append({"node": l, "kind": kind, "phase": float(i) * 1.7, "ground": sprite_ground_point(sp),
 				"tile": sp.tile})
 		i += 1
@@ -201,6 +220,10 @@ func _is_fire(ability_id) -> bool:
 
 
 const FLASH_SECONDS := 0.55
+## A burning zone's light, as a share of a fire light's full energy.
+const ZONE_LIGHT := 0.8
+## How far along a Fire channel (tiles) its light is placed at most (halfway along this).
+const CHANNEL_LIGHT_REACH := 4.0
 
 
 func _on_events(events: Array) -> void:
@@ -252,6 +275,41 @@ func _update_fire(t: float, on: bool) -> void:
 			var tile := MoveState.tile_of(pos)
 			var h := float(grid.height_at(tile)) if grid.in_bounds(tile) else 0.0
 			fire_points.append({"pos": Iso.to_screen(pos, h + 1.5), "ground": Iso.to_screen(pos, h), "fade": 1.0})
+		# Burning ground from Fire abilities (Fireball's and Combustion Blast's fire, Burning
+		# Ground, Inferno, Flame Dash's trail): a light at the zone's middle while it burns,
+		# fading over its last second.
+		var now: float = session.now()
+		for z in session.ground_zones():
+			var tiles: Array = z.get("tiles", [])
+			if tiles.is_empty() or not _is_fire(z.get("ability", "")):
+				continue
+			var left := float(z.get("until", 0.0)) - now
+			if left <= 0.0:
+				continue
+			var mid := Vector2.ZERO
+			for tt in tiles:
+				mid += Vector2(tt)
+			mid /= float(tiles.size())
+			var mt := Vector2i(roundi(mid.x), roundi(mid.y))
+			var zh := float(grid.height_at(mt)) if grid.in_bounds(mt) else 0.0
+			fire_points.append({"pos": Iso.to_screen(mid, zh + 1.0), "ground": Iso.to_screen(mid, zh),
+					"fade": clampf(left, 0.0, 1.0) * ZONE_LIGHT})
+		# A Fire channel (Fire Stream): a light between the caster and where it aims.
+		for a in session.actors():
+			if a.casting.is_empty() or a.casting.get("kind", "") != "channel":
+				continue
+			var cab = a.casting.get("ability")
+			if not (cab is AbilityDef) or (cab as AbilityDef).tree != "Fire":
+				continue
+			var from: Vector2 = a.move.pos
+			var aim = a.casting.get("aim")
+			var to: Vector2 = Vector2(aim) if (aim is Vector2 or aim is Vector2i) else from
+			if to.distance_to(from) > CHANNEL_LIGHT_REACH:
+				to = from + (to - from).normalized() * CHANNEL_LIGHT_REACH
+			var cp: Vector2 = from.lerp(to, 0.5)
+			var ct := MoveState.tile_of(cp)
+			var ch := float(grid.height_at(ct)) if grid.in_bounds(ct) else 0.0
+			fire_points.append({"pos": Iso.to_screen(cp, ch + 1.0), "ground": Iso.to_screen(cp, ch), "fade": 1.0})
 		for f in _flashes:
 			var k := clampf((t - f.start) / maxf(0.01, f.until - f.start), 0.0, 1.0)
 			var fade := (1.0 - k) * (1.0 - k) * minf(1.0, k * 8.0 + 0.4)

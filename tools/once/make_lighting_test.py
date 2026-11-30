@@ -9,9 +9,9 @@ Layout (30 x 30, grid x runs down-right on screen, y down-left; the camera looks
 the south, so larger x + y is nearer):
 - ground (height 0): grass, a dirt path, trees, a fire lamp, two stone pillars;
 - the terrace (height 3) in the middle, its edge a 3-level grey rock cliff (too high to
-  climb: Jump is 2), reached by stairs (levels 2 and 1) on its east side; on it a walled
-  courtyard (walls 4 levels high: stone at the front, wooden planks at the back) entered
-  through a stone archway in its east wall, torches on the walls, a Sunstone lamp;
+  climb: Jump is 2), reached by stairs (levels 2 and 1) on its east side; on it a courtyard
+  with two walls 4 levels high (wooden planks, the back ones; open toward the camera), a
+  free-standing stone archway on its east side, a torch on each wall, a Sunstone lamp;
 - the plateau (height 6) in the north corner, reached from the terrace by stairs (5, 4);
   its other edges drop 3 levels to the terrace: a ledge you can only jump down.
 """
@@ -52,14 +52,14 @@ for y in (4, 5):
 for y in (6, 7):
     put(20, y, TERRACE - 1, "c")
     put(21, y, TERRACE - 2, "c")
-# The courtyard: walls round x 12..17, y 11..16, the gate in the east wall at (17, 13).
+# The courtyard: two walls (the back ones, wooden planks) along x 12 and y 11, open toward
+# the camera (the front walls were taken out at the user's request, 2026-11-30); the
+# archway stands free at the courtyard's east side, at (17, 13).
 GATE = (17, 13)
 for y in range(11, 17):
-    for x in range(12, 18):
-        edge = x in (12, 17) or y in (11, 16)
-        if edge and (x, y) != GATE:
-            back = x == 12 or y == 11
-            put(x, y, TERRACE + WALL, "o" if back else "s")
+    put(12, y, TERRACE + WALL, "o")
+for x in range(13, 18):
+    put(x, 11, TERRACE + WALL, "o")
 # Paths.
 for x in range(22, 30):
     put(x, 7, terrain="p")
@@ -100,12 +100,11 @@ for (x, y, k) in [(26, 3, "pine"), (28, 9, "apple"), (27, 22, "pine"), (22, 24, 
     sprite(k, (x, y), blocks=True)
 sprite("arch", GATE, blocks=False, over=True)
 sprite("lamp", (5, 5), blocks=True, light="sunstone")
-sprite("lamp", (18, 15), blocks=True, light="sunstone")
+sprite("lamp", (18, 7), blocks=True, light="sunstone")  # by the top of the stairs, clear of the courtyard
 sprite("fire_lamp", (24, 12), blocks=True, light="fire_lamp")
 # Torches on wall faces (offset half a tile toward the face, lifted below the top).
-sprite("torch", (17, 11), blocks=False, light="torch", offset=(0.5, 0.0), lift=-1.6)
-sprite("torch", (17, 15), blocks=False, light="torch", offset=(0.5, 0.0), lift=-1.6)
-sprite("torch", (12, 14), blocks=False, light="torch", offset=(0.5, 0.0), lift=-1.6)  # inside, back wall
+sprite("torch", (12, 14), blocks=False, light="torch", offset=(0.5, 0.0), lift=-1.6)  # the building: west wall
+sprite("torch", (15, 11), blocks=False, light="torch", offset=(0.0, 0.5), lift=-1.6)  # the building: north wall
 sprite("torch", (19, 11), blocks=False, light="torch", offset=(0.5, 0.0), lift=-1.0)  # on the cliff face
 sprite("torch", (9, 2), blocks=False, light="torch", offset=(0.5, 0.0), lift=-0.6)    # plateau edge
 
