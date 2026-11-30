@@ -12434,6 +12434,44 @@
       "usage": {
         "seconds": 29.156463146209717
       }
+    },
+    "LT-01-1": {
+      "date": "2026-11-30",
+      "files": [
+        "art/LT-01/LT-01-1_2026-11-30.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "LT-01-2": {
+      "date": "2026-11-30",
+      "files": [
+        "art/LT-01/LT-01-2_2026-11-30.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "LT-01-3": {
+      "date": "2026-11-30",
+      "files": [
+        "art/LT-01/LT-01-3_2026-11-30.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "LT-01-4": {
+      "date": "2026-11-30",
+      "files": [
+        "art/LT-01/LT-01-4_2026-11-30_1.png",
+        "art/LT-01/LT-01-4_2026-11-30_2.png"
+      ],
+      "usage": {}
     }
   },
   "failures": {
@@ -12483,21 +12521,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-16",
-      "made": [
-        "north-east/idle",
-        "north-east/walk",
-        "north-east/cast",
-        "north-east/getting-hit",
-        "north-east/death",
-        "north-east/downed",
-        "north-east/revived"
-      ],
-      "failed": [],
-      "stopped": "",
-      "source": "pixellab.ai web app, Animate with text V3 (by Claude)"
-    },
     {
       "date": "2026-11-16",
       "made": [
@@ -13705,6 +13728,17 @@
         "CL-03-3",
         "CL-03-4",
         "CL-03-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-30",
+      "made": [
+        "LT-01-1",
+        "LT-01-2",
+        "LT-01-3",
+        "LT-01-4"
       ],
       "failed": [],
       "stopped": ""
