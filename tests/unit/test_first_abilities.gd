@@ -11,7 +11,9 @@ const FIRST := ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "
 		"S01", "S04", "B01", "B02", "H01", "H02", "E25", "W25", "W26",
 		# 2026-11-28: the second stances and the ultimates
 		"F17", "W13", "W23", "E06", "E27", "E11", "E20", "E26",
-		"A09", "A10", "A12", "A13", "A24", "A25", "A26"]
+		"A09", "A10", "A12", "A13", "A24", "A25", "A26",
+		# air physics, 2026-11-30: the rest of Air
+		"A04", "A06", "A07", "A11", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A22"]
 ## Built later for tanking (2026-11-17, tests/unit/test_earth_tanking.gd).
 const EARTH_TANKING := ["E07", "E08", "E14", "E15", "W12"] # E02 Stone Skin is in FIRST; W12 built 2026-11-25
 
@@ -220,12 +222,10 @@ func test_earth_wall_digs_a_trench_in_front() -> void:
 
 
 func test_air_step_glides_over_gaps_and_down_without_falling() -> void:
-	# Air Step is a dash (element kits) that also glides (fire / water branch).
+	# Air physics (2026-11-30, bench wins): a 10 s glide steered with the movement keys.
 	var start := hero.move.pos
 	world.cast(hero, _a("A03"), null, start + Vector2(0, -3))
-	world.advance(0.6)
-	assert_true(hero.buffs.is_gliding(world.now), "for 10 s")
-	hero.move.place(Vector2i(start))
+	assert_eq(str(hero.air_move.get("kind", "")), "glide", "for 10 s")
 	world.grid.remove_tile(Vector2i(6, 5))
 	foe.move.place(Vector2i(12, 12))
 	var hb := hero.move.pos
@@ -234,7 +234,7 @@ func test_air_step_glides_over_gaps_and_down_without_falling() -> void:
 		world.step()
 	assert_gt(hero.move.pos.x, hb.x + 1.2, "across the hole at (6, 5)")
 	world.advance(10.5)
-	assert_false(hero.buffs.is_gliding(world.now))
+	assert_true(hero.air_move.is_empty())
 
 
 func test_air_step_drops_from_any_height_without_falling() -> void:
@@ -402,24 +402,14 @@ func test_gust_interrupts_a_cast() -> void:
 	assert_true(foe.casting.is_empty())
 
 
-func test_air_step_is_a_short_dash_that_fills_a_wind_charge() -> void:
-	# 2026-11-22: a dash, not a burst of speed; a third as long since 2026-11-29 (user).
-	foe.move.place(Vector2i(5, 9))
-	var from := hero.move.pos
-	world.cast(hero, _a("A03"), null, from + Vector2(0, -5))
-	world.advance(0.6)
-	assert_almost_eq(from.distance_to(hero.move.pos), 1.7, 0.3)
-	assert_eq(hero.element_points, 1)
-
-
 ## Free movement, phase 4: every implemented ability's shape (docs/FREE_MOVEMENT_PLAN.md §6).
 func test_each_ability_has_the_planned_hitbox() -> void:
 	var H := HitboxDef.Shape
 	var want := {"F01": H.CONE, "F02": H.CONE, "F03": H.PROJECTILE, "F04": H.NONE, "F05": H.DASH,
 		"F06": H.RECT, "F07": H.PROJECTILE, "F08": H.TILES, "F09": H.CONE, "F22": H.TARGETED, "W01": H.TARGETED,
 		"W02": H.TARGETED, "W03": H.TARGETED, "W04": H.PROJECTILE, "W05": H.TARGETED, "W06": H.RECT,
-		"W07": H.TARGETED, "W08": H.TARGETED, "W09": H.TILES, "A01": H.CONE, "A02": H.PROJECTILE,
-		"A03": H.DASH, "A05": H.PROJECTILE, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
+		"W07": H.TARGETED, "W08": H.TARGETED, "W09": H.TILES, "A01": H.CONE, "A02": H.CONE,
+		"A03": H.NONE, "A05": H.PROJECTILE, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
 		"E05": H.TILES, "S01": H.CONE, "S04": H.DASH, "B01": H.PROJECTILE, "B02": H.PROJECTILE,
 		"H01": H.CONE, "H02": H.SELF_CIRCLE, "E25": H.CONE, "W25": H.DASH, "W26": H.SELF_CIRCLE,
 		# fire physics (2026-11-28)
@@ -427,8 +417,11 @@ func test_each_ability_has_the_planned_hitbox() -> void:
 		# the second stances and the ultimates (2026-11-28)
 		"F11": H.NONE, "F12": H.RECT, "F17": H.TARGETED, "F18": H.SELF_CIRCLE, "W13": H.SELF_CIRCLE,
 		"W23": H.SELF_CIRCLE, "E06": H.CIRCLE, "E27": H.NONE, "E11": H.CONE, "E20": H.TILES, "E26": H.LEAP,
-		"A09": H.NONE, "A10": H.NONE, "A12": H.NONE, "A13": H.SELF_CIRCLE, "A24": H.CONE, "A25": H.RECT,
-		"A26": H.TARGETED}
+		"A09": H.NONE, "A10": H.CIRCLE, "A12": H.TARGETED, "A13": H.SELF_CIRCLE, "A24": H.CONE, "A25": H.RECT,
+		"A26": H.TARGETED,
+		# air physics (2026-11-30)
+		"A04": H.PROJECTILE, "A06": H.CIRCLE, "A07": H.TARGETED, "A11": H.CIRCLE, "A14": H.BLINK, "A15": H.CIRCLE,
+		"A16": H.TARGETED, "A17": H.CIRCLE, "A18": H.SELF_CIRCLE, "A19": H.NONE, "A20": H.NONE, "A22": H.PROJECTILE}
 	assert_eq(want.size(), FIRST.size())
 	for id in FIRST:
 		var hb: HitboxDef = _a(id).hitbox

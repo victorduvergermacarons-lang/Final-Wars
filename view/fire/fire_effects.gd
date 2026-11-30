@@ -61,6 +61,12 @@ var burnt := {}
 var _zones_seen := {}
 ## Air abilities pushing the fire's air: [{"from", "to", "left"}] (steps left).
 var _gusts: Array = []
+## The host's Air areas that live on (session.air_areas(), set each frame by the view).
+var air_areas: Array = []
+## Every unit, from the last advance() (the Air looks follow them).
+var _actors: Array = []
+## Each gliding hero's puff state (AirKinds.glide_step), by actor id.
+var _glide_st := {}
 ## Water for the fire this frame (WaterRopes.water_points).
 var water: Array = []
 ## Extra water for benches and tests (kept; added to `water`).
@@ -287,6 +293,9 @@ func _ground_window(tiles: Array, ab: StringName, grid: GridModel, zone: ZoneDef
 ## An Air ability went off: its wind pushes the fire's air from `from` toward `to`.
 func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> void:
 	for ev in events:
+		if str(ev.get("type", "")) == "cast" and bool(ev.get("air", false)):
+			start_air(ev)
+			continue
 		if str(ev.get("type", "")) in ["cast", "release"] and bool(ev.get("fire", false)):
 			# An ability released ahead of its hit (Fire Whip) starts its look at the release.
 			var ab: AbilityDef = abilities.get(StringName(ev.get("ability", "")))
@@ -300,6 +309,82 @@ func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> 
 		if ab == null or ab.tree != "Air":
 			continue
 		_gusts.append({"from": Vector2(ev.from), "to": Vector2(ev.to), "left": 20})
+
+
+## An Air ability's look (air physics phase 3), from its cast event: from the caster's
+## point toward the aim, at the caster's Air Mastery, sided for this viewer; what moves on
+## the host (the caster, the target, Tornado) is followed through `world`.
+func start_air(ev: Dictionary) -> void:
+	var id := StringName(ev.get("ability", ""))
+	if not AirKinds.has(id):
+		return
+	var cid := int(ev.get("source", -1))
+	var viewer := _actor_of(viewer_id)
+	var side := _side(cid, viewer, _actors)
+	var caster := _actor_of(cid)
+	var target := _actor_of(int(ev.get("target", -1)))
+	var held := func() -> bool:
+		var a := _actor_of(cid)
+		return a != null and a.alive and not a.casting.is_empty() and (a.casting.ability as AbilityDef).id == id
+	var aim := func() -> float:
+		var a := _actor_of(cid)
+		if a == null:
+			return 0.0
+		var p: Variant = a.casting.get("aim") if not a.casting.is_empty() else null
+		if p is Vector2 and (p as Vector2).distance_to(a.move.pos) > 0.01:
+			return ((p as Vector2) - a.move.pos).angle()
+		return a.facing_vector().angle()
+	var world := {"parts": air_parts, "target": target.id if target != null else -1,
+			"foe": target != null and caster != null and target.is_hostile_to(caster), "eye": bool(ev.get("eye", false)),
+			"pos": func(aid: int) -> Variant:
+				var a := _actor_of(aid)
+				return AirField.cell_of(a.move.pos) if a != null else null,
+			"vel": func(aid: int) -> Vector2:
+				var a := _actor_of(aid)
+				return a.move.vel * AirField.CELLS_PER_TILE / AirField.STEPS_PER_SECOND if a != null else Vector2.ZERO,
+			"entity": func(kind: String, caster_id: int) -> Dictionary:
+				for en in air_areas:
+					if str(en.get("kind", "")) == kind and int(en.get("caster", -1)) == caster_id:
+						return en
+				return {},
+			"gliders": func() -> Array:
+				var out := []
+				for a in _actors:
+					if a is Hero and a.alive and str((a as Hero).air_move.get("kind", "")) == "glide" \
+							and (viewer == null or not a.is_hostile_to(viewer)):
+						out.append(AirField.cell_of(a.move.pos))
+				return out}
+	AirKinds.start(air, id, AirField.cell_of(Vector2(ev.get("from", Vector2.ZERO))), AirField.cell_of(Vector2(ev.get("to", Vector2.ZERO))),
+			float(ev.get("mastery", 0.0)), side, held, cid, aim, world)
+
+
+func _actor_of(id: int) -> Actor:
+	if id < 0:
+		return null
+	for a in _actors:
+		if a.id == id:
+			return a
+	return null
+
+
+## Air Step and Weightless: every gliding hero puffs (AirKinds.glide_step).
+func _glides(viewer: Actor) -> void:
+	var seen := {}
+	for a in _actors:
+		if not (a is Hero) or not a.alive:
+			continue
+		var am: Dictionary = (a as Hero).air_move
+		if str(am.get("kind", "")) != "glide":
+			continue
+		seen[a.id] = true
+		var st: Dictionary = _glide_st.get(a.id, {})
+		_glide_st[a.id] = st
+		var side := _side(a.id, viewer, _actors)
+		AirKinds.glide_step(air, air_parts, AirField.cell_of(a.move.pos), a.move.vel * AirField.CELLS_PER_TILE / AirField.STEPS_PER_SECOND,
+				am.get("P", {}), st, side)
+	for id in _glide_st.keys():
+		if not seen.has(id):
+			_glide_st.erase(id)
 
 
 ## This step's air and water on the effect: gusts push its air along their line;
@@ -366,9 +451,15 @@ func advance(dt: float, actors: Array) -> void:
 	if sim == null:
 		return
 	var t0 := Time.get_ticks_usec()
+	_actors = actors
 	var air_steps := air.advance(dt)
 	if air_steps > 0:
 		air_parts.units = _air_units(actors)
+		var vw: Actor = null
+		for a in actors:
+			if a.id == viewer_id:
+				vw = a
+		_glides(vw)
 	for i in air_steps:
 		air_parts.step(air, _burning)
 	_air_water.clear()

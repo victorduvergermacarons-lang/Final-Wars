@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-302 keys, 13 with a file, 289 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+327 keys, 13 with a file, 314 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -334,22 +334,47 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 |-----|-----------|------|
 | `air_airflow_cast` | Airflow is used | **missing** |
 | `air_airflow_hit` | Airflow lands on someone | **missing** |
+| `air_blade_cast` | Air Blade is used | **missing** |
+| `air_blade_hit` | Air Blade lands on someone | **missing** |
 | `air_blast_cast` | Air Blast is used | **missing** |
 | `air_blast_hit` | Air Blast lands on someone | **missing** |
 | `air_cyclone_spin_cast` | Cyclone Spin is used | **missing** |
 | `air_cyclone_spin_hit` | Cyclone Spin lands on someone | **missing** |
 | `air_gust_cast` | Gust is used | yes |
 | `air_gust_hit` | Gust lands on someone | **missing** |
+| `air_hurricane_cast` | Hurricane is used | **missing** |
+| `air_hurricane_hit` | Hurricane lands on someone | **missing** |
 | `air_palm_cast` | Air Palm is used | **missing** |
 | `air_palm_hit` | Air Palm lands on someone | yes |
+| `air_pressure_lock_cast` | Pressure Lock is used | **missing** |
+| `air_pressure_lock_hit` | Pressure Lock lands on someone | **missing** |
 | `air_scooter_cast` | Air Scooter is used | **missing** |
+| `air_scooter_hit` | Air Scooter lands on someone | **missing** |
+| `air_sky_dancer_cast` | Sky Dancer is used | **missing** |
+| `air_sphere_cast` | Air Sphere is used | **missing** |
 | `air_step_cast` | Air Step is used | **missing** |
+| `air_stolen_breath_cast` | Stolen Breath is used | **missing** |
+| `air_stolen_breath_hit` | Stolen Breath lands on someone | **missing** |
+| `air_storm_front_cast` | Storm Front is used | **missing** |
+| `air_storm_front_hit` | Storm Front lands on someone | **missing** |
 | `air_suffocate_cast` | Suffocate is used | **missing** |
+| `air_suffocate_hit` | Suffocate lands on someone | **missing** |
 | `air_suffocating_grip_cast` | Suffocating Grip is used | **missing** |
 | `air_suffocating_grip_hit` | Suffocating Grip lands on someone | **missing** |
 | `air_tornado_cast` | Tornado is used | **missing** |
+| `air_tornado_hit` | Tornado lands on someone | **missing** |
+| `air_updraft_cast` | Updraft is used | **missing** |
+| `air_updraft_slam_cast` | Updraft slam is used | **missing** |
+| `air_updraft_slam_hit` | Updraft slam lands on someone | **missing** |
+| `air_vortex_cast` | Vortex is used | **missing** |
+| `air_vortex_hit` | Vortex lands on someone | **missing** |
+| `air_weightless_cast` | Weightless is used | **missing** |
 | `air_wind_fists_cast` | Wind Fists is used | **missing** |
 | `air_wind_fists_hit` | Wind Fists lands on someone | **missing** |
+| `air_wind_snare_cast` | Wind Snare is used | **missing** |
+| `air_wind_snare_hit` | Wind Snare lands on someone | **missing** |
+| `air_wind_walk_cast` | Wind Walk is used | **missing** |
+| `air_wind_walk_hit` | Wind Walk lands on someone | **missing** |
 
 ### Creatures (audio/sfx/creatures)
 

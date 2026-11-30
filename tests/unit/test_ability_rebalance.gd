@@ -51,7 +51,7 @@ func test_air_hits_with_physical_attack() -> void:
 	for id in ContentDB.abilities:
 		var a: AbilityDef = ContentDB.abilities[id]
 		if a.is_tree_ability() and a.tree == "Air":
-			assert_false("Magic Atk" in str(a.sheet.scales_with_text), "%s: no Magic Attack" % id)
+			assert_false("Magic Atk" in str(a.sheet.get("scales_with_text", "")), "%s: no Magic Attack" % id)
 
 
 func test_the_importer_reads_coefficients() -> void:

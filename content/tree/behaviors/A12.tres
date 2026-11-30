@@ -1,20 +1,35 @@
 [gd_resource type="Resource" script_class="AbilityDef" format=3]
 
-[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
-[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="2_def"]
-[ext_resource type="Resource" path="res://content/buffs/suffocating.tres" id="b0"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="h"]
+[ext_resource type="Resource" path="res://content/buffs/air_suffocated.tres" id="b0"]
 
 [sub_resource type="Resource" id="eff_0"]
-script = ExtResource("1_eff")
+script = ExtResource("e")
+damage_type = 0
+base_amount = -1.0
+sheet_scaling = true
+power = 0.35
+
+[sub_resource type="Resource" id="eff_1"]
+script = ExtResource("e")
 kind = 4
 buff = ExtResource("b0")
 
+[sub_resource type="Resource" id="hb"]
+script = ExtResource("h")
+shape = 1
+reach = 5.0
+
 [resource]
-script = ExtResource("2_def")
+script = ExtResource("d")
 id = &"A12"
-target = 0
-max_range = 0
-mana_cost = 15
-targeting = 4
+targeting = 1
+mana_cost = 15.0
 ultimate = true
-effects = Array[ExtResource("1_eff")]([SubResource("eff_0")])
+ranged = true
+channel_seconds = 3.0
+channel_tick_seconds = 1.0
+effects = Array[ExtResource("e")]([SubResource("eff_0"), SubResource("eff_1")])
+hitbox = SubResource("hb")

@@ -21,7 +21,7 @@ func apply(buff: BuffDef, now: float, tick_amount: float = 0.0, source: int = -1
 	_active[buff.id] = {"stacks": stacks, "def": buff, "expires": now + duration, "tick_amount": tick_amount,
 			"tick_damage": opts.get("tick_damage", false), "damage_type": opts.get("damage_type", 0),
 			"next_tick": now + buff.tick_seconds, "source": source, "shield": float(opts.get("shield", 0.0)),
-			"shield_max": float(opts.get("shield", 0.0)), "charges": buff.charges}
+			"shield_max": float(opts.get("shield", 0.0)), "charges": buff.charges, "data": opts.get("data", {})}
 
 
 ## Restores a buff with a known expiry time (client mirrors).
@@ -31,6 +31,11 @@ func set_expiry(buff: BuffDef, expires: float) -> void:
 
 
 ## Active buff ids, as a set.
+## The data a buff was applied with (opts "data"), {} if none.
+func data_of(id: StringName) -> Dictionary:
+	return _active.get(id, {}).get("data", {})
+
+
 func ids() -> Dictionary:
 	var out := {}
 	for id in _active:

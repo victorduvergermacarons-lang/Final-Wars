@@ -87,7 +87,11 @@ func test_tooltips_say_where_an_item_stands() -> void:
 	assert_string_contains(ready, "Right-click or drag onto Learning")
 	var locked := ItemTooltip.text(ContentDB.items[&"lash_of_embers_scroll"], hero, rules, false)
 	assert_string_contains(locked, "Locked")
-	var later := ItemTooltip.text(ContentDB.items[&"snaring_wind_scroll"], hero, rules, false)
+	var unbuilt: ItemDef = null # a scroll whose ability isn't built (Wind Snare was, 2026-11-30)
+	for it: ItemDef in ContentDB.items.values():
+		if unbuilt == null and not it.teaches.is_empty() and not it.teaches[0].implemented:
+			unbuilt = it
+	var later := ItemTooltip.text(unbuilt, hero, rules, false)
 	assert_string_contains(later, "isn't in the game yet")
 	var weapon := ItemTooltip.text(ContentDB.items[&"iron_mallet"], hero, rules, false)
 	assert_string_contains(weapon, "Wield it, then drag it onto Learning")

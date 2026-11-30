@@ -204,6 +204,7 @@ static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glid
 	var over_props := flying and actor is Hero
 	var hover := actor.buffs.hovers(now) or AirMove.is_kind(actor, now, "scooter")
 	var sky := AirMove.is_kind(actor, now, "sky")
+	glide = glide or AirMove.is_kind(actor, now, "glide") # Air Step and Weightless cross holes
 	var r := m.radius
 	var jump := StatCalc.jump_levels(actor.stats)
 	var from_h := m.ground_h + int(ceilf(m.z)) if m.falling() else m.ground_h

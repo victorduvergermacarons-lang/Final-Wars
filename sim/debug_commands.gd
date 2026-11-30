@@ -15,7 +15,8 @@ const HELP := """Commands:
   goto <zone>                  go to a zone's start (town, crossing, deepcut_road, deepcut, windsteppe, greenfields, wilds, tidereach_shore, silent_shaft)
   gold <n>                     set your gold
   fx <ability>                 play an ability's effects from you toward the cursor (no damage, no cooldown)
-  fx <Tree>:<n>                hold a stance (its look) without its checks; Shift leaves it"""
+  fx <Tree>:<n>                hold a stance (its look) without its checks; Shift leaves it
+  cast <ability> [x y]         cast an ability for real at the cursor (or tile x y): mastered if needed, cooldowns and mana reset"""
 
 ## Stats that scale with an enemy's level when spawned above or below its own.
 const LEVEL_STATS := [Stat.Id.HP, Stat.Id.PHYS_ATK, Stat.Id.MAG_ATK, Stat.Id.PHYS_DEF, Stat.Id.MAG_DEF]
@@ -53,6 +54,8 @@ static func run(world: WorldSim, hero: Hero, line: String, content, aim = null) 
 			return _goto(world, hero, args, content)
 		"fx":
 			return _fx(world, hero, args, content, aim)
+		"cast":
+			return _cast(world, hero, args, content, aim)
 		"gold":
 			if args.size() != 1 or not args[0].is_valid_int():
 				return _fail("Usage: gold <n>")
@@ -315,3 +318,36 @@ static func _ok(text: String, events: Array = []) -> Dictionary:
 
 static func _fail(text: String) -> Dictionary:
 	return {"ok": false, "text": text, "events": []}
+
+
+## cast <ability id or "name"> [x y]: casts any ability for real (mastering it first if need
+## be), at the tile point given, else the aim, else 3 tiles ahead: the Air abilities that
+## have no kit button yet (air physics).
+static func _cast(world: WorldSim, hero: Hero, args: Array, content, aim: Variant) -> Dictionary:
+	if args.is_empty():
+		return _fail("Usage: cast <ability> [x y]")
+	var name := " ".join(args.slice(0, 1))
+	var ab: AbilityDef = null
+	for a in content.abilities.values():
+		if String(a.id).to_lower() == name.to_lower() or a.display_name.to_lower() == name.to_lower():
+			ab = a
+	if ab == null:
+		return _fail("No ability '%s'." % name)
+	var at: Vector2 = hero.move.pos + hero.facing_vector() * 3.0
+	if args.size() >= 3 and args[1].is_valid_float() and args[2].is_valid_float():
+		at = Vector2(float(args[1]), float(args[2]))
+	elif aim is Vector2:
+		at = aim
+	if not hero.mastered.has(ab.id):
+		TreeRules.master(hero, ab)
+	hero.cooldowns = Cooldowns.new()
+	hero.mana = hero.current_stats(world.now).mana
+	var target: Actor = null
+	if ab.targeting == AbilityDef.TargetingMode.TARGETED:
+		var bd := 3.0
+		for a in world.ctx.actors.values():
+			if a != hero and a.alive and not (a is Npc) and a.move.pos.distance_to(at) < bd:
+				bd = a.move.pos.distance_to(at)
+				target = a
+	var r := world.cast(hero, ab, target, at)
+	return _ok("Cast %s: %s" % [ab.display_name, AbilityResolver.Result.keys()[r]])

@@ -166,6 +166,7 @@ func test_the_air_scooter_falls_off_when_hit_and_fills_wind_charges() -> void:
 	var events: Array[Dictionary] = []
 	AbilityResolver.deal_damage(world.ctx, foe, hero, &"bite", 5.0, false, events)
 	assert_false(hero.buffs.has(&"air_scooter", world.now), "a hit knocks you off")
+	assert_true(AirMove.mode(hero, world.now).is_empty(), "and the ride ends (air physics)")
 
 
 func test_the_tornado_pulls_enemies_in_and_hurts_them() -> void:

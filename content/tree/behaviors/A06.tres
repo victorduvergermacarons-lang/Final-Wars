@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="h"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("e")
+damage_type = 0
+base_amount = -1.0
+sheet_scaling = true
+power = 0.4
+
+[sub_resource type="Resource" id="hb"]
+script = ExtResource("h")
+shape = 4
+reach = 7.0
+radius = 2.5
+
+[resource]
+script = ExtResource("d")
+id = &"A06"
+targeting = 3
+mana_cost = 14.0
+ranged = true
+effects = Array[ExtResource("e")]([SubResource("eff_0")])
+hitbox = SubResource("hb")

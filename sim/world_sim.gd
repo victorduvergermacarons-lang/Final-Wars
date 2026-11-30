@@ -79,6 +79,9 @@ var quests := {}
 ## Kill, talk and reach credit is shared with heroes this close (party = everyone).
 const QUEST_SHARE_RADIUS := 15
 var _projectiles: Array[Projectile] = []
+## The Air abilities' areas that live on (air physics: Tornado, Hurricane, Storm Front,
+## Pressure Lock) and the air's per-tick rules (Air Sphere, Air Scooter, Updraft).
+var air := AirEntities.new()
 ## Telegraphed areas and lobbed shots waiting to land (CastResolver pending hits).
 var _pending_hits: Array = []
 ## Released abilities waiting for their strike (AbilityDef.release_delay_seconds):
@@ -449,6 +452,7 @@ func step() -> Array[Dictionary]:
 	_update_casts()
 	_update_releases()
 	_update_delayed_casts()
+	air.tick(self, rules.tick_seconds)
 	_update_projectiles()
 	_update_pending_hits()
 	_update_terrain_and_zones()
@@ -944,6 +948,8 @@ func path_for(actor: Actor, goal: Vector2i, blocked: Dictionary, max_expanded: i
 ## Uses an ability. `aim` (Vector2/Vector2i tile coordinates) is for Milestone 3
 ## skillshots and ground abilities; it defaults to the target's tile.
 func cast(caster: Actor, ability: AbilityDef, target: Actor, aim: Variant = null) -> AbilityResolver.Result:
+	if aim is Vector2:
+		_cast_aims[caster.id] = aim
 	if ability.targeting != AbilityDef.TargetingMode.LEGACY:
 		return _cast_targeted(caster, ability, target, aim)
 	var out := AbilityResolver.cast(ctx, caster, ability, target)
@@ -1421,7 +1427,9 @@ func _add_air_look(e: Dictionary) -> void:
 	e["to"] = to
 	e["at"] = now
 	e["mastery"] = mastery
-	AirHostRules.on_cast(self, caster, ability, to, mastery)
+	if ability.id == &"A15":
+		e["eye"] = caster is Hero and (caster as Hero).mastered.has(&"A21") # the Eye of the Storm's look
+	AirHostRules.on_cast(self, caster, ability, to, mastery, target)
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else
@@ -2064,6 +2072,8 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_pose(hero, str(intent.get("mode", "")))
 		"channel_aim":
 			reason = _intent_channel_aim(hero, intent.aim)
+		"air_drag":
+			air.drag(hero.id, intent.point, bool(intent.get("restart", false)))
 		"stance":
 			reason = _intent_stance(hero, intent.get("tree", ""), intent.get("stance", 0), intent.get("target", -1),
 					intent.get("aim"))

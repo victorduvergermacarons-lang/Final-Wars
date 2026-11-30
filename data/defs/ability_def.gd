@@ -306,6 +306,9 @@ var release_delay_seconds: float = 0.0
 @export var tier: int = 0
 ## Tree abilities without behavior data yet can't be learned or used.
 @export var implemented: bool = true
+## Its gameplay is run by the host's Air rules (AirHostRules / AirEntities: movement,
+## areas that live on), not by `effects`, which may be empty (air physics, 2026-11-30).
+@export var gameplay_by_rules: bool = false
 
 # --- Fire physics (2026-11-28) ---
 ## Hit when a leap lands (Phoenix Kick), on everyone within `landing_radius` tiles of
@@ -374,7 +377,7 @@ func validate() -> PackedStringArray:
 		errors.append("%s: invalid range %d..%d" % [id, min_range, max_range])
 	if mana_cost < 0.0 or cooldown_seconds < 0.0:
 		errors.append("%s: negative cost or cooldown" % id)
-	if effects.is_empty() and implemented:
+	if effects.is_empty() and implemented and not gameplay_by_rules:
 		errors.append("%s: no effects" % id)
 	if shape != Shape.TARGETED and target != TargetType.ENEMY and target != TargetType.ALLY:
 		errors.append("%s: FRONT/LINE abilities must affect ENEMY or ALLY" % id)

@@ -99,10 +99,12 @@ static func flame_line(a: Actor) -> Array:
 
 
 ## Runs the rules for an Air ability that just went off. `heal_amount` the mist's heal.
-static func on_cast(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector2, mastery: float) -> void:
+static func on_cast(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector2, mastery: float, target: Actor = null) -> void:
 	var vb := verbs(ability.id)
 	if vb.is_empty():
 		return
+	_start(sim, caster, ability, to, mastery, target)
+	_movement(sim, caster, ability, mastery)
 	var ar := area(ability.id, mastery, caster.move.pos, to)
 	if ar.is_empty():
 		return
@@ -127,13 +129,60 @@ static func on_cast(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vecto
 		for e in units:
 			if e is Hero and e.alive and e.is_hostile_to(caster) and (e as Hero).rope and covers(ar, e.move.pos, e.move.radius):
 				drop_water(sim, e as Hero, "cut", 0.0)
-	_movement(sim, caster, ability, mastery)
 	if ability.id == &"A18" and caster is Hero:
 		var air_m := Mastery.total(caster as Hero, "Air", sim.now)
 		for e in units:
 			if e is Hero and e.alive and (e as Hero).rope and covers(ar, e.move.pos, e.move.radius) \
 					and Mastery.total(e as Hero, "Water", sim.now) < air_m:
 				drop_water(sim, e as Hero, "pinned", 0.0)
+
+
+## The areas that live on, and the abilities whose gameplay the engine's effects don't cover.
+static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector2, mastery: float, target: Actor) -> void:
+	var ang := (to - caster.move.pos).angle() if to.distance_to(caster.move.pos) > 0.01 else caster.facing_vector().angle()
+	match ability.id:
+		&"A10":
+			sim.air.add_tornado(sim, caster, to, ang, mastery)
+		&"A15":
+			var eye: bool = caster is Hero and (caster as Hero).mastered.has(&"A21")
+			sim.air.add_hurricane(sim, caster, to, mastery, eye)
+		&"A17":
+			sim.air.add_storm_front(sim, caster, ang, mastery)
+		&"A18":
+			sim.air.add_pressure_lock(sim, caster, caster.move.pos, mastery)
+		&"A16": # Updraft: the target and anyone beside him in the column, 2 s, then the slam
+			var P := AirSettings.settings(&"A16", mastery)
+			var c: Vector2 = target.move.pos if target != null else to
+			for a in sim.ctx.actors.values():
+				if a.alive and a.is_hostile_to(caster) and not (a is Npc) \
+						and (a == target or a.move.pos.distance_to(c) <= float(P.rc) * 1.5 / CELLS + a.move.radius):
+					sim.air.lift(sim, caster, a, 2.0)
+		&"A11": # Air Sphere: on the unit targeted, else the one nearest the aim, else yourself
+			var u: Actor = target
+			if u == null:
+				var bd := to.distance_to(caster.move.pos)
+				u = caster
+				for a in sim.ctx.actors.values():
+					if a.alive and not (a is Npc) and a.move.pos.distance_to(to) < bd:
+						bd = a.move.pos.distance_to(to)
+						u = a
+			var P := AirSettings.settings(&"A11", mastery)
+			var b: BuffDef = load("res://content/buffs/air_sphere.tres")
+			u.buffs.apply(b, sim.now, 0.0, caster.id, {"duration": 4.0, "data": {"R": float(P.R), "foe": u.is_hostile_to(caster), "caster": caster.id}})
+			sim.emit({"type": "air_sphere", "source": caster.id, "target": u.id, "foe": u.is_hostile_to(caster)})
+		&"A06": # Vortex: enemies within its circle pulled a tile toward its centre
+			for a in sim.ctx.actors.values():
+				if a.alive and a.is_hostile_to(caster) and not (a is Npc) and a.move.pos.distance_to(to) <= 2.5 + a.move.radius:
+					var d: Vector2 = to - a.move.pos
+					if d.length() > 0.3 and not (a is Enemy and (a as Enemy).def.immobile):
+						Hitbox.slide(sim.ctx, a, d.normalized(), minf(1.0, d.length() - 0.3), 0.1)
+		&"A14": # Wind Walk: the landing bursts (enemies beside the landing point)
+			var hit: AbilityDef = load("res://content/abilities/air_windwalk_burst.tres")
+			for a in sim.ctx.actors.values():
+				if a.alive and a.is_hostile_to(caster) and not (a is Npc) and a.move.pos.distance_to(to) <= 1.0 + a.move.radius:
+					var events: Array[Dictionary] = []
+					AbilityResolver.apply_effects(sim.ctx, caster, hit, a, events)
+					sim._emit_resolved(events)
 
 
 ## The movement abilities: Air Step (glide 10 s), Weightless (the caster and allies within

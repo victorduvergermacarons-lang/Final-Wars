@@ -207,6 +207,10 @@ func ground_zones() -> Array:
 	return mirror.ground_zones
 
 
+func air_areas() -> Array:
+	return mirror.air_areas
+
+
 func world_flags() -> Dictionary:
 	return mirror.world_flags
 

@@ -177,6 +177,16 @@ static func sanitize(raw: Variant) -> Dictionary:
 			if typeof(on) != TYPE_BOOL:
 				return {}
 			out.on = on
+		"air_drag":
+			# Steering one's Tornado (air physics): drag toward `point`; `restart` sets a new
+			# point to drag from.
+			var dp = raw.get("point")
+			if typeof(dp) == TYPE_VECTOR2I:
+				dp = Vector2(dp)
+			if typeof(dp) != TYPE_VECTOR2 or not dp.is_finite() or absf(dp.x) > 10000.0 or absf(dp.y) > 10000.0:
+				return {}
+			out.point = dp
+			out.restart = bool(raw.get("restart", false))
 		"channel_aim":
 			var caim = raw.get("aim")
 			if typeof(caim) == TYPE_VECTOR2I:

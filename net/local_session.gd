@@ -130,6 +130,11 @@ func ground_zones() -> Array:
 	return zone_sim().ground_zones()
 
 
+## The Air areas that live on (Tornado, Hurricane, Storm Front, Pressure Lock).
+func air_areas() -> Array:
+	return zone_sim().air.to_snap()
+
+
 func world_flags() -> Dictionary:
 	return world.world_flags
 

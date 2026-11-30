@@ -88,16 +88,11 @@ func test_stone_skin_stacks_a_third_each_press() -> void:
 	assert_eq(hero.buffs.stacks(&"stone_skin", world.now), 3)
 
 
-func test_air_step_dashes_and_fills_a_wind_charge() -> void:
-	var from := hero.move.pos
-	_cast(&"A03", from + Vector2(5, 0))
-	world.advance(0.6)
-	assert_almost_eq(hero.move.pos.distance_to(from), 1.7, 0.3, "a short dash: a third of 5 tiles (user, 2026-11-29)")
+func test_air_step_glides_and_fills_a_wind_charge() -> void:
+	# Air physics (2026-11-30, bench wins): a 10 s glide, not a dash; it still fills a charge.
+	_cast(&"A03", hero.move.pos + Vector2(5, 0))
+	assert_eq(str(hero.air_move.get("kind", "")), "glide")
 	assert_eq(hero.element_points, 1)
-	for i in 4:
-		world.advance(2.6)
-		_cast(&"A03", hero.move.pos + Vector2(-5, 0) if i % 2 == 0 else hero.move.pos + Vector2(5, 0))
-	assert_eq(hero.element_points, ContentDB.rules.element_points_max, "up to 3")
 
 
 func test_air_palm_spends_the_charges_for_more_damage_and_a_stun() -> void:
@@ -178,13 +173,3 @@ func test_the_stance_button_s_pose_is_seen_by_everyone() -> void:
 	assert_eq(hero.anim.act, &"pose:Blaze", "not a Fire mode: refused")
 
 
-func test_air_step_has_three_charges() -> void:
-	hero.mastered[&"A03"] = ContentDB.abilities[&"A03"]
-	var used := 0
-	for i in 4:
-		var from := hero.move.pos
-		_cast(&"A03", from + Vector2(0, -3 if i % 2 == 0 else 3))
-		world.advance(0.4)
-		if hero.move.pos.distance_to(from) > 0.5:
-			used += 1
-	assert_eq(used, 3, "three dashes in a row, the fourth waits")

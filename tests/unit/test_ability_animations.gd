@@ -140,4 +140,4 @@ func test_air_effects_are_see_through_and_point_at_their_target() -> void:
 		assert_almost_eq(fx.alpha, 0.6, 0.001, "%s at 60%%" % id)
 		assert_true(fx.rotate)
 	assert_eq(ContentDB.abilities[&"A01"].fx_cast, &"air_palm_spiral")
-	assert_eq(ContentDB.abilities[&"A02"].fx_cast, &"gust_wind", "Gust: a front since phase 4 (the spiral is gone)")
+	assert_eq(ContentDB.abilities[&"A02"].fx_cast, &"", "Gust: the air physics draws it (air physics, 2026-11-30)")

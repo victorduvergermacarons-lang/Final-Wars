@@ -20,6 +20,9 @@ static func mode(actor: Actor, now: float) -> Dictionary:
 	var am: Dictionary = (actor as Hero).air_move
 	if am.is_empty() or now >= float(am.get("until", 0.0)):
 		return {}
+	# The scooter rides under its buff (kits: wind charges, a hit knocks you off)
+	if str(am.get("kind", "")) == "scooter" and am.get("ability", "") == "A09" and not actor.buffs.has(&"air_scooter", now):
+		return {}
 	return am
 
 

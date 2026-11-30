@@ -34,6 +34,8 @@ var duels: Array = []
 var way_out: Variant = null
 ## Ground zones: [{"source", "ability", "tiles", "until"}].
 var ground_zones: Array = []
+## The host's Air areas that live on (air physics): AirEntities.to_snap().
+var air_areas: Array = []
 ## Tiles the host changed (pillars, walls…), as applied to `grid`: tile -> true.
 var _terrain_applied := {}
 ## One-time world events that have happened (flag id -> true), from the host.
@@ -180,6 +182,7 @@ func apply_snapshot(snap: Dictionary) -> void:
 	rolls = snap.get("rolls", [])
 	duels = snap.get("duels", [])
 	ground_zones = snap.get("zones", [])
+	air_areas = snap.get("air", [])
 	_apply_terrain(snap.get("terrain", []))
 	world_flags.clear()
 	for flag in snap.get("flags", []):

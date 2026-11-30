@@ -6,8 +6,7 @@
 script = ExtResource("1_buff")
 id = &"air_scooter"
 display_name = "Air Scooter"
-duration_seconds = 3600
-step_cooldown_multiplier = 0.555
+duration_seconds = 12
 hover = true
 ends_on_damage = true
 point_every_seconds = 2

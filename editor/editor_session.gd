@@ -89,6 +89,10 @@ func ground_zones() -> Array:
 	return []
 
 
+func air_areas() -> Array:
+	return []
+
+
 func world_flags() -> Dictionary:
 	return {}
 

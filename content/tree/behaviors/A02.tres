@@ -1,27 +1,44 @@
 [gd_resource type="Resource" script_class="AbilityDef" format=3]
 
-[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_o54fr"]
-[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_3ejr7"]
-[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_rrw60"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="h"]
 
-[sub_resource type="Resource" id="Resource_urmga"]
-script = ExtResource("1_o54fr")
-damage_type = 1
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("e")
+damage_type = 0
 base_amount = -1.0
 sheet_scaling = true
-power = 0.5
+power = 0.08
 
-[sub_resource type="Resource" id="Resource_n6x4b"]
-script = ExtResource("1_o54fr")
+[sub_resource type="Resource" id="eff_1"]
+script = ExtResource("e")
+kind = 11
+base_amount = 0.5
+
+[sub_resource type="Resource" id="eff_2"]
+script = ExtResource("e")
 kind = 10
 
+[sub_resource type="Resource" id="hb"]
+script = ExtResource("h")
+shape = 2
+reach = 5.0
+angle = 30.0
+
 [resource]
-script = ExtResource("3_rrw60")
+script = ExtResource("d")
 id = &"A02"
-fx_cast = &"gust_wind"
+targeting = 2
 max_range = 5
 mana_cost = 8.0
 on_gcd = false
 ranged = true
-effects = Array[ExtResource("1_o54fr")]([SubResource("Resource_urmga"), SubResource("Resource_n6x4b")])
-targeting = 2
+held = true
+channel_seconds = 3.0
+channel_tick_seconds = 0.25
+channel_follows_aim = true
+channel_held = true
+cast_move_speed = 0.5
+effects = Array[ExtResource("e")]([SubResource("eff_0"), SubResource("eff_1"), SubResource("eff_2")])
+hitbox = SubResource("hb")

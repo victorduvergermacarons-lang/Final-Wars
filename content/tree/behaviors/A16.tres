@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="h"]
+
+[sub_resource type="Resource" id="hb"]
+script = ExtResource("h")
+shape = 1
+reach = 6.0
+
+[resource]
+script = ExtResource("d")
+id = &"A16"
+gameplay_by_rules = true
+targeting = 1
+mana_cost = 15.0
+ranged = true
+effects = Array[ExtResource("e")]([])
+hitbox = SubResource("hb")

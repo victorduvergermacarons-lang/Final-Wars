@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="s"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
+
+[sub_resource type="Resource" id="sc"]
+script = ExtResource("s")
+stat = 2
+
+[sub_resource type="Resource" id="a"]
+script = ExtResource("e")
+base_amount = -1.0
+scaling = Array[ExtResource("s")]([SubResource("sc")])
+can_crit = false
+power = 0.5
+
+[resource]
+script = ExtResource("d")
+id = &"air_windwalk_burst"
+display_name = "Wind Walk"
+effects = Array[ExtResource("e")]([SubResource("a")])
+targeting = 1
+tree = "Air"
+tier = 3
