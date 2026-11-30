@@ -112,8 +112,13 @@ var _last_odo := {}
 
 func _footsteps() -> void:
 	var zone: ZoneDef = session.zone()
+	var me = session.local_hero()
+	var hear := float(Audio.config.hearing_tiles) + 1.0
 	for a in session.actors():
 		if a is Npc or not a.alive:
+			continue
+		# Out of earshot: no footstep to play (each one made a player; 2026-11-30).
+		if me != null and a != me and a.move.pos.distance_to(me.move.pos) > hear:
 			continue
 		if a.move.free and not a.move.gliding:
 			# Free movement: a footstep every STRIDE tiles walked.
