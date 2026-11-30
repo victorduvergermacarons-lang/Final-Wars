@@ -6027,6 +6027,72 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "LT-01",
+   "asset": "Lighting prototype: light sources and height pieces (wall torch, Sunstone lamp, stone archway, wooden wall block)",
+   "act": "Prototype",
+   "prompts": [
+    {
+     "subject": "A single iron wall torch: a short iron bracket sticking out from a wall to the lower right, holding a wooden torch with a bright orange-yellow flame on top, the wall itself not drawn. Small: the whole torch is about 14 px tall. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds, a height level is 8 px and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "rotate": false,
+     "animations": [],
+     "negative": "ground tile, floor, platform, base, pedestal, grass, dirt, scenery, landscape, background, person, character, dark outline"
+    },
+    {
+     "subject": "A Sunstone lamp: a slim dark iron post about 30 px tall standing on its own, with a small iron cage on top holding a glowing gold-yellow crystal that gives off a warm golden glow, a few faint light motes around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds, a height level is 8 px and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      32,
+      64
+     ],
+     "rotate": false,
+     "animations": [],
+     "negative": "ground tile, floor, platform, base, pedestal, grass, dirt, scenery, landscape, background, person, character, dark outline"
+    },
+    {
+     "subject": "A free-standing stone archway: two square grey stone pillars about 8 px wide and 40 px tall, joined at the top by a rounded stone arch of fitted blocks, the opening between them about 24 px wide and empty and fully transparent so you can see through it, wide and tall enough for a person to walk under. The arch runs from lower-left to upper-right along the isometric grid, seen from the south-east. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds, a height level is 8 px and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "rotate": false,
+     "animations": [],
+     "negative": "ground tile, floor, platform, base, pedestal, grass, dirt, scenery, landscape, background, person, character, dark outline"
+    },
+    {
+     "subject": "isometric block of a wooden house wall: dark weathered horizontal planks on the two side faces with a timber beam at the top and bottom, a plank-and-shingle top, warm brown wood, soft natural texture, no repeated centered motif",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "endpoint",
+     "endpoint": "/create-isometric-tile",
+     "fetch": "/isometric-tiles",
+     "extra": {
+      "description": "isometric block of a wooden house wall: dark weathered horizontal planks on the two side faces with a timber beam at the top and bottom, a plank-and-shingle top, warm brown wood, soft natural texture, no repeated centered motif",
+      "image_size": {
+       "width": 32,
+       "height": 32
+      },
+      "isometric_tile_size": 32,
+      "isometric_tile_shape": "block",
+      "outline": "lineless",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "seed": 7
+     },
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
