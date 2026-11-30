@@ -84,9 +84,10 @@ func active() -> bool:
 ## the terrain's shading (sun shadows, darker low ground) moved a step and the cached
 ## ground must be drawn again.
 func update(t: float) -> bool:
+	var started := Time.get_ticks_usec()
 	var on := active()
 	_modulate.visible = on
-	_occluders.visible = on and def.shadows_enabled
+	_occluders.visible = on and def.shadows_enabled and _shadows_on
 	var rules: CombatRules = session.rules()
 	day_t = rules.day_fixed if rules.day_fixed >= 0.0 else def.day_time(t, rules.day_offset)
 	night = def.night_at(day_t)
@@ -103,7 +104,12 @@ func update(t: float) -> bool:
 		_shade_step = step
 		_last_generation = generation
 		redraw = true
+	cpu_ms = (Time.get_ticks_usec() - started) / 1000.0
 	return redraw
+
+
+## This frame's update() in milliseconds (the profiler reads it).
+var cpu_ms := 0.0
 
 
 func _shine(l: PointLight2D, kind: LightKindDef, t: float, phase: float, fade: float = 1.0) -> void:
@@ -120,6 +126,19 @@ func _shine(l: PointLight2D, kind: LightKindDef, t: float, phase: float, fade: f
 
 func radius_px(kind: LightKindDef) -> float:
 	return kind.radius_tiles * Iso.TILE_W * 0.71
+
+
+## Shadows on or off for every light here (the profiler measures their cost).
+var _shadows_on := true
+
+
+func set_shadows(on: bool) -> void:
+	_shadows_on = on
+	for ml in _map_lights:
+		(ml.node as PointLight2D).shadow_enabled = on and (ml.kind as LightKindDef).casts_shadows
+	for l in _fire_pool:
+		l.shadow_enabled = on
+	_occluders.visible = on
 
 
 # --- Map lights -------------------------------------------------------------------

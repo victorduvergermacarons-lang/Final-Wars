@@ -78,6 +78,9 @@ var _labels: Array = []
 static var use_terrain_cache := true
 ## Glows (telegraphs, quest areas) pulse on the real clock; screenshot tests stop it.
 static var freeze_pulses := false
+## The camera follows the local hero (off: it stays where it was put; the lighting
+## demo video keeps one fixed view).
+static var camera_follows := true
 ## Depth rows per terrain chunk.
 const CHUNK_ROWS := 8
 var _chunks: Array[Node2D] = []
@@ -157,7 +160,7 @@ func _process(delta: float) -> void:
 	if _stale():
 		return
 	var hero: Actor = session.local_hero()
-	if hero != null:
+	if hero != null and camera_follows:
 		camera.follow(actor_screen_pos(hero), delta)
 	var t: float = session.render_time()
 	_float_texts = _float_texts.filter(func(f): return t - f.t < FLOAT_TEXT_SECONDS)

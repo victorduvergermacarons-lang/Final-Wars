@@ -38,7 +38,10 @@ effects; see **Stances**, **Ability effects from the approved art**, **Code-draw
 2026-11-28, all 5 phases): render fixes, every ability on the bar (pressing enters its stance), a
 bar per character, water as a resource, the stance 2 hoop, the five water abilities on the rope, then follow-ups (the shield holds the
 rope, Frost Shard drawn in code, input buffering); see
-**Water as a resource**, **Water abilities** and `docs/playtest-checklist-water-physics.md`. **Map editor**
+**Water as a resource**, **Water abilities** and `docs/playtest-checklist-water-physics.md`. **Lighting
+and height prototype** (branch `prototype/lighting-height`, 2026-11-30): a test map with day and night,
+lamps, shadows, normal maps and stacked levels; see **Lighting prototype** and
+`docs/playtest-checklist-lighting.md`. **Map editor**
 (2026-11-16, branch `feature/map-editor`): paint ground, heights and props; place and edit
 enemies, people, spawns, graveyards, objects, landmarks and doors; resize maps; link edges; make
 new maps; change their shape (maps need not be rectangles, 2026-11-17); see **Map editor** and `docs/map-editor.md`. **Critters, the stag, the Foreman, dungeon fixes** (branch
@@ -2131,6 +2134,69 @@ Speed stat, haste and slows still count).
   a level-2 caster vs the Shaman, plus the drake from before) until the planned
   combat pacing pass, which slows the enemies down.
 
+## Lighting prototype (branch `prototype/lighting-height`, 2026-11-30)
+
+User brief: does a Sea of Stars look (its lighting, and its height and layers) work for us,
+keeping the 2:1 view and the art? Four official screenshots as the target for light and mood
+only (night campfire, a torch on a cliff at dusk, a spell lighting a cave, a town by day).
+One test map; no live zone changes. Checklist: `docs/playtest-checklist-lighting.md`.
+- **The map** (`content/prototype/zones/lighting_test.tres`, 30 x 30, `iso_basic`; written by
+  `tools/once/make_lighting_test.py`, rows baked by `tools/once/bake_zone_rows.gd -- <file>`):
+  grass (0), a terrace (3) behind a grey rock cliff with stairs (2, 1), a plateau (6) with
+  stairs (5, 4) and a one-way ledge (a 3-level drop; Jump is 2), a walled courtyard (walls 4
+  above the terrace: stone in front, wooden planks behind) entered under a stone archway,
+  trees, pillars, Sunstone lamps, a fire lamp, torches on walls and on the cliff face.
+  Loaded only in debug builds (`ContentDB.PROTOTYPE_ZONES`, `is_prototype`; tests listing
+  the game's zones use `game_zone_count`); linked to no map. Open it with
+  `scenes/prototype/lighting_test.tscn` (F6) or `goto lighting_test`.
+- **Height:** the grid keeps one walkable height per tile (rule 3), so collision, falls and
+  pathfinding are unchanged. New **scenery pieces** (`ZoneSprite`, `ZoneDef.sprites`): a
+  picture standing on a tile (feet point, offset, lift), baked into walking and sight like
+  props, drawn with its tile in the back-to-front pass (so it covers what's behind and is
+  covered by what's in front); `over` pieces (the archway) are drawn after the units on their
+  own tile, which stays walkable, so a hero passes under the arch's top. Nobody can stand on
+  top of an `over` piece: a real layered grid (bridges, walking on the arch) is future work.
+- **Art:** the art bot made LT-01 on `art-drafts` (`art/lighting-prototype` branch, run with
+  `only=LT-01`): wall torch, Sunstone lamp, stone archway, wooden plank block (tile 147,
+  terrain `wood_wall`); the trees (BE-01-9, HL-03-2) and the fire lamp (WO-01-2) are earlier
+  drafts. In `assets/prototype/lighting/`.
+- **Lighting** (`WorldLighting`, `view/lighting/world_lighting.gd`, made by WorldView for a zone
+  with a `LightingDef`; every number in `content/prototype/lighting/lighting_test.tres`):
+  - **Day and night:** a CanvasModulate tint through keyed colours (dawn pink, white day,
+    orange dusk, blue-grey night), `cycle_seconds` 120. The hour comes from the shared clock
+    (`session.render_time`, the host's sim time) and the rules' `day_offset` / `day_fixed`,
+    sent in every snapshot (`day`), so every player sees the same hour. Debug: `time dawn |
+    day | dusk | night | <0-1>`, `time hold <hour>`, `time run`; Escape menu buttons.
+  - **Lights** (`LightKindDef`: colour, day and night energy, radius in tiles, flicker): a
+    PointLight2D per lamp or torch (`ZoneSprite.light`), squashed 2:1, set on the floor under
+    its source (Godot casts 2D shadows from the light's screen point; a light up on a lamp's
+    head was boxed in by the wall tops behind it). Fire abilities carry light: Fire
+    projectiles while they fly, a 0.55 s flash where a Fire ability goes off, longer where a
+    Fireball bursts (a pool of 8).
+  - **Shadows:** LightOccluder2D lines along the top edges of every face 2 or more levels
+    tall (walls, cliffs, pillars), from the heights: the face itself is lit, what is behind
+    it (or below a cliff, lit from above) is dark. PCF5 soft edges.
+  - **Sun shadows** by day: each tile darkened by the share of it covered by the shadows of
+    taller tiles and scenery upwind (`sun_dir`, length per level), drawn with the tile (whole
+    tiles: grass tufts overhang neighbours, so a shape per tile showed the grid); lower ground
+    darker (`depth_darken_per_level`). The cached ground is redrawn when the day moves a step
+    (8 a day).
+  - **Unit shadows:** each creature and hero casts its own frame, darkened and stretched along
+    the floor away from the strongest light reaching it (lamps and fire).
+- **Normal maps** (`tools/normal_maps.py`, jobs in `tools/normal_maps.json`; Laigter isn't
+  installed): per frame, height = brightness + a bevel from the outline, smoothed, then
+  slopes (green up, Godot's convention); see-through and half-transparent pixels (drawn
+  shadows) face up; tileset blocks also tilt their three faces. Saved as `<sheet>_n.png` beside
+  each sheet. Sample: hero idle, run, sword_slash, fire_punch (all 8 rows); wolf and salamander
+  hound idle, run, bite; tiles 63 (stone wall), 61 (cobble), 140 (the cliff face's fill), 147
+  (wood); the archway and trees. `WorldLighting.with_normals` wraps them in CanvasTextures for
+  tiles (`TileArt.use_normals`), scenery and creature frames.
+- **Switches** (Escape menu, Gameplay test; this player only): Lighting, Normal maps; Time of
+  day (every player).
+- **Cost:** see the decisions log row for the measured numbers (`tools/perf/lighting_profile.tscn`).
+- **Screenshots:** `tests/visual/lighting_shots.tscn`; demo video `tests/visual/lighting_demo.tscn`
+  (three passes, three render modes; `--write-movie`). Tests: `tests/unit/test_lighting_height.gd`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -2990,6 +3056,13 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Lighting and height prototype (branch `prototype/lighting-height` from `main`): a test map, scenery pieces, day and night, lamps, fire lights, shadows, normal maps | User brief and answers: the grid keeps one height per tile, with draw-only walk-under pieces (approved); stand-in art from PixelLab through the art bot (approved; LT-01 made on a branch of its own, `art/lighting-prototype`, so the queue on `art/zone-ground-vael` was left alone); a script for the normal maps (approved; Laigter isn't installed). See **Lighting prototype**. My choices are in the next rows. |
+| 2026-11-30 | The test map is a zone file under `content/prototype/zones/`, loaded only in debug builds, plus a scene that starts in it | The brief suggested a scene file (`maps/prototype/lighting_test.tscn`); maps here are zone files, so the scene only starts a game on it. Tests that list the game's zones leave prototype maps out. Its ambience reuses Millbrook's key (no new sound key). |
+| 2026-11-30 | Scenery pieces (`ZoneSprite`) for art bigger than a tile cell: trees, the archway, lamps, torches | The tileset draws 32 x 32 cells only; a picture with a feet point slots into the same back-to-front pass. A torch on a wall is a piece on the wall tile, offset half a tile toward its face and lifted below its top. |
+| 2026-11-30 | Lights sit on the floor under their source; shadows from the top edges of faces 2+ levels tall | Godot's 2D shadows are flat on the screen: lines at a wall's base would darken its own lit face, and a light on a lamp's head was boxed in by the wall tops on screen. Top edges and floor lights give a lit face, dark behind, dark below a cliff lit from above. Known limit: a light can't be "higher" than a wall (no 3D). |
+| 2026-11-30 | Sun shadows darken whole tiles by the share covered | A shape drawn over each tile left the tile grid showing (grass tufts overhang neighbours and are drawn with their own tile). Edges are stepped per tile, graded by coverage. The ground cache is redrawn when the day moves an eighth. |
+| 2026-11-30 | Unit shadows: the unit's own frame, darkened and stretched away from the strongest light | Like Sea of Stars' spell-lit cave; one light per unit (the strongest), none while lying down. The wolf and hound sheets keep their drawn shadows too. |
+| 2026-11-30 | Normal maps from brightness and an outline bevel; tileset blocks also tilt their faces | Brightness alone makes every face of a block point the same way; tilted faces let a torch to one side light that side of a wall. Half-transparent pixels (drawn shadows) face up. |
 | 2026-11-28 | Going over a ledge: covered by the drawn height; 1-level steps drawn as a ramp across the edge; falls start moving down | User report and approval of both parts of the proposal. My numbers: the ramp is 0.3 tiles wide (halfway at the edge); falls start at 3 levels/s down; the drawn height follows the ramp exactly unless it jumps by more than 0.8 of a level in a tick (then it eases at 8 levels/s as before). The ramp is used by every unit that moves with the Mover (heroes, enemies, client prediction); it is drawing only, so the host's ground, falls and damage don't change apart from falls landing a little sooner. |
 | 2026-11-28 | Water physics second follow-ups: the shield's rope doesn't regrow on screen; highlights on thin water; Healing Touch's water spirals back down before joining the orbit; stances drop after 20 s idle; new water spirals out of the waist (pouch) or flows over from the river, linked into the rope as it comes; bigger drops; the action bar shows Water abilities ready while water can be had; the whip from the hoop isn't twice as long; stance 2 abilities from the rope | User report and requests. My choices: the heal's water turns once on the way down; a stance 2 ability from stance 1 goes off 0.5 s after the press (the hoop rising), only with 27 water in all, else the press just tries stance 2; new water takes 0.6 s to reach its place, starting half a turn behind it, 4 px from the waist; red on the bar only when the hero has no water at all (in the stance, a shield or a throw, the pouch, or a water tile within 3 tiles); the cause of the double-length whip: the hoop's points were still at its wider spacing when thrown. |
 | 2026-11-28 | Water physics follow-ups: Hilda sells the pouch; stance 1 twice as fast; Frost Shard a third of the cooldown and damage, drawn as in the demo; stance 1 abilities from the hoop; the Water Shield holds the whole rope; Healing Touch's mist and return arc; the whip's early press; input buffering | User request. User answers: twice as fast for both entering and the refill (8.5 frames a point); a stance 1 ability pressed in stance 2 goes off 0.25 s after the press; Frost Shard off a shield round an ally goes along you → ally, onward; input buffer 0.3 s. User rules: no stance 1 rebuild while the shield is out; another whole-rope ability or a stance recalls it; shards off the shield cost it points and absorb. My choices: a recalled shield ends on its target and its water comes home × the share left (all of it before it is up, and it never goes up); a shard leaves the bubble 0.45 tiles from its holder's centre; a shard taking the last of the shield ends it (its water lost); the client throw waits up to 0.6 s for a recalled bubble's rope to get home; a hero in a Water stance always keeps a rope to draw (the cause of "half the water disappears" and of the whole-heal mist being cut: the rope was dropped when the stance water hit 0); buffering covers every ability except aimed ones without a bar, and only cooldowns, the GCD and casts (not range or mana). Whip bug: a second press before the hit settled the water at once, so the hit sent the refilled rope out again and lost it; now kept and settled after the hit. |
