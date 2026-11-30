@@ -139,3 +139,13 @@ func test_saver_lighting_merges_nearby_fire_into_one_light() -> void:
 	assert_almost_eq(float(merged[0].fade), 1.125, 0.001, "the brightest plus a quarter of the other")
 	assert_true(Vector2(merged[0].ground).x > 0.0 and Vector2(merged[0].ground).x < 20.0, "placed between them")
 	assert_eq(Vector2(merged[1].ground), Vector2(600, 0))
+
+
+func test_auto_lighting_cost_picks_by_graphics() -> void:
+	var before := WorldLighting.cost
+	WorldLighting.set_cost(WorldLighting.Cost.AUTO)
+	var expected := WorldLighting.Cost.SAVER_GLOW if FireSim.integrated_graphics() else WorldLighting.Cost.FULL
+	assert_eq(WorldLighting.effective_cost(), expected, "Auto: the cheapest on integrated graphics, full otherwise")
+	WorldLighting.set_cost(WorldLighting.Cost.SAVER)
+	assert_eq(WorldLighting.effective_cost(), WorldLighting.Cost.SAVER, "a chosen cost is kept")
+	WorldLighting.set_cost(before)

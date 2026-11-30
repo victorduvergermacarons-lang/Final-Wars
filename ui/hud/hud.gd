@@ -155,6 +155,12 @@ func set_timing_bar_place(place: int) -> void:
 
 
 ## The fire's quality (FireSim.Quality: Auto, High, Low), and saves the choice.
+## The lighting's cost (WorldLighting.Cost), saved per player.
+func set_lighting_cost(c: int) -> void:
+	WorldLighting.set_cost(c)
+	SettingsStore.save_ui("lighting_cost", c, settings_path)
+
+
 func set_fire_quality(q: int) -> void:
 	FireSim.quality = q as FireSim.Quality
 	SettingsStore.save_ui("fire_quality", q, settings_path)
@@ -212,6 +218,8 @@ func _build() -> void:
 	# above the action bar.
 	timing_bar = TimingBarView.new(self)
 	FireEffects.low_graphics = bool(SettingsStore.load_ui("fire_low_graphics", false, settings_path))
+	var lc := int(SettingsStore.load_ui("lighting_cost", WorldLighting.Cost.AUTO, settings_path))
+	WorldLighting.set_cost(lc if lc in WorldLighting.Cost.values() else WorldLighting.Cost.AUTO)
 	var fq := int(SettingsStore.load_ui("fire_quality", FireSim.Quality.AUTO, settings_path))
 	FireSim.quality = (fq if fq in FireSim.Quality.values() else FireSim.Quality.AUTO) as FireSim.Quality
 	var saved_place := int(SettingsStore.load_ui("timing_bar_place", TimingBarView.Place.BELOW_HERO, settings_path))

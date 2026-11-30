@@ -79,7 +79,8 @@ shadows, stacked height levels) works for our game. Nothing in the real zones ch
 
 ## Lighting cost
 
-- [ ] Esc → **Gameplay test** → *Lighting cost*: **Full**, **Saver** (only the big lamps
+- [ ] Esc → **Gameplay test** → *Lighting cost*: **Auto** (the default: the glow version
+      on a laptop's built-in graphics, Full on a gaming graphics card), **Full**, **Saver** (only the big lamps
       cast shadows; fire merged into a few lights) and **Saver, fire as a glow** (fire paints
       a soft orange glow instead of lighting). Cast Fire abilities at night in each: which
       looks good enough, and which feels smooth?

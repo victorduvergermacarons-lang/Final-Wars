@@ -17,6 +17,8 @@ var dummy: Enemy
 
 
 func _ready() -> void:
+	WorldLighting.set_cost(int(OS.get_environment("SHOTS_LIGHTING_COST")) if OS.get_environment("SHOTS_LIGHTING_COST") != "" \
+			else WorldLighting.Cost.FULL)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	get_window().size = Vector2i(1920, 1080)
 	TileArt.freeze_water = true

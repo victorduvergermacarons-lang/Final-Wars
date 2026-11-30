@@ -24,9 +24,18 @@ static var generation := 0
 ## How much the lighting may cost (2026-11-30, after the check on the minimum laptop):
 ## FULL as built; SAVER: shadows only from the big lamps, a smaller shadow texture, fire
 ## merged into a few shadowless lights; SAVER_GLOW: SAVER, and fire painted as a glow
-## instead of lights. Numbers in the LightingDef ("Saver").
-enum Cost { FULL, SAVER, SAVER_GLOW }
-static var cost := Cost.FULL
+## instead of lights. Numbers in the LightingDef ("Saver"). AUTO (the default, saved per
+## player): SAVER_GLOW on integrated or software graphics (FireSim's test, as the fire's
+## Auto quality), FULL otherwise.
+enum Cost { FULL, SAVER, SAVER_GLOW, AUTO }
+static var cost := Cost.AUTO
+
+
+## The cost in use: AUTO resolved for this machine.
+static func effective_cost() -> Cost:
+	if cost == Cost.AUTO:
+		return Cost.SAVER_GLOW if FireSim.integrated_graphics() else Cost.FULL
+	return cost
 
 const LIGHT_TEX_SIZE := 256
 
@@ -119,7 +128,7 @@ func update(t: float) -> bool:
 		l.visible = on
 		if on:
 			_shine(l, ml.kind, t, ml.phase)
-	if cost != _applied_cost:
+	if effective_cost() != _applied_cost:
 		_apply_cost()
 	_update_fire(t, on)
 	var redraw := false
@@ -168,8 +177,8 @@ func set_shadows(on: bool) -> void:
 
 ## Which lights cast shadows, and the shadow texture's size, for the current cost.
 func _apply_cost() -> void:
-	_applied_cost = cost
-	var saver := cost != Cost.FULL
+	_applied_cost = effective_cost()
+	var saver := _applied_cost != Cost.FULL
 	RenderingServer.canvas_set_shadow_texture_size(def.saver_shadow_atlas if saver else def.full_shadow_atlas)
 	for ml in _map_lights:
 		var kind: LightKindDef = ml.kind
@@ -354,10 +363,11 @@ func _update_fire(t: float, on: bool) -> void:
 			fire_points.append({"pos": f.pos, "ground": f.pos + Vector2(0, 30), "fade": fade})
 	var kind := def.kind(def.fire_kind)
 	var limit := _fire_pool.size()
-	if cost != Cost.FULL:
+	var cost_now := effective_cost()
+	if cost_now != Cost.FULL:
 		fire_points = merge_points(fire_points, def.fire_merge_tiles * Iso.TILE_W * 0.71)
 		limit = mini(limit, def.saver_fire_lights)
-	var glow := cost == Cost.SAVER_GLOW
+	var glow := cost_now == Cost.SAVER_GLOW
 	_glow_items.clear()
 	for i in fire_points.size():
 		var fp: Dictionary = fire_points[i]

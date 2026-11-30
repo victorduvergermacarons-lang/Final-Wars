@@ -64,6 +64,7 @@ func _setup() -> void:
 
 
 func _start_mode() -> void:
+	WorldLighting.set_cost(WorldLighting.Cost.FULL) # the lighting as built (the check compares the cheaper ones)
 	WorldLighting.set_enabled(MODES[mode][1])
 	WorldLighting.set_normal_maps(MODES[mode][2])
 	var view := game.get_node_or_null("WorldView")

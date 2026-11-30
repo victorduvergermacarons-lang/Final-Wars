@@ -273,10 +273,12 @@ func _speed_tab() -> Control:
 	cost_row.add_child(cost_label)
 	var cost_pick := OptionButton.new()
 	cost_pick.focus_mode = Control.FOCUS_NONE
-	for c in ["Full", "Saver (lamp shadows only, fire merged)", "Saver, fire as a glow"]:
-		cost_pick.add_item(c)
-	cost_pick.select(WorldLighting.cost)
-	cost_pick.item_selected.connect(func(i: int): WorldLighting.set_cost(i))
+	for c in [["Auto (cheapest on integrated graphics)", WorldLighting.Cost.AUTO], ["Full", WorldLighting.Cost.FULL],
+			["Saver (lamp shadows only, fire merged)", WorldLighting.Cost.SAVER],
+			["Saver, fire as a glow", WorldLighting.Cost.SAVER_GLOW]]:
+		cost_pick.add_item(c[0], c[1])
+	cost_pick.select(cost_pick.get_item_index(WorldLighting.cost))
+	cost_pick.item_selected.connect(func(i: int): hud.set_lighting_cost(cost_pick.get_item_id(i)))
 	cost_row.add_child(cost_pick)
 	page.add_child(cost_row)
 	var hours := HBoxContainer.new()

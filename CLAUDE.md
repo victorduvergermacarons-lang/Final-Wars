@@ -2305,6 +2305,10 @@ One test map; no live zone changes. Checklist: `docs/playtest-checklist-lighting
   brightest plus a quarter of the next), at most 4, without shadows; **Saver, fire as a glow**:
   the same, but fire makes no real light: a soft orange glow is painted additively where it
   burns (a canvas layer over the world, under the HUD, outside the night tint), one picture each.
+  **Auto** (the default, saved per player as `lighting_cost`): Saver with the fire glow on
+  integrated or software graphics (`FireSim.integrated_graphics`, the fire's Auto test), Full
+  on a dedicated card (`WorldLighting.effective_cost`). The screenshots and the profiler pin
+  Full; the check sets each pass's own.
 - **Cost** (`tools/perf/lighting_profile.tscn`: the map at night, 3 heroes casting Fire Punch and
   Fireball, 1920 x 1080; measured on this session's software renderer, llvmpipe, so only the
   ratios mean anything): lighting off 65 ms a frame (GPU 38); lighting without shadows 195 (GPU
@@ -3519,6 +3523,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Lighting cost Auto is the default: the cheapest (Saver, fire as a glow) on integrated graphics, Full otherwise | User: "go ahead with the optimization". Mine: Auto rather than Saver for everyone, as the fire quality does, so a dedicated graphics card keeps the full look; chosen per player and saved. |
 | 2026-11-30 | Cheaper lighting: a Lighting cost setting (Full / Saver / Saver with fire as a glow); fire lights merged | User request after the check on the minimum laptop (lighting cost about 10 fps on average and halved the slowest frames, worst with many Fire abilities): fewer shadows, fewer fire lights, a smaller shadow texture, and a simpler fire light. Mine: Saver keeps shadows on the Sunstone and fire lamps only, shadow texture 1024, fire lights within 2.5 tiles merged and at most 4, never shadowed; the glow version paints fire as an additive glow (strength 0.45) instead of lights, so it lights units and walls evenly with no shading; the check now runs four passes, all with normal maps (free on that laptop). |
 | 2026-11-30 | Lighting prototype on the latest game; the courtyard opened; wall torches lit from their flame; burning ground and Fire channels give light; six Fire abilities in the demo | User request: record on the latest version (`feature/stances-ultimates`, which holds `fire-optimization`, merged in), remove the two walls nearer the camera, make the building's two torches cast light, use five more Fire abilities. Mine: the archway stays as a free-standing gate; the building's torches moved onto the two back walls, facing the courtyard; the Sunstone lamp that stood in the courtyard moved to the top of the stairs (its light hid the torches'); torches stronger at night (2.2, 5 tiles); a wall torch's light sits 0.4 levels under its flame; the demo adds Fire Dart, Fireball, Fire Stream, Flame Wheel and Combustion Blast. |
 | 2026-11-30 | Lighting and height prototype (branch `prototype/lighting-height` from `main`): a test map, scenery pieces, day and night, lamps, fire lights, shadows, normal maps | User brief and answers: the grid keeps one height per tile, with draw-only walk-under pieces (approved); stand-in art from PixelLab through the art bot (approved; LT-01 made on a branch of its own, `art/lighting-prototype`, so the queue on `art/zone-ground-vael` was left alone); a script for the normal maps (approved; Laigter isn't installed). See **Lighting prototype**. My choices are in the next rows. |
