@@ -40,8 +40,22 @@ func _frames(n: int) -> void:
 		await get_tree().process_frame
 
 
+## Seconds of the recording (Godot's movie writer runs at a fixed 30 frames a second,
+## however slowly it renders).
+const FPS := 30.0
+
+
+## The fixed view: held every frame (the camera otherwise eases toward its target).
+func _process(_d: float) -> void:
+	if game == null or world == null:
+		return
+	var view := game.get_node_or_null("WorldView") as WorldView
+	if view != null and view.camera != null:
+		view.camera.follow(Iso.to_screen(Vector2(CAMERA_AT), 3.0), 0.0, true)
+
+
 func _seconds(s: float) -> void:
-	await _frames(roundi(s * Engine.get_frames_per_second() if Engine.get_frames_per_second() > 0 else s * 30.0))
+	await _frames(roundi(s * FPS))
 
 
 func _run() -> void:
@@ -65,7 +79,7 @@ func _run() -> void:
 	label.add_theme_color_override("font_color", Color(1, 0.95, 0.8))
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	label.add_theme_constant_override("outline_size", 10)
-	label.position = Vector2(40, 30)
+	label.position = Vector2(440, 24)
 	layer.add_child(label)
 	WorldView.camera_follows = false
 	for m in MODES:
@@ -83,8 +97,6 @@ func _pass(m: Array) -> void:
 	hero.cooldowns = Cooldowns.new()
 	if dummy == null:
 		dummy = sim.add_enemy(ContentDB.enemies[&"training_dummy"], DUMMY)
-	var view: WorldView = game.get_node("WorldView")
-	view.camera.position = Iso.to_screen(Vector2(CAMERA_AT), 3.0).round()
 	await _seconds(1.2)
 	for t in PATH:
 		world.submit(hero.id, {"type": "step", "to": t})
