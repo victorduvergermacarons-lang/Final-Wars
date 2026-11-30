@@ -122,6 +122,8 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 
 
 static var _has_look := {}
+var _viewer: Actor # the local hero, from the last advance (an air cast's side)
+var _actors: Array = []
 var _grid: GridModel # the map's grid, for windows started mid-way (a stream turning)
 
 
@@ -131,7 +133,7 @@ static func draws(id: StringName) -> bool:
 	if low_graphics:
 		return false
 	if not _has_look.has(id):
-		_has_look[id] = ResourceLoader.exists("res://content/effects/fire/%s.tres" % id)
+		_has_look[id] = ResourceLoader.exists("res://content/effects/fire/%s.tres" % id) or AirKinds.has(id)
 	return _has_look[id]
 
 
@@ -294,12 +296,32 @@ func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> 
 			if (str(ev.type) == "release") == delayed:
 				start_from_event(ev, abilities, grid)
 			continue
+		if str(ev.get("type", "")) in ["cast", "release"] and bool(ev.get("air", false)):
+			var aab: AbilityDef = abilities.get(StringName(ev.get("ability", "")))
+			var adelayed := aab != null and aab.release_delay_seconds > 0.0
+			if (str(ev.type) == "release") == adelayed:
+				start_air_from_event(ev)
+			continue
 		if str(ev.get("type", "")) != "fx" or not ev.has("from") or not ev.has("to"):
 			continue
 		var ab: AbilityDef = abilities.get(StringName(ev.get("ability", "")))
 		if ab == null or ab.tree != "Air":
 			continue
 		_gusts.append({"from": Vector2(ev.from), "to": Vector2(ev.to), "left": 20})
+
+
+## An Air ability went off on the host ("cast" with "air": WorldSim._add_fire_look): its
+## air (AirKinds) from the caster toward the aim, on the viewer's side or the enemy's.
+## Gust puffs for GUST_FRAMES (it is instant in play; the bench holds it).
+const GUST_FRAMES := 45
+func start_air_from_event(ev: Dictionary) -> void:
+	var id := StringName(ev.get("ability", ""))
+	if low_graphics or not AirKinds.has(id):
+		return
+	var until := air.frame + GUST_FRAMES
+	var held := func() -> bool: return air.frame < until
+	AirKinds.start(air, id, AirField.cell_of(Vector2(ev.from)), AirField.cell_of(Vector2(ev.to)),
+			float(ev.get("mastery", 0.0)), _side(int(ev.get("source", -1)), _viewer, _actors), held)
 
 
 ## This step's air and water on the effect: gusts push its air along their line;
@@ -376,6 +398,8 @@ func advance(dt: float, actors: Array) -> void:
 	for a in actors:
 		if a.id == viewer_id:
 			viewer = a
+	_viewer = viewer
+	_actors = actors
 	for e in effects.duplicate():
 		if e.finished():
 			sim.release(e.slot)

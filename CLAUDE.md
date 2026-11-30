@@ -2572,6 +2572,22 @@ first drafts, all in the sheet, the behavior files (`tools/once/make_stance_beha
 - Tests: `tests/unit/test_stance_ultimates.gd`, `tests/integration/test_pad_menus.gd`, new
   cases in `tests/integration/test_element_kits.gd`.
 
+## Air looks in play (branch `feature/stances-ultimates`, 2026-11-30)
+
+User request: see the air physics' first looks in the game, before its gameplay phases. The
+branch was fast-forwarded to `feature/air-physics` (its phase 1: the air model, the air on
+the GPU fire and the water rope, the air bench; plus the `fire-optimization` and
+`design/air-rework` merges), then:
+- **Host:** an Air ability's `cast` (or `release`) event carries `air` with `from`, `to`,
+  `at`, `h` and the caster's Air Mastery (`WorldSim._add_fire_look`, shared with Fire).
+- **View:** `FireEffects.start_air_from_event` starts its look (`AirKinds.start`) from the
+  caster toward the aim, on the viewer's side or the enemy's; Gust puffs for 45 frames
+  (`GUST_FRAMES`: instant in play, held on the bench). Their old sprite effects give way
+  (`FireEffects.draws` counts `AirKinds.has`). Low graphics: no air.
+- In play: Air Palm (Air mode, Circle / B) and Air Blast (Triangle / Y); Gust has the look
+  but no kit button; Vortex (A06) isn't built. Gameplay unchanged (air physics phase 3).
+- Test `tests/unit/test_air_casts.gd`; screenshots `tests/visual/air_cast_shots.tscn`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3440,6 +3456,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | The air physics phase 1 looks (Air Palm, Gust, Air Blast) shown on real casts, on `feature/stances-ultimates` | User request. The branch fast-forwarded to `feature/air-physics` (the engine lives there). Mine: the cast event carries the look like Fire's; Gust puffs 45 frames since it is instant in play; the old sprites give way to the air. See **Air looks in play**. |
 | 2026-11-30 | Air physics plan approved (`docs/AIR_PHYSICS_PLAN.md`): the bench wins over the kits on every Air ability's look and gameplay (Air Step a 10 s glide, Tornado dragged, Suffocate a starve sphere, Air Scooter a 12 s ride, Air Blast and Gust as fronts); all 13 unbuilt Air abilities built; `fire-optimization` merged in | User answers. The plan's structure as proposed: fragment passes on the fire's windows (no compute on GL Compatibility), the air as analytic shapes sampled on the CPU elsewhere, a fire owner texture, ally judged per viewer. Not answered, so my recommendations stand until changed: stagger when the enemy caster is within 3.5 tiles; mist heal 0.25 × the ability's tier-default heal, once per ally per cast; Air Step's glide speeds kept as approved (2.25–3 tiles/s); Sky Dancer flies over anything but sight-blocking tiles; lifted enemies stay on the ground for gameplay (rooted or stunned, silenced); held Air abilities use the kits' `held` key, Stolen Breath's 2 s is look only. Wind charges: nothing builds them once Air Step and Air Scooter follow the bench (the code stays). |
 | 2026-11-30 | Merged `design/air-rework` into `feature/air-physics` (from `feature/stances-ultimates`): Wind Snare (and its Targeting Details), Storm Front, Sky Dancer, Weightless and Hurricane get the rework's wording in `design/Ability_Tree.xlsx`; `ability_tree.json` re-imported | The sheet conflicted (binary): the stances branch's sheet was kept and the rework's text written into it. Gust and Air Step keep the stances branch's kit wording (a 5-tile gust that interrupts; a 1.7-tile dash with 3 charges), since the kits rewrote them after the rework; which design wins is an open question for the air physics plan. |
 | 2026-11-30 | Enemies over 30 tiles from every hero rest; the view skips off-screen actors; footsteps only within hearing | User approval ("go ahead with both enemy optimizations"), after the map-size profile showed enemies, not tiles, cost the frame time. My choices: 30 tiles; resting only for idle enemies (fighting, leashing and casting ones always run); resting enemies keep their place (a patrol pauses); a 96 px margin round the screen. See **Performance**. |

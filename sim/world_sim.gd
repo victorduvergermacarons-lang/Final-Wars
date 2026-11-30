@@ -807,7 +807,7 @@ var _cast_aims := {}
 
 
 func emit(event: Dictionary) -> void:
-	if event.get("type", "") in ["cast", "release"] and not event.has("fire"):
+	if event.get("type", "") in ["cast", "release"] and not event.has("fire") and not event.has("air"):
 		_add_fire_look(event)
 	_events.append(event)
 	_record(event)
@@ -1375,7 +1375,7 @@ func _land_from_flight(hero: Hero) -> void:
 func _add_fire_look(e: Dictionary) -> void:
 	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
 	var caster: Actor = get_actor(int(e.get("source", -1)))
-	if ability == null or caster == null or ability.tree != "Fire":
+	if ability == null or caster == null or not (ability.tree in ["Fire", "Air"]):
 		return
 	var target: Actor = get_actor(int(e.get("target", -1)))
 	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
@@ -1383,12 +1383,13 @@ func _add_fire_look(e: Dictionary) -> void:
 		to = _cast_aims[caster.id]
 	if target != null and target != caster and not ability.uses_hitbox():
 		to = target.move.pos
-	e["fire"] = true
+	# Air abilities carry the same data under "air" (air physics: their look, AirKinds).
+	e["fire" if ability.tree == "Fire" else "air"] = true
 	e["from"] = caster.move.pos
 	e["to"] = to
 	e["at"] = now
 	e["h"] = float(caster.move.ground_h)
-	e["mastery"] = Mastery.total(caster, "Fire", now) if caster is Hero else 0.0
+	e["mastery"] = Mastery.total(caster, ability.tree, now) if caster is Hero else 0.0
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else

@@ -1,0 +1,54 @@
+extends Node
+## Air casts in play (2026-11-30): an Air hero casts Air Palm, Gust and Air Blast at a
+## dummy through the host, and the view shows the air physics' look.
+##   SHOTS_DIR=<dir> godot --path . res://tests/visual/air_cast_shots.tscn
+
+var out_dir := OS.get_environment("SHOTS_DIR").path_join("") if OS.get_environment("SHOTS_DIR") != "" else ProjectSettings.globalize_path("user://shots/")
+
+
+func _ready() -> void:
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	get_window().size = Vector2i(1920, 1080)
+	_run.call_deferred()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _run() -> void:
+	var game := Game.new()
+	game.settings_path = "user://air_cast_shots.cfg"
+	game.start_zone = &"greenfields"
+	add_child(game)
+	game.start_solo(CharacterData.new_character("Zephyr", ContentDB.heroes[&"adventurer"], ContentDB.elements[&"air"]))
+	var world: World = game.session.world
+	var hero: Hero = world.heroes()[0]
+	var sim: WorldSim = world.zone_of(hero.id)
+	for en in sim.enemies():
+		sim.remove_enemy(en.id)
+	var t := Vector2i(12, 18)
+	hero.move.place(t)
+	hero.move.ground_h = sim.grid.height_at(t)
+	var dd := EnemyDef.new()
+	dd.id = &"shots_dummy"
+	dd.display_name = "Dummy"
+	dd.immobile = true
+	dd.stats = StatBlock.make({Stat.Id.HP: 100000})
+	dd.aggro_radius = 0
+	var foe := sim.add_enemy(dd, t + Vector2i(3, 0))
+	for id in [&"A01", &"A02", &"A05"]:
+		TreeRules.master(hero, ContentDB.abilities[id])
+	await _frames(30)
+	for id in [&"A01", &"A02", &"A05"]:
+		hero.mana = hero.current_stats(sim.now).mana
+		game.session.send_intent({"type": "cast", "ability": id, "target": foe.id, "aim": foe.move.pos})
+		print("AIR CAST %s" % id)
+		for at in [4, 10, 20]:
+			await _frames(at - (0 if at == 4 else (4 if at == 10 else 10)))
+			var fe: FireEffects = game.get_node("WorldView").fire
+			print("  frame %d: sim %s, low %s, fronts %d, elements %d, tracers %d" % [at, fe.sim != null, FireEffects.low_graphics, fe.air.fronts.size(), fe.air.els.size(), fe.air_parts.tracers.size()])
+			get_viewport().get_texture().get_image().save_png(out_dir + "cast_%s_%02d.png" % [id, at])
+		await _frames(90)
+	get_tree().quit()
