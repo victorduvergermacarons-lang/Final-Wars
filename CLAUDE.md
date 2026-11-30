@@ -2193,7 +2193,13 @@ One test map; no live zone changes. Checklist: `docs/playtest-checklist-lighting
   tiles (`TileArt.use_normals`), scenery and creature frames.
 - **Switches** (Escape menu, Gameplay test; this player only): Lighting, Normal maps; Time of
   day (every player).
-- **Cost:** see the decisions log row for the measured numbers (`tools/perf/lighting_profile.tscn`).
+- **Cost** (`tools/perf/lighting_profile.tscn`: the map at night, 3 heroes casting Fire Punch and
+  Fireball, 1920 x 1080; measured on this session's software renderer, llvmpipe, so only the
+  ratios mean anything): lighting off 65 ms a frame (GPU 38); lighting without shadows 195 (GPU
+  172); lighting 272 (GPU 253); lighting + normal maps 287 (GPU 268). The lighting's own CPU work
+  is 0.12 ms a frame. Every light redraws what it touches (GPU), and each shadowed light renders
+  its shadows: to check on a real GPU before a rollout. Online, each player draws their own;
+  only two numbers (`day`) travel in the snapshot.
 - **Screenshots:** `tests/visual/lighting_shots.tscn`; demo video `tests/visual/lighting_demo.tscn`
   (three passes, three render modes; `--write-movie`). Tests: `tests/unit/test_lighting_height.gd`.
 

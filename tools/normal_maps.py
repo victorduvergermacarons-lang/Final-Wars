@@ -30,7 +30,7 @@ JOBS = ROOT / "tools/normal_maps.json"
 DEFAULTS = {"strength": 2.0, "smoothing": 0.8, "brightness": 1.0, "bevel": 0.6, "bevel_px": 3,
             "alpha_cut": 0.9, "iso_block": False, "top_y": 8}
 # Iso blocks (tileset cells, 32 px wide): the three faces' directions before the bumps.
-FACE_TOP = np.array([0.0, 0.35, 0.94])
+FACE_TOP = np.array([0.0, 0.12, 0.99])
 FACE_LEFT = np.array([-0.62, -0.3, 0.72])
 FACE_RIGHT = np.array([0.62, -0.3, 0.72])
 

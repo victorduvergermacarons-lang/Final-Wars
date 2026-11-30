@@ -479,25 +479,35 @@ func _consider(feet: Vector2, ground: Vector2, energy: float, radius: float, bes
 static var _wrapped := {} # texture -> CanvasTexture (or the texture itself)
 
 
-## `tex` with its normal map (a `<name>_n.png` beside it) when normal maps are on,
-## else `tex` itself. Cached.
+## `tex` with its normal map (a `<name>_n.png` beside it) when normal maps are on, else
+## `tex` itself. Godot lights a picture with a normal map by its angle to the light and
+## one without at full strength, so on a lit map every picture gets one: art without its
+## own map gets a flat one (a single pixel facing straight up), and only the bumps differ.
+## Cached.
 static func with_normals(tex: Texture2D) -> Texture2D:
-	if tex == null or not (normal_maps and enabled):
+	if tex == null or not (normal_maps and enabled) or tex is CanvasTexture:
 		return tex
 	if _wrapped.has(tex):
 		return _wrapped[tex]
-	var out: Texture2D = tex
+	var ct := CanvasTexture.new()
+	ct.diffuse_texture = tex
+	ct.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var path := tex.resource_path
-	if path.ends_with(".png"):
-		var n_path := path.get_basename() + "_n.png"
-		if ResourceLoader.exists(n_path):
-			var ct := CanvasTexture.new()
-			ct.diffuse_texture = tex
-			ct.normal_texture = load(n_path)
-			ct.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			out = ct
-	_wrapped[tex] = out
-	return out
+	var n_path := path.get_basename() + "_n.png" if path.ends_with(".png") else ""
+	ct.normal_texture = load(n_path) if n_path != "" and ResourceLoader.exists(n_path) else _flat_normal()
+	_wrapped[tex] = ct
+	return ct
+
+
+static var _flat: ImageTexture
+
+
+static func _flat_normal() -> Texture2D:
+	if _flat == null:
+		var img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+		img.set_pixel(0, 0, Color(0.5, 0.5, 1.0, 1.0))
+		_flat = ImageTexture.create_from_image(img)
+	return _flat
 
 
 func _make_light_texture() -> Texture2D:

@@ -59,7 +59,7 @@ extends Resource
 ## Use the `_n.png` normal maps next to sprites and tiles where they exist.
 @export var normal_maps: bool = true
 ## The light's height above the ground for normal-mapped shading (Light2D.height).
-@export var normal_light_height: float = 0.45
+@export var normal_light_height: float = 1.6
 
 
 ## The tint at day time `t` (0 to 1).
