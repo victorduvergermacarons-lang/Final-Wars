@@ -140,7 +140,7 @@ func step(sim: FireSim) -> void:
 	params["bmul"] = bmul
 	params["owner"] = owner
 	params["air_special"] = air_special
-	params["push"] = push
+	params["air_push"] = push
 	params["vortex"] = vortex
 	for k in ["gspread", "gh"]:
 		if p.has(k):

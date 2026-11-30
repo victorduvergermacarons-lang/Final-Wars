@@ -475,7 +475,7 @@ func run() -> void:
 		var aired: bool = used and steps - int(_slots[s].air_last) <= AIR_TAIL
 		_prm.set_pixel(7, s, Color(float(airs.size()), 1.0 if aired else 0.0, float(p.get("temp", 0.85)), float(p.get("air_special", 0))))
 		# the push this window feels (FireEffects.push_params): turn mode, target, direction, caster, side
-		var push: Dictionary = p.get("push", {})
+		var push: Dictionary = p.get("air_push", {})
 		var tg: Vector2 = push.get("target", Vector2.ZERO)
 		var pd: Vector2 = push.get("dir", Vector2.RIGHT)
 		var pc: Vector2 = push.get("caster", Vector2(-1000, -1000))
