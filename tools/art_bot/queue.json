@@ -6027,6 +6027,145 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "CL-04",
+   "asset": "Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/low_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/mid_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/high_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with a shallow hollow carved under an overhanging lip, the dark band is that hollow in shadow, grass lip on top, the foot fading into scree. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/carved_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps, the foot fading into grass. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/bush_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous wall of oak and birch trees, four tiles long: the green shapes are full overlapping leaf crowns, the brown band below is trunks and shady undergrowth, the foot fading into grass and ferns. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/canopy_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face, the foot fading into scree. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/ivy_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the middle notch into foam at the foot, wet dark stone beside it, grass lip on top. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/fall_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/low_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/mid_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft shading, few colours. No dark outline, no ground tile under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/high_R.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
