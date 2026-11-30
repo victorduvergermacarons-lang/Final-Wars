@@ -70,8 +70,7 @@ class Strip:
                 h += a * math.sqrt(1 - d) * (1 - V * 0.4)
         if k == "waterfall" and abs(U - self.notch) < 0.35 and V < 0.5:
             h -= 0.9 * (1 - (abs(U - self.notch) / 0.35) ** 2)
-        if V > 0.86:  # scree at the foot
-            h = min(h, (1 - V) / 0.14 * 0.7) * (0.6 + 0.8 * self.rnd.random())
+        # the foot ends cleanly at the ground; separate scree props hide the join
         return max(0.0, min(H + 0.6, h))
 
     def material(self, U, V, h, nz, y_from_ground):
