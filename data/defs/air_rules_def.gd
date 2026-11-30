@@ -92,9 +92,10 @@ extends Resource
 @export var breath_heal := 3.0
 @export var rain_heal := 1.0
 
-## The values a shader takes (fire_core's r_* uniforms).
+## The values the fire's shader takes: every rule as r_<name> (fire_core's uniforms).
 func shader_params() -> Dictionary:
-	return {"r_fpush": fpush, "r_blow_at": blow_at, "r_blow": blow, "r_fbreak": fbreak, "r_flift": flift,
-			"r_spin_lift": spin_lift, "r_starve": starve, "r_ally_push": ally_push, "r_heat_amt": heat_amt,
-			"r_enemy_mul": enemy_mul, "r_air_drag": air_drag, "r_spin_top": spin_top, "r_spin_wrap": spin_wrap,
-			"r_spin_heat": spin_heat}
+	var out := {}
+	for prop in get_property_list():
+		if int(prop.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE and typeof(get(prop.name)) == TYPE_FLOAT:
+			out["r_" + str(prop.name)] = get(prop.name)
+	return out

@@ -105,7 +105,19 @@ func test_pack_keeps_what_reaches_the_window() -> void:
 	var f := AirField.new()
 	_full(f.add_el({"k": "vort", "x": 200.0, "y": 200.0, "gam": 1.0, "rc": 4.0}))
 	_full(f.add_el({"k": "vort", "x": 2000.0, "y": 200.0, "gam": 1.0, "rc": 4.0}))
-	var items := f.pack(Vector2(10, 10), 48) # the window covers cells 160..288
+	var items: Array = f.pack(Vector2(10, 10), 48).items # the window covers cells 160..288
 	assert_eq(items.size(), 1)
 	assert_eq(int(items[0][0]), AirField.KIND_VORT)
 	assert_almost_eq(float(items[0][1]), 40.0, 1e-6, "in the window's local cells")
+
+
+func test_pack_puts_the_special_items_first() -> void:
+	var f := AirField.new()
+	_full(f.add_el({"k": "blob", "x": 50.0, "y": 50.0, "rc": 3.0}))
+	_full(f.add_el({"k": "vort", "x": 60.0, "y": 60.0, "gam": 2.0, "rc": 4.0, "vis": "vortex"}))
+	_full(f.add_el({"k": "void", "x": 70.0, "y": 70.0, "rc": 4.5, "rv": 9.0, "ox": 0.45, "vis": "drain", "no_ally": true}))
+	var p := f.pack(Vector2.ZERO, 48)
+	assert_eq(int(p.special), 2)
+	assert_eq(int(p.items[0][18]), 1, "the vortex first")
+	assert_eq(int(p.items[1][19]) & 1, 1, "the drain leaves allies alone")
+	assert_eq(int(p.items[2][0]), AirField.KIND_BLOB)

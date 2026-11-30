@@ -118,7 +118,7 @@ func _run() -> void:
 				var to := E_FIRE if tgt == "efire" else A_WATER
 				var from := AirField.cell_of(hero.move.pos)
 				held = true
-				AirKinds.start(view.fire.air, id, from, from + to, float(m), 1.0, func(): return held)
+				AirKinds.start(view.fire.air, id, from, from + to, float(m), 1.0, func(): return held, hero.id)
 				var ms := Vector2.ZERO
 				var n := 0
 				if OS.get_environment("AIR_DEBUG") == "1":

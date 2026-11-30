@@ -42,12 +42,17 @@ static func has(id: StringName) -> bool:
 ## `side` the caster's side for the viewer. A held ability (Gust) puffs while
 ## `held.call()` is true. Returns the cast's state.
 static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mastery: float, side := 1.0,
-		held: Callable = Callable()) -> Dictionary:
+		held: Callable = Callable(), caster_id := -1, aim: Callable = Callable()) -> Dictionary:
 	var P := settings(id, mastery)
 	var a := (to - from).angle() if to.distance_to(from) > 0.01 else 0.0
 	var c := {"id": id, "P": P, "a": a, "from": from, "to": to, "side": side, "ct": 0, "rng": RandomNumberGenerator.new()}
 	(c.rng as RandomNumberGenerator).seed = hash([id, from, to])
 	var hand := from + Vector2(cos(a), sin(a)) * 3.0
+	# Push abilities turn enemy flame back (in their first frames, or while held: air physics phase 2).
+	if id in [&"A01", &"A05"]:
+		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0})
+	elif id == &"A02":
+		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0, "held": held, "aim": aim})
 	match id:
 		&"A01":
 			air.add_front({"ox": hand.x, "oy": hand.y, "a": a, "c": P.spd, "th": 3.0, "s0": P.str, "range": P.range,
@@ -61,7 +66,7 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 				if not held.is_valid() or not bool(held.call()):
 					return false
 				var rng: RandomNumberGenerator = c.rng
-				var aa := float(c.a)
+				var aa := float(aim.call()) if aim.is_valid() else float(c.a)
 				var hnd: Vector2 = c.from + Vector2(cos(aa), sin(aa)) * 3.0
 				var n: float = P.rate
 				while n > 0.0:

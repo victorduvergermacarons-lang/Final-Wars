@@ -372,6 +372,8 @@ func advance(dt: float, actors: Array) -> void:
 	_air_water.clear()
 	for c in air_parts.on_fire:
 		_air_water.append({"pos": AirField.world_of(c), "ground": false})
+	if air_steps > 0 and not air.is_empty():
+		_air_on_fire()
 	var viewer: Actor = null
 	for a in actors:
 		if a.id == viewer_id:
@@ -383,9 +385,13 @@ func advance(dt: float, actors: Array) -> void:
 			continue
 		if sim.due(e.slot, dt) > 0:
 			e.owner = e.side_fixed if e.side_fixed != 0.0 else _side(e.caster_id, viewer, actors)
-			sim.set_air(e.slot, air.pack(Vector2(e.origin) + e.follow, FireSim.MAX_AIR))
+			var pk := air.pack(Vector2(e.origin) + e.follow, FireSim.MAX_AIR)
+			sim.set_air(e.slot, pk.items)
+			e.air_special = int(pk.special)
+			e.push = _push_for(e, actors)
+			e.vortex = _has_vis(e, "vortex")
 			_follow(e, actors)
-			e.units = _units(e, actors)
+			e.units = _units(e, actors, viewer)
 			sim.set_units(e.slot, e.units)
 			_hooks(e)
 			e.step(sim)
@@ -395,6 +401,122 @@ func advance(dt: float, actors: Array) -> void:
 	sim.run()
 	cpu_us = Time.get_ticks_usec() - t0
 	windows_peak = maxi(windows_peak, effects.size())
+
+
+## Points along an effect's flame (world cells): its caster, along its aim, and its target.
+func _flame_points(e: FireEffect) -> Array:
+	var out := []
+	var dir := Vector2(cos(e.aim), sin(e.aim))
+	for k in range(0, 96, 8):
+		out.append(AirField.cell_of(e.to_world(e.hero + dir * float(k)) + e.follow))
+	out.append(AirField.cell_of(e.to_world(e.tg) + e.follow))
+	return out
+
+
+## What the air does to the fire as a whole each step (the bench's ampT and lift heat):
+## ally fire the wind touches is heated for heat_time; a lift (Updraft, Tornado, the eye)
+## with ally fire inside it lights up (a Tornado becomes a fire tornado for good).
+func _air_on_fire() -> void:
+	var lifts := air.els.filter(func(el): return str(el.vis) in ["updraft", "tornado", "eye"] and AirField.amp(el) > 0.0)
+	for el in lifts:
+		el.lit = bool(el.get("fire", false))
+	for e in effects:
+		if e.ground:
+			continue
+		var pts := _flame_points(e)
+		var touched := false
+		for c in pts:
+			var a := air.sample(c)
+			if float(a.side) * e.owner > 0.0 and (a.w.length() > 0.15 or float(a.spin) > 0.4):
+				touched = true
+				break
+		if touched:
+			e.heated_until = air.frame + int(air_rules.heat_time * 60.0)
+		e.heated_by_air = air_rules.heat_amt if air.frame < e.heated_until else 0.0
+		for el in lifts:
+			if float(el.side) * e.owner <= 0.0:
+				continue
+			var n := 0
+			for c in pts:
+				if c.distance_to(Vector2(el.x, el.y)) < float(el.rc) * 2.5:
+					n += 1
+			if n >= 2:
+				el.lit = true
+				if str(el.vis) == "tornado":
+					el.fire = true # ally fire caught in it: a fire tornado
+
+
+## The push this window feels (air physics phase 2): the newest push still turning flame,
+## with its target (picked as the bench's pickTarget), in the window's local cells. With no
+## live push, turned flame keeps flying at the last target.
+func _push_for(e: FireEffect, actors: Array) -> Dictionary:
+	var by_id := {}
+	for a in actors:
+		by_id[a.id] = a
+	var live: Dictionary = {}
+	for q in air.pushes:
+		if air.push_live(q, int(air_rules.turn_win)):
+			live = q
+	var out := {}
+	if live.is_empty():
+		if e.push.has("target_id"):
+			var t: Actor = by_id.get(int(e.push.target_id))
+			if t != null and t.alive:
+				out = {"mode": 0.0, "side": e.push.get("side", 1.0), "target_id": t.id, "target": e.to_local(t.move.pos),
+						"staggered": is_staggered(t, now_of(t))}
+		return out
+	var caster: Actor = by_id.get(int(live.caster_id))
+	var ang: float = float(live.angle)
+	var aim: Callable = live.aim
+	if aim.is_valid():
+		ang = float(aim.call())
+	var from_w: Vector2 = AirField.world_of(live.from) if caster == null else caster.move.pos
+	out = {"mode": float(live.mode), "side": float(live.side), "dir": Vector2(cos(ang), sin(ang)), "caster": e.to_local(from_w)}
+	var t := pick_target(caster, from_w, ang, actors)
+	if t != null:
+		out["target_id"] = t.id
+		out["target"] = e.to_local(t.move.pos)
+		out["staggered"] = is_staggered(t, now_of(t))
+	return out
+
+
+static func now_of(_a: Actor) -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
+## Whether an actor is staggered by its own turned magic (the host's buff, air physics).
+static func is_staggered(a: Actor, _now: float) -> bool:
+	return a.buffs.ids().has(&"air_staggered")
+
+
+## The bench's pickTarget: the enemy of the caster whose direction from it is closest to the
+## casting angle; two within 10 degrees of each other: the nearer.
+static func pick_target(caster: Actor, from: Vector2, ang: float, actors: Array) -> Actor:
+	var best: Actor = null
+	var ba := 9.0
+	var bd := 1e9
+	for a in actors:
+		if not a.alive or a == caster:
+			continue
+		if caster != null and not a.is_hostile_to(caster):
+			continue
+		var d: Vector2 = a.move.pos - from
+		var t := absf(wrapf(d.angle() - ang, -PI, PI))
+		var dl := d.length()
+		if t < ba - 0.17 or (absf(t - ba) <= 0.17 and dl < bd):
+			best = a
+			ba = t
+			bd = dl
+	return best
+
+
+func _has_vis(e: FireEffect, vis: String) -> bool:
+	for el in air.els:
+		if str(el.vis) == vis and AirField.amp(el) > 0.0:
+			var l := e.to_local(AirField.world_of(Vector2(el.x, el.y)) - e.follow)
+			if l.x > -16 and l.y > -16 and l.x < FireSim.SW + 16 and l.y < FireSim.SW + 16:
+				return true
+	return false
 
 
 ## Whether a world-cell point is in a window holding flames (rain and spray steam there).
@@ -457,7 +579,9 @@ func _follow_channel(e: FireEffect, a: Actor) -> void:
 		e.done_after = e.ct
 
 
-func _units(e: FireEffect, actors: Array) -> Array:
+## The units the window's fire flows around: (x, y, radius, side) in local cells; the side
+## is the viewer's (+1 theirs, -1 hostile): flame glances off units of its own side.
+func _units(e: FireEffect, actors: Array, viewer: Actor = null) -> Array:
 	var out := []
 	for a in actors:
 		if a.id == e.caster_id or not a.alive:
@@ -465,7 +589,10 @@ func _units(e: FireEffect, actors: Array) -> Array:
 		var lp := e.to_local(a.move.pos - e.follow)
 		if lp.x < -8 or lp.y < -8 or lp.x > FireSim.SW + 8 or lp.y > FireSim.SW + 8:
 			continue
-		out.append(Vector3(lp.x, lp.y, a.move.radius * FireEffect.UNIT_CELLS_PER_TILE))
+		var side := 1.0
+		if viewer != null and a != viewer and a.is_hostile_to(viewer):
+			side = -1.0
+		out.append(Vector4(lp.x, lp.y, a.move.radius * FireEffect.UNIT_CELLS_PER_TILE, side))
 	return out
 
 

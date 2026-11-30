@@ -42,6 +42,12 @@ var _acc := 0.0
 ## Casts in progress (AirKinds): Callable(frame) -> bool, called at the start of every step,
 ## kept while they return true (a held Gust adds its puffs each step).
 var runners: Array = []
+## Pushes turning enemy flame (air physics phase 2): {"caster_id", "from" (world cells),
+## "angle", "side" (the caster's, for the viewer), "mode" (1 a push, the cut's share), "at"
+## (the air frame it started), "held" (Callable: true while a held push is held), "aim"
+## (Callable: the held push's angle now)}. A push turns flame in its first `turn_win`
+## frames, or while held.
+var pushes: Array = []
 
 
 static func cell_of(world: Vector2) -> Vector2:
@@ -116,6 +122,7 @@ func advance(dt: float) -> int:
 ## carrying by spinning elements, wander; fronts travel, fade and end.
 func step() -> void:
 	frame += 1
+	_drop_old_pushes(30)
 	for i in range(runners.size() - 1, -1, -1):
 		var r: Callable = runners[i]
 		if not r.is_valid() or not bool(r.call(frame)):
@@ -162,6 +169,26 @@ func step() -> void:
 			(q.each as Callable).call(q, float(q.s))
 
 
+## Registers a push (see `pushes`) and returns it.
+func add_push(o: Dictionary) -> Dictionary:
+	var q := {"caster_id": -1, "from": Vector2.ZERO, "angle": 0.0, "side": 1.0, "mode": 1.0, "at": frame, "held": Callable(), "aim": Callable()}
+	q.merge(o, true)
+	pushes.append(q)
+	return q
+
+
+## Whether a push still turns flame: while held, else for its first `win` frames.
+func push_live(q: Dictionary, win: int) -> bool:
+	var held: Callable = q.held
+	if held.is_valid():
+		return bool(held.call())
+	return frame - int(q.at) <= win
+
+
+func _drop_old_pushes(win: int) -> void:
+	pushes = pushes.filter(func(q): return push_live(q, win) or frame - int(q.at) <= win + 600)
+
+
 func is_empty() -> bool:
 	return els.is_empty() and fronts.is_empty()
 
@@ -170,6 +197,7 @@ func clear() -> void:
 	els.clear()
 	fronts.clear()
 	runners.clear()
+	pushes.clear()
 
 
 ## The air at a world-cell point, as the bench's fields hold it there:
@@ -348,12 +376,34 @@ static func bounds(it: Dictionary) -> Vector3:
 	return Vector3(float(it.ox), float(it.oy), r)
 
 
+## The looks the fire's verb rules know (fire_core's vis codes) and the items that need them
+## per cell: spins, spheres, starves, lifts and Wind Snare's gusts.
+const VIS := {"vortex": 1, "tornado": 2, "eye": 3, "sphere": 4, "updraft": 5, "suffocate": 6, "drain": 7, "press": 8,
+		"ball": 9, "hurricane": 10, "snare": 11}
+const SPECIAL := [1, 2, 3, 4, 5, 6, 7, 8, 11]
+
+
+## An element's flags for the fire: 1 leaves allies alone (no_ally), 2 smothers ally flame
+## (damp), 4 on an enemy (foe), 8 lit by ally fire (lit), 16 a fire tornado (fire), 32 flinging.
+static func flags_of(e: Dictionary) -> int:
+	var f := 0
+	if bool(e.get("no_ally", false)): f |= 1
+	if bool(e.get("damp", false)): f |= 2
+	if bool(e.get("foe", false)): f |= 4
+	if bool(e.get("lit", false)): f |= 8
+	if bool(e.get("fire", false)): f |= 16
+	if int(e.get("fling", 0)) > 0: f |= 32
+	return f
+
+
 ## The items whose wind can reach a fire window (origin tile `o`, 128 cells a side; a
 ## window drawn shifted, as a ring following its caster, passes its origin plus the shift),
 ## packed for the GPU in its local cells: FLOATS floats each (see fire_core's AIR pass).
-func pack(o: Vector2, max_items: int) -> Array:
+## {"items": [...], "special": n}: the first n are the special items (SPECIAL).
+func pack(o: Vector2, max_items: int) -> Dictionary:
 	var off := o * CELLS_PER_TILE
-	var out := []
+	var special := []
+	var plain := []
 	var box := Rect2(off, Vector2(128, 128))
 	for e in els:
 		if amp(e) <= 0.0:
@@ -363,20 +413,23 @@ func pack(o: Vector2, max_items: int) -> Array:
 			continue
 		var k: int = KINDS.get(str(e.k), 0)
 		var rr := float(e.R) if str(e.k) != "void" else float(e.rv)
-		out.append(PackedFloat32Array([k, float(e.x) - off.x, float(e.y) - off.y, amp(e), float(e.gam), float(e.q), float(e.rc), float(e.lift),
+		var vis: int = VIS.get(str(e.vis), 0)
+		var row := PackedFloat32Array([k, float(e.x) - off.x, float(e.y) - off.y, amp(e), float(e.gam), float(e.q), float(e.rc), float(e.lift),
 				reach(e), rr, float(e.th), float(e.ox), float(e.down), float(e.starve), float(e.vx) * float(e.str), float(e.vy) * float(e.str),
-				float(e.carry), float(e.side), 0.0, 0.0]))
-		if out.size() >= max_items:
-			return out
+				float(e.carry), float(e.side), vis, flags_of(e)])
+		if vis in SPECIAL or bool(e.get("no_ally", false)) or bool(e.get("damp", false)):
+			special.append(row)
+		else:
+			plain.append(row)
 	for q in fronts:
 		if int(q.delay) > 0 or float(q.s) == 0.0:
 			continue
 		var b := bounds(q)
 		if not box.grow(b.z).has_point(Vector2(b.x, b.y)):
 			continue
-		out.append(PackedFloat32Array([KIND_LINE if bool(q.line) else KIND_ARC, float(q.ox) - off.x, float(q.oy) - off.y, float(q.r),
+		plain.append(PackedFloat32Array([KIND_LINE if bool(q.line) else KIND_ARC, float(q.ox) - off.x, float(q.oy) - off.y, float(q.r),
 				float(q.th), float(q.s), cos(float(q.a)), sin(float(q.a)), float(q.span), float(q.spin), float(q.wake), float(q.carry),
 				float(q.cut), float(q.sign), float(q.hw), signf(float(q.c)), float(q.side), 0.0, 0.0, 0.0]))
-		if out.size() >= max_items:
-			return out
-	return out
+	special = special.slice(0, mini(12, max_items))
+	var items := special + plain
+	return {"items": items.slice(0, max_items), "special": special.size()}

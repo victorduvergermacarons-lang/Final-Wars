@@ -26,7 +26,7 @@ const MAX_AIR := 48
 ## Steps after the air last reached a window during which its air rules run (the wind
 ## coupling, the still air slowing down): the fire is as before where no air has been.
 const AIR_TAIL := 600
-const PRM_W := 16
+const PRM_W := 20 ## 16..19: the air's push on the window (air physics)
 const BAND_W := 260
 const BAND_H := 128
 const BANDS := 15
@@ -263,7 +263,14 @@ func set_air(slot: int, items: Array) -> void:
 		_grow(slot, "fbox", Rect2i(Vector2i((c - Vector2(r, r)).floor()), Vector2i(ceili(2 * r) + 1, ceili(2 * r) + 1)))
 
 
-## Round units (local cells) the fire flows around and bursts against.
+static func _unit4(u) -> Vector4:
+	if u is Vector4:
+		return u
+	return Vector4(u.x, u.y, u.z, 0.0)
+
+
+## Round units (local cells) the fire flows around and bursts against: Vector3 (x, y, r) or
+## Vector4 with their side (+1 the viewer's side, -1 hostile; flame glances off its own side).
 func set_units(slot: int, units: Array) -> void:
 	_units[slot] = units.slice(0, MAX_UNITS)
 
@@ -451,8 +458,8 @@ func run() -> void:
 		_prm.set_pixel(6, s, Color(float(p.get("gspread", 10.0)) / (60.0 * maxf(ts, 0.01)) * 1.15, float(p.get("gh", 10.0)),
 				1.0 if bool(p.get("ground", false)) else 0.0, ts))
 		for k in MAX_UNITS:
-			var u: Vector3 = units[k] if k < units.size() else Vector3.ZERO
-			_prm.set_pixel(8 + k, s, Color(u.x, u.y, u.z, 1.0))
+			var u: Vector4 = _unit4(units[k]) if k < units.size() else Vector4.ZERO
+			_prm.set_pixel(8 + k, s, Color(u.x, u.y, u.z, u.w))
 		for i in srcs.size():
 			var v: Array = srcs[i]
 			for t in 4:
@@ -466,7 +473,17 @@ func run() -> void:
 		_prm.set_pixel(5, s, Color(1.0 if _clear_pending.has(s) else 0.0, float(gsrcs.size()), 1.0 if fluid else 0.0,
 				float(p.get("owner", 1.0))))
 		var aired: bool = used and steps - int(_slots[s].air_last) <= AIR_TAIL
-		_prm.set_pixel(7, s, Color(float(airs.size()), 1.0 if aired else 0.0, float(p.get("temp", 0.85)), 0.0))
+		_prm.set_pixel(7, s, Color(float(airs.size()), 1.0 if aired else 0.0, float(p.get("temp", 0.85)), float(p.get("air_special", 0))))
+		# the push this window feels (FireEffects.push_params): turn mode, target, direction, caster, side
+		var push: Dictionary = p.get("push", {})
+		var tg: Vector2 = push.get("target", Vector2.ZERO)
+		var pd: Vector2 = push.get("dir", Vector2.RIGHT)
+		var pc: Vector2 = push.get("caster", Vector2(-1000, -1000))
+		_prm.set_pixel(16, s, Color(float(push.get("mode", 0.0)), tg.x, tg.y, 1.0 if push.has("target") else 0.0))
+		_prm.set_pixel(17, s, Color(pd.x, pd.y, pc.x, pc.y))
+		var near_air: bool = used and steps - int(_slots[s].air_last) <= 120
+		_prm.set_pixel(18, s, Color(float(push.get("side", 1.0)), 1.0 if bool(push.get("staggered", false)) else 0.0,
+				1.0 if near_air else 0.0, 1.0 if bool(p.get("vortex", false)) else 0.0))
 		for i in airs.size():
 			var v: PackedFloat32Array = airs[i]
 			for t in 5:
@@ -681,7 +698,7 @@ func _build() -> void:
 	_pass("f_ct2", 9, A, inj)
 	_pass("f_fc", 39, A, inj)
 	_pass("f_fd", 40, A, inj)
-	_pass("s_fa", 10, A, {"t_a": "f_fa", "t_b": "f_fb", "t_sol": "sol"})
+	_pass("s_fa", 10, A, {"t_a": "f_fa", "t_b": "f_fb", "t_fd": "f_fd", "t_sol": "sol"})
 	_pass("e0", 11, A, {"t_a": "s_fa", "t_sol": "sol"})
 	var last := "e0"
 	for i in extension_passes:
@@ -703,14 +720,14 @@ func _build() -> void:
 	_pass("p1", 21, A, {"t_a": "s_fa", "t_b": "ext", "t_e": "tr", "t_sol": "sol"})
 	_pass("p2", 22, A, {"t_a": "s_fa", "t_c": "f_fb", "t_e": "tr", "t_sol": "sol"})
 	_pass("p3", 23, A, {"t_a": "s_fa", "t_d": "f_fc", "t_e": "tr", "t_g": "p1", "t_sol": "sol"})
-	var fin := {"t_a": "s_fa", "t_c": "p2", "t_d": "p1", "t_e": "tr", "t_g": "p3", "t_sol": "sol", "t_w2": "aw2"}
+	var fin := {"t_a": "s_fa", "t_c": "p2", "t_d": "p1", "t_e": "tr", "t_g": "p3", "t_sol": "sol", "t_w2": "aw2", "t_fd": "f_fd"}
 	var f4 := fin.duplicate(); f4["t_b"] = "i_fa"
 	var f5 := fin.duplicate(); f5["t_b"] = "i_fb"
 	var f6 := fin.duplicate(); f6["t_b"] = "i_fc"
 	_pass("fa", 24, A, f4)
 	_pass("fb", 25, A, f5)
 	_pass("fc", 26, A, f6)
-	_pass("fd", 41, A, {"t_a": "s_fa", "t_b": "f_fd", "t_d": "p1", "t_e": "tr", "t_sol": "sol"})
+	_pass("fd", 41, A, {"t_a": "s_fa", "t_b": "f_fd", "t_d": "p1", "t_e": "tr", "t_sol": "sol", "t_fd": "f_fd"})
 	# Contact sums: 128 -> 32 -> 8 -> 2 -> 1 per slot, ct2 beside ct1 at every level.
 	_pass("r1", 27, Vector2i(COLS * 64, ROWS * 32), {"t_a": "f_ct1", "t_b": "f_ct2"}, {"lvl_in": 128})
 	_pass("r2", 27, Vector2i(COLS * 16, ROWS * 8), {"t_a": "r1"}, {"lvl_in": 32})

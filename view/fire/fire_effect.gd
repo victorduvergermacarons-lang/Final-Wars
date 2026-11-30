@@ -28,6 +28,15 @@ var caster_id := -1
 var owner := 1.0
 ## A side set from outside (benches: a stream with no live caster): used instead of the caster's.
 var side_fixed := 0.0
+## The air on this window this step (air physics): how many special items lead its packed air,
+## the push it feels (FireEffects._push_for), whether a vortex is in it.
+var air_special := 0
+var push := {}
+var vortex := false
+## Ally fire heated by the air until (air steps): it burns hotter (+heat_amt %) meanwhile.
+var heated_until := -1
+## The extra heat (percent) the air gives this window now (0: none).
+var heated_by_air := 0.0
 var hero := Vector2.ZERO   # the caster, local cells
 var aim := 0.0             # radians, local (= world grid) angle
 var aim_t := 0.0
@@ -104,8 +113,16 @@ func step(sim: FireSim) -> void:
 	var dd := atan2(sin(aim_t - aim), cos(aim_t - aim))
 	aim += clampf(dd, -0.08, 0.08)
 	p_now = p
+	var p0 := p
+	if heated_by_air > 0.0:
+		# ally fire the air touched burns hotter for a while (air physics: +heat_amt %, the bench's ampT)
+		p = p.duplicate()
+		p["temp"] = float(p.get("temp", 0.85)) * (1.0 + heated_by_air / 200.0)
+		p["heat"] = float(p.get("heat", 0.0)) * (1.0 + heated_by_air / 100.0)
+		p_now = p
 	if look.kind != "ground":
 		FireKinds.step(self, sim)
+	p = p0
 	step_parts(sim)
 	# Patches take the window's spare sources in turn (Inferno queues ~80 of them).
 	var start := (f * 13) % maxi(patches.size(), 1)
@@ -122,6 +139,9 @@ func step(sim: FireSim) -> void:
 	params["ground"] = ground
 	params["bmul"] = bmul
 	params["owner"] = owner
+	params["air_special"] = air_special
+	params["push"] = push
+	params["vortex"] = vortex
 	for k in ["gspread", "gh"]:
 		if p.has(k):
 			params[k] = p[k]

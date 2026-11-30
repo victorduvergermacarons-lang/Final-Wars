@@ -49,6 +49,47 @@ uniform float r_spin_top = 12.0;
 uniform float r_spin_wrap = 0.25;
 uniform float r_spin_heat = 30.0;
 uniform int side_outlines = 1; // ally green, enemy red, turned gold (FireSim.side_outlines)
+// The verb rules (air physics phase 2; AirRulesDef, approved 2026-11-29).
+uniform float r_turn_at = 0.4;
+uniform float r_turn_speed = 2.6;
+uniform float r_turn_heat = 1.6;
+uniform float r_seek = 0.25;
+uniform float r_turn_ahead = 6.0;
+uniform float r_turn_chain = 25.0;
+uniform float r_turn_air = 0.1;
+uniform float r_turn_burn = 7.0;
+uniform float r_turn_near = 9.0;
+uniform float r_turn_fade = 0.22;
+uniform float r_turn_min = 0.15;
+uniform float r_turn_cool = 0.3;
+uniform float r_turn_keep = 0.35;
+uniform float r_turn_thin = 2.0;
+uniform float r_spin_zone = 5.0;
+uniform float r_spin_pull = 0.5;
+uniform float r_spin_esc = 0.8;
+uniform float r_spin_fling = 2.0;
+uniform float r_spin_brake = 0.15;
+uniform float r_spin_ring = 1.6;
+uniform float r_spin_hold = 0.4;
+uniform float r_spin_orbit = 0.8;
+uniform float r_spin_keep = 0.25;
+uniform float r_spin_flung_keep = 0.8;
+uniform float r_neut_slow = 0.15;
+uniform float r_lift_heat = 1.3;
+uniform float r_suf_damp = 0.03;
+uniform float r_starve_pull = 0.35;
+uniform float r_starve_spin = 0.6;
+uniform float r_starve_cool = 0.25;
+uniform float r_fling_v = 1.6;
+uniform float r_sphere_heat = 40.0;
+uniform float r_tor_pull = 0.8;
+uniform float r_tor_lift = 0.12;
+uniform float r_tor_top = 20.0;
+uniform float r_tor_heat = 0.7;
+uniform float r_tor_src = 0.05;
+uniform float r_tor_sources = 3.0;
+uniform float r_vortex_heat = 2.0;
+uniform float r_snare_enemy = 1.6;
 
 struct Ctx { ivec2 cell; ivec2 so; ivec2 lc; int slot; };
 // Godot shaders have no mutable globals: every helper takes the fragment's Ctx X.
@@ -109,6 +150,28 @@ Cell load(Ctx X, sampler2D fa, sampler2D fb, sampler2D fc, sampler2D air, ivec2 
 // ally 0.2..1.15, turned >= 1.15, enemy < -0.2 (and fire of neither side counts as enemy).
 bool is_ally(float o) { return o > 0.2 && o < 1.15; }
 bool is_turned(float o) { return o >= 1.15; }
+
+// The air's special items (spins, spheres, starves, lifts, snares) come first in t_air_el:
+// prm(7).w of them. Element: t0 (kind, x, y, amp) t1 (gam, q, rc, lift) t2 (reach, R or rv,
+// th, ox) t3 (down, starve, vx, vy) t4 (carry, side, vis, flags).
+// vis: 1 vortex, 2 tornado, 3 eye, 4 sphere, 5 updraft, 6 suffocate, 7 drain, 8 press, 11 snare.
+// flags: 1 leaves allies alone, 2 smothers ally flame, 4 on an enemy (sphere), 8 lit by ally
+// fire (lifts), 16 a fire tornado, 32 flinging (sphere).
+vec4 ael(int slot, int i, int t) { return texelFetch(t_air_el, ivec2(i * 5 + t, slot), 0); }
+bool has_flag(float flags, int b) { return (int(flags + 0.5) & b) != 0; }
+// The side of a unit next to a cell (prm 8..15 .w: +1 the viewer's side, -1 hostile), 0 if none.
+float unit_side(Ctx X, ivec2 p) {
+	int nu = int(prm(3).w);
+	for (int k = 0; k < 8; k++) {
+		if (k >= nu) break;
+		vec4 un = prm(8 + k);
+		if (length(vec2(p) - un.xy) <= un.z + 0.5) return un.w;
+	}
+	return 0.0;
+}
+// The push this window feels (FireEffects): prm(16) = (turn mode: 1 a push, the cut's share,
+// 0 none; target x, y; has a target), prm(17) = (push direction x, y; caster x, y),
+// prm(18) = (the push's caster's side; its target staggered; air near lately (outlines); a vortex).
 
 float z_of(float Z0, float ZH, float AH, float AG) {
 	float z = Z0 + ZH;
@@ -329,6 +392,50 @@ void fragment() {
 			}
 		}
 	}
+	// lifts fed by ally fire (Updraft, Tornado, the eye; the CPU judges "fed"): a source of heat
+	// at the centre, or, for a Tornado, sources of fire circling inside it (air physics)
+	if (STEPPING && !is_sol(LC) && aired) {
+		int nsp = int(prm(7).w);
+		float temp = prm(7).z;
+		vec2 P = vec2(LC);
+		for (int i = 0; i < 12; i++) {
+			if (i >= nsp) break;
+			vec4 t0 = ael(SLOT, i, 0), t1 = ael(SLOT, i, 1), t4 = ael(SLOT, i, 4);
+			int vis = int(t4.z + 0.5);
+			if (t0.w <= 0.0 || !has_flag(t4.w, 8) || !(vis == 2 || vis == 3 || vis == 5)) continue;
+			float a = t0.w, rc = t1.z, side = t4.y;
+			if (vis == 2) { // a fire tornado: n sources turning at 0.55 core radii
+				int n = int(r_tor_sources + 0.5);
+				for (int s2 = 0; s2 < 6; s2++) {
+					if (s2 >= n) break;
+					float ang = prm(0).z * 0.12 * sign(t1.x + 1e-6) + float(s2) * 6.2832 / float(n);
+					vec2 c = t0.yz + vec2(cos(ang), sin(ang)) * rc * 0.55;
+					if (any(notEqual(LC, ivec2(round(c))))) continue;
+					float t = temp * r_tor_heat * a;
+					if (k.F < t && !(k.OW * side < -0.2 && k.F > 0.2)) {
+						float add = r_tor_src * (t - k.F);
+						k.OW = (k.OW * k.F + add * side) / (k.F + add);
+						if (is_ally(k.OW * side)) k.OW = side * max(k.OW * side, 1.0);
+						k.TS = 0.0; k.F += add;
+						k.fu = -sin(ang) * abs(t1.x) * 0.6; k.fv = cos(ang) * abs(t1.x) * 0.6;
+						k.ZH = max(k.ZH, 12.0 + 8.0 * float(s2) / float(n)); k.ZL = 1.0;
+					}
+				}
+				continue;
+			}
+			float rr = max(1.5, rc * 0.7), d = length(P - t0.yz);
+			if (d > rr) continue;
+			float t = temp * r_lift_heat * a * (1.0 - 0.5 * d / rr);
+			if (k.F < t && !(k.OW * side < -0.2 && k.F > 0.2)) {
+				float add = 0.08 * (t - k.F);
+				k.OW = (k.OW * k.F + add * side) / (k.F + add);
+				if (is_ally(k.OW * side)) k.OW = side * max(k.OW * side, 1.0);
+				k.TS = 0.0; k.F += add; k.fu *= 0.9; k.fv *= 0.9;
+				k.ZH = max(k.ZH, 6.0 + 10.0 * (1.0 - d / rr)); k.ZL = 1.0;
+			}
+		}
+		fl = k.F;
+	}
 	if (STEPPING && !is_sol(LC) && fl >= 0.02) {
 		vec4 p1 = prm(1), p2 = prm(2), p3 = prm(3);
 		float fr = prm(0).z;
@@ -349,43 +456,233 @@ void fragment() {
 		k.fu *= 0.992; k.fv *= 0.992;
 		float opp = s > 0.05 ? -(k.fu * k.u + k.fv * k.v) / s : 0.0;
 		k.D = min(1.0, k.D + 0.2 * max(0.0, opp - 0.25));
-		// ---- the air's shared rules by side (the bench's fireStep, air physics phase 1) ----
+		// ---- the air's verb rules by side (the bench's fireStep, air physics phases 1 and 2) ----
 		if (aired) {
 			float o = k.OW * w2.z; // the owner as the air's caster sees it
-			bool al = is_ally(o), tu = is_turned(o), en = !al && !tu;
-			float ws = abs(w1.x) + abs(w1.y);
+			bool tu = abs(k.OW) >= 1.15; // turned flame, whoever turned it
+			bool al = !tu && is_ally(o), en = !al && !tu;
 			float temp = prm(7).z;
-			if (ws > 0.03) {
-				float wm = length(w1.xy);
-				vec2 n = w1.xy / wm;
-				float along = k.fu * n.x + k.fv * n.y, e = wm - max(0.0, along);
-				if (en) {
-					if (e > 0.0) { float kp = r_fpush * (0.5 + k.D + k.B); k.fu += kp * e * n.x; k.fv += kp * e * n.y; }
-					float ba = r_blow_at / r_enemy_mul;
-					if (e > ba) { k.F -= r_blow * r_enemy_mul * (e - ba) * min(1.0, k.F); k.D = min(1.0, k.D + r_fbreak * (e - ba)); }
-				} else if (al) {
-					if (e > 0.0) { float kp = r_fpush * r_ally_push * (0.5 + k.D); k.fu += kp * e * n.x; k.fv += kp * e * n.y; }
-					if (wm > 0.15 && fl > 0.08) { // barely moved, kept whole, and heated
-						k.D = max(0.0, k.D - 0.08);
-						float cap = temp * (1.0 + r_heat_amt / 100.0);
-						if (fl > 0.3 && k.F < cap) k.F = min(cap, k.F + 0.02 * (r_heat_amt / 100.0) * min(2.0, wm));
+			int nsp = int(prm(7).w);
+			int step_n = int(prm(0).z);
+			vec4 p16 = prm(16), p17 = prm(17), p18 = prm(18);
+			vec2 P = vec2(LC);
+			bool capd = false;
+			// spheres (the bench's SPH) and spins (SPE): enemy flame braked, held on the ring, flung
+			for (int i = 0; i < 12; i++) {
+				if (i >= nsp || capd) break;
+				vec4 t0 = ael(SLOT, i, 0), t1 = ael(SLOT, i, 1), t2 = ael(SLOT, i, 2), t4 = ael(SLOT, i, 4);
+				int vis = int(t4.z + 0.5);
+				if (t0.w <= 0.0 || !(vis == 1 || vis == 2 || vis == 3 || vis == 4)) continue;
+				float esd = t4.y, oe = k.OW * esd; // the owner as this element's caster sees it
+				float sg = t1.x < 0.0 ? -1.0 : 1.0, sp = abs(t1.x);
+				vec2 dd = P - t0.yz;
+				if (vis == 4) {
+					float R = t2.y, d = length(dd);
+					if (d > R + 3.0 || d < 1.0) continue;
+					vec2 u = dd / d;
+					if (has_flag(t4.w, 4)) { // on an enemy: his flame is spun round and flung out
+						if (oe < -0.2 && fl > 0.03) capd = true; else continue;
+					} else {
+						capd = true;
+						if (has_flag(t4.w, 32)) { // flinging: everything out all round
+							if (oe > 0.2) { k.fu = u.x * r_fling_v; k.fv = u.y * r_fling_v; k.u += 0.3 * (k.fu - k.u); k.v += 0.3 * (k.fv - k.v); k.D = 0.0; k.B = 0.0; }
+							break;
+						}
+						if (fl <= 0.04) break;
+						if (oe < 0.2 || oe >= 1.15) { k.OW = esd; k.TS = 0.0; } // caught: turned to the caster's side
+						float cap = temp * (1.0 + r_sphere_heat / 100.0);
+						if (k.F < cap) k.F = min(cap, k.F + 0.02 * r_sphere_heat / 100.0 + 0.004);
+					}
+					// spun round the bubble (the bench's spinCell, ring = R)
+					float vr = k.fu * u.x + k.fv * u.y;
+					if (vr > r_spin_esc && (k.SF > 0.15 || d > R * 1.5)) break;
+					if (d > R * 1.5) break;
+					int per = max(2, int(round(r_spin_hold * 60.0)));
+					k.SH += 1.0;
+					if ((step_n % per) < 2 && k.SH >= 3.0) {
+						vec2 t = vec2(u.x * r_spin_fling - u.y * sg * sp * 0.3, u.y * r_spin_fling + u.x * sg * sp * 0.3);
+						k.fu = t.x; k.fv = t.y; k.u += 0.2 * (t.x - k.u); k.v += 0.2 * (t.y - k.v);
+						k.SF = 1.0; k.SH = 0.0; k.D = 0.0; k.B = 0.0;
+					} else {
+						float vt = max(0.6, sp * r_spin_orbit), rr = (R - d) * 0.2;
+						vec2 t = vec2(-u.y * sg * vt + u.x * rr, u.x * sg * vt + u.y * rr);
+						k.fu += 0.6 * (t.x - k.fu); k.fv += 0.6 * (t.y - k.fv); k.u += 0.2 * (t.x - k.u); k.v += 0.2 * (t.y - k.v);
+						k.D = min(k.D, 0.3); k.ZH *= 0.95;
+					}
+					break;
+				}
+				// vortex, tornado, eye: enemy flame only
+				if (!(oe < -0.2 && fl > 0.03)) continue;
+				bool tor = vis == 2;
+				float d = length(dd) + 0.3, rc = t1.z, Rz = rc * (tor ? 4.0 : r_spin_zone);
+				if (d > Rz) continue;
+				vec2 u = dd / d;
+				float kk = 1.0 - d / Rz, ring = rc * r_spin_ring;
+				capd = true;
+				float vr = k.fu * u.x + k.fv * u.y;
+				if (vr > r_spin_esc && (k.SF > 0.15 || d > ring * 1.5)) { if (tor) k.ZH = max(0.0, k.ZH - 0.4); break; } // flung out: let go
+				if (d > ring * 1.5) { // brake and draw it round into the ring
+					float b = 1.0 - r_spin_brake * kk;
+					k.fu *= b; k.fv *= b;
+					float pp = tor ? r_tor_pull : r_spin_pull;
+					vec2 t = vec2(-u.x * pp - u.y * sg * sp * 0.8, -u.y * pp + u.x * sg * sp * 0.8);
+					k.fu += 0.3 * kk * (t.x - k.fu); k.fv += 0.3 * kk * (t.y - k.fv);
+					k.u += 0.15 * kk * (t.x - k.u); k.v += 0.15 * kk * (t.y - k.v);
+				} else {
+					int per = max(2, int(round(r_spin_hold * 60.0)));
+					k.SH += 1.0;
+					if ((step_n % per) < 2 && k.SH >= 3.0) { // a pulse: flung out from where it is
+						vec2 t = vec2(u.x * r_spin_fling - u.y * sg * sp * 0.3, u.y * r_spin_fling + u.x * sg * sp * 0.3);
+						k.fu = t.x; k.fv = t.y; k.u += 0.2 * (t.x - k.u); k.v += 0.2 * (t.y - k.v);
+						k.SF = 1.0; k.SH = 0.0; k.D = 0.0; k.B = 0.0;
+						break;
+					}
+					float vt = max(0.6, sp * r_spin_orbit), rr = (ring - d) * 0.2;
+					vec2 t = vec2(-u.y * sg * vt + u.x * rr, u.x * sg * vt + u.y * rr);
+					k.fu += 0.6 * (t.x - k.fu); k.fv += 0.6 * (t.y - k.fv); k.u += 0.2 * (t.x - k.u); k.v += 0.2 * (t.y - k.v);
+					k.D = min(k.D, 0.3); k.ZH *= 0.95;
+				}
+				if (tor) { k.ZH = min(k.ZH + r_tor_lift * kk * 2.0, r_tor_top); k.ZL = max(k.ZL, kk); }
+				break;
+			}
+			if (!capd && k.SH > 0.0) k.SH *= 0.8;
+			if (abs(k.OW) <= 0.2) { k.fu *= 1.0 - r_neut_slow; k.fv *= 1.0 - r_neut_slow; } // fire of neither side slows down fast
+			// Wind Snare's gusts: flame spun a full turn round them (ally hotter, enemy cooler)
+			for (int i = 0; i < 12; i++) {
+				if (i >= nsp) break;
+				vec4 t0 = ael(SLOT, i, 0), t1 = ael(SLOT, i, 1), t3 = ael(SLOT, i, 3), t4 = ael(SLOT, i, 4);
+				if (int(t4.z + 0.5) != 11 || k.F < 0.04) continue;
+				vec2 dd = P - t0.yz;
+				float d = length(dd), R = t1.z;
+				if (d > R * 1.6 || d < 0.3) continue;
+				float oe = k.OW * t4.y;
+				bool ene = oe < -0.2;
+				float spn = t1.x * (ene ? r_snare_enemy : 1.0), bk = ene ? 0.6 : 0.5;
+				vec2 t = vec2(-dd.y / d * spn + t3.z * 0.5, dd.x / d * spn + t3.w * 0.5);
+				k.fu += bk * (t.x - k.fu); k.fv += bk * (t.y - k.fv); k.u += 0.25 * (t.x - k.u); k.v += 0.25 * (t.y - k.v);
+				if (is_ally(oe)) { float cap = temp * (1.0 + t1.y / 100.0); if (k.F < cap) k.F = min(cap, k.F * (1.0 + t1.y / 100.0 * 0.08) + 0.01); }
+				else if (ene) k.F *= 1.0 - t1.w;
+			}
+			if (!capd) {
+				float wu = w1.x, wv = w1.y, ws = abs(wu) + abs(wv);
+				// starve (voids and the press): enemy flame spun into the centre and cooled out
+				float best_w = 0.0; vec2 sd = vec2(0.0); float s_ins = 0.0, s_r = 1.0;
+				bool in_na = false; bool damp = false;
+				for (int i = 0; i < 12; i++) {
+					if (i >= nsp) break;
+					vec4 t0 = ael(SLOT, i, 0), t2 = ael(SLOT, i, 2), t3 = ael(SLOT, i, 3), t4 = ael(SLOT, i, 4);
+					int kind = int(t0.x + 0.5);
+					if (t0.w <= 0.0) continue;
+					vec2 dd = t0.yz - P;
+					float r = length(dd), rv = t2.y;
+					if (has_flag(t4.w, 1) && r < rv * 1.6 + 2.0) in_na = true;
+					if (has_flag(t4.w, 2) && r < rv * 1.6 + 2.0) damp = true;
+					if (kind != 4 && !(kind == 5 && t3.y > 0.0)) continue;
+					float oe = k.OW * t4.y;
+					if (is_ally(oe)) continue;
+					float w = clamp((rv * 1.5 - r) / (rv * 0.5), 0.0, 1.0) * t0.w;
+					if (w > best_w) { best_w = w; sd = dd; s_r = r; s_ins = clamp((rv - r) / 1.5 + 0.5, 0.0, 1.0) * t0.w; }
+				}
+				if (best_w > 0.0 && (en || tu) && fl > 0.02) {
+					float d = s_r + 0.5;
+					vec2 t = vec2(sd.x / d * r_starve_pull - sd.y / d * r_starve_spin, sd.y / d * r_starve_pull + sd.x / d * r_starve_spin);
+					k.fu += 0.3 * best_w * (t.x - k.fu); k.fv += 0.3 * best_w * (t.y - k.fv);
+					k.u += 0.15 * best_w * (t.x - k.u); k.v += 0.15 * best_w * (t.y - k.v);
+					k.D = max(k.D, 0.5);
+					k.F *= 1.0 - r_starve_cool * max(s_ins, best_w * 0.4);
+				} else if (ws > 0.03) {
+					float wm = length(w1.xy);
+					vec2 n = w1.xy / wm;
+					float along = k.fu * n.x + k.fv * n.y, e = wm - max(0.0, along);
+					float tm = p16.x;
+					vec2 caster = p17.zw;
+					if (en && tm > 0.0 && wm > r_turn_at && fl > r_turn_min && length(P - caster) > r_turn_near
+							&& (tm >= 1.0 || (w2.y < 0.02 && hash(LC, prm(0).z, 21.0) < tm))) {
+						// turned to the caster's side and hurled back at the push's target
+						vec2 tg = p16.w > 0.5 ? p16.yz : caster + p17.xy * 80.0;
+						vec2 dv = tg - P; float dl = length(dv) + 1.0;
+						k.OW = 4.0 * p18.x; k.TS = p18.x;
+						k.fu = dv.x / dl * r_turn_speed; k.fv = dv.y / dl * r_turn_speed;
+						k.u += r_turn_air * (k.fu - k.u); k.v += r_turn_air * (k.fv - k.v);
+						k.F = max(k.F, min(r_turn_heat, fl * 1.6 + 0.2));
+						k.D = 0.0; k.B = 0.0; k.AG = tm >= 1.0 ? 0.0 : r_turn_chain; k.ZH = min(k.ZH, 2.0);
+						tu = true; en = false;
+					} else if (en) {
+						if (e > 0.0) { float kp = r_fpush * (0.5 + k.D + k.B); k.fu += kp * e * n.x; k.fv += kp * e * n.y; }
+						float ba = r_blow_at / r_enemy_mul;
+						if (e > ba) { k.F -= r_blow * r_enemy_mul * (e - ba) * min(1.0, k.F); k.D = min(1.0, k.D + r_fbreak * (e - ba)); }
+					} else if (al && !in_na) {
+						if (e > 0.0) { float kp = r_fpush * r_ally_push * (0.5 + k.D); k.fu += kp * e * n.x; k.fv += kp * e * n.y; } // barely moved...
+						if (wm > 0.15 && fl > 0.08) { // ...kept whole, and heated
+							k.D = max(0.0, k.D - 0.08);
+							float cap = temp * (1.0 + r_heat_amt / 100.0);
+							if (fl > 0.3 && k.F < cap) k.F = min(cap, k.F + 0.02 * (r_heat_amt / 100.0) * min(2.0, wm));
+						}
 					}
 				}
+				// the push also turns the enemy flame just ahead of the wind (gathered: a turnable wind behind it)
+				if (en && p16.x >= 1.0 && k.F > 0.06) {
+					for (int j = 1; j <= 16; j++) {
+						if (float(j) > r_turn_ahead) break;
+						ivec2 q = ivec2(round(P - p17.xy * float(j)));
+						vec4 wq = at(t_w1, q);
+						if (length(wq.xy) > r_turn_at && length(vec2(q) - p17.zw) > r_turn_near) {
+							vec2 tg = p16.w > 0.5 ? p16.yz : p17.zw + p17.xy * 80.0;
+							vec2 dv = tg - P; float dl = length(dv) + 1.0;
+							k.OW = 4.0 * p18.x; k.TS = p18.x;
+							k.fu = dv.x / dl * r_turn_speed; k.fv = dv.y / dl * r_turn_speed;
+							k.F = max(k.F, min(r_turn_heat, k.F * 1.6 + 0.2));
+							k.D = 0.0; k.B = 0.0; k.AG = 0.0; k.ZH = min(k.ZH, 2.0);
+							tu = true; en = false;
+							break;
+						}
+					}
+				}
+				// turned flame turns the enemy flame beside it for a while after the push (the chain)
+				if (en && k.F > 0.04) {
+					ivec2 nb[4] = ivec2[4](ivec2(-1, 0), ivec2(1, 0), ivec2(0, -1), ivec2(0, 1));
+					for (int j = 0; j < 4; j++) {
+						ivec2 q = LC + nb[j];
+						vec4 fq = at(t_fa, q), dq = at(t_fd, q);
+						if (abs(dq.x) < 1.15 || fq.w >= r_turn_chain || fq.x <= 0.12) continue;
+						vec2 tg = p16.w > 0.5 ? p16.yz : vec2(q) + fq.yz * 40.0;
+						if (length(tg - vec2(q)) <= 10.0) continue;
+						vec2 dv = tg - P; float dl = length(dv) + 1.0;
+						k.OW = dq.x; k.TS = sign(dq.x);
+						k.fu = dv.x / dl * r_turn_speed; k.fv = dv.y / dl * r_turn_speed;
+						k.F = max(k.F, min(r_turn_heat, k.F * 1.6 + 0.2));
+						k.D = 0.0; k.B = 0.0; k.AG = fq.w; k.ZH = min(k.ZH, 2.0);
+						tu = true; en = false;
+						break;
+					}
+				}
+				float spn = w2.x;
+				if (spn > 0.4) { // spin: picked up and whirled round with the wind (not cooled by height)
+					float sp = min(spn - 0.4, 1.0);
+					k.ZH = min(k.ZH + sp * r_spin_lift * 0.12, max(k.ZH, r_spin_top));
+					k.ZL = max(k.ZL, sp);
+					float ww = r_spin_wrap * sp * (al ? 0.2 : 1.0);
+					k.fu += ww * (w1.x - k.fu); k.fv += ww * (w1.y - k.fv);
+					if (al && fl > 0.3 && !in_na) {
+						float h = r_spin_heat * (p18.w > 0.5 ? r_vortex_heat : 1.0), cap = temp * (1.0 + h / 100.0);
+						if (k.F < cap) k.F = min(cap, k.F + 0.02 * (h / 100.0) * sp + 0.002);
+					}
+				}
+				if (w2.y > 0.0 && en) { k.F *= 1.0 - min(1.0, w2.y * r_enemy_mul); k.D = 1.0; } // cut: enemy flame only
+				if (w1.w < 0.999 && en && best_w <= 0.0) k.F -= r_starve * r_enemy_mul * (1.0 - w1.w) * min(1.0, k.F + 0.3); // starve: enemy flame only
+				if (al && damp) { k.F *= 1.0 - r_suf_damp; k.ZH *= 0.85; k.B *= 0.85; } // Suffocate: ally flame smothered
+				float wl = (al && p18.w > 0.5) ? 0.0 : w1.z; // ally flame isn't lifted by a vortex
+				if (wl > 0.02) { k.ZH += wl * r_flift; k.ZL = max(k.ZL, wl); } // lift
+				else if (wl < -0.02 && !al) { k.ZH = max(0.0, k.ZH + wl * r_flift * 2.0); k.B *= 0.96; } // pressed down: flattened
+				if (tu) { // turned flame flies back at the push's target and burns out near it
+					vec2 tg = p16.w > 0.5 ? p16.yz : P + vec2(k.fu, k.fv);
+					vec2 dv = tg - P; float d = length(dv) + 1.0;
+					vec2 t = dv / d * r_turn_speed;
+					k.fu += r_seek * (t.x - k.fu); k.fv += r_seek * (t.y - k.fv);
+					if (d < r_turn_burn) k.F *= 0.8;
+					if (k.F < r_turn_fade) k.F *= 0.8;
+				}
 			}
-			float spn = w2.x;
-			if (spn > 0.4) { // spin: picked up and whirled round with the wind (not cooled by height)
-				float sp = min(spn - 0.4, 1.0);
-				k.ZH = min(k.ZH + sp * r_spin_lift * 0.12, max(k.ZH, r_spin_top));
-				k.ZL = max(k.ZL, sp);
-				float ww = r_spin_wrap * sp * (al ? 0.2 : 1.0);
-				k.fu += ww * (w1.x - k.fu); k.fv += ww * (w1.y - k.fv);
-				if (al && fl > 0.3) { float cap = temp * (1.0 + r_spin_heat / 100.0); if (k.F < cap) k.F = min(cap, k.F + 0.02 * (r_spin_heat / 100.0) * sp + 0.002); }
-			}
-			if (w2.y > 0.0 && en) { k.F *= 1.0 - min(1.0, w2.y * r_enemy_mul); k.D = 1.0; } // cut: enemy flame only
-			if (w1.w < 0.999 && en) k.F -= r_starve * r_enemy_mul * (1.0 - w1.w) * min(1.0, k.F + 0.3); // starve: enemy flame only
-			float wl = w1.z;
-			if (wl > 0.02) { k.ZH += wl * r_flift; k.ZL = max(k.ZL, wl); } // lift
-			else if (wl < -0.02 && !al) { k.ZH = max(0.0, k.ZH + wl * r_flift * 2.0); k.B *= 0.96; } // pressed down: flattened
 			k.F = max(k.F, 0.0);
 		}
 		float hitS = 0.0;
@@ -398,7 +695,11 @@ void fragment() {
 		if (hitS > 0.0) {
 			k.D = min(1.0, k.D + brk);
 			float mode = p3.z;
-			if (mode > 0.5 && !(mode > 1.5 && k.B > 0.5)) {
+			// flame never bursts on its own side: it glances off a unit of its side (air physics)
+			ivec2 hp = sxp ? LC + ivec2(1, 0) : sxm ? LC - ivec2(1, 0) : syp ? LC + ivec2(0, 1) : LC - ivec2(0, 1);
+			float us = unit_side(X, hp);
+			bool own_side = abs(k.OW) > 0.2 && us != 0.0 && sign(k.OW) == us;
+			if (mode > 0.5 && !(mode > 1.5 && k.B > 0.5) && !own_side) {
 				float w = min(4.0, hitS) * min(1.0, fl);
 				vec2 rel = vec2(LC) - vec2(64.0);
 				ct1 = vec4(w, rel.x * w, rel.y * w, fl * w);
@@ -411,11 +712,13 @@ void fragment() {
 		if (fl < 0.5) k.D = min(1.0, k.D + 0.035 * (0.5 - fl));
 		float e = (1.0 - min(1.0, fl)) * 0.08;
 		k.fu += (hash(LC, fr, 5.0) - 0.5) * e; k.fv += (hash(LC, fr, 7.0) - 0.5) * e;
-		float kd = 0.005 + 0.3 * k.D + 0.35 * k.B;
+		bool turned = abs(k.OW) >= 1.15; // turned flame keeps its own speed and barely drags the air
+		float kd = turned ? 0.35 * k.B : 0.005 + 0.3 * k.D + 0.35 * k.B;
 		k.fu += kd * (k.u - k.fu); k.fv += kd * (k.v - k.fv);
 		float q = length(vec2(k.fu, k.fv));
 		if (q > 16.0) { k.fu *= 16.0 / q; k.fv *= 16.0 / q; }
-		k.u += 0.06 * min(1.0, fl) * (k.fu - k.u); k.v += 0.06 * min(1.0, fl) * (k.fv - k.v);
+		float cq = (turned ? 0.02 : 0.06) * min(1.0, fl);
+		k.u += cq * (k.fu - k.u); k.v += cq * (k.fv - k.v);
 	}
 #if PASS == 5
 	COLOR = vec4(k.F, k.fu, k.fv, k.AG);
@@ -440,7 +743,7 @@ void fragment() {
 void fragment() {
 	Ctx X = locate(FRAGCOORD.xy);
 	vec4 a = at(t_a, LC);
-	if (STEPPING && a.x >= 0.02 && !is_sol(LC)) {
+	if (STEPPING && a.x >= 0.02 && !is_sol(LC) && abs(at(t_fd, LC).x) < 1.15) { // turned flame keeps its own course
 		vec2 su = vec2(0.0); float n = 0.0;
 		ivec2 nb[4] = ivec2[4](ivec2(-1, 0), ivec2(1, 0), ivec2(0, -1), ivec2(0, 1));
 		for (int e = 0; e < 4; e++) {
@@ -638,7 +941,16 @@ Post post(Ctx X, sampler2D p1, sampler2D p2, sampler2D p3) {
 		else if (ZH > 8.0) F *= 1.0 - 0.0035 * (ZH - 8.0);
 	} else { ZH = 0.0; ZL = 0.0; }
 	vec4 p2p = prm(2);
-	float c = min(F, (p2p.x + p2p.w * B + (F < 0.15 ? 0.012 : 0.0)) * (0.4 + F));
+	// the flame's side as it lands here (t_fd = forces FD): turned flame cools slowly on its way
+	// back (3x once its target is staggered), spun fire held or flung cools less (air physics)
+	float km = 1.0;
+	if (Ffwd > 1e-4) {
+		float ow = advw(X, t_a, t_fd, 0, tr.xy) / Ffwd;
+		vec4 dq = bil(X, t_fd, vec2(LC) + tr.xy);
+		if (abs(ow) >= 1.15) km *= prm(18).y > 0.5 ? 3.0 : (F > r_turn_keep ? r_turn_cool : r_turn_thin);
+		km *= dq.w > 2.0 ? r_spin_keep : (dq.z > 0.15 ? r_spin_flung_keep : 1.0);
+	}
+	float c = min(F, (p2p.x + p2p.w * B + (F < 0.15 ? 0.012 : 0.0)) * (0.4 + F) * km);
 	F = min(5.0, F - c);
 	o.F = F; o.AG = AG; o.ZH = ZH; o.ZL = ZL;
 	return o;
@@ -858,7 +1170,8 @@ void fragment() {
 			// top and bottom rows outlined green (the viewer's side), red (hostile), gold (turned)
 			float ow = at(t_fd, lc).x;
 			if (ow >= 1.15 && bd > 0) bd--;
-			if (side_outlines == 1 && abs(ow) > 0.2 && (dz == -hs || dz == hs - 1)) {
+			bool near_air = prm(18).z > 0.5;
+			if (side_outlines == 1 && (ow >= 1.15 || (near_air && abs(ow) > 0.2)) && (dz == -hs || dz == hs - 1)) {
 				bool edge = at(t_fa, lc + ivec2(1, 0)).x <= 0.05 || at(t_fa, lc - ivec2(1, 0)).x <= 0.05
 						|| at(t_fa, lc + ivec2(0, 1)).x <= 0.05 || at(t_fa, lc - ivec2(0, 1)).x <= 0.05;
 				if (edge) {
@@ -1064,7 +1377,6 @@ void fragment() {
 // Element: (kind, x, y, amp) (gam, q, rc, lift) (reach, R or rv, th, ox) (down, starve, vx, vy) (carry, side)
 // Front:   (kind, ox, oy, r) (th, s, cos a, sin a) (span, spin, wake, carry) (cut, sign, hw, sign of c) (side)
 // Out: 36 = (wind u, v, lift, air left), 37 = (spin, cut, side of the strongest wind, carry).
-vec4 ael(int slot, int i, int t) { return texelFetch(t_air_el, ivec2(i * 5 + t, slot), 0); }
 void fragment() {
 	Ctx X = locate(FRAGCOORD.xy);
 	vec2 W = vec2(0.0);
