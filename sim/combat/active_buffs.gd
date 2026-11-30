@@ -15,7 +15,10 @@ var _active := {}
 ## healing), "damage_type", "shield".
 func apply(buff: BuffDef, now: float, tick_amount: float = 0.0, source: int = -1, opts: Dictionary = {}) -> void:
 	var duration: float = opts.get("duration", buff.duration_seconds)
-	_active[buff.id] = {"def": buff, "expires": now + duration, "tick_amount": tick_amount,
+	var stacks := 1
+	if buff.max_stacks > 1 and has(buff.id, now):
+		stacks = mini(int(_active[buff.id].get("stacks", 1)) + 1, buff.max_stacks)
+	_active[buff.id] = {"stacks": stacks, "def": buff, "expires": now + duration, "tick_amount": tick_amount,
 			"tick_damage": opts.get("tick_damage", false), "damage_type": opts.get("damage_type", 0),
 			"next_tick": now + buff.tick_seconds, "source": source, "shield": float(opts.get("shield", 0.0)),
 			"shield_max": float(opts.get("shield", 0.0)), "charges": buff.charges}
@@ -84,22 +87,56 @@ func expire(now: float) -> Array[StringName]:
 		if not has(id, now):
 			gone.append(id)
 	for id in gone:
+		var d: BuffDef = _active[id].def
+		if d.end_ability != null:
+			ended.append({"ability": d.end_ability, "radius": d.end_radius, "source": _active[id].source})
 		_active.erase(id)
 	return gone
+
+
+## Buffs with an end ability that ran out (expire): [{"ability", "radius", "source"}];
+## the world uses and clears them.
+var ended: Array = []
 
 
 ## `stats` with every active buff applied: all flat bonuses, then all multipliers.
 func modify(stats: StatBlock, now: float) -> StatBlock:
 	var out := stats.copy()
 	var mods: Array[StatModifier] = []
+	var shares: Array[float] = []
 	for id in _active:
 		if has(id, now):
-			mods.append_array(_active[id].def.modifiers)
-	for m in mods:
-		out.set_stat(m.stat, out.get_stat(m.stat) + m.flat)
-	for m in mods:
-		out.set_stat(m.stat, out.get_stat(m.stat) * m.multiplier)
+			var def: BuffDef = _active[id].def
+			var share := 1.0 if def.max_stacks <= 1 else float(_active[id].get("stacks", 1)) / def.max_stacks
+			for m in def.modifiers:
+				mods.append(m)
+				shares.append(share)
+	for i in mods.size():
+		out.set_stat(mods[i].stat, out.get_stat(mods[i].stat) + mods[i].flat * shares[i])
+	for i in mods.size():
+		out.set_stat(mods[i].stat, out.get_stat(mods[i].stat) * lerpf(1.0, mods[i].multiplier, shares[i]))
 	return out
+
+
+## How many stacks of `id` are on (0 if none).
+func stacks(id: StringName, now: float) -> int:
+	return int(_active[id].get("stacks", 1)) if has(id, now) else 0
+
+
+## Stacks of the buffs with more than one, for replication: {id: n} (2026-11-29:
+## Stone Skin's toughness shows under the hero on every screen).
+func stacks_dict() -> Dictionary:
+	var d := {}
+	for id in _active:
+		var n := int(_active[id].get("stacks", 1))
+		if n > 1:
+			d[id] = n
+	return d
+
+
+func set_stacks(id: StringName, n: int) -> void:
+	if _active.has(id):
+		_active[id].stacks = n
 
 
 ## Plain data for replication: {id: expires}.
@@ -118,6 +155,44 @@ func _active_defs(now: float) -> Array:
 	return out
 
 
+## True if a buff makes the owner immune to damage.
+func is_immune(now: float) -> bool:
+	return _active_defs(now).any(func(d): return d.immune)
+
+
+## True if a buff lets the owner glide over water and holes.
+func hovers(now: float) -> bool:
+	return _active_defs(now).any(func(d): return d.hover)
+
+
+## Damage taken ends the buffs that end on damage. Returns their ids.
+func break_on_damage() -> Array[StringName]:
+	var gone: Array[StringName] = []
+	for id in _active.keys():
+		if _active[id].def.ends_on_damage:
+			gone.append(id)
+			_active.erase(id)
+	return gone
+
+
+## The buff a toggle ability turns on (its first caster buff), if it is on.
+func toggled(ability: AbilityDef, now: float) -> BuffDef:
+	for e in ability.effects:
+		if e != null and e.kind == AbilityEffect.Kind.BUFF and e.buff != null and has(e.buff.id, now):
+			return e.buff
+	return null
+
+
+## Active buffs with periodic jobs (auras, point gains): [{"def", "entry"}].
+func periodic(now: float) -> Array:
+	var out: Array = []
+	for id in _active:
+		var d: BuffDef = _active[id].def
+		if has(id, now) and (d.aura_ability != null or d.point_every_seconds > 0.0):
+			out.append({"def": d, "entry": _active[id]})
+	return out
+
+
 ## Product of active step-cooldown multipliers (slows, haste).
 func step_multiplier(now: float) -> float:
 	var m := 1.0
@@ -126,11 +201,13 @@ func step_multiplier(now: float) -> float:
 	return m
 
 
-## Product of active cooldown multipliers (haste).
-func cooldown_multiplier(now: float) -> float:
+## Product of active cooldown multipliers (haste). With `tree`, buffs limited to that
+## tree count too (Solar Zenith); without one (the GCD), only those for every cooldown.
+func cooldown_multiplier(now: float, tree := "") -> float:
 	var m := 1.0
 	for d in _active_defs(now):
-		m *= d.cooldown_multiplier
+		if d.cooldown_tree == "" or (tree != "" and d.cooldown_tree == tree):
+			m *= d.cooldown_multiplier
 	return m
 
 
@@ -148,6 +225,10 @@ func zone_seconds_bonus(now: float) -> float:
 	for d in _active_defs(now):
 		s += d.zone_seconds_bonus
 	return s
+
+
+func is_flying(now: float) -> bool:
+	return _active_defs(now).any(func(d): return d.flies)
 
 
 func is_gliding(now: float) -> bool:
@@ -285,7 +366,12 @@ func due_ticks(now: float) -> Array:
 		var b: Dictionary = _active[id]
 		while b.tick_amount > 0.0 and b.next_tick <= now + Cooldowns.EPSILON \
 				and b.next_tick <= b.expires + Cooldowns.EPSILON:
-			out.append({"buff": id, "amount": b.tick_amount, "source": b.source,
+			var amount: float = b.tick_amount
+			if b.def.ramps:
+				var n := maxf(1.0, roundf(b.def.duration_seconds / maxf(b.def.tick_seconds, 0.01)))
+				b["k"] = int(b.get("k", 0)) + 1
+				amount *= 2.0 * minf(float(b.k), n) / (n + 1.0)
+			out.append({"buff": id, "amount": amount, "source": b.source,
 					"damage": b.tick_damage, "damage_type": b.damage_type})
 			b.next_tick += b.def.tick_seconds
 	return out

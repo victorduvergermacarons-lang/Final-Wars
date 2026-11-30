@@ -237,3 +237,26 @@ func test_the_host_records_when_stone_skin_ends() -> void:
 	world.advance(ContentDB.buffs[&"stone_skin"].duration_seconds + 0.1)
 	assert_gt(float(h.anim.buff_end), 0.0, "noted when it ended")
 	assert_eq(h.anim.buff_end_anim, "stone_shatter")
+
+
+func test_kit_moves_and_poses_have_their_animations() -> void:
+	# 2026-11-29: the art bot's bending moves wired to the kit moves; every entry's
+	# sheet is in the art, and the stance button's pose plays from Hero.anim.act.
+	var art: CreatureArtDef = ContentDB.heroes[&"adventurer"].art
+	for id in ["F18", "F17", "F12", "F11", "F04", "F05", "W23", "W13", "W06", "W25", "W26", "E20", "E26",
+			"E06", "E11", "E04", "E27", "A03", "A05", "A09", "A10", "A12", "A13", "A24", "A25", "A26", "E25",
+			"pose:Blaze", "pose:Water", "pose:Ice", "pose:Earth", "pose:Quake", "pose:Air", "pose:Gale"]:
+		var e := art.ability_anim(StringName(id))
+		assert_false(e.is_empty(), "%s has an animation" % id)
+		assert_true(art.sheets.has(e.get("anim", "")), "%s: its sheet %s is in the art" % [id, e.get("anim", "")])
+	var hero := Hero.from_def(1, ContentDB.heroes[&"adventurer"])
+	hero.anim.act = &"pose:Blaze"
+	hero.anim.act_at = 1.0
+	assert_eq(CreatureAnimator.new().pick_hero(hero, art, 1.1).anim, "fire_stance_2", "the Blaze pose")
+
+
+func test_a_buff_loops_its_animation() -> void:
+	var art: CreatureArtDef = ContentDB.heroes[&"adventurer"].art
+	var hero := Hero.from_def(1, ContentDB.heroes[&"adventurer"])
+	hero.buffs.apply(ContentDB.buffs[&"air_scooter"], 0.0)
+	assert_eq(CreatureAnimator.new().pick_hero(hero, art, 5.0).anim, "scooter_ride", "riding the scooter")

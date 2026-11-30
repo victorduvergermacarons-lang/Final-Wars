@@ -157,10 +157,14 @@ func terrain_at(p: Vector2i) -> String:
 ## Slippery tiles (a terrain's "friction" below 1 in its tileset), baked with the
 ## walk rows: tile -> friction. None today.
 var friction_tiles := {}
+## Water tiles (the tileset's water terrains, no blocking prop or decor on them),
+## baked with the walk rows: tile -> true. Hovering units cross them.
+var water_tiles := {}
 
 
 func bake_walkability(ts: TilesetData) -> void:
 	friction_tiles = {}
+	water_tiles = {}
 	var walk: PackedStringArray = []
 	var sight: PackedStringArray = []
 	for y in terrain_rows.size():
@@ -171,6 +175,8 @@ func bake_walkability(ts: TilesetData) -> void:
 			var baked := bake_tile(ts, p)
 			if baked.friction != 1.0:
 				friction_tiles[p] = baked.friction
+			if baked.get("water", false):
+				water_tiles[p] = true
 			wrow += "." if baked.walkable else "#"
 			srow += "#" if baked.blocks_sight else "."
 		walk.append(wrow)
@@ -199,7 +205,8 @@ func bake_tile(ts: TilesetData, p: Vector2i) -> Dictionary:
 	for sp in sprites_at(p):
 		walkable = walkable and not sp.blocks
 		blocks = blocks or sp.blocks_sight
-	return {"walkable": walkable, "blocks_sight": blocks, "friction": ts.terrain_friction(terrain)}
+	var water := ts.is_water_terrain(terrain) and not blocks and d == null
+	return {"walkable": walkable, "blocks_sight": blocks, "friction": ts.terrain_friction(terrain), "water": water}
 
 
 ## Problems with the terrain layer against its tileset (empty = fine).

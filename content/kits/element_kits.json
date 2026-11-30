@@ -1,0 +1,78 @@
+{
+	"about": "What each button does per element and stance (2026-11-28: two stances per element, each with an ultimate). Buttons: X (Square, left), Y (Triangle, top), A (Cross, bottom), B (Circle, right); R / R1 switches stance, held 2 s it uses the stance's ultimate (its timing bar is played with Space / R2). A stance without X keeps the weapon on X. Per button: tap (pressed and let go), hold (held past tap_seconds, its area grows from hold_min_size to full at hold_seconds, where it goes off by itself; let go earlier, it goes off at the size reached), grow (like a hold with no tap: from min on the first press, e.g. Flame Dash 2 tiles to 6), held (a channel that lasts while the button is held), combo (presses in a row, reset after combo_reset_seconds), charge (held, let go: longer = stronger), in_front (aimed at the tile in front of you; a number: that many tiles ahead), while_buff (another entry while you have that buff, e.g. Suffocate). Heals and buffs on allies take two presses: the first picks an ally (left stick or arrows), the second casts. Edit freely; the game reads it at start.",
+	"hold_seconds": {"weapon": 2.0, "element": 1.0},
+	"tap_seconds": 0.2,
+	"hold_min_size": 0.3,
+	"combo_reset_seconds": 1.0,
+	"weapons": {
+		"Sword": {"tap": "S01", "hold": "S04"},
+		"Bow": {"tap": "B01", "hold": "B02"},
+		"Hammer": {"tap": "H01", "hold": "H02"}
+	},
+	"elements": {
+		"fire": {
+			"modes": ["Fire", "Blaze"],
+			"Fire": {
+				"Y": {"tap": "F03", "hold": "F06"},
+				"A": {"grow": "F05", "min": 0.333},
+				"B": {"combo": ["F01", "F01", "F02"]},
+				"ultimate": "F18"
+			},
+			"Blaze": {
+				"X": {"tap": "F07"},
+				"Y": {"held": "F12"},
+				"A": {"tap": "F11"},
+				"B": {"tap": "F04"},
+				"ultimate": "F17"
+			}
+		},
+		"water": {
+			"modes": ["Water", "Ice"],
+			"Water": {
+				"Y": {"tap": "W02"},
+				"A": {"tap": "W06"},
+				"B": {"tap": "W01"},
+				"ultimate": "W23"
+			},
+			"Ice": {
+				"Y": {"tap": "W04"},
+				"A": {"tap": "W25"},
+				"B": {"tap": "W26"},
+				"ultimate": "W13"
+			}
+		},
+		"earth": {
+			"modes": ["Earth", "Quake"],
+			"Earth": {
+				"Y": {"tap": "E25", "hold": "E01"},
+				"A": {"tap": "E02", "hold": "E04"},
+				"B": {"charge": "E03", "in_front": true},
+				"ultimate": "E27"
+			},
+			"Quake": {
+				"X": {"tap": "E25"},
+				"Y": {"grow": "E11", "min": 0.3},
+				"A": {"grow": "E26", "min": 0.25, "forward": true, "seconds": 1.6},
+				"B": {"tap": "E06", "in_front": 2},
+				"ultimate": "E20",
+				"ultimate_in_front": 2
+			}
+		},
+		"air": {
+			"modes": ["Air", "Gale"],
+			"Air": {
+				"Y": {"tap": "A05"},
+				"A": {"tap": "A03"},
+				"B": {"tap": "A01"},
+				"ultimate": "A10"
+			},
+			"Gale": {
+				"X": {"tap": "A24", "while_buff": {"suffocating": {"held": "A26"}}},
+				"Y": {"held": "A25"},
+				"A": {"tap": "A09"},
+				"B": {"tap": "A13"},
+				"ultimate": "A12"
+			}
+		}
+	}
+}

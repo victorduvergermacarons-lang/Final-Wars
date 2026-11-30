@@ -34,6 +34,12 @@ static func sanitize(raw: Variant) -> Dictionary:
 			if (typeof(face) != TYPE_FLOAT and typeof(face) != TYPE_INT) or not is_finite(float(face)):
 				return {}
 			out.face = wrapf(float(face), -PI, PI)
+			# A controller's left stick: any screen direction, length 0..1 (replaces dir).
+			var stick = raw.get("stick")
+			if stick != null:
+				if typeof(stick) != TYPE_VECTOR2 or not stick.is_finite():
+					return {}
+				out.stick = stick.limit_length(1.0)
 		"cast":
 			var ability = raw.get("ability")
 			if typeof(ability) != TYPE_STRING and typeof(ability) != TYPE_STRING_NAME:
@@ -49,6 +55,18 @@ static func sanitize(raw: Variant) -> Dictionary:
 				if typeof(aim) != TYPE_VECTOR2 or not aim.is_finite() or absf(aim.x) > 10000.0 or absf(aim.y) > 10000.0:
 					return {}
 				out.aim = aim
+			# How long its button was held (charged abilities: a taller pillar).
+			var charge = raw.get("charge")
+			if charge != null:
+				if (typeof(charge) != TYPE_FLOAT and typeof(charge) != TYPE_INT) or not is_finite(float(charge)):
+					return {}
+				out.charge = clampf(float(charge), 0.0, 30.0)
+			# A held ability let go early: its area as a share of full size.
+			var size = raw.get("size")
+			if size != null:
+				if (typeof(size) != TYPE_FLOAT and typeof(size) != TYPE_INT) or not is_finite(float(size)):
+					return {}
+				out.size = clampf(float(size), 0.05, 1.0)
 		"stance":
 			# Enter (or switch to) stance `stance` of `tree`; 0 leaves. Optional target
 			# and aim for the stance's entry cast (Fire Punch, Seismic Stomp, Octopus Form).
@@ -68,6 +86,13 @@ static func sanitize(raw: Variant) -> Dictionary:
 				if typeof(aim) != TYPE_VECTOR2 or not aim.is_finite() or absf(aim.x) > 10000.0 or absf(aim.y) > 10000.0:
 					return {}
 				out.aim = aim
+		"pose":
+			# The stance button switched the element kit's mode (its name): the host plays
+			# its pose for everyone (2026-11-29).
+			var mode = raw.get("mode", "")
+			if typeof(mode) != TYPE_STRING or mode.length() > 24:
+				return {}
+			out.mode = mode
 		"release", "cancel_bar", "cancel_cast", "fill_water", "water_return":
 			pass
 		"talk":
@@ -152,6 +177,13 @@ static func sanitize(raw: Variant) -> Dictionary:
 			if typeof(on) != TYPE_BOOL:
 				return {}
 			out.on = on
+		"channel_aim":
+			var caim = raw.get("aim")
+			if typeof(caim) == TYPE_VECTOR2I:
+				caim = Vector2(caim)
+			if typeof(caim) != TYPE_VECTOR2 or not caim.is_finite() or absf(caim.x) > 10000.0 or absf(caim.y) > 10000.0:
+				return {}
+			out.aim = caim
 		"timing_press", "timing_release":
 			var at = raw.get("at")
 			if (typeof(at) != TYPE_FLOAT and typeof(at) != TYPE_INT) or not is_finite(float(at)):

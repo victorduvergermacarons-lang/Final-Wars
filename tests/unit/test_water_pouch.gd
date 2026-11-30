@@ -223,7 +223,7 @@ func test_stance_2_needs_27_and_takes_33() -> void:
 	assert_eq(hero.water, 176)
 
 
-func test_e_at_water_fills_the_pouch_over_10_s_and_moving_stops_it() -> void:
+func test_e_at_water_fills_the_pouch_over_10_s_and_leaving_the_water_stops_it() -> void:
 	hero.water = 3
 	_go(_tile_from_water(8.0, 40.0))
 	world.submit(hero.id, {"type": "fill_water"})
@@ -243,10 +243,14 @@ func test_e_at_water_fills_the_pouch_over_10_s_and_moving_stops_it() -> void:
 	world.submit(hero.id, {"type": "fill_water"})
 	world.step()
 	world.advance(1.0)
-	hero.move.place(hero.tile() + Vector2i(0, 0))
+	# Walking about near the water keeps filling (2026-11-29); leaving its reach stops it.
+	var before := hero.water
 	hero.move.pos += Vector2(0.3, 0)
-	events = world.step()
-	assert_true(events.any(func(e): return e.type == "pouch_filling" and not e.on and e.why == "moved"))
+	world.advance(0.5)
+	assert_gt(hero.water, before, "still filling while moving")
+	_go(_tile_from_water(4.0, 6.0))
+	world.step()
+	assert_true(hero.pouch_fill.is_empty(), "out of reach of the water: it stops")
 	var left := hero.water
 	world.advance(1.0)
 	assert_eq(hero.water, left, "stopped")

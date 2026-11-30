@@ -34,6 +34,8 @@ const AIM_COLOR := Color(0.2, 0.6, 1.0, 0.6)
 const AIM_BAD_COLOR := Color(1.0, 0.25, 0.2, 0.55)
 const TELEGRAPH_COLOR := Color(1.0, 0.15, 0.1)
 const ZONE_COLOR := Color(1.0, 0.55, 0.1, 0.4)
+## The outline of a Fire ground ability being aimed (where it will burn).
+const FIRE_OUTLINE_COLOR := Color(1.0, 0.62, 0.18, 0.95)
 
 var session # LocalSession or a networked session with the same API
 var client: ClientState
@@ -61,6 +63,9 @@ var _animator := CreatureAnimator.new()
 var _fx := FxPainter.new()
 ## Every hero's Water stance 1 rope on this screen (the Water Whip), stepped at 60 Hz.
 var ropes := WaterRopes.new()
+## The fire on the GPU fluid (fire physics), stepped each frame in _process.
+var fire := FireEffects.new()
+var _fire_t := -1.0
 var _rope_t := -1.0
 static var _frames_cache := {} # CreatureArtDef -> SpriteFrames
 ## Actor id -> render time its hit flash ends.
@@ -100,6 +105,7 @@ func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
 	_font = ThemeDB.fallback_font
 	_zone = zone
 	_art = TileArt.for_tileset(ContentDB.tilesets.get(zone.tileset)) if zone.has_terrain() else null
+	TexturePacker.prepare(ContentDB.effects, ContentDB.items) # effect sheets and item icons on shared pages
 	var grid: GridModel = session.grid()
 	for y in grid.depth:
 		for x in grid.width:
@@ -164,6 +170,15 @@ func _process(delta: float) -> void:
 		camera.follow(actor_screen_pos(hero), delta)
 	var t: float = session.render_time()
 	_float_texts = _float_texts.filter(func(f): return t - f.t < FLOAT_TEXT_SECONDS)
+	if fire.sim == null:
+		fire.attach(self)
+	var burnt_changed := fire.sync_ground(session.ground_zones(), session.now(), session.grid(), session.zone())
+	if not burnt_changed.is_empty():
+		refresh_tiles(burnt_changed)
+	fire.water = ropes.water_points()
+	fire.advance(clampf(t - _fire_t, 0.0, 0.25) if _fire_t >= 0.0 else 0.0, session.actors())
+	fire.update_haze(self, get_viewport().get_canvas_transform().get_scale().x)
+	_fire_t = t
 	_update_terrain_cache()
 	if lighting != null and lighting.update(t):
 		lighting.forget_shading()
@@ -436,7 +451,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Interpolated screen position of an actor's feet.
 func actor_screen_pos(actor: Actor) -> Vector2:
-	return Iso.to_screen(actor.move.position_at(session.render_time()), actor_draw_height(actor))
+	# Jet Propulsion's lift and Phoenix Kick's arc (the fire looks) raise the hero as drawn.
+	return Iso.to_screen(actor.move.position_at(session.render_time()), actor_draw_height(actor)) \
+			- Vector2(0, (fire.lift_px(actor.id) + ride_lift_px(actor)) * PixelCamera.ART_SCALE)
+
+
+## Riding the Air Scooter, the hero sits on its ball (2026-11-29): art pixels up.
+const SCOOTER_LIFT_PX := 6.0
+
+
+func ride_lift_px(actor: Actor) -> float:
+	return SCOOTER_LIFT_PX if actor.buffs.has(&"air_scooter", session.render_time()) else 0.0
 
 
 ## The height (levels) an actor's feet are drawn at now.
@@ -524,6 +549,11 @@ func _draw() -> void:
 		var ft := MoveState.tile_of(item.pos)
 		if not grid.in_bounds(ft):
 			continue
+		if not fx_by_tile.has(ft):
+			fx_by_tile[ft] = []
+		fx_by_tile[ft].append(item)
+	for item in fire.items(grid):
+		var ft := Vector2i(item.pos)
 		if not fx_by_tile.has(ft):
 			fx_by_tile[ft] = []
 		fx_by_tile[ft].append(item)
@@ -630,6 +660,8 @@ func _fx_rect(grid: GridModel, item: Dictionary) -> Rect2:
 		return zone_sprite_rect(grid, item.zsprite)
 	if item.has("rope"):
 		return ropes.rect_of(item)
+	if item.has("fireband") or item.has("fireparts") or item.has("firefloor"):
+		return item.rect
 	var r := RING_RADIUS.x if item.has("ring") else 0.0
 	if item.has("quad") or item.has("tilefx"):
 		r = 160.0 # a strip piece or a shaded tile (and a sandstorm over its area)
@@ -821,6 +853,9 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 	if item.has("rope"):
 		ropes.draw(self, item)
 		return
+	if item.has("fireband") or item.has("fireparts") or item.has("firefloor"):
+		fire.draw(self, item)
+		return
 	if item.has("quad"):
 		_draw_ribbon_quad(grid, item)
 		return
@@ -860,7 +895,7 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		var step := int(round(turn / TAU * fx.rot_steps)) % fx.rot_steps
 		var cell := float(fx.rot_sheet.get_height())
 		draw_set_transform(_fx_anchor(grid, item).round(), 0.0, Vector2(s, s))
-		draw_texture_rect_region(fx.rot_sheet, Rect2(-Vector2(cell, cell) * 0.5, Vector2(cell, cell)),
+		draw_texture_rect_region(TexturePacker.of(fx.rot_sheet), Rect2(-Vector2(cell, cell) * 0.5, Vector2(cell, cell)),
 				Rect2(step * cell, 0, cell, cell), color)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
@@ -870,7 +905,7 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		return
 	if half == 0:
 		draw_set_transform_matrix(xf)
-		draw_texture_rect_region(fx.sheet, Rect2(-fx.pivot, size), Rect2(Vector2(item.frame * size.x, 0), size), color)
+		draw_texture_rect_region(TexturePacker.of(fx.sheet), Rect2(-fx.pivot, size), Rect2(Vector2(item.frame * size.x, 0), size), color)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
 	# A split still: only the half of its screen box above (behind the actor) or below
@@ -1006,6 +1041,10 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	var h := grid.height_at(p)
 	var front := mini(_front_height(grid, p + Vector2i(1, 0)), _front_height(grid, p + Vector2i(0, 1)))
 	var terrain := _zone.terrain_at(p)
+	# Plants burnt by the fire (FireEffects.burnt) show bare grass until they grow back.
+	var burnt := fire.burnt.has(p)
+	if burnt and terrain in FireEffects.REGROW_TERRAINS:
+		terrain = "grass"
 	# With the terrain cache, water animates by itself (TileArt.animated_texture).
 	var live := _cached()
 	var anim: String = str(_art.data.terrains.get(terrain, {}).get("animation", "")) if live else ""
@@ -1033,6 +1072,8 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	# The prop goes with its tile, so the tiles in front still cover what's behind
 	# a boulder, and a unit behind it is hidden by it.
 	var group := _zone.prop_at(p)
+	if burnt and group in FireEffects.REGROW_PROPS:
+		group = ""
 	if group != "":
 		_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, clip)
 	var decor := _zone.decor_at(p)
@@ -1108,6 +1149,8 @@ func _draw_actor(a: Actor) -> void:
 		if a.alive:
 			_draw_bar(top + Vector2(-14, -10), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
 			_draw_cast_bar(a, feet, now)
+			_draw_points(a as Hero, top + Vector2(0, -34))
+			_draw_toughness(a as Hero, feet, now)
 		return
 	if a is Hero:
 		var color: Color = HERO_COLORS[(a.id - 1) % HERO_COLORS.size()]
@@ -1119,6 +1162,8 @@ func _draw_actor(a: Actor) -> void:
 			var outline := Color(1, 0.25, 0.2) if a.in_combat(now) else Color(0.05, 0.05, 0.1)
 			draw_arc(body, 11, 0, TAU, 24, outline, 2.0)
 		_draw_label(body + Vector2(0, -22), "%s  Lv%d" % [a.display_name, (a as Hero).level], Color.WHITE)
+		if a.alive:
+			_draw_points(a as Hero, body + Vector2(0, -40))
 	elif a is Npc:
 		_draw_npc(a as Npc, feet, body)
 		return
@@ -1465,10 +1510,12 @@ func _draw_outlines(grid: GridModel) -> void:
 			var left := clampf(float(h.at) - now, 0.0, 1.5)
 			var a := 0.45 - 0.2 * left / 1.5 + 0.08 * sin(_pulse_ms() / 80.0)
 			_draw_ground_poly(grid, poly, Color(TELEGRAPH_COLOR, a))
+	if _fire_aim():
+		_draw_tiles_outline(grid, client.aim.tiles, FIRE_OUTLINE_COLOR if client.aim.valid else AIM_BAD_COLOR)
 	if client != null and not client.aim.is_empty():
 		var poly: PackedVector2Array = client.aim.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
-			_draw_ground_poly(grid, poly, AIM_COLOR if client.aim.valid else AIM_BAD_COLOR)
+			_draw_ground_poly(grid, poly, client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR))
 
 
 ## A grid-space polygon drawn flat on the ground, at the height under its centre
@@ -1500,6 +1547,8 @@ func _draw_projectiles(grid: GridModel) -> void:
 			continue # drawn with its sprite in the back-to-front pass (FxPainter)
 		if WaterRopes.draws_projectile(p):
 			continue # Frost Shard: drawn in code by WaterRopes
+		if ability != null and ability.fx_cast != &"" and ContentDB.effects.has(ability.fx_cast) 				and ContentDB.effects[ability.fx_cast].front:
+			continue # its wind front shows it (Air Blast, Gust: no bullet, 2026-11-29)
 		if p.has("from"):
 			# Free movement: from its start point along its direction.
 			var at: Vector2 = p.from + p.dirv * clampf((t - p.start) * p.speed, 0.0, p.length)
@@ -1556,6 +1605,45 @@ func _draw_facing(feet: Vector2, facing: Vector2, color: Color) -> void:
 	var d := Iso.to_screen(Vector2(facing), 0.0).normalized()
 	var side := Vector2(-d.y, d.x)
 	draw_colored_polygon(PackedVector2Array([feet + d * 22, feet + d * 12 + side * 6, feet + d * 12 - side * 6]), color)
+
+
+## Air's wind charges (Hero.element_points): a row of dots over the name, filled for
+## each charge (2026-11-22). Air heroes always show them, others once they have one.
+## Earth's toughness under the hero (2026-11-29): Stone Skin's stacks, 0 to 3, as a
+## number on a stone badge, while the hero is an Earth bender or has some.
+func _draw_toughness(h: Hero, feet: Vector2, now: float) -> void:
+	var n := h.buffs.stacks(&"stone_skin", now)
+	if h.element != &"earth" and n <= 0:
+		return
+	var most := 3
+	var buff: BuffDef = ContentDB.buffs.get(&"stone_skin")
+	if buff != null:
+		most = buff.max_stacks
+	var at := feet + Vector2(0, 14)
+	_overlay.append(func():
+		var box := Rect2(at - Vector2(13, 8), Vector2(26, 15))
+		draw_rect(box, Color(0.28, 0.27, 0.25, 0.9) if n > 0 else Color(0.1, 0.1, 0.1, 0.6))
+		draw_rect(box, Color(0.78, 0.77, 0.74) if n > 0 else Color(0.5, 0.5, 0.5), false, 1.0)
+		var t := "%d/%d" % [n, most]
+		var f := ThemeDB.fallback_font
+		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		draw_string_outline(f, at + Vector2(-w * 0.5, 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color.BLACK)
+		draw_string(f, at + Vector2(-w * 0.5, 4), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 0.95, 0.85)))
+
+
+func _draw_points(h: Hero, center: Vector2) -> void:
+	var most: int = session.rules().element_points_max
+	if most <= 0 or (h.element != &"air" and h.element_points <= 0):
+		return
+	var filled := h.element_points
+	_overlay.append(func():
+		for i in most:
+			var p := center + Vector2((i - (most - 1) / 2.0) * 10.0, 0)
+			draw_circle(p, 4.0, Color(0.05, 0.08, 0.12, 0.8))
+			if i < filled:
+				draw_circle(p, 3.0, Color(0.75, 0.95, 1.0))
+			else:
+				draw_arc(p, 3.0, 0, TAU, 12, Color(0.75, 0.95, 1.0, 0.7), 1.0))
 
 
 func _draw_bar(pos: Vector2, width: float, fraction: float, color: Color) -> void:
@@ -1628,7 +1716,7 @@ func _queue_float_texts() -> void:
 func _on_events(events: Array) -> void:
 	_fx.on_events(events, ContentDB.effects)
 	ropes.on_events(events, ContentDB.effects)
-	_fx.on_casts(events, ContentDB.abilities)
+	fire.on_events(events, ContentDB.abilities, session.grid())
 	var t: float = session.render_time()
 	for e in events:
 		match e.type:
@@ -1718,6 +1806,8 @@ func _tile_marks() -> Dictionary:
 	var marks := {}
 	var now: float = session.now()
 	for z in session.ground_zones():
+		if _fire_drawn(StringName(z.get("ability", ""))):
+			continue # the fire physics draws it: no orange tiles over the flames (2026-11-28)
 		for t in z.tiles:
 			_mark(marks, t, ZONE_COLOR)
 	# Large bodies (Sunscale Drake) show the tiles they cover: their hitbox.
@@ -1730,11 +1820,45 @@ func _tile_marks() -> Dictionary:
 		var c := Color(TELEGRAPH_COLOR, 0.65 - 0.3 * left / 1.5 + 0.1 * sin(_pulse_ms() / 80.0))
 		for t in h.tiles:
 			_mark(marks, t, c)
-	if client != null and not client.aim.is_empty():
-		var c := AIM_COLOR if client.aim.valid else AIM_BAD_COLOR
+	if client != null and not client.aim.is_empty() and not _fire_aim():
+		var c: Color = client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR)
 		for t in client.aim.tiles:
 			_mark(marks, t, c)
 	return marks
+
+
+## Whether the fire physics draws this zone's burning ground.
+static func _fire_drawn(ability_id: StringName) -> bool:
+	return not FireEffects.low_graphics and FireEffects.GROUND_LOOKS.has(ability_id)
+
+
+## Whether the local player is aiming a Fire ability that sets tiles burning (Burning
+## Ground, Inferno): its preview is the outline of the fire to come, in orange lines.
+func _fire_aim() -> bool:
+	if client == null or client.aim.is_empty():
+		return false
+	var a: AbilityDef = client.aim.get("ability")
+	return a != null and a.tree == "Fire" and _fire_drawn(a.id) and not client.aim.get("tiles", []).is_empty()
+
+
+## The outer edge of a set of tiles, drawn on their surfaces (the fire's outline).
+func _draw_tiles_outline(grid: GridModel, tiles: Array, color: Color) -> void:
+	var inside := {}
+	for t in tiles:
+		inside[t] = true
+	var sides := [[Vector2i(1, 0), Vector2(0.5, -0.5), Vector2(0.5, 0.5)], [Vector2i(-1, 0), Vector2(-0.5, -0.5), Vector2(-0.5, 0.5)],
+			[Vector2i(0, 1), Vector2(-0.5, 0.5), Vector2(0.5, 0.5)], [Vector2i(0, -1), Vector2(-0.5, -0.5), Vector2(0.5, -0.5)]]
+	for t in tiles:
+		if not grid.in_bounds(t):
+			continue
+		var h := grid.height_at(t)
+		for sd in sides:
+			if inside.has(t + sd[0]):
+				continue
+			var a := Iso.to_screen(Vector2(t) + sd[1], h)
+			var b := Iso.to_screen(Vector2(t) + sd[2], h)
+			draw_line(a, b, Color(0.05, 0.05, 0.1, 0.6), 3.5)
+			draw_line(a, b, color, 1.5)
 
 
 static func _mark(marks: Dictionary, tile: Vector2i, color: Color) -> void:
@@ -1830,7 +1954,7 @@ func _draw_drops(grid: GridModel) -> void:
 			var k := maxi(floori(px * PixelCamera.ART_SCALE * 0.5 + 0.0001), 1)
 			var icon_size := Vector2(icon.get_size()) * k / maxf(px, 0.001)
 			var at := ((top - Vector2(icon_size.x * 0.5, icon_size.y * 0.7)) * px).round() / maxf(px, 0.001)
-			draw_texture_rect(icon, Rect2(at, icon_size), false)
+			draw_texture_rect(TexturePacker.of(icon), Rect2(at, icon_size), false)
 			label_at = Vector2(top.x, at.y + icon_size.y * 0.12)
 		var label := item.display_name + (" x%d" % d.count if d.count > 1 else "")
 		_draw_label(label_at, label, tag, 12)
@@ -1887,12 +2011,14 @@ func _draw_talk_prompt() -> void:
 	var what := PlayerInput.interaction(session)
 	if what.is_empty():
 		return
+	# The interact button of the device in use: E, or LB on a controller (2026-11-29).
+	var key := "[%s]" % InputActions.hint(&"interact")
 	if what.kind == "examine":
-		_draw_label(surface_point(session.grid(), what.tile) + Vector2(0, -34), "[E] Examine", Color(0.75, 1, 1), 13, true)
+		_draw_label(surface_point(session.grid(), what.tile) + Vector2(0, -34), key + " Examine", Color(0.75, 1, 1), 13, true)
 		return
 	if what.kind == "fill":
 		var me: Hero = session.local_hero()
-		var verb := "Filling Water Pouch" if not me.pouch_fill.is_empty() else "[E] Fill Water Pouch"
+		var verb := "Filling Water Pouch" if not me.pouch_fill.is_empty() else key + " Fill Water Pouch"
 		_draw_label(actor_screen_pos(me) + Vector2(0, -70), "%s (%d / %d)"
 				% [verb, me.water, session.rules().water_pouch_capacity], Color(0.6, 0.85, 1), 13, true)
 		return
@@ -1900,4 +2026,4 @@ func _draw_talk_prompt() -> void:
 	var marker: String = client.npc_markers.get(npc.def.id, "") if client != null else ""
 	var y := -70.0 if marker != "" else -54.0
 	var verb := "Use" if npc.def.kind == NpcDef.Kind.OBJECT else ("Read" if npc.def.kind == NpcDef.Kind.BOARD else "Talk")
-	_draw_label(actor_screen_pos(npc) + Vector2(0, y), "[E] %s" % verb, Color(1, 0.95, 0.6), 13, true)
+	_draw_label(actor_screen_pos(npc) + Vector2(0, y), "%s %s" % [key, verb], Color(1, 0.95, 0.6), 13, true)

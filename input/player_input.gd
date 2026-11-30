@@ -1,7 +1,8 @@
 class_name PlayerInput
 extends Node
-## Turns the local player's keys and clicks into intents. Only sends intents;
-## the host decides what actually happens.
+## Turns the local player's keys, clicks and controller into intents. Only sends
+## intents; the host decides what actually happens. The layout (2026-11-22, Hades
+## style) is in InputActions; which device is in use, in InputDevice.
 
 ## Right-click on another player in the world (the HUD opens Trade / Duel).
 signal player_menu_requested(hero_id: int, at: Vector2)
@@ -19,6 +20,9 @@ var client: ClientState
 var view: WorldView
 
 var _held := Vector2i.ZERO
+## The left stick (screen space, 0..1) while it's pushed, else zero.
+var _stick := Vector2.ZERO
+var _sent_stick := Vector2.ZERO
 var _sent_dir := Vector2i(99, 99)
 var _sent_angle := 999.0
 var _sent_at := -999.0
@@ -26,16 +30,36 @@ var _sent_at := -999.0
 ## after it (movement travels unreliably over the network).
 var _walked_at := -999.0
 const STOP_RESEND_SECONDS := 0.5
+## The stick is resent once it has moved this much (0..1).
+const STICK_STEP := 0.05
 ## Aiming a skillshot or ground ability: {"ability", "action" (key to release, or
 ## &"" when started by clicking the bar: then a left click fires), "mouse" (where
 ## the mouse was when aiming started)}.
 var _aiming := {}
+## A held channel that follows the mouse (Fire Stream): {"ability", "key", "sent"}.
+var _channel := {}
+const CHANNEL_AIM_EVERY := 0.1
 
 
 func setup(p_session, p_client: ClientState, p_view: WorldView) -> void:
 	session = p_session
 	client = p_client
 	view = p_view
+	if not Input.joy_connection_changed.is_connected(_on_joy_connection):
+		Input.joy_connection_changed.connect(_on_joy_connection)
+
+
+## A controller plugged in or out: say so; unplugging the one in use goes back to
+## the keyboard and mouse.
+func _on_joy_connection(device: int, connected: bool) -> void:
+	if client == null:
+		return
+	if connected:
+		client.say("Controller connected: %s" % Input.get_joy_name(device))
+	else:
+		client.say("Controller disconnected")
+		if InputDevice.using_pad() and Input.get_connected_joypads().is_empty():
+			InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
 
 
 func _physics_process(_delta: float) -> void:
@@ -50,20 +74,29 @@ func _physics_process(_delta: float) -> void:
 	# Typing in a text box (debug console) doesn't walk.
 	var typing := get_viewport().gui_get_focus_owner() is LineEdit if is_inside_tree() else false
 	_held = Vector2i.ZERO if typing else held_direction()
+	_stick = Vector2.ZERO if typing or _held != Vector2i.ZERO or client.pad_menu else InputDevice.left_stick()
+	if not client.ally_select.is_empty():
+		_steer_ally_select(_held, _stick)
+		_held = Vector2i.ZERO # the hero stands still while choosing
+		_stick = Vector2.ZERO
 	# Without a view (tests), keep the last angle sent.
 	var angle := _sent_angle if absf(_sent_angle) <= PI else hero.aim_angle
-	if view != null and is_inside_tree():
+	if InputDevice.using_pad():
+		angle = pad_facing(hero, angle)
+	elif view != null and is_inside_tree():
 		angle = mouse_angle(hero, world_mouse())
 	var t: float = session.render_time()
 	var tick: float = session.rules().tick_seconds
 	# Every tick while walking; on a client also for STOP_RESEND_SECONDS after
 	# stopping, since movement travels unreliably (Net.send_intent) and a lost "stop"
 	# must not keep you walking.
-	if _held != Vector2i.ZERO:
+	var walking := _held != Vector2i.ZERO or _stick != Vector2.ZERO
+	if walking:
 		_walked_at = t
-	var resend: bool = _held != Vector2i.ZERO \
+	var resend: bool = walking \
 			or (session is ClientSession and t - _walked_at < STOP_RESEND_SECONDS)
-	if _held != _sent_dir or absf(angle_difference(angle, _sent_angle)) > ANGLE_STEP \
+	if _held != _sent_dir or _stick.distance_to(_sent_stick) > STICK_STEP \
+			or absf(angle_difference(angle, _sent_angle)) > ANGLE_STEP \
 			or (resend and t - _sent_at >= tick - 0.001):
 		_send_move(_held, angle)
 
@@ -71,8 +104,12 @@ func _physics_process(_delta: float) -> void:
 func _send_move(dir: Vector2i, angle: float) -> void:
 	_sent_dir = dir
 	_sent_angle = angle
+	_sent_stick = _stick if dir == Vector2i.ZERO else Vector2.ZERO
 	_sent_at = session.render_time()
-	session.send_intent({"type": "move", "dir": dir, "face": angle})
+	var intent := {"type": "move", "dir": dir, "face": angle}
+	if _sent_stick != Vector2.ZERO:
+		intent.stick = _sent_stick
+	session.send_intent(intent)
 
 
 ## The grid-space angle from the hero to a point on the map (world coordinates).
@@ -105,51 +142,73 @@ func held_direction() -> Vector2i:
 func _unhandled_input(event: InputEvent) -> void:
 	if session == null:
 		return
-	# A right-click or Space during a timing bar is the press (before anything else
-	# uses it). So is the ability's own key again (_second_press).
-	var bar_press: bool = (event is InputEventMouseButton and event.pressed \
-			and event.button_index == MOUSE_BUTTON_RIGHT) or event.is_action_pressed(&"timing_press")
-	if bar_press and (press_timing_bar() or call_water_back()):
+	if client.pad_menu and (event is InputEventJoypadButton or event is InputEventJoypadMotion):
+		return # a menu has the controller (PadNavigation)
+	# The timing button (Space, RT) during a timing bar is the press (before anything
+	# else uses it); after a Water Whip it calls the water back. So is the ability's own
+	# button again (_second_press).
+	if event.is_action_pressed(&"timing_press") and (press_timing_bar() or call_water_back()):
 		get_viewport().set_input_as_handled()
 		return
 	if not _aiming.is_empty() and _aim_input(event):
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(&"select_target"):
-		var picked: Actor = view.actor_at(view.get_global_mouse_position())
-		client.target_id = picked.id if picked != null else -1
-	elif event.is_action_pressed(&"target_next"):
+	if event.is_action_pressed(&"target_next"):
 		_target_next_enemy()
-	elif event.is_action_pressed(&"target_clear"):
+	elif (event.is_action_pressed(&"target_clear") or event.is_action_pressed(&"cancel_aim")) \
+			and not client.ally_select.is_empty():
+		end_ally_select()
+	elif event.is_action_pressed(&"target_clear") or event.is_action_pressed(&"cancel_aim"):
 		client.target_id = -1
-	elif event.is_action_pressed(&"release"):
-		session.send_intent({"type": "release"})
 	elif event.is_action_pressed(&"interact"):
-		if not pick_up_nearest():
-			talk_to_nearest()
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-		var picked: Actor = view.actor_at(view.get_global_mouse_position())
-		if picked is Npc:
-			session.send_intent({"type": "talk", "npc": picked.id})
-		elif picked is Hero and picked.id != session.local_hero_id:
-			player_menu_requested.emit(picked.id, get_viewport().get_mouse_position())
-	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SHIFT:
-		# Shift leaves the bending stance.
 		var hero: Hero = session.local_hero()
-		if hero != null and hero.stance > 0:
-			session.send_intent({"type": "stance", "tree": "", "stance": 0})
+		if hero != null and not hero.alive:
+			session.send_intent({"type": "release"}) # dead: back to the graveyard
+		elif not pick_up_nearest():
+			talk_to_nearest()
+	elif event.is_action_pressed(&"potion_health"):
+		use_potion("health")
+	elif event.is_action_pressed(&"potion_mana"):
+		use_potion("mana")
+	elif event.is_action_pressed(&"element_power", false, true):
+		press_stance_button()
+	elif _player_menu(event):
+		pass
 	else:
-		for p in ActionBarModel.PAGE_COUNT:
-			if event.is_action_pressed(InputActions.page_action(p), false, true):
-				client.action_bar.set_page(p)
-				get_viewport().set_input_as_handled()
-				return
 		for i in ActionBarModel.SLOT_COUNT:
-			if InputMap.has_action(InputActions.slot_action(i)) \
-					and event.is_action_pressed(InputActions.slot_action(i), false, true):
-				use_slot(i, InputActions.slot_action(i))
+			if event.is_action_pressed(InputActions.slot_action(i), false, true):
+				press_button(i)
 				get_viewport().set_input_as_handled()
 				return
+
+
+## Right-click on another player out of combat opens Trade / Duel (in combat the
+## right button is your special). True if it did.
+func _player_menu(event: InputEvent) -> bool:
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT):
+		return false
+	var hero: Hero = session.local_hero()
+	if view == null or hero == null or hero.in_combat(session.now()):
+		return false
+	var picked: Actor = view.actor_at(view.get_global_mouse_position())
+	if picked is Hero and picked.id != session.local_hero_id:
+		player_menu_requested.emit(picked.id, get_viewport().get_mouse_position())
+		get_viewport().set_input_as_handled()
+		return true
+	return false
+
+
+## D-pad up / 1: the first health potion in the bag; down / 2: mana.
+func use_potion(kind: String) -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	for i in hero.bag.size():
+		var item := hero.bag.item_at(i)
+		if item != null and item.use_ability != null and String(item.id).contains(kind + "_potion"):
+			session.send_intent({"type": "use_item", "bag_index": i})
+			return
+	client.error("You have no %s potion" % kind)
 
 
 ## Presses the local hero's timing bar, if one is running: sends how far into
@@ -232,13 +291,18 @@ func _with_aim(intent: Dictionary) -> Dictionary:
 
 
 func _input(event: InputEvent) -> void:
-	# Letting go of right-click (or Space) ends a hold, wherever the pointer is
-	# (even over the HUD).
-	if session != null and event is InputEventMouseButton and not event.pressed \
-			and event.button_index == MOUSE_BUTTON_RIGHT:
-		release_timing_bar()
+	# Every event says which device is in use (button hints, aiming, movement).
+	InputDevice.note(event)
+	# Letting go of the timing button (Space, RT) ends a hold, wherever the pointer
+	# is (even over the HUD).
 	if session != null and event.is_action_released(&"timing_press"):
 		release_timing_bar()
+	if session != null:
+		for i in ActionBarModel.SLOT_COUNT:
+			if event.is_action_released(InputActions.slot_action(i)):
+				release_button(i)
+		if event.is_action_released(&"element_power"):
+			release_stance_button()
 	# So does letting go of the hotkey that played the bar (a second press).
 	if session != null and _bar_key != &"" and event.is_action_released(_bar_key):
 		_bar_key = &""
@@ -357,17 +421,34 @@ func use_ability(ability: AbilityDef, key: StringName = &"") -> void:
 			_buffered = {"ability": ability, "key": key, "until": session.now() + wait + BUFFER_GRACE}
 			return
 	_buffered = {}
+	if ability.channel_held and hero != null:
+		# Fire Stream: flows at once toward the mouse while its key is held (2026-11-28);
+		# a press while it flows (or a click on its slot again) stops it.
+		if not _channel.is_empty() and _channel.ability == ability:
+			_stop_channel()
+			return
+		session.send_intent({"type": "cast", "ability": ability.id, "target": -1, "aim": mouse_point(ability)})
+		_channel = {"ability": ability, "key": key, "sent": session.render_time(), "started": session.render_time()}
+		return
+	if ability.prefers_target and hero != null:
+		# Fire Whip: at the selected enemy when it is in reach, else aimed at the mouse.
+		var sel: Actor = session.get_actor(client.target_id)
+		if sel != null and sel.alive and hero.is_hostile_to(sel) \
+				and hero.move.pos.distance_to(sel.move.pos) <= float(ability.max_range) + sel.move.radius + 0.5:
+			session.send_intent({"type": "cast", "ability": ability.id, "target": sel.id, "aim": sel.move.pos})
+			return
 	if AimPreview.is_aimed(ability) and aims_during_bar(ability):
 		_start_bar_aiming(ability)
 		return
-	if ability.uses_hitbox() and ability.hitbox.shape == HitboxDef.Shape.CONE:
+	if ability.uses_hitbox() and ability.hitbox.shape == HitboxDef.Shape.CONE \
+			and not (ability.manual_aim and InputDevice.using_pad()):
 		# A melee swing goes off at once toward the mouse (no hold to aim).
-		session.send_intent({"type": "cast", "ability": ability.id, "target": -1, "aim": mouse_point(ability)})
+		session.send_intent({"type": "cast", "ability": ability.id, "target": -1, "aim": point_for(ability)})
 		return
 	if AimPreview.is_aimed(ability):
 		start_aiming(ability, key)
 		return
-	var picked := Targeting.pick(hero, ability, session.get_actor(client.target_id))
+	var picked := Targeting.pick(hero, ability, _target_for(hero, ability))
 	if picked.error != "":
 		client.error(picked.error)
 		return
@@ -571,7 +652,7 @@ func cancel_aiming() -> void:
 
 
 func is_aiming() -> bool:
-	return not _aiming.is_empty()
+	return not _aiming.is_empty() or not client.ally_select.is_empty()
 
 
 ## Only the cursor preview of a running timing bar (Esc then cancels the cast, not an aim).
@@ -621,11 +702,17 @@ func _fire_buffered() -> void:
 	var b := _buffered
 	_buffered = {}
 	_buffering = true
-	use_ability(b.ability, b.key)
+	if b.get("kit", false):
+		kit_fire(b.ability, b.e, b.charge, b.size)
+	else:
+		use_ability(b.ability, b.key)
 	_buffering = false
 
 
 func _process(_delta: float) -> void:
+	_update_holds()
+	_update_stance_button()
+	_follow_channel()
 	_fire_buffered()
 	_go_off_at_bar_end()
 	if _aiming.get("during_bar", false):
@@ -634,11 +721,75 @@ func _process(_delta: float) -> void:
 		_update_aim()
 
 
+## While a held channel flows: the mouse goes to the host every CHANNEL_AIM_EVERY s;
+## letting go of its key stops it; it is forgotten once the host's channel is over.
+func _follow_channel() -> void:
+	if _channel.is_empty() or session == null:
+		return
+	var hero: Hero = session.local_hero()
+	var t: float = session.render_time()
+	var key: StringName = _channel.key
+	if key != &"" and InputMap.has_action(key) and not Input.is_action_pressed(key):
+		_stop_channel()
+		return
+	var flowing: bool = hero != null and not hero.casting.is_empty() and hero.casting.get("ability") == _channel.ability
+	if not flowing and t - float(_channel.started) > 0.5:
+		_channel = {} # ended on the host (10 s, out of mana, stunned, moved off)
+		return
+	if t - float(_channel.sent) >= CHANNEL_AIM_EVERY:
+		_channel.sent = t
+		session.send_intent({"type": "channel_aim", "aim": mouse_point(_channel.ability)})
+
+
+func _stop_channel() -> void:
+	_channel = {}
+	session.send_intent({"type": "cancel_cast"})
+
+
 ## Where the aimed ability points now (a tile position, as Vector2): always the
 ## cursor (2026-11-15: it used to aim at the targeted enemy until the mouse moved,
 ## so a Slash pressed with a target selected swung at the target, not the cursor).
 func aim_point() -> Vector2:
-	return mouse_point(_aiming.ability)
+	return point_for(_aiming.ability)
+
+
+## Where bility would go now: the cursor, or with a controller the right stick /
+## auto-lock (pad_point).
+func point_for(ability: AbilityDef) -> Vector2:
+	var hero: Hero = session.local_hero()
+	if hero != null and is_dash(ability):
+		return dash_point(hero, ability)
+	if InputDevice.using_pad() and hero != null:
+		return pad_point(ability)
+	return mouse_point(ability)
+
+
+## Dashes (Flame Dash, Air Step, Ice Slide, Lunge…) go the way you walk, not where
+## you aim or at a target (2026-11-22, user request).
+static func is_dash(ability: AbilityDef) -> bool:
+	if ability.hitbox != null and ability.hitbox.shape == HitboxDef.Shape.DASH:
+		return true
+	return ability.effects.any(func(e): return e != null and e.kind in [AbilityEffect.Kind.DASH, AbilityEffect.Kind.DASH_TO])
+
+
+## Where a dash aims: its full reach along the direction you walk (the keys or the
+## left stick; else the way you're moving; standing still, the way you face).
+func dash_point(hero: Hero, ability: AbilityDef) -> Vector2:
+	var dir := move_direction(hero)
+	var at := hero.move.position_at(session.render_time())
+	var point := at + dir * maxf(_reach(ability), 1.0)
+	return point if ability.uses_hitbox() else Vector2(MoveState.tile_of(point))
+
+
+## The direction the hero walks (grid space, unit length).
+func move_direction(hero: Hero) -> Vector2:
+	if _held != Vector2i.ZERO:
+		return Mover.screen_to_grid(_held).normalized()
+	if _stick != Vector2.ZERO:
+		return Mover.stick_to_grid(_stick).normalized()
+	if hero.move.vel.length() > 0.2:
+		return hero.move.vel.normalized()
+	return hero.facing_vector().normalized()
 
 
 ## For tests (no real mouse headless): where the cursor is in the world, or null.
@@ -694,8 +845,7 @@ func _aim_input(event: InputEvent) -> bool:
 	if key == &"" and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		fire_aimed()
 		return true
-	if event.is_action_pressed(&"target_clear") or (event is InputEventMouseButton and event.pressed \
-			and event.button_index == MOUSE_BUTTON_RIGHT):
+	if event.is_action_pressed(&"target_clear") or event.is_action_pressed(&"cancel_aim"):
 		cancel_aiming()
 		return true
 	return false
@@ -711,3 +861,567 @@ func fire_aimed() -> void:
 	cancel_aiming()
 	session.send_intent({"type": "cast", "ability": ability.id, "target": picked.target, "aim": point})
 
+
+# --- Controller aiming -----------------------------------------------------------
+# The right stick aims; let go, it is the setting (ClientState.pad_aim): Auto-lock
+# aims at the nearest enemy ahead, Twin-stick where you walk. Abilities marked
+# Manual Aim always use the right stick (and where it was last pushed).
+
+## Auto-lock looks this far (tiles) for an enemy ahead, and this wide (degrees
+## either side of where you walk or face)…
+const LOCK_RANGE := 9.0
+const LOCK_HALF_ANGLE := 75.0
+## …and this close all around.
+const LOCK_CLOSE := 3.0
+## The right stick's last direction (grid angle), for Manual Aim and Twin-stick.
+var _pad_aim_angle := NAN
+
+
+## The angle to face with a controller: the right stick; else (Auto-lock) the
+## locked enemy; else where the left stick walks; else `last`.
+func pad_facing(hero: Hero, last: float) -> float:
+	var rs := InputDevice.right_stick()
+	if rs != Vector2.ZERO:
+		_pad_aim_angle = Mover.stick_to_grid(rs).angle()
+		return _pad_aim_angle
+	if client.pad_aim == ClientState.PadAim.AUTO_LOCK:
+		var foe := locked_enemy(hero, last)
+		if foe != null:
+			var off: Vector2 = foe.move.position_at(session.render_time()) - hero.move.position_at(session.render_time())
+			if off.length() > 0.05:
+				return off.angle()
+	if _stick != Vector2.ZERO:
+		return Mover.stick_to_grid(_stick).angle()
+	return last if absf(last) <= PI else hero.aim_angle
+
+
+## The enemy Auto-lock aims at: the target picked with Tab / LT if it's in reach;
+## else the nearest foe within LOCK_RANGE in the direction you walk (or face);
+## else the nearest within LOCK_CLOSE. Null if none.
+func locked_enemy(hero: Hero, facing: float) -> Actor:
+	var t: float = session.render_time()
+	var at := hero.move.position_at(t)
+	var picked := session.get_actor(client.target_id) as Actor
+	if _is_foe(hero, picked) and picked.move.position_at(t).distance_to(at) <= LOCK_RANGE * 1.5:
+		return picked
+	var ahead := Mover.stick_to_grid(_stick).angle() if _stick != Vector2.ZERO else facing
+	var best: Actor = null
+	var best_d := INF
+	for a in session.actors():
+		if not _is_foe(hero, a):
+			continue
+		var off: Vector2 = a.move.position_at(t) - at
+		var d := off.length()
+		var in_front := d <= LOCK_RANGE and absf(rad_to_deg(angle_difference(ahead, off.angle()))) <= LOCK_HALF_ANGLE
+		if (in_front or d <= LOCK_CLOSE) and d < best_d:
+			best = a
+			best_d = d
+	return best
+
+
+func _is_foe(hero: Hero, a: Actor) -> bool:
+	return a != null and a.alive and hero.is_hostile_to(a) and not a.evading and not _peaceful(a)
+
+
+## Where `ability` goes with a controller (a point on the ground, or a tile for grid
+## abilities, as mouse_point). Toward the right stick (Manual Aim and Twin-stick,
+## or whenever it's pushed), else the locked enemy (Auto-lock), else straight
+## ahead. Ground areas land as far as the stick is pushed, up to their reach.
+func pad_point(ability: AbilityDef) -> Vector2:
+	var hero: Hero = session.local_hero()
+	var t: float = session.render_time()
+	var at := hero.move.position_at(t)
+	var reach := _reach(ability)
+	var rs := InputDevice.right_stick()
+	var facing := _sent_angle if absf(_sent_angle) <= PI else hero.aim_angle
+	var point: Vector2
+	if rs == Vector2.ZERO and not ability.manual_aim and client.pad_aim == ClientState.PadAim.AUTO_LOCK \
+			and locked_enemy(hero, facing) != null:
+		point = locked_enemy(hero, facing).move.position_at(t)
+	else:
+		var angle := facing
+		if rs != Vector2.ZERO:
+			angle = Mover.stick_to_grid(rs).angle()
+		elif ability.manual_aim and is_finite(_pad_aim_angle):
+			angle = _pad_aim_angle
+		var dist := reach
+		if _lands_on_ground(ability):
+			dist = reach * (clampf(rs.length(), 0.25, 1.0) if rs != Vector2.ZERO else 0.6)
+		point = at + Vector2.from_angle(angle) * maxf(dist, 1.0)
+	if ability.uses_hitbox():
+		return point
+	return Vector2(MoveState.tile_of(point))
+
+
+## How far `ability` reaches (tiles).
+static func _reach(ability: AbilityDef) -> float:
+	if ability.uses_hitbox() and ability.hitbox.reach > 0.0:
+		return ability.hitbox.reach
+	return float(maxi(ability.max_range, 1))
+
+
+## Ground areas and lobs land where you aim (so the stick sets how far); lines,
+## cones and projectiles only need a direction.
+static func _lands_on_ground(ability: AbilityDef) -> bool:
+	if ability.uses_hitbox():
+		return ability.hitbox.shape in [HitboxDef.Shape.CIRCLE, HitboxDef.Shape.LOB, HitboxDef.Shape.TILES,
+				HitboxDef.Shape.LEAP, HitboxDef.Shape.BLINK]
+	return ability.targeting == AbilityDef.TargetingMode.GROUND
+
+
+## Who a targeted ability goes to: the chosen target if it suits the ability; else,
+## for an enemy ability, the foe nearest where you aim (the cursor, or the
+## controller's lock / stick) within its reach plus a little; for an ally ability, a
+## friend near where you aim (else yourself, as Targeting.pick does).
+func _target_for(hero: Hero, ability: AbilityDef) -> Actor:
+	var chosen := session.get_actor(client.target_id) as Actor
+	var enemy_ability := ability.target == AbilityDef.TargetType.ENEMY
+	var ally_ability := ability.target in [AbilityDef.TargetType.ALLY, AbilityDef.TargetType.DEAD_ALLY]
+	if chosen != null and ((enemy_ability and _is_foe(hero, chosen)) or (ally_ability and hero.is_ally_of(chosen))):
+		return chosen
+	if not (enemy_ability or ally_ability) or (view == null and mouse_override == null and not InputDevice.using_pad()):
+		return chosen
+	var t: float = session.render_time()
+	var at := hero.move.position_at(t)
+	var aim := pad_point(ability) if InputDevice.using_pad() else Iso.from_screen(world_mouse(),
+			session.grid().height_at(hero.tile()) if session.grid().in_bounds(hero.tile()) else 0)
+	var reach := _reach(ability) + 1.0
+	var best: Actor = null # (the nearest to the aim)
+	var best_d := INF
+	for a in session.actors():
+		var fits: bool = _is_foe(hero, a) if enemy_ability else (a is Hero and hero.is_ally_of(a) \
+				and a.alive == (ability.target == AbilityDef.TargetType.ALLY) and a.id != hero.id)
+		if not fits:
+			continue
+		var p: Vector2 = a.move.position_at(t)
+		if p.distance_to(at) > reach:
+			continue
+		var d := p.distance_to(aim)
+		if not enemy_ability and d > 1.5:
+			continue # a heal goes to a friend only when you point at them
+		if d < best_d:
+			best = a
+			best_d = d
+	if best == null and enemy_ability:
+		# Nobody near the aim: the enemy nearest the hero within reach (user, 2026-11-29:
+		# Water Whip never needs a target picked by hand).
+		for a in session.actors():
+			if _is_foe(hero, a) and a.move.position_at(t).distance_to(at) <= reach 					and (best == null or a.move.position_at(t).distance_to(at) < best.move.position_at(t).distance_to(at)):
+				best = a
+	return best if best != null else chosen
+
+# --- Element kits (2026-11-22, Hades style) ----------------------------------------
+# What X / Y / A / B do comes from the hero's element kit (ElementKits): a tap, a
+# hold (goes off by itself once held long enough: 2 s for weapons, 1 s for
+# elements), a combo (presses in a row), or a charge (let go: the longer, the
+# stronger). Heals and buffs on allies take two presses: the first picks an ally,
+# the second casts. RT / Space switches modes (Water / Ice). A button the kit
+# doesn't cover uses the wheel's own slot.
+
+## Held buttons: slot -> {"entry", "start" (render time), "fired"}.
+var _pressed := {}
+## The combo in progress: {"slot", "step", "at"}.
+var _combo := {}
+## The ally choice's last steering direction (to move on each new push only).
+var _ally_steer := Vector2.ZERO
+
+
+## The kit's entry for button `slot` for the local hero ({} if none).
+func kit_entry(slot: int) -> Dictionary:
+	return ElementKits.entry(session.local_hero(), slot, client.kit_mode) if session != null else {}
+
+
+## A button pressed (slot 0 X, 1 Y, 2 A, 3 B).
+func press_button(slot: int) -> void:
+	var hero: Hero = session.local_hero()
+	var e := kit_entry(slot)
+	if hero == null or e.is_empty():
+		use_slot(slot, InputActions.slot_action(slot))
+		return
+	# The second press of a heal or buff casts it on the chosen ally.
+	if not client.ally_select.is_empty():
+		if int(client.ally_select.slot) == slot:
+			_cast_on_ally()
+		else:
+			end_ally_select()
+		return
+	if slot == 0 and InputDevice.using_pad() and _square_talks(hero):
+		return
+	if e.has("held"):
+		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": true, "channel": e.held}
+		kit_fire(e.held, e)
+		return
+	if e.has("combo"):
+		var combo: Array = e.combo
+		var step := 0
+		if int(_combo.get("slot", -1)) == slot and session.render_time() - float(_combo.at) <= ElementKits.combo_reset_seconds():
+			step = (int(_combo.step) + 1) % combo.size()
+		_combo = {"slot": slot, "step": step, "at": session.render_time()}
+		kit_fire(combo[step])
+		return
+	if e.has("hold") or e.has("charge") or e.has("grow"):
+		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
+		return
+	if e.has("tap"):
+		kit_fire(e.tap, e)
+
+
+## A button let go: a quick tap is the tap; a held ability goes off at the size
+## its area had grown to; a charge goes off with the time it was held.
+func release_button(slot: int) -> void:
+	var p: Dictionary = _pressed.get(slot, {})
+	_pressed.erase(slot)
+	_clear_hold_aim()
+	if p.has("channel"):
+		_end_channel(p.channel)
+		return
+	if p.is_empty() or p.fired:
+		return
+	var held: float = session.render_time() - float(p.start)
+	if p.entry.has("charge"):
+		kit_fire(p.entry.charge, p.entry, held)
+		return
+	var g := _growing(p)
+	if not g.is_empty():
+		kit_fire(g.ability, p.entry, 0.0, g.size)
+	elif p.entry.has("tap"):
+		kit_fire(p.entry.tap, p.entry)
+
+
+## What a held button is growing (2026-11-22): {"ability", "size" (share of the
+## full area)}, or {} while it is still a tap. A hold grows once held past
+## ElementKits.tap_seconds(), from hold_min_size to full at hold_seconds; a grow
+## (Flame Dash) from its "min" as soon as it is pressed.
+func _growing(p: Dictionary) -> Dictionary:
+	var held: float = session.render_time() - float(p.start)
+	var full := float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon)))
+	if p.entry.has("grow"):
+		var lo := float(p.entry.get("min", ElementKits.hold_min_size()))
+		return {"ability": p.entry.grow, "size": lerpf(lo, 1.0, clampf(held / full, 0.0, 1.0))}
+	if p.entry.has("hold"):
+		var tap := ElementKits.tap_seconds() if p.entry.has("tap") else 0.0
+		if held < tap:
+			return {}
+		var t := clampf((held - tap) / maxf(full - tap, 0.01), 0.0, 1.0)
+		return {"ability": p.entry.hold, "size": lerpf(ElementKits.hold_min_size(), 1.0, t)}
+	return {}
+
+
+## Holds that reached full size go off by themselves; the others show their area
+## growing, in red.
+func _update_holds() -> void:
+	if session == null:
+		return
+	var shown := false
+	for slot in _pressed.keys():
+		var p: Dictionary = _pressed[slot]
+		if p.fired:
+			continue
+		var held: float = session.render_time() - float(p.start)
+		if (p.entry.has("hold") or p.entry.has("grow")) and held >= float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))):
+			p.fired = true
+			_clear_hold_aim()
+			kit_fire(p.entry.get("hold", p.entry.get("grow")), p.entry)
+			continue
+		if not shown:
+			shown = _show_hold_aim(p)
+	if not shown:
+		_clear_hold_aim()
+
+
+## Red area of a held button: the shape it would cover if let go now.
+func _show_hold_aim(p: Dictionary) -> bool:
+	var hero: Hero = session.local_hero()
+	if hero == null or not hero.alive or view == null:
+		return false
+	var ability: AbilityDef
+	var point: Vector2
+	if p.entry.has("charge"):
+		ability = p.entry.charge
+	else:
+		var g := _growing(p)
+		if g.is_empty():
+			return false
+		ability = (g.ability as AbilityDef).sized(g.size)
+	if p.entry.get("forward", false):
+		point = forward_point(hero, ability)
+	else:
+		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
+	var pv := AimPreview.preview(session.grid(), session.rules(), session.actors(), hero, ability, point,
+			null, session.now())
+	client.aim = {"ability": ability, "tiles": pv.tiles, "point": point, "valid": true, "hold": true,
+			"color": HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array())}
+	return true
+
+
+## The growing area of a held ability.
+const HOLD_AIM_COLOR := Color(1.0, 0.15, 0.1, 0.45)
+
+
+func _clear_hold_aim() -> void:
+	if client != null and client.aim.get("hold", false):
+		client.aim = {}
+
+
+## How far button `slot`'s hold has come (0..1), or -1 if it isn't being held
+## toward something (the wheel draws it).
+func hold_progress(slot: int) -> float:
+	var p: Dictionary = _pressed.get(slot, {})
+	if p.is_empty() or p.fired:
+		return -1.0
+	var held: float = session.render_time() - float(p.start)
+	if p.entry.has("hold") or p.entry.has("grow"):
+		return clampf(held / float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))), 0.0, 1.0)
+	if p.entry.has("charge"):
+		var a: AbilityDef = p.entry.charge
+		var full := a.charge_seconds_per_level * maxf(a.charge_max_extra, 1)
+		return clampf(held / full, 0.0, 1.0) if full > 0.0 else 1.0
+	return -1.0
+
+
+## The tile in front of the hero, the way it aims (in_front abilities).
+func _in_front_tile(hero: Hero, distance := 1) -> Vector2:
+	var facing := _sent_angle if absf(_sent_angle) <= PI else hero.aim_angle
+	if InputDevice.using_pad() and InputDevice.right_stick() != Vector2.ZERO:
+		facing = Mover.stick_to_grid(InputDevice.right_stick()).angle()
+	elif not InputDevice.using_pad() and view != null:
+		facing = mouse_angle(hero, world_mouse())
+	return Vector2(MoveState.tile_of(hero.move.position_at(session.render_time()) + Vector2.from_angle(facing) * distance))
+
+
+## Uses a kit ability: aimed where the hero aims (the cursor, or the controller's
+## stick or lock), at the tile in front for in_front ones; heals and buffs on
+## allies start the ally choice instead. `charge`: seconds the button was held.
+func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.0) -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null or not hero.alive:
+		return
+	if hero.find_ability(ability.id) == null:
+		client.error("You haven't learned %s" % ability.display_name)
+		return
+	# Water Whip's button again while its water is out calls it back (water physics).
+	if hero.water_out.get("ability", &"") == ability.id and call_water_back():
+		return
+	# A Water move out of its stance (the rope for Water, the hoop for Ice) takes the
+	# stance first, as on the action bar: the next press casts (casts_from_hoop: the
+	# host switches between rope and hoop itself and casts a moment later).
+	if needs_stance(hero, ability) and not casts_from_hoop(hero, ability):
+		enter_stance(ability.tree, ability.stance)
+		return
+	# Input buffering for the kits too (2026-11-29: the Fire combo's kick, pressed
+	# during the punch's global cooldown, was refused): pressed up to BUFFER_SECONDS
+	# early, it waits and goes off by itself.
+	if not _buffering:
+		var wait := ready_in(hero, ability)
+		if wait > 0.0 and wait <= BUFFER_SECONDS:
+			_buffered = {"kit": true, "ability": ability, "e": e, "charge": charge, "size": size,
+					"until": session.now() + wait + BUFFER_GRACE}
+			return
+	if ability.target in [AbilityDef.TargetType.ALLY, AbilityDef.TargetType.DEAD_ALLY] \
+			and ability.targeting == AbilityDef.TargetingMode.TARGETED:
+		_start_ally_select(ability, e)
+		return
+	var intent := {"type": "cast", "ability": ability.id, "target": -1}
+	if ability.targeting == AbilityDef.TargetingMode.SELF or (ability.hitbox != null \
+			and ability.hitbox.shape in [HitboxDef.Shape.NONE, HitboxDef.Shape.SELF_CIRCLE]):
+		intent.target = hero.id
+	elif e.get("forward", false):
+		intent.aim = forward_point(hero, ability.sized(size) if size < 1.0 else ability)
+	elif e.get("in_front", false):
+		intent.aim = _in_front_tile(hero, _front_distance(e))
+	else:
+		intent.aim = point_for(ability)
+		var picked := _target_for(hero, ability)
+		if picked != null and ability.targeting == AbilityDef.TargetingMode.TARGETED:
+			intent.target = picked.id
+		elif ability.targeting == AbilityDef.TargetingMode.TARGETED and ability.target == AbilityDef.TargetType.ENEMY 				and (not ability.uses_hitbox() or ability.hitbox.shape == HitboxDef.Shape.TARGETED):
+			client.error("No enemy in reach")
+			return
+	if charge > 0.0:
+		intent.charge = charge
+	if size < 1.0:
+		intent.size = size
+	session.send_intent(intent)
+
+
+## RT / Space: the next mode of the element (Water -> Ice -> Water). True if the
+## element has modes to switch.
+func switch_mode() -> bool:
+	var hero: Hero = session.local_hero()
+	var names := ElementKits.modes(hero.element) if hero != null else []
+	if names.size() < 2:
+		return false
+	client.kit_mode = (client.kit_mode + 1) % names.size()
+	client.say("%s mode" % names[client.kit_mode])
+	session.send_intent({"type": "pose", "mode": names[client.kit_mode]})
+	if WorldSim.STANCE_TREES.has(String(hero.element).capitalize()):
+		# Water's modes are host stances (Water: the rope; Ice: the hoop, which needs
+		# water enough or is refused, "Not enough water").
+		enter_stance(String(hero.element).capitalize(), client.kit_mode + 1)
+	_pressed.clear()
+	_combo = {}
+	return true
+
+
+# --- The stance button (R / R1, 2026-11-28) ----------------------------------------
+# A tap switches stance (the element's modes); held STANCE_HOLD_SECONDS it uses the
+# current stance's ultimate, whose timing bar Space / R2 then plays.
+
+## Seconds the stance button must be held for the ultimate.
+const STANCE_HOLD_SECONDS := 2.0
+## The stance button held since (render time), while _stance_held.
+var _stance_down := 0.0
+var _stance_held := false
+
+
+func press_stance_button() -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null or ElementKits.modes(hero.element).is_empty():
+		client.error("You have no element stances")
+		return
+	_stance_down = session.render_time()
+	_stance_held = true
+
+
+func release_stance_button() -> void:
+	if not _stance_held:
+		return
+	_stance_held = false
+	switch_mode()
+
+
+## The ultimate goes off once the stance button has been held long enough.
+func _update_stance_button() -> void:
+	if not _stance_held or session.render_time() - _stance_down < STANCE_HOLD_SECONDS:
+		return
+	_stance_held = false
+	var ult := ElementKits.ultimate(session.local_hero(), client.kit_mode)
+	if ult == null:
+		client.error("This stance has no ultimate yet")
+	else:
+		kit_fire(ult, ElementKits.ultimate_entry(session.local_hero(), client.kit_mode))
+
+
+## How far the stance button's hold toward the ultimate has come (0..1), or -1.
+func stance_progress() -> float:
+	if not _stance_held:
+		return -1.0
+	return clampf((session.render_time() - _stance_down) / STANCE_HOLD_SECONDS, 0.0, 1.0)
+
+
+## Square with a controller: out of combat, next to someone to talk to (or a drop
+## to pick up), it talks instead of attacking. True if it did.
+func _square_talks(hero: Hero) -> bool:
+	if hero == null or not hero.alive or hero.in_combat(session.now()):
+		return false
+	if not nearest_drop().is_empty():
+		return pick_up_nearest()
+	if interaction(session).is_empty():
+		return false
+	talk_to_nearest()
+	return true
+
+
+## Letting go of a held channel's button ends it (Fire Stream, Airflow, the drain).
+func _end_channel(ability: AbilityDef) -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	var c = hero.casting.get("ability")
+	if c is AbilityDef and (c as AbilityDef).id == ability.id:
+		session.send_intent({"type": "cancel_cast"})
+
+
+## A held leap's landing (Earth Leap, 2026-11-29): straight ahead the way the hero
+## aims, as far as the hold has grown its reach (the sized ability).
+func forward_point(hero: Hero, ability: AbilityDef) -> Vector2:
+	var facing := _sent_angle if absf(_sent_angle) <= PI else hero.aim_angle
+	if InputDevice.using_pad() and InputDevice.right_stick() != Vector2.ZERO:
+		facing = Mover.stick_to_grid(InputDevice.right_stick()).angle()
+	elif InputDevice.using_pad() and _stick != Vector2.ZERO:
+		facing = Mover.stick_to_grid(_stick).angle()
+	elif not InputDevice.using_pad() and view != null:
+		facing = mouse_angle(hero, world_mouse())
+	return hero.move.position_at(session.render_time()) + Vector2.from_angle(facing) * _reach(ability)
+
+
+## How far in front an in_front ability lands (its kit entry's number; true = 1).
+static func _front_distance(e: Dictionary) -> int:
+	var v = e.get("in_front", false)
+	return int(v) if (v is int or v is float) and float(v) >= 1.0 else 1
+
+
+## The current mode's name ("Ice"), or "".
+func mode_name() -> String:
+	var hero: Hero = session.local_hero() if session != null else null
+	var names := ElementKits.modes(hero.element) if hero != null else []
+	return names[clampi(client.kit_mode, 0, names.size() - 1)] if not names.is_empty() else ""
+
+
+# --- Choosing an ally (heals and buffs) --------------------------------------------
+
+func _start_ally_select(ability: AbilityDef, e: Dictionary) -> void:
+	var hero: Hero = session.local_hero()
+	var slot := -1
+	for i in ActionBarModel.SLOT_COUNT:
+		var k := kit_entry(i)
+		if k.get("tap") == ability or k.get("hold") == ability:
+			slot = i
+	client.ally_select = {"slot": slot, "ability": ability}
+	client.target_id = hero.id # starts on yourself
+	_ally_steer = Vector2.ONE * 9.0 # a stick already pushed doesn't move it at once
+	client.say("%s: choose an ally, then press again" % ability.display_name)
+
+
+func end_ally_select() -> void:
+	client.ally_select = {}
+
+
+func _cast_on_ally() -> void:
+	var ability: AbilityDef = client.ally_select.ability
+	var hero: Hero = session.local_hero()
+	var target := session.get_actor(client.target_id) as Actor
+	if target == null or not hero.is_ally_of(target):
+		target = hero
+	end_ally_select()
+	session.send_intent({"type": "cast", "ability": ability.id, "target": target.id})
+
+
+## Allies the choice moves between: you and your party in the zone.
+func ally_candidates() -> Array:
+	var hero: Hero = session.local_hero()
+	var out: Array = []
+	for a in session.actors():
+		if a is Hero and (a == hero or hero.is_ally_of(a)):
+			out.append(a)
+	return out
+
+
+## A new push of the left stick or the arrows moves the choice to the ally nearest
+## that way on screen.
+func _steer_ally_select(dir: Vector2i, stick: Vector2) -> void:
+	var push := Vector2(dir) if dir != Vector2i.ZERO else (stick if stick.length() > 0.6 else Vector2.ZERO)
+	if push == Vector2.ZERO:
+		_ally_steer = Vector2.ZERO
+		return
+	if _ally_steer != Vector2.ZERO:
+		return # still the same push
+	_ally_steer = push
+	var current := session.get_actor(client.target_id) as Actor
+	if current == null:
+		current = session.local_hero()
+	var want := Mover.stick_to_grid(push.normalized())
+	var best: Actor = null
+	var best_score := INF
+	for a in ally_candidates():
+		if a == current:
+			continue
+		var off: Vector2 = a.move.pos - current.move.pos
+		if off.length() < 0.01 or off.normalized().dot(want) < 0.2:
+			continue
+		var score := off.length() * (2.0 - off.normalized().dot(want))
+		if score < best_score:
+			best = a
+			best_score = score
+	if best != null:
+		client.target_id = best.id

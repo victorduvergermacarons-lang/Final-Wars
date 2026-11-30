@@ -26,6 +26,10 @@ extends Resource
 ## The hero animation played once when it ends (e.g. "stone_shatter"; "" = none).
 @export var end_anim: String = ""
 @export var modifiers: Array[StatModifier] = []
+## Stacks (2026-11-22, Stone Skin): each application adds one, up to max_stacks, and
+## refreshes the duration; the modifiers count stacks / max_stacks of themselves
+## (1/3, 2/3, 3/3). 0 or 1: no stacking.
+@export var max_stacks: int = 0
 ## Movement: multiplies the step cooldown (2.0 = half speed). 1.0 = no change.
 @export var step_cooldown_multiplier: float = 1.0
 ## Can't step at all while active (still can turn and use abilities).
@@ -43,6 +47,17 @@ extends Resource
 ## Gliding (Air Step, stance rework): the unit crosses gaps (holes in the map) at
 ## the height it left from, and drops from any height without falling.
 @export var glides: bool = false
+## Flies while it lasts (Jet Propulsion): crosses any walkable tile whatever its height,
+## and walls, hedges and water up to a level above, like the Sunscale Drake; lands on the
+## nearest walkable tile when it ends.
+@export var flies: bool = false
+## A damage over time that grows tick by tick (Overheat: stacks once a second): tick k of
+## n deals 2k / (n + 1) of an even tick, so the total is unchanged.
+@export var ramps: bool = false
+## Used on the owner's position by whoever applied the buff when it runs out (not when
+## dispelled or on death): Overheat's burst on every tile within 1 of the target.
+@export var end_ability: AbilityDef
+@export var end_radius: float = 1.5
 ## No spells (element abilities, heals, magical attacks); weapon arts still work.
 @export var silences: bool = false
 ## Like a stun, but any damage wakes the unit up.
@@ -51,6 +66,9 @@ extends Resource
 @export_group("Modifiers")
 ## Ability cooldowns and the GCD are multiplied by this when triggered (Haste 0.75).
 @export var cooldown_multiplier: float = 1.0
+## Limits cooldown_multiplier to one ability tree's cooldowns, and leaves the GCD alone
+## (Solar Zenith: Fire cooldowns halved). "" = every cooldown and the GCD.
+@export var cooldown_tree: String = ""
 ## Damage the owner deals × this (only abilities of `affects_tree`, if set).
 @export var damage_dealt_multiplier: float = 1.0
 ## Damage the owner takes × this.
@@ -72,3 +90,19 @@ extends Resource
 @export var counter_ability: AbilityDef
 ## Negate / counter only melee hits.
 @export var melee_only: bool = true
+## No damage reaches the bearer (counters such as reflect_fraction still answer the
+## hit, from the damage it would have taken): Unbreakable Defense.
+@export var immune: bool = false
+
+@export_group("Stance moves (2026-11-22)")
+## The bearer glides over water and holes in the map (Jet Propulsion, Air
+## Scooter), keeping its height over them.
+@export var hover: bool = false
+## Ends as soon as the bearer takes damage (Air Scooter).
+@export var ends_on_damage: bool = false
+## The bearer gains an element point (Air's wind charges) every this many seconds; 0 = none.
+@export var point_every_seconds: float = 0.0
+## The bearer uses this ability for free every aura_tick_seconds while the buff lasts,
+## centred on itself (Tornado: pulls and hurts enemies around it).
+@export var aura_ability: AbilityDef
+@export var aura_tick_seconds: float = 0.5

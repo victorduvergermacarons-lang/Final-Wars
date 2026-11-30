@@ -42,7 +42,9 @@ const TREE_TUNING_PATH := "res://content/tree/tuning.tres"
 
 
 func _init() -> void:
+	var t0 := Time.get_ticks_msec()
 	reload()
+	Startup.mark("content loaded (ContentDB)", t0)
 
 
 func reload() -> void:
@@ -73,9 +75,16 @@ func reload() -> void:
 	var built := TreeContent.build(tree, tree_tuning)
 	abilities.merge(built.abilities)
 	items.merge(built.items)
+	# Water kit moves are cast from the stance of their kit mode (Water: the rope,
+	# Ice: the hoop), whatever stance the sheet gives them.
+	var kit_stances := ElementKits.water_stances()
+	for id in kit_stances:
+		if abilities.has(id):
+			abilities[id].stance = kit_stances[id]
 	_link_tree_items()
 	_link_ability_effects()
 	_time_releases()
+	_scale_mana_costs()
 	# One warning per item or bending ability without an icon file (it shows the
 	# placeholder; see Icons), the way missing sound files warn and play nothing.
 	# Once per run (tests reload the content many times).
@@ -87,6 +96,17 @@ func reload() -> void:
 	if OS.is_debug_build():
 		for w in CastResolver.dodge_warnings(abilities.values(), rules):
 			print("DODGE WARNING: " + w)
+
+
+## Mana costs times CombatRules.mana_cost_scale, from each ability's own cost (kept
+## as metadata, so a reload never scales twice).
+func _scale_mana_costs() -> void:
+	for a in abilities.values():
+		if not a.has_meta(&"base_mana_cost"):
+			a.set_meta(&"base_mana_cost", a.mana_cost)
+			a.set_meta(&"base_channel_mana", a.channel_mana_per_second)
+		a.mana_cost = float(a.get_meta(&"base_mana_cost")) * rules.mana_cost_scale
+		a.channel_mana_per_second = float(a.get_meta(&"base_channel_mana")) * rules.mana_cost_scale
 
 
 ## Abilities whose hit follows their art (AbilityDef.release_delay_from): the rock

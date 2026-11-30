@@ -41,6 +41,8 @@ const HITBOX_KEYS := {"Hitbox Range": "range", "Hitbox Angle": "angle", "Hitbox 
 const STANCE_COLUMN := "Stance"
 const KEY_COLUMN := "Key (stance → branch)"
 const STEP_COLUMN := "Unlock Step"
+## Key of an element kit move (outside the stance grid).
+const KIT_KEY := "Kit"
 ## Tiers tab: points each unlock step inside a tier adds to its Mastery Required.
 const STEP_POINTS_COLUMN := "Points per unlock step"
 ## Bending trees: 5 stances x 4 branches, one ability each.
@@ -188,7 +190,17 @@ static func convert(book: Dictionary, source: String = "design/Ability_Tree.xlsx
 			if not REQUIRED_COLUMNS.has(h) and not TIMING_COLUMNS.has(h) and not HITBOX_COLUMNS.has(h) \
 					and h != ICON_COLUMN:
 				var v: String = cell.call(h)
-				if OPTIONAL_NUMBERS.has(h):
+				if h == "Manual Aim":
+					if v not in ["", "Yes", "No"]:
+						errors.append("%s: Manual Aim \"%s\" isn't Yes or No" % [where, v])
+					elif v == "Yes":
+						a.manual_aim = true
+				elif h == "Wheel Slot":
+					if v not in ["", "X", "Y", "A", "B"]:
+						errors.append("%s: Wheel Slot \"%s\" isn't X, Y, A or B" % [where, v])
+					elif v != "":
+						a.wheel_slot = v
+				elif OPTIONAL_NUMBERS.has(h):
 					if v != "":
 						a[OPTIONAL_NUMBERS[h]] = _number(v, where, h, errors)
 				elif v != "":
@@ -389,6 +401,8 @@ static func _mastery_required(a: Dictionary, tier_default: int, where: String, e
 ## - Key "S → B": stance S (= the tier), branch B (1-4). "N (casts on entering stance
 ##   N)": the entry cast of stance N. "Passive" / "Passive upgrade": always on once
 ##   learned (an upgrade changes the ability it requires first; see _check_stances).
+##   "Kit": a move of an element kit (content/kits/element_kits.json: the two stances
+##   per element and their ultimates, 2026-11-28), outside the 5 x 4 grid.
 ## - Unlock Step: Mastery Required must be the tier's base (Tiers tab) plus the step
 ##   times the tier's Points per unlock step. Passives list their own levels instead.
 static func _stance_fields(a: Dictionary, cell: Callable, col: Dictionary, tiers: Dictionary,
@@ -402,6 +416,8 @@ static func _stance_fields(a: Dictionary, cell: Callable, col: Dictionary, tiers
 	if key == "":
 		if bending:
 			errors.append("%s: a bending ability needs a Key (\"stance → branch\", an entry cast or Passive)" % where)
+	elif key == KIT_KEY:
+		a.kit = true
 	elif key == "Passive" or key == "Passive upgrade":
 		a.passive = true
 		if key == "Passive upgrade":

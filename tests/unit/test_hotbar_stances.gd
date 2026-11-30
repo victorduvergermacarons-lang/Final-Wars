@@ -15,34 +15,33 @@ func after_all() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
 
 
-func test_each_character_keeps_its_own_bar() -> void:
+func test_each_character_keeps_its_own_wheel() -> void:
+	# The ability wheel since the merge with the element kits (2026-11-29): four slots,
+	# a layout per character (no keybinds: the layout is fixed).
 	var a := ActionBarModel.new()
 	a.assign(0, &"W02")
-	a.set_key(1, KEY_Q)
 	SettingsStore.save_action_bar(a, PATH, "Kanna")
 	var shared := ActionBarModel.new()
 	shared.assign(0, &"F01")
-	shared.set_key(2, KEY_G)
 	SettingsStore.save_action_bar(shared, PATH) # the old shared layout
 	var back := ActionBarModel.new()
 	SettingsStore.load_action_bar(back, PATH, "Kanna")
 	assert_eq(back.slots[0], &"W02")
-	assert_eq(back.keys[1], KEY_Q)
 	var fresh := ActionBarModel.new()
 	SettingsStore.load_action_bar(fresh, PATH, "Zuko")
-	assert_eq(fresh.slots, ActionBarModel.new().slots, "a new character starts with an empty bar")
-	assert_eq(fresh.keys[2], KEY_G, "…and the keybinds of the shared layout")
+	assert_eq(fresh.slots, ActionBarModel.new().slots, "a new character starts with an empty wheel")
 	assert_false(fresh.has_anywhere(&"F01"), "not another character's abilities")
 
 
-func test_old_stance_entries_are_dropped_and_their_abilities_come_back() -> void:
+func test_older_layouts_start_over() -> void:
+	# The 10-slot bar with its pages and stance entries (2026-11-23 to 2026-11-28) is
+	# not the wheel's layout: it starts over and abilities are placed again.
 	var bar := ActionBarModel.new()
 	bar.load_dict({"pages": [["stance:Water:1", "stance:Water:2", "S01"]], "auto_placed": ["stances", "S01"]})
-	assert_false(bar.slots.any(func(e): return ActionBarModel.is_stance_slot(e)))
-	assert_eq(bar.slots[2], &"S01")
+	assert_false(bar.slots.any(func(e): return e != &""), "empty")
 	var ids: Array[StringName] = [&"W01", &"W02", &"S01"]
 	bar.auto_place(ids)
-	assert_true(bar.has_anywhere(&"W01") and bar.has_anywhere(&"W02"), "bending abilities placed again")
+	assert_true(bar.has_anywhere(&"W01") and bar.has_anywhere(&"W02"), "placed again")
 
 
 func test_another_stance_is_entered_first() -> void:

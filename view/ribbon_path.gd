@@ -16,17 +16,14 @@ const SUBDIVIDE_PX := 16.0
 
 ## The path at `since` seconds: from `from` (the hand, lifted `hand_lift` levels)
 ## to `to`. `reach`: the ability's full range (a whip curls more when the target is
-## close). `seed`: from the host (a whip's side, lightning's jags). `uncoil`: the
-## dragon straightening toward `to` (0 coiled, 1 straight).
+## close). `seed`: from the host (a whip's side, lightning's jags).
 static func points(fx: FxDef, from: Vector2, to: Vector2, since: float, seed: int, reach: float,
-		hand_lift: float, uncoil: float = 0.0) -> PackedVector3Array:
+		hand_lift: float) -> PackedVector3Array:
 	match fx.path:
 		FxDef.Path.WHIP:
 			return _whip(fx, from, to, since, seed, reach, hand_lift)
 		FxDef.Path.FIGURE8:
 			return _jag(fx, _figure8(from, since, hand_lift), since, seed)
-		FxDef.Path.COIL:
-			return _coil(from, to, since, uncoil)
 	var out := PackedVector3Array()
 	var length := from.distance_to(to) * fx.reach_at(since)
 	var dir := (to - from).normalized() if to.distance_to(from) > 0.001 else Vector2.RIGHT
@@ -75,23 +72,6 @@ static func _figure8(center: Vector2, since: float, hand_lift: float) -> PackedV
 		var th := span * i / n
 		var p := center + right * sin(th) + up * sin(th) * cos(th)
 		out.append(Vector3(p.x, p.y, hand_lift + 0.4))
-	return out
-
-
-## The fire dragon: a coil of 1.5 turns around the caster, rising and falling as it
-## turns; `uncoil` straightens it toward `to` (it leaves along the aim).
-static func _coil(center: Vector2, to: Vector2, since: float, uncoil: float) -> PackedVector3Array:
-	var out := PackedVector3Array()
-	var dir := (to - center).normalized() if to.distance_to(center) > 0.001 else Vector2(1, 1).normalized()
-	var spin := since * TAU * 0.35
-	var n := 40
-	for i in n + 1:
-		var k := float(i) / n
-		var th := spin + k * TAU * 1.5
-		var coil := Vector3(center.x + cos(th) * 0.8, center.y + sin(th) * 0.8, 1.2 + 1.3 * k + 0.4 * sin(th * 2.0))
-		var line_p := center + dir * (0.4 + (1.0 - k) * 3.0) # head first, toward the aim
-		var straight := Vector3(line_p.x, line_p.y, 1.5)
-		out.append(coil.lerp(straight, clampf(uncoil, 0.0, 1.0)))
 	return out
 
 

@@ -29,6 +29,7 @@ static func capture(world: WorldSim, viewer_id: int) -> Dictionary:
 		for slot in equipment:
 			eq[int(slot)] = equipment[slot].id
 		d.eq = eq
+		d.points = hero.element_points
 		d.anim = {"died": hero.anim.died, "down": hero.anim.down, "up": hero.anim.up,
 				"hit": hero.anim.hit, "act": String(hero.anim.act), "act_at": hero.anim.act_at,
 				"buff_end": hero.anim.buff_end, "buff_end_anim": hero.anim.buff_end_anim}
@@ -94,6 +95,7 @@ static func _actor(a: Actor) -> Dictionary:
 		"angle": a.facing_angle,
 		"cd": a.cooldowns.to_dict(),
 		"buffs": a.buffs.to_dict(),
+		"stacks": a.buffs.stacks_dict(),
 		"cast": {} if a.casting.is_empty() else {"ability": a.casting.ability.id, "kind": a.casting.kind,
-				"start": a.casting.start, "end": a.casting.end},
+				"start": a.casting.start, "end": a.casting.end, "aim": a.casting.get("aim")},
 	}

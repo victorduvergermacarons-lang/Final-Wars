@@ -60,6 +60,32 @@ const GAME_SPEED_MAX := 2.0
 @export var day_offset: float = 0.0
 ## ≥ 0: the day stands still at this point of the cycle (screenshots); < 0: it runs.
 @export var day_fixed: float = -1.0
+## Temporary (2026-11-22, user request, the Hades-style test): heroes' abilities go off
+## at once, with no timing bar, cast time, wind-up or channel, and a short global
+## cooldown (action_gcd_seconds). On in default_rules.tres; tests run with it off
+## (tests/pre_run.gd) unless they turn it on.
+@export var action_combat: bool = false
+@export var action_gcd_seconds: float = 0.25
+## Every ability's mana cost (and a channel's mana per second) times this, applied
+## to the content once at load (ContentDB). 0.25 in default_rules.tres (user,
+## 2026-11-29: a quarter of the costs).
+@export var mana_cost_scale: float = 1.0
+## Element points (Air's wind charges; AbilityDef.builds_points / spends_points).
+@export var element_points_max: int = 3
+## Damage per point spent (+30% each).
+@export var point_damage_bonus: float = 0.3
+## Put on whatever a full spend knocks back.
+@export var point_stun: BuffDef
+## A slid pillar (AbilityDef.slides_pillar_tiles): seconds per tile, and the damage
+## (physical, before defense) and knockback (tiles) for whoever it runs into.
+@export var pillar_slide_tile_seconds: float = 0.06
+@export var pillar_slide_damage: float = 20.0
+@export var pillar_slide_knockback: int = 2
+
+
+## The global cooldown an actor's abilities start.
+func gcd_for(actor: Actor) -> float:
+	return action_gcd_seconds if action_combat and actor is Hero else gcd_seconds
 ## Power of an ability whose timing bar was missed (pressed outside the green and
 ## yellow zones, or not at all). Green and yellow zones give full power; yellow also
 ## makes every hit a critical strike. See TimingBarDef.

@@ -11,6 +11,15 @@ var actors := {} # id -> Actor
 ## Damage multiplier of the ability being resolved right now (e.g. Kindle), set by
 ## whoever resolves a cast, projectile or delayed hit; 1 otherwise.
 var damage_bonus: float = 1.0
+## Element points spent on the hit being resolved (Air's wind charges: more
+## knockback, a stun when full; CastResolver.cast), carried by its projectile.
+var spent_points := 0
+## Extra levels from holding a charged ability's button (AbilityDef.charge_levels).
+var charge_levels := 0
+## Chained hits (Lightning Bolt) waiting their turn: {"caster", "ability", "from",
+## "target", "at"}; WorldSim lands each at its time (2026-11-29: the ricochet shows
+## hop by hop instead of every enemy hit at once).
+var chain_hops: Array = []
 ## Every hit of the ability being resolved right now is a critical strike (a
 ## timing bar's yellow zone). Set like damage_bonus.
 var force_crit: bool = false
@@ -30,6 +39,8 @@ var cast_tiles: Array = []
 var continuous := false
 ## The first unit a cast hits (nearest the caster), for AbilityEffect.first_only.
 var first_victim: Actor = null
+## The selected enemy an ability locks on (AbilityDef.prefers_target), while it resolves.
+var locked_target: Actor = null
 var cast_point := Vector2.ZERO
 ## Where a cast leaves from and which way, when not from the caster: {"origin", "dir"}
 ## (Frost Shard thrown off a Water Shield). Set by WorldSim around one cast.

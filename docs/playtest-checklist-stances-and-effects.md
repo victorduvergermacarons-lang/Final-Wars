@@ -11,7 +11,7 @@ effects: the pictures, whips, streams, waves, burning ground and the rest.
 - `spawn wolf` puts a wolf next to you, something to hit.
 - `fx <ability>` plays any ability's effects toward your mouse without hurting anyone, even
   abilities not in the game yet (for example `fx Fireball`, `fx F14`, `fx Tidal Wave`).
-- `fx Fire:5` (or `Water:3`, `Earth:2`…) puts you in that stance so you can see its look.
+- `fx Water:3` (or `Earth:2`, `Air:5`…) puts you in that stance so you can see its look. Fire has no stances since 2026-11-28.
 - To slow everything down and look closely: Escape menu → Gameplay test → Game speed ×0.2.
 
 ## Stance keys
@@ -27,17 +27,16 @@ effects: the pictures, whips, streams, waves, burning ground and the rest.
 - [ ] **Shift** leaves the stance.
 - [ ] Being stunned, silenced, rooted, put to sleep, knocked back, pulled or falling drops
       you out of the stance. So does dying.
-- [ ] Entering Fire stance 1 throws a Fire Punch at your target, Earth 1 a Seismic Stomp,
-      Water 5 Octopus Form, but only when they're off cooldown.
+- [ ] Entering Earth stance 1 throws a Seismic Stomp, Water 5 Octopus Form, but only when
+      they're off cooldown.
+- [ ] **Fire has no stances** (since 2026-11-28): pressing a Fire ability casts it at once,
+      its slot has no stance number, nothing appears around you, and if you were in a Water,
+      Earth or Air stance you leave it (Water's water goes back to the pouch).
 - [ ] Action bar pages are now Ctrl+1 to Ctrl+6 (they were Shift).
 - [ ] You can drag any stance to any slot from 1 to 0.
 - [ ] Two players: each sees the other's stance (the look around the hero).
 
 ## Stance looks (shown while you hold a stance)
-- [ ] Fire 1: a ring of fire turning on the ground around you. Fire 2: a flame ribbon
-      spinning. Fire 3: flames at your heels. Fire 4: a small sun bobbing over your head.
-- [ ] Fire 5: a fire dragon (a flame ribbon for now) coiled around you. Using a stance-5
-      Fire ability makes it uncoil toward where you aim, fade, and come back coiled.
 - [ ] Earth 1–4: you turn to stone from the feet up: a quarter, half, three quarters, then
       all of you. Stone Skin turns a quarter of you to stone.
 - [ ] Water 2: a water hoop at the waist. Water 3: a water sphere circling you. Water 5:

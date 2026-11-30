@@ -146,12 +146,17 @@ func test_frost_shard_is_instant_costs_4_and_cools_down_in_0_5_s() -> void:
 	assert_eq(w04.water_cost, 4)
 	assert_almost_eq(w04.cooldown_seconds, 0.5, 0.001, "a third of 1.5 s (2026-11-28)")
 	assert_almost_eq(w04.effects[0].power, 0.3, 0.001, "a third of the damage")
+	# Ice mode's Triangle since the merge with the element kits (user, 2026-11-29):
+	# thrown from the hoop (stance 2), not the rope.
+	assert_eq(w04.stance, 2, "cast from the hoop")
+	hero.stance = 2
+	hero.stance_water = 33
 	var wolf := sim.add_enemy(ContentDB.enemies[&"wolf"], hero.tile() + Vector2i(3, 0))
 	world.submit(hero.id, {"type": "cast", "ability": &"W04", "target": wolf.id, "aim": wolf.move.pos})
 	var events := world.step()
 	assert_true(events.any(func(e): return e.type == "projectile"), "thrown at once")
-	assert_eq(hero.stance_water, 20, "4 points froze into it")
-	assert_eq(hero.cast_water[&"W04"], 24, "its power: a full rope")
+	assert_eq(hero.stance_water, 29, "4 points froze into it")
+	assert_eq(hero.cast_water[&"W04"], 33, "its power: a full hoop")
 	assert_eq(w04.fx_projectile, &"", "drawn in code like the demo, not the FX-13-4 sprite (2026-11-28)")
 	assert_true(WaterRopes.draws_projectile({"ability": &"W04"}))
 
@@ -197,10 +202,10 @@ func test_each_ability_takes_its_water() -> void:
 	var cases := [[&"W02", wolf, 0, "the whip: the whole rope (until it comes back)"],
 			[&"W01", hero, 0, "Healing Touch: the whole rope"],
 			[&"W12", hero, 0, "Water Shield: the whole rope"],
-			[&"W04", wolf, 20, "Frost Shard: 4 points"]]
+			[&"W04", wolf, 29, "Frost Shard: 4 points of the hoop"]]
 	for c in cases:
-		hero.stance = 1
-		hero.stance_water = 24
+		hero.stance = 2 if c[0] == &"W04" else 1 # Frost Shard: Ice mode, the hoop (merge, 2026-11-29)
+		hero.stance_water = WaterBending.full(hero.stance)
 		hero.water_out = {}
 		hero.shield_out = {}
 		hero.cooldowns = Cooldowns.new()
@@ -355,6 +360,8 @@ func test_entering_stance_2_recalls_the_shield() -> void:
 
 
 func test_frost_shard_is_thrown_off_a_self_shield() -> void:
+	pending("Frost Shard is thrown from the hoop since the merge with the element kits (user, 2026-11-29); entering the hoop brings a Water Shield home, so it can't be thrown off one until the shield is on a kit")
+	return
 	_shield_self()
 	world.advance(1.0) # the global cooldown
 	var total := hero.buffs.shield_total()
@@ -373,6 +380,8 @@ func test_frost_shard_is_thrown_off_a_self_shield() -> void:
 
 
 func test_frost_shard_off_an_ally_s_shield_goes_along_you_to_them_onward() -> void:
+	pending("Frost Shard is thrown from the hoop since the merge with the element kits (user, 2026-11-29); entering the hoop brings a Water Shield home, so it can't be thrown off one until the shield is on a kit")
+	return
 	var data := CharacterData.new_character("Ally", ContentDB.heroes[&"adventurer"])
 	var ally := world.add_saved_hero(data, ContentDB)
 	var spot := hero.tile() + Vector2i(0, 2)

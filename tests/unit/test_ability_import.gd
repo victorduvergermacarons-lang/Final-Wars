@@ -52,8 +52,8 @@ func test_column_letters() -> void:
 func test_real_sheet_imports_cleanly() -> void:
 	var result := AbilityTreeImporter.convert(XlsxReader.read(SHEET))
 	assert_eq(result.errors, PackedStringArray())
-	assert_eq(result.data.abilities.size(), 150, "145, +9 new, -4 merged (stance rework)")
-	assert_eq(result.data.items.size(), 150)
+	assert_eq(result.data.abilities.size(), 158, "150 on the stance sheet, +8 kit moves")
+	assert_eq(result.data.items.size(), 158)
 	assert_eq(result.data.trees.size(), 7)
 
 
@@ -226,7 +226,7 @@ func test_slugs() -> void:
 
 func test_game_loads_the_trees() -> void:
 	var tree := AbilityTreeData.load_file()
-	assert_eq(tree.abilities.size(), 150)
+	assert_eq(tree.abilities.size(), 158)
 	assert_eq(tree.tier_mastery, {1: 0, 2: 100, 3: 225, 4: 375, 5: 550}, "stance rework")
 	assert_eq(tree.id_of("Flame Dash"), &"F05")
 	assert_eq(tree.ability(&"F05").taught_by, "Scroll of Burning Feet")
@@ -362,7 +362,12 @@ func test_the_real_sheet_has_stances_passives_and_upgrades() -> void:
 	assert_eq(int(tree.ability(&"W20").stance), 5, "Octopus Form enters Water 5")
 	assert_true(tree.ability(&"F20").get("passive", false), "Blue Fire is passive")
 	assert_eq(tree.ability(&"F20").mastery_levels.map(func(v): return int(v)), [200, 400, 600])
-	assert_eq(tree.ability(&"W23").upgrades, "W17", "Tidal Resurgence upgrades Healing Rain")
+	# Tidal Resurgence is the Water ultimate since the merge with the element kits
+	# (2026-11-29): a kit move, outside the stance grid.
+	assert_true(tree.ability(&"W23").get("kit", false), "Tidal Resurgence: a kit move")
+	for id in [&"E25", &"E26", &"E27", &"W25", &"W26", &"A24", &"A25", &"A26"]:
+		assert_true(tree.ability(id).get("kit", false), "%s: a kit move" % id)
+		assert_false(tree.ability(id).has("stance"), "%s: not in the stance grid" % id)
 	assert_eq(tree.ability(&"A21").upgrades, "A15", "Eye of the Storm upgrades Hurricane")
 	assert_eq(int(tree.ability(&"F06").mastery_required), 260, "225 + 1 × 35")
 	assert_eq(int(tree.ability(&"S04").mastery_required), 50, "weapons too: 0 + 2 × 25")

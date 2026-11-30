@@ -47,7 +47,7 @@
 				"Terraform",
 				"Specialty Bending"
 			],
-			"abilities": 22
+			"abilities": 25
 		},
 		{
 			"name": "Water",
@@ -60,7 +60,7 @@
 				"Blessings",
 				"Ice"
 			],
-			"abilities": 24
+			"abilities": 26
 		},
 		{
 			"name": "Air",
@@ -73,7 +73,7 @@
 				"Flight",
 				"Storm"
 			],
-			"abilities": 22
+			"abilities": 25
 		},
 		{
 			"name": "Sword",
@@ -121,8 +121,8 @@
 			"role": "Damage",
 			"item_type": "Scroll",
 			"taught_by": "Ember Fist Scroll",
-			"effect": "Quick flaming jab on an adjacent enemy.",
-			"targeting": "Targeted",
+			"effect": "Quick flaming jab in front of you (a short cone); you step a little forward.",
+			"targeting": "Skillshot",
 			"targeting_details": "Adjacent enemy. Locks on; can't miss.",
 			"mastery_required_text": "Fire Mastery 0",
 			"prerequisites_text": "—",
@@ -135,7 +135,7 @@
 			"entry_cast": true,
 			"unlock_step": 0,
 			"item_id": "ember_fist_scroll",
-			"cooldown": 2.0,
+			"cooldown": 0.4,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.2,
 			"mastery_cap": 50.0,
@@ -156,8 +156,9 @@
 				"notes": "Instant since 2026-11-21: no bar; damage lands as the key is pressed (was 1 s, Tap 0.7–1.0; Crit 0.9–1.0)."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 1.0,
+				"shape": "Cone",
+				"range": 1.4,
+				"angle": 90.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F01.png",
@@ -206,22 +207,12 @@
 				}
 			],
 			"timing": {
-				"status": "generated",
-				"seconds": 0.8,
-				"taps": [
-					[
-						0.5,
-						0.25
-					]
-				],
-				"crits": [
-					[
-						0.65,
-						0.1
-					]
-				],
+				"status": "manual",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
 				"holds": [],
-				"notes": "Fire: quick projectile, short bar, late snap. The dart flies when you press."
+				"notes": "No bar since 2026-11-28 (fire physics): the draft bar was removed."
 			},
 			"hitbox": {
 				"shape": "Projectile",
@@ -231,6 +222,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F03.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 2",
@@ -249,8 +241,8 @@
 			"role": "Damage",
 			"item_type": "Scroll",
 			"taught_by": "Cinder Kick Scroll",
-			"effect": "Flaming kick on an adjacent enemy; applies a short burn.",
-			"targeting": "Targeted",
+			"effect": "Flaming kick in front of you (a wide short cone) with a longer step forward; applies a short burn.",
+			"targeting": "Skillshot",
 			"targeting_details": "Adjacent enemy. Locks on; the burn always applies.",
 			"mastery_required_text": "Fire Mastery 0",
 			"prerequisites_text": "—",
@@ -263,7 +255,7 @@
 			"branch_key": 1,
 			"unlock_step": 0,
 			"item_id": "cinder_kick_scroll",
-			"cooldown": 4.0,
+			"cooldown": 1.2,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.2,
 			"mastery_cap": 50.0,
@@ -276,26 +268,17 @@
 				}
 			],
 			"timing": {
-				"status": "generated",
-				"seconds": 1.2,
-				"taps": [
-					[
-						0.85,
-						0.3
-					]
-				],
-				"crits": [
-					[
-						1.05,
-						0.1
-					]
-				],
+				"status": "manual",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
 				"holds": [],
-				"notes": "Fire: a late snap like Fire Punch, a little longer (bigger hit plus a burn)."
+				"notes": "No bar since 2026-11-28 (fire physics): the draft bar was removed."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 1.0,
+				"shape": "Cone",
+				"range": 1.5,
+				"angle": 110.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F02.png",
@@ -317,7 +300,7 @@
 			"role": "Self buff",
 			"item_type": "Scroll",
 			"taught_by": "Sun Warrior's Breath Scroll",
-			"effect": "Your next 3 fire abilities deal bonus damage, and you regain 10% of your Mana over 10s.",
+			"effect": "Blaze stance: breathe in fire; your next attack deals +50% damage. No cooldown, no mana.",
 			"targeting": "Self",
 			"targeting_details": "No target.",
 			"mastery_required_text": "Fire Mastery 25",
@@ -331,7 +314,7 @@
 			"branch_key": 3,
 			"unlock_step": 1,
 			"item_id": "sun_warriors_breath_scroll",
-			"cooldown": 20.0,
+			"cooldown": 0.0,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.4,
 			"mastery_cap": 50.0,
@@ -344,12 +327,12 @@
 				}
 			],
 			"timing": {
-				"status": "generated",
+				"status": "none",
 				"seconds": 0.0,
 				"taps": [],
 				"crits": [],
 				"holds": [],
-				"notes": "No bar: an instant self-buff off the GCD."
+				"notes": ""
 			},
 			"hitbox": {
 				"shape": "None",
@@ -431,8 +414,8 @@
 			"role": "Damage",
 			"item_type": "Scroll",
 			"taught_by": "Blazing Fist Scroll",
-			"effect": "Three-hit combo; the last hit knocks the target back 1 tile.",
-			"targeting": "Targeted",
+			"effect": "Blaze stance (Square, placeholder): three-hit combo in front of you; the last hit knocks enemies back 1 tile.",
+			"targeting": "Skillshot",
 			"targeting_details": "Adjacent enemy. The final hit pushes it directly away from you (snapped to 8 directions).",
 			"mastery_required_text": "Fire Mastery 100",
 			"prerequisites_text": "Fire Kick",
@@ -445,7 +428,7 @@
 			"branch_key": 1,
 			"unlock_step": 0,
 			"item_id": "blazing_fist_scroll",
-			"cooldown": 10.0,
+			"cooldown": 1.5,
 			"mastery_on_learn": 10.0,
 			"mastery_per_use": 0.6,
 			"mastery_cap": 70.0,
@@ -458,26 +441,17 @@
 				}
 			],
 			"timing": {
-				"status": "generated",
-				"seconds": 1.5,
-				"taps": [
-					[
-						1.0,
-						0.4
-					]
-				],
-				"crits": [
-					[
-						1.25,
-						0.1
-					]
-				],
+				"status": "manual",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
 				"holds": [],
-				"notes": "Fire: late snap. Planned: three taps, one per hit, once bars take several inputs."
+				"notes": "No bar since 2026-11-28 (fire physics): the draft bar was removed."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 1.0,
+				"shape": "Cone",
+				"range": 1.4,
+				"angle": 90.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F09.png",
@@ -501,7 +475,7 @@
 			"role": "Damage",
 			"item_type": "Scroll",
 			"taught_by": "Firestream Scroll",
-			"effect": "Channel a 6-tile line of fire for 2s.",
+			"effect": "Blaze stance: a stream of fire in front of you as long as the button is held (up to 4 s); its reach grows with Fire Mastery.",
 			"targeting": "Skillshot",
 			"targeting_details": "Aim at any angle. The beam covers the 4 tiles along that line; you can slowly rotate it while channeling.",
 			"mastery_required_text": "Fire Mastery 130",
@@ -613,6 +587,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F08.png",
+			"manual_aim": true,
 			"extra": {
 				"Stance": "2",
 				"Key (stance → branch)": "2 → 3",
@@ -692,9 +667,9 @@
 			"role": "Mobility",
 			"item_type": "Scroll",
 			"taught_by": "Scroll of Burning Feet",
-			"effect": "Dash up to 3 tiles on flaming feet, burning the tiles behind you. Charges: 1, +1 per 300 Fire Mastery.",
+			"effect": "Dash where you walk, leaving burning ground: 1.3 tiles on a tap, up to 4 the longer you hold.",
 			"targeting": "Ground",
-			"targeting_details": "Pick a tile up to 3 away in one of 8 directions. You dash in a straight line and stop early at walls, units or ledges you can't climb.",
+			"targeting_details": "Dash where you walk: 1.3 tiles on a tap, up to 4 held",
 			"mastery_required_text": "Fire Mastery 225",
 			"prerequisites_text": "Blazing Combo",
 			"scales_with_text": "Fire Mastery, Magic Atk",
@@ -728,11 +703,12 @@
 			},
 			"hitbox": {
 				"shape": "Dash",
-				"range": 3.0,
+				"range": 4.0,
 				"width": 0.6,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F05.png",
+			"wheel_slot": "A",
 			"extra": {
 				"Stance": "3",
 				"Key (stance → branch)": "3 → 1",
@@ -753,7 +729,7 @@
 			"role": "Damage / CC",
 			"item_type": "Scroll",
 			"taught_by": "Lash of Embers Scroll",
-			"effect": "Lash a 5-tile line; the first enemy hit is pulled 1 tile toward you.",
+			"effect": "Lash a 5-tile line; it cracks 0.75s after the cast. The first enemy hit is pulled 1 tile toward you.",
 			"targeting": "Skillshot",
 			"targeting_details": "Aim one of 8 directions. Instant 5-tile line; hits every enemy in it.",
 			"mastery_required_text": "Fire Mastery 260",
@@ -780,22 +756,12 @@
 				}
 			],
 			"timing": {
-				"status": "generated",
-				"seconds": 1.5,
-				"taps": [
-					[
-						1.05,
-						0.35
-					]
-				],
-				"crits": [
-					[
-						1.25,
-						0.1
-					]
-				],
+				"status": "manual",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
 				"holds": [],
-				"notes": "Fire: a longer wind-up for a piercing line, late snap."
+				"notes": "No bar since 2026-11-28 (fire physics): the draft bar was removed. The lash cracks 0.75 s after the cast, near or far."
 			},
 			"hitbox": {
 				"shape": "Line",
@@ -804,6 +770,7 @@
 				"pierce": true
 			},
 			"icon": "assets/icons/abilities/F06.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "3",
 				"Key (stance → branch)": "3 → 2",
@@ -1007,7 +974,7 @@
 			"role": "Burst / AoE damage",
 			"item_type": "Scroll",
 			"taught_by": "Scroll of the Fireball",
-			"effect": "Hurl a fireball up to 7 tiles; it explodes on the first enemy in its path, hitting every tile within 1 of the impact.",
+			"effect": "Hurl a fireball at the point you aim at, up to 7 tiles; it bursts there or on the first enemy in its path, hitting everything within 1.5 tiles.",
 			"targeting": "Skillshot",
 			"targeting_details": "Aim at any angle. The fireball flies up to 7 tiles and bursts on the first unit it hits, or at max range; 3x3 blast around the impact.",
 			"mastery_required_text": "Fire Mastery 415",
@@ -1034,22 +1001,12 @@
 				}
 			],
 			"timing": {
-				"status": "generated",
-				"seconds": 2.0,
-				"taps": [
-					[
-						1.45,
-						0.4
-					]
-				],
-				"crits": [
-					[
-						1.7,
-						0.1
-					]
-				],
+				"status": "manual",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
 				"holds": [],
-				"notes": "Fire: big spell, long bar, one late beat. The 0.4 s area warning still follows the press."
+				"notes": "No bar since 2026-11-28 (fire physics): the draft bar was removed."
 			},
 			"hitbox": {
 				"shape": "Projectile",
@@ -1060,6 +1017,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F07.png",
+			"manual_aim": true,
 			"extra": {
 				"Stance": "4",
 				"Key (stance → branch)": "4 → 2",
@@ -1139,7 +1097,7 @@
 			"role": "Burst damage",
 			"item_type": "Scroll",
 			"taught_by": "Storm-Fire Scroll",
-			"effect": "1s charge, then a range-8 strike with doubled crit chance.",
+			"effect": "Blaze ultimate: lightning strikes the nearest enemy and ricochets to up to 5 more.",
 			"targeting": "Targeted",
 			"targeting_details": "Pick an enemy within 10. Lightning can't miss, but the 1s charge can be interrupted, and it fails if the target breaks line of sight.",
 			"mastery_required_text": "Fire Mastery 495",
@@ -1153,7 +1111,7 @@
 			"branch_key": 4,
 			"unlock_step": 3,
 			"item_id": "storm_fire_scroll",
-			"cooldown": 20.0,
+			"cooldown": 45.0,
 			"mastery_on_learn": 25.0,
 			"mastery_per_use": 1.0,
 			"mastery_cap": 150.0,
@@ -1169,16 +1127,26 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
 				"shape": "Targeted",
-				"range": 10.0,
+				"range": 7.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F17.png",
@@ -1267,9 +1235,9 @@
 			"role": "AoE damage",
 			"item_type": "Scroll",
 			"taught_by": "Inferno Codex",
-			"effect": "Firestorm over a 5x5 area for 4s.",
+			"effect": "Firestorm over a circle of 2.5 tiles (half-tile blocks) for 4s.",
 			"targeting": "Ground",
-			"targeting_details": "Pick a tile within 8. The 5x5 area is outlined for 0.75s before it ignites.",
+			"targeting_details": "Pick a point within 8. The circle is outlined for 0.75s before it ignites; every tile with a block of it burns.",
 			"mastery_required_text": "Fire Mastery 600",
 			"prerequisites_text": "Fireball",
 			"scales_with_text": "Fire Mastery, Magic Atk",
@@ -1328,9 +1296,9 @@
 			"role": "AoE damage / Debuff",
 			"item_type": "Scroll",
 			"taught_by": "Dragon's Breath Scroll",
-			"effect": "Exhale a 4-tile cone of fire; enemies hit lose Magic Defense for 8s.",
+			"effect": "Exhale a 5-tile cone of fire; enemies hit lose Magic Defense for 8s.",
 			"targeting": "Skillshot",
-			"targeting_details": "Aim one of 8 directions. 4-tile cone in front of you.",
+			"targeting_details": "Aim one of 8 directions. 5-tile cone in front of you.",
 			"mastery_required_text": "Fire Mastery 650",
 			"prerequisites_text": "Solar Zenith",
 			"scales_with_text": "Fire Mastery, Magic Atk",
@@ -1364,7 +1332,7 @@
 			},
 			"hitbox": {
 				"shape": "Cone",
-				"range": 4.0,
+				"range": 5.0,
 				"angle": 60.0,
 				"pierce": false
 			},
@@ -1389,8 +1357,8 @@
 			"role": "Burst damage",
 			"item_type": "Scroll",
 			"taught_by": "Scroll of the Third Eye",
-			"effect": "Telegraphed for 1s, range 12; huge explosion within 1 tile.",
-			"targeting": "Ground",
+			"effect": "Fire ultimate: a fire explosion around you, 1.75 tiles.",
+			"targeting": "Self",
 			"targeting_details": "Pick a tile within 12. The marker is visible to enemies for 1s, then explodes.",
 			"mastery_required_text": "Fire Mastery 700",
 			"prerequisites_text": "Lightning Bolt",
@@ -1403,7 +1371,7 @@
 			"branch_key": 4,
 			"unlock_step": 3,
 			"item_id": "scroll_of_the_third_eye",
-			"cooldown": 24.0,
+			"cooldown": 45.0,
 			"mastery_on_learn": 50.0,
 			"mastery_per_use": 2.0,
 			"mastery_cap": 200.0,
@@ -1416,17 +1384,26 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
-				"shape": "Circle",
-				"range": 12.0,
-				"radius": 1.5,
+				"shape": "Self Circle",
+				"radius": 1.75,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/F18.png",
@@ -1560,6 +1537,8 @@
 			},
 			"icon": "assets/icons/abilities/E01.png",
 			"cast_move_speed_pct": 0.0,
+			"wheel_slot": "Y",
+			"manual_aim": true,
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 2",
@@ -1636,7 +1615,7 @@
 			"role": "Self buff",
 			"item_type": "Scroll",
 			"taught_by": "Granite Skin Scroll",
-			"effect": "Gain +20 Physical Defense for 10s.",
+			"effect": "Stacks up to 3 times: each use adds a third of +20 Physical Defense, for 10s.",
 			"targeting": "Self",
 			"targeting_details": "No target.",
 			"mastery_required_text": "Earth Mastery 0",
@@ -1650,7 +1629,7 @@
 			"branch_key": 1,
 			"unlock_step": 0,
 			"item_id": "granite_skin_scroll",
-			"cooldown": 20.0,
+			"cooldown": 0.3,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.4,
 			"mastery_cap": 50.0,
@@ -1675,6 +1654,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E02.png",
+			"wheel_slot": "A",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 1",
@@ -1693,7 +1673,7 @@
 			"role": "Terrain",
 			"item_type": "Scroll",
 			"taught_by": "Pillar Scroll",
-			"effect": "Raise a tile 1 height level for 15s (2 levels at 500 Earth Mastery).",
+			"effect": "Raise a pillar on the tile in front of you for 15s: 1 level, up to 3 the longer you hold. A Stone Fist slides it 5 tiles.",
 			"targeting": "Ground",
 			"targeting_details": "Pick a tile within 5. Any unit on it is lifted with the tile.",
 			"mastery_required_text": "Earth Mastery 25",
@@ -1726,11 +1706,12 @@
 			},
 			"hitbox": {
 				"shape": "Tiles",
-				"range": 5.0,
+				"range": 1.0,
 				"radius": 0.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E03.png",
+			"manual_aim": true,
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 3",
@@ -1927,7 +1908,7 @@
 			"role": "Terrain / CC",
 			"item_type": "Scroll",
 			"taught_by": "Sinkhole Scroll",
-			"effect": "Lower a tile 1 level; an enemy on it is rooted for 2s.",
+			"effect": "Quake stance: the ground opens in front of you; enemies there are stuck for 2 s.",
 			"targeting": "Ground",
 			"targeting_details": "Pick a tile within 6. 0.3s rumble, then whoever stands on it is rooted.",
 			"mastery_required_text": "Earth Mastery 160",
@@ -1941,7 +1922,7 @@
 			"branch_key": 3,
 			"unlock_step": 2,
 			"item_id": "sinkhole_scroll",
-			"cooldown": 10.0,
+			"cooldown": 8.0,
 			"mastery_on_learn": 10.0,
 			"mastery_per_use": 0.6,
 			"mastery_cap": 70.0,
@@ -1959,9 +1940,9 @@
 				"notes": ""
 			},
 			"hitbox": {
-				"shape": "Tiles",
-				"range": 6.0,
-				"radius": 0.0,
+				"shape": "Circle",
+				"range": 2.5,
+				"radius": 1.2,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E06.png",
@@ -2438,6 +2419,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E05.png",
+			"manual_aim": true,
 			"extra": {
 				"Stance": "4",
 				"Key (stance → branch)": "4 → 3",
@@ -2585,8 +2567,8 @@
 			"role": "AoE / CC",
 			"item_type": "Scroll",
 			"taught_by": "Quake Scroll",
-			"effect": "3x3 damage and slow; shuffles tile heights by ±1.",
-			"targeting": "Ground",
+			"effect": "Quake stance: held, a seismic wave in front of you grows wider and longer; enemies caught are damaged and slowed for 3 s.",
+			"targeting": "Skillshot",
 			"targeting_details": "Pick a tile within 7. Cracks show the 3x3 area for 0.5s first.",
 			"mastery_required_text": "Earth Mastery 600",
 			"prerequisites_text": "Boulder Crush",
@@ -2599,7 +2581,7 @@
 			"branch_key": 2,
 			"unlock_step": 1,
 			"item_id": "quake_scroll",
-			"cooldown": 20.0,
+			"cooldown": 8.0,
 			"mastery_on_learn": 50.0,
 			"mastery_per_use": 2.0,
 			"mastery_cap": 200.0,
@@ -2620,9 +2602,9 @@
 				"notes": ""
 			},
 			"hitbox": {
-				"shape": "Tiles",
-				"range": 7.0,
-				"radius": 0.0,
+				"shape": "Cone",
+				"range": 5.0,
+				"angle": 70.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E11.png",
@@ -2640,13 +2622,13 @@
 		},
 		{
 			"id": "E20",
-			"name": "Tectonic Shift",
+			"name": "Seismic Blast",
 			"tree": "Earth",
 			"branch": "Terraform",
 			"role": "Terrain / AoE",
 			"item_type": "Scroll",
 			"taught_by": "Tectonic Codex",
-			"effect": "Reshape a 7x7 area, raising and lowering tiles and knocking enemies off their footing.",
+			"effect": "Quake ultimate: the 9 tiles in front of you heave up and down, damaging and stunning enemies on them for 2 s.",
 			"targeting": "Ground",
 			"targeting_details": "Centered on a tile within 5. 1s rumble telegraph.",
 			"mastery_required_text": "Earth Mastery 650",
@@ -2660,7 +2642,7 @@
 			"branch_key": 3,
 			"unlock_step": 2,
 			"item_id": "tectonic_codex",
-			"cooldown": 90.0,
+			"cooldown": 45.0,
 			"mastery_on_learn": 50.0,
 			"mastery_per_use": 10.0,
 			"mastery_cap": 200.0,
@@ -2673,17 +2655,27 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
 				"shape": "Tiles",
-				"range": 5.0,
-				"radius": 0.0,
+				"range": 2.0,
+				"radius": 1.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E20.png",
@@ -2927,6 +2919,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/W02.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 2",
@@ -3045,6 +3038,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/W04.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 4",
@@ -3173,6 +3167,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/W07.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "2",
 				"Key (stance → branch)": "2 → 2",
@@ -3253,8 +3248,8 @@
 			"role": "CC",
 			"item_type": "Scroll",
 			"taught_by": "Frozen Tomb Scroll",
-			"effect": "Freeze an enemy for 2s; frozen enemies take 25% more damage.",
-			"targeting": "Targeted",
+			"effect": "Ice ultimate: freeze every enemy within 3 tiles for 3 s; frozen enemies take 25% more damage.",
+			"targeting": "Self",
 			"targeting_details": "Enemy within 6. 0.5s cast; fails if the target breaks line of sight.",
 			"mastery_required_text": "Water Mastery 190",
 			"prerequisites_text": "Frost Shard",
@@ -3267,7 +3262,7 @@
 			"branch_key": 4,
 			"unlock_step": 3,
 			"item_id": "frozen_tomb_scroll",
-			"cooldown": 20.0,
+			"cooldown": 45.0,
 			"mastery_on_learn": 10.0,
 			"mastery_per_use": 0.6,
 			"mastery_cap": 70.0,
@@ -3280,16 +3275,26 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 6.0,
+				"shape": "Self Circle",
+				"radius": 3.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/W13.png",
@@ -3416,6 +3421,7 @@
 				"pierce": true
 			},
 			"icon": "assets/icons/abilities/W06.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "3",
 				"Key (stance → branch)": "3 → 2",
@@ -4042,6 +4048,7 @@
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/W09.png",
+			"manual_aim": true,
 			"extra": {
 				"Stance": "5",
 				"Key (stance → branch)": "5 → 4",
@@ -4122,21 +4129,19 @@
 			"role": "Passive upgrade",
 			"item_type": "Scroll",
 			"taught_by": "Codex of Returning Tides",
-			"effect": "Healing Rain upgrade: fallen allies inside the zone are resurrected at 10% HP, once per ally every 120s.",
+			"effect": "Water ultimate: revive every fallen ally within 4 tiles at 30% health.",
 			"targeting": "Self",
 			"targeting_details": "Applies to Healing Rain automatically.",
-			"mastery_required_text": "Water Mastery 800",
-			"prerequisites_text": "Healing Rain; Revive",
+			"mastery_required_text": "Water Mastery 550",
+			"prerequisites_text": "",
 			"scales_with_text": "Water Mastery",
 			"mastery_contribution": "+50 Water Mastery when learned (passive: no per-use gain)",
 			"notes": "",
 			"tier": 5,
-			"mastery_required": 800,
-			"passive": true,
-			"upgrade": true,
-			"unlock_step": 5,
+			"mastery_required": 550,
+			"kit": true,
 			"item_id": "codex_of_returning_tides",
-			"cooldown": 0.0,
+			"cooldown": 90.0,
 			"mastery_on_learn": 50.0,
 			"mastery_per_use": 0.0,
 			"mastery_cap": 0.0,
@@ -4146,32 +4151,36 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
 				"shape": "Self Circle",
-				"radius": 3.5,
+				"radius": 4.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/W23.png",
 			"extra": {
-				"Stance": "5",
-				"Key (stance → branch)": "Passive upgrade",
-				"Unlock Step": "5"
+				"Key (stance → branch)": "Kit"
 			},
 			"prerequisites": {
-				"abilities": [
-					"W17",
-					"W14"
-				],
+				"abilities": [],
 				"mastery": []
-			},
-			"upgrades": "W17"
+			}
 		},
 		{
 			"id": "W21",
@@ -4298,8 +4307,8 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Open Palm Scroll",
-			"effect": "Light damage and knock an adjacent enemy back 1 tile.",
-			"targeting": "Targeted",
+			"effect": "Light damage and knock enemies in front of you back 1 tile. Spends wind charges for more.",
+			"targeting": "Skillshot",
 			"targeting_details": "Adjacent enemy. Pushes it directly away from you (snapped to 8 directions).",
 			"mastery_required_text": "Air Mastery 0",
 			"prerequisites_text": "—",
@@ -4343,8 +4352,9 @@
 				"notes": "Air: quick, early beat."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 1.0,
+				"shape": "Cone",
+				"range": 1.4,
+				"angle": 90.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/A01.png",
@@ -4425,8 +4435,8 @@
 			"role": "Interrupt / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Breeze Scroll",
-			"effect": "Range 5; light damage and interrupts an enemy's cast.",
-			"targeting": "Targeted",
+			"effect": "A gust flying up to 5 tiles: light damage and interrupts the first enemy's cast.",
+			"targeting": "Skillshot",
 			"targeting_details": "Enemy within 5. Instant and can't miss, so interrupts are reliable.",
 			"mastery_required_text": "Air Mastery 0",
 			"prerequisites_text": "—",
@@ -4465,11 +4475,14 @@
 				"notes": "No bar: an interrupt must be instant to catch a wind-up."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 5.0,
+				"shape": "Projectile",
+				"range": 5.5,
+				"speed": 18.0,
+				"size": 0.3,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/A02.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 2",
@@ -4488,9 +4501,9 @@
 			"role": "Mobility",
 			"item_type": "Scroll",
 			"taught_by": "Featherstep Scroll",
-			"effect": "Your next 5 steps have no cooldown, and for 10s you cross gaps and drop from any height freely.",
-			"targeting": "Self",
-			"targeting_details": "No target.",
+			"effect": "Short dash (1.7 tiles) where you walk that glides over gaps. 3 charges, each back 2 s after use. Each dash fills a wind charge (up to 3), spent by Air Palm and Air Blast.",
+			"targeting": "Ground",
+			"targeting_details": "Dash up to 1.7 tiles where you walk",
 			"mastery_required_text": "Air Mastery 25",
 			"prerequisites_text": "—",
 			"scales_with_text": "Air Mastery",
@@ -4502,7 +4515,7 @@
 			"branch_key": 3,
 			"unlock_step": 1,
 			"item_id": "featherstep_scroll",
-			"cooldown": 10.0,
+			"cooldown": 2.0,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.4,
 			"mastery_cap": 50.0,
@@ -4520,10 +4533,13 @@
 				"notes": "No bar: movement buff off the GCD."
 			},
 			"hitbox": {
-				"shape": "None",
+				"shape": "Dash",
+				"range": 1.7,
+				"width": 0.6,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/A03.png",
+			"wheel_slot": "A",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 3",
@@ -4674,7 +4690,7 @@
 			"role": "Mobility / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Rolling Wind Scroll",
-			"effect": "Step cooldown halved for 12s; moving into an enemy deals light damage and shoves it aside.",
+			"effect": "Gale stance: toggle the air scooter: +80% speed, glide over water and holes, a wind charge every 2 s; any hit knocks you off.",
 			"targeting": "Self",
 			"targeting_details": "No target; damage applies to any enemy you step into.",
 			"mastery_required_text": "Air Mastery 160",
@@ -4688,7 +4704,7 @@
 			"branch_key": 3,
 			"unlock_step": 2,
 			"item_id": "rolling_wind_scroll",
-			"cooldown": 18.0,
+			"cooldown": 1.0,
 			"mastery_on_learn": 10.0,
 			"mastery_per_use": 0.6,
 			"mastery_cap": 70.0,
@@ -4804,8 +4820,8 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Gale Scroll",
-			"effect": "Knock an enemy back 3 tiles; bonus damage if it hits a wall or ledge.",
-			"targeting": "Targeted",
+			"effect": "A gust of wind flying up to 5 tiles that knocks the first enemy back 3 tiles; bonus damage if it hits a wall or ledge. Spends wind charges for more.",
+			"targeting": "Skillshot",
 			"targeting_details": "Enemy within 5. Knockback follows the line from you to it, snapped to 8 directions.",
 			"mastery_required_text": "Air Mastery 225",
 			"prerequisites_text": "Wind Snare",
@@ -4849,11 +4865,14 @@
 				"notes": "Air: early beat in a slightly longer bar."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 5.0,
+				"shape": "Projectile",
+				"range": 5.5,
+				"speed": 16.0,
+				"size": 0.175,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/A05.png",
+			"wheel_slot": "Y",
 			"extra": {
 				"Stance": "3",
 				"Key (stance → branch)": "3 → 1",
@@ -5120,8 +5139,8 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Vacuum Scroll",
-			"effect": "Channel: stun an enemy for up to 3s, dealing damage each second.",
-			"targeting": "Targeted",
+			"effect": "Gale ultimate: for 10 s, holding Square drains the health of one enemy into you (Suffocating Grip).",
+			"targeting": "Self",
 			"targeting_details": "Enemy within 5. Channel breaks if line of sight breaks.",
 			"mastery_required_text": "Air Mastery 415",
 			"prerequisites_text": "Air Sphere",
@@ -5134,7 +5153,7 @@
 			"branch_key": 2,
 			"unlock_step": 1,
 			"item_id": "vacuum_scroll",
-			"cooldown": 30.0,
+			"cooldown": 60.0,
 			"mastery_on_learn": 25.0,
 			"mastery_per_use": 2.0,
 			"mastery_cap": 150.0,
@@ -5152,16 +5171,25 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 5.0,
+				"shape": "None",
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/A12.png",
@@ -5241,8 +5269,8 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Twister Scroll",
-			"effect": "A tornado travels 5 tiles, dragging and damaging enemies.",
-			"targeting": "Skillshot",
+			"effect": "Air ultimate: a tornado around you for 5 s pulls enemies within 4 tiles toward you and hurts them.",
+			"targeting": "Self",
 			"targeting_details": "Aim one of 8 directions. The tornado travels slowly; enemies can step out of its path.",
 			"mastery_required_text": "Air Mastery 495",
 			"prerequisites_text": "Vortex",
@@ -5255,7 +5283,7 @@
 			"branch_key": 4,
 			"unlock_step": 3,
 			"item_id": "twister_scroll",
-			"cooldown": 25.0,
+			"cooldown": 45.0,
 			"mastery_on_learn": 25.0,
 			"mastery_per_use": 1.0,
 			"mastery_cap": 150.0,
@@ -5268,19 +5296,26 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
-				"shape": "Projectile",
-				"range": 7.0,
-				"speed": 2.5,
-				"size": 0.6,
-				"pierce": true
+				"shape": "None",
+				"pierce": false
 			},
 			"icon": "assets/icons/abilities/A10.png",
 			"extra": {
@@ -5303,7 +5338,7 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Cyclone Scroll",
-			"effect": "Damage and knock all adjacent enemies back 2 tiles.",
+			"effect": "Gale stance: spin, damaging and knocking back every adjacent enemy 2 tiles.",
 			"targeting": "Self",
 			"targeting_details": "All 8 tiles around you.",
 			"mastery_required_text": "Air Mastery 550",
@@ -5317,7 +5352,7 @@
 			"branch_key": 1,
 			"unlock_step": 0,
 			"item_id": "cyclone_scroll",
-			"cooldown": 16.0,
+			"cooldown": 5.0,
 			"mastery_on_learn": 50.0,
 			"mastery_per_use": 2.0,
 			"mastery_cap": 200.0,
@@ -6761,8 +6796,8 @@
 			"role": "Damage",
 			"item_type": "Bow",
 			"taught_by": "Hunter's Shortbow",
-			"effect": "Fast shot, range 7.",
-			"targeting": "Targeted",
+			"effect": "A quick arrow flying up to 7 tiles.",
+			"targeting": "Skillshot",
 			"targeting_details": "Enemy within 7. Fast arrow that can't miss; blocked by walls.",
 			"mastery_required_text": "Bow Mastery 0",
 			"prerequisites_text": "—",
@@ -6799,8 +6834,10 @@
 				"notes": "Designer's bar: hold 1.5 s at the end, ending 0.25 s before the bar. The arrow flies where the cursor points when you let go."
 			},
 			"hitbox": {
-				"shape": "Targeted",
-				"range": 7.0,
+				"shape": "Projectile",
+				"range": 7.5,
+				"speed": 18.0,
+				"size": 0.2,
 				"pierce": false
 			},
 			"extra": {
@@ -6873,6 +6910,7 @@
 				"size": 0.3,
 				"pierce": false
 			},
+			"manual_aim": true,
 			"extra": {
 				"Unlock Step": "0"
 			},
@@ -9001,6 +9039,424 @@
 				],
 				"mastery": []
 			}
+		},
+		{
+			"id": "E25",
+			"name": "Stone Fist",
+			"tree": "Earth",
+			"branch": "Seismic",
+			"role": "Damage",
+			"item_type": "Scroll",
+			"taught_by": "Stone Fist Scroll",
+			"effect": "Short-range punch in front of you. Punching your own pillar slides it 5 tiles, hitting what it meets.",
+			"targeting": "Skillshot",
+			"targeting_details": "Cone in front, 1.4 tiles",
+			"mastery_required_text": "Earth Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "Phys Atk",
+			"mastery_contribution": "+5 Earth Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Threat x3: the Stone Guard's ranged opener.",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "stone_fist_scroll",
+			"cooldown": 0.6,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"stat": "phys_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Cone",
+				"range": 1.4,
+				"angle": 90.0,
+				"pierce": false
+			},
+			"cast_move_speed_pct": 0.0,
+			"wheel_slot": "Y",
+			"manual_aim": true,
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W25",
+			"name": "Ice Slide",
+			"tree": "Water",
+			"branch": "Healing",
+			"role": "Mobility",
+			"item_type": "Scroll",
+			"taught_by": "Ice Slide Scroll",
+			"effect": "Ice mode: slide on ice up to 4 tiles where you aim.",
+			"targeting": "Ground",
+			"targeting_details": "Dash up to 4 tiles",
+			"mastery_required_text": "Water Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "ice_slide_scroll",
+			"cooldown": 4.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Dash",
+				"range": 4.0,
+				"width": 0.6,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W26",
+			"name": "Frost Ring",
+			"tree": "Water",
+			"branch": "Healing",
+			"role": "Damage",
+			"item_type": "Scroll",
+			"taught_by": "Frost Ring Scroll",
+			"effect": "Ice mode: frost bursts around you, damaging and slowing enemies within 2 tiles for 2s.",
+			"targeting": "Self",
+			"targeting_details": "Circle of 2 tiles around you",
+			"mastery_required_text": "Water Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "0.8 Magic Atk",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "frost_ring_scroll",
+			"cooldown": 6.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"stat": "mag_atk",
+					"coef": 0.8
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Self Circle",
+				"radius": 2.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "E26",
+			"name": "Earth Leap",
+			"tree": "Earth",
+			"branch": "Seismic",
+			"role": "Damage",
+			"item_type": "Scroll",
+			"taught_by": "Earth Leap Scroll",
+			"effect": "Quake stance: leap where you aim (up to 4 tiles) and crash down, damaging enemies within 1.5 tiles of the landing.",
+			"targeting": "Ground",
+			"targeting_details": "Leap up to 4 tiles",
+			"mastery_required_text": "Earth Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "Phys Atk",
+			"mastery_contribution": "+5 Earth Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Threat x3: the Stone Guard's ranged opener.",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "earth_leap_scroll",
+			"cooldown": 5.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"stat": "phys_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Leap",
+				"range": 4.0,
+				"radius": 1.5,
+				"pierce": false
+			},
+			"cast_move_speed_pct": 0.0,
+			"wheel_slot": "Y",
+			"manual_aim": true,
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "A24",
+			"name": "Wind Fists",
+			"tree": "Air",
+			"branch": "Winds",
+			"role": "CC / Damage",
+			"item_type": "Scroll",
+			"taught_by": "Wind Fists Scroll",
+			"effect": "Gale stance: very quick punches of wind reaching 1.8 tiles.",
+			"targeting": "Skillshot",
+			"targeting_details": "Cone in front, 1.8 tiles",
+			"mastery_required_text": "Air Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "Phys Atk",
+			"mastery_contribution": "+5 Air Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "wind_fists_scroll",
+			"cooldown": 0.3,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"stat": "phys_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Cone",
+				"range": 1.8,
+				"angle": 70.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "A25",
+			"name": "Airflow",
+			"tree": "Air",
+			"branch": "Winds",
+			"role": "CC / Damage",
+			"item_type": "Scroll",
+			"taught_by": "Airflow Scroll",
+			"effect": "Gale stance: a constant airflow in front of you while held, pushing enemies back with small damage.",
+			"targeting": "Skillshot",
+			"targeting_details": "Line in front, 4 tiles",
+			"mastery_required_text": "Air Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "0.6 Phys Atk, 0.4 Magic Def",
+			"mastery_contribution": "+5 Air Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "airflow_scroll",
+			"cooldown": 1.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"stat": "phys_atk",
+					"coef": 0.6
+				},
+				{
+					"stat": "mag_def",
+					"coef": 0.4
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Line",
+				"range": 4.0,
+				"width": 1.2,
+				"pierce": true
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "A26",
+			"name": "Suffocating Grip",
+			"tree": "Air",
+			"branch": "Winds",
+			"role": "CC / Damage",
+			"item_type": "Scroll",
+			"taught_by": "Suffocating Grip Scroll",
+			"effect": "During Suffocate: hold Square to drain the health of one enemy within 4 tiles into you.",
+			"targeting": "Targeted",
+			"targeting_details": "Enemy within 4",
+			"mastery_required_text": "Air Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "Phys Atk",
+			"mastery_contribution": "+5 Air Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "suffocating_grip_scroll",
+			"cooldown": 0.5,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"stat": "phys_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Targeted",
+				"range": 4.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "E27",
+			"name": "Unbreakable Defense",
+			"tree": "Earth",
+			"branch": "Stone Guard",
+			"role": "Party protection",
+			"item_type": "Scroll",
+			"taught_by": "Unbreakable Defense Scroll",
+			"effect": "Earth ultimate: for 3 s you take no damage, and half of every hit is thrown back at its attacker.",
+			"targeting": "Self",
+			"targeting_details": "Walls form in a ring around you; allies inside at cast time are protected.",
+			"mastery_required_text": "Earth Mastery 550",
+			"prerequisites_text": "",
+			"scales_with_text": "",
+			"mastery_contribution": "+50 Earth Mastery when learned, +10.0 per use vs. enemies near your level, up to 200",
+			"notes": "",
+			"tier": 5,
+			"mastery_required": 550,
+			"kit": true,
+			"item_id": "unbreakable_defense_scroll",
+			"cooldown": 45.0,
+			"mastery_on_learn": 50.0,
+			"mastery_per_use": 10.0,
+			"mastery_cap": 200.0,
+			"scales_with": [],
+			"timing": {
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
+				"holds": [],
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
+			},
+			"hitbox": {
+				"shape": "None",
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
 		}
 	],
 	"items": [
@@ -10203,6 +10659,70 @@
 			"tree": "Hammer",
 			"tier": 5,
 			"ability": "H20"
+		},
+		{
+			"id": "stone_fist_scroll",
+			"name": "Stone Fist Scroll",
+			"type": "Scroll",
+			"tree": "Earth",
+			"tier": 1,
+			"ability": "E25"
+		},
+		{
+			"id": "ice_slide_scroll",
+			"name": "Ice Slide Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 1,
+			"ability": "W25"
+		},
+		{
+			"id": "frost_ring_scroll",
+			"name": "Frost Ring Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 1,
+			"ability": "W26"
+		},
+		{
+			"id": "earth_leap_scroll",
+			"name": "Earth Leap Scroll",
+			"type": "Scroll",
+			"tree": "Earth",
+			"tier": 1,
+			"ability": "E26"
+		},
+		{
+			"id": "wind_fists_scroll",
+			"name": "Wind Fists Scroll",
+			"type": "Scroll",
+			"tree": "Air",
+			"tier": 1,
+			"ability": "A24"
+		},
+		{
+			"id": "airflow_scroll",
+			"name": "Airflow Scroll",
+			"type": "Scroll",
+			"tree": "Air",
+			"tier": 1,
+			"ability": "A25"
+		},
+		{
+			"id": "suffocating_grip_scroll",
+			"name": "Suffocating Grip Scroll",
+			"type": "Scroll",
+			"tree": "Air",
+			"tier": 1,
+			"ability": "A26"
+		},
+		{
+			"id": "unbreakable_defense_scroll",
+			"name": "Unbreakable Defense Scroll",
+			"type": "Scroll",
+			"tree": "Earth",
+			"tier": 5,
+			"ability": "E27"
 		}
 	],
 	"rules": [

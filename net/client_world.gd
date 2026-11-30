@@ -113,8 +113,8 @@ var last_host_pos := Vector2.ZERO
 
 
 ## The player's input as sent (seq): held screen direction and mouse angle.
-func predict_move(seq: int, dir: Vector2i, face: float) -> void:
-	_wish = Mover.screen_to_grid(dir)
+func predict_move(seq: int, dir: Vector2i, face: float, stick: Variant = null) -> void:
+	_wish = Mover.stick_to_grid(stick) if stick is Vector2 else Mover.screen_to_grid(dir)
 	_face = face
 	_wish_seq = seq
 
@@ -134,11 +134,11 @@ func predict_tick(t: float) -> void:
 func _step_local(hero: Hero, wish: Vector2, face: float, t: float) -> void:
 	if not hero.alive or hero.move.gliding:
 		return
-	Mover.step(hero, wish, rules.tick_seconds, grid, rules, t)
+	Mover.step(hero, wish, rules.tick_seconds, grid, rules, t, hero.buffs.is_flying(t))
 	for a in _actors.values():
 		if a != hero and a.alive:
 			Mover.separate_pair(hero, a, false, true)
-	Mover.resolve_terrain(hero, grid, false, hero.buffs.is_gliding(t))
+	Mover.resolve_terrain(hero, grid, false, hero.buffs.is_gliding(t), t)
 	if hero.in_combat(t):
 		if not hero.holds_cast_facing(t):
 			hero.face_angle(face)
@@ -239,12 +239,15 @@ func _apply_actor(a: Actor, d: Dictionary) -> void:
 	var c: Dictionary = d.get("cast", {})
 	var cast_ability: AbilityDef = content.abilities.get(StringName(c.get("ability", ""))) if not c.is_empty() else null
 	a.casting = {} if cast_ability == null else {"ability": cast_ability, "kind": c.kind, "start": c.start,
-			"end": c.end, "target": -1, "aim": null, "next_tick": INF, "bonus": 1.0}
+			"end": c.end, "target": -1, "aim": c.get("aim"), "next_tick": INF, "bonus": 1.0}
 	a.buffs.clear()
 	for id in d.buffs:
 		var buff: BuffDef = content.buffs.get(StringName(id))
 		if buff != null:
 			a.buffs.set_expiry(buff, d.buffs[id])
+	var stacks: Dictionary = d.get("stacks", {})
+	for id in stacks:
+		a.buffs.set_stacks(StringName(id), int(stacks[id]))
 	if a is Hero:
 		_apply_hero_extras(a as Hero, d)
 	elif a is Enemy:
@@ -259,6 +262,7 @@ func _apply_actor(a: Actor, d: Dictionary) -> void:
 func _apply_hero_extras(h: Hero, d: Dictionary) -> void:
 	h.level = d.level
 	h.element = StringName(d.get("element", ""))
+	h.element_points = int(d.get("points", 0))
 	var st: Array = d.get("stance", ["", 0, Hero.NEVER])
 	h.stance_tree = str(st[0])
 	h.stance = int(st[1])

@@ -29,10 +29,9 @@ func test_solo_game_runs_with_hud() -> void:
 	await wait_physics_frames(30)
 	assert_ne(hero.tile(), start, "hero moved")
 
-	# Heroes start without a weapon. Every learned ability sits on the bar (as before
-	# the stance rework, 2026-11-28): Fire Punch (in the learning slot) on key 1.
-	assert_eq(game.client.action_bar.slots[0], &"F01")
-	assert_false(game.client.action_bar.slots.any(func(e): return ActionBarModel.is_stance_slot(e)), "no stances")
+	# Heroes start without a weapon: Fire Punch (the scroll in the learning slot)
+	# has no slot of its own, so it went to B.
+	assert_eq(game.client.action_bar.slots[3], &"F01")
 	assert_false(game.client.action_bar.slots.has(&"S01"), "no sword, no Slash")
 
 	# Put Mender's Scroll in the learning slot: Healing Touch joins the bar.
@@ -58,11 +57,12 @@ func test_solo_game_runs_with_hud() -> void:
 	await wait_physics_frames(6)
 	assert_gt(hero.cooldowns.gcd_remaining(session.now()), 0.0, "the second press casts")
 	assert_eq(hero.stance, 1, "still in the stance")
-	# Fire Punch belongs to Fire stance 1: its key switches stance, nothing more.
+	# Fire has no stances (2026-11-28): Fire Punch's key never enters one (with nobody next
+	# to the hero it isn't cast either; test_stances casts it at a wolf).
 	TreeRules.master(hero, ContentDB.abilities[&"F01"]) # its scroll left the learning slot
 	input.use_slot(0)
 	await wait_physics_frames(6)
-	assert_eq([hero.stance_tree, hero.stance], ["Fire", 1])
+	assert_ne(hero.stance_tree, "Fire", "no Fire stance")
 	session.send_intent({"type": "stance", "tree": "", "stance": 0})
 	await wait_physics_frames(4)
 
@@ -86,6 +86,7 @@ func test_solo_game_runs_with_hud() -> void:
 	await wait_physics_frames(6)
 	await wait_process_frames(2)
 	assert_eq(hero.equipped_in(EquipSlot.Id.MAIN_HAND).id, &"travelers_longsword")
+	assert_eq(game.client.action_bar.slots[0], &"S01", "the first weapon's art took X")
 	assert_eq(hero.bag.count_of(ContentDB.items[&"rusty_shortsword"]), 1, "the old sword went to the bag")
 	assert_true(game.client.action_bar.has_anywhere(&"S04"))
 	assert_true(game.client.action_bar.has_anywhere(&"S01"), "Slash's slot stays (dimmed)")
@@ -114,18 +115,18 @@ func test_solo_game_runs_with_hud() -> void:
 	var potion: ItemDef = ContentDB.items[&"minor_health_potion"]
 	assert_eq(hero.bag.count_of(potion), 1, "bought")
 	assert_eq(hero.gold, 80)
-	var slot: SlotButton = hud.find_children("*", "SlotButton", true, false)[6]
+	var slot: SlotButton = hud.find_children("*", "SlotButton", true, false)[3]
 	slot._drop_data(Vector2.ZERO, {"item_from": ItemSlotView.Kind.BAG, "index": hero.bag.index_of(potion)})
-	assert_eq(game.client.action_bar.slots[6], &"item:minor_health_potion")
+	assert_eq(game.client.action_bar.slots[3], &"item:minor_health_potion")
 	hero.hp = 10
-	input.use_slot(6)
+	input.use_slot(3)
 	await wait_physics_frames(6)
 	assert_gt(hero.hp, 50.0, "drank it")
 	assert_eq(hero.bag.count_of(potion), 0)
 	# Dragging it off the bar (dropped anywhere but a slot) clears the slot.
-	slot._dragged_entry = game.client.action_bar.slots[6]
+	slot._dragged_entry = game.client.action_bar.slots[3]
 	slot.drop_off_bar()
-	assert_eq(game.client.action_bar.slots[6], &"", "dragged off the bar")
+	assert_eq(game.client.action_bar.slots[3], &"", "dragged off the bar")
 
 	hero.move.place(Vector2i(22, 18))
 	await wait_process_frames(2)

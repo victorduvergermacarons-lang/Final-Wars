@@ -32,7 +32,6 @@ func before_each() -> void:
 	hero = session.local_hero()
 	hero.wear(ContentDB.items[&"rusty_shortsword"]) # heroes start without a weapon
 	client = ClientState.new()
-	InputActions.apply_action_bar_keys(client.action_bar)
 	view = WorldView.new()
 	add_child(view)
 	view.setup(session, client, ContentDB.zones[&"crossing"])
@@ -184,7 +183,13 @@ func test_telegraphs_and_zones_reach_the_view() -> void:
 	hero.cooldowns = Cooldowns.new()
 	sim.cast(hero, circle, null, _a(8, 6))
 	var marks := view._tile_marks()
-	assert_true(marks.has(_t(8, 8)), "burning ground")
+	# Burning ground the fire physics draws gets no orange tiles over its flames
+	# (2026-11-28); with "Low graphics fire" (the old sprites) it is marked as before.
+	assert_false(marks.has(_t(8, 8)), "burning ground: drawn by the fire, not marked")
+	FireEffects.low_graphics = true
+	marks = view._tile_marks()
+	FireEffects.low_graphics = false
+	assert_true(marks.has(_t(8, 8)), "burning ground marked with low graphics fire")
 	var outlined := session.telegraphs().filter(func(h): return h.get("outline", PackedVector2Array()).size() > 2)
 	assert_eq(outlined.size(), 1, "a telegraphed circle")
 	assert_true(_inside(outlined[0].outline, _a(8, 6)))
@@ -248,20 +253,21 @@ func test_slash_on_a_timing_bar_swings_where_the_cursor_is_at_the_last_press() -
 	assert_lt(wolf.hp, hp, "it swung where the cursor was at the press, and hit the wolf")
 
 
-func test_lunge_dashes_toward_the_cursor_with_a_target_elsewhere() -> void:
+func test_lunge_dashes_the_way_you_walk_not_at_the_cursor_or_the_target() -> void:
 	hero.bag.add(ContentDB.items[&"travelers_longsword"])
 	Mastery.add_permanent(hero, "Sword", 50) # Lunge unlocks a step in (stance rework)
 	hero.equip_from_bag(hero.bag.index_of(ContentDB.items[&"travelers_longsword"]))
 	assert_not_null(hero.find_ability(&"S04"), "Lunge from the longsword in hand")
 	client.target_id = wolf.id # to the east
-	_point_at(_a(5, 4)) # north (grid −y)
+	_point_at(_a(8, 8)) # the cursor south-east
 	var start := hero.move.pos
 	input.use_slot_ability_for_test(ContentDB.abilities[&"S04"], &"action_slot_1")
+	input._held = Vector2i(1, -1) # walking grid north (W+D)
 	input.fire_aimed()
 	await wait_physics_frames(15)
 	var moved := hero.move.pos - start
 	assert_gt(moved.length(), 0.5, "it dashed")
-	assert_almost_eq(rad_to_deg(moved.angle()), -90.0, 10.0, "toward the cursor (north), not the wolf (east)")
+	assert_almost_eq(rad_to_deg(moved.angle()), -90.0, 10.0, "the way you walk (north), not the cursor or the wolf (east)")
 
 
 func test_off_the_map_the_aim_still_points_toward_the_cursor() -> void:
@@ -273,3 +279,51 @@ func test_off_the_map_the_aim_still_points_toward_the_cursor() -> void:
 	var d := (p - hero.move.pos).normalized()
 	assert_lt(d.x, -0.5)
 	assert_lt(d.y, -0.5)
+
+
+# --- Controller (2026-11-22) ---------------------------------------------------
+
+func test_a_controller_auto_locks_on_the_enemy_ahead() -> void:
+	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
+	client.pad_aim = ClientState.PadAim.AUTO_LOCK
+	var dart: AbilityDef = ContentDB.abilities[&"F03"]
+	hero.move.place(_t(4, 8))
+	assert_eq(input.locked_enemy(hero, 0.0), wolf, "the wolf, four tiles ahead")
+	assert_almost_eq(input.pad_point(dart).distance_to(wolf.move.pos), 0.0, 0.01, "aims at it")
+	assert_null(input.locked_enemy(hero, PI), "facing away and out of close range: nothing")
+	client.pad_aim = ClientState.PadAim.TWIN_STICK
+	var p := input.pad_point(dart)
+	assert_almost_eq(p.distance_to(hero.move.pos), dart.hitbox.reach, 0.01, "twin-stick: straight ahead at full reach")
+	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
+
+
+func test_manual_aim_abilities_ignore_the_lock() -> void:
+	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
+	client.pad_aim = ClientState.PadAim.AUTO_LOCK
+	var fireball: AbilityDef = ContentDB.abilities[&"F07"]
+	assert_true(fireball.manual_aim, "Fireball is Manual Aim in the sheet")
+	input._pad_aim_angle = PI / 2.0 # the right stick last pointed grid-down
+	var p := input.pad_point(fireball)
+	assert_gt(p.y - hero.move.pos.y, 0.5, "goes where the stick pointed, not at the wolf")
+	assert_false(ContentDB.abilities[&"F03"].manual_aim)
+	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
+
+
+func test_a_targeted_ability_with_nothing_targeted_picks_the_foe_at_the_cursor() -> void:
+	client.target_id = -1
+	input.mouse_override = Iso.to_screen(wolf.move.pos, session.grid().height_at(wolf.tile()))
+	var gust := ContentDB.abilities.get(&"A02") as AbilityDef
+	assert_eq(input._target_for(hero, gust), wolf)
+
+
+func test_the_starting_kits_go_to_their_slots() -> void:
+	# Earth: Rock Throw (ranged) on Y, Stone Skin (defense) on A; Fire's Flame Dash
+	# on A; a weapon's art on X.
+	assert_eq(Hud.wheel_slot_of(&"E01"), 1)
+	assert_eq(Hud.wheel_slot_of(&"E02"), 2)
+	assert_eq(Hud.wheel_slot_of(&"F05"), 2)
+	assert_eq(Hud.wheel_slot_of(&"A03"), 2)
+	assert_eq(Hud.wheel_slot_of(&"F03"), 1)
+	assert_eq(Hud.wheel_slot_of(&"S01"), 0)
+	assert_eq(Hud.wheel_slot_of(&"B01"), 0, "Quick Shot is ranged but it's the weapon")
+	assert_eq(Hud.wheel_slot_of(&"F01"), -1, "Fire Punch: the rest")

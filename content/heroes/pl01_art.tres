@@ -22,6 +22,29 @@
 [ext_resource type="Texture2D" path="res://assets/heroes/pl01/air_palm.png" id="27_air_palm"]
 [ext_resource type="Texture2D" path="res://assets/heroes/pl01/air_gust.png" id="28_air_gust"]
 [ext_resource type="Texture2D" path="res://assets/heroes/pl01/stone_shatter.png" id="29_stone_shatter"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/combustion_focus.png" id="40_combustion_focus"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/lightning_bend.png" id="41_lightning_bend"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_channel.png" id="42_bend_channel"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_flight.png" id="43_bend_flight"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_breath.png" id="44_bend_breath"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_dash.png" id="45_bend_dash"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_spin.png" id="46_bend_spin"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_storm.png" id="47_bend_storm"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_control.png" id="48_bend_control"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_push.png" id="49_bend_push"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_leap.png" id="50_bend_leap"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_slam.png" id="51_bend_slam"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_press.png" id="52_bend_press"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_taunt.png" id="53_bend_taunt"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_revive.png" id="54_bend_revive"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/bend_blessing.png" id="55_bend_blessing"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/scooter_ride.png" id="56_scooter_ride"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/fire_stance_2.png" id="57_fire_stance_2"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/earth_stance_2.png" id="58_earth_stance_2"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/water_stance_1.png" id="59_water_stance_1"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/water_stance_2.png" id="60_water_stance_2"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/air_stance_1.png" id="61_air_stance_1"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/air_stance_2.png" id="62_air_stance_2"]
 
 [resource]
 script = ExtResource("1_art")
@@ -46,7 +69,30 @@ sheets = {
 "water_whip": ExtResource("26_water_whip"),
 "air_palm": ExtResource("27_air_palm"),
 "air_gust": ExtResource("28_air_gust"),
-"stone_shatter": ExtResource("29_stone_shatter")
+"stone_shatter": ExtResource("29_stone_shatter"),
+"combustion_focus": ExtResource("40_combustion_focus"),
+"lightning_bend": ExtResource("41_lightning_bend"),
+"bend_channel": ExtResource("42_bend_channel"),
+"bend_flight": ExtResource("43_bend_flight"),
+"bend_breath": ExtResource("44_bend_breath"),
+"bend_dash": ExtResource("45_bend_dash"),
+"bend_spin": ExtResource("46_bend_spin"),
+"bend_storm": ExtResource("47_bend_storm"),
+"bend_control": ExtResource("48_bend_control"),
+"bend_push": ExtResource("49_bend_push"),
+"bend_leap": ExtResource("50_bend_leap"),
+"bend_slam": ExtResource("51_bend_slam"),
+"bend_press": ExtResource("52_bend_press"),
+"bend_taunt": ExtResource("53_bend_taunt"),
+"bend_revive": ExtResource("54_bend_revive"),
+"bend_blessing": ExtResource("55_bend_blessing"),
+"scooter_ride": ExtResource("56_scooter_ride"),
+"fire_stance_2": ExtResource("57_fire_stance_2"),
+"earth_stance_2": ExtResource("58_earth_stance_2"),
+"water_stance_1": ExtResource("59_water_stance_1"),
+"water_stance_2": ExtResource("60_water_stance_2"),
+"air_stance_1": ExtResource("61_air_stance_1"),
+"air_stance_2": ExtResource("62_air_stance_2")
 }
 frame_size = Vector2i(48, 48)
 feet = Vector2(24, 38)
@@ -71,7 +117,30 @@ fps = {
 "water_whip": 20.0,
 "air_palm": 20.0,
 "air_gust": 18.0,
-"stone_shatter": 12.0
+"stone_shatter": 12.0,
+"combustion_focus": 14.0,
+"lightning_bend": 16.0,
+"bend_channel": 12.0,
+"bend_flight": 10.0,
+"bend_breath": 14.0,
+"bend_dash": 20.0,
+"bend_spin": 18.0,
+"bend_storm": 12.0,
+"bend_control": 14.0,
+"bend_push": 18.0,
+"bend_leap": 16.0,
+"bend_slam": 16.0,
+"bend_press": 16.0,
+"bend_taunt": 16.0,
+"bend_revive": 12.0,
+"bend_blessing": 14.0,
+"scooter_ride": 10.0,
+"fire_stance_2": 14.0,
+"earth_stance_2": 14.0,
+"water_stance_1": 14.0,
+"water_stance_2": 14.0,
+"air_stance_1": 14.0,
+"air_stance_2": 14.0
 }
 run_frames_per_tile = 8
 run_px_per_frame = {
@@ -91,7 +160,11 @@ mirror_rows = {
 "w": "e"
 }
 }
-looping = PackedStringArray("idle", "run", "earth_hold")
+looping = PackedStringArray("idle", "run", "earth_hold", "bend_flight", "scooter_ride")
+buff_anims = {
+"jet_propulsion": "bend_flight",
+"air_scooter": "scooter_ride"
+}
 ability_anims = {
 &"A01": {"anim": "air_palm", "strike": 4},
 &"A02": {"anim": "air_gust", "strike": 3},
@@ -104,7 +177,41 @@ ability_anims = {
 &"S01": ["sword_slash", "Sword"],
 &"S04": ["sword_lunge", "Sword"],
 &"W01": {"anim": "water_heal", "strike": 5},
-&"W02": {"anim": "water_whip", "strike": 7, "launch": {"default": 7}, "hand_behind": ["n", "ne", "nw"]}
+&"W02": {"anim": "water_whip", "strike": 7, "launch": {"default": 7}, "hand_behind": ["n", "ne", "nw"]},
+&"F18": {"anim": "combustion_focus", "strike": 5},
+&"F17": {"anim": "lightning_bend", "strike": 5},
+&"F12": {"anim": "bend_channel", "strike": 4},
+&"F11": {"anim": "bend_flight"},
+&"F04": {"anim": "bend_breath"},
+&"F05": {"anim": "bend_dash"},
+&"W23": {"anim": "bend_revive", "strike": 5},
+&"W13": {"anim": "bend_control", "strike": 5},
+&"W06": {"anim": "bend_push", "strike": 3},
+&"W25": {"anim": "bend_dash"},
+&"W26": {"anim": "bend_press", "strike": 4},
+&"E20": {"anim": "bend_slam", "strike": 5},
+&"E26": {"anim": "bend_leap"},
+&"E06": {"anim": "bend_press", "strike": 4},
+&"E11": {"anim": "bend_press", "strike": 4},
+&"E04": {"anim": "bend_taunt", "strike": 4},
+&"E27": {"anim": "earth_root"},
+&"A03": {"anim": "bend_dash"},
+&"A05": {"anim": "bend_push", "strike": 3},
+&"A09": {"anim": "scooter_ride"},
+&"A10": {"anim": "bend_storm", "strike": 5},
+&"A12": {"anim": "bend_control", "strike": 5},
+&"A13": {"anim": "cast", "spin": 2.0},
+&"A24": {"anim": "air_palm", "strike": 4},
+&"A25": {"anim": "bend_push", "strike": 3},
+&"A26": {"anim": "bend_control", "strike": 4},
+&"E25": {"anim": "earth_punch", "strike": 3},
+&"pose:Blaze": {"anim": "fire_stance_2"},
+&"pose:Water": {"anim": "water_stance_1"},
+&"pose:Ice": {"anim": "water_stance_2"},
+&"pose:Earth": {"anim": "earth_root"},
+&"pose:Quake": {"anim": "earth_stance_2"},
+&"pose:Air": {"anim": "air_stance_1"},
+&"pose:Gale": {"anim": "air_stance_2"}
 }
 looks = {
 "stone": {"dark_color": Color(0.16, 0.16, 0.17, 1), "mid_color": Color(0.46, 0.45, 0.44, 1), "light_color": Color(0.78, 0.77, 0.74, 1), "strength": 0.9, "keep_saturation_above": 1.0, "center": 0.42, "contrast": 1.6},
@@ -113,8 +220,7 @@ looks = {
 "stone_75": {"dark_color": Color(0.16, 0.16, 0.17, 1), "mid_color": Color(0.46, 0.45, 0.44, 1), "light_color": Color(0.78, 0.77, 0.74, 1), "strength": 0.9, "keep_saturation_above": 1.0, "center": 0.42, "contrast": 1.6, "coverage": 0.75, "frame_height": 48.0, "feet_y": 38.0, "body_height": 34.0}
 }
 stance_anims = {
-"Earth:1": ["earth_root", "earth_hold"],
-"Fire:1": "fire_punch"
+"Earth:1": ["earth_root", "earth_hold"]
 }
 anchors_path = "res://content/heroes/pl01_anchors.json"
 hand_points = {
@@ -132,11 +238,6 @@ stance_looks = {
 "Earth:2": "look:stone_50",
 "Earth:3": "look:stone_75",
 "Earth:4": "look:stone",
-"Fire:1": "stance_fire_ring",
-"Fire:2": "stance_fire_ribbon",
-"Fire:3": "stance_fire_heels",
-"Fire:4": "stance_fire_sun",
-"Fire:5": "fire_dragon",
 "Water:2": "stance_water_hoop",
 "Water:3": "stance_water_sphere",
 "Water:5": "stance_octopus"

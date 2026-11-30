@@ -45,11 +45,11 @@ static func paper_theme() -> Theme:
 		t.set_stylebox("hover", type, _box(LEATHER_LIGHT, LEATHER_DARK))
 		t.set_stylebox("pressed", type, _box(LEATHER_DARK, LEATHER_DARK))
 		t.set_stylebox("disabled", type, _box(Color(LEATHER, 0.45), Color(LEATHER_DARK, 0.45)))
-		t.set_stylebox("focus", type, StyleBoxEmpty.new())
+		t.set_stylebox("focus", type, focus_box()) # a controller's place in a menu (2026-11-29)
 		t.set_color("font_color", type, PAPER)
 		t.set_color("font_hover_color", type, Color.WHITE)
 		t.set_color("font_pressed_color", type, PAPER)
-		t.set_color("font_focus_color", type, PAPER)
+		t.set_color("font_focus_color", type, Color.WHITE)
 		t.set_color("font_disabled_color", type, Color(PAPER, 0.6))
 
 	var field := _box(PAPER_SHADE, LEATHER)
@@ -86,6 +86,21 @@ static func paper_theme() -> Theme:
 ## A loose paper sheet (dialogue box, quest tracker): paper with a leather edge.
 static func paper_panel(margin: float = 8.0) -> StyleBoxFlat:
 	return _box(PAPER, LEATHER, 2, margin)
+
+
+## The focused button: a thick gold outline over its leather (2026-11-29: with an
+## empty focus style a controller moved through menus but nothing showed where).
+static func focus_box() -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.draw_center = false
+	s.border_color = Color(1.0, 0.82, 0.25)
+	s.set_border_width_all(3)
+	s.set_corner_radius_all(3)
+	s.expand_margin_left = 2
+	s.expand_margin_right = 2
+	s.expand_margin_top = 2
+	s.expand_margin_bottom = 2
+	return s
 
 
 static func _box(bg: Color, border: Color, width: int = 1, margin: float = 6.0) -> StyleBoxFlat:
