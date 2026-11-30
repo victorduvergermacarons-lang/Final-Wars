@@ -80,6 +80,8 @@ func _run() -> void:
 	hero = world.heroes()[0]
 	view = game.get_node("WorldView")
 	sim = world.zone_of(hero.id)
+	for en in sim.enemies():
+		sim.remove_enemy(en.id) # nothing else in the scene (the wolf pack lives here)
 	var t := _spot()
 	hero.move.place(t)
 	hero.move.ground_h = sim.grid.height_at(t)
