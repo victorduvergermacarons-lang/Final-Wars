@@ -84,8 +84,8 @@ func _run() -> void:
 	hero.move.place(t)
 	hero.move.ground_h = sim.grid.height_at(t)
 	# The ally waterbender, holding the stance 1 rope.
-	ally = sim.add_hero(ContentDB.heroes[&"adventurer"])
-	ally.element = &"water"
+	ally = world.add_saved_hero(CharacterData.new_character("Brook", ContentDB.heroes[&"adventurer"], ContentDB.elements[&"water"]),
+			ContentDB, sim.zone.id)
 	ally.move.place(_world(ALLY))
 	ally.move.pos = _world(ALLY)
 	# The enemy firebender: a still enemy that never fights back.
