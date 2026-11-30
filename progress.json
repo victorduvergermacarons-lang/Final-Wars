@@ -12472,6 +12472,116 @@
         "art/LT-01/LT-01-4_2026-11-30_2.png"
       ],
       "usage": {}
+    },
+    "CL-04-1": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-1_2026-11-30_1.png",
+        "art/CL-04/CL-04-1_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 27.434815883636475
+      }
+    },
+    "CL-04-2": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-2_2026-11-30_1.png",
+        "art/CL-04/CL-04-2_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 27.550174713134766
+      }
+    },
+    "CL-04-3": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-3_2026-11-30_1.png",
+        "art/CL-04/CL-04-3_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 26.02395272254944
+      }
+    },
+    "CL-04-4": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-4_2026-11-30_1.png",
+        "art/CL-04/CL-04-4_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 16.618086338043213
+      }
+    },
+    "CL-04-5": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-5_2026-11-30_1.png",
+        "art/CL-04/CL-04-5_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 19.19003915786743
+      }
+    },
+    "CL-04-6": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-6_2026-11-30_1.png",
+        "art/CL-04/CL-04-6_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 25.96605896949768
+      }
+    },
+    "CL-04-7": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-7_2026-11-30_1.png",
+        "art/CL-04/CL-04-7_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 14.292596817016602
+      }
+    },
+    "CL-04-8": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-8_2026-11-30_1.png",
+        "art/CL-04/CL-04-8_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 16.43660879135132
+      }
+    },
+    "CL-04-9": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-9_2026-11-30_1.png",
+        "art/CL-04/CL-04-9_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 23.12176513671875
+      }
+    },
+    "CL-04-10": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-10_2026-11-30_1.png",
+        "art/CL-04/CL-04-10_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 37.37378787994385
+      }
+    },
+    "CL-04-11": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-04/CL-04-11_2026-11-30_1.png",
+        "art/CL-04/CL-04-11_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 17.836520195007324
+      }
     }
   },
   "failures": {
@@ -12521,23 +12631,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-16",
-      "made": [
-        "south-east/sword-slash",
-        "south-west/sword-slash",
-        "north-west/sword-slash",
-        "north-east/sword-slash",
-        "south-east/sword-lunge",
-        "south-west/sword-lunge",
-        "north-west/sword-lunge",
-        "north-east/sword-lunge",
-        "south-east/quick-bow-shot"
-      ],
-      "failed": [],
-      "stopped": "",
-      "source": "pixellab.ai web app, Animate with text V3 (by Claude)"
-    },
     {
       "date": "2026-11-16",
       "made": [
@@ -13739,6 +13832,24 @@
         "LT-01-2",
         "LT-01-3",
         "LT-01-4"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-30",
+      "made": [
+        "CL-04-1",
+        "CL-04-2",
+        "CL-04-3",
+        "CL-04-4",
+        "CL-04-5",
+        "CL-04-6",
+        "CL-04-7",
+        "CL-04-8",
+        "CL-04-9",
+        "CL-04-10",
+        "CL-04-11"
       ],
       "failed": [],
       "stopped": ""

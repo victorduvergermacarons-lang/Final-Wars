@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-395 of 406 stills done. Newest first. These are drafts: copy the
+406 of 417 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -202,6 +202,72 @@ keepers into the game's `assets/` folder by hand.
 ![LT-01-4](art/LT-01/LT-01-4_2026-11-30_1.png) ![LT-01-4](art/LT-01/LT-01-4_2026-11-30_2.png)
 
 <sub></sub>
+
+### CL-04-1 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-1](art/CL-04/CL-04-1_2026-11-30_1.png) ![CL-04-1](art/CL-04/CL-04-1_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
+
+### CL-04-2 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-2](art/CL-04/CL-04-2_2026-11-30_1.png) ![CL-04-2](art/CL-04/CL-04-2_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
+
+### CL-04-3 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-3](art/CL-04/CL-04-3_2026-11-30_1.png) ![CL-04-3](art/CL-04/CL-04-3_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
+
+### CL-04-4 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-4](art/CL-04/CL-04-4_2026-11-30_1.png) ![CL-04-4](art/CL-04/CL-04-4_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with a shallow hollow carved under an overhanging lip, the dark band is that hollow in shadow, grass lip on top, the foot fading into scree. Keep the same size and</sub>
+
+### CL-04-5 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-5](art/CL-04/CL-04-5_2026-11-30_1.png) ![CL-04-5](art/CL-04/CL-04-5_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps, the foot fading into grass. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft </sub>
+
+### CL-04-6 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-6](art/CL-04/CL-04-6_2026-11-30_1.png) ![CL-04-6](art/CL-04/CL-04-6_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous wall of oak and birch trees, four tiles long: the green shapes are full overlapping leaf crowns, the brown band below is trunks and shady undergrowth, the foot fading into grass and ferns. Keep the same size and silhouette; it rises and falls along its length. Top-left </sub>
+
+### CL-04-7 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-7](art/CL-04/CL-04-7_2026-11-30_1.png) ![CL-04-7](art/CL-04/CL-04-7_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face, the foot fading into scree. Keep the same size and silhouette; it rises and falls along its le</sub>
+
+### CL-04-8 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-8](art/CL-04/CL-04-8_2026-11-30_1.png) ![CL-04-8](art/CL-04/CL-04-8_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the middle notch into foam at the foot, wet dark stone beside it, grass lip on top. Keep the same size and silhouette</sub>
+
+### CL-04-9 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-9](art/CL-04/CL-04-9_2026-11-30_1.png) ![CL-04-9](art/CL-04/CL-04-9_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
+
+### CL-04-10 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-10](art/CL-04/CL-04-10_2026-11-30_1.png) ![CL-04-10](art/CL-04/CL-04-10_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
+
+### CL-04-11 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
+
+![CL-04-11](art/CL-04/CL-04-11_2026-11-30_1.png) ![CL-04-11](art/CL-04/CL-04-11_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
 
 ### VA-02-1 · Vael tiles, round 2 (2026-11-29)
 
