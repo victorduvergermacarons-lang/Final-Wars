@@ -299,7 +299,11 @@ static func _highest(heights: PackedInt32Array) -> int:
 func _tile_bounds(grid: GridModel, p: Vector2i) -> Rect2:
 	var c := Iso.to_screen(Vector2(p), 0.0)
 	var top := c.y - (grid.height_at(p) + 1) * Iso.LEVEL_H - Iso.TILE_W * 0.5
-	return Rect2(c.x - Iso.TILE_W * 0.5, top, Iso.TILE_W, c.y + Iso.TILE_W * 0.5 - top)
+	var r := Rect2(c.x - Iso.TILE_W * 0.5, top, Iso.TILE_W, c.y + Iso.TILE_W * 0.5 - top)
+	if _zone != null:
+		for sp: ZoneSprite in _zone.sprites_at(p):
+			r = r.merge(zone_sprite_rect(grid, sp))
+	return r
 
 
 ## Boxes (screen rects) where something is drawn over the cached terrain, with
@@ -376,7 +380,8 @@ func _covers(grid: GridModel, p: Vector2i, h: float) -> bool:
 		return true
 	if _zone == null:
 		return true
-	return _zone.prop_at(p) != "" or _zone.decor_at(p) != null or _graveyards.has(p)
+	return _zone.prop_at(p) != "" or _zone.decor_at(p) != null or _graveyards.has(p) \
+			or not _zone.sprites_at(p).is_empty()
 
 
 static func _add_member(members: Dictionary, p: Vector2i) -> void:
@@ -513,6 +518,11 @@ func _draw() -> void:
 		if not fx_by_tile.has(ft):
 			fx_by_tile[ft] = []
 		fx_by_tile[ft].append(item)
+	for item in scenery_items(grid):
+		var st: Vector2i = item.zsprite.tile
+		if not fx_by_tile.has(st):
+			fx_by_tile[st] = []
+		fx_by_tile[st].append(item)
 	_overlay.clear()
 	_labels.clear()
 	if not _cached():
@@ -600,6 +610,8 @@ func _fx_anchor(grid: GridModel, item: Dictionary) -> Vector2:
 
 
 func _fx_rect(grid: GridModel, item: Dictionary) -> Rect2:
+	if item.has("zsprite"):
+		return zone_sprite_rect(grid, item.zsprite)
 	if item.has("rope"):
 		return ropes.rect_of(item)
 	var r := RING_RADIUS.x if item.has("ring") else 0.0
@@ -774,6 +786,9 @@ func _draw_fx_items(grid: GridModel, items: Array, behind: bool) -> void:
 ## Draws one effect frame: its pivot on the anchor, at the art scale, turned toward
 ## where it was sent (kept upright when it points left), at its opacity.
 func _draw_fx(grid: GridModel, item: Dictionary) -> void:
+	if item.has("zsprite"):
+		draw_zone_sprite(self, grid, item.zsprite)
+		return
 	if item.has("ring"):
 		var c: Color = item.ring
 		var centre := _fx_anchor(grid, item).round()
@@ -999,6 +1014,9 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	var decor := _zone.decor_at(p)
 	if decor != null:
 		DecorPainter.draw(canvas, decor, Iso.to_screen(Vector2(p), h), clip)
+	for sp: ZoneSprite in _zone.sprites_at(p):
+		if not sp.over:
+			draw_zone_sprite(canvas, grid, sp, clip)
 	if _graveyards.has(p):
 		var c := Iso.to_screen(Vector2(p), h)
 		# Drawn as thin boxes so a clip can cut them exactly.
@@ -1186,6 +1204,43 @@ func _body_look(e: Actor, art: CreatureArtDef) -> StringName:
 
 
 ## Draws an animated creature standing on `feet`; false if it has nothing to show.
+## Walk-under scenery (an archway: ZoneSprite.over) as items of the back-to-front pass:
+## drawn on their tile after the units standing there, so a hero under the arch passes
+## behind its top, and covering what is behind it like any tile in front.
+func scenery_items(grid: GridModel) -> Array:
+	var out := []
+	if _zone == null:
+		return out
+	for sp: ZoneSprite in _zone.sprites:
+		if sp != null and sp.over and grid.in_bounds(sp.tile):
+			out.append({"zsprite": sp, "pos": Vector2(sp.tile)})
+	return out
+
+
+## Where a scenery piece (ZoneSprite) is drawn: its picture with its feet on the tile's
+## top (shifted by its offset, lifted by its lift), whole art pixels.
+func zone_sprite_rect(grid: GridModel, sp: ZoneSprite) -> Rect2:
+	if sp.texture == null:
+		return Rect2()
+	var s := PixelCamera.ART_SCALE
+	var base := Iso.to_screen(Vector2(sp.tile) + sp.offset, float(grid.height_at(sp.tile)) + sp.lift).round()
+	return Rect2(base - sp.feet * s, sp.texture.get_size() * s)
+
+
+func draw_zone_sprite(canvas: CanvasItem, grid: GridModel, sp: ZoneSprite, clip := Rect2()) -> void:
+	var dest := zone_sprite_rect(grid, sp)
+	if not dest.has_area():
+		return
+	var tex: Texture2D = sp.texture
+	if not clip.has_area():
+		canvas.draw_texture_rect(tex, dest, false)
+		return
+	var part := dest.intersection(clip)
+	if part.has_area():
+		var s := PixelCamera.ART_SCALE
+		canvas.draw_texture_rect_region(tex, part, Rect2((part.position - dest.position) / s, part.size / s))
+
+
 func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef = null) -> bool:
 	if art == null:
 		art = (e as Enemy).def.art

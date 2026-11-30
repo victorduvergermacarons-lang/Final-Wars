@@ -36,6 +36,8 @@ var tree: AbilityTreeData
 var tree_tuning: TreeTuning
 ## Isometric tilesets (res://assets/tiles/<id>/tileset.json), by id.
 var tilesets := {} # id -> TilesetData
+## Test maps that never ship: loaded only in debug builds, linked to no other map.
+const PROTOTYPE_ZONES := "res://content/prototype/zones"
 const TREE_TUNING_PATH := "res://content/tree/tuning.tres"
 
 
@@ -50,6 +52,9 @@ func reload() -> void:
 	enemies = _load_dir(DIRS.enemies)
 	heroes = _load_dir(DIRS.heroes)
 	zones = _load_dir(DIRS.zones)
+	# Prototype maps (the lighting test): debug builds only, reached with `goto`.
+	if OS.is_debug_build():
+		zones.merge(_load_dir(PROTOTYPE_ZONES))
 	buffs = _load_dir(DIRS.buffs)
 	npcs = _load_dir(DIRS.npcs)
 	quests = _load_dir(DIRS.quests)
@@ -259,6 +264,17 @@ func validate() -> PackedStringArray:
 			errors.append("NPC %s: no dialogue line npc.%s.greeting" % [n.id, n.id])
 	errors.append_array(dialogue.validate())
 	return errors
+
+
+## A prototype map (content/prototype/zones, debug builds only): not part of the game's
+## world, so tests listing the game's zones leave it out.
+static func is_prototype(zone: ZoneDef) -> bool:
+	return zone != null and zone.resource_path.begins_with(PROTOTYPE_ZONES)
+
+
+## The game's own zones (prototype maps left out).
+func game_zone_count() -> int:
+	return zones.values().filter(func(z): return not is_prototype(z)).size()
 
 
 static func _load_dir(path: String) -> Dictionary:

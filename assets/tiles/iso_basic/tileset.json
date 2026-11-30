@@ -152,7 +152,8 @@
   {"id": 143, "name": "Sunstone seam (placeholder: recolour of tile 114)", "category": "rock", "kind": "block", "walkable": false, "blocks_sight": false},
   {"id": 144, "name": "Spent seam (placeholder: recolour of tile 114)", "category": "rock", "kind": "block", "walkable": false, "blocks_sight": false},
   {"id": 145, "name": "Sunstone cluster (placeholder: recolour of tile 54)", "category": "rock", "kind": "prop", "walkable": false, "blocks_sight": false},
-  {"id": 146, "name": "Grey cluster (placeholder: recolour of tile 54)", "category": "rock", "kind": "prop", "walkable": false, "blocks_sight": false}
+  {"id": 146, "name": "Grey cluster (placeholder: recolour of tile 54)", "category": "rock", "kind": "prop", "walkable": false, "blocks_sight": false},
+  {"id": 147, "name": "Wooden plank wall (lighting prototype, PixelLab LT-01-4)", "category": "ground", "kind": "block", "walkable": false, "blocks_sight": false}
  ],
  "animations": {
   "sparkle": {"frames": [82, 83, 84, 85], "fps": 6},
@@ -183,6 +184,7 @@
   "crystal": {"tiles": [114], "fill": "cobble"},
   "rocky_ground": {"tiles": [11, 12, 13, [61, 0.6], [63, 0.6]], "fill": "cobble"},
   "stone_wall": {"tiles": [63], "fill": "cobble", "walkable": false},
+  "wood_wall": {"tiles": [147], "fill": "cobble", "walkable": false},
   "grey_water": {"tiles": [115, 116, 117, 118], "animation": "grey_ripple"},
   "red_stone": {"tiles": [125]},
   "red_wall": {"tiles": [125], "walkable": false},

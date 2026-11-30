@@ -37,7 +37,7 @@ func _play(ctx: int, z: ZoneDef):
 
 
 func test_every_zone_plays_its_music() -> void:
-	assert_eq(EXPECTED.size(), ContentDB.zones.size(), "every zone is listed here")
+	assert_eq(EXPECTED.size(), ContentDB.game_zone_count(), "every zone is listed here")
 	for id in EXPECTED:
 		var z: ZoneDef = ContentDB.zones[id]
 		var want: Array = EXPECTED[id]

@@ -62,7 +62,7 @@ func test_every_zone_has_its_region_and_music() -> void:
 			&"wilds": Regions.Id.HEARTLAND, &"deepcut_road": Regions.Id.BEDRUN, &"deepcut": Regions.Id.BEDRUN,
 			&"windsteppe": Regions.Id.VAEL, &"tidereach_shore": Regions.Id.TIDEREACH,
 			&"silent_shaft": Regions.Id.BEDRUN}
-	assert_eq(db.zones.size(), expect.size(), "every zone is listed here")
+	assert_eq(db.game_zone_count(), expect.size(), "every zone is listed here")
 	for id in expect:
 		assert_eq(db.zones[id].region, expect[id], "%s is in %s" % [id, Regions.display_name(expect[id])])
 	for id in [&"town", &"crossing", &"deepcut"]:
