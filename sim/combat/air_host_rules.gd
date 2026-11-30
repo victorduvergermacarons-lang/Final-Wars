@@ -127,12 +127,37 @@ static func on_cast(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vecto
 		for e in units:
 			if e is Hero and e.alive and e.is_hostile_to(caster) and (e as Hero).rope and covers(ar, e.move.pos, e.move.radius):
 				drop_water(sim, e as Hero, "cut", 0.0)
+	_movement(sim, caster, ability, mastery)
 	if ability.id == &"A18" and caster is Hero:
 		var air_m := Mastery.total(caster as Hero, "Air", sim.now)
 		for e in units:
 			if e is Hero and e.alive and (e as Hero).rope and covers(ar, e.move.pos, e.move.radius) \
 					and Mastery.total(e as Hero, "Water", sim.now) < air_m:
 				drop_water(sim, e as Hero, "pinned", 0.0)
+
+
+## The movement abilities: Air Step (glide 10 s), Weightless (the caster and allies within
+## 4 tiles glide 20 s, with the caster's settings), Air Scooter (12 s ride), Sky Dancer
+## (10 s flight). Each moves the hero through AirMove with the settings at the caster's Air
+## Mastery.
+const MOVE_KINDS := {&"A03": "glide", &"A20": "glide", &"A09": "scooter", &"A19": "sky"}
+const WEIGHTLESS_TILES := 4.0
+
+
+static func _movement(sim: WorldSim, caster: Actor, ability: AbilityDef, mastery: float) -> void:
+	if not MOVE_KINDS.has(ability.id):
+		return
+	var P := AirSettings.settings(ability.id, mastery)
+	var am := {"kind": MOVE_KINDS[ability.id], "P": P, "at": sim.now, "until": sim.now + float(P.dur), "ability": String(ability.id)}
+	var who: Array = [caster]
+	if ability.id == &"A20":
+		for u in sim.ctx.actors.values():
+			if u is Hero and u != caster and u.alive and not u.is_hostile_to(caster) \
+					and u.move.pos.distance_to(caster.move.pos) <= WEIGHTLESS_TILES:
+				who.append(u)
+	for h in who:
+		if h is Hero:
+			(h as Hero).air_move = am.duplicate(true)
 
 
 ## Interrupted and staggered by his own turned flame (bosses: interrupted only).

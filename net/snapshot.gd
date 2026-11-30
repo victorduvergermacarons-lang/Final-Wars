@@ -19,6 +19,8 @@ static func capture(world: WorldSim, viewer_id: int) -> Dictionary:
 		d.element = String(hero.element)
 		d.stance = [hero.stance_tree, hero.stance, hero.stance_at]
 		d.stance_water = hero.stance_water
+		if not hero.air_move.is_empty():
+			d.air_move = hero.air_move
 		if not hero.water_out.is_empty(): # every player keeps drawing the water that is out
 			d.water_out = {"ability": hero.water_out.ability, "at": hero.water_out.at}
 		if not hero.shield_out.is_empty(): # Water Shield's rope: on whom, how much is left

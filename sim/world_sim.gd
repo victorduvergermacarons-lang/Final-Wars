@@ -529,6 +529,14 @@ func _move_heroes() -> void:
 		# cancelling; a fall still cancels, and knockbacks do where they're resolved.
 		var flying := hero.buffs.is_flying(now)
 		var r := Mover.step(hero, wish, dt, grid, rules, now, flying)
+		# Sky Dancer's flight ended: down on the nearest walkable tile (air physics)
+		if AirMove.is_kind(hero, now, "sky"):
+			hero.set_meta("was_sky", true)
+		elif hero.has_meta("was_sky"):
+			hero.remove_meta("was_sky")
+			_land_from_flight(hero)
+		if not hero.air_move.is_empty() and now >= float(hero.air_move.get("until", 0.0)):
+			hero.air_move = {}
 		if flying:
 			hero.set_meta("was_flying", true)
 		elif hero.has_meta("was_flying"):

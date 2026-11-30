@@ -49,6 +49,8 @@ var odometer := 0.0
 ## or down the screen 11.3. A walk cycle follows it, so the feet keep pace with
 ## the ground on screen in every direction (CreatureArtDef.run_px_per_frame).
 var screen_odometer := 0.0
+## The air movement's own state (AirMove: last direction, dash charge, build-up, flight height).
+var air := {}
 ## Clients only. Other actors are drawn INTERP_DELAY behind the newest snapshot,
 ## between buffered snapshots ([time, pos, height]), so uneven arrival never shows.
 const INTERP_DELAY := 0.1

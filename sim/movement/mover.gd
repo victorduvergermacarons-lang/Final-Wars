@@ -73,15 +73,26 @@ static func step(actor: Actor, wish: Vector2, dt: float, grid: GridModel, rules:
 	var speed := speed_of(actor, rules, now)
 	var target := wish.limit_length(1.0) * speed
 	var friction := grid.friction_at(m.to_tile)
-	if target != Vector2.ZERO:
+	var am := AirMove.mode(actor, now)
+	if not am.is_empty() and speed > 0.0:
+		# Air movement (Air Step, Weightless, Air Scooter, Sky Dancer): the bench's own steering
+		m.vel = AirMove.velocity(actor, wish, dt, now)
+		glide = glide or str(am.kind) == "glide"
+		flying = flying or str(am.kind) == "sky"
+	elif target != Vector2.ZERO:
 		m.vel = m.vel.move_toward(target, speed / maxf(md.accel_time, 0.001) * friction * dt)
 	else:
 		var full := maxf(speed, actor.base_move_speed(rules))
 		m.vel = m.vel.move_toward(Vector2.ZERO, full / maxf(md.decel_time, 0.001) * friction * dt)
+	if am.is_empty() and not m.air.is_empty():
+		m.air = {}
 	var started := _slide(actor, m.vel * dt, grid, md, flying, glide, now)
 	if started:
 		out.fell = true
-	if not m.falling():
+	var sky := AirMove.lift_levels(actor, now)
+	if sky > 0.0:
+		m.draw_h = m.ground_h + sky # Sky Dancer: drawn at its flight's height
+	elif not m.falling():
 		var want := ramp_height(grid, m.pos, m.ground_h, md, flying)
 		# Following the ramp exactly; anything it doesn't explain eases in.
 		m.draw_h = want if absf(want - m.draw_h) <= 0.8 else move_toward(m.draw_h, want, md.step_smooth_rate * dt)
@@ -143,6 +154,8 @@ static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flyin
 	var m := actor.move
 	if glide and not grid.has_tile(m.to_tile):
 		return false # over a gap: it keeps the height it left from
+	if AirMove.is_kind(actor, now, "sky") and not grid.has_tile(m.to_tile):
+		return false # flying over a hole
 	if grid.hoverable(m.to_tile) and actor.buffs.hovers(now) and not m.falling():
 		return false # hovering over water or a hole keeps its height
 	var h := grid.height_at(m.to_tile)
@@ -165,7 +178,10 @@ static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flyin
 
 ## Whether the tile `t` stops a unit standing at height `from_h` with `jump`.
 static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying: bool, fly_rise := 1,
-		glide := false, over_props := false, hover := false) -> bool:
+		glide := false, over_props := false, hover := false, sky := false) -> bool:
+	if sky:
+		# Sky Dancer: over any terrain and height and over holes; only what blocks sight stops it
+		return not grid.in_bounds(t) or (grid.has_tile(t) and grid.blocks_sight(t))
 	if hover and grid.hoverable(t):
 		return false # hovering over water or a hole (Air Scooter)
 	if not grid.has_tile(t): # off the map, or a hole in its shape (a glider crosses holes)
@@ -186,7 +202,8 @@ static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying:
 static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glide := false, now := 0.0) -> void:
 	var m := actor.move
 	var over_props := flying and actor is Hero
-	var hover := actor.buffs.hovers(now)
+	var hover := actor.buffs.hovers(now) or AirMove.is_kind(actor, now, "scooter")
+	var sky := AirMove.is_kind(actor, now, "sky")
 	var r := m.radius
 	var jump := StatCalc.jump_levels(actor.stats)
 	var from_h := m.ground_h + int(ceilf(m.z)) if m.falling() else m.ground_h
@@ -196,7 +213,7 @@ static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glid
 		for dy in range(-reach, reach + 1):
 			for dx in range(-reach, reach + 1):
 				var t := c + Vector2i(dx, dy)
-				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, glide, over_props, hover):
+				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, glide, over_props, hover, sky):
 					continue
 				var lo := Vector2(t) - Vector2(0.5, 0.5)
 				var hi := Vector2(t) + Vector2(0.5, 0.5)
