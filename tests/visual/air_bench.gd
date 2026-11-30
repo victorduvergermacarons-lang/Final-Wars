@@ -121,11 +121,20 @@ func _run() -> void:
 				AirKinds.start(view.fire.air, id, from, from + to, float(m), 1.0, func(): return held)
 				var ms := Vector2.ZERO
 				var n := 0
-				for at in [10, 25, 45, 80]:
+				if OS.get_environment("AIR_DEBUG") == "1":
+					for i in 12:
+						await _frames(1)
+						var air: AirField = view.fire.air
+						var fr: Dictionary = air.fronts[0] if not air.fronts.is_empty() else {}
+						print("AIR DEBUG frame %d: air frame %d, %d fronts (r %s, s %s), %d elements, %d shape points, %d windows, hero cell %s" % [i, air.frame,
+								air.fronts.size(), fr.get("r", "-"), fr.get("s", "-"), air.els.size(), view.fire.air_parts.shape_points(air).size(),
+								view.fire.effects.size(), AirField.cell_of(hero.move.pos)])
+					n = 12
+				for at in ([14, 22, 32, 50] if OS.get_environment("AIR_DEBUG") == "1" else [6, 14, 24, 45, 80]):
 					var d := await _frame_ms(at - n)
 					ms = Vector2(maxf(ms.x, d.x), maxf(ms.y, d.y))
 					n = at
-					if id == &"A02" and at >= 80:
+					if id == &"A02" and at >= 45:
 						held = false
 					await _shot("air_%s_m%d_%s_%02d" % [id, m, tgt, at])
 				held = false

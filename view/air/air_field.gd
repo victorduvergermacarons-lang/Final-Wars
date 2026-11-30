@@ -101,15 +101,15 @@ static func vel_at(e: Dictionary, x: float, y: float) -> Vector2:
 	return Vector2((-dy * float(e.gam) + dx * float(e.q)) / r * pr, (dx * float(e.gam) + dy * float(e.q)) / r * pr)
 
 
-## Steps due for `dt` seconds of game time (at most 3 a frame). Returns how many ran.
+## Steps due for `dt` seconds of game time: at most one a frame, as the fire's windows
+## (FireSim.due), so on a slow machine the air and the fire slow down together.
 func advance(dt: float) -> int:
-	_acc = minf(_acc + dt * STEPS_PER_SECOND, 3.0)
-	var n := 0
-	while _acc >= 1.0:
+	_acc = minf(_acc + dt * STEPS_PER_SECOND, 2.0)
+	if _acc >= 1.0:
 		_acc -= 1.0
 		step()
-		n += 1
-	return n
+		return 1
+	return 0
 
 
 ## One step of the bench's airStep, apart from writing the fields: ages, follows,
