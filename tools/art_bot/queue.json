@@ -6420,6 +6420,49 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "CL-07",
+   "asset": "Heartland edge kit, redo: bush_R, canopy_R, mixcanopy_R",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Repaint this dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps. Keep the same shape, size and direction. Light from the top-left: the left sides of the leaves and trunks are bright, the right sides in shade. Soft shading, few colours. No dark outline, no ground or grass base under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland4/bush_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Repaint this wall of oak and birch trees, four tiles long: full overlapping leaf crowns above, trunks and shady undergrowth below. Keep the same shape, size and direction. Light from the top-left: the left sides of the leaves and trunks are bright, the right sides in shade. Soft shading, few colours. No dark outline, no ground or grass base under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland4/canopy_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Repaint this as one continuous edge, four tiles long: a grey-brown boulder cliff with a grass lip that turns into a wall of oak and birch trees partway along, the join blended so the trees grow against the rock. Keep the same shape, size and direction. Light from the top-left: the left sides of the leaves and trunks are bright, the right sides in shade. Soft shading, few colours. No dark outline, no ground or grass base under it, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland4/mixcanopy_R.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
