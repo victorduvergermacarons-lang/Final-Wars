@@ -183,3 +183,13 @@ func test_the_scooter_shoves_enemies_it_runs_into() -> void:
 		world.submit(hero.id, {"type": "move", "dir": Vector2i(1, 1), "face": 0.0})
 		world.step()
 	assert_lt(foe.hp, hp, "hurt")
+
+
+func test_a_channelled_air_ability_starts_its_air_once() -> void:
+	# Suffocate and a held Gust: the air starts as the channel starts, not on every tick.
+	var foe := _foe(Vector2(3, 0))
+	_cast(&"A12", foe.move.pos, foe)
+	var starts := sim._events.filter(func(e): return e.has("air")).size()
+	for i in 50:
+		starts += world.step().filter(func(e): return e.has("air")).size()
+	assert_eq(starts, 1)

@@ -149,7 +149,7 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 		&"A17":
 			sim.air.add_storm_front(sim, caster, ang, mastery)
 		&"A18":
-			sim.air.add_pressure_lock(sim, caster, caster.move.pos, mastery)
+			sim.air.add_pressure_lock(sim, caster, to, mastery) # at the aimed point, as the bench
 		&"A16": # Updraft: the target and anyone beside him in the column, 2 s, then the slam
 			var P := AirSettings.settings(&"A16", mastery)
 			var c: Vector2 = target.move.pos if target != null else to

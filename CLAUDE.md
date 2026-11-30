@@ -1889,6 +1889,89 @@ Checklist: `docs/playtest-checklist-fire-physics.md`.
   (our fire beside the bench, cast for cast); `tests/fire_gpu/run_fire_gpu_checks.sh` (needs a
   renderer); unit tests `test_fire_effect.gd`, `test_fire_ground.gd`, `test_fire_abilities.gd`.
 
+## Air physics (branch `feature/air-physics`, 2026-11-30)
+
+User brief, `air-physics-abilities.md` (approved values, bench v9.3) and
+`air-ability-reference.html` (the bench: the source of truth for the look). Plan:
+`docs/AIR_PHYSICS_PLAN.md`. The bench wins over the kits on every Air ability (user answer).
+Fields are look only; gameplay comes from the host's shapes and data.
+- **The air** (`view/air/air_field.gd`, `AirField`): the bench's fronts (arc, ring, blade,
+  straight wall, closing ring) and elements (vortex, puff, spinning shell, void, press),
+  stepped 60 times a second of game time in world cells (16 a tile, the fire's cells). The
+  CPU keeps only these shapes; each fire window packs the ones that reach it
+  (`AirField.pack`, at most 48, the "special" ones first) and two fragment passes evaluate
+  them per cell into the wind, lift and air-left (`t_w1`) and spin, cut, side and carry
+  (`t_w2`) textures (`FireSim`, passes 36–37). The rope, drops, mist and wind streaks sample
+  the same shapes on the CPU (`AirField.sample`), so nothing is read back from the GPU.
+- **Air ↔ fire:** the fire's force pass (`fire_core.gdshaderinc`) reads those textures: wind
+  coupling and drag, carry, lift heat and the fire tornado, and every verb rule (push
+  turning, cut, spin brake / hold / pulse, starve, sphere, snare, neutral slowing). A fourth
+  fire texture (`fd`) carries each cell's owner side (OW), turned share (TS), flung marker
+  and spin hold, advected with the flame. Sides are the viewer's: +1 his side, −1 hostile;
+  ally flame is outlined green (#8fe39a) and enemy flame red (#ff6b5e) only where air passed
+  in the last 2 s; turned flame gold (#ffd36b) always. Rules in
+  `content/rules/air_rules.tres` (`AirRulesDef`, every value of the bench's R table).
+- **Air ↔ water:** the rope (`WaterRope._step_air`) is dragged, sprayed, torn, ripped (spin
+  on enemy water), cut (Air Blade) and pinned (Pressure Lock); mist from ally water heals
+  allies (`AirParticles._step_mist`, Updraft only on the water's side). Rain from Storm
+  Front and Hurricane puts flame out in steam.
+- **Units:** 1 bench cell = 1/16 tile; c/f × 3.75 = tiles/s; bench heights × 1.55 = art px
+  (8 art px a level).
+- **Mastery:** every setting is s0 + (m1 − s0) × g, g = x / (180 + x)
+  (`data/air_settings.gd`, `AirSettings`: the approved s0 / m1 of all 21 abilities).
+- **Host** (`sim/combat/air_host_rules.gd`, `air_entities.gd`): stagger (a push across an
+  enemy's flame line within 3.5 tiles: interrupted and silenced 1.5 s; bosses only
+  interrupted), mist heal (0.25 × the tier-default heal, once per ally per cast), water
+  ripped / cut / pinned, and the areas that live on (Tornado, Hurricane and the Eye, Storm
+  Front, Pressure Lock, Updraft's slam, Air Sphere, the scooter's shove), sent in every
+  snapshot (`air`; `session.air_areas()`). An Air ability's air starts once: as it goes off,
+  or as its channel starts (`cast_start`), not on every channel tick.
+- **Movement** (`sim/movement/air_move.gd`, `AirMove`, inside `Mover.step`): Air Step and
+  Weightless glide (a dash on each new direction, easing to top speed, crossing holes and
+  dropping without a fall), Air Scooter rides (build-up, shed on turns), Sky Dancer flies
+  over anything but sight blockers (swooping down when speeding up, rising after a delay),
+  steered in 8 directions; `Hero.air_move` is replicated and predicted.
+- **Abilities** (behaviors written by `tools/once/make_air_abilities.py`; hits are small
+  abilities `content/abilities/air_*.tres`; abilities run by the rules have no effects,
+  `AbilityDef.gameplay_by_rules`):
+
+  | ID | Ability | Verbs | Gameplay |
+  |----|---------|-------|----------|
+  | A01 | Air Palm | Push | knockback 1 (unchanged) |
+  | A02 | Gust | Push | held, a 3 s channel following the aim; interrupts |
+  | A03 | Air Step | Push | 10 s glide; a wind charge |
+  | A22 | Air Blade | Cut | a fast skillshot, cuts enemy water |
+  | A04 | Wind Snare | Spin, Lift | a gust that catches the first enemy: lifted and rooted 5 s |
+  | A07 | Stolen Breath | Starve | silenced 2 s; never heals or heats allies |
+  | A09 | Air Scooter | Spin, Push | 12 s ride; shoves enemies it runs into; a wind charge every 2 s; a hit knocks you off |
+  | A17 | Storm Front | Push | a rolling wall: enemies slowed and hurt, allies hasted; rains once wet |
+  | A05 | Air Blast | Push | knockback 3 (unchanged) |
+  | A11 | Air Sphere | Spin | 4 s on the target (else nearest the aim, else you): enemy shots turned back at their shooter; on an enemy, his shots destroyed |
+  | A14 | Wind Walk | Push | blink up to 7; bursts at both ends |
+  | A06 | Vortex | Spin | enemies pulled a tile toward its centre |
+  | A16 | Updraft | Lift | thrown up 2 s (stunned), then slammed |
+  | A12 | Suffocate | Starve | a channel: stunned, hurt every second |
+  | A19 | Sky Dancer | Lift, Push | 10 s flight |
+  | A10 | Tornado | Spin, Lift | catches and carries enemies 5 s, hurts them; dragged with the mouse |
+  | A13 | Cyclone Spin | Spin, Push | rings round you, knockback 2 |
+  | A18 | Pressure Lock | Starve | a ring closes on the aimed point (range 6), then enemies within 2 tiles of it are pinned (stunned, squashed) 2 s; water pinned below your Air Mastery |
+  | A20 | Weightless | Push | the party glides 20 s |
+  | A15 | Hurricane (+ A21 Eye of the Storm) | Spin | 5×5 storm 6 s: hurt, slowed, shoved; with the Eye, enemies carried in, dropped in the eye and stunned |
+
+- **Tornado:** while it is up, the left mouse button drags it: press to set the point to
+  drag from, drag to send it along that line (faster the longer the drag), let go and it
+  keeps going (`air_drag` intents).
+- **Looks** (`view/air/air_kinds.gd`, `AirKinds`): each ability's run() of the bench,
+  started from its cast event (`FireEffects.start_air`) and following the host's positions
+  (caster, target, Tornado); every gliding hero puffs (`AirKinds.glide_step`). Units:
+  lifted, snared and carried units are drawn up in the air with their shadow below, pinned
+  ones squashed to 0.45, staggered ones with circling stars (`WorldView._air_pose`).
+- **Debug:** `cast <ability> [x y]` casts for real (mastered if needed, cooldowns and mana
+  reset). Bench: `tests/visual/air_bench.tscn` (`AIR_ONLY`, `AIR_MASTERY`, `AIR_REAL=1`
+  casts through the game).
+- Tests: `test_air_field.gd`, `test_air_particles.gd`, `test_air_host_rules.gd`,
+  `test_air_move.gd`, `test_air_abilities.gd`.
+
 ## Ability effects from the approved art (stance rework phase 3, 2026-11-23)
 
 - **Source:** only `approved/<KEY>.png` on `art-drafts`; animation frames
@@ -3440,7 +3523,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
-| 2026-11-30 | Air physics phase 3 (the 21 Air abilities' gameplay) built; the looks wired to cast events | Host: `AirEntities` (Tornado dragged with `air_drag` intents, Hurricane and the Eye of the Storm, Storm Front, Pressure Lock, Updraft's slam, Air Sphere's reflect, the scooter's shove) in every snapshot (`air`); movement through `AirMove`; debug `cast <ability> [x y]`. My choices: hits as small abilities (`content/abilities/air_*_hit.tres`, tree Air for Mastery); an ability whose gameplay the Air rules run may have no effects (`AbilityDef.gameplay_by_rules`); Pressure Lock centred on its caster (the sheet's "within 2 tiles"); Updraft throws its target and anyone in the column for 2 s; Air Sphere goes on the target, else the unit nearest the aim, else you; a glide crosses holes (`Mover.resolve_terrain`). **Wind charges kept** (changing the plan row's "nothing builds them"): Air Step builds one per cast, the scooter one every 2 s under its 12 s `air_scooter` buff, and a hit knocks you off (the ride ends with the buff); Air Step's dash and 3 charges are gone. Gust's old `gust_wind` sprite is dropped (the air draws it). Glide puffs come from each gliding hero's velocity, so every player's glide puffs alike. |
+| 2026-11-30 | Air physics phase 3 (the 21 Air abilities' gameplay) built; the looks wired to cast events | Host: `AirEntities` (Tornado dragged with `air_drag` intents, Hurricane and the Eye of the Storm, Storm Front, Pressure Lock, Updraft's slam, Air Sphere's reflect, the scooter's shove) in every snapshot (`air`); movement through `AirMove`; debug `cast <ability> [x y]`. My choices: hits as small abilities (`content/abilities/air_*_hit.tres`, tree Air for Mastery); an ability whose gameplay the Air rules run may have no effects (`AbilityDef.gameplay_by_rules`); Pressure Lock closes on the aimed point within 6 tiles, as the bench (its target point); Updraft throws its target and anyone in the column for 2 s; Air Sphere goes on the target, else the unit nearest the aim, else you; a glide crosses holes (`Mover.resolve_terrain`). **Wind charges kept** (changing the plan row's "nothing builds them"): Air Step builds one per cast, the scooter one every 2 s under its 12 s `air_scooter` buff, and a hit knocks you off (the ride ends with the buff); Air Step's dash and 3 charges are gone. Gust's old `gust_wind` sprite is dropped (the air draws it). Glide puffs come from each gliding hero's velocity, so every player's glide puffs alike. |
 | 2026-11-30 | Air physics phase 2 (the rules) built | The bench's verb rules run on the GPU fire (push turning with target picking, chain, cut, spin brake/hold/pulse, sphere, starve, lift heat and the fire tornado, neutral slowing, own-side glance) and on the rope and mist; the host's rules in `AirHostRules`. My choices: a stagger interrupts and silences 1.5 s (`air_staggered`) without extra damage (the turned flame's hit is the look); bosses are only interrupted; mist heal 0.25 × the Air ability's tier-default heal, once per ally per cast (Push: the caster and the waterbender; Spin: allies within 2 tiles of the waterbender); ripped water goes back to the pouch and Water stances are refused for `rip_t` (3 s, `water_ripped`); cut and pinned water go back to the pouch; the push target is picked from the caster's position each frame; lifts and a Tornado are lit by ally fire when an ally fire effect's flame line passes within 2.5 core radii (the CPU judges it, no GPU readback); the cut's turning has no 25-cell cap on the GPU (a random share only). Approved settings of all 21 abilities in `data/air_settings.gd` (`AirSettings`). |
 | 2026-11-30 | Air physics: phases 2–5 run without stopping for approval; ally and enemy flame outlines (green, red) only near air | User request. My choices: "near air" = a fire window the air reached in the last 2 s (120 steps); turned (gold) flame keeps its outline always (it only exists because of air); the still-air rule stays limited to windows the air reached in the last 10 s; blown-out flame keeps the bench's darkest shade. |
 | 2026-11-30 | Air physics plan approved (`docs/AIR_PHYSICS_PLAN.md`): the bench wins over the kits on every Air ability's look and gameplay (Air Step a 10 s glide, Tornado dragged, Suffocate a starve sphere, Air Scooter a 12 s ride, Air Blast and Gust as fronts); all 13 unbuilt Air abilities built; `fire-optimization` merged in | User answers. The plan's structure as proposed: fragment passes on the fire's windows (no compute on GL Compatibility), the air as analytic shapes sampled on the CPU elsewhere, a fire owner texture, ally judged per viewer. Not answered, so my recommendations stand until changed: stagger when the enemy caster is within 3.5 tiles; mist heal 0.25 × the ability's tier-default heal, once per ally per cast; Air Step's glide speeds kept as approved (2.25–3 tiles/s); Sky Dancer flies over anything but sight-blocking tiles; lifted enemies stay on the ground for gameplay (rooted or stunned, silenced); held Air abilities use the kits' `held` key, Stolen Breath's 2 s is look only. Wind charges: nothing builds them once Air Step and Air Scooter follow the bench (the code stays). |

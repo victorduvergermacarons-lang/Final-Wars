@@ -293,7 +293,7 @@ func _ground_window(tiles: Array, ab: StringName, grid: GridModel, zone: ZoneDef
 ## An Air ability went off: its wind pushes the fire's air from `from` toward `to`.
 func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> void:
 	for ev in events:
-		if str(ev.get("type", "")) == "cast" and bool(ev.get("air", false)):
+		if str(ev.get("type", "")) in ["cast", "cast_start"] and bool(ev.get("air", false)):
 			start_air(ev)
 			continue
 		if str(ev.get("type", "")) in ["cast", "release"] and bool(ev.get("fire", false)):

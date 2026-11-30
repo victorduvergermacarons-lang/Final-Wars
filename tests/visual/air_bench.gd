@@ -5,7 +5,8 @@ extends Node
 ## rope. Air Palm, Gust (held), Air Blast and Vortex are cast at the enemy fire and at the
 ## ally water, at Air Mastery 0 and 1000; screenshots at a few moments and frame times.
 ##   SHOTS_DIR=<dir> godot --path . res://tests/visual/air_bench.tscn
-## AIR_ONLY=A01,A06 picks abilities; AIR_MASTERY=0 one mastery.
+## AIR_ONLY=A01,A06 picks abilities; AIR_MASTERY=0 one mastery; AIR_REAL=1 casts through the
+## game (the host's cast, its event, the view's look) instead of starting the look directly.
 
 var out_dir := OS.get_environment("SHOTS_DIR").path_join("") if OS.get_environment("SHOTS_DIR") != "" else ProjectSettings.globalize_path("user://shots/")
 var game: Game
@@ -118,7 +119,16 @@ func _run() -> void:
 				var to := E_FIRE if tgt == "efire" else A_WATER
 				var from := AirField.cell_of(hero.move.pos)
 				held = true
-				AirKinds.start(view.fire.air, id, from, from + to, float(m), 1.0, func(): return held, hero.id)
+				if OS.get_environment("AIR_REAL") == "1":
+					# Through the game: the host's cast, its event, the view's look (phase 3).
+					Mastery.add_permanent(hero, "Air", float(m) - Mastery.permanent(hero, "Air"))
+					hero.refresh_stats()
+					var aim := _world(to)
+					if id in [&"A07", &"A12", &"A16", &"A11"]:
+						aim = foe.move.pos
+					world.submit(hero.id, {"type": "debug", "line": "cast %s" % id, "aim": aim}) # as a player would
+				else:
+					AirKinds.start(view.fire.air, id, from, from + to, float(m), 1.0, func(): return held, hero.id)
 				var ms := Vector2.ZERO
 				var n := 0
 				if OS.get_environment("AIR_DEBUG") == "1":

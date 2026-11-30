@@ -1279,6 +1279,14 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 	var now: float = session.now()
 	if e is Enemy and e.alive and e.def.enrage_buff != null and e.buffs.has(e.def.enrage_buff.id, now):
 		color = Color(ENRAGE_TINT, color.a) # Molten Fury: glowing hotter
+	var pose := _air_pose(e)
+	var up := float(pose.up) * s
+	if up >= 1.0:
+		# Thrown up, snared or carried by the air: drawn up there, its shadow on the ground.
+		draw_set_transform(feet, 0.0, Vector2(1.0, 0.5))
+		draw_circle(Vector2.ZERO, 11.0, Color(0, 0, 0, 0.3 * color.a))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		feet.y -= roundf(up)
 	var lunge := float(pick.get("lunge", 0.0))
 	if lunge != 0.0:
 		# Attack fallback (no attack art): a short lunge toward its facing.
@@ -1286,6 +1294,11 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 		feet += (toward.normalized() * lunge * s).round()
 	var tip := float(pick.get("tip", 0.0))
 	var flip: bool = pick.get("flip", false)
+	var squash := float(pose.squash)
+	if squash < 1.0 and tip <= 0.0 and not flip:
+		# Pressure Lock: squashed flat about its feet while the air holds it down.
+		draw_set_transform(feet, 0.0, Vector2(1.0, squash))
+		feet = Vector2.ZERO
 	if tip > 0.0 or flip:
 		# Death fallback (no death art): tips over onto its side about its feet.
 		# Mirrored rows (CreatureArtDef.mirror_rows): flipped left to right about the feet.
@@ -1300,9 +1313,49 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 		var plain: SpriteFrames = _frames_cache[art][1]
 		var body := plain.get_frame_texture(name, mini(pick.frame, plain.get_frame_count(name) - 1)) if plain != null else tex
 		draw_texture_rect(body, rect, false, Color(FLASH_STRENGTH, FLASH_STRENGTH, FLASH_STRENGTH, color.a))
-	if tip > 0.0 or flip:
+	if tip > 0.0 or flip or squash < 1.0:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if bool(pose.stars):
+		# Staggered by its own turned flame: stars circling over its head.
+		var head := rect.position + Vector2(rect.size.x * 0.5, (art.head_y - 2.0) * s)
+		if squash < 1.0:
+			head = feet
+		var t: float = session.render_time()
+		for k in 3:
+			var an: float = t * 4.0 + float(k) * TAU / 3.0
+			var p := (head + Vector2(cos(an) * 7.0 * s, sin(an) * 2.5 * s)).round()
+			draw_rect(Rect2(p - Vector2(s, s) * 0.5, Vector2(s, s)), Color(1.0, 0.85, 0.3, color.a))
+			draw_rect(Rect2(p + Vector2(-s * 1.5, -s * 0.5), Vector2(s * 3.0, s)), Color(1.0, 0.85, 0.3, 0.45 * color.a))
 	return true
+
+
+## Air physics: how the air holds a unit now. "up": art px above its feet (thrown up by
+## Updraft, snared, carried by Tornado or the Eye of the Storm), eased per unit so a slam
+## comes down fast; "squash": its height scale (pinned by Pressure Lock); "stars":
+## staggered. Heights are the bench's px x 1.55, as the fire's.
+var _air_up := {}
+func _air_pose(e: Actor) -> Dictionary:
+	var now: float = session.now()
+	var t: float = session.render_time()
+	var r: AirRulesDef = fire.air_rules
+	var b := e.buffs
+	var want := 0.0
+	if e.alive:
+		if b.has(&"air_lifted", now):
+			want = r.up_z
+		elif b.has(&"air_caught", now):
+			want = 14.0 + sin(t * 5.0 + float(e.id)) * 3.0
+		elif b.has(&"air_snared", now):
+			want = 18.0 + sin(t * 3.0 + float(e.id)) * 1.5
+	want *= 1.55
+	var cur := float(_air_up.get(e.id, 0.0))
+	cur = move_toward(cur, want, (6.0 if want > cur else 30.0) * maxf(want, cur) * get_process_delta_time() + 0.5)
+	if cur <= 0.01 and want <= 0.0:
+		_air_up.erase(e.id)
+	else:
+		_air_up[e.id] = cur
+	return {"up": cur, "squash": r.lock_squash if e.alive and b.has(&"air_pinned", now) else 1.0,
+			"stars": e.alive and b.has(&"air_staggered", now)}
 
 
 ## An NPC, quest board, object or caravan. With art (NpcDef.art) it is drawn like

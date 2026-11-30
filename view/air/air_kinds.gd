@@ -272,6 +272,7 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 		&"A18": # Pressure Lock: a ring closing in, then the air pressed down and held
 			var r0 := float(P.R) * 1.6
 			var pe := [null]
+			from = to # it closes on the aimed point (the bench's tg)
 			air.add_front({"ox": from.x, "oy": from.y, "a": 0.0, "r": r0, "r0": r0, "c": -float(P.ring), "th": 2.5, "s0": P.str,
 					"sign": -1.0, "carry": 0.3, "side": side,
 					"on_end": func(_q: Dictionary) -> void:

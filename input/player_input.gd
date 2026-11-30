@@ -153,6 +153,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _aiming.is_empty() and _aim_input(event):
 		get_viewport().set_input_as_handled()
 		return
+	if _tornado_drag(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed(&"target_next"):
 		_target_next_enemy()
 	elif (event.is_action_pressed(&"target_clear") or event.is_action_pressed(&"cancel_aim")) \
@@ -180,6 +183,41 @@ func _unhandled_input(event: InputEvent) -> void:
 				press_button(i)
 				get_viewport().set_input_as_handled()
 				return
+
+
+## Tornado (air physics): while your Tornado is up, the left button drags it. Pressing sets
+## the point to drag from (`air_drag` with restart); dragging sends the mouse's point, and
+## the host sends it off along that line, faster the longer the drag. True if used.
+var _dragging_tornado := false
+var _last_drag := Vector2.INF
+func _tornado_drag(event: InputEvent) -> bool:
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT) and not (event is InputEventMouseMotion):
+		return false
+	if event is InputEventMouseButton and not event.pressed:
+		var was := _dragging_tornado
+		_dragging_tornado = false
+		return was
+	if event is InputEventMouseMotion and not _dragging_tornado:
+		return false
+	if not _own_tornado():
+		_dragging_tornado = false
+		return false
+	var restart := event is InputEventMouseButton
+	_dragging_tornado = true
+	var p := mouse_point(null)
+	if restart or p.distance_to(_last_drag) >= 0.1: # a tenth of a tile: no flood of intents
+		_last_drag = p
+		session.send_intent({"type": "air_drag", "point": p, "restart": restart})
+	return true
+
+
+func _own_tornado() -> bool:
+	if not session.has_method("air_areas"):
+		return false
+	for en in session.air_areas():
+		if str(en.get("kind", "")) == "tornado" and int(en.get("caster", -1)) == session.local_hero_id:
+			return true
+	return false
 
 
 ## Right-click on another player out of combat opens Trade / Duel (in combat the

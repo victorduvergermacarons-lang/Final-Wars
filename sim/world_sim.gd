@@ -814,6 +814,12 @@ func intent_ack(hero_id: int) -> int:
 	return _acks.get(hero_id, 0)
 
 
+func _is_channel_tick(event: Dictionary) -> bool:
+	var c := get_actor(int(event.get("source", -1)))
+	return c != null and not c.casting.is_empty() and str(c.casting.get("kind", "")) == "channel" \
+			and (c.casting.ability as AbilityDef).id == StringName(event.get("ability", ""))
+
+
 ## The last point each hero aimed a cast at (fire physics: the looks go there).
 var _cast_aims := {}
 
@@ -821,7 +827,11 @@ var _cast_aims := {}
 func emit(event: Dictionary) -> void:
 	if event.get("type", "") in ["cast", "release"] and not event.has("fire"):
 		_add_fire_look(event)
-	if event.get("type", "") == "cast" and not event.has("air"):
+	# An Air ability's air starts once: when it goes off, or as its channel starts (Gust,
+	# Suffocate); a channel's ticks (a "cast" each) don't start it again.
+	var et: String = event.get("type", "")
+	if (et == "cast" and not _is_channel_tick(event) or et == "cast_start" and event.get("kind", "") == "channel") \
+			and not event.has("air"):
 		_add_air_look(event)
 	_events.append(event)
 	_record(event)
