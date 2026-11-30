@@ -82,3 +82,15 @@ func test_starving_air_never_heals_or_heats_allies() -> void:
 			assert_eq(AirField.flags_of(el) & 1, 1, "%s: no ally" % id)
 	# and the host's mist heal leaves Starve out (test_air_host_rules covers Stolen Breath)
 	assert_false("Push" in AirHostRules.verbs(&"A12") or "Spin" in AirHostRules.verbs(&"A12"))
+
+
+func test_the_sphere_flings_on_its_casters_next_cast() -> void:
+	var fx := FireEffects.new()
+	AirKinds.start(fx.air, &"A11", Vector2(10, 10), Vector2(10, 10), 0.0, 1.0, Callable(), 7)
+	var sphere: Dictionary = fx.air.els[0]
+	fx.air.step()
+	fx.on_events([{"type": "cast", "source": 8, "ability": &"F03"}], {})
+	assert_eq(int(sphere.get("fling", 0)), 0, "someone else's cast: nothing")
+	fx.on_events([{"type": "cast", "source": 7, "ability": &"F03"}], {})
+	assert_eq(int(sphere.fling), 45, "its caster's: flung out all round")
+	assert_eq(AirField.flags_of(sphere) & 32, 32)

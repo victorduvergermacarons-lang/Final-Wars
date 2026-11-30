@@ -46,7 +46,9 @@ gameplay; see **Fire physics** and `docs/playtest-checklist-fire-physics.md`. **
 enemies, people, spawns, graveyards, objects, landmarks and doors; resize maps; link edges; make
 new maps; change their shape (maps need not be rectangles, 2026-11-17); see **Map editor** and `docs/map-editor.md`. **Critters, the stag, the Foreman, dungeon fixes** (branch
 `feature/critters-boss-fixes`, 2026-11-19): see that section. **Loot, boss rolls, binding, trading,
-duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2026-11-19): see those sections. **Controller support and Hades-style controls** (branch `feature/controller`, 2026-11-22): a 4-slot ability wheel, the same layout on keyboard and controller; see **Controller and Hades-style controls**. **Two stances per element and their ultimates** (branch `feature/stances-ultimates`, 2026-11-28), menus with a controller, Exit Game; see **Two stances per element, ultimates, menus with a controller**. **The fire and water physics merged in** (2026-11-29, from `fire-optimization`, which holds `main`: the stance rework, icons, threat, water and fire physics): see **Merge with the fire and water physics**. Tile steps, step
+duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2026-11-19): see those sections. **Controller support and Hades-style controls** (branch `feature/controller`, 2026-11-22): a 4-slot ability wheel, the same layout on keyboard and controller; see **Controller and Hades-style controls**. **Two stances per element and their ultimates** (branch `feature/stances-ultimates`, 2026-11-28), menus with a controller, Exit Game; see **Two stances per element, ultimates, menus with a controller**. **The fire and water physics merged in** (2026-11-29, from `fire-optimization`, which holds `main`: the stance rework, icons, threat, water and fire physics): see **Merge with the fire and water physics**. **Air physics** (branch `feature/air-physics`,
+2026-11-30, all 5 phases): the air on the GPU beside the fire, its rules on fire and water, all 21 Air
+abilities from the approved bench; see **Air physics** and `docs/playtest-checklist-air-physics.md`. Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -1966,11 +1968,28 @@ Fields are look only; gameplay comes from the host's shapes and data.
   (caster, target, Tornado); every gliding hero puffs (`AirKinds.glide_step`). Units:
   lifted, snared and carried units are drawn up in the air with their shadow below, pinned
   ones squashed to 0.45, staggered ones with circling stars (`WorldView._air_pose`).
+- **Air Sphere's fling:** its caster's next cast (of anything) flings what it caught out all
+  round (`FireEffects._fling_spheres`, the bench's startCast).
+- **Arriving late:** an area already up when a player joins or walks into the zone gets its
+  look from the host's area, that far along (`FireEffects._late_areas`).
+- **Performance** (`FireEffects.prof`, `AirParticles.prof`): looks that only show the wind
+  (dust, wisps, feathers, mist, steam, wind streaks) sample it on a grid remembered for the
+  step (`AirField.sample_coarse`, 2 cells; streaks and steam 4); at most 256 mist particles.
+  Four heroes casting Hurricane with the Eye, Tornado, Storm Front, Cyclone Spin and a held
+  Gust beside two Fire Streams and a rope (`AIR_STRESS=1`): the air's CPU time 50–90 ms → 23–35
+  ms a frame on this container's software renderer (no air: 0.1 ms), frames 165 → ~210 ms; a
+  desktop runs several times faster. One ability alone adds 0–20 ms there (Hurricane and
+  Storm Front the most).
 - **Debug:** `cast <ability> [x y]` casts for real (mastered if needed, cooldowns and mana
   reset). Bench: `tests/visual/air_bench.tscn` (`AIR_ONLY`, `AIR_MASTERY`, `AIR_REAL=1`
-  casts through the game).
+  casts through the game, `AIR_STRESS=1` the heavy case).
+- **Screenshots beside the bench:** `docs/air/air_contact_sheet_1.png` and `_2.png` (each
+  ability: the HTML bench left, the game right).
+- **Co-op check:** `tests/net/run_party_check.sh air` (Tornado cast and dragged, the catch,
+  a glide, Updraft's lift drawn in the air, Air Palm's push, a late joiner).
 - Tests: `test_air_field.gd`, `test_air_particles.gd`, `test_air_host_rules.gd`,
-  `test_air_move.gd`, `test_air_abilities.gd`.
+  `test_air_move.gd`, `test_air_abilities.gd`, `test_air_brief.gd`; GPU:
+  `tests/fire_gpu/run_fire_gpu_checks.sh` (a Vortex holds and flings enemy flame).
 
 ## Ability effects from the approved art (stance rework phase 3, 2026-11-23)
 
@@ -3523,6 +3542,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Air physics phases 4–5: performance, co-op, tests, docs | My choices: wind-only looks sample a 2-cell (streaks and steam 4-cell) grid per step; mist capped at 256 (a rope torn apart in a storm made 800; the heal is the host's); an area already up when a player arrives gets its look from the host's area, aged by its elapsed time (an area younger than 0.5 s waits for its cast event); Air Sphere flings on its caster's next cast of anything, as the bench. Found while checking: channelled Air abilities (Gust, Suffocate) emitted a cast on every tick, so their air and host rules restarted each tick; they now start once. Pre-existing, not fixed: `run_party_check.sh fire` fails the same way on the commit before this work (the late guest is never counted), `test_input_buffer.gd` doesn't parse, and the two-wolf balance test and a pad-menu test fail. |
 | 2026-11-30 | Air physics phase 3 (the 21 Air abilities' gameplay) built; the looks wired to cast events | Host: `AirEntities` (Tornado dragged with `air_drag` intents, Hurricane and the Eye of the Storm, Storm Front, Pressure Lock, Updraft's slam, Air Sphere's reflect, the scooter's shove) in every snapshot (`air`); movement through `AirMove`; debug `cast <ability> [x y]`. My choices: hits as small abilities (`content/abilities/air_*_hit.tres`, tree Air for Mastery); an ability whose gameplay the Air rules run may have no effects (`AbilityDef.gameplay_by_rules`); Pressure Lock closes on the aimed point within 6 tiles, as the bench (its target point); Updraft throws its target and anyone in the column for 2 s; Air Sphere goes on the target, else the unit nearest the aim, else you; a glide crosses holes (`Mover.resolve_terrain`). **Wind charges kept** (changing the plan row's "nothing builds them"): Air Step builds one per cast, the scooter one every 2 s under its 12 s `air_scooter` buff, and a hit knocks you off (the ride ends with the buff); Air Step's dash and 3 charges are gone. Gust's old `gust_wind` sprite is dropped (the air draws it). Glide puffs come from each gliding hero's velocity, so every player's glide puffs alike. |
 | 2026-11-30 | Air physics phase 2 (the rules) built | The bench's verb rules run on the GPU fire (push turning with target picking, chain, cut, spin brake/hold/pulse, sphere, starve, lift heat and the fire tornado, neutral slowing, own-side glance) and on the rope and mist; the host's rules in `AirHostRules`. My choices: a stagger interrupts and silences 1.5 s (`air_staggered`) without extra damage (the turned flame's hit is the look); bosses are only interrupted; mist heal 0.25 × the Air ability's tier-default heal, once per ally per cast (Push: the caster and the waterbender; Spin: allies within 2 tiles of the waterbender); ripped water goes back to the pouch and Water stances are refused for `rip_t` (3 s, `water_ripped`); cut and pinned water go back to the pouch; the push target is picked from the caster's position each frame; lifts and a Tornado are lit by ally fire when an ally fire effect's flame line passes within 2.5 core radii (the CPU judges it, no GPU readback); the cut's turning has no 25-cell cap on the GPU (a random share only). Approved settings of all 21 abilities in `data/air_settings.gd` (`AirSettings`). |
 | 2026-11-30 | Air physics: phases 2–5 run without stopping for approval; ally and enemy flame outlines (green, red) only near air | User request. My choices: "near air" = a fire window the air reached in the last 2 s (120 steps); turned (gold) flame keeps its outline always (it only exists because of air); the still-air rule stays limited to windows the air reached in the last 10 s; blown-out flame keeps the bench's darkest shade. |

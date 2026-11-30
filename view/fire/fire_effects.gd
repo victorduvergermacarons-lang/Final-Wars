@@ -303,6 +303,8 @@ func _ground_window(tiles: Array, ab: StringName, grid: GridModel, zone: ZoneDef
 ## An Air ability went off: its wind pushes the fire's air from `from` toward `to`.
 func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> void:
 	for ev in events:
+		if str(ev.get("type", "")) in ["cast", "cast_start"]:
+			_fling_spheres(int(ev.get("source", -1)))
 		if str(ev.get("type", "")) in ["cast", "cast_start"] and bool(ev.get("air", false)):
 			start_air(ev)
 			continue
@@ -401,6 +403,18 @@ func _late_areas() -> void:
 	for aid in _area_looks.keys():
 		if not live.has(aid):
 			_area_looks.erase(aid)
+
+
+## The bench's startCast: its caster's next cast flings an Air Sphere's catch (fire and
+## mist) out all round, and the sphere goes a second later.
+func _fling_spheres(caster_id: int) -> void:
+	if caster_id < 0:
+		return
+	for el in air.els:
+		if str(el.vis) == "sphere" and int(el.get("caster", -1)) == caster_id and int(el.age) > 0 \
+				and AirField.amp(el) > 0.0 and int(el.get("fling", 0)) <= 0:
+			el.fling = 45
+			el.life = mini(int(el.life), int(el.age) + 60)
 
 
 func _actor_of(id: int) -> Actor:

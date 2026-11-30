@@ -191,7 +191,7 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 			var holder := target_id if target_id >= 0 else caster_id
 			var foe := bool(world.get("foe", false))
 			var p0 := _pos(world, holder, to)
-			air.add_el({"k": "shell", "foe": foe, "x": p0.x, "y": p0.y, "R": P.R, "th": 1.4, "gam": P.spin, "q": P.push * 0.3,
+			air.add_el({"k": "shell", "caster": caster_id, "foe": foe, "x": p0.x, "y": p0.y, "R": P.R, "th": 1.4, "gam": P.spin, "q": P.push * 0.3,
 					"life": _secs(P.dur), "fin": 10, "fout": 25, "carry": 0.0, "vis": "sphere", "side": side,
 					"follow": func(e: Dictionary) -> void:
 						var p := _pos(world, holder, Vector2(e.x, e.y))
