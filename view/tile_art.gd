@@ -26,7 +26,11 @@ func texture(tile_id: int) -> Texture2D:
 	if not _textures.has(tile_id):
 		var path := data.tile_path(tile_id)
 		_textures[tile_id] = load(path) if ResourceLoader.exists(path) else null
-	return _textures[tile_id]
+	return WorldLighting.with_normals(_textures[tile_id]) if use_normals else _textures[tile_id]
+
+
+## Tiles carry their normal maps (lit maps; set by WorldView while one is shown).
+static var use_normals := false
 
 
 ## Where a tile's image goes so that a block's top face is centred on

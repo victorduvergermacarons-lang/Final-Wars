@@ -174,6 +174,10 @@ func apply_snapshot(snap: Dictionary) -> void:
 	time_scale = snap.get("time_scale", 1.0)
 	rules.dungeon_testing = snap.get("dungeon_testing", rules.dungeon_testing)
 	rules.timing_bars_enabled = snap.get("timing_bars", rules.timing_bars_enabled)
+	var day: Array = snap.get("day", [])
+	if day.size() == 2:
+		rules.day_offset = float(day[0])
+		rules.day_fixed = float(day[1])
 	projectiles = snap.get("projectiles", [])
 	telegraphs = snap.get("telegraphs", [])
 	way_out = snap.get("way_out")

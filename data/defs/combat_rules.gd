@@ -52,6 +52,14 @@ const GAME_SPEED_MAX := 2.0
 ## Off: heroes cast every ability straight away, without its bar (tests of
 ## ability effects use it).
 @export var timing_bars_enabled: bool = true
+
+@export_group("Time of day")
+## Shifts every map's day and night cycle (0 to 1 of a day; the debug `time` command).
+## Shared by every zone and sent to clients with each snapshot, so all players see
+## the same hour (lighting prototype, 2026-11-30).
+@export var day_offset: float = 0.0
+## ≥ 0: the day stands still at this point of the cycle (screenshots); < 0: it runs.
+@export var day_fixed: float = -1.0
 ## Power of an ability whose timing bar was missed (pressed outside the green and
 ## yellow zones, or not at all). Green and yellow zones give full power; yellow also
 ## makes every hit a critical strike. See TimingBarDef.

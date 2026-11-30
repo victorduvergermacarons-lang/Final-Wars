@@ -84,6 +84,8 @@ var _chunks: Array[Node2D] = []
 var _terrain_root: Node2D
 var _cache_on := true
 var _grid: GridModel # the map this view was built for
+## The map's lighting (WorldLighting), when it has a LightingDef; null otherwise.
+var lighting: WorldLighting
 var _row_index := {} # tile -> its position in its depth row's drawing order
 var _heights_seen := PackedInt32Array()
 var _max_height := 0
@@ -115,6 +117,11 @@ func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
 	_grid = grid
 	if use_terrain_cache and _art != null: # placeholder maps are tiny; drawn in full
 		_build_terrain_cache(grid)
+	if zone.lighting != null:
+		lighting = WorldLighting.new()
+		add_child(lighting)
+		lighting.setup(self, session, zone.lighting)
+	TileArt.use_normals = lighting != null
 
 
 ## True once the session has moved to another map: this view is being replaced
@@ -155,6 +162,10 @@ func _process(delta: float) -> void:
 	var t: float = session.render_time()
 	_float_texts = _float_texts.filter(func(f): return t - f.t < FLOAT_TEXT_SECONDS)
 	_update_terrain_cache()
+	if lighting != null and lighting.update(t):
+		lighting.forget_shading()
+		for chunk in _chunks:
+			chunk.queue_redraw()
 	_update_sense(t)
 	queue_redraw()
 
@@ -268,6 +279,8 @@ func _update_terrain_cache() -> void:
 						_chunks[row / CHUNK_ROWS].queue_redraw()
 		_heights_seen = heights.duplicate()
 		_max_height = _highest(_heights_seen)
+		if lighting != null:
+			lighting.forget_shading()
 
 
 ## Redraws the cached ground around `tiles` after their terrain or props changed
@@ -993,12 +1006,20 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	# With the terrain cache, water animates by itself (TileArt.animated_texture).
 	var live := _cached()
 	var anim: String = str(_art.data.terrains.get(terrain, {}).get("animation", "")) if live else ""
+	var shade := lighting.height_shade(h, _max_height) if lighting != null else Color.WHITE
+	# The sun's shadow darkens a tile as a whole, by the share of it the shadow covers:
+	# the grass tufts that overhang a tile's neighbours are drawn with their own tile, so
+	# a shape drawn over each tile would leave the tile grid showing.
+	var sun: Array = lighting.sun_shadow_cached(grid, _zone, p) if lighting != null else []
+	if not sun.is_empty():
+		var a: float = (sun[1] as Color).a * float(sun[2])
+		shade = Color(shade.r * (1.0 - a), shade.g * (1.0 - a), shade.b * (1.0 - a * 0.85))
 	for block in _art.column(terrain, p, h, front, _land_sides(p), session.render_time()):
 		var at := Iso.to_screen(Vector2(p), block[1])
 		if anim != "" and block[1] == h:
-			_art.draw_texture(canvas, _art.animated_texture(anim, p), at, Color.WHITE, clip)
+			_art.draw_texture(canvas, _art.animated_texture(anim, p), at, shade, clip)
 		else:
-			_art.draw(canvas, block[0], at, Color.WHITE, clip)
+			_art.draw(canvas, block[0], at, shade, clip)
 	if _art.data.is_water_terrain(terrain):
 		if live:
 			_art.draw_texture(canvas, _art.sparkle_texture(p), Iso.to_screen(Vector2(p), h), Color.WHITE, clip)
@@ -1217,6 +1238,40 @@ func scenery_items(grid: GridModel) -> Array:
 	return out
 
 
+var _frames_gen := {} # art -> WorldLighting.generation its frames were built for
+
+
+## Sheets with their normal maps (CanvasTextures) when lighting and normal maps are on.
+static func _with_normals(sheets: Dictionary) -> Dictionary:
+	var out := {}
+	for k in sheets:
+		out[k] = WorldLighting.with_normals(sheets[k])
+	return out
+
+
+## A unit's shadow on the ground away from the strongest light reaching it (lit maps):
+## its frame, darkened, stretched along the floor from its feet.
+func _draw_unit_shadow(tex: Texture2D, feet: Vector2, art: CreatureArtDef, lying: bool) -> void:
+	if lying:
+		return
+	var sh := lighting.unit_shadow(feet)
+	if sh.is_empty():
+		return
+	var d: LightingDef = lighting.def
+	var s := PixelCamera.ART_SCALE
+	var strength := clampf(float(sh.strength), 0.0, 2.0)
+	var dir: Vector2 = sh.dir
+	# Sprite space (feet at the origin, up = -y) onto the floor: up runs along `dir`,
+	# flattened to the 2:1 view; across stays across.
+	var length := clampf(d.unit_shadow_length * (0.4 + strength * 0.6) / 18.0, 0.35, 1.6)
+	var up_to := Vector2(dir.x, dir.y * d.light_squash).normalized() * length
+	var across := Vector2(1, 0) if absf(dir.x) < 0.9 else Vector2(0.5, 0.0)
+	draw_set_transform_matrix(Transform2D(across, -up_to, feet))
+	var rect := Rect2(-art.feet * s, Vector2(art.frame_size) * s)
+	draw_texture_rect(tex, rect, false, Color(0, 0, 0, d.unit_shadow_alpha * clampf(strength, 0.3, 1.0)))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
 ## Where a scenery piece (ZoneSprite) is drawn: its picture with its feet on the tile's
 ## top (shifted by its offset, lifted by its lift), whole art pixels.
 func zone_sprite_rect(grid: GridModel, sp: ZoneSprite) -> Rect2:
@@ -1231,7 +1286,7 @@ func draw_zone_sprite(canvas: CanvasItem, grid: GridModel, sp: ZoneSprite, clip 
 	var dest := zone_sprite_rect(grid, sp)
 	if not dest.has_area():
 		return
-	var tex: Texture2D = sp.texture
+	var tex: Texture2D = WorldLighting.with_normals(sp.texture) if lighting != null else sp.texture
 	if not clip.has_area():
 		canvas.draw_texture_rect(tex, dest, false)
 		return
@@ -1248,9 +1303,12 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 			else _animator.pick(e, art, session.render_time())
 	if pick.is_empty():
 		return false
-	if not _frames_cache.has(art):
+	if not _frames_cache.has(art) or _frames_gen.get(art, -1) != WorldLighting.generation:
 		var sheets: Dictionary = CreatureRecolor.sheets(art, get_tree().root) if art.recolor else {}
+		if lighting != null:
+			sheets = _with_normals(sheets if not sheets.is_empty() else art.sheets)
 		_frames_cache[art] = [art.build_sprite_frames(sheets), art.build_sprite_frames(art.flash_sheets) if not art.flash_sheets.is_empty() else null]
+		_frames_gen[art] = WorldLighting.generation
 	var frames: SpriteFrames = _frames_cache[art][0]
 	# A buff's look (Stone Skin: grey stone), except while its own end animation plays.
 	var look: StringName = _body_look(e, art)
@@ -1268,6 +1326,8 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 	var now: float = session.now()
 	if e is Enemy and e.alive and e.def.enrage_buff != null and e.buffs.has(e.def.enrage_buff.id, now):
 		color = Color(ENRAGE_TINT, color.a) # Molten Fury: glowing hotter
+	if lighting != null and alpha > 0.0:
+		_draw_unit_shadow(tex, feet, art, float(pick.get("tip", 0.0)) > 0.0)
 	var lunge := float(pick.get("lunge", 0.0))
 	if lunge != 0.0:
 		# Attack fallback (no attack art): a short lunge toward its facing.
