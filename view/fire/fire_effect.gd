@@ -26,6 +26,8 @@ var base_h := 0.0          # the ground height the fire sits on (levels)
 var caster_id := -1
 ## The flames' side as the viewer sees them (air physics): +1 the viewer's side, -1 hostile.
 var owner := 1.0
+## A side set from outside (benches: a stream with no live caster): used instead of the caster's.
+var side_fixed := 0.0
 var hero := Vector2.ZERO   # the caster, local cells
 var aim := 0.0             # radians, local (= world grid) angle
 var aim_t := 0.0

@@ -546,7 +546,7 @@ func _draw() -> void:
 		if not fx_by_tile.has(ft):
 			fx_by_tile[ft] = []
 		fx_by_tile[ft].append(item)
-	for item in fire.air_parts.items():
+	for item in fire.air_parts.items(fire.air):
 		var ft := Vector2i(item.pos)
 		if not grid.in_bounds(ft):
 			continue

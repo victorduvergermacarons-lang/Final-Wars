@@ -382,7 +382,7 @@ func advance(dt: float, actors: Array) -> void:
 			effects.erase(e)
 			continue
 		if sim.due(e.slot, dt) > 0:
-			e.owner = _side(e.caster_id, viewer, actors)
+			e.owner = e.side_fixed if e.side_fixed != 0.0 else _side(e.caster_id, viewer, actors)
 			sim.set_air(e.slot, air.pack(Vector2(e.origin) + e.follow, FireSim.MAX_AIR))
 			_follow(e, actors)
 			e.units = _units(e, actors)

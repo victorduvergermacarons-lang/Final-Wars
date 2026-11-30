@@ -28,6 +28,8 @@ const C_WB := Color8(58, 132, 214)
 const C_GREEN := Color8(143, 227, 154)
 const C_RED := Color8(255, 107, 94)
 const C_GOLD := Color8(255, 211, 107)
+const C_CLOUD := Color8(89, 98, 107)
+const C_CLOUD2 := Color8(61, 68, 75)
 
 var rules: AirRulesDef
 var height_scale := 1.55
@@ -226,8 +228,9 @@ func _step_tracers(air: AirField) -> void:
 # --- Drawing ----------------------------------------------------------------
 
 ## One item per tile holding something: {"airparts": self, "pos": tile, "list": [...]},
-## the list's entries [kind, data]. `ground_h(tile)` is the tile's height (levels).
-func items() -> Array:
+## the list's entries [kind, data]. With `air`, its fronts and shapes are drawn too
+## (the bench's drawFronts and drawEls, as points [x, y, z, colour, alpha]).
+func items(air: AirField = null) -> Array:
 	var by := {}
 	var put := func(x: float, y: float, kind: String, d) -> void:
 		var t := MoveState.tile_of(AirField.world_of(Vector2(x, y)))
@@ -244,7 +247,131 @@ func items() -> Array:
 		put.call(s.x, s.y, "splash", s)
 	for t in tracers:
 		put.call(t.x, t.y, "tracer", t)
+	if air != null:
+		for q in shape_points(air):
+			put.call(q[0], q[1], "pt", q)
 	return by.values()
+
+
+## The air's own shapes as points: the fronts' lines and the elements' looks (`vis`).
+func shape_points(air: AirField) -> Array:
+	var out := []
+	for q in air.fronts:
+		if int(q.delay) > 0:
+			continue
+		_front_points(q, out)
+	for e in air.els:
+		_el_points(e, out)
+	return out
+
+
+func _ring(out: Array, x: float, y: float, r: float, z: float, c: Color, a: float, n: int, ph := 0.0, gaps := false) -> void:
+	n = maxi(n, 1)
+	for k in n:
+		var t := float(k) / float(n) * TAU + ph
+		if gaps and sin(t * 3.0) < -0.3:
+			continue
+		out.append([x + r * cos(t), y + r * sin(t), z, c, a])
+
+
+func _front_points(q: Dictionary, out: Array) -> void:
+	var a := float(q.a)
+	var ca := cos(a)
+	var sa := sin(a)
+	var r := float(q.r)
+	if bool(q.line):
+		var hw := float(q.hw)
+		var n := roundi(hw * 2.0)
+		for k in n + 1:
+			var l := -hw + k
+			var x := float(q.ox) + ca * r - sa * l
+			var y := float(q.oy) + sa * r + ca * l
+			var edge := minf(1.0, (hw - absf(l)) / 8.0)
+			for z in [4, 9, 14, 19]:
+				if (k + z) % 5 != 0:
+					out.append([x, y, float(z), C_AIR, 0.55 * edge])
+		return
+	var span := float(q.span)
+	var a0 := a - span if span < PI else 0.0
+	var a1 := a + span if span < PI else TAU
+	var n := ceili((a1 - a0) * maxf(1.0, r) / 0.8)
+	var fade := minf(1.0, (float(q.range) + float(q.th) - r) / (2.0 * float(q.th))) if float(q.c) > 0.0 else 1.0
+	var al := (0.85 if bool(q.blade) else 0.45) * fade
+	for k in n + 1:
+		var t := a0 + (a1 - a0) * float(k) / float(n)
+		var x := float(q.ox) + r * cos(t)
+		var y := float(q.oy) + r * sin(t)
+		var edge := minf(1.0, (span - absf(t - a)) / (span * 0.35)) if span < PI else 1.0
+		if bool(q.low):
+			out.append([x, y, 0.0, C_AIR, 0.7 * fade])
+			out.append([x, y, 1.0, C_AIR2, 0.5 * fade])
+		elif bool(q.blade):
+			for z in range(6, 17):
+				out.append([x, y, float(z), C_AIR, al * edge * (1.0 - absf(z - 11) / 6.0)])
+		else:
+			var Z: Array = [3, 7] if float(q.spin) != 0.0 else ([2, 5] if float(q.sign) < 0.0 else [4, 9, 14])
+			for m in Z.size():
+				if (k + m * 3) % 7 == 0:
+					continue
+				var z := float(Z[m]) + roundf(sin(t * 5.0 + m * 2.0 + r * 0.3))
+				out.append([x, y, z, C_AIR if m == 1 else C_AIR2, al * edge * (1.1 if m == 1 else 0.8)])
+
+
+func _el_points(e: Dictionary, out: Array) -> void:
+	var a := AirField.amp(e)
+	if a <= 0.0:
+		return
+	var age := float(e.age)
+	var x := float(e.x)
+	var y := float(e.y)
+	var rc := float(e.rc)
+	match str(e.vis):
+		"vortex":
+			for rg in 4:
+				_ring(out, x, y, rc * (0.6 + rg * 0.55), 2.0 + rg * 1.5, C_AIR, 0.42 * a * (1.0 - rg * 0.15), 10 + rg * 4,
+						-age * 0.2 * (1.0 - rg * 0.15) + rg, true)
+		"tornado":
+			for rg in 8:
+				var sx0 := sin(age * 0.07 + rg * 0.6) * rg * 0.35
+				_ring(out, x + sx0, y, rc * (0.45 + rg * 0.3), 2.0 + rg * 5.0, C_AIR2 if rg > 5 else C_AIR, 0.5 * a, 8 + rg * 2,
+						-age * 0.25 * (1.0 - rg * 0.05) + rg * 0.9, true)
+		"updraft", "eye":
+			for k in 16:
+				var t := k * 2.4
+				var r := rc * (0.3 + 0.6 * float((k * 37) % 10) / 10.0)
+				var z0 := fmod(age * 1.4 + k * 9.0, 46.0)
+				for z in range(int(z0), int(z0) + 7):
+					out.append([x + r * cos(t), y + r * sin(t), float(z) + 2.0, C_AIR, 0.32 * a * (1.0 - z0 / 46.0)])
+		"suffocate", "drain":
+			var R0 := float(e.rv)
+			for z in [6, 14, 22]:
+				var zz := float(z) + (-6.0 if str(e.vis) == "drain" else 0.0)
+				_ring(out, x, y, R0 * (1.0 if z == 14 else 0.8), zz, C_AIR, (0.55 if z == 14 else 0.3) * a * (0.7 + 0.3 * sin(age * 0.2)), 40, age * 0.02)
+		"sphere":
+			var Rr := float(e.R)
+			var hz := Rr * 1.4
+			for k in range(-4, 5):
+				var hh := float(k) / 4.0
+				var r := Rr * sqrt(1.0 - hh * hh * 0.92)
+				_ring(out, x, y, r, hz * (1.0 + hh) * 0.9 + 2.0, C_AIR if k == 0 else C_AIR2, (0.55 if k == 0 else 0.35) * a,
+						maxi(10, roundi(r * 6.0)), age * 0.05 * (1.0 if k % 2 else -1.0), true)
+		"ball":
+			var r := rc / 0.7
+			for k in 3:
+				_ring(out, x, y, r * (1.0 - k * 0.25), float(e.get("hz", 2.0)) * 0.5 + k * 1.5, C_AIR2 if k else C_AIR, 0.7 * a, 14, -age * 0.5 + k, true)
+		"press":
+			var R := float(e.R)
+			var pul := 0.6 + 0.4 * sin(age * 0.25)
+			_ring(out, x, y, R, 0.0, C_AIR, 0.65 * a * pul, roundi(R * 8.0))
+			_ring(out, x, y, R * 0.97, 1.0, C_AIR2, 0.4 * a, roundi(R * 8.0))
+		"hurricane":
+			var Rr := float(e.R)
+			for arm in 4:
+				for k in 70:
+					var t := float(k) / 70.0
+					var r := Rr * (0.15 + 0.85 * t)
+					var th := arm * 1.571 - age * 0.012 - t * 3.2
+					out.append([x + r * cos(th), y + r * sin(th), 44.0 + float((k * 7) % 4), C_CLOUD if (k & 1) else C_CLOUD2, 0.55 * a * (1.0 - t * 0.5)])
 
 
 ## Screen position (canvas px) of a world-cell point z bench px above ground level h.
@@ -275,6 +402,10 @@ static func own_color(o: float) -> Color:
 func draw(canvas: CanvasItem, item: Dictionary, h: float) -> void:
 	for e in item.list:
 		var kind: String = e[0]
+		if kind == "pt":
+			var q: Array = e[1]
+			_px(canvas, screen(q[0], q[1], q[2], h), q[3], q[4])
+			continue
 		var d: Dictionary = e[1]
 		match kind:
 			"drop":
@@ -297,6 +428,7 @@ func draw(canvas: CanvasItem, item: Dictionary, h: float) -> void:
 				_px(canvas, p, c, 1.0, -1, 0); _px(canvas, p, c, 1.0, 1, 0)
 			"tracer":
 				_draw_tracer(canvas, d, h)
+
 			"part":
 				_draw_part(canvas, d, h)
 

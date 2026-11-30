@@ -39,6 +39,9 @@ var els: Array = []    ## Dictionaries (see add_el)
 var fronts: Array = [] ## Dictionaries (see add_front)
 var frame := 0
 var _acc := 0.0
+## Casts in progress (AirKinds): Callable(frame) -> bool, called at the start of every step,
+## kept while they return true (a held Gust adds its puffs each step).
+var runners: Array = []
 
 
 static func cell_of(world: Vector2) -> Vector2:
@@ -113,6 +116,10 @@ func advance(dt: float) -> int:
 ## carrying by spinning elements, wander; fronts travel, fade and end.
 func step() -> void:
 	frame += 1
+	for i in range(runners.size() - 1, -1, -1):
+		var r: Callable = runners[i]
+		if not r.is_valid() or not bool(r.call(frame)):
+			runners.remove_at(i)
 	for n in range(els.size() - 1, -1, -1):
 		var e: Dictionary = els[n]
 		e.age = int(e.age) + 1
@@ -162,6 +169,7 @@ func is_empty() -> bool:
 func clear() -> void:
 	els.clear()
 	fronts.clear()
+	runners.clear()
 
 
 ## The air at a world-cell point, as the bench's fields hold it there:
