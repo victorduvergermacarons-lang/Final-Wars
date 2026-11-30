@@ -6506,6 +6506,44 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "AN-05",
+   "asset": "Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base",
+   "act": "Creatures",
+   "prompts": [
+    {
+     "subject": "The red salamander hound dies: its legs buckle and it slumps down onto its belly, then rolls onto its side, head dropping to the ground and tail going limp, its glowing orange spots fading to dull dark red. It ends lying still.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/hound_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "Ark turtle turned to face north-east",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "approved/TR-03-5.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south-east",
+      "to_direction": "north-east"
+     },
+     "animations": []
+    }
+   ]
   }
  ]
 }
