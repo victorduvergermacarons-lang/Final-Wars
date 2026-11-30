@@ -166,6 +166,7 @@ func _process(delta: float) -> void:
 	if not burnt_changed.is_empty():
 		refresh_tiles(burnt_changed)
 	fire.water = ropes.water_points()
+	fire.viewer_id = session.local_hero_id
 	fire.advance(clampf(t - _fire_t, 0.0, 0.25) if _fire_t >= 0.0 else 0.0, session.actors())
 	fire.update_haze(self, get_viewport().get_canvas_transform().get_scale().x)
 	_fire_t = t

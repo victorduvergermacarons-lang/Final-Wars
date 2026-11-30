@@ -21,6 +21,11 @@ const SLOTS := COLS * ROWS
 const ATLAS := Vector2i(SW * COLS, SW * ROWS)
 const MAX_SOURCES := 64 ## per window a step (Inferno queues ~80 ground patches; phase 5)
 const MAX_UNITS := 8
+## Air items (AirField.pack) a window takes a step (the shader's AIR pass loops over 48).
+const MAX_AIR := 48
+## Steps after the air last reached a window during which its air rules run (the wind
+## coupling, the still air slowing down): the fire is as before where no air has been.
+const AIR_TAIL := 600
 const PRM_W := 16
 const BAND_W := 260
 const BAND_H := 128
@@ -114,6 +119,11 @@ var _prm := Image.create(PRM_W, SLOTS, false, Image.FORMAT_RGBAF)
 var _src := Image.create(MAX_SOURCES * 4, SLOTS, false, Image.FORMAT_RGBAF)
 var _gsrc := Image.create(MAX_SOURCES * 4, SLOTS, false, Image.FORMAT_RGBAF)
 var _gsrc_tex: ImageTexture
+var _air_el := Image.create(MAX_AIR * 5, SLOTS, false, Image.FORMAT_RGBAF)
+var _air_el_tex: ImageTexture
+var _air := {}             # slot -> this step's packed air items
+## The flames' sides drawn as outlines (green, red, gold; air physics).
+var side_outlines := true
 var _wall := Image.create(ATLAS.x, ATLAS.y, false, Image.FORMAT_R8)
 ## Per tile of every slot: steps the host's fire has left there (r) and its char fade (g).
 var _tile := Image.create(COLS * 8, ROWS * 8, false, Image.FORMAT_RGBAF)
@@ -144,6 +154,8 @@ func _ready() -> void:
 	_src_tex = ImageTexture.create_from_image(_src)
 	_gsrc.fill(Color(0, 0, 0, 0))
 	_gsrc_tex = ImageTexture.create_from_image(_gsrc)
+	_air_el.fill(Color(0, 0, 0, 0))
+	_air_el_tex = ImageTexture.create_from_image(_air_el)
 	_wall_tex = ImageTexture.create_from_image(_wall)
 	_tile.fill(Color(0, 0, 0, 0))
 	_tile_tex = ImageTexture.create_from_image(_tile)
@@ -196,7 +208,7 @@ func alloc(rate: float = 1.0) -> int:
 	for s in SLOTS:
 		if not _slots.has(s):
 			_slots[s] = {"rate": rate, "acc": 0.0, "steps": 0, "frames": 0, "fluid_last": -100000, "wet_last": -100000,
-					"fbox": Rect2i(), "gbox": Rect2i()}
+					"air_last": -100000, "fbox": Rect2i(), "gbox": Rect2i()}
 			_params[s] = {}
 			_units[s] = []
 			_sources[s] = []
@@ -213,6 +225,7 @@ func release(slot: int) -> void:
 	_units.erase(slot)
 	_sources.erase(slot)
 	_gsources.erase(slot)
+	_air.erase(slot)
 	_prm.set_pixel(4, slot, Color(0, 0, 0, 0))
 	_prm.set_pixel(0, slot, Color(0, 0, 0, 0))
 	_tile.fill_rect(Rect2i((slot % COLS) * 8, (slot / COLS) * 8, 8, 8), Color(0, 0, 0, 0))
@@ -231,6 +244,23 @@ func set_rate(slot: int, rate: float) -> void:
 ## widen, push, fade, brk, boom; plus "contact" 0/1/2, "bmul", "aim" and "wind").
 func set_params(slot: int, p: Dictionary) -> void:
 	_params[slot] = p
+
+
+## This step's air on the window (AirField.pack for its origin): wakes its fluid and grows
+## its box over the air's reach, so the wind gets to the fire there.
+func set_air(slot: int, items: Array) -> void:
+	if not _slots.has(slot):
+		return
+	_air[slot] = items.slice(0, MAX_AIR)
+	if items.is_empty():
+		return
+	var st: Dictionary = _slots[slot]
+	st.air_last = st.steps + 1
+	st.fluid_last = st.steps + 1
+	for it in _air[slot]:
+		var c := Vector2(it[1], it[2])
+		var r: float = (float(it[8]) if int(it[0]) < 10 else absf(float(it[3])) + float(it[4]) * 1.5 + float(it[14]) + 4.0)
+		_grow(slot, "fbox", Rect2i(Vector2i((c - Vector2(r, r)).floor()), Vector2i(ceili(2 * r) + 1, ceili(2 * r) + 1)))
 
 
 ## Round units (local cells) the fire flows around and bursts against.
@@ -408,6 +438,7 @@ func run() -> void:
 		var p: Dictionary = _params.get(s, {})
 		var srcs: Array = _sources.get(s, []) if st else []
 		var gsrcs: Array = _gsources.get(s, []) if st else []
+		var airs: Array = _air.get(s, []) if st else []
 		var aim: Vector2 = p.get("aim", Vector2.RIGHT)
 		var units: Array = _units.get(s, [])
 		var fluid := used and _fluid_on(s)
@@ -432,19 +463,28 @@ func run() -> void:
 				_gsrc.set_pixel(i * 4 + t, s, Color(v[t * 4], v[t * 4 + 1], v[t * 4 + 2], v[t * 4 + 3]))
 		# t5: (a slot taken anew starts empty: its state passes write zeros; ground sources;
 		# the fluid is awake: the bands draw its flames)
-		_prm.set_pixel(5, s, Color(1.0 if _clear_pending.has(s) else 0.0, float(gsrcs.size()), 1.0 if fluid else 0.0, 0.0))
+		_prm.set_pixel(5, s, Color(1.0 if _clear_pending.has(s) else 0.0, float(gsrcs.size()), 1.0 if fluid else 0.0,
+				float(p.get("owner", 1.0))))
+		var aired: bool = used and steps - int(_slots[s].air_last) <= AIR_TAIL
+		_prm.set_pixel(7, s, Color(float(airs.size()), 1.0 if aired else 0.0, float(p.get("temp", 0.85)), 0.0))
+		for i in airs.size():
+			var v: PackedFloat32Array = airs[i]
+			for t in 5:
+				_air_el.set_pixel(i * 5 + t, s, Color(v[t * 4], v[t * 4 + 1], v[t * 4 + 2], v[t * 4 + 3]))
 	_prm_tex.update(_prm)
 	_src_tex.update(_src)
 	_gsrc_tex.update(_gsrc)
+	_air_el_tex.update(_air_el)
 	_tile_tex.update(_tile)
 	if _wall_dirty:
 		_wall_tex.update(_wall)
 		_wall_dirty = false
 	(_passes.band.get_child(0).material as ShaderMaterial).set_shader_parameter("use_occ", 1 if optimize else 0)
+	(_passes.band.get_child(0).material as ShaderMaterial).set_shader_parameter("side_outlines", 1 if side_outlines else 0)
 	_keep_flip = not _keep_flip
 	var keep_now: String = "keep_a" if _keep_flip else "keep_b"
 	var keep_old: String = "keep_b" if _keep_flip else "keep_a"
-	for n in ["i_fa", "i_fb", "i_fc", "i_air"]:
+	for n in ["i_fa", "i_fb", "i_fc", "i_air", "i_fd"]:
 		(_passes[n].get_child(0).material as ShaderMaterial).set_shader_parameter("t_keep", _passes[keep_old].get_texture())
 	(_passes[keep_now].get_child(0).material as ShaderMaterial).set_shader_parameter("t_b", _passes[keep_old].get_texture())
 	for n in _order:
@@ -469,6 +509,8 @@ func run() -> void:
 		_sources[s] = []
 	for s in _gsources:
 		_gsources[s] = []
+	for s in _air:
+		_air[s] = []
 
 
 ## Whether a window's fluid runs this frame (optimization 1): while taken anew, and until
@@ -618,18 +660,27 @@ func _pass(name: String, pass_id: int, size: Vector2i, inputs: Dictionary, extra
 func _build() -> void:
 	var A := ATLAS
 	_pass("sol", 0, A, {})
-	# The state of the last frame is read by name: fa, fb, fc (P4, P5, P6) and air (the gradient).
-	var prev := {"t_fa": "fa", "t_fb": "fb", "t_fc": "fc", "t_air": "air", "t_sol": "sol"}
+	# The air this step (air physics): wind, lift, air left; spin, cut, side, carry.
+	_pass("aw1", 36, A, {})
+	_pass("aw2", 37, A, {})
+	var aw := {"t_w1": "aw1", "t_w2": "aw2"}
+	# The state of the last frame is read by name: fa, fb, fc, fd (P4, P5, P6, FD) and air (the gradient).
+	var prev := {"t_fa": "fa", "t_fb": "fb", "t_fc": "fc", "t_fd": "fd", "t_air": "air", "t_sol": "sol"}
+	prev.merge(aw)
 	_pass("i_fa", 1, A, prev)
 	_pass("i_fb", 2, A, prev)
 	_pass("i_fc", 3, A, prev)
 	_pass("i_air", 4, A, prev)
-	var inj := {"t_fa": "i_fa", "t_fb": "i_fb", "t_fc": "i_fc", "t_air": "i_air", "t_sol": "sol"}
+	_pass("i_fd", 38, A, prev)
+	var inj := {"t_fa": "i_fa", "t_fb": "i_fb", "t_fc": "i_fc", "t_fd": "i_fd", "t_air": "i_air", "t_sol": "sol"}
+	inj.merge(aw)
 	_pass("f_fa", 5, A, inj)
 	_pass("f_fb", 6, A, inj)
 	_pass("f_air", 7, A, inj)
 	_pass("f_ct1", 8, A, inj)
 	_pass("f_ct2", 9, A, inj)
+	_pass("f_fc", 39, A, inj)
+	_pass("f_fd", 40, A, inj)
 	_pass("s_fa", 10, A, {"t_a": "f_fa", "t_b": "f_fb", "t_sol": "sol"})
 	_pass("e0", 11, A, {"t_a": "s_fa", "t_sol": "sol"})
 	var last := "e0"
@@ -651,14 +702,15 @@ func _build() -> void:
 	_pass("tr", 20, A, {"t_a": "ext", "t_sol": "sol"})
 	_pass("p1", 21, A, {"t_a": "s_fa", "t_b": "ext", "t_e": "tr", "t_sol": "sol"})
 	_pass("p2", 22, A, {"t_a": "s_fa", "t_c": "f_fb", "t_e": "tr", "t_sol": "sol"})
-	_pass("p3", 23, A, {"t_a": "s_fa", "t_d": "i_fc", "t_e": "tr", "t_g": "p1", "t_sol": "sol"})
-	var fin := {"t_a": "s_fa", "t_c": "p2", "t_d": "p1", "t_e": "tr", "t_g": "p3", "t_sol": "sol"}
+	_pass("p3", 23, A, {"t_a": "s_fa", "t_d": "f_fc", "t_e": "tr", "t_g": "p1", "t_sol": "sol"})
+	var fin := {"t_a": "s_fa", "t_c": "p2", "t_d": "p1", "t_e": "tr", "t_g": "p3", "t_sol": "sol", "t_w2": "aw2"}
 	var f4 := fin.duplicate(); f4["t_b"] = "i_fa"
 	var f5 := fin.duplicate(); f5["t_b"] = "i_fb"
 	var f6 := fin.duplicate(); f6["t_b"] = "i_fc"
 	_pass("fa", 24, A, f4)
 	_pass("fb", 25, A, f5)
 	_pass("fc", 26, A, f6)
+	_pass("fd", 41, A, {"t_a": "s_fa", "t_b": "f_fd", "t_d": "p1", "t_e": "tr", "t_sol": "sol"})
 	# Contact sums: 128 -> 32 -> 8 -> 2 -> 1 per slot, ct2 beside ct1 at every level.
 	_pass("r1", 27, Vector2i(COLS * 64, ROWS * 32), {"t_a": "f_ct1", "t_b": "f_ct2"}, {"lvl_in": 128})
 	_pass("r2", 27, Vector2i(COLS * 16, ROWS * 8), {"t_a": "r1"}, {"lvl_in": 32})
@@ -675,7 +727,7 @@ func _build() -> void:
 	# What can draw where (the band pass skips the rest; fire-optimization, 2026-11-28).
 	_pass("occ", 35, Vector2i(COLS * 256, ROWS * BANDS), {"t_fa": "fa", "t_g1": "g1"}, {}, false)
 	_pass("floor", 34, Vector2i(COLS * BAND_W, ROWS * BANDS * FLOOR_H), {"t_g1": "g1", "t_g2": "g2"}, {}, false)
-	_pass("band", 29, Vector2i(COLS * BAND_W, ROWS * BANDS * BAND_H), {"t_fa": "fa", "t_fb": "fb", "t_fc": "fc", "t_g1": "g1", "t_air": "air", "t_occ": "occ"},
+	_pass("band", 29, Vector2i(COLS * BAND_W, ROWS * BANDS * BAND_H), {"t_fa": "fa", "t_fb": "fb", "t_fc": "fc", "t_fd": "fd", "t_g1": "g1", "t_air": "air", "t_occ": "occ"},
 			{"height_scale": height_scale}, false)
 	for n in _order:
 		var vp: SubViewport = _passes[n]
@@ -683,6 +735,7 @@ func _build() -> void:
 		var ins: Dictionary = vp.get_meta("inputs")
 		for k in ins:
 			m.set_shader_parameter(k, _passes[ins[k]].get_texture())
+		m.set_shader_parameter("t_air_el", _air_el_tex)
 		m.set_shader_parameter("t_prm", _prm_tex)
 		m.set_shader_parameter("t_src", _src_tex)
 		m.set_shader_parameter("t_gsrc", _gsrc_tex)

@@ -11,7 +11,11 @@ const float ZC = 13.0;       // chest height in reference px (heights x1.55 when
 
 uniform sampler2D t_fa : filter_nearest;   // F, fu, fv, AG
 uniform sampler2D t_fb : filter_nearest;   // D, B, Z0, AH
-uniform sampler2D t_fc : filter_nearest;   // ZH
+uniform sampler2D t_fc : filter_nearest;   // ZH, ZL (lift memory: tall pillars cool less, air physics)
+uniform sampler2D t_fd : filter_nearest;   // the flame's side (air physics): OW owner, TS turned share, SF flung out of a spin, SH spin hold
+uniform sampler2D t_w1 : filter_nearest;   // the air this step (air physics): wind u, v, lift, air left
+uniform sampler2D t_w2 : filter_nearest;   // spin, cut, the side of the strongest wind, carry
+uniform sampler2D t_air_el : filter_nearest; // per-slot air items (AirField.pack), 5 texels each (count prm(7).x)
 uniform sampler2D t_air : filter_nearest;  // u, v (and pass data in z, w)
 uniform sampler2D t_sol : filter_nearest;  // sol (0 open, 1 solid unit or wall, 2 slot border), edge factor
 uniform sampler2D t_prm : filter_nearest;  // per-slot parameters, row = slot
@@ -29,6 +33,22 @@ uniform int n_jac = 0;     // unused, kept for passes that may need a count
 uniform float band_rows = 15.0;
 uniform float height_scale = 1.55;
 uniform int blue_ramp = 0;
+// The shared air rules (air-physics-abilities.md, approved 2026-11-29; set from AirRulesDef).
+uniform float r_fpush = 0.06;
+uniform float r_blow_at = 3.5;
+uniform float r_blow = 0.05;
+uniform float r_fbreak = 0.2;
+uniform float r_flift = 1.0;
+uniform float r_spin_lift = 0.5;
+uniform float r_starve = 0.10;
+uniform float r_ally_push = 0.15;
+uniform float r_heat_amt = 60.0;
+uniform float r_enemy_mul = 2.5;
+uniform float r_air_drag = 0.02;
+uniform float r_spin_top = 12.0;
+uniform float r_spin_wrap = 0.25;
+uniform float r_spin_heat = 30.0;
+uniform int side_outlines = 1; // ally green, enemy red, turned gold (FireSim.side_outlines)
 
 struct Ctx { ivec2 cell; ivec2 so; ivec2 lc; int slot; };
 // Godot shaders have no mutable globals: every helper takes the fragment's Ctx X.
@@ -71,16 +91,24 @@ vec4 bil(Ctx X, sampler2D t, vec2 p) {
 #define AIR_STEP (prm(0).x > 0.5 && prm(0).y > 0.5)
 
 // The whole cell state, as the reference keeps it in its arrays.
-struct Cell { float F; float fu; float fv; float AG; float D; float B; float Z0; float AH; float ZH; float u; float v; };
+struct Cell { float F; float fu; float fv; float AG; float D; float B; float Z0; float AH; float ZH; float u; float v;
+	float ZL; float OW; float TS; float SF; float SH; };
 
+// The air physics' state (ZL, OW, TS, SF, SH) is read from t_fd and fc.y.
 Cell load(Ctx X, sampler2D fa, sampler2D fb, sampler2D fc, sampler2D air, ivec2 lc) {
-	vec4 a = at(fa, lc), b = at(fb, lc), c = at(fc, lc), w = at(air, lc);
+	vec4 a = at(fa, lc), b = at(fb, lc), c = at(fc, lc), w = at(air, lc), d = at(t_fd, lc);
 	Cell k;
 	k.F = a.x; k.fu = a.y; k.fv = a.z; k.AG = a.w;
 	k.D = b.x; k.B = b.y; k.Z0 = b.z; k.AH = b.w;
 	k.ZH = c.x; k.u = w.x; k.v = w.y;
+	k.ZL = c.y; k.OW = d.x; k.TS = d.y; k.SF = d.z; k.SH = d.w;
 	return k;
 }
+
+// The bench's sides, from the owner relative to the air's caster (o = OW x side):
+// ally 0.2..1.15, turned >= 1.15, enemy < -0.2 (and fire of neither side counts as enemy).
+bool is_ally(float o) { return o > 0.2 && o < 1.15; }
+bool is_turned(float o) { return o >= 1.15; }
 
 float z_of(float Z0, float ZH, float AH, float AG) {
 	float z = Z0 + ZH;
@@ -126,14 +154,17 @@ void fragment() {
 }
 #endif
 
-#if PASS >= 1 && PASS <= 4
+#if (PASS >= 1 && PASS <= 4) || PASS == 38
 // ---- INJECT: last step's contact explosion (boom), wind, then this step's sources ----
 Cell inject(Ctx X) {
 	Cell k = load(X, t_fa, t_fb, t_fc, t_air, LC);
 	if (prm(5).x > 0.5) { // a slot taken anew starts empty
 		k.F = 0.0; k.fu = 0.0; k.fv = 0.0; k.AG = 0.0; k.D = 0.0; k.B = 0.0; k.Z0 = 0.0; k.AH = 0.0; k.ZH = 0.0; k.u = 0.0; k.v = 0.0;
+		k.ZL = 0.0; k.OW = 0.0; k.TS = 0.0; k.SF = 0.0; k.SH = 0.0;
 	}
 	if (!STEPPING || is_sol(LC)) return k;
+	float own0 = prm(5).w; // the slot's flames' side (+1 the viewer's side, -1 hostile to the viewer)
+	float oxy = at(t_w1, LC).w; // the air left here (air physics: fire needs air)
 	bool edge2 = LC.x < 2 || LC.y < 2 || LC.x > SW - 3 || LC.y > SW - 3;
 	vec4 p3 = prm(3), p4 = prm(4), p2 = prm(2);
 	float fr = prm(0).z;
@@ -154,7 +185,14 @@ Cell inject(Ctx X) {
 		if (d <= r) {
 			float w = 1.0 - d / (r + 1.0);
 			vec2 n = d > 0.0 ? xy / d : vec2(0.0);
-			if (k.F < 0.05) { k.Z0 = zz; k.AH = 0.0; }
+			if (k.F < 0.05) {
+				k.Z0 = zz; k.AH = 0.0;
+				// the burst's side (the bench's boom): a burst of turned fire is enemy fire again
+				float own = c2.y / EE;
+				bool tn = abs(own) >= 1.15;
+				k.OW = tn ? -sign(own) : (own > 0.2 ? 1.0 : -1.0);
+				k.TS = 0.0;
+			}
 			k.F = max(k.F, min(Tin, Tin * w * 2.0));
 			k.B = max(k.B, min(1.0, w * 1.5));
 			float side = n.x * -ay + n.y * ax, sg = side < 0.0 ? -1.0 : 1.0;
@@ -175,6 +213,7 @@ Cell inject(Ctx X) {
 		vec4 c = texelFetch(t_src, ivec2(s * 4 + 2, SLOT), 0);
 		vec4 e = texelFetch(t_src, ivec2(s * 4 + 3, SLOT), 0);
 		int type = int(a.x + 0.5);
+		float own = e.y != 0.0 ? e.y : own0; // a source's side (float 13), else the slot's
 		if (type == 1) {
 			// emit(sx, sy, ax, ay, rad, temp, launch, wob, zz, ah, d0, bt)
 			vec2 sp = a.yz; vec2 dir = vec2(a.w, b.x); float rad = b.y;
@@ -184,8 +223,9 @@ Cell inject(Ctx X) {
 			float d = length(P - sp);
 			if (d > rad) continue;
 			float w = 1.0 - d / (rad + 0.35);
-			k.F = max(k.F, b.z * min(1.0, 0.3 + w * 1.2));
+			k.F = max(k.F, b.z * min(1.0, 0.3 + w * 1.2) * max(0.15, oxy));
 			k.AG = 0.0; k.D = c.w; k.B = e.x; k.ZH = 0.0; k.Z0 = c.y; k.AH = c.z;
+			k.OW = own; k.TS = 0.0;
 			float wob = c.x, launch = b.w;
 			k.fu = (dir.x - dir.y * wob) * launch; k.fv = (dir.y + dir.x * wob) * launch;
 		} else if (type == 2) {
@@ -204,6 +244,7 @@ Cell inject(Ctx X) {
 			k.F = max(k.F, ring > 0.5 ? T * jit * rw : T * min(1.0, 0.35 + w) * jit);
 			k.B = max(k.B, 0.6 + 0.4 * w); k.AG = 0.0; k.ZH = 0.0;
 			k.Z0 = zz + (ring > 0.5 ? 0.0 : dh * sqrt(max(0.0, 1.0 - q * q))); k.AH = 0.0;
+			k.OW = own; k.TS = 0.0;
 			k.D = max(k.D, 0.5);
 			float spd = S * (0.25 + 0.75 * q) * jit;
 			k.fu = n.x * spd; k.fv = n.y * spd;
@@ -213,6 +254,7 @@ Cell inject(Ctx X) {
 			if (edge2) continue;
 			if (any(notEqual(LC, ivec2(round(a.yz))))) continue;
 			k.F = max(k.F, a.w); k.B = b.x; k.AG = 0.0; k.D = b.y; k.ZH = 0.0; k.Z0 = b.z; k.AH = 0.0;
+			k.OW = own; k.TS = 0.0;
 			k.fu = b.w; k.fv = c.x;
 		} else if (type == 4) {
 			// air: 0 radial push (jet), 1 swirl toward a vortex (inferno), 2 a uniform push in a square
@@ -251,14 +293,16 @@ void fragment() {
 #elif PASS == 2
 	COLOR = vec4(k.D, k.B, k.Z0, k.AH);
 #elif PASS == 3
-	COLOR = vec4(k.ZH, 0.0, 0.0, 0.0);
+	COLOR = vec4(k.ZH, k.ZL, 0.0, 0.0);
+#elif PASS == 38
+	COLOR = vec4(k.OW, k.TS, k.SF, k.SH);
 #else
 	COLOR = vec4(k.u, k.v, 0.0, 0.0);
 #endif
 }
 #endif
 
-#if PASS >= 5 && PASS <= 9
+#if (PASS >= 5 && PASS <= 9) || PASS == 39 || PASS == 40
 // ---- FORCES: thrust, heating, widening, jet push, drag, contact with units ----
 // Reads the inject outputs as t_fa, t_fb, t_fc, t_air.
 float J(Ctx X, ivec2 lc) { vec4 a = at(t_fa, lc); vec4 b = at(t_fb, lc); return a.x * (1.0 - b.y); }
@@ -267,6 +311,24 @@ void fragment() {
 	Cell k = load(X, t_fa, t_fb, t_fc, t_air, LC);
 	vec4 ct1 = vec4(0.0), ct2 = vec4(0.0);
 	float fl = k.F;
+	// ---- the air (air physics): its wind drives the fire's air; air with neither wind nor
+	// flame in it slows down (only in windows the air has reached lately: prm(7).y) ----
+	vec4 w1 = at(t_w1, LC), w2 = at(t_w2, LC);
+	bool aired = prm(7).y > 0.5;
+	if (STEPPING && !is_sol(LC) && aired) {
+		if (abs(w1.x) + abs(w1.y) > 0.04) { k.u += 0.15 * (w1.x - k.u); k.v += 0.15 * (w1.y - k.v); }
+		else if (k.F < 0.02) { k.u *= 1.0 - r_air_drag; k.v *= 1.0 - r_air_drag; }
+		// carry (the bench's carryFlame): fronts and elements with carry drag the flame they pass
+		if (fl >= 0.02 && w2.w > 0.0 && abs(k.OW) < 1.15) {
+			float wm = length(w1.xy);
+			if (wm >= 0.05) {
+				float kc = w2.w * (is_ally(k.OW * w2.z) ? r_ally_push : 1.0);
+				vec2 n = w1.xy / wm;
+				float al = k.fu * n.x + k.fv * n.y;
+				if (al < wm) { k.fu += kc * (wm - al) * n.x; k.fv += kc * (wm - al) * n.y; k.D = max(k.D, 0.5); }
+			}
+		}
+	}
 	if (STEPPING && !is_sol(LC) && fl >= 0.02) {
 		vec4 p1 = prm(1), p2 = prm(2), p3 = prm(3);
 		float fr = prm(0).z;
@@ -274,7 +336,7 @@ void fragment() {
 		float widen = p2.y, push = p2.z, brk = p3.x;
 		float s = length(vec2(k.fu, k.fv));
 		if (k.AG < tts && s > 0.05) { k.fu += k.fu / s * thrust; k.fv += k.fv / s * thrust; }
-		if (k.AG < hts && k.B < 0.3) k.F = min(5.0, k.F + heat);
+		if (k.AG < hts && k.B < 0.3) k.F = min(5.0, k.F + heat * w1.w);
 		float ag = min(1.0, k.AG / 25.0), kw = widen * ag;
 		k.fu -= kw * 0.5 * (at(t_fa, LC + ivec2(1, 0)).x - at(t_fa, LC - ivec2(1, 0)).x);
 		k.fv -= kw * 0.5 * (at(t_fa, LC + ivec2(0, 1)).x - at(t_fa, LC - ivec2(0, 1)).x);
@@ -287,6 +349,45 @@ void fragment() {
 		k.fu *= 0.992; k.fv *= 0.992;
 		float opp = s > 0.05 ? -(k.fu * k.u + k.fv * k.v) / s : 0.0;
 		k.D = min(1.0, k.D + 0.2 * max(0.0, opp - 0.25));
+		// ---- the air's shared rules by side (the bench's fireStep, air physics phase 1) ----
+		if (aired) {
+			float o = k.OW * w2.z; // the owner as the air's caster sees it
+			bool al = is_ally(o), tu = is_turned(o), en = !al && !tu;
+			float ws = abs(w1.x) + abs(w1.y);
+			float temp = prm(7).z;
+			if (ws > 0.03) {
+				float wm = length(w1.xy);
+				vec2 n = w1.xy / wm;
+				float along = k.fu * n.x + k.fv * n.y, e = wm - max(0.0, along);
+				if (en) {
+					if (e > 0.0) { float kp = r_fpush * (0.5 + k.D + k.B); k.fu += kp * e * n.x; k.fv += kp * e * n.y; }
+					float ba = r_blow_at / r_enemy_mul;
+					if (e > ba) { k.F -= r_blow * r_enemy_mul * (e - ba) * min(1.0, k.F); k.D = min(1.0, k.D + r_fbreak * (e - ba)); }
+				} else if (al) {
+					if (e > 0.0) { float kp = r_fpush * r_ally_push * (0.5 + k.D); k.fu += kp * e * n.x; k.fv += kp * e * n.y; }
+					if (wm > 0.15 && fl > 0.08) { // barely moved, kept whole, and heated
+						k.D = max(0.0, k.D - 0.08);
+						float cap = temp * (1.0 + r_heat_amt / 100.0);
+						if (fl > 0.3 && k.F < cap) k.F = min(cap, k.F + 0.02 * (r_heat_amt / 100.0) * min(2.0, wm));
+					}
+				}
+			}
+			float spn = w2.x;
+			if (spn > 0.4) { // spin: picked up and whirled round with the wind (not cooled by height)
+				float sp = min(spn - 0.4, 1.0);
+				k.ZH = min(k.ZH + sp * r_spin_lift * 0.12, max(k.ZH, r_spin_top));
+				k.ZL = max(k.ZL, sp);
+				float ww = r_spin_wrap * sp * (al ? 0.2 : 1.0);
+				k.fu += ww * (w1.x - k.fu); k.fv += ww * (w1.y - k.fv);
+				if (al && fl > 0.3) { float cap = temp * (1.0 + r_spin_heat / 100.0); if (k.F < cap) k.F = min(cap, k.F + 0.02 * (r_spin_heat / 100.0) * sp + 0.002); }
+			}
+			if (w2.y > 0.0 && en) { k.F *= 1.0 - min(1.0, w2.y * r_enemy_mul); k.D = 1.0; } // cut: enemy flame only
+			if (w1.w < 0.999 && en) k.F -= r_starve * r_enemy_mul * (1.0 - w1.w) * min(1.0, k.F + 0.3); // starve: enemy flame only
+			float wl = w1.z;
+			if (wl > 0.02) { k.ZH += wl * r_flift; k.ZL = max(k.ZL, wl); } // lift
+			else if (wl < -0.02 && !al) { k.ZH = max(0.0, k.ZH + wl * r_flift * 2.0); k.B *= 0.96; } // pressed down: flattened
+			k.F = max(k.F, 0.0);
+		}
 		float hitS = 0.0;
 		bool sxp = is_unit(LC + ivec2(1, 0)), sxm = is_unit(LC - ivec2(1, 0));
 		bool syp = is_unit(LC + ivec2(0, 1)), sym = is_unit(LC - ivec2(0, 1));
@@ -301,7 +402,7 @@ void fragment() {
 				float w = min(4.0, hitS) * min(1.0, fl);
 				vec2 rel = vec2(LC) - vec2(64.0);
 				ct1 = vec4(w, rel.x * w, rel.y * w, fl * w);
-				ct2 = vec4(z_of(k.Z0, k.ZH, k.AH, k.AG) * w, 0.0, 0.0, 0.0);
+				ct2 = vec4(z_of(k.Z0, k.ZH, k.AH, k.AG) * w, k.OW * w, 0.0, 0.0);
 				k.B = 1.0;
 			}
 			float r = (hash(LC, fr, 3.0) - 0.5) * hitS * 1.6;
@@ -324,6 +425,10 @@ void fragment() {
 	COLOR = vec4(k.u, k.v, 0.0, 0.0);
 #elif PASS == 8
 	COLOR = ct1;
+#elif PASS == 39
+	COLOR = vec4(k.ZH, k.ZL, 0.0, 0.0);
+#elif PASS == 40
+	COLOR = vec4(k.OW, k.TS, k.SF, k.SH);
 #else
 	COLOR = ct2;
 #endif
@@ -477,7 +582,7 @@ void fragment() {
 }
 #endif
 
-#if PASS >= 21 && PASS <= 26
+#if (PASS >= 21 && PASS <= 26) || PASS == 41
 // ---- ADVECTION (BFECC for F) and the step's end ----
 // t_a = smoothed FA (F0, AG), t_b = extended velocity, t_c = forces FB (D, B, Z0, AH),
 // t_d = inject FC (ZH), t_e = trace offsets, t_g = P1 out (or P3 out for the last passes)
@@ -499,8 +604,8 @@ float advw(Ctx X, sampler2D tf, sampler2D t, int ch, vec2 off) {
 	}
 	return r;
 }
-#if PASS == 24 || PASS == 26
-struct Post { float F; float AG; float ZH; };
+#if PASS == 24 || PASS == 26 || PASS == 41
+struct Post { float F; float AG; float ZH; float ZL; };
 // F after BFECC and its clamp, then the reference's per-cell end of step.
 // t_g = P3 out (ZH', corrected F), t_c = forces FB, and P1 (FA forward) is t_e's partner: passed as t_d here.
 Post post(Ctx X, sampler2D p1, sampler2D p2, sampler2D p3) {
@@ -520,15 +625,22 @@ Post post(Ctx X, sampler2D p1, sampler2D p2, sampler2D p3) {
 	float AG = Ffwd > 1e-4 ? a1.w / Ffwd : 0.0;
 	if (F > 0.02) AG = min(AG + 1.0, 1000.0); else AG = 0.0;
 	float ZH = at(p3, LC).x;
-	if (is_sol(LC)) { o.F = 0.0; o.AG = AG; o.ZH = ZH; return o; }
+	float ZL = at(p3, LC).z * 0.97;
+	if (is_sol(LC)) { o.F = 0.0; o.AG = AG; o.ZH = ZH; o.ZL = ZL; return o; }
 	vec4 s = at(t_sol, LC);
 	if (s.y < 1.0) F *= s.y;
 	float B = at(p2, LC).w * 0.995;
-	if (F > 0.02) { ZH += 0.35 * B * min(1.0, F); if (ZH > 5.0) F *= 0.8; } else ZH = 0.0;
+	// lifted flame cools with height above 8 px, a pillar (ZL) less; spun flame isn't cooled (air physics)
+	if (F > 0.02) {
+		ZH += 0.35 * B * min(1.0, F);
+		if (at(t_w2, LC).x > 0.4) {}
+		else if (ZH > 5.0 + 40.0 * min(1.0, ZL)) F *= 0.8;
+		else if (ZH > 8.0) F *= 1.0 - 0.0035 * (ZH - 8.0);
+	} else { ZH = 0.0; ZL = 0.0; }
 	vec4 p2p = prm(2);
 	float c = min(F, (p2p.x + p2p.w * B + (F < 0.15 ? 0.012 : 0.0)) * (0.4 + F));
 	F = min(5.0, F - c);
-	o.F = F; o.AG = AG; o.ZH = ZH;
+	o.F = F; o.AG = AG; o.ZH = ZH; o.ZL = ZL;
 	return o;
 }
 #endif
@@ -553,9 +665,10 @@ void fragment() {
 #elif PASS == 23
 	// P3: ZH advected, and BFECC's corrected F: F0 + 0.5 (F0 - back(forward))  (t_g = P1)
 	float zh = sol ? 0.0 : adv1(X, t_d, 0, tr.xy);
+	float zl = sol ? 0.0 : adv1(X, t_d, 1, tr.xy);
 	float f0 = at(t_a, LC).x;
 	float back = sol ? 0.0 : bil(X, t_g, vec2(LC) + tr.zw).x;
-	COLOR = vec4(zh, f0 + 0.5 * (f0 - back), 0.0, 0.0);
+	COLOR = vec4(zh, f0 + 0.5 * (f0 - back), zl, 0.0);
 #elif PASS == 24
 	// P4: the new FA (t_d = P1, t_c = P2 is read through t_b here, t_g = P3); off-step: inject FA
 	if (!STEPPING) { COLOR = at(t_b, LC); }
@@ -573,12 +686,36 @@ void fragment() {
 		float z0 = Ff > 1e-4 ? a2.x / Ff : 0.0, ah = Ff > 1e-4 ? a2.y / Ff : 0.0;
 		COLOR = vec4(a2.z * 0.96, a2.w * 0.995, z0, ah);
 	}
-#else
-	// P6: the new FC (ZH)
+#elif PASS == 26
+	// P6: the new FC (ZH, ZL)
 	if (!STEPPING) { COLOR = at(t_b, LC); }
 	else {
 		Post o = post(X, t_d, t_c, t_g);
-		COLOR = vec4(o.ZH, 0.0, 0.0, 0.0);
+		COLOR = vec4(o.ZH, o.ZL, 0.0, 0.0);
+	}
+#elif PASS == 41
+	// FD: the flame's side, advected with the flame (t_b = forces FD, t_d = P1: F forward):
+	// OW and TS weighted by the flame, SF and SH as they are; a cell mostly of turned
+	// flame stays turned, a mix of turned and enemy flame counts as whichever has more.
+	if (!STEPPING) { COLOR = at(t_b, LC); }
+	else if (sol) { COLOR = vec4(0.0); }
+	else {
+		vec2 P = tr.xy;
+		float Ff = at(t_d, LC).x;
+		vec4 d;
+		if (Ff > 1e-4) {
+			d.x = advw(X, t_a, t_b, 0, P) / Ff;
+			d.y = advw(X, t_a, t_b, 1, P) / Ff;
+			// TS is signed: + turned to the viewer's side (OW 4), - turned against it (OW -4)
+			float ts = abs(d.y), sg = d.y < 0.0 ? -1.0 : 1.0, ow = d.x * sg;
+			if (ts > 0.12 && ow < 1.15 && ow > -0.2) {
+				if (ts > 0.5) d.x = 4.0 * sg;
+				else { d.x = -sg; d.y = 0.0; }
+			}
+		} else { d.x = 0.0; d.y = 0.0; }
+		d.z = adv1(X, t_b, 2, P) * 0.97;
+		d.w = adv1(X, t_b, 3, P);
+		COLOR = d;
 	}
 #endif
 }
@@ -717,6 +854,18 @@ void fragment() {
 			int dz = QY - yc;
 			if (dz < -hs || dz >= hs) continue;
 			float kq = (dz < 0 ? float(-dz) - 0.5 : float(dz) + 0.5) / float(hs);
+			// the flame's side (air physics): turned flame one shade brighter; the edge cells'
+			// top and bottom rows outlined green (the viewer's side), red (hostile), gold (turned)
+			float ow = at(t_fd, lc).x;
+			if (ow >= 1.15 && bd > 0) bd--;
+			if (side_outlines == 1 && abs(ow) > 0.2 && (dz == -hs || dz == hs - 1)) {
+				bool edge = at(t_fa, lc + ivec2(1, 0)).x <= 0.05 || at(t_fa, lc - ivec2(1, 0)).x <= 0.05
+						|| at(t_fa, lc + ivec2(0, 1)).x <= 0.05 || at(t_fa, lc - ivec2(0, 1)).x <= 0.05;
+				if (edge) {
+					col = vec4(ow >= 1.15 ? vec3(1.0, 0.827, 0.42) : ow > 0.2 ? vec3(0.561, 0.89, 0.604) : vec3(1.0, 0.42, 0.369), 1.0);
+					continue;
+				}
+			}
 			int bx = (QX + 4096) & 3, byy = (QY + 4096) & 3;
 			if (kq > 0.7 && BAY[bx | (byy << 2)] > 9) continue;
 			int q = bd + (kq > 0.7 ? 2 : kq > 0.4 ? 1 : 0);
@@ -906,5 +1055,118 @@ void fragment() {
 		}
 	}
 	COLOR = vec4(fl, gr, 0.0, 1.0);
+}
+#endif
+
+#if PASS == 36 || PASS == 37
+// ---- AIR (air physics phase 1): the air's fronts and elements this step, per cell ----
+// AirField.pack(): 5 texels an item in t_air_el's row of the slot, prm(7).x of them.
+// Element: (kind, x, y, amp) (gam, q, rc, lift) (reach, R or rv, th, ox) (down, starve, vx, vy) (carry, side)
+// Front:   (kind, ox, oy, r) (th, s, cos a, sin a) (span, spin, wake, carry) (cut, sign, hw, sign of c) (side)
+// Out: 36 = (wind u, v, lift, air left), 37 = (spin, cut, side of the strongest wind, carry).
+vec4 ael(int slot, int i, int t) { return texelFetch(t_air_el, ivec2(i * 5 + t, slot), 0); }
+void fragment() {
+	Ctx X = locate(FRAGCOORD.xy);
+	vec2 W = vec2(0.0);
+	float wl = 0.0, oxy = 1.0, spn = 0.0, cut = 0.0, side = 0.0, carry = 0.0;
+	int n = int(prm(7).x);
+	vec2 P = vec2(LC);
+	for (int i = 0; i < 48; i++) {
+		if (i >= n) break;
+		vec4 t0 = ael(SLOT, i, 0), t1 = ael(SLOT, i, 1), t2 = ael(SLOT, i, 2), t3 = ael(SLOT, i, 3), t4 = ael(SLOT, i, 4);
+		int kind = int(t0.x + 0.5);
+		vec2 wv = vec2(0.0);
+		float sd = 0.0, cy = 0.0;
+		if (kind < 10) {
+			float a = t0.w, gam = t1.x, q = t1.y, rc = t1.z, lift = t1.w, rm = t2.x;
+			vec2 dd = P - t0.yz;
+			float r2 = dot(dd, dd), r = sqrt(r2) + 1e-6;
+			if (a <= 0.0 || r > rm) continue;
+			float rc2 = rc * rc;
+			if (kind == 1) { // vort
+				float pr = 2.0 * r * rc / (r2 + rc2) * (1.0 - r / rm) * a;
+				wv = vec2(-dd.y * gam + dd.x * q, dd.x * gam + dd.y * q) / r * pr;
+				spn += abs(gam) * pr;
+				if (lift != 0.0) wl += lift * a * exp(-r2 / rc2);
+			} else if (kind == 2) { // blob (t3.zw = its velocity x strength)
+				float w = a * exp(-r2 / rc2);
+				wv = vec2(t3.z * w - dd.y / r * gam * w, t3.w * w + dd.x / r * gam * w);
+				spn += abs(gam) * w;
+				if (lift != 0.0) wl += lift * w;
+			} else if (kind == 3) { // shell
+				float R = t2.y, th = t2.z;
+				float bl = exp(-pow((r - R) / th, 2.0)) * a;
+				float qo = r > R ? q : -0.3 * q;
+				wv = vec2(-dd.y * gam + dd.x * qo, dd.x * gam + dd.y * qo) / r * bl;
+				spn += abs(gam) * bl;
+				if (lift != 0.0) wl += lift * bl;
+			} else if (kind == 4) { // void
+				float rv = t2.y;
+				float pr = 2.0 * r * rc / (r2 + rc2) * max(0.0, 1.0 - r / rm) * a;
+				float qi = abs(q), sg = gam != 0.0 ? gam : qi * 1.5;
+				wv = vec2(-dd.y * sg - dd.x * qi, dd.x * sg - dd.y * qi) / r * pr;
+				spn += abs(sg) * pr * 0.5;
+				float ins = clamp((rv - r) / 1.5 + 0.5, 0.0, 1.0);
+				if (ins > 0.0) oxy *= 1.0 - (1.0 - t2.w) * ins * a;
+			} else if (kind == 5) { // press
+				float R = t2.y, th = t2.z;
+				float ins = clamp((R - r) / 2.0 + 0.5, 0.0, 1.0);
+				float bl = exp(-pow((r - R) / th, 2.0)) * a;
+				wl -= t3.x * ins * a;
+				oxy *= 1.0 - t3.y * ins * a;
+				wv = dd / r * q * bl;
+			}
+			sd = t4.y; cy = t4.x;
+		} else {
+			float r = t0.w, th = t1.x, s = t1.y, ca = t1.z, sa = t1.w;
+			float span = t2.x, spin = t2.y, wake = t2.z;
+			vec2 dd = P - t0.yz;
+			if (s == 0.0) continue;
+			if (kind == 11) { // a straight wall
+				float hw = t3.z;
+				float d0 = max(0.0, r - th * (4.0 + 3.0 * wake)), d1 = r + th * 1.5;
+				float d = dd.x * ca + dd.y * sa, l = abs(-dd.x * sa + dd.y * ca);
+				if (d < d0 || d > d1) continue;
+				float wa = clamp((hw - l) / 3.0 + 0.5, 0.0, 1.0);
+				if (wa <= 0.0) continue;
+				float qq = (d - r) / th;
+				float w = qq > -1.2 ? exp(-qq * qq * 2.0) : 0.0;
+				if (qq < -1.0) w += wake * 0.5 * max(0.0, 1.0 + (qq + 1.0) / 4.0);
+				w *= wa;
+				if (w < 0.01) continue;
+				wv = vec2(ca, sa) * s * w;
+			} else { // an arc, ring or blade
+				float wr = th * (4.0 + 3.0 * wake), r0 = max(0.0, r - wr), r1 = r + th * 1.5;
+				float d = length(dd);
+				if (d < r0 || d > r1 || d < 0.5) continue;
+				vec2 nn = dd / d;
+				float wa = 1.0;
+				if (span < 3.14159265) {
+					float ang = acos(clamp(nn.x * ca + nn.y * sa, -1.0, 1.0));
+					wa = clamp((span - ang) / 0.1 + 0.5, 0.0, 1.0);
+					if (wa <= 0.0) continue;
+				}
+				float qq = (d - r) / th;
+				float w = qq > -1.2 ? exp(-qq * qq * 2.0) : 0.0;
+				if (t3.w > 0.0 && qq < -1.0) w += wake * 0.5 * max(0.0, 1.0 + (qq + 1.0) / 4.0);
+				w *= wa;
+				if (w < 0.01) continue;
+				vec2 tt = vec2(-nn.y, nn.x);
+				wv = (nn * t3.y + tt * spin) * s * w;
+				if (spin != 0.0) spn += abs(spin) * s * w * 0.5;
+				if (t3.x > 0.0 && abs(qq) < 0.7) cut = max(cut, t3.x * wa);
+			}
+			sd = t4.x; cy = t2.w;
+		}
+		W += wv;
+		float m = abs(wv.x) + abs(wv.y);
+		side += sd * m;
+		if (cy > 0.0 && m > 0.0) carry = max(carry, cy);
+	}
+#if PASS == 36
+	COLOR = vec4(W, wl, oxy);
+#else
+	COLOR = vec4(spn, cut, side >= 0.0 ? 1.0 : -1.0, carry);
+#endif
 }
 #endif

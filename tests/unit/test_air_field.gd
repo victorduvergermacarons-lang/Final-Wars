@@ -105,7 +105,7 @@ func test_pack_keeps_what_reaches_the_window() -> void:
 	var f := AirField.new()
 	_full(f.add_el({"k": "vort", "x": 200.0, "y": 200.0, "gam": 1.0, "rc": 4.0}))
 	_full(f.add_el({"k": "vort", "x": 2000.0, "y": 200.0, "gam": 1.0, "rc": 4.0}))
-	var items := f.pack(Vector2i(10, 10), 48) # the window covers cells 160..288
+	var items := f.pack(Vector2(10, 10), 48) # the window covers cells 160..288
 	assert_eq(items.size(), 1)
 	assert_eq(int(items[0][0]), AirField.KIND_VORT)
 	assert_almost_eq(float(items[0][1]), 40.0, 1e-6, "in the window's local cells")

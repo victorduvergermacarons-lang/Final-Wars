@@ -8,6 +8,11 @@ extends RefCounted
 
 var sim: FireSim
 var effects: Array[FireEffect] = []
+## The air (air physics): stepped here at 60 per second of game time; each stepping window
+## gets the fronts and elements that reach it.
+var air := AirField.new()
+## The player looking (their hero's actor id): flames are their side's or hostile to them.
+var viewer_id := -1
 
 ## CPU time (µs) the fire's GDScript side took this frame (syncing zones, stepping the
 ## looks, uploading their sources), and the most windows in use at once: for benches.
@@ -355,12 +360,19 @@ func advance(dt: float, actors: Array) -> void:
 	if sim == null:
 		return
 	var t0 := Time.get_ticks_usec()
+	air.advance(dt)
+	var viewer: Actor = null
+	for a in actors:
+		if a.id == viewer_id:
+			viewer = a
 	for e in effects.duplicate():
 		if e.finished():
 			sim.release(e.slot)
 			effects.erase(e)
 			continue
 		if sim.due(e.slot, dt) > 0:
+			e.owner = _side(e.caster_id, viewer, actors)
+			sim.set_air(e.slot, air.pack(Vector2(e.origin) + e.follow, FireSim.MAX_AIR))
 			_follow(e, actors)
 			e.units = _units(e, actors)
 			sim.set_units(e.slot, e.units)
@@ -372,6 +384,16 @@ func advance(dt: float, actors: Array) -> void:
 	sim.run()
 	cpu_us = Time.get_ticks_usec() - t0
 	windows_peak = maxi(windows_peak, effects.size())
+
+
+## +1 if the caster is on the viewer's side (or unknown), -1 if hostile to the viewer.
+static func _side(caster_id: int, viewer: Actor, actors: Array) -> float:
+	if viewer == null or caster_id == viewer.id:
+		return 1.0
+	for a in actors:
+		if a.id == caster_id:
+			return -1.0 if a.is_hostile_to(viewer) else 1.0
+	return 1.0
 
 
 ## The caster and the target move: the look follows them.

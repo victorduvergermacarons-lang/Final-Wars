@@ -24,6 +24,8 @@ var cast_pos := Vector2.ZERO
 var follow := Vector2.ZERO
 var base_h := 0.0          # the ground height the fire sits on (levels)
 var caster_id := -1
+## The flames' side as the viewer sees them (air physics): +1 the viewer's side, -1 hostile.
+var owner := 1.0
 var hero := Vector2.ZERO   # the caster, local cells
 var aim := 0.0             # radians, local (= world grid) angle
 var aim_t := 0.0
@@ -117,6 +119,7 @@ func step(sim: FireSim) -> void:
 	params["aim"] = Vector2(cos(aim), sin(aim))
 	params["ground"] = ground
 	params["bmul"] = bmul
+	params["owner"] = owner
 	for k in ["gspread", "gh"]:
 		if p.has(k):
 			params[k] = p[k]

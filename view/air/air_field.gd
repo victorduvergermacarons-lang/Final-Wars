@@ -340,10 +340,11 @@ static func bounds(it: Dictionary) -> Vector3:
 	return Vector3(float(it.ox), float(it.oy), r)
 
 
-## The items whose wind can reach a fire window (origin tile `o`, 128 cells a side), packed
-## for the GPU in its local cells: FLOATS floats each (see fire_core's AIR pass).
-func pack(o: Vector2i, max_items: int) -> Array:
-	var off := Vector2(o) * CELLS_PER_TILE
+## The items whose wind can reach a fire window (origin tile `o`, 128 cells a side; a
+## window drawn shifted, as a ring following its caster, passes its origin plus the shift),
+## packed for the GPU in its local cells: FLOATS floats each (see fire_core's AIR pass).
+func pack(o: Vector2, max_items: int) -> Array:
+	var off := o * CELLS_PER_TILE
 	var out := []
 	var box := Rect2(off, Vector2(128, 128))
 	for e in els:
