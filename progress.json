@@ -12782,6 +12782,36 @@
       "usage": {
         "seconds": 17.375587463378906
       }
+    },
+    "CL-07-1": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-07/CL-07-1_2026-11-30_1.png",
+        "art/CL-07/CL-07-1_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 27.184571981430054
+      }
+    },
+    "CL-07-2": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-07/CL-07-2_2026-11-30_1.png",
+        "art/CL-07/CL-07-2_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 19.47635054588318
+      }
+    },
+    "CL-07-3": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-07/CL-07-3_2026-11-30_1.png",
+        "art/CL-07/CL-07-3_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 18.567705631256104
+      }
     }
   },
   "failures": {
@@ -12831,21 +12861,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-17",
-      "made": [
-        "north/idle",
-        "north/walk",
-        "north/cast",
-        "north/getting-hit",
-        "north/death",
-        "north/downed",
-        "north/revived"
-      ],
-      "failed": [],
-      "stopped": "",
-      "source": "pixellab.ai web app, Animate with text V3 (by Claude)"
-    },
     {
       "date": "2026-11-17",
       "made": [
@@ -14054,6 +14069,16 @@
         "CL-06-7",
         "CL-06-8",
         "CL-06-9"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-30",
+      "made": [
+        "CL-07-1",
+        "CL-07-2",
+        "CL-07-3"
       ],
       "failed": [],
       "stopped": ""

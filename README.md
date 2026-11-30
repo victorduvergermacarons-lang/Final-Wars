@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-426 of 437 stills done. Newest first. These are drafts: copy the
+429 of 440 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -335,7 +335,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Make four small plants for the foot of a cliff: top-left a tall tuft of wild grass, top-right a green fern, bottom-left a grass tuft around a small grey stone, bottom-right a low fern with clover and a tiny white flower. Keep four separate isometric props, one per quarter, same size, top-left light </sub>
 
-### CL-06-1 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
+### CL-06-1 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-1](art/CL-06/CL-06-1_2026-11-30_1.png) ![CL-06-1](art/CL-06/CL-06-1_2026-11-30_2.png)
 
@@ -353,19 +353,19 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous wall of oak and birch trees, four tiles long: the green shapes are full overlapping leaf crowns, the brown band below is trunks and shady undergrowth. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no anima</sub>
 
-### CL-06-4 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
+### CL-06-4 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-4](art/CL-06/CL-06-4_2026-11-30_1.png) ![CL-06-4](art/CL-06/CL-06-4_2026-11-30_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhou</sub>
 
-### CL-06-5 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
+### CL-06-5 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-5](art/CL-06/CL-06-5_2026-11-30_1.png) ![CL-06-5](art/CL-06/CL-06-5_2026-11-30_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the notch to the foot, wet dark stone beside it, grass lip on top. The rock meets the ground in a clean edge, no scre</sub>
 
-### CL-06-6 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
+### CL-06-6 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-6](art/CL-06/CL-06-6_2026-11-30_1.png) ![CL-06-6](art/CL-06/CL-06-6_2026-11-30_2.png)
 
@@ -377,17 +377,35 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous edge, four tiles long: a grey-brown boulder cliff in the style of the game's chunky faceted boulders with a grass lip, that turns into a wall of oak and birch trees partway along, crowns above, trunks below. The rock meets the ground in a clean edge, no scree at the foo</sub>
 
-### CL-06-8 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
+### CL-06-8 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-8](art/CL-06/CL-06-8_2026-11-30_1.png) ![CL-06-8](art/CL-06/CL-06-8_2026-11-30_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into a natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with rounded boulders and cracks, a grass lip with roots, stepping down to the ground at its low end beside a road. The rock meets the ground in a clean edge, no scree at the f</sub>
 
-### CL-06-9 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
+### CL-06-9 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-9](art/CL-06/CL-06-9_2026-11-30_1.png) ![CL-06-9](art/CL-06/CL-06-9_2026-11-30_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into a natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with rounded boulders and cracks, a grass lip with roots, stepping down to the ground at its low end beside a road. The rock meets the ground in a clean edge, no scree at the f</sub>
+
+### CL-07-1 · Heartland edge kit, redo: bush_R, canopy_R, mixcanopy_R (2026-11-30)
+
+![CL-07-1](art/CL-07/CL-07-1_2026-11-30_1.png) ![CL-07-1](art/CL-07/CL-07-1_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Repaint this dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps. Keep the same shape, size and direction. Light from the top-left: the left sides of the leaves and trunks are bright, the right sides in s</sub>
+
+### CL-07-2 · Heartland edge kit, redo: bush_R, canopy_R, mixcanopy_R (2026-11-30)
+
+![CL-07-2](art/CL-07/CL-07-2_2026-11-30_1.png) ![CL-07-2](art/CL-07/CL-07-2_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Repaint this wall of oak and birch trees, four tiles long: full overlapping leaf crowns above, trunks and shady undergrowth below. Keep the same shape, size and direction. Light from the top-left: the left sides of the leaves and trunks are bright, the right sides in shade. Soft shading, few colours</sub>
+
+### CL-07-3 · Heartland edge kit, redo: bush_R, canopy_R, mixcanopy_R (2026-11-30)
+
+![CL-07-3](art/CL-07/CL-07-3_2026-11-30_1.png) ![CL-07-3](art/CL-07/CL-07-3_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Repaint this as one continuous edge, four tiles long: a grey-brown boulder cliff with a grass lip that turns into a wall of oak and birch trees partway along, the join blended so the trees grow against the rock. Keep the same shape, size and direction. Light from the top-left: the left sides of the </sub>
 
 ### VA-02-1 · Vael tiles, round 2 (2026-11-29)
 
