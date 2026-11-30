@@ -104,24 +104,30 @@ func test_a_held_stream_lasts_while_held_and_ends_when_let_go() -> void:
 	assert_eq(_lost(foe), mid, "nothing more once let go")
 
 
-func test_jet_propulsion_flies_for_3_s() -> void:
-	# The fire physics version (user choice in the merge, 2026-11-29): a 3 s flight.
+func test_jet_propulsion_flies_until_turned_off() -> void:
+	# Held on L3 / Shift since 2026-11-30 (user): it flies until cast again (let go),
+	# then lands with its burst.
 	hero.mastered[&"F11"] = _a("F11")
+	hero.mana = 9999.0
 	world.cast(hero, _a("F11"), hero)
 	assert_true(hero.buffs.is_flying(world.now), "flying")
 	world.advance(3.2)
-	assert_false(hero.buffs.is_flying(world.now), "3 s later it lands")
-	assert_gt(_lost(foe), 0.0, "and the landing burns what is around (2026-11-29)")
-	var hp := foe.hp
-	world.advance(1.0)
-	hero.cooldowns = Cooldowns.new()
-	world.cast(hero, _a("F11"), hero)
-	world.advance(0.2)
+	assert_true(hero.buffs.is_flying(world.now), "still flying after the old 3 s")
 	world.submit(hero.id, {"type": "cast", "ability": &"F11", "target": hero.id})
 	world.step()
 	world.step()
-	assert_false(hero.buffs.is_flying(world.now), "pressed again: down at once")
-	assert_lt(foe.hp, hp, "with its burst")
+	assert_false(hero.buffs.is_flying(world.now), "turned off: down at once")
+	assert_eq(_lost(foe), 0.0, "turned off by hand: no burst (2026-11-30)")
+
+
+func test_jet_propulsion_bursts_when_its_mana_runs_out() -> void:
+	hero.mastered[&"F11"] = _a("F11")
+	hero.mana = 9999.0
+	world.cast(hero, _a("F11"), hero)
+	hero.mana = 0.0
+	world.advance(0.2)
+	assert_false(hero.buffs.is_flying(world.now), "out of mana: down")
+	assert_gt(_lost(foe), 0.0, "with its burst around")
 
 
 func test_hovering_crosses_water_and_holes_and_lands_on_ground_after() -> void:

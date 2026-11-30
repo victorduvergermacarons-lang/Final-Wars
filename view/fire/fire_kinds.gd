@@ -44,7 +44,7 @@ static func length(e: FireEffect) -> int:
 		"phoenix": return roundi(float(p.pleap) * 60.0 + 110.0)
 		"wheel": return roundi(float(p.wspin) * 60.0 + 40.0)
 		"inferno": return sec_f(e, float(p.itele) + float(p.idur)) + 70
-		"breathfire": return roundi(float(p.bdur) * 60.0 + 50.0)
+		"breathfire": return e.hold_steps + 50 if e.hold_steps > 0 else roundi(float(p.bdur) * 60.0 + 50.0)
 		"combust": return roundi(cboom(p) * 60.0 + 100.0)
 		"stream": return e.hold_steps
 	return 120
@@ -186,6 +186,8 @@ static func step(e: FireEffect, sim: FireSim) -> void:
 				var dl := maxf(d.length(), 0.001)
 				var r := minf(96.0, maxf(0.0, dl - 16.0))
 				e.land = e.start + d / dl * r
+				if e.has_meta("land"):
+					e.land = e.to_local(e.get_meta("land")) # the host's landing (2026-11-30)
 			if ct < L:
 				var t := float(ct) / L
 				e.hz = float(p.pheight) * 4.0 * t * (1.0 - t)
@@ -231,7 +233,7 @@ static func step(e: FireEffect, sim: FireSim) -> void:
 		"inferno":
 			_inferno(e, sim, p)
 		"breathfire":
-			var L := float(p.bdur) * 60.0
+			var L := float(e.hold_steps) if e.hold_steps > 0 else float(p.bdur) * 60.0
 			if ct < L:
 				var mx := HX + ax * 4.0
 				var my := HY + ay * 4.0

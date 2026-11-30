@@ -23,13 +23,25 @@ static func make(element: StringName, content) -> Dictionary:
 		hero.bag.add(content.items[id])
 	for i in LEVEL - 1:
 		Leveling.level_up(hero, content.rules)
-	for id in ElementKits.all_ability_ids(element):
-		if content.abilities.has(id):
-			hero.mastered[id] = content.abilities[id]
+	for id in ids_for(element, content):
+		hero.mastered[id] = content.abilities[id]
 	var stats := hero.current_stats(0.0)
 	hero.hp = stats.hp
 	hero.mana = stats.mana
 	return CharacterData.capture(hero)
+
+
+## Every ability a Tester knows: its element's kit and every other built ability of the
+## element (2026-11-30: the test stance's grid shows them all).
+static func ids_for(element: StringName, content) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id in ElementKits.all_ability_ids(element):
+		if content.abilities.has(id):
+			out.append(id)
+	for a in ElementKits.tree_abilities(element, content.abilities):
+		if not out.has(a.id):
+			out.append(a.id)
+	return out
 
 
 ## Saves whichever test characters `store` doesn't have yet, and gives the ones it
@@ -45,8 +57,8 @@ static func ensure(store: CharacterStore, content) -> Array[String]:
 		var saved := store.load_character(name_for(e))
 		var mastered: Array = saved.get("mastered", [])
 		var missing := false
-		for id in ElementKits.all_ability_ids(e):
-			if content.abilities.has(id) and not mastered.has(String(id)):
+		for id in ids_for(e, content):
+			if not mastered.has(String(id)):
 				mastered.append(String(id))
 				missing = true
 		if missing:

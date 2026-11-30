@@ -822,10 +822,12 @@ func _is_channel_tick(event: Dictionary) -> bool:
 
 ## The last point each hero aimed a cast at (fire physics: the looks go there).
 var _cast_aims := {}
+## The size each hero's last cast went off at (a held area let go early), 1 = full.
+var _cast_sizes := {}
 
 
 func emit(event: Dictionary) -> void:
-	if event.get("type", "") in ["cast", "release"] and not event.has("fire"):
+	if event.get("type", "") in ["cast", "release"] and not event.has("fire") and not event.has("air"):
 		_add_fire_look(event)
 	# An Air ability's air starts once: when it goes off, or as its channel starts (Gust,
 	# Suffocate); a channel's ticks (a "cast" each) don't start it again.
@@ -835,6 +837,8 @@ func emit(event: Dictionary) -> void:
 		_add_air_look(event)
 	_events.append(event)
 	_record(event)
+	if event.get("type", "") == "damage" and float(event.get("amount", 0.0)) > 0.0:
+		_apply_passive(event)
 	# Shoved or pulled: the hero drops its stance (crowd control, stance rework).
 	# Water Shield broken: all of its water is lost (water physics phase 4).
 	if event.get("type", "") == "shield_break":
@@ -1121,8 +1125,10 @@ func _update_casts() -> void:
 			"channel":
 				while not a.casting.is_empty() and now + 0.0001 >= c.next_tick and c.next_tick <= c.end + 0.0001:
 					c.next_tick += ability.channel_tick_seconds
-					if ability.held and ability.uses_hitbox() and ability.hitbox.is_aimed():
-						# A held stream (Fire Stream, Airflow) follows where its caster aims.
+					if ability.held and ability.uses_hitbox() and ability.hitbox.is_aimed() \
+							and now - float(c.get("steered", -INF)) > CHANNEL_STEER_SECONDS:
+						# A held stream (Fire Stream, Airflow) follows where its caster aims, unless
+						# the client steers it (channel_aim: Breath of Fire at the nearest enemy).
 						c.aim = a.move.pos + Vector2.from_angle(a.aim_angle) * maxf(ability.hitbox.reach, 1.0)
 					if ability.channel_mana_per_second > 0.0:
 						# Fire Stream drains its mana as it flows; out of mana, it stops.
@@ -1178,11 +1184,17 @@ func _intent_timing_press(hero: Hero, at: float, aim: Variant = null) -> String:
 ## paid nothing yet, so its global cooldown is given back; a wind-up or channel was
 ## paid up front and stays paid.
 ## The mouse while a channel that follows it flows (Fire Stream): its aim and facing.
+## A held channel steered by channel_aim keeps that aim this long before falling back to
+## its caster's aim angle (2026-11-30).
+const CHANNEL_STEER_SECONDS := 0.3
+
+
 func _intent_channel_aim(hero: Hero, aim: Vector2) -> String:
 	var c: Dictionary = hero.casting
 	if c.is_empty() or c.kind != "channel" or not c.ability.channel_follows_aim:
 		return ""
 	c.aim = aim
+	c.steered = now # held channels keep this aim a moment (CHANNEL_STEER_SECONDS)
 	CastResolver.face_cast(hero, c.ability, null, aim)
 	return ""
 
@@ -1401,13 +1413,16 @@ func _land_from_flight(hero: Hero) -> void:
 func _add_fire_look(e: Dictionary) -> void:
 	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
 	var caster: Actor = get_actor(int(e.get("source", -1)))
-	if ability == null or caster == null or ability.tree != "Fire":
+	if ability == null or caster == null or ability.tree != "Fire": # Air: _add_air_look
 		return
 	var target: Actor = get_actor(int(e.get("target", -1)))
 	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
 	if _cast_aims.has(caster.id):
 		to = _cast_aims[caster.id]
-	if target != null and target != caster and not ability.uses_hitbox():
+	# A targeted ability's look goes to its target (2026-11-30: Phoenix Kick's leap was
+	# drawn toward the mouse while the hero leapt at the enemy).
+	if target != null and target != caster and (not ability.uses_hitbox() \
+			or ability.hitbox.shape == HitboxDef.Shape.TARGETED):
 		to = target.move.pos
 	e["fire"] = true
 	e["from"] = caster.move.pos
@@ -1415,6 +1430,9 @@ func _add_fire_look(e: Dictionary) -> void:
 	e["at"] = now
 	e["h"] = float(caster.move.ground_h)
 	e["mastery"] = Mastery.total(caster, "Fire", now) if caster is Hero else 0.0
+	e["size"] = float(_cast_sizes.get(caster.id, 1.0))
+	if caster.move.gliding:
+		e["land"] = caster.move.to_point # a leap under way: where it really lands
 
 
 ## An Air ability went off (air physics): the look's data for every player (from, to, the
@@ -2080,6 +2098,8 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_cancel_cast(hero)
 		"pose":
 			reason = _intent_pose(hero, str(intent.get("mode", "")))
+		"passive":
+			reason = _intent_passive(hero, StringName(intent.get("ability", &"")))
 		"channel_aim":
 			reason = _intent_channel_aim(hero, intent.aim)
 		"air_drag":
@@ -2254,19 +2274,20 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 		size: float = 1.0) -> String:
 	if aim is Vector2 or aim is Vector2i:
 		_cast_aims[hero.id] = Vector2(aim)
+	_cast_sizes[hero.id] = size # a held ability's size, for its look (Flame Wheel, Inferno)
 	var ability := hero.find_ability(ability_id)
 	if ability == null:
 		return "unknown_ability"
-	# A toggle (Jet Propulsion, Air Scooter) already on turns off, free.
+	# A toggle (Jet Propulsion, Air Scooter) already on turns off, free; by hand it ends
+	# quietly (2026-11-30, user: no landing burst when cancelled).
 	if ability.toggle:
 		var on := hero.buffs.toggled(ability, now)
 		if on != null:
 			hero.buffs.remove(on.id)
 			emit({"type": "buff_end", "target": hero.id, "buff": on.id})
-			if on.end_ability != null:
-				# Turned off by hand: its end comes now (Jet Propulsion lands, 2026-11-29).
-				_end_buff_ability(hero, {"ability": on.end_ability, "radius": on.end_radius, "source": hero.id})
 			return ""
+	# Any other ability pressed while flying lands the hero first, quietly (2026-11-30).
+	_land_flight(hero)
 	# A held ability let go before full size goes off at the size it had grown to.
 	if size < 1.0:
 		ability = ability.sized(size)
@@ -2308,10 +2329,50 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 	return ""
 
 
+# --- Passives (2026-11-30, user request) ---------------------------------------------
+# An element's passives (Fire: Scorch, Overheat; ElementKits.passives): the one the hero
+# keeps on is applied, free, to each enemy a hit of the element's sheet abilities damages
+# (not the passives' own damage). Scorch is applied again on each hit (it refreshes);
+# Overheat only when the enemy isn't already burning with it (its burn grows, then bursts).
+
+func _intent_passive(hero: Hero, id: StringName) -> String:
+	if id == &"":
+		hero.passive = &""
+		return ""
+	if not ElementKits.passives(hero.element).has(id) or hero.find_ability(id) == null:
+		return "unknown_ability"
+	hero.passive = id
+	return ""
+
+
+static var _SHEET_ID := RegEx.create_from_string("^[A-Z][0-9]+$")
+
+
+func _apply_passive(e: Dictionary) -> void:
+	var hero := get_actor(int(e.get("source", -1))) as Hero
+	if hero == null or hero.passive == &"" or not hero.alive:
+		return
+	var id := StringName(e.get("ability", &""))
+	if id == hero.passive or ElementKits.passives(hero.element).has(id) or _SHEET_ID.search(String(id)) == null:
+		return
+	var hit: AbilityDef = ContentDB.abilities.get(id)
+	var passive: AbilityDef = hero.find_ability(hero.passive)
+	var target: Actor = get_actor(int(e.get("target", -1)))
+	if hit == null or passive == null or target == null or not target.alive or hit.tree != passive.tree:
+		return
+	for eff in passive.effects:
+		if eff.buff != null and passive.id == &"F23" and target.buffs.ids().has(eff.buff.id):
+			return # Overheat: already burning with it
+	var events: Array[Dictionary] = []
+	AbilityResolver.apply_effects(ctx, hero, passive, target, events)
+	for ev in events:
+		emit(ev)
+
+
 ## The stance button switched the hero's kit mode (2026-11-29): its pose plays for
 ## every player (CreatureArtDef.ability_anims "pose:<mode>", through Hero.anim.act).
 func _intent_pose(hero: Hero, mode: String) -> String:
-	if not hero.alive or not ElementKits.modes(hero.element).has(mode):
+	if not hero.alive or not ElementKits.modes_of(hero).has(mode):
 		return "no_such_stance"
 	hero.anim.act = StringName("pose:" + mode)
 	hero.anim.act_at = now
@@ -3621,6 +3682,31 @@ func _regen() -> void:
 		mana_pct += a.buffs.mana_regen_percent(now)
 		a.hp = minf(a.hp + s.hp * hp_pct / 100.0 * dt, s.hp)
 		a.mana = clampf(a.mana + s.mana * mana_pct / 100.0 * dt, 0.0, s.mana) # greyed ground drains it
+		if a.mana <= 0.0:
+			_end_draining_buffs(a)
+
+
+## Ends a hero's flight (Jet Propulsion: a buff that flies), with no landing burst: another
+## ability was pressed (2026-11-30).
+func _land_flight(hero: Hero) -> void:
+	for id in hero.buffs.ids():
+		var d: BuffDef = ContentDB.buffs.get(id)
+		if d != null and d.flies:
+			hero.buffs.remove(id)
+			emit({"type": "buff_end", "target": hero.id, "buff": id})
+
+
+## Out of mana: buffs that draw it (Jet Propulsion, mana_regen_percent < 0) end, with
+## their end burst (only running out of mana bursts since 2026-11-30).
+func _end_draining_buffs(a: Actor) -> void:
+	for id in a.buffs.ids():
+		var d: BuffDef = ContentDB.buffs.get(id)
+		if d == null or d.mana_regen_percent >= 0.0:
+			continue
+		a.buffs.remove(id)
+		emit({"type": "buff_end", "target": a.id, "buff": id})
+		if d.end_ability != null:
+			_end_buff_ability(a, {"ability": d.end_ability, "radius": d.end_radius, "source": a.id})
 
 
 func _take_id() -> int:

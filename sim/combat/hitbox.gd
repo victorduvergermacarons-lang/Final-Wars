@@ -128,7 +128,7 @@ static func tiles_in(grid: GridModel, poly: PackedVector2Array) -> Array[Vector2
 
 ## Whether `unit`'s body could stand at `p`: no solid or too-high tile under its
 ## circle, and no other living unit overlapping (ignoring `ignore`).
-static func free_spot(ctx: CombatContext, unit: Actor, p: Vector2, ignore: Actor = null) -> String:
+static func free_spot(ctx: CombatContext, unit: Actor, p: Vector2, ignore: Actor = null, units := true) -> String:
 	var r := unit.move.radius
 	var jump := StatCalc.jump_levels(unit.current_stats(ctx.now))
 	var from_h := unit.move.ground_h
@@ -144,6 +144,8 @@ static func free_spot(ctx: CombatContext, unit: Actor, p: Vector2, ignore: Actor
 				return "wall"
 			if ctx.grid.height_at(t) - from_h > jump:
 				return "ledge"
+	if not units:
+		return ""
 	for id in ctx.actors:
 		var a: Actor = ctx.actors[id]
 		if a == unit or a == ignore or not a.alive:
@@ -157,16 +159,21 @@ static func free_spot(ctx: CombatContext, unit: Actor, p: Vector2, ignore: Actor
 ## before walls, cliffs and units. {"from", "end" (point), "stopped_by" ("" if it
 ## went the whole way), "path" (tiles crossed), "blocker" (the unit it hit)}.
 ## Starts a glide there over `seconds_per_tile` per tile; a cast in progress ends.
-static func slide(ctx: CombatContext, unit: Actor, dir: Vector2, distance: float, seconds_per_tile: float) -> Dictionary:
+static func slide(ctx: CombatContext, unit: Actor, dir: Vector2, distance: float, seconds_per_tile: float,
+		through_units := false) -> Dictionary:
 	var from := unit.move.pos
 	var at := from
 	var stopped := ""
 	var path: Array[Vector2i] = []
 	var d := 0.0
+	# Through units (a dash, 2026-11-30): walls and ledges still stop it, and it ends at
+	# the last spot clear of everyone (never inside a unit).
+	var clear := from
+	var clear_path := 0
 	while d < distance - 0.0001:
 		var step := minf(0.1, distance - d)
 		var next := at + dir * step
-		stopped = free_spot(ctx, unit, next)
+		stopped = free_spot(ctx, unit, next, null, not through_units)
 		if stopped != "":
 			break
 		at = next
@@ -174,6 +181,12 @@ static func slide(ctx: CombatContext, unit: Actor, dir: Vector2, distance: float
 		var t := MoveState.tile_of(at)
 		if path.is_empty() or path.back() != t:
 			path.append(t)
+		if through_units and free_spot(ctx, unit, at) == "":
+			clear = at
+			clear_path = path.size()
+	if through_units and at != clear:
+		at = clear
+		path.resize(clear_path)
 	var blocker: Actor = null
 	if stopped == "unit":
 		for id in ctx.actors:

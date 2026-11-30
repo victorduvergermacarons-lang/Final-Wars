@@ -75,6 +75,8 @@ func test_a_tall_house_still_stops_it() -> void:
 func test_lands_on_walkable_ground_after_crossing() -> void:
 	_fly_east(1.2)
 	hero.wish = Vector2.ZERO
+	# Let go (2026-11-30: it flies while its button is held): cast again, it lands.
+	world.submit(hero.id, {"type": "cast", "ability": &"F11", "target": hero.id})
 	world.advance(2.5)
 	assert_false(hero.buffs.is_flying(world.now))
 	assert_true(world.grid.is_walkable(hero.tile()), "never left standing in the river or on the rock")

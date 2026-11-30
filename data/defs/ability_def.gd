@@ -253,6 +253,8 @@ func sized(fraction: float) -> AbilityDef:
 			hb.reach *= f
 			hb.radius = maxf(hb.radius * f, 0.3)
 	hb.reach = maxf(hb.reach, hb.min_reach)
+	if a.block_circle > 0.0:
+		a.block_circle = maxf(block_circle * f, 0.5) # Inferno held (2026-11-30)
 	a.hitbox = hb
 	var effects: Array[AbilityEffect] = []
 	for e in a.effects:

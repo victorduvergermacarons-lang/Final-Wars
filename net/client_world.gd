@@ -303,6 +303,7 @@ func _apply_hero_extras(h: Hero, d: Dictionary) -> void:
 	h.quest_state = p.quests
 	h.drops = p.get("drops", [])
 	h.loot_bonus = int(p.get("loot_bonus", 0))
+	h.passive = StringName(str(p.get("passive", "")))
 	h.water = int(p.get("water", 0))
 	h.near_water = bool(p.get("near_water", false))
 	h.pouch_fill = {"on": true} if bool(p.get("filling", false)) else {}

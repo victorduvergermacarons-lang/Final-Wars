@@ -8,6 +8,7 @@ const PATH := "res://content/kits/element_kits.json"
 const BUTTONS := ["X", "Y", "A", "B"]
 
 static var _data: Dictionary = {}
+static var _SHEET_ID := RegEx.create_from_string("^[A-Z][0-9]+$")
 
 
 static func data() -> Dictionary:
@@ -21,6 +22,116 @@ static func data() -> Dictionary:
 ## The modes of `element` (["Water", "Ice"]), [] without a kit.
 static func modes(element: StringName) -> Array:
 	return data().elements.get(String(element), {}).get("modes", [])
+
+
+## The element's flight ability (Fire: Jet Propulsion; held on L3 / Shift), or null.
+static func flight(hero: Hero) -> AbilityDef:
+	if hero == null:
+		return null
+	var id = data().elements.get(String(hero.element), {}).get("flight", "")
+	return ContentDB.abilities.get(StringName(id))
+
+
+## The element's passives (Fire: Scorch, Overheat): one at a time is on, applied by
+## every hit of the element's abilities (WorldSim "Passives").
+static func passives(element: StringName) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id in data().elements.get(String(element), {}).get("passives", []):
+		out.append(StringName(id))
+	return out
+
+
+## The stances `hero` cycles through: its element's modes, plus the test stance for
+## the element's Tester character (TestCharacters; 2026-11-30): no buttons, a grid of
+## every built ability of the element (TestAbilityGrid).
+static func modes_of(hero: Hero) -> Array:
+	if hero == null:
+		return []
+	var names: Array = modes(hero.element).duplicate()
+	if not names.is_empty() and is_tester(hero):
+		names.append(test_stance())
+	return names
+
+
+static func test_stance() -> String:
+	return str(data().get("test_stance", "Test"))
+
+
+static func is_tester(hero: Hero) -> bool:
+	return hero != null and hero.display_name == TestCharacters.name_for(hero.element)
+
+
+## Whether `hero`'s stance `mode` is the Tester's test stance.
+static func is_test_mode(hero: Hero, mode: int) -> bool:
+	var names := modes_of(hero)
+	return is_tester(hero) and not names.is_empty() and names[clampi(mode, 0, names.size() - 1)] == test_stance()
+
+
+## The test stance's rows: [{"label", "abilities": Array[AbilityDef]}]: each stance's
+## abilities (buttons in order, then its ultimate), then every other built ability of
+## the element ("Not on a stance"), each once.
+static func test_rows(hero: Hero, abilities: Dictionary = {}) -> Array:
+	if abilities.is_empty():
+		abilities = ContentDB.abilities
+	var rows: Array = []
+	var seen := {}
+	var kit: Dictionary = data().elements.get(String(hero.element), {})
+	for mode in kit.get("modes", []):
+		var row: Array[AbilityDef] = []
+		for id in _mode_ids(kit.get(mode, {})):
+			var a: AbilityDef = abilities.get(StringName(id))
+			if a != null and not seen.has(a.id):
+				seen[a.id] = true
+				row.append(a)
+		rows.append({"label": "%s stance" % mode, "abilities": row})
+	var extra: Array[AbilityDef] = []
+	for id in [kit.get("flight", "")] + kit.get("passives", []):
+		var a: AbilityDef = abilities.get(StringName(id))
+		if a != null and not seen.has(a.id):
+			seen[a.id] = true
+			extra.append(a)
+	if not extra.is_empty():
+		rows.append({"label": "Flight, passives", "abilities": extra})
+	var rest: Array[AbilityDef] = []
+	for a in tree_abilities(hero.element, abilities):
+		if not seen.has(a.id):
+			rest.append(a)
+	if not rest.is_empty():
+		rows.append({"label": "Not on a stance", "abilities": rest})
+	return rows
+
+
+## Every built (implemented, not passive) sheet ability of `element`'s tree, by id.
+static func tree_abilities(element: StringName, abilities: Dictionary) -> Array[AbilityDef]:
+	var out: Array[AbilityDef] = []
+	var tree := String(element).capitalize()
+	var ids := abilities.keys()
+	ids.sort()
+	for id in ids:
+		var a: AbilityDef = abilities[id]
+		# Sheet abilities only (F01, W12…), not the parts some are built from (Phoenix
+		# Kick's landing, Overheat's burst).
+		if a.tree == tree and a.implemented and not a.passive and _SHEET_ID.search(String(id)) != null:
+			out.append(a)
+	return out
+
+
+## A stance's ability ids: its buttons X, Y, A, B (taps, holds, combos, alternates),
+## then its ultimate.
+static func _mode_ids(buttons: Dictionary) -> Array:
+	var ids: Array = []
+	for b in BUTTONS:
+		var raw: Dictionary = buttons.get(b, {})
+		var entries: Array = [raw]
+		entries.append_array(raw.get("while_buff", {}).values())
+		for en in entries:
+			for key in ["tap", "hold", "grow", "charge", "held"]:
+				if en.has(key):
+					ids.append(en[key])
+			ids.append_array(en.get("combo", []))
+	if buttons.has("ultimate"):
+		ids.append(buttons.ultimate)
+	return ids
 
 
 ## What button `slot` (0 X, 1 Y, 2 A, 3 B) does for `hero` in `mode` (an index in
@@ -54,6 +165,9 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 		out.seconds = float(raw.seconds) # its own hold time (Earth Leap)
 	if raw.has("min"):
 		out.min = float(raw.min)
+	for key in ["tap_aim", "hold_aim", "held_aim"]:
+		if raw.has(key):
+			out[key] = str(raw[key]) # "enemy" or "self" (2026-11-30)
 	for key in ["tap", "hold", "charge", "grow", "held"]:
 		var a: AbilityDef = ContentDB.abilities.get(StringName(raw.get(key, "")))
 		if a != null:
@@ -71,7 +185,7 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 ## The buttons of `hero`'s element in `mode` ({} without a kit).
 static func _mode(hero: Hero, mode: int) -> Dictionary:
 	var kit: Dictionary = data().elements.get(String(hero.element), {})
-	var names: Array = kit.get("modes", [])
+	var names := modes_of(hero)
 	if names.is_empty():
 		return {}
 	return kit.get(names[clampi(mode, 0, names.size() - 1)], {})
@@ -140,10 +254,13 @@ static func water_stances() -> Dictionary:
 	return out
 
 
-## Every ability in every kit (test characters master them).
+## Every ability in every kit (test characters master them, and every built one).
 static func all_ability_ids(element: StringName) -> Array[StringName]:
 	var out: Array[StringName] = []
 	var kit: Dictionary = data().elements.get(String(element), {})
+	for id in [kit.get("flight", "")] + kit.get("passives", []):
+		if id != "" and not out.has(StringName(id)):
+			out.append(StringName(id))
 	for mode in kit.get("modes", []):
 		var buttons: Dictionary = kit.get(mode, {})
 		if buttons.has("ultimate") and not out.has(StringName(buttons.ultimate)):
@@ -155,6 +272,9 @@ static func all_ability_ids(element: StringName) -> Array[StringName]:
 				for alt in buttons[k].get("while_buff", {}).values():
 					entries.append(alt)
 		for b in entries:
+			for id in b.get("combo", []):
+				if not out.has(StringName(id)):
+					out.append(StringName(id))
 			for key in ["tap", "hold", "charge", "grow", "held"]:
 				if b.has(key) and not out.has(StringName(b[key])):
 					out.append(StringName(b[key]))

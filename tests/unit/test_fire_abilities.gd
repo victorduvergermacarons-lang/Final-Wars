@@ -72,14 +72,14 @@ func test_no_draft_bars_on_kick_dart_whip_fireball_combo() -> void:
 		assert_null(_a(id).timing_bar, id)
 
 
-func test_fire_whip_cracks_0_375_s_after_the_cast_near_or_far() -> void:
-	# Twice as fast since 2026-11-29 (user; was 0.75 s).
+func test_fire_whip_cracks_0_19_s_after_the_cast_near_or_far() -> void:
+	# Twice as fast again since 2026-11-30 (user; 0.375 s before, 0.75 s at first).
 	for spot in [Vector2i(6, 5), Vector2i(9, 5)]:
 		foe.move.place(spot)
 		foe.hp = foe.current_stats(world.now).hp
 		hero.cooldowns = Cooldowns.new()
 		assert_eq(_cast("F06", null, Vector2(spot)), AbilityResolver.Result.OK)
-		world.advance(0.32)
+		world.advance(0.14)
 		assert_eq(_lost(foe), 0.0, "not yet at %s" % spot)
 		world.advance(0.1)
 		assert_gt(_lost(foe), 0.0, "cracked at %s" % spot)
@@ -112,9 +112,12 @@ func test_overheat_grows_each_second_then_bursts_around_the_target() -> void:
 
 
 func test_jet_propulsion_flies_then_lands_on_walkable_ground() -> void:
+	# Flies while its button is held since 2026-11-30: cast again (let go), it lands.
 	assert_eq(_cast("F11"), AbilityResolver.Result.OK)
 	assert_true(hero.buffs.is_flying(world.now))
 	world.advance(3.2)
+	world.submit(hero.id, {"type": "cast", "ability": &"F11", "target": hero.id})
+	world.advance(0.2)
 	assert_false(hero.buffs.is_flying(world.now))
 	assert_true(world.grid.is_walkable(hero.tile()))
 
@@ -156,7 +159,7 @@ func test_inferno_burns_the_tiles_of_its_block_circle() -> void:
 func test_breath_of_fire_reaches_5_tiles_and_lowers_magic_defense() -> void:
 	foe.move.place(Vector2i(10, 5)) # 5 tiles
 	assert_eq(_cast("F14", null, Vector2(10, 5)), AbilityResolver.Result.OK)
-	world.advance(0.1)
+	world.advance(0.4) # a held channel since 2026-11-30: its first tick
 	assert_gt(_lost(foe), 0.0)
 	assert_true(foe.buffs.has(&"breath_scorched", world.now))
 
@@ -192,7 +195,7 @@ func test_fire_whip_hits_the_selected_enemy_wherever_the_mouse_is() -> void:
 	# follows it as it moves before the crack, hits it and pulls it (2026-11-28).
 	foe.move.place(Vector2i(8, 5))
 	assert_eq(_cast("F06", foe, Vector2(5, 12)), AbilityResolver.Result.OK)
-	world.advance(0.3)
+	world.advance(0.1)
 	foe.move.place(Vector2(8, 6)) # it steps aside before the crack
 	world.advance(0.6)
 	assert_gt(_lost(foe), 0.0, "hit")
@@ -279,3 +282,18 @@ func test_phoenix_kick_sets_its_path_and_landing_burning_for_4_s() -> void:
 	var after_land := _lost(foe)
 	world.advance(2.0)
 	assert_gt(_lost(foe), after_land, "the fire hurts the foe beside the landing")
+
+
+func test_phoenix_kicks_look_goes_where_the_hero_lands() -> void:
+	# 2026-11-30 (user: the landing and the impact didn't match): the look went toward the
+	# mouse while the hero leapt at the enemy; it now carries the leap's real landing.
+	foe.move.place(Vector2i(10, 5))
+	assert_eq(_cast("F15", foe, Vector2(5, 12)), AbilityResolver.Result.OK)
+	var ev: Array = world._events.filter(func(e): return e.get("type", "") == "cast" and e.get("fire", false) \
+			and e.get("ability", &"") == &"F15")
+	assert_eq(ev.size(), 1)
+	if ev.size() == 1:
+		assert_eq(Vector2(ev[0].to), foe.move.pos, "drawn at the enemy, not the mouse")
+		assert_true(ev[0].has("land"), "with where the leap lands")
+		world.advance(0.6)
+		assert_lt(Vector2(ev[0].land).distance_to(hero.move.pos), 0.3, "where the hero really landed")

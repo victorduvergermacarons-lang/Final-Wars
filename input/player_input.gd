@@ -175,6 +175,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		use_potion("mana")
 	elif event.is_action_pressed(&"element_power", false, true):
 		press_stance_button()
+	elif event.is_action_pressed(&"flight", false, true):
+		press_flight()
+	elif event.is_action_pressed(&"next_passive", false, true):
+		next_passive()
 	elif _player_menu(event):
 		pass
 	else:
@@ -341,6 +345,8 @@ func _input(event: InputEvent) -> void:
 				release_button(i)
 		if event.is_action_released(&"element_power"):
 			release_stance_button()
+		if event.is_action_released(&"flight"):
+			release_flight()
 	# So does letting go of the hotkey that played the bar (a second press).
 	if session != null and _bar_key != &"" and event.is_action_released(_bar_key):
 		_bar_key = &""
@@ -1074,6 +1080,8 @@ func press_button(slot: int) -> void:
 	var hero: Hero = session.local_hero()
 	var e := kit_entry(slot)
 	if hero == null or e.is_empty():
+		if hero != null and ElementKits.is_test_mode(hero, client.kit_mode):
+			return # the test stance has no buttons: its grid is clicked (test_fire)
 		use_slot(slot, InputActions.slot_action(slot))
 		return
 	# The second press of a heal or buff casts it on the chosen ally.
@@ -1085,23 +1093,34 @@ func press_button(slot: int) -> void:
 		return
 	if slot == 0 and InputDevice.using_pad() and _square_talks(hero):
 		return
+	if e.has("held") and e.has("tap"):
+		# A tap, or held past tap_seconds the channel (Blaze's Triangle, 2026-11-30).
+		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
+		return
 	if e.has("held"):
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": true, "channel": e.held}
 		kit_fire(e.held, e)
 		return
-	if e.has("combo"):
-		var combo: Array = e.combo
-		var step := 0
-		if int(_combo.get("slot", -1)) == slot and session.render_time() - float(_combo.at) <= ElementKits.combo_reset_seconds():
-			step = (int(_combo.step) + 1) % combo.size()
-		_combo = {"slot": slot, "step": step, "at": session.render_time()}
-		kit_fire(combo[step])
+	if e.has("combo") and not e.has("hold"):
+		_combo_step(slot, e)
 		return
 	if e.has("hold") or e.has("charge") or e.has("grow"):
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
 		return
 	if e.has("tap"):
 		kit_fire(e.tap, e)
+
+
+## The next press of a button's combo (Punch, Punch, Kick): reset after
+## ElementKits.combo_reset_seconds without a press.
+func _combo_step(slot: int, e: Dictionary) -> void:
+	if true:
+		var combo: Array = e.combo
+		var step := 0
+		if int(_combo.get("slot", -1)) == slot and session.render_time() - float(_combo.at) <= ElementKits.combo_reset_seconds():
+			step = (int(_combo.step) + 1) % combo.size()
+		_combo = {"slot": slot, "step": step, "at": session.render_time()}
+		kit_fire(combo[step])
 
 
 ## A button let go: a quick tap is the tap; a held ability goes off at the size
@@ -1121,9 +1140,11 @@ func release_button(slot: int) -> void:
 		return
 	var g := _growing(p)
 	if not g.is_empty():
-		kit_fire(g.ability, p.entry, 0.0, g.size)
+		kit_fire(g.ability, aimed(p.entry, "hold_aim", g.ability), 0.0, g.size)
 	elif p.entry.has("tap"):
-		kit_fire(p.entry.tap, p.entry)
+		kit_fire(p.entry.tap, aimed(p.entry, "tap_aim", p.entry.tap))
+	elif p.entry.has("combo"):
+		_combo_step(slot, p.entry) # a quick press of a combo with a hold (Fire's Square)
 
 
 ## What a held button is growing (2026-11-22): {"ability", "size" (share of the
@@ -1137,7 +1158,7 @@ func _growing(p: Dictionary) -> Dictionary:
 		var lo := float(p.entry.get("min", ElementKits.hold_min_size()))
 		return {"ability": p.entry.grow, "size": lerpf(lo, 1.0, clampf(held / full, 0.0, 1.0))}
 	if p.entry.has("hold"):
-		var tap := ElementKits.tap_seconds() if p.entry.has("tap") else 0.0
+		var tap := ElementKits.tap_seconds() if p.entry.has("tap") or p.entry.has("combo") else 0.0
 		if held < tap:
 			return {}
 		var t := clampf((held - tap) / maxf(full - tap, 0.01), 0.0, 1.0)
@@ -1153,13 +1174,23 @@ func _update_holds() -> void:
 	var shown := false
 	for slot in _pressed.keys():
 		var p: Dictionary = _pressed[slot]
+		_steer_channel(p)
 		if p.fired:
+			continue
+		if p.entry.has("held") and p.entry.has("tap") \
+				and session.render_time() - float(p.start) >= ElementKits.tap_seconds():
+			# Held past a tap: the channel flows until let go (Breath of Fire, 2026-11-30).
+			p.fired = true
+			p.channel = p.entry.held
+			p.sent = session.render_time()
+			kit_fire(p.entry.held, aimed(p.entry, "held_aim", p.entry.held))
 			continue
 		var held: float = session.render_time() - float(p.start)
 		if (p.entry.has("hold") or p.entry.has("grow")) and held >= float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))):
 			p.fired = true
 			_clear_hold_aim()
-			kit_fire(p.entry.get("hold", p.entry.get("grow")), p.entry)
+			var full: AbilityDef = p.entry.get("hold", p.entry.get("grow"))
+			kit_fire(full, aimed(p.entry, "hold_aim", full))
 			continue
 		if not shown:
 			shown = _show_hold_aim(p)
@@ -1181,7 +1212,9 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		if g.is_empty():
 			return false
 		ability = (g.ability as AbilityDef).sized(g.size)
-	if p.entry.get("forward", false):
+	if p.entry.get("hold_aim", "") != "":
+		point = aim_point_for(hero, ability, str(p.entry.hold_aim))
+	elif p.entry.get("forward", false):
 		point = forward_point(hero, ability)
 	else:
 		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
@@ -1267,6 +1300,11 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 		intent.aim = forward_point(hero, ability.sized(size) if size < 1.0 else ability)
 	elif e.get("in_front", false):
 		intent.aim = _in_front_tile(hero, _front_distance(e))
+	elif e.has("aim_at"):
+		# Aimed for the player (2026-11-30): the nearest enemy, the way you walk, or you.
+		intent.aim = e.aim_at
+		if int(e.get("target_at", -1)) >= 0 and ability.targeting == AbilityDef.TargetingMode.TARGETED:
+			intent.target = int(e.target_at)
 	else:
 		intent.aim = point_for(ability)
 		var picked := _target_for(hero, ability)
@@ -1286,19 +1324,152 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 ## element has modes to switch.
 func switch_mode() -> bool:
 	var hero: Hero = session.local_hero()
-	var names := ElementKits.modes(hero.element) if hero != null else []
+	var names := ElementKits.modes_of(hero)
 	if names.size() < 2:
 		return false
 	client.kit_mode = (client.kit_mode + 1) % names.size()
 	client.say("%s mode" % names[client.kit_mode])
 	session.send_intent({"type": "pose", "mode": names[client.kit_mode]})
-	if WorldSim.STANCE_TREES.has(String(hero.element).capitalize()):
+	if WorldSim.STANCE_TREES.has(String(hero.element).capitalize()) \
+			and not ElementKits.is_test_mode(hero, client.kit_mode):
 		# Water's modes are host stances (Water: the rope; Ice: the hoop, which needs
 		# water enough or is refused, "Not enough water").
 		enter_stance(String(hero.element).capitalize(), client.kit_mode + 1)
 	_pressed.clear()
 	_combo = {}
 	return true
+
+
+## A square of the test stance's grid clicked (2026-11-30): the ability goes off as
+## from a kit button, aimed at the nearest enemy (the pointer is on the grid), else
+## 3 tiles ahead. A heal or buff on allies: the first click chooses, the second casts.
+## No early-press buffering: a press too early is refused with the reason.
+const TEST_AIM_RANGE := 14.0
+func test_fire(ability: AbilityDef) -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	if not client.ally_select.is_empty():
+		if client.ally_select.ability == ability:
+			_cast_on_ally()
+			return
+		end_ally_select()
+	var foe: Actor = null
+	for a in session.actors():
+		if _is_foe(hero, a) and a.move.pos.distance_to(hero.move.pos) <= TEST_AIM_RANGE \
+				and (foe == null or a.move.pos.distance_to(hero.move.pos) < foe.move.pos.distance_to(hero.move.pos)):
+			foe = a
+	var at: Vector2 = foe.move.pos if foe != null else hero.move.pos + hero.facing_vector() * 3.0
+	var keep: Variant = mouse_override
+	mouse_override = Iso.to_screen(at, float(session.grid().height_at(MoveState.tile_of(at))))
+	var was := _buffering
+	_buffering = true
+	kit_fire(ability, {})
+	_buffering = was
+	mouse_override = keep
+
+
+# --- Aims chosen for the player (2026-11-30) -----------------------------------------
+# A kit entry's tap_aim / hold_aim / held_aim: "enemy" aims at the nearest enemy within
+# the ability's reach (+2 tiles), else the way the hero walks (else faces), as far as the
+# ability reaches (up to 3 tiles for ground areas); "self" on the hero.
+
+## `e` with the aim for its `key` filled in (aim_at, target_at), or `e` as it is.
+func aimed(e: Dictionary, key: String, ability: AbilityDef) -> Dictionary:
+	var kind := str(e.get(key, ""))
+	var hero: Hero = session.local_hero()
+	if kind == "" or hero == null:
+		return e
+	var out := e.duplicate()
+	out.aim_at = aim_point_for(hero, ability, kind)
+	var foe := _auto_enemy(hero, ability) if kind == "enemy" else null
+	out.target_at = foe.id if foe != null else -1
+	return out
+
+
+func aim_point_for(hero: Hero, ability: AbilityDef, kind: String) -> Vector2:
+	if kind == "self":
+		return hero.move.pos
+	var foe := _auto_enemy(hero, ability)
+	if foe != null:
+		return foe.move.pos
+	var reach := float(ability.max_range)
+	if ability.hitbox != null and ability.hitbox.reach > 0.0:
+		reach = ability.hitbox.reach
+	if ability.targeting == AbilityDef.TargetingMode.GROUND:
+		reach = minf(reach, 3.0)
+	return hero.move.pos + move_direction(hero) * maxf(reach, 1.0)
+
+
+func _auto_enemy(hero: Hero, ability: AbilityDef) -> Actor:
+	var reach := float(ability.max_range)
+	if ability.hitbox != null and ability.hitbox.reach > 0.0:
+		reach = maxf(reach, ability.hitbox.reach)
+	var best: Actor = null
+	for a in session.actors():
+		if _is_foe(hero, a) and a.move.pos.distance_to(hero.move.pos) <= reach + 2.0 \
+				and (best == null or a.move.pos.distance_to(hero.move.pos) < best.move.pos.distance_to(hero.move.pos)):
+			best = a
+	return best
+
+
+## A kit channel while held: its aim follows the player's choice (Breath of Fire turns
+## to the nearest enemy, or the way you walk), sent every CHANNEL_AIM_EVERY.
+func _steer_channel(p: Dictionary) -> void:
+	if not p.has("channel") or not p.has("sent"):
+		return
+	var ability: AbilityDef = p.channel
+	if not ability.channel_follows_aim or session.render_time() - float(p.sent) < CHANNEL_AIM_EVERY:
+		return
+	var hero: Hero = session.local_hero()
+	if hero == null or hero.casting.get("ability") != ability:
+		return
+	p.sent = session.render_time()
+	var kind := str(p.entry.get("held_aim", ""))
+	var point := aim_point_for(hero, ability, kind) if kind != "" else mouse_point(ability)
+	session.send_intent({"type": "channel_aim", "aim": point})
+
+
+# --- Flight and passives (2026-11-30) -----------------------------------------------
+# The flight button (L3 / Shift) toggles the element's flight (Fire: Jet Propulsion;
+# user, 2026-11-30): a press takes off, the next press lands (a toggle ability: cast again
+# while on, it turns off with its landing burst). The passives (Fire: Scorch / Overheat)
+# are chosen one at a time.
+
+func press_flight() -> void:
+	var hero: Hero = session.local_hero()
+	var f := ElementKits.flight(hero)
+	if hero == null or f == null:
+		return
+	if hero.buffs.toggled(f, session.now()) != null:
+		session.send_intent({"type": "cast", "ability": f.id, "target": hero.id}) # land
+	else:
+		kit_fire(f)
+
+
+## Letting go of the flight button does nothing since it toggles (kept for the input path).
+func release_flight() -> void:
+	pass
+
+
+## The next passive of the element (R3 / G), or `id` (a click under the wheel).
+func next_passive(id: StringName = &"") -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	var known: Array[StringName] = []
+	for p in ElementKits.passives(hero.element):
+		if hero.find_ability(p) != null:
+			known.append(p)
+	if known.is_empty():
+		return
+	if id == &"":
+		var i := known.find(hero.passive)
+		id = known[(i + 1) % known.size()]
+	if not known.has(id):
+		return
+	session.send_intent({"type": "passive", "ability": id})
+	client.say("Passive: %s" % ContentDB.abilities[id].display_name)
 
 
 # --- The stance button (R / R1, 2026-11-28) ----------------------------------------
@@ -1314,7 +1485,7 @@ var _stance_held := false
 
 func press_stance_button() -> void:
 	var hero: Hero = session.local_hero()
-	if hero == null or ElementKits.modes(hero.element).is_empty():
+	if hero == null or ElementKits.modes_of(hero).is_empty():
 		client.error("You have no element stances")
 		return
 	_stance_down = session.render_time()
@@ -1392,7 +1563,7 @@ static func _front_distance(e: Dictionary) -> int:
 ## The current mode's name ("Ice"), or "".
 func mode_name() -> String:
 	var hero: Hero = session.local_hero() if session != null else null
-	var names := ElementKits.modes(hero.element) if hero != null else []
+	var names := ElementKits.modes_of(hero)
 	return names[clampi(client.kit_mode, 0, names.size() - 1)] if not names.is_empty() else ""
 
 

@@ -81,28 +81,62 @@ func _hold(slot: int, seconds: float) -> void:
 	await wait_physics_frames(3)
 
 
-func test_fire_y_tap_is_fire_dart_and_hold_is_fire_whip() -> void:
+func test_fire_y_tap_is_fire_dart_and_hold_is_fireball() -> void:
+	# Fire round 3 (2026-11-30): the hold is Fireball (was Fire Whip).
 	await _tap(Y)
 	assert_true(_cooling(&"F03"), "a tap: Fire Dart")
-	assert_false(_cooling(&"F06"))
+	assert_false(_cooling(&"F07"))
 	await wait_seconds(0.3)
 	await _hold(Y, 1.1)
-	await wait_seconds(0.8) # it cracks 0.75 s after the cast (fire physics); paid then
-	assert_true(_cooling(&"F06"), "held 1 s: Fire Whip")
+	assert_true(_cooling(&"F07"), "held 1 s: Fireball")
 
 
-func test_fire_b_is_punch_punch_kick() -> void:
-	await _tap(B)
+## Fire round 3 (2026-11-30): Square is the punch combo (no weapon), held Phoenix Kick.
+func test_fire_square_is_punch_punch_kick_and_held_phoenix_kick() -> void:
+	await _tap(X)
 	assert_true(_cooling(&"F01"), "1: Fire Punch")
 	await wait_seconds(0.45)
-	await _tap(B)
+	await _tap(X)
 	assert_false(_cooling(&"F02"), "2: Fire Punch again")
 	await wait_seconds(0.45)
-	await _tap(B)
+	await _tap(X)
 	assert_true(_cooling(&"F02"), "3: Fire Kick")
+	var foe := session.world.zone_of(hero.id).add_enemy(_dummy(), hero.tile() + Vector2i(3, 0))
+	input.mouse_override = Iso.to_screen(foe.move.pos, session.grid().height_at(foe.tile()))
+	await wait_seconds(0.3)
+	await _hold(X, 1.1)
+	assert_true(_cooling(&"F15"), "held 1 s: Phoenix Kick")
+
+
+func test_fire_circle_is_burning_ground_and_held_inferno() -> void:
+	await _tap(B)
+	assert_true(_cooling(&"F08"), "a tap: Burning Ground")
+	await wait_seconds(0.3)
+	await _hold(B, 1.1)
+	assert_true(_cooling(&"F16"), "held 1 s: Inferno")
+
+
+func test_blaze_buttons() -> void:
+	client.kit_mode = 1
+	hero.mana = 9999.0
+	await _tap(Y)
+	await wait_seconds(0.3) # it cracks 0.19 s after the cast; paid then
+	assert_true(_cooling(&"F06"), "Triangle tapped: Fire Whip (2026-11-30)")
+	await wait_seconds(0.3)
+	await _tap(A)
+	assert_true(hero.buffs.ids().has(&"fire_breath"), "Cross: Sun Warrior's Breath (no cooldown: its buff)")
+	await wait_seconds(0.3)
+	await _hold(A, 1.1)
+	assert_true(_cooling(&"F21"), "Cross held: Solar Zenith")
+	await wait_seconds(0.3)
+	await _tap(B)
+	assert_true(_cooling(&"F10"), "Circle: Flame Wheel")
+	assert_eq(input.kit_entry(B).grow.id, &"F10", "held: it grows")
+	assert_eq(input.kit_entry(X).hold.id, &"F15", "Square as in Fire")
 
 
 func test_the_weapon_is_on_x_tap_and_hold() -> void:
+	_element(&"earth") # Fire has its punches on Square since 2026-11-30
 	await _tap(X)
 	assert_true(_cooling(&"S01"), "a tap: Slash")
 	await wait_seconds(0.3)
@@ -111,6 +145,7 @@ func test_the_weapon_is_on_x_tap_and_hold() -> void:
 
 
 func test_a_weapon_hold_needs_two_seconds() -> void:
+	_element(&"earth")
 	input.press_button(X)
 	input._pressed[X].start -= 1.0
 	input._update_holds()
@@ -191,11 +226,11 @@ func test_a_hold_let_go_early_goes_off_smaller() -> void:
 	assert_true(client.aim.get("hold", false), "holding shows the growing area")
 	assert_eq(client.aim.get("color"), PlayerInput.HOLD_AIM_COLOR, "in red")
 	var part: float = (client.aim.ability as AbilityDef).hitbox.reach
-	assert_lt(part, ContentDB.abilities[&"F06"].hitbox.reach, "not full size yet")
+	assert_lt(part, ContentDB.abilities[&"F07"].hitbox.reach, "not full size yet")
 	input.release_button(Y)
 	await wait_physics_frames(3)
 	assert_true(client.aim.is_empty(), "the area goes when you let go")
-	assert_true(_cooling(&"F06"), "let go early: Fire Whip all the same")
+	assert_true(_cooling(&"F07"), "let go early: Fireball all the same")
 	assert_false(_cooling(&"F03"), "not the tap")
 
 
@@ -234,14 +269,14 @@ func test_flame_dash_goes_a_third_of_its_reach_on_a_tap_and_up_to_four_held() ->
 
 func test_punches_and_the_kick_step_forward() -> void:
 	var from := hero.move.pos
-	await _tap(B)
+	await _tap(X)
 	var punch := hero.move.to_point.distance_to(from) if hero.move.gliding else hero.move.pos.distance_to(from)
 	assert_almost_eq(punch, 0.35, 0.06, "a punch steps a little")
 	await wait_seconds(0.45)
-	await _tap(B)
+	await _tap(X)
 	await wait_seconds(0.45)
 	from = hero.move.pos
-	await _tap(B)
+	await _tap(X)
 	var kick := hero.move.to_point.distance_to(from) if hero.move.gliding else hero.move.pos.distance_to(from)
 	assert_gt(kick, punch + 0.2, "the kick steps further")
 
@@ -249,6 +284,7 @@ func test_punches_and_the_kick_step_forward() -> void:
 # --- Two stances per element (2026-11-28) -----------------------------------------
 
 func test_the_stance_button_switches_on_a_tap() -> void:
+	hero.display_name = "Mara" # not the Tester: no test stances
 	assert_eq(input.mode_name(), "Fire")
 	input.press_stance_button()
 	input.release_stance_button()
@@ -284,17 +320,20 @@ func test_every_element_has_two_stances_each_with_an_ultimate() -> void:
 
 
 func test_the_second_stance_puts_its_own_move_on_square() -> void:
+	_element(&"earth")
 	assert_true(input.kit_entry(X).weapon, "stance 1: the weapon")
 	client.kit_mode = 1
-	assert_false(input.kit_entry(X).weapon, "Blaze: its own move")
-	assert_eq(input.kit_entry(X).tap.id, &"F07", "Fireball (2026-11-29; Blazing Combo before)")
+	assert_false(input.kit_entry(X).weapon, "Quake: its own move")
+	assert_eq(input.kit_entry(X).tap.id, &"E25", "Stone Fist")
 
 
 func test_a_held_stream_ends_when_the_button_is_let_go() -> void:
+	_element(&"air") # Gale's Airflow (Fire Stream left the kits, 2026-11-30)
 	client.kit_mode = 1
+	hero.mana = 999.0
 	input.press_button(Y)
 	await wait_physics_frames(3)
-	assert_eq(hero.casting.get("ability").id, &"F12", "Fire Stream while held")
+	assert_eq(hero.casting.get("ability").id, &"A25", "Airflow while held")
 	input.release_button(Y)
 	await wait_physics_frames(3)
 	assert_true(hero.casting.is_empty(), "let go: it stops")
@@ -334,19 +373,6 @@ func test_testers_saved_before_get_the_new_abilities() -> void:
 		store.delete(TestCharacters.name_for(e))
 
 
-func test_blaze_y_held_streams_fire_until_let_go() -> void:
-	assert_true(input.switch_mode())
-	assert_eq(input.mode_name(), "Blaze")
-	hero.mana = 999.0
-	input.press_button(Y)
-	await wait_seconds(0.5)
-	var c = hero.casting.get("ability")
-	assert_true(c is AbilityDef and c.id == &"F12", "Fire Stream flows while held (%s)" % [hero.casting])
-	input.release_button(Y)
-	await wait_seconds(0.3)
-	assert_true(hero.casting.is_empty(), "let go: it stops")
-
-
 func test_water_whip_picks_the_nearest_enemy_itself() -> void:
 	# User, 2026-11-29: no target needed; with nobody near the aim, the nearest enemy.
 	_element(&"water")
@@ -363,7 +389,7 @@ func test_fast_presses_still_do_the_whole_fire_combo() -> void:
 	# 2026-11-29: the kick, pressed during the punch's global cooldown, waits for it.
 	hero.mana = 999.0
 	for i in 3:
-		await _tap(B)
+		await _tap(X)
 		await wait_seconds(0.12)
 	await wait_seconds(0.5)
 	assert_true(_cooling(&"F02"), "the third press kicked")
@@ -380,3 +406,213 @@ func test_earth_leap_s_landing_moves_forward_while_held() -> void:
 	var far := input.forward_point(hero, (input._growing(input._pressed[A]).ability as AbilityDef).sized(input._growing(input._pressed[A]).size))
 	assert_gt(far.distance_to(hero.move.pos), near.distance_to(hero.move.pos), "held longer: further ahead")
 	input.release_button(A)
+
+
+## The Testers' test stance (2026-11-30, user request): a third stance with every built
+## ability of the element in a grid, rows named by stance; other heroes don't get it.
+func test_every_tester_has_a_test_stance_listing_every_built_ability() -> void:
+	for e in TestCharacters.ELEMENTS:
+		var t := Hero.new()
+		t.element = e
+		t.display_name = TestCharacters.name_for(e)
+		var names := ElementKits.modes_of(t)
+		assert_eq(names.size(), 3, String(e))
+		assert_eq(names[2], "Test")
+		assert_true(ElementKits.is_test_mode(t, 2))
+		var listed := {}
+		var rows := ElementKits.test_rows(t)
+		assert_eq(rows[0].label, "%s stance" % names[0])
+		assert_eq(rows[1].label, "%s stance" % names[1])
+		for r in rows:
+			for a in r.abilities:
+				assert_false(listed.has(a.id), "%s listed once" % a.id)
+				listed[a.id] = true
+		var known: Array = TestCharacters.make(e, ContentDB).mastered
+		for a in ElementKits.tree_abilities(e, ContentDB.abilities):
+			assert_true(listed.has(a.id), "%s %s is in the grid" % [a.id, a.display_name])
+			assert_true(known.has(String(a.id)), "the %s knows %s" % [t.display_name, a.id])
+		for line in TestAbilityGrid.lines(rows):
+			assert_lte(line.abilities.size(), TestAbilityGrid.ROW)
+	var other := Hero.new()
+	other.element = &"fire"
+	other.display_name = "Mara"
+	assert_eq(ElementKits.modes_of(other), ["Fire", "Blaze"], "only the Tester gets it")
+	client.kit_mode = 0
+	for i in 3:
+		input.switch_mode()
+	assert_eq(input.mode_name(), "Fire", "R cycles Fire, Blaze, Test, back to Fire")
+
+
+func test_the_test_stance_casts_from_its_grid_not_its_buttons() -> void:
+	client.kit_mode = 2
+	hero.mana = 9999.0
+	input.press_button(B)
+	input.release_button(B)
+	await wait_physics_frames(4)
+	assert_false(_cooling(&"F01"), "its buttons do nothing")
+	input.test_fire(ContentDB.abilities[&"F10"])
+	await wait_physics_frames(4)
+	assert_true(_cooling(&"F10"), "Flame Wheel went off from the grid")
+
+
+func _dummy() -> EnemyDef:
+	var d := EnemyDef.new()
+	d.id = &"kit_dummy"
+	d.display_name = "Dummy"
+	d.immobile = true
+	d.aggro_radius = 0
+	d.stats = StatBlock.make({Stat.Id.HP: 100000})
+	return d
+
+
+# --- Fire round 3 (2026-11-30): flight held, passives -------------------------------
+
+func test_jet_propulsion_toggles_on_the_flight_button() -> void:
+	# A press takes off, the next lands (user, 2026-11-30; it was held for a while that day).
+	hero.mana = 999.0
+	input.press_flight()
+	input.release_flight()
+	await wait_physics_frames(4)
+	assert_true(hero.buffs.is_flying(session.now()), "pressed once: flying, let go or not")
+	await wait_seconds(3.5)
+	assert_true(hero.buffs.is_flying(session.now()), "still flying past the old 3 s")
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_false(hero.buffs.is_flying(session.now()), "pressed again: lands")
+
+
+func test_jet_propulsion_is_faster_than_walking_and_draws_mana() -> void:
+	var jet: BuffDef = ContentDB.buffs[&"jet_propulsion"]
+	assert_lt(jet.step_cooldown_multiplier, 1.0, "faster than walking")
+	assert_lt(jet.mana_regen_percent, 0.0, "draws mana")
+	hero.mana = 0.5
+	input.press_flight()
+	await wait_seconds(1.0)
+	assert_false(hero.buffs.is_flying(session.now()), "out of mana: it lands")
+
+
+func test_a_passive_is_applied_by_fire_hits_one_at_a_time() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(1, 0))
+	input.mouse_override = Iso.to_screen(foe.move.pos, session.grid().height_at(foe.tile()))
+	input.next_passive(&"F22")
+	await wait_physics_frames(3)
+	assert_eq(hero.passive, &"F22", "Scorch on")
+	await _tap(X)
+	await wait_physics_frames(3)
+	assert_true(foe.buffs.ids().has(&"scorched"), "a punch scorches")
+	input.next_passive()
+	await wait_physics_frames(3)
+	assert_eq(hero.passive, &"F23", "R3 / G: the next one, Overheat")
+	await wait_seconds(0.5)
+	await _tap(X)
+	await wait_physics_frames(3)
+	assert_true(foe.buffs.ids().has(&"overheat_burn"), "a punch starts Overheat's burn")
+
+
+func test_the_jet_flames_follow_the_hero_and_end_with_the_flight() -> void:
+	var fx := FireEffects.new()
+	var e := FireEffect.new()
+	e.look = load("res://content/effects/fire/F11.tres")
+	e.p = e.look.settings(0.0)
+	e.p["jdur"] = FireEffects.JET_MAX_SECONDS
+	e.ct = 120
+	e.follows = true
+	fx._end_jet(e, hero)
+	assert_almost_eq(float(e.p.jdur), 2.0, 0.01, "no flight on the hero: the flames come down now")
+
+
+# --- Fire round 4 (2026-11-30) ----------------------------------------------------
+
+func test_breath_of_fire_flows_while_triangle_is_held_at_the_nearest_enemy() -> void:
+	client.kit_mode = 1
+	hero.mana = 9999.0
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	# The mouse points away from the enemy: the breath finds it all the same.
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(0, -3)) # clear of the village well
+	input.mouse_override = Iso.to_screen(hero.move.pos + Vector2(0, 4), session.grid().height_at(hero.tile()))
+	input.press_button(Y)
+	input._pressed[Y].start -= 0.3
+	input._update_holds()
+	await wait_seconds(0.6)
+	assert_eq(hero.casting.get("ability").id, &"F14", "held: Breath of Fire flows")
+	var host: Hero = sim.get_actor(hero.id)
+	assert_lt((host.casting.aim as Vector2).distance_to(foe.move.pos), 0.5, "aimed at the enemy, not where the mouse points (its damage: test_fire_abilities)")
+	input.release_button(Y)
+	await wait_physics_frames(4)
+	assert_true(hero.casting.is_empty(), "let go: it stops")
+	assert_false(_cooling(&"F06"), "not the tap")
+
+
+func test_burning_ground_lands_on_the_nearest_enemy_in_a_plus() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(3, 1))
+	await _tap(B)
+	var tiles := []
+	for z in sim.ground_zones():
+		if z.get("ability", &"") == &"F08":
+			tiles = z.tiles
+	assert_eq(tiles.size(), 5, "a plus of 5 tiles")
+	assert_true(tiles.has(foe.tile()), "on the enemy")
+	assert_eq(ContentDB.abilities[&"F08"].cooldown_seconds, 4.0, "quicker")
+
+
+func test_inferno_burns_around_the_hero_and_grows_with_the_hold() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	hero.mana = 9999.0
+	await _hold(B, 1.0)
+	await wait_seconds(1.0) # its warning
+	var small := []
+	for z in sim.ground_zones():
+		if z.get("ability", &"") == &"F16":
+			small = z.tiles
+	assert_true(small.has(hero.tile()), "around the hero")
+	var full := CastResolver.block_circle_tiles(session.grid(), hero.move.pos, ContentDB.abilities[&"F16"].block_circle)
+	assert_lt(small.size(), full.size(), "held 1 of 2.5 s: smaller than full")
+
+
+func test_flame_wheel_grows_for_2_5_seconds() -> void:
+	# Twice as fast since 2026-11-30 (user; 5 s before).
+	var e := input.kit_entry(B) if client.kit_mode == 1 else {}
+	client.kit_mode = 1
+	e = input.kit_entry(B)
+	assert_eq(float(e.seconds), 2.5)
+	input.press_button(B)
+	input._pressed[B].start -= 1.25
+	var g := input._growing(input._pressed[B])
+	assert_almost_eq(float(g.size), 0.65, 0.05, "halfway: between 30% and full")
+	input.release_button(B)
+
+
+# --- Fire round 5 (2026-11-30) ----------------------------------------------------
+
+func test_another_ability_lands_the_flight_quietly() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(0, -1))
+	hero.mana = 999.0
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_true(hero.buffs.is_flying(session.now()), "flying")
+	var hp := foe.hp
+	await _tap(A) # Flame Dash (it may wait out take-off's global cooldown first)
+	await wait_seconds(0.5)
+	assert_false(hero.buffs.is_flying(session.now()), "an ability pressed: landed")
+	input.press_flight()
+	await wait_physics_frames(4)
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_false(hero.buffs.is_flying(session.now()), "pressed again: landed")
+	assert_eq(foe.hp, hp, "no landing burst either time")
+
+
+func test_dashes_go_through_enemies() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var host: Hero = sim.get_actor(hero.id)
+	host.move.place(Vector2i(27, 18))
+	var foe := sim.add_enemy(_dummy(), Vector2i(27, 17))
+	host.mana = 999.0
+	var r := sim.cast(host, ContentDB.abilities[&"A03"] if host.find_ability(&"A03") != null else ContentDB.abilities[&"F05"], null, Vector2(27, 14))
+	assert_eq(r, AbilityResolver.Result.OK)
+	var end: Vector2 = host.move.to_point if host.move.gliding else host.move.pos
+	assert_lt(end.y, foe.move.pos.y, "past the enemy in its way")
+	assert_gt(end.distance_to(foe.move.pos), foe.move.radius + host.move.radius - 0.05, "not inside it")

@@ -111,9 +111,11 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 	if dir.length() < 0.01:
 		dir = Vector2.RIGHT
 	e.origin = FireEffect.place_origin(pos, dir)
-	if look.kind == "wheel":
+	if look.kind in ["wheel", "jet"]:
 		# A full ring round the hero: the window is centred on them (2026-11-28) and
-		# follows them as drawn (2026-11-29).
+		# follows them as drawn (2026-11-29). Jet Propulsion's flames too (2026-11-30):
+		# its window stayed where the hero took off, so flying a few tiles away took the
+		# flames at the feet out of it (they showed only sometimes).
 		e.origin = Vector2i(roundi(pos.x - 3.5), roundi(pos.y - 3.5))
 		e.follows = true
 		e.cast_pos = pos
@@ -132,12 +134,37 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 	if look.kind == "combo":
 		e.p_punch = (load("res://content/effects/fire/F01.tres") as FireLookDef).settings(mastery)
 		e.p_kick = (load("res://content/effects/fire/F02.tres") as FireLookDef).settings(mastery)
+	if look.kind == "jet":
+		# Flies while its button is held (2026-11-30): the flames last until the flight
+		# ends (_end_jet), not a fixed 3 s.
+		e.p["jdur"] = JET_MAX_SECONDS
 	e.done_after = FireKinds.length(e)
 	effects.append(e)
 	return e
 
 
+## The longest a held Jet Propulsion's flames run without the flight ending.
+const JET_MAX_SECONDS := 600.0
+## A jet whose flight buff hasn't reached this client by then had none (refused, or over).
+const JET_WAIT_STEPS := 60
+
+
+## Jet Propulsion's flames: once the caster's flight is over (let go, out of mana), they
+## come down as at the end of the old 3 s flight.
+func _end_jet(e: FireEffect, a: Actor) -> void:
+	if float(e.p.jdur) < JET_MAX_SECONDS:
+		return # already ending
+	var up := a.buffs.ids().has(&"jet_propulsion")
+	if up:
+		e.set_meta("flew", true)
+	if up or (not e.has_meta("flew") and e.ct < JET_WAIT_STEPS):
+		return
+	e.p["jdur"] = e.ct / 60.0
+	e.done_after = FireKinds.length(e)
+
+
 static var _has_look := {}
+var _viewer: Actor # the local hero, from the last advance
 var _grid: GridModel # the map's grid, for windows started mid-way (a stream turning)
 
 
@@ -147,7 +174,7 @@ static func draws(id: StringName) -> bool:
 	if low_graphics:
 		return false
 	if not _has_look.has(id):
-		_has_look[id] = ResourceLoader.exists("res://content/effects/fire/%s.tres" % id)
+		_has_look[id] = ResourceLoader.exists("res://content/effects/fire/%s.tres" % id) or AirKinds.has(id)
 	return _has_look[id]
 
 
@@ -179,6 +206,23 @@ func start_from_event(ev: Dictionary, abilities: Dictionary, grid: GridModel) ->
 		return null
 	e.target_id = int(ev.get("target", -1))
 	var ab: AbilityDef = abilities.get(StringName(ev.get("ability", "")))
+	# A held area let go early is that much smaller (2026-11-30: Flame Wheel, Inferno).
+	var size := clampf(float(ev.get("size", 1.0)), 0.05, 1.0)
+	if size < 1.0:
+		for key in ["frad", "irad"]:
+			if e.p.has(key):
+				e.p[key] = float(e.p[key]) * size
+	if look.kind == "wheel" and ab != null and ab.hitbox != null and ab.hitbox.radius > 0.0:
+		# The ring is drawn the size of the damage area (2026-11-30, user): its flames burn
+		# from wrad out about frad, so the ring sits frad inside the hit circle's edge.
+		var edge := ab.hitbox.radius * size * 16.0 # 16 fire cells a tile
+		e.p["wrad"] = maxf(edge - float(e.p.get("frad", 0.0)), 2.0)
+	if ev.has("land"):
+		e.set_meta("land", Vector2(ev.land)) # Phoenix Kick: where the leap really lands
+	if look.kind == "breathfire" and ab != null and ab.channel_seconds > 0.0:
+		# Held (2026-11-30): it breathes while the channel flows, turning with its aim.
+		e.hold_steps = roundi(ab.channel_seconds * 60.0 * look.time_scale)
+		e.done_after = e.hold_steps + 50
 	if look.kind == "stream":
 		var secs := ab.channel_seconds if ab != null and ab.channel_seconds > 0.0 else 2.0
 		e.hold_steps = roundi(secs * 60.0 * look.time_scale)
@@ -538,6 +582,8 @@ func advance(dt: float, actors: Array) -> void:
 	for a in actors:
 		if a.id == viewer_id:
 			viewer = a
+	_viewer = viewer
+	_actors = actors
 	for e in effects.duplicate():
 		if e.finished():
 			sim.release(e.slot)
@@ -722,9 +768,11 @@ func _follow(e: FireEffect, actors: Array) -> void:
 	for a in actors:
 		if a.id == e.caster_id and a.alive and e.follows:
 			e.follow = a.move.pos - e.cast_pos # the ring rides with its caster; its centre stays put in the window
+			if e.look.kind == "jet":
+				_end_jet(e, a)
 		elif a.id == e.caster_id and a.alive:
 			e.hero = e.to_local(a.move.pos)
-			if e.look.kind == "stream":
+			if e.look.kind in ["stream", "breathfire"]:
 				_follow_channel(e, a)
 		elif a.id == e.target_id and a.alive and e.target_id >= 0:
 			e.tg = e.to_local(a.move.pos)

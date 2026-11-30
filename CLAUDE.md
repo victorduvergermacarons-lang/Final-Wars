@@ -2674,6 +2674,131 @@ first drafts, all in the sheet, the behavior files (`tools/once/make_stance_beha
 - Tests: `tests/unit/test_stance_ultimates.gd`, `tests/integration/test_pad_menus.gd`, new
   cases in `tests/integration/test_element_kits.gd`.
 
+## Air looks in play (branch `feature/stances-ultimates`, 2026-11-30)
+
+User request: see the air physics' first looks in the game, before its gameplay phases. The
+branch was fast-forwarded to `feature/air-physics` (its phase 1: the air model, the air on
+the GPU fire and the water rope, the air bench; plus the `fire-optimization` and
+`design/air-rework` merges), then:
+- **Host:** an Air ability's `cast` (or `release`) event carries `air` with `from`, `to`,
+  `at`, `h` and the caster's Air Mastery (`WorldSim._add_fire_look`, shared with Fire).
+- **View:** `FireEffects.start_air_from_event` starts its look (`AirKinds.start`) from the
+  caster toward the aim, on the viewer's side or the enemy's; Gust puffs for 45 frames
+  (`GUST_FRAMES`: instant in play, held on the bench). Their old sprite effects give way
+  (`FireEffects.draws` counts `AirKinds.has`). Low graphics: no air.
+- In play: Air Palm (Air mode, Circle / B) and Air Blast (Triangle / Y); Gust has the look
+  but no kit button; Vortex (A06) isn't built. Gameplay unchanged (air physics phase 3).
+- Test `tests/unit/test_air_casts.gd`; screenshots `tests/visual/air_cast_shots.tscn`.
+
+## The Testers' test stance (branch `feature/stances-ultimates`, 2026-11-30)
+
+User request: on each Tester, every built ability of its element in one place, to try
+them all before fitting them into the kits. A third stance after the element's two,
+**Test** (`"test_stance"` in `element_kits.json`; `ElementKits.modes_of`, only for the
+element's Tester character, `TestCharacters.name_for`): R / R1 cycles the two stances
+and Test. In it the wheel's squares give way to a grid (`TestAbilityGrid`, bottom right):
+rows of up to 10 squares, each named by where its abilities sit: "<stance> stance" for
+each of the two (buttons in order, then the ultimate), then "Not on a stance" (every other
+built sheet ability of the element; `ElementKits.test_rows`, `tree_abilities`). Each
+square shows the icon, the name and the cooldown; a click uses it
+(`PlayerInput.test_fire`: as a kit tap, aimed at the nearest enemy within 14 tiles, else
+3 tiles ahead; heals on allies: click to choose, click again to cast; no early-press
+buffering). The face buttons do nothing in Test (the weapon stays on X). Water's grid
+abilities still take their stance first (a first click enters it). Testers master every
+built ability of their element (`TestCharacters.ids_for`; saved ones are topped up).
+Tests in `test_element_kits.gd`; shots `kit_3_test_stance_<element>` in
+`tests/visual/kit_shots.tscn`. (Replaces the Fire Tester's Test 1 / Test 2 stances of the
+same day.)
+
+## Fire kit round 3, flight, passives, the controls sheet (branch `feature/stances-ultimates`, 2026-11-30)
+
+User requests and answers. **`design/Controls.xlsx`** lists every control and what each
+button does per element and stance; it is generated from `content/kits/element_kits.json`
+(`powershell -ExecutionPolicy Bypass -File tools/write_controls_sheet.ps1`): run it again
+after changing the kits, never edit it by hand.
+
+| Fire | Square (X) | Triangle (Y) | Cross (A) | Circle (B) | Ultimate |
+|---|---|---|---|---|---|
+| Fire | Punch, Punch, Kick · hold Phoenix Kick | Fire Dart · hold Fireball | Flame Dash (grows) | Burning Ground · hold Inferno | Combustion Blast |
+| Blaze | same as Fire | Breath of Fire | Sun Warrior's Breath · hold Solar Zenith | Flame Wheel · hold Fire Whip | Lightning Bolt |
+
+- **No weapon on Fire's Square** (Fire only, user choice; Water, Earth and Air keep it). A
+  combo with a hold decides on release: a quick press plays the combo's next step, a hold
+  past 0.2 s grows the hold (`PlayerInput._combo_step`).
+- **Off every button** (user: the Test grid has them): Fire Stream, Blazing Combo.
+- **Flight** (element kit key `flight`; `ElementKits.flight`): Jet Propulsion toggles on
+  **L3 / Shift** (new action `flight`; Circle's keyboard key moved from Shift to **F**): a press
+  takes off, the next lands with its burst (`PlayerInput.press_flight`; held for a while the
+  same day, then a toggle at the user's request). The buff lasts up to 600 s, moves ×1.25 (faster than
+  walking, `step_cooldown_multiplier` 0.8) and draws mana (`mana_regen_percent` −3: about
+  −1% of max mana a second out of combat, −2.5% in combat); out of mana it ends with its
+  burst (`WorldSim._end_draining_buffs`, any buff that draws mana). Cooldown 2 s (sheet;
+  `tools/once/fire_kit_round3_sheet.ps1`). The wheel's note says "Shift: fly".
+- **Jet flames fixed:** its fire window stayed where the hero took off and ran 3 s, so flying
+  a few tiles away took the flames at the feet out of it (they showed only sometimes). The
+  window now follows the hero (like Flame Wheel's) and the flames last until the flight ends
+  (`FireEffects._end_jet`).
+- **Passives** (kit key `passives`: Fire's Scorch F22 and Overheat F23; `Hero.passive`,
+  saved, sent to its owner): one at a time, chosen by clicking it under the wheel
+  (`PassiveRow`) or stepped with **R3 / G** (`next_passive` action, `passive` intent; none at
+  first). Applied free to each enemy damaged by a hit of the element's sheet abilities
+  (`WorldSim._apply_passive`): Scorch on every hit (it refreshes), Overheat only when the
+  enemy isn't already burning with it.
+- The Testers' grid adds a "Flight, passives" row. Tests in `test_element_kits.gd`; old
+  ones follow the new layout (`test_stance_ultimates.gd`, `test_fire_abilities.gd`,
+  `test_jet_flight.gd`); shots `kit_4_fire_round3_*` in `tests/visual/kit_shots.tscn`.
+
+## Fire kit round 4 (branch `feature/stances-ultimates`, 2026-11-30)
+
+User requests and answers (Burning Ground a plus of 5; Inferno full after 5 s). Replaces
+parts of round 3's table:
+
+| Fire | Square | Triangle | Cross | Circle |
+|---|---|---|---|---|
+| Fire | (as round 3) | (as round 3) | (as round 3) | Burning Ground at the nearest enemy · hold Inferno around you, growing 5 s |
+| Blaze | (as round 3) | Fire Whip · held Breath of Fire (a channel, up to 5 s) | (as round 3) | Flame Wheel, growing 5 s |
+
+- **Breath of Fire (F14)** is a held channel, like Fire Stream: 5 s at most, a 5-tile cone
+  every 0.25 s (power 0.12 a tick, Magic Defense −15 refreshed), 12 mana a second while it
+  flows (×0.25 like every cost), none up front. A tap on Triangle is Fire Whip; held past
+  0.2 s the breath flows until let go (kit: a `tap` with a `held`). It aims itself
+  (`held_aim` "enemy"): the nearest enemy within its reach + 2 tiles, else the way you walk
+  (else face), turned every 0.1 s (`PlayerInput._steer_channel`, `channel_aim`; the host keeps
+  a steered aim 0.3 s, `WorldSim.CHANNEL_STEER_SECONDS`, before falling back to the aim
+  angle). Its fire look lasts while it flows and turns with it (`breathfire` like `stream`).
+- **Fire Whip** twice as fast again: hits 0.1875 s after the cast (look ×4).
+- **Flame Wheel** grows while Circle is held: 30% of its radius on a tap, full after 5 s
+  (`grow`, `seconds` 5); its ring is drawn that much smaller (the cast event's `size`).
+- **Burning Ground (F08):** cooldown 4 s (14); a plus of 5 tiles (`area_diamond`) at the
+  nearest enemy (`tap_aim` "enemy"; none: 3 tiles the way you walk).
+- **Inferno (F16):** around the hero (`hold_aim` "self"), its block circle × the hold's size
+  (`AbilityDef.sized` scales `block_circle`, at least 0.5), full after 5 s; the look's radius too.
+- **Phoenix Kick fix:** a targeted ability's fire look went toward the mouse point while the
+  hero leapt at the enemy, so the drawn landing and impact missed the real ones. Its look now
+  goes to the target, and the cast event carries the leap's real landing (`land`), which the
+  look uses.
+- Sheet: `tools/once/fire_kit_round4_sheet.ps1`. Tests: new cases in `test_element_kits.gd`
+  and `test_fire_abilities.gd`.
+
+## Fire kit round 5 (branch `feature/stances-ultimates`, 2026-11-30)
+
+User requests after playing round 4.
+- **Fire Whip's look trailed its hit by 1-3 s:** the fire runs at most one step a rendered
+  frame (`FireSim.due`), so the look's ×4 playback speed played at ×1 (about 1 s at 60 fps,
+  2 s or more at 30). Its own timings are now 4× shorter at ×1 (`wout` 0.0625, `wext` 0.125,
+  `wret` 0.1 s): it cracks 11 steps (0.183 s) after the release, when the hit lands (`release_delay_fixed` 11/60 s) (at 60 fps; slower
+  frames stretch it a little).
+- **Jet Propulsion ends quietly when cancelled:** pressed again, or when any other ability is
+  pressed while flying (`WorldSim._land_flight`), the hero lands with no burst. Only running
+  out of mana still bursts.
+- **Flame Wheel's ring is drawn the size of its damage area:** its ring radius (`wrad`) is set
+  from the sized hitbox radius (16 fire cells a tile) minus its flame reach (`frad`).
+- **Flame Wheel and Inferno grow twice as fast:** full after 2.5 s held (5 s before).
+- **Dashes go through units** (Flame Dash, Air Step, Ice Slide): walls and ledges still stop
+  them and they end clear of everyone (`Hitbox.slide` `through_units`); a dash that strikes
+  where it ends (Lunge, `hit_range`) still stops beside the first unit.
+- Tests in `test_element_kits.gd`, `test_stance_ultimates.gd`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3542,10 +3667,17 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Merged `feature/stances-ultimates` (Fire kit rounds 3–5, Tester test stances, the phase-1 Air looks on casts) into `feature/air-physics` | One conflict in kind: that branch also started Air looks from cast events (`start_air_from_event`, marked in `_add_fire_look`, Gust puffing 45 frames). This branch's path replaces it: `_add_air_look` marks Air casts and runs the host's Air rules, `FireEffects.start_air` starts every Air ability's look and follows host positions, and Gust's puffs last while its channel is held. `_add_fire_look` is Fire only again. |
 | 2026-11-30 | Air physics phases 4–5: performance, co-op, tests, docs | My choices: wind-only looks sample a 2-cell (streaks and steam 4-cell) grid per step; mist capped at 256 (a rope torn apart in a storm made 800; the heal is the host's); an area already up when a player arrives gets its look from the host's area, aged by its elapsed time (an area younger than 0.5 s waits for its cast event); Air Sphere flings on its caster's next cast of anything, as the bench. Found while checking: channelled Air abilities (Gust, Suffocate) emitted a cast on every tick, so their air and host rules restarted each tick; they now start once. Pre-existing, not fixed: `run_party_check.sh fire` fails the same way on the commit before this work (the late guest is never counted), `test_input_buffer.gd` doesn't parse, and the two-wolf balance test and a pad-menu test fail. |
 | 2026-11-30 | Air physics phase 3 (the 21 Air abilities' gameplay) built; the looks wired to cast events | Host: `AirEntities` (Tornado dragged with `air_drag` intents, Hurricane and the Eye of the Storm, Storm Front, Pressure Lock, Updraft's slam, Air Sphere's reflect, the scooter's shove) in every snapshot (`air`); movement through `AirMove`; debug `cast <ability> [x y]`. My choices: hits as small abilities (`content/abilities/air_*_hit.tres`, tree Air for Mastery); an ability whose gameplay the Air rules run may have no effects (`AbilityDef.gameplay_by_rules`); Pressure Lock closes on the aimed point within 6 tiles, as the bench (its target point); Updraft throws its target and anyone in the column for 2 s; Air Sphere goes on the target, else the unit nearest the aim, else you; a glide crosses holes (`Mover.resolve_terrain`). **Wind charges kept** (changing the plan row's "nothing builds them"): Air Step builds one per cast, the scooter one every 2 s under its 12 s `air_scooter` buff, and a hit knocks you off (the ride ends with the buff); Air Step's dash and 3 charges are gone. Gust's old `gust_wind` sprite is dropped (the air draws it). Glide puffs come from each gliding hero's velocity, so every player's glide puffs alike. |
 | 2026-11-30 | Air physics phase 2 (the rules) built | The bench's verb rules run on the GPU fire (push turning with target picking, chain, cut, spin brake/hold/pulse, sphere, starve, lift heat and the fire tornado, neutral slowing, own-side glance) and on the rope and mist; the host's rules in `AirHostRules`. My choices: a stagger interrupts and silences 1.5 s (`air_staggered`) without extra damage (the turned flame's hit is the look); bosses are only interrupted; mist heal 0.25 × the Air ability's tier-default heal, once per ally per cast (Push: the caster and the waterbender; Spin: allies within 2 tiles of the waterbender); ripped water goes back to the pouch and Water stances are refused for `rip_t` (3 s, `water_ripped`); cut and pinned water go back to the pouch; the push target is picked from the caster's position each frame; lifts and a Tornado are lit by ally fire when an ally fire effect's flame line passes within 2.5 core radii (the CPU judges it, no GPU readback); the cut's turning has no 25-cell cap on the GPU (a random share only). Approved settings of all 21 abilities in `data/air_settings.gd` (`AirSettings`). |
 | 2026-11-30 | Air physics: phases 2–5 run without stopping for approval; ally and enemy flame outlines (green, red) only near air | User request. My choices: "near air" = a fire window the air reached in the last 2 s (120 steps); turned (gold) flame keeps its outline always (it only exists because of air); the still-air rule stays limited to windows the air reached in the last 10 s; blown-out flame keeps the bench's darkest shade. |
+| 2026-11-30 | Fire round 5: Fire Whip's look as fast as its hit; Jet Propulsion cancelled (pressed again or by another ability) lands with no burst; Flame Wheel's ring the size of its damage; Flame Wheel and Inferno full after 2.5 s; dashes pass through units | User requests. Mine: the whip's look timings ÷4 at ×1 (the fire can't step faster than the frame rate); out of mana Jet still bursts; Lunge keeps stopping at its target; a dash ends at the last spot clear of units. See **Fire kit round 5**. |
+| 2026-11-30 | Jet Propulsion toggles on L3 / Shift (a press takes off, the next lands) instead of flying while held | User request and choice (L3 / Shift kept; R3 stays the passive switch). |
+| 2026-11-30 | Fire kit round 4: Breath of Fire a held channel up to 5 s aimed at the nearest enemy (else the way you walk), Fire Whip on Triangle's tap and twice as fast; Flame Wheel and Inferno (around you) grow over 5 s; Burning Ground 4 s cooldown in a plus at the nearest enemy; Phoenix Kick's look fixed | User requests and answers (plus of 5 tiles; 5 s for Inferno). Mine: breath 0.12 power a tick every 0.25 s, 12 mana a second, none up front; held past 0.2 s; auto-aim within reach + 2 tiles, steered every 0.1 s, the host keeps a steered aim 0.3 s; wheel from 30%; Inferno at least a 0.5-tile circle; Burning Ground with no enemy 3 tiles ahead. See **Fire kit round 4**. |
+| 2026-11-30 | Fire kit round 3: Square punches + hold Phoenix Kick (no weapon, Fire only); Fire Y hold Fireball, B Burning Ground / hold Inferno; Blaze Y Breath of Fire, A Sun Warrior's Breath / hold Solar Zenith, B Flame Wheel / hold Fire Whip; Jet Propulsion held on L3 / Shift; Scorch and Overheat as passives under the wheel; a generated controls sheet | User requests and answers (Fire only; flight a bit faster than walking with a little mana; passives chosen by hand; Fire Stream and Blazing Combo only in the Test grid). Mine: Circle's key Shift -> F; flight ×1.25 speed, −3% mana regen, 600 s cap, 2 s cooldown; out of mana it lands; R3 / G steps the passives; every hit of a Fire sheet ability applies the passive, Overheat only when not already burning; no passive at first; the sheet generated from the kit file. See **Fire kit round 3**. |
+| 2026-11-30 | Every Tester gets a third stance, Test: a grid of every built ability of its element (rows of 10, named by stance), clicked to use; replaces the Fire Tester's Test 1 / Test 2 | User request. Mine: the grid in place of the wheel's squares, bottom right; rows per stance then "Not on a stance"; a click aims at the nearest enemy within 14 tiles (the pointer is on the grid), else 3 tiles ahead; ally heals take two clicks; the face buttons do nothing in Test; only sheet abilities (not their landing or burst parts). See **The Testers' test stance**. |
+| 2026-11-30 | The air physics phase 1 looks (Air Palm, Gust, Air Blast) shown on real casts, on `feature/stances-ultimates` | User request. The branch fast-forwarded to `feature/air-physics` (the engine lives there). Mine: the cast event carries the look like Fire's; Gust puffs 45 frames since it is instant in play; the old sprites give way to the air. See **Air looks in play**. |
 | 2026-11-30 | Air physics plan approved (`docs/AIR_PHYSICS_PLAN.md`): the bench wins over the kits on every Air ability's look and gameplay (Air Step a 10 s glide, Tornado dragged, Suffocate a starve sphere, Air Scooter a 12 s ride, Air Blast and Gust as fronts); all 13 unbuilt Air abilities built; `fire-optimization` merged in | User answers. The plan's structure as proposed: fragment passes on the fire's windows (no compute on GL Compatibility), the air as analytic shapes sampled on the CPU elsewhere, a fire owner texture, ally judged per viewer. Not answered, so my recommendations stand until changed: stagger when the enemy caster is within 3.5 tiles; mist heal 0.25 × the ability's tier-default heal, once per ally per cast; Air Step's glide speeds kept as approved (2.25–3 tiles/s); Sky Dancer flies over anything but sight-blocking tiles; lifted enemies stay on the ground for gameplay (rooted or stunned, silenced); held Air abilities use the kits' `held` key, Stolen Breath's 2 s is look only. Wind charges: nothing builds them once Air Step and Air Scooter follow the bench (the code stays). |
 | 2026-11-30 | Merged `design/air-rework` into `feature/air-physics` (from `feature/stances-ultimates`): Wind Snare (and its Targeting Details), Storm Front, Sky Dancer, Weightless and Hurricane get the rework's wording in `design/Ability_Tree.xlsx`; `ability_tree.json` re-imported | The sheet conflicted (binary): the stances branch's sheet was kept and the rework's text written into it. Gust and Air Step keep the stances branch's kit wording (a 5-tile gust that interrupts; a 1.7-tile dash with 3 charges), since the kits rewrote them after the rework; which design wins is an open question for the air physics plan. |
 | 2026-11-30 | Enemies over 30 tiles from every hero rest; the view skips off-screen actors; footsteps only within hearing | User approval ("go ahead with both enemy optimizations"), after the map-size profile showed enemies, not tiles, cost the frame time. My choices: 30 tiles; resting only for idle enemies (fighting, leashing and casting ones always run); resting enemies keep their place (a patrol pauses); a 96 px margin round the screen. See **Performance**. |

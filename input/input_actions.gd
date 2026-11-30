@@ -29,7 +29,7 @@ const SLOT_INPUTS := [
 	[MOUSE_BUTTON_LEFT, JOY_BUTTON_X],
 	[MOUSE_BUTTON_RIGHT, JOY_BUTTON_Y],
 	[KEY_Q, JOY_BUTTON_A],
-	[KEY_SHIFT, JOY_BUTTON_B],
+	[KEY_F, JOY_BUTTON_B], # was Shift until 2026-11-30 (Shift: flight)
 ]
 
 ## Every other action: keys (or mouse buttons, as {"mouse": n}), then controller
@@ -43,6 +43,10 @@ const OTHER := {
 	&"target_clear": [[KEY_ESCAPE], [JOY_BUTTON_START]],
 	## D-pad left: cancel the aim and clear the target, never opening a menu.
 	&"cancel_aim": [[], [JOY_BUTTON_DPAD_LEFT]],
+	## Held: the element's flight (Fire: Jet Propulsion), 2026-11-30.
+	&"flight": [[KEY_SHIFT], [JOY_BUTTON_LEFT_STICK]],
+	## The next of the element's passives (Fire: Scorch / Overheat), 2026-11-30.
+	&"next_passive": [[KEY_G], [JOY_BUTTON_RIGHT_STICK]],
 	&"potion_health": [[KEY_1], [JOY_BUTTON_DPAD_UP]],
 	&"potion_mana": [[KEY_2], [JOY_BUTTON_DPAD_DOWN]],
 	&"toggle_spellbook": [[KEY_P], []],
@@ -78,6 +82,8 @@ const PAD_NAMES := {
 	JOY_BUTTON_LEFT_SHOULDER: ["LB", "L1", "L"],
 	JOY_BUTTON_RIGHT_SHOULDER: ["RB", "R1", "R"],
 	JOY_BUTTON_START: ["Menu", "Options", "+"],
+	JOY_BUTTON_LEFT_STICK: ["LS", "L3", "L stick"],
+	JOY_BUTTON_RIGHT_STICK: ["RS", "R3", "R stick"],
 	JOY_BUTTON_BACK: ["View", "Share", "-"],
 	JOY_BUTTON_DPAD_UP: ["D-pad up", "D-pad up", "D-pad up"],
 	JOY_BUTTON_DPAD_DOWN: ["D-pad down", "D-pad down", "D-pad down"],

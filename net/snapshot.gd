@@ -49,6 +49,7 @@ static func capture(world: WorldSim, viewer_id: int) -> Dictionary:
 				"quests": hero.quest_state,
 				"drops": world.drops.for_owner(hero.id),
 				"loot_bonus": hero.loot_bonus,
+				"passive": String(hero.passive),
 				"water": hero.water,
 				"near_water": hero.near_water,
 				"filling": not hero.pouch_fill.is_empty(),
