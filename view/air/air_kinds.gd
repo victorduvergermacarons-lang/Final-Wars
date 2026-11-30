@@ -6,36 +6,8 @@ extends RefCounted
 ## Phase 1: Air Palm, Gust (held), Air Blast and Vortex; their settings move into the
 ## ability data in phase 3.
 
-const S := {
-	&"A01": {"s0": {"str": 3.0, "spd": 2.0, "range": 30.0, "arc": 34.0, "carry": 0.30, "eddy": 0.9},
-			"m1": {"str": 4.2, "spd": 2.6, "range": 42.0, "arc": 40.0, "carry": 0.45, "eddy": 1.4}},
-	&"A02": {"s0": {"spd": 1.8, "cone": 24.0, "range": 44.0, "size": 3.0, "rate": 0.5, "curl": 0.15},
-			"m1": {"spd": 2.6, "cone": 30.0, "range": 68.0, "size": 3.8, "rate": 0.7, "curl": 0.25}},
-	&"A05": {"s0": {"str": 3.5, "spd": 1.5, "arc": 70.0, "range": 48.0, "thick": 5.0, "carry": 0.35},
-			"m1": {"str": 4.6, "spd": 1.8, "arc": 90.0, "range": 72.0, "thick": 6.0, "carry": 0.5}},
-	&"A06": {"s0": {"spin": 2.0, "pull": 0.4, "rc": 4.0, "lift": 0.4, "dur": 2.5},
-			"m1": {"spin": 2.8, "pull": 0.6, "rc": 5.0, "lift": 0.6, "dur": 3.5}},
-}
-
-
-static func growth(mastery: float) -> float:
-	return maxf(mastery, 0.0) / (180.0 + maxf(mastery, 0.0))
-
-
-## The settings of an ability at this Air Mastery.
-static func settings(id: StringName, mastery: float) -> Dictionary:
-	var d: Dictionary = S.get(id, {})
-	if d.is_empty():
-		return {}
-	var g := growth(mastery)
-	var out := {}
-	for k in d.s0:
-		out[k] = float(d.s0[k]) + (float(d.m1[k]) - float(d.s0[k])) * g
-	return out
-
-
 static func has(id: StringName) -> bool:
-	return S.has(id)
+	return AirSettings.has(id)
 
 
 ## Starts an ability's air: `from` the caster's cell (world cells), `to` the aim's,
@@ -43,7 +15,7 @@ static func has(id: StringName) -> bool:
 ## `held.call()` is true. Returns the cast's state.
 static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mastery: float, side := 1.0,
 		held: Callable = Callable(), caster_id := -1, aim: Callable = Callable()) -> Dictionary:
-	var P := settings(id, mastery)
+	var P := AirSettings.settings(id, mastery)
 	var a := (to - from).angle() if to.distance_to(from) > 0.01 else 0.0
 	var c := {"id": id, "P": P, "a": a, "from": from, "to": to, "side": side, "ct": 0, "rng": RandomNumberGenerator.new()}
 	(c.rng as RandomNumberGenerator).seed = hash([id, from, to])

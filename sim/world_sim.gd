@@ -809,6 +809,8 @@ var _cast_aims := {}
 func emit(event: Dictionary) -> void:
 	if event.get("type", "") in ["cast", "release"] and not event.has("fire"):
 		_add_fire_look(event)
+	if event.get("type", "") == "cast" and not event.has("air"):
+		_add_air_look(event)
 	_events.append(event)
 	_record(event)
 	# Shoved or pulled: the hero drops its stance (crowd control, stance rework).
@@ -1389,6 +1391,29 @@ func _add_fire_look(e: Dictionary) -> void:
 	e["at"] = now
 	e["h"] = float(caster.move.ground_h)
 	e["mastery"] = Mastery.total(caster, "Fire", now) if caster is Hero else 0.0
+
+
+## An Air ability went off (air physics): the look's data for every player (from, to, the
+## caster's Air Mastery, the host's time; each client runs the air from these), and the
+## host's air rules (AirHostRules: stagger, mist heal, water ripped, cut or pinned).
+func _add_air_look(e: Dictionary) -> void:
+	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
+	var caster: Actor = get_actor(int(e.get("source", -1)))
+	if ability == null or caster == null or ability.tree != "Air":
+		return
+	var target: Actor = get_actor(int(e.get("target", -1)))
+	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
+	if _cast_aims.has(caster.id):
+		to = _cast_aims[caster.id]
+	if target != null and target != caster and not ability.uses_hitbox():
+		to = target.move.pos
+	var mastery := Mastery.total(caster, "Air", now) if caster is Hero else 0.0
+	e["air"] = true
+	e["from"] = caster.move.pos
+	e["to"] = to
+	e["at"] = now
+	e["mastery"] = mastery
+	AirHostRules.on_cast(self, caster, ability, to, mastery)
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else
@@ -2630,6 +2655,8 @@ func _intent_stance(hero: Hero, tree: String, n: int, target_id: int, aim: Varia
 ## Why the hero can't enter Water stance 2 ("not_enough_water": less than
 ## WaterBending.STANCE_2_ENTRY in the stance and the pouch together), else "".
 func _water_stance_refusal(hero: Hero, tree: String, n: int) -> String:
+	if tree == "Water" and hero.buffs.has(&"water_ripped", now):
+		return "water_ripped" # the air ripped his water away (air physics)
 	if tree != "Water" or n != 2 or (hero.stance_tree == "Water" and hero.stance == 2):
 		return ""
 	return "" if WaterBending.total(hero) >= WaterBending.STANCE_2_ENTRY else "not_enough_water"

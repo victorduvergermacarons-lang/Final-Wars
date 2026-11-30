@@ -1,0 +1,181 @@
+class_name AirHostRules
+extends RefCounted
+## The air's gameplay where the bench decides from its fields (air physics phase 2; the host
+## decides, from the abilities' areas and the units, never from where the wind is drawn).
+## Rules (docs/AIR_PHYSICS_PLAN.md, approved 2026-11-30):
+## - Stagger: a Push whose area crosses the line of an enemy's flame channel (Fire Stream,
+##   breath...) while that enemy is within STAGGER_TILES of the push's caster: he is
+##   interrupted and staggered (air_staggered: silenced, rule `stagger` seconds). Bosses are
+##   only interrupted.
+## - Mist heal: a Push or Spin whose area (grown half a tile) reaches an ally holding his
+##   Water stance: healed by 0.25 x the air ability's tier-default heal, once per ally per
+##   cast: the caster and that waterbender (Push), or every ally within 2 tiles of the
+##   waterbender (Spin). Starve never heals.
+## - Water ripped: a Spin whose area reaches an enemy holding a Water stance: his stance
+##   water goes back to the pouch, he leaves the stance and can't take a Water stance for
+##   `rip_t` seconds (water_ripped).
+## - Water cut: a Cut reaching an enemy holding a Water stance: his stance water drops (to
+##   the pouch), he leaves the stance.
+## - Water pinned (Pressure Lock): any waterbender inside, ally or enemy, whose Water Mastery
+##   is below the caster's Air Mastery loses his stance water the same way.
+
+const STAGGER_TILES := 3.5
+const MIST_HEAL_SHARE := 0.25
+const SPIN_HEAL_TILES := 2.0
+const CELLS := 16.0
+
+## Each ability's verbs (air-physics-abilities.md, "Per ability"); the first is its group.
+const VERBS := {
+	&"A01": ["Push"], &"A02": ["Push"], &"A03": ["Push"], &"A22": ["Cut"], &"A04": ["Spin", "Lift"],
+	&"A07": ["Starve"], &"A09": ["Spin", "Push"], &"A17": ["Push"], &"A05": ["Push"], &"A11": ["Spin"],
+	&"A14": ["Push"], &"A06": ["Spin"], &"A16": ["Lift"], &"A12": ["Starve"], &"A19": ["Lift", "Push"],
+	&"A10": ["Spin", "Lift"], &"A13": ["Spin", "Push"], &"A18": ["Starve"], &"A20": ["Push"], &"A15": ["Spin"],
+	&"A21": ["Spin", "Lift"],
+}
+
+
+static func verbs(id: StringName) -> Array:
+	return VERBS.get(id, [])
+
+
+## The area an ability's air covers when cast from `from` toward `to` (world tiles) at this
+## Air Mastery: {"kind": "cone", "origin", "dir", "reach", "angle"} (reach in tiles, angle the
+## full width in degrees), {"kind": "circle", "c", "r"}, or {} when it covers nothing.
+static func area(id: StringName, mastery: float, from: Vector2, to: Vector2) -> Dictionary:
+	var P := AirSettings.settings(id, mastery)
+	if P.is_empty():
+		return {}
+	var d := to - from
+	var dir := d.normalized() if d.length() > 0.001 else Vector2.RIGHT
+	match id:
+		&"A01":
+			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.arc}
+		&"A02":
+			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.cone + 10.0}
+		&"A05":
+			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.arc}
+		&"A06":
+			return {"kind": "circle", "c": to, "r": P.rc * 5.0 / CELLS}
+	if P.has("range") and P.has("width"):
+		return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.width}
+	if P.has("R"):
+		return {"kind": "circle", "c": to, "r": P.R / CELLS}
+	if P.has("rv"):
+		return {"kind": "circle", "c": to, "r": P.rv / CELLS}
+	if P.has("rc"):
+		return {"kind": "circle", "c": to, "r": P.rc * 2.5 / CELLS}
+	return {}
+
+
+## Whether a body (centre, radius in tiles) is in an area, grown by `grow` tiles.
+static func covers(a: Dictionary, c: Vector2, r: float, grow := 0.0) -> bool:
+	if a.is_empty():
+		return false
+	if a.kind == "cone":
+		return Hitbox.in_cone(a.origin, a.dir, float(a.reach) + grow, float(a.angle), c, r + grow)
+	return Hitbox.in_circle(a.c, float(a.r) + grow, c, r)
+
+
+## Whether a segment crosses an area (sampled every quarter tile).
+static func crosses(a: Dictionary, p: Vector2, q: Vector2) -> bool:
+	var n := maxi(1, int(p.distance_to(q) / 0.25))
+	for i in n + 1:
+		if covers(a, p.lerp(q, float(i) / float(n)), 0.0):
+			return true
+	return false
+
+
+## Whether an actor is channelling flame (a Fire ability, or a creature's flame breath) and
+## where its flame goes: [true, from, to] or [false].
+static func flame_line(a: Actor) -> Array:
+	var c: Dictionary = a.casting
+	if c.is_empty() or c.get("ability") == null:
+		return [false]
+	var ab: AbilityDef = c.ability
+	if not (ab.tree == "Fire" or ab.flame_effect):
+		return [false]
+	var to: Vector2 = c.aim if c.get("aim") is Vector2 else a.move.pos + a.facing_vector() * 5.0
+	return [true, a.move.pos, to]
+
+
+## Runs the rules for an Air ability that just went off. `heal_amount` the mist's heal.
+static func on_cast(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector2, mastery: float) -> void:
+	var vb := verbs(ability.id)
+	if vb.is_empty():
+		return
+	var ar := area(ability.id, mastery, caster.move.pos, to)
+	if ar.is_empty():
+		return
+	var rules: AirRulesDef = load("res://content/rules/air_rules.tres")
+	var units: Array = sim.ctx.actors.values()
+	if "Push" in vb:
+		for e: Actor in units:
+			if not e.alive or not e.is_hostile_to(caster):
+				continue
+			var fl := flame_line(e)
+			if not bool(fl[0]) or e.move.pos.distance_to(caster.move.pos) > STAGGER_TILES:
+				continue
+			if crosses(ar, fl[1], fl[2]):
+				stagger(sim, e, caster, rules)
+	if "Push" in vb or "Spin" in vb:
+		_mist_heal(sim, caster, ability, ar, "Push" in vb and not "Spin" in vb, units)
+	if "Spin" in vb:
+		for e in units:
+			if e is Hero and e.alive and e.is_hostile_to(caster) and (e as Hero).rope and covers(ar, e.move.pos, e.move.radius):
+				drop_water(sim, e as Hero, "ripped", rules.rip_t)
+	if "Cut" in vb:
+		for e in units:
+			if e is Hero and e.alive and e.is_hostile_to(caster) and (e as Hero).rope and covers(ar, e.move.pos, e.move.radius):
+				drop_water(sim, e as Hero, "cut", 0.0)
+	if ability.id == &"A18" and caster is Hero:
+		var air_m := Mastery.total(caster as Hero, "Air", sim.now)
+		for e in units:
+			if e is Hero and e.alive and (e as Hero).rope and covers(ar, e.move.pos, e.move.radius) \
+					and Mastery.total(e as Hero, "Water", sim.now) < air_m:
+				drop_water(sim, e as Hero, "pinned", 0.0)
+
+
+## Interrupted and staggered by his own turned flame (bosses: interrupted only).
+static func stagger(sim: WorldSim, e: Actor, by: Actor, rules: AirRulesDef) -> void:
+	sim.cancel_cast(e, "staggered")
+	var boss: bool = e is Enemy and ((e as Enemy).def.elite or (e as Enemy).def.dungeon_boss)
+	if not boss:
+		var b: BuffDef = load("res://content/buffs/air_staggered.tres")
+		e.buffs.apply(b, sim.now, 0.0, by.id, {"duration": rules.stagger})
+	sim.emit({"type": "air_stagger", "source": by.id, "target": e.id, "seconds": 0.0 if boss else rules.stagger})
+
+
+## The other side's (or a pinned) waterbender loses the water in his stance: back to the
+## pouch, out of the stance; `seconds` > 0 keeps him out of Water stances that long.
+static func drop_water(sim: WorldSim, h: Hero, why: String, seconds: float) -> void:
+	h.water = mini(h.water + h.stance_water, sim.rules.water_pouch_capacity) if h.has_water_pouch() else h.water
+	h.stance_water = 0
+	sim.set_stance(h, "", 0, why)
+	if seconds > 0.0:
+		var b: BuffDef = load("res://content/buffs/water_ripped.tres")
+		h.buffs.apply(b, sim.now, 0.0, -1, {"duration": seconds})
+	sim.emit({"type": "water_dropped", "target": h.id, "why": why})
+
+
+static func _mist_heal(sim: WorldSim, caster: Actor, ability: AbilityDef, ar: Dictionary, push: bool, units: Array) -> void:
+	var tier := clampi(ability.tier, 1, 5)
+	var amount := MIST_HEAL_SHARE * float(sim.rules.tier_heal_base[tier - 1])
+	var healed := {}
+	for w in units:
+		if not (w is Hero) or not w.alive or w.is_hostile_to(caster) or not (w as Hero).rope:
+			continue
+		if not covers(ar, w.move.pos, w.move.radius, 0.5):
+			continue
+		var who: Array = [caster, w] if push else []
+		if not push:
+			for u in units:
+				if u.alive and not u.is_hostile_to(caster) and u.move.pos.distance_to(w.move.pos) <= SPIN_HEAL_TILES:
+					who.append(u)
+		for u: Actor in who:
+			if healed.has(u.id) or not u.alive:
+				continue
+			healed[u.id] = true
+			var max_hp := u.current_stats(sim.now).hp
+			var got := clampf(roundf(amount), 0.0, maxf(max_hp - u.hp, 0.0))
+			u.hp += got
+			sim.emit({"type": "heal", "source": caster.id, "target": u.id, "ability": ability.id, "amount": got, "crit": false, "mist": true})
