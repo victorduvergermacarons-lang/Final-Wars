@@ -267,6 +267,18 @@ func _speed_tab() -> Control:
 			else:
 				WorldLighting.set_normal_maps(on))
 		page.add_child(box)
+	var cost_row := HBoxContainer.new()
+	var cost_label := Label.new()
+	cost_label.text = "Lighting cost (only on your screen):"
+	cost_row.add_child(cost_label)
+	var cost_pick := OptionButton.new()
+	cost_pick.focus_mode = Control.FOCUS_NONE
+	for c in ["Full", "Saver (lamp shadows only, fire merged)", "Saver, fire as a glow"]:
+		cost_pick.add_item(c)
+	cost_pick.select(WorldLighting.cost)
+	cost_pick.item_selected.connect(func(i: int): WorldLighting.set_cost(i))
+	cost_row.add_child(cost_pick)
+	page.add_child(cost_row)
 	var hours := HBoxContainer.new()
 	var hours_label := Label.new()
 	hours_label.text = "Time of day (every player):"

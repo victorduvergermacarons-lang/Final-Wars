@@ -128,3 +128,14 @@ func test_the_building_s_two_torches_light_the_courtyard() -> void:
 		var floor_tile := sp.tile + Vector2i(roundi(sp.offset.x * 2.0), roundi(sp.offset.y * 2.0))
 		assert_true(grid.is_walkable(floor_tile), "its light sits on the courtyard floor in front of its wall")
 		assert_eq(grid.height_at(floor_tile), 3, "…at the terrace's height")
+
+
+func test_saver_lighting_merges_nearby_fire_into_one_light() -> void:
+	var near := [{"ground": Vector2(0, 0), "pos": Vector2(0, -30), "fade": 1.0},
+			{"ground": Vector2(20, 5), "pos": Vector2(20, -25), "fade": 0.5},
+			{"ground": Vector2(600, 0), "pos": Vector2(600, -30), "fade": 0.8}]
+	var merged := WorldLighting.merge_points(near, 2.5 * Iso.TILE_W * 0.71)
+	assert_eq(merged.size(), 2, "the two close fires become one light, the far one stays")
+	assert_almost_eq(float(merged[0].fade), 1.125, 0.001, "the brightest plus a quarter of the other")
+	assert_true(Vector2(merged[0].ground).x > 0.0 and Vector2(merged[0].ground).x < 20.0, "placed between them")
+	assert_eq(Vector2(merged[1].ground), Vector2(600, 0))

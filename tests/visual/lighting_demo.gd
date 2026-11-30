@@ -102,9 +102,10 @@ func _run() -> void:
 	WorldView.camera_follows = false
 	# DEMO_PASS=<1-3> records only that pass (checks).
 	var only := OS.get_environment("DEMO_PASS")
-	for i in MODES.size():
+	var modes := pass_modes()
+	for i in modes.size():
 		if only == "" or only == str(i + 1):
-			await _pass(MODES[i])
+			await _pass(modes[i])
 	await _finish()
 
 
@@ -114,10 +115,16 @@ func _finish() -> void:
 	get_tree().quit()
 
 
+## The passes: [label, lighting, normal maps, (cost)].
+func pass_modes() -> Array:
+	return MODES
+
+
 func _pass(m: Array) -> void:
 	label.text = m[0]
 	WorldLighting.set_enabled(m[1])
 	WorldLighting.set_normal_maps(m[2])
+	WorldLighting.set_cost(m[3] if m.size() > 3 else WorldLighting.Cost.FULL)
 	hero.move.place(START)
 	hero.move.ground_h = sim.grid.height_at(START)
 	hero.mana = 999.0

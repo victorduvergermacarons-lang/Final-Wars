@@ -77,6 +77,13 @@ shadows, stacked height levels) works for our game. Nothing in the real zones ch
       the side facing the light and darker on the other side. Off: they are lit evenly.
 - [ ] Only these have normal maps for now; everything else is lit evenly either way.
 
+## Lighting cost
+
+- [ ] Esc → **Gameplay test** → *Lighting cost*: **Full**, **Saver** (only the big lamps
+      cast shadows; fire merged into a few lights) and **Saver, fire as a glow** (fire paints
+      a soft orange glow instead of lighting). Cast Fire abilities at night in each: which
+      looks good enough, and which feels smooth?
+
 ## Switching it all off
 
 - [ ] Esc → **Gameplay test** → *Lighting*: off brings back the map exactly as the game
@@ -87,8 +94,8 @@ shadows, stacked height levels) works for our game. Nothing in the real zones ch
 ## Speed on your computer
 
 - [ ] In the Godot editor, open `tests/visual/lighting_check.tscn` and press **F6**. The
-      demo plays three times (as the game looks now, new lighting, new lighting + normal
-      maps), about 30 seconds each, then a black panel shows the frame rate of each pass
+      demo plays four times (as the game looks now, full lighting, Saver, Saver with the
+      fire as a glow), about 30 seconds each, then a black panel shows the frame rate of each pass
       on your graphics card. The same text is saved to `lighting_check.txt` (the panel
       shows where). Esc quits.
 - [ ] Send us that file (or a photo of the panel).

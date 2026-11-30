@@ -1,13 +1,20 @@
 extends "res://tests/visual/lighting_demo.gd"
 ## The lighting prototype on your own computer (2026-11-30): the demo's scene played live,
-## in real time, three times (as the game looks now, new lighting, new lighting + normal
-## maps), measuring each pass on your graphics card. At the end it shows the results on
+## in real time, four times (as the game looks now, the full lighting, and its two cheaper
+## versions), measuring each pass on your graphics card. At the end it shows the results on
 ## screen and saves them to lighting_check.txt in the game's user folder (the path is shown).
 ## Open it in the Godot editor and press F6, or:
 ##   godot --path . res://tests/visual/lighting_check.tscn
 ## Esc quits at any time; the measurements skip the first second of each pass (warm-up).
 
 const WARMUP_SECONDS := 1.0
+## Since 2026-11-30 (after the first run on the minimum laptop): the full lighting and the
+## two cheaper ways to draw it, all with normal maps (they cost nothing measurable).
+const CHECK_MODES := [
+	["1 / 4   As the game looks now", false, false, 0],
+	["2 / 4   Full lighting", true, true, 0],
+	["3 / 4   Saver: lamp shadows only, fire merged into 4 lights", true, true, 1],
+	["4 / 4   Saver, fire as a glow (no fire lights)", true, true, 2]]
 
 var _pass_name := ""
 var _pass_start := 0.0
@@ -22,6 +29,10 @@ func _ready() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	_run.call_deferred()
+
+
+func pass_modes() -> Array:
+	return CHECK_MODES
 
 
 func _unhandled_input(event: InputEvent) -> void:

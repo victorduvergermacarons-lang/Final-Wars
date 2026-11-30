@@ -21,6 +21,12 @@ static var enabled := true
 static var normal_maps := true
 ## Bumped whenever a switch above changes, so views rebuild what they cached.
 static var generation := 0
+## How much the lighting may cost (2026-11-30, after the check on the minimum laptop):
+## FULL as built; SAVER: shadows only from the big lamps, a smaller shadow texture, fire
+## merged into a few shadowless lights; SAVER_GLOW: SAVER, and fire painted as a glow
+## instead of lights. Numbers in the LightingDef ("Saver").
+enum Cost { FULL, SAVER, SAVER_GLOW }
+static var cost := Cost.FULL
 
 const LIGHT_TEX_SIZE := 256
 
@@ -57,6 +63,18 @@ func setup(p_view: Node2D, p_session, p_def: LightingDef) -> void:
 		var l := _new_light(def.kind(def.fire_kind))
 		l.visible = false
 		_fire_pool.append(l)
+	# The fire glow (Cost.SAVER_GLOW): its own canvas layer following the camera, so the
+	# night tint doesn't dim it; drawn additively, under the HUD.
+	_glow_layer = CanvasLayer.new()
+	_glow_layer.layer = 1
+	_glow_layer.follow_viewport_enabled = true
+	add_child(_glow_layer)
+	_glow = Node2D.new()
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_glow.material = mat
+	_glow.draw.connect(_draw_glow)
+	_glow_layer.add_child(_glow)
 	session.events_received.connect(_on_events)
 
 
@@ -64,6 +82,10 @@ static func set_enabled(on: bool) -> void:
 	if enabled != on:
 		enabled = on
 		generation += 1
+
+
+static func set_cost(c: int) -> void:
+	cost = c as Cost
 
 
 static func set_normal_maps(on: bool) -> void:
@@ -97,6 +119,8 @@ func update(t: float) -> bool:
 		l.visible = on
 		if on:
 			_shine(l, ml.kind, t, ml.phase)
+	if cost != _applied_cost:
+		_apply_cost()
 	_update_fire(t, on)
 	var redraw := false
 	var step := shade_step()
@@ -130,15 +154,29 @@ func radius_px(kind: LightKindDef) -> float:
 
 ## Shadows on or off for every light here (the profiler measures their cost).
 var _shadows_on := true
+var _applied_cost := -1
+var _glow_layer: CanvasLayer
+var _glow: Node2D
+var _glow_items: Array = [] # {pos (canvas), size, color}
 
 
 func set_shadows(on: bool) -> void:
 	_shadows_on = on
-	for ml in _map_lights:
-		(ml.node as PointLight2D).shadow_enabled = on and (ml.kind as LightKindDef).casts_shadows
-	for l in _fire_pool:
-		l.shadow_enabled = on
+	_apply_cost()
 	_occluders.visible = on
+
+
+## Which lights cast shadows, and the shadow texture's size, for the current cost.
+func _apply_cost() -> void:
+	_applied_cost = cost
+	var saver := cost != Cost.FULL
+	RenderingServer.canvas_set_shadow_texture_size(def.saver_shadow_atlas if saver else def.full_shadow_atlas)
+	for ml in _map_lights:
+		var kind: LightKindDef = ml.kind
+		var allowed := kind.casts_shadows and (not saver or def.saver_shadow_kinds.has(String(ml.kind_name)))
+		(ml.node as PointLight2D).shadow_enabled = _shadows_on and allowed
+	for l in _fire_pool:
+		l.shadow_enabled = _shadows_on and not saver
 
 
 # --- Map lights -------------------------------------------------------------------
@@ -207,8 +245,8 @@ func _build_map_lights() -> void:
 		var kind := def.kind(sp.light)
 		var l := _new_light(kind)
 		l.position = sprite_light_anchor(sp)
-		_map_lights.append({"node": l, "kind": kind, "phase": float(i) * 1.7, "ground": sprite_ground_point(sp),
-				"tile": sp.tile})
+		_map_lights.append({"node": l, "kind": kind, "kind_name": sp.light, "phase": float(i) * 1.7,
+				"ground": sprite_ground_point(sp), "tile": sp.tile})
 		i += 1
 
 
@@ -315,14 +353,70 @@ func _update_fire(t: float, on: bool) -> void:
 			var fade := (1.0 - k) * (1.0 - k) * minf(1.0, k * 8.0 + 0.4)
 			fire_points.append({"pos": f.pos, "ground": f.pos + Vector2(0, 30), "fade": fade})
 	var kind := def.kind(def.fire_kind)
+	var limit := _fire_pool.size()
+	if cost != Cost.FULL:
+		fire_points = merge_points(fire_points, def.fire_merge_tiles * Iso.TILE_W * 0.71)
+		limit = mini(limit, def.saver_fire_lights)
+	var glow := cost == Cost.SAVER_GLOW
+	_glow_items.clear()
+	for i in fire_points.size():
+		var fp: Dictionary = fire_points[i]
+		fp.energy = 0.0
+		if kind == null or i >= limit:
+			continue
+		var f := 1.0
+		if kind.flicker_amount > 0.0:
+			var w := t * kind.flicker_speed + float(i) * 2.3
+			f = 1.0 + kind.flicker_amount * (sin(w) * 0.5 + sin(w * 2.31 + 1.7) * 0.3 + sin(w * 5.13 + 0.4) * 0.2)
+		fp.energy = maxf(0.0, lerpf(kind.energy_day, kind.energy_night, night) * f * float(fp.fade))
+		if glow:
+			var r := radius_px(kind)
+			var c: Color = kind.color * (fp.energy * def.glow_strength)
+			c.a = 1.0
+			_glow_items.append({"pos": get_global_transform() * Vector2(fp.ground), "size": Vector2(r * 2.0, r * 2.0 * def.light_squash),
+					"color": c})
 	for i in _fire_pool.size():
 		var l := _fire_pool[i]
-		if i < fire_points.size() and kind != null:
+		if not glow and i < mini(fire_points.size(), limit) and kind != null:
 			l.visible = true
 			l.position = fire_points[i].ground
 			_shine(l, kind, t, float(i) * 2.3, fire_points[i].fade)
 		else:
 			l.visible = false
+	_glow.visible = on and glow
+	_glow.queue_redraw()
+
+
+func _draw_glow() -> void:
+	for g in _glow_items:
+		var size: Vector2 = g.size
+		_glow.draw_texture_rect(_light_tex, Rect2(Vector2(g.pos) - size * 0.5, size), false, g.color)
+
+
+## Fire points within `merge_px` (screen pixels, the 2:1 squash undone) of each other
+## become one: placed at their brightness-weighted middle, as bright as the brightest
+## plus a little for each other. Brightest first.
+static func merge_points(points: Array, merge_px: float) -> Array:
+	var clusters: Array = []
+	for p in points:
+		var g: Vector2 = p.ground
+		var fade := float(p.fade)
+		var joined := false
+		for c in clusters:
+			var d: Vector2 = (g - c.ground) * Vector2(1.0, 2.0)
+			if d.length() <= merge_px:
+				var w := float(c.weight) + fade
+				if w > 0.0:
+					c.ground = (Vector2(c.ground) * float(c.weight) + g * fade) / w
+					c.pos = (Vector2(c.pos) * float(c.weight) + Vector2(p.pos) * fade) / w
+				c.weight = w
+				c.fade = minf(1.5, maxf(float(c.fade), fade) + 0.25 * minf(float(c.fade), fade))
+				joined = true
+				break
+		if not joined:
+			clusters.append({"ground": g, "pos": p.pos, "fade": fade, "weight": fade})
+	clusters.sort_custom(func(a, b): return float(a.fade) > float(b.fade))
+	return clusters
 
 
 static func _projectile_pos(p: Dictionary, t: float) -> Variant:
@@ -513,8 +607,8 @@ func unit_shadow(feet: Vector2) -> Dictionary:
 			best_s = best.strength
 	var kind := def.kind(def.fire_kind)
 	if kind != null:
-		for i in mini(fire_points.size(), _fire_pool.size()):
-			_consider(feet, fire_points[i].ground, _fire_pool[i].energy, radius_px(kind), best, best_s)
+		for fp in fire_points:
+			_consider(feet, fp.ground, float(fp.get("energy", 0.0)), radius_px(kind), best, best_s)
 			if best.has("strength") and best.strength > best_s:
 				best_s = best.strength
 	return best

@@ -49,6 +49,22 @@ extends Resource
 @export var unit_shadow_length: float = 18.0
 @export var unit_shadow_min_energy: float = 0.4
 
+@export_group("Saver (cheaper lighting)")
+## The cheaper ways to draw this lighting (WorldLighting.cost; Escape menu, Gameplay test).
+## Saver: only these light kinds cast shadows (the big lamps; torches and fire light
+## things but cast none), with a smaller shadow texture.
+@export var saver_shadow_kinds: PackedStringArray = PackedStringArray(["sunstone", "fire_lamp"])
+@export var saver_shadow_atlas: int = 1024
+## The shadow texture's size at full cost (Godot's default).
+@export var full_shadow_atlas: int = 2048
+## Saver: fire lights within this many tiles of each other merge into one, and at most
+## this many are shown (the brightest).
+@export var fire_merge_tiles: float = 2.5
+@export var saver_fire_lights: int = 4
+## Saver with fire glow: fire gives no real light at all; a soft glow is painted over the
+## world where it burns (one cheap picture each), this bright.
+@export var glow_strength: float = 0.45
+
 @export_group("Height")
 ## Each level a tile lies below the highest ground of the map darkens it a little
 ## (lower ledges and pits look deeper), times the night amount plus `depth_by_day`.
