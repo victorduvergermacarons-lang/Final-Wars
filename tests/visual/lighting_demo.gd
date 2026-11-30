@@ -105,6 +105,12 @@ func _run() -> void:
 	for i in MODES.size():
 		if only == "" or only == str(i + 1):
 			await _pass(MODES[i])
+	await _finish()
+
+
+## The end of the run: the recording quits (the live check, lighting_check.gd, shows its
+## results instead).
+func _finish() -> void:
 	get_tree().quit()
 
 

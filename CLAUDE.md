@@ -2306,7 +2306,9 @@ One test map; no live zone changes. Checklist: `docs/playtest-checklist-lighting
   only two numbers (`day`) travel in the snapshot.
 - **Screenshots:** `tests/visual/lighting_shots.tscn`; demo video `tests/visual/lighting_demo.tscn`
   (three passes, three render modes, six Fire abilities named as they're cast; `--write-movie`;
-  `DEMO_PASS=<n>` records one pass). Since 2026-11-30 the branch carries the latest game
+  `DEMO_PASS=<n>` records one pass). **On your own computer:** `tests/visual/lighting_check.tscn`
+  (F6) plays the same demo live and shows each pass's frame rate and GPU time, saved to
+  `user://lighting_check.txt`. Since 2026-11-30 the branch carries the latest game
   (`feature/stances-ultimates` merged in: element kits, fire physics). Tests: `tests/unit/test_lighting_height.gd`.
 
 ## Controller and Hades-style controls (branch `feature/controller`, 2026-11-22)

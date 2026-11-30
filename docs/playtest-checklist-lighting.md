@@ -84,6 +84,15 @@ shadows, stacked height levels) works for our game. Nothing in the real zones ch
 - [ ] The other maps (Millbrook, the Crossing…) look exactly as before: they have no
       lighting.
 
+## Speed on your computer
+
+- [ ] In the Godot editor, open `tests/visual/lighting_check.tscn` and press **F6**. The
+      demo plays three times (as the game looks now, new lighting, new lighting + normal
+      maps), about 30 seconds each, then a black panel shows the frame rate of each pass
+      on your graphics card. The same text is saved to `lighting_check.txt` (the panel
+      shows where). Esc quits.
+- [ ] Send us that file (or a photo of the panel).
+
 ## Tell us
 
 - Does the night feel like Sea of Stars' campfire scene? Too dark, too blue, too orange?
