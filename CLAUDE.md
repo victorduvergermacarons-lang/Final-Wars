@@ -2257,6 +2257,15 @@ Measure with `tools/perf/` (headless, no window; a headless frame costs at least
   - The 30 s wait lets a fight that was just left settle (enemies evade, heal and
 	walk home) before the zone sleeps.
   - Sim cost with one hero in town: 1.30 → 0.22 ms per tick.
+- **Far enemies rest** (branch `fire-optimization`, 2026-11-30): in a zone with heroes, an
+  idle enemy (no threat, not casting, alive) more than 30 tiles (`WorldSim.DORMANT_TILES`)
+  from every living hero skips its brain and movement that tick and stays where it is;
+  dead ones still count down to respawn. Switch: `WorldSim.dormant_enemies`. Test:
+  `tests/unit/test_dormant_enemies.gd`.
+- **Off-screen actors aren't drawn:** `WorldView` draws only units within the camera's view
+  (grown 96 px so bodies and labels at the edge still show); footsteps play only within
+  hearing (`SoundDirector`). Measure with `tools/perf/map_size_profile.tscn` (`NO_WOLVES=1`
+  for tiles alone): tiles cost little as maps grow; many awake enemies cost much more.
 
 ## Gameplay as built (end of Milestone 1, after playtest)
 
@@ -3090,6 +3099,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Enemies over 30 tiles from every hero rest; the view skips off-screen actors; footsteps only within hearing | User approval ("go ahead with both enemy optimizations"), after the map-size profile showed enemies, not tiles, cost the frame time. My choices: 30 tiles; resting only for idle, unhurt-fight-free enemies (fighting, leashing and casting ones always run); resting enemies keep their place (a patrol pauses); a 96 px margin round the screen. See **Performance**. |
 | 2026-11-29 | Fixed: Combustion Blast's beam was never drawn when cast from more than ~4 tiles away | User report (a trailer cast from 10 tiles showed the explosion but no laser; not line of sight: the hit always landed). Cause: its fire window (8 × 8 tiles) is centred on the target since the playtest round, and the beam was drawn only with the caster's own band, which lies outside the window's 15 bands for a far caster, so no item drew it. Now `FireEffects.beam_band` keeps that band inside the window (0–14): behind the window the beam takes its back band, in front its front band. Test `test_combustion_blast_beam_is_drawn_from_a_far_caster` (fails without the fix: band −13); screenshots `FIRE_ABILITY=far_beam` in the fire bench. |
 | 2026-11-28 | Fire playtest round: Fire Whip at the selected enemy, Fire Stream held up to 10 s, Flame Dash's fire, burning ground without orange tiles, Combustion Blast's far explosions, Flame Wheel's ring, Phoenix Kick's burning ground | User requests and answers: Fire Stream flows while its key is held (stops on release, at 10 s, out of mana, or crowd control), following the mouse, 15 mana a second; Flame Wheel stronger in look only; Phoenix Kick's ground fire hurts like Flame Dash's; Fire Whip with no enemy selected aims at the mouse. My choices: the stream ticks 0.2 power every 0.25 s as before, no mana up front; a stream turned more than ~50 degrees from its fire window goes on in a new one; Flame Dash's trail lights on every tile at once (it already started under the hero); the aim preview of Fire ground abilities is the outline of the tiles in orange lines, and no orange tiles are drawn on fire-drawn ground (low graphics fire keeps them); Combustion Blast's window is centred on its target (its explosion fell outside the window past ~6 tiles); Flame Wheel: three sources round the ring, radius 7-8 cells, hotter, the window centred on the hero; Phoenix Kick's leap path and landing circle burn 4 s at 0.4 power a second (the leap event's `from` was its landing; fixed). |
 | 2026-11-28 | Playtest fixes: Phoenix Kick crash, river mosaic, Jet Propulsion over rocks and rivers, Solar Zenith built as a self cast | User reports. Phoenix Kick's landing (and Overheat's burst) are pending circle hits without tiles, which snapshots read: crashed. The river's animated textures drew the whole packed tile atlas (an AnimatedTexture shows a frame's whole image): frames now use the tiles' own files. Jet flight: the pass pushing units out of walls (and the client's prediction) didn't count a flying hero as flying; my rule for hero flight: over anything up to 2 levels above its ground (`Mover.HERO_FLY_RISE`), house walls still stop it; the drake keeps its rules. Solar Zenith from the sheet (12 s, Fire cooldowns halved, 120 s); my choices: 25 mana like the other tier-4 Fire abilities, off the GCD like Sun Warrior's Breath, the GCD itself not shortened. |
