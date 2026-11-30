@@ -2588,23 +2588,25 @@ the GPU fire and the water rope, the air bench; plus the `fire-optimization` and
   but no kit button; Vortex (A06) isn't built. Gameplay unchanged (air physics phase 3).
 - Test `tests/unit/test_air_casts.gd`; screenshots `tests/visual/air_cast_shots.tscn`.
 
-## The Fire Tester's test stances (branch `feature/stances-ultimates`, 2026-11-30)
+## The Testers' test stance (branch `feature/stances-ultimates`, 2026-11-30)
 
-User request: on the Fire Tester, every Fire ability the fire physics built, to try each
-before fitting it into a kit. Two more stances after Fire and Blaze, only for the element's
-Tester character (`ElementKits.modes_of`: the kit's `test_modes`, when the hero's name is
-`TestCharacters.name_for` its element); R / R1 cycles Fire, Blaze, Test 1, Test 2. The
-Tester masters them (`all_ability_ids` counts test stances; saved Testers are topped up).
-
-| Stance | Square (X) | Triangle (Y) | Cross (A) | Circle (B) | Ultimate (hold R) |
-|---|---|---|---|---|---|
-| Test 1 | F09 Blazing Combo | F14 Breath of Fire | F15 Phoenix Kick | F10 Flame Wheel | F16 Inferno |
-| Test 2 | F22 Scorch | F23 Overheat | F08 Burning Ground | F21 Solar Zenith | — |
-
-With Fire and Blaze, every built Fire ability (20) is on a button. Each is a plain tap
-(no holds or combos); Inferno as the ultimate keeps the 2 s hold. Scorch and Overheat
-show the placeholder icon. Tests in `test_element_kits.gd`; shots `kit_3_fire_test_*` in
-`tests/visual/kit_shots.tscn`.
+User request: on each Tester, every built ability of its element in one place, to try
+them all before fitting them into the kits. A third stance after the element's two,
+**Test** (`"test_stance"` in `element_kits.json`; `ElementKits.modes_of`, only for the
+element's Tester character, `TestCharacters.name_for`): R / R1 cycles the two stances
+and Test. In it the wheel's squares give way to a grid (`TestAbilityGrid`, bottom right):
+rows of up to 10 squares, each named by where its abilities sit: "<stance> stance" for
+each of the two (buttons in order, then the ultimate), then "Not on a stance" (every other
+built sheet ability of the element; `ElementKits.test_rows`, `tree_abilities`). Each
+square shows the icon, the name and the cooldown; a click uses it
+(`PlayerInput.test_fire`: as a kit tap, aimed at the nearest enemy within 14 tiles, else
+3 tiles ahead; heals on allies: click to choose, click again to cast; no early-press
+buffering). The face buttons do nothing in Test (the weapon stays on X). Water's grid
+abilities still take their stance first (a first click enters it). Testers master every
+built ability of their element (`TestCharacters.ids_for`; saved ones are topped up).
+Tests in `test_element_kits.gd`; shots `kit_3_test_stance_<element>` in
+`tests/visual/kit_shots.tscn`. (Replaces the Fire Tester's Test 1 / Test 2 stances of the
+same day.)
 
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
@@ -3474,7 +3476,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
-| 2026-11-30 | The Fire Tester gets two test stances (Test 1, Test 2) holding the 9 built Fire abilities no stance used | User request (a menu option or a stance; "either"). Mine: stances, since the wheel already shows names, cooldowns and an ultimate; only the Tester character gets them; which ability goes on which button; all plain taps; Inferno as Test 1's ultimate, Test 2 with none. See **The Fire Tester's test stances**. |
+| 2026-11-30 | Every Tester gets a third stance, Test: a grid of every built ability of its element (rows of 10, named by stance), clicked to use; replaces the Fire Tester's Test 1 / Test 2 | User request. Mine: the grid in place of the wheel's squares, bottom right; rows per stance then "Not on a stance"; a click aims at the nearest enemy within 14 tiles (the pointer is on the grid), else 3 tiles ahead; ally heals take two clicks; the face buttons do nothing in Test; only sheet abilities (not their landing or burst parts). See **The Testers' test stance**. |
 | 2026-11-30 | The air physics phase 1 looks (Air Palm, Gust, Air Blast) shown on real casts, on `feature/stances-ultimates` | User request. The branch fast-forwarded to `feature/air-physics` (the engine lives there). Mine: the cast event carries the look like Fire's; Gust puffs 45 frames since it is instant in play; the old sprites give way to the air. See **Air looks in play**. |
 | 2026-11-30 | Air physics plan approved (`docs/AIR_PHYSICS_PLAN.md`): the bench wins over the kits on every Air ability's look and gameplay (Air Step a 10 s glide, Tornado dragged, Suffocate a starve sphere, Air Scooter a 12 s ride, Air Blast and Gust as fronts); all 13 unbuilt Air abilities built; `fire-optimization` merged in | User answers. The plan's structure as proposed: fragment passes on the fire's windows (no compute on GL Compatibility), the air as analytic shapes sampled on the CPU elsewhere, a fire owner texture, ally judged per viewer. Not answered, so my recommendations stand until changed: stagger when the enemy caster is within 3.5 tiles; mist heal 0.25 × the ability's tier-default heal, once per ally per cast; Air Step's glide speeds kept as approved (2.25–3 tiles/s); Sky Dancer flies over anything but sight-blocking tiles; lifted enemies stay on the ground for gameplay (rooted or stunned, silenced); held Air abilities use the kits' `held` key, Stolen Breath's 2 s is look only. Wind charges: nothing builds them once Air Step and Air Scooter follow the bench (the code stays). |
 | 2026-11-30 | Merged `design/air-rework` into `feature/air-physics` (from `feature/stances-ultimates`): Wind Snare (and its Targeting Details), Storm Front, Sky Dancer, Weightless and Hurricane get the rework's wording in `design/Ability_Tree.xlsx`; `ability_tree.json` re-imported | The sheet conflicted (binary): the stances branch's sheet was kept and the rework's text written into it. Gust and Air Step keep the stances branch's kit wording (a 5-tile gust that interrupts; a 1.7-tile dash with 3 charges), since the kits rewrote them after the rework; which design wins is an open question for the air physics plan. |

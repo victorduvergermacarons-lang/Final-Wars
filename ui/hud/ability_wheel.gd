@@ -54,6 +54,12 @@ func _init(p_hud: Hud) -> void:
 
 
 func _process(_delta: float) -> void:
+	# The test stance (2026-11-30): its grid replaces the squares (TestAbilityGrid).
+	var hero: Hero = hud.session.local_hero() if hud.session != null else null
+	var test := hero != null and ElementKits.is_test_mode(hero, hud.client.kit_mode)
+	for s in slots:
+		s.visible = not test
+	ultimate.visible = not test
 	var text := note_text()
 	if text != _note.text:
 		_note.text = text

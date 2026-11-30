@@ -62,6 +62,7 @@ const REASONS := {
 var session
 var client: ClientState
 var input: PlayerInput
+var test_grid: TestAbilityGrid
 var settings_path := SettingsStore.DEFAULT_PATH
 
 ## Whose action bar this is (the character's name): each character keeps its own.
@@ -207,6 +208,10 @@ func _build() -> void:
 	_action_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_action_bar.position = -_action_bar.custom_minimum_size - Vector2(16, 16)
 	_root.add_child(_action_bar)
+	# The Testers' test stance (2026-11-30): every built ability of the element in rows,
+	# shown while that stance is on.
+	test_grid = TestAbilityGrid.new(self)
+	_root.add_child(test_grid)
 
 	# The local hero's timing bar (right-click on its zones), under the hero or
 	# above the action bar.

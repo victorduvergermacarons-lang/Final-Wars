@@ -383,41 +383,48 @@ func test_earth_leap_s_landing_moves_forward_while_held() -> void:
 	input.release_button(A)
 
 
-## The Fire Tester's two test stances (2026-11-30, user request): every built Fire
-## ability no other stance uses, to try them; other Fire heroes don't get them.
-func test_the_fire_tester_has_test_stances_with_every_built_fire_ability() -> void:
-	assert_eq(ElementKits.modes_of(hero), ["Fire", "Blaze", "Test 1", "Test 2"])
-	var on_buttons := {}
-	for m in 4:
-		client.kit_mode = m
-		for slot in 4:
-			var e := input.kit_entry(slot)
-			for key in ["tap", "hold", "grow", "held"]:
-				if e.has(key):
-					on_buttons[e[key].id] = true
-			for a in e.get("combo", []):
-				on_buttons[a.id] = true
-		if ElementKits.ultimate(hero, m) != null:
-			on_buttons[ElementKits.ultimate(hero, m).id] = true
-	for id in ContentDB.abilities:
-		var a: AbilityDef = ContentDB.abilities[id]
-		if a.tree == "Fire" and FileAccess.file_exists("res://content/tree/behaviors/%s.tres" % id):
-			assert_true(on_buttons.has(id), "%s %s is on a button" % [id, a.display_name])
-			assert_true(hero.mastered.has(id), "the Fire Tester knows %s" % id)
-	client.kit_mode = 0
-	for i in 4:
-		input.switch_mode()
-	assert_eq(input.mode_name(), "Fire", "R cycles Fire, Blaze, Test 1, Test 2, back to Fire")
+## The Testers' test stance (2026-11-30, user request): a third stance with every built
+## ability of the element in a grid, rows named by stance; other heroes don't get it.
+func test_every_tester_has_a_test_stance_listing_every_built_ability() -> void:
+	for e in TestCharacters.ELEMENTS:
+		var t := Hero.new()
+		t.element = e
+		t.display_name = TestCharacters.name_for(e)
+		var names := ElementKits.modes_of(t)
+		assert_eq(names.size(), 3, String(e))
+		assert_eq(names[2], "Test")
+		assert_true(ElementKits.is_test_mode(t, 2))
+		var listed := {}
+		var rows := ElementKits.test_rows(t)
+		assert_eq(rows[0].label, "%s stance" % names[0])
+		assert_eq(rows[1].label, "%s stance" % names[1])
+		for r in rows:
+			for a in r.abilities:
+				assert_false(listed.has(a.id), "%s listed once" % a.id)
+				listed[a.id] = true
+		var known: Array = TestCharacters.make(e, ContentDB).mastered
+		for a in ElementKits.tree_abilities(e, ContentDB.abilities):
+			assert_true(listed.has(a.id), "%s %s is in the grid" % [a.id, a.display_name])
+			assert_true(known.has(String(a.id)), "the %s knows %s" % [t.display_name, a.id])
+		for line in TestAbilityGrid.lines(rows):
+			assert_lte(line.abilities.size(), TestAbilityGrid.ROW)
 	var other := Hero.new()
 	other.element = &"fire"
 	other.display_name = "Mara"
-	assert_eq(ElementKits.modes_of(other), ["Fire", "Blaze"], "only the Tester gets them")
+	assert_eq(ElementKits.modes_of(other), ["Fire", "Blaze"], "only the Tester gets it")
+	client.kit_mode = 0
+	for i in 3:
+		input.switch_mode()
+	assert_eq(input.mode_name(), "Fire", "R cycles Fire, Blaze, Test, back to Fire")
 
 
-func test_the_test_stances_cast() -> void:
+func test_the_test_stance_casts_from_its_grid_not_its_buttons() -> void:
 	client.kit_mode = 2
 	hero.mana = 9999.0
 	input.press_button(B)
 	input.release_button(B)
 	await wait_physics_frames(4)
-	assert_true(_cooling(&"F10"), "Flame Wheel went off from Test 1")
+	assert_false(_cooling(&"F01"), "its buttons do nothing")
+	input.test_fire(ContentDB.abilities[&"F10"])
+	await wait_physics_frames(4)
+	assert_true(_cooling(&"F10"), "Flame Wheel went off from the grid")

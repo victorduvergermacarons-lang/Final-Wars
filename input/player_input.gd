@@ -1036,6 +1036,8 @@ func press_button(slot: int) -> void:
 	var hero: Hero = session.local_hero()
 	var e := kit_entry(slot)
 	if hero == null or e.is_empty():
+		if hero != null and ElementKits.is_test_mode(hero, client.kit_mode):
+			return # the test stance has no buttons: its grid is clicked (test_fire)
 		use_slot(slot, InputActions.slot_action(slot))
 		return
 	# The second press of a heal or buff casts it on the chosen ally.
@@ -1254,13 +1256,43 @@ func switch_mode() -> bool:
 	client.kit_mode = (client.kit_mode + 1) % names.size()
 	client.say("%s mode" % names[client.kit_mode])
 	session.send_intent({"type": "pose", "mode": names[client.kit_mode]})
-	if WorldSim.STANCE_TREES.has(String(hero.element).capitalize()):
+	if WorldSim.STANCE_TREES.has(String(hero.element).capitalize()) \
+			and not ElementKits.is_test_mode(hero, client.kit_mode):
 		# Water's modes are host stances (Water: the rope; Ice: the hoop, which needs
 		# water enough or is refused, "Not enough water").
 		enter_stance(String(hero.element).capitalize(), client.kit_mode + 1)
 	_pressed.clear()
 	_combo = {}
 	return true
+
+
+## A square of the test stance's grid clicked (2026-11-30): the ability goes off as
+## from a kit button, aimed at the nearest enemy (the pointer is on the grid), else
+## 3 tiles ahead. A heal or buff on allies: the first click chooses, the second casts.
+## No early-press buffering: a press too early is refused with the reason.
+const TEST_AIM_RANGE := 14.0
+func test_fire(ability: AbilityDef) -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	if not client.ally_select.is_empty():
+		if client.ally_select.ability == ability:
+			_cast_on_ally()
+			return
+		end_ally_select()
+	var foe: Actor = null
+	for a in session.actors():
+		if _is_foe(hero, a) and a.move.pos.distance_to(hero.move.pos) <= TEST_AIM_RANGE \
+				and (foe == null or a.move.pos.distance_to(hero.move.pos) < foe.move.pos.distance_to(hero.move.pos)):
+			foe = a
+	var at: Vector2 = foe.move.pos if foe != null else hero.move.pos + hero.facing_vector() * 3.0
+	var keep: Variant = mouse_override
+	mouse_override = Iso.to_screen(at, float(session.grid().height_at(MoveState.tile_of(at))))
+	var was := _buffering
+	_buffering = true
+	kit_fire(ability, {})
+	_buffering = was
+	mouse_override = keep
 
 
 # --- The stance button (R / R1, 2026-11-28) ----------------------------------------
