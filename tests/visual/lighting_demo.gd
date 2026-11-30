@@ -11,9 +11,9 @@ extends Node
 ##   ffmpeg -i demo.avi -c:v libx264 -pix_fmt yuv420p -crf 18 demo.mp4
 
 const MODES := [
-	["1 / 3   As the game looks now: no new lighting, no normal maps", false, false],
-	["2 / 3   New lighting: night tint, torches and lamps, shadows (no normal maps)", true, false],
-	["3 / 3   New lighting and normal maps", true, true]]
+	["1 / 3   As the game looks now", false, false],
+	["2 / 3   New lighting (no normal maps)", true, false],
+	["3 / 3   New lighting + normal maps", true, true]]
 const NIGHT := 0.78
 const START := Vector2i(19, 9)
 ## The walk: tiles to reach in turn (each a "step" intent), then the punch.
@@ -97,7 +97,7 @@ func _pass(m: Array) -> void:
 	hero.cooldowns = Cooldowns.new()
 	if dummy == null:
 		dummy = sim.add_enemy(ContentDB.enemies[&"training_dummy"], DUMMY)
-	await _seconds(1.2)
+	await _seconds(2.0)
 	for t in PATH:
 		world.submit(hero.id, {"type": "step", "to": t})
 		for i in 150:
@@ -108,4 +108,4 @@ func _pass(m: Array) -> void:
 	world.submit(hero.id, {"type": "cast", "ability": &"F01", "target": dummy.id})
 	await _seconds(2.2)
 	world.submit(hero.id, {"type": "cast", "ability": &"F01", "target": dummy.id})
-	await _seconds(1.8)
+	await _seconds(2.8)
