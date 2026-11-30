@@ -189,6 +189,33 @@ func _speed_tab() -> Control:
 			else:
 				WorldView.debug_rope_path = on)
 		page.add_child(box)
+	# Lighting prototype (maps with lighting: goto lighting_test): only on this screen.
+	page.add_child(HSeparator.new())
+	for d in [["Lighting: day and night, lamps, shadows (maps with lighting; only on your screen)", "lighting"],
+			["Normal maps: sprites and tiles that have one catch the light by their shape", "normals"]]:
+		var box := CheckBox.new()
+		box.focus_mode = Control.FOCUS_NONE
+		box.text = d[0]
+		var key: String = d[1]
+		box.set_pressed_no_signal(WorldLighting.enabled if key == "lighting" else WorldLighting.normal_maps)
+		box.toggled.connect(func(on: bool):
+			if key == "lighting":
+				WorldLighting.set_enabled(on)
+			else:
+				WorldLighting.set_normal_maps(on))
+		page.add_child(box)
+	var hours := HBoxContainer.new()
+	var hours_label := Label.new()
+	hours_label.text = "Time of day (every player):"
+	hours.add_child(hours_label)
+	for h in ["dawn", "day", "dusk", "night", "run"]:
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.text = h.capitalize() if h != "run" else "Let it run"
+		var line := "time %s" % (h if h == "run" else "hold " + h)
+		b.pressed.connect(func(): hud.session.send_intent({"type": "debug", "line": line}))
+		hours.add_child(b)
+	page.add_child(hours)
 	show_speed(hud.session.rules().game_speed)
 	# Dragging sends only on release, so the host isn't flooded while dragging.
 	_speed_slider.value_changed.connect(func(v: float): _speed_box.set_value_no_signal(v))

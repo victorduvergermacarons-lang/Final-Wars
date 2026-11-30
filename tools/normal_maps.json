@@ -1,0 +1,21 @@
+{
+ "about": "Normal-map jobs for tools/normal_maps.py (lighting prototype, 2026-11-30): a sample, not every sheet. 'frame' = the sheet's frame size (frames never blend into each other); 'settings' override 'defaults'.",
+ "defaults": {"strength": 2.0, "smoothing": 0.8, "brightness": 1.0, "bevel": 0.6, "bevel_px": 3, "alpha_cut": 0.9},
+ "jobs": [
+  {"name": "hero PL-01", "frame": [48, 48], "files": [
+   "assets/heroes/pl01/idle.png", "assets/heroes/pl01/run.png", "assets/heroes/pl01/sword_slash.png",
+   "assets/heroes/pl01/fire_punch.png"]},
+  {"name": "wolf", "frame": [64, 64], "files": [
+   "assets/creatures/wolf/wolf-idle.png", "assets/creatures/wolf/wolf-run.png", "assets/creatures/wolf/wolf-bite.png"]},
+  {"name": "salamander hound", "frame": [48, 48], "files": [
+   "assets/creatures/salamander_hound/salamander_hound-idle.png",
+   "assets/creatures/salamander_hound/salamander_hound-run.png",
+   "assets/creatures/salamander_hound/salamander_hound-bite.png"]},
+  {"name": "tiles", "frame": [32, 32], "settings": {"strength": 1.6, "bevel": 0.0, "smoothing": 0.6, "iso_block": true}, "files": [
+   "assets/tiles/iso_basic/tile_063.png", "assets/tiles/iso_basic/tile_061.png",
+   "assets/tiles/iso_basic/tile_140.png", "assets/tiles/iso_basic/tile_147.png"]},
+  {"name": "scenery", "settings": {"strength": 1.8}, "files": [
+   "assets/prototype/lighting/stone_arch.png", "assets/prototype/lighting/pine_tree.png",
+   "assets/prototype/lighting/apple_tree.png"]}
+ ]
+}
