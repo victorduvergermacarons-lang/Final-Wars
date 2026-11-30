@@ -5960,6 +5960,73 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "CL-03",
+   "asset": "Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, small moss patches. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foot fades into scree and pebbles, no straight bottom edge. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/ridge_1.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, grass and thin roots hanging over the top edge. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foot fades into scree and pebbles, no straight bottom edge. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/ridge_2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, a narrow ledge partway down. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foot fades into scree and pebbles, no straight bottom edge. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/ridge_3.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, big rounded boulders bulging from the face. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foot fades into scree and pebbles, no straight bottom edge. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/ridge_4.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural rocky cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, rounded boulders and cracks on the face, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/ridge_strip.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
