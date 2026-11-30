@@ -5905,6 +5905,61 @@
      "color_file": "reference/creatures/hound_se.png"
     }
    ]
+  },
+  {
+   "id": "CL-02",
+   "asset": "Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, small moss patches. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, one tile wide. Organic outline, no straight block edges, no bricks. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/slope_1.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, a grassy top with grass blades and thin roots hanging over its upper edge. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, one tile wide. Organic outline, no straight block edges, no bricks. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/slope_2.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, a flat narrow ledge with a deep crack halfway up. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, one tile wide. Organic outline, no straight block edges, no bricks. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/slope_3.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, a wide heavy base of fallen boulders and scree, steeper near the top. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, one tile wide. Organic outline, no straight block edges, no bricks. Top-left light, soft shading, few colours. No dark outline, no ground tile, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/cliffs/slope_4.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
