@@ -224,3 +224,113 @@ if __name__ == "__main__":
         for _, i, j in sorted((i + j, i, j) for i in range(M) for j in range(M)):
             chk.alpha_composite(tiles[(i % N, j % N)], (ox + (i - j) * 16, 8 + (i + j) * 8))
         chk.save(d / "check.png")
+
+# ---------------------------------------------------------------- roots from a tree (round 2)
+def roots_tree(f, ramp, trees, seed_soil=(30, 24, 20)):
+    """Surface roots the way rainforest trees grow them.
+
+    - 5-7 main lateral roots leave the trunk in a ring; next to the trunk they are tall
+      buttress flanges (wide, raised, long shadow), and they flatten out as they go.
+    - They stay at the surface and snake along it, curving smoothly (correlated turns).
+    - They taper with distance; at each fork the two children share the parent's
+      thickness (area kept: w_parent^2 = w_a^2 + w_b^2), forking at 25-50 degrees.
+    - Further from the trunk they dip under the soil and come up again (a low mound marks
+      the buried stretch); fine tips fade out.
+    - Roots of neighbouring trees cross and mesh. The field wraps, so it still repeats
+      with no seam.
+    """
+    r = f.rnd
+    mask, height = set(), {}   # pixel -> how raised it is (shadow length)
+    mounds = set()
+
+    def stamp(u, v, w, raised):
+        for ou in (-N, 0, N):
+            for ov in (-N, 0, N):
+                x, y = f.screen((u % N) + ou, (v % N) + ov)
+                rw = max(0.6, w / 2)
+                for dx in range(-int(rw) - 1, int(rw) + 2):
+                    for dy in range(-int(rw / 2) - 1, int(rw / 2) + 2):
+                        if dx * dx / (rw * rw) + dy * dy / max(0.35, (rw / 2) ** 2) <= 1:
+                            p = (int(round(x + dx)), int(round(y + dy)))
+                            mask.add(p); height[p] = max(height.get(p, 0), raised)
+
+    def mound(u, v, w):
+        for ou in (-N, 0, N):
+            for ov in (-N, 0, N):
+                x, y = f.screen((u % N) + ou, (v % N) + ov)
+                for dx in range(-int(w / 2), int(w / 2) + 1):
+                    mounds.add((int(round(x + dx)), int(round(y))))
+
+    def grow(u, v, ang, w0, dist, depth, L=None):
+        turn = 0.0
+        buried = False
+        L = L or r.uniform(2.4, 3.8)
+        w = w0
+        while w > 1.1 and depth < 4 and dist < L:
+            step = 1 / 16
+            turn = turn * 0.85 + r.uniform(-0.06, 0.06)       # smooth, snaking curvature
+            ang += turn
+            u += math.cos(ang) * step; v += math.sin(ang) * step
+            dist += step
+            w = w0 * (1 - dist / L) ** 0.8 * (0.75 if dist > 0.35 else 1.0)   # taper with distance
+            # buried stretches, more likely further out
+            if not buried and dist > 0.9 and r.random() < 0.012 * dist:
+                buried = True; left = r.uniform(0.15, 0.4)
+            if buried:
+                mound(u, v, w); left -= step
+                if left <= 0:
+                    buried = False
+                continue
+            raised = 3 if dist < 0.35 else (2 if dist < 0.9 else 1)   # buttress flange near the trunk
+            stamp(u, v, w * (1.6 if dist < 0.35 else 1.0), raised)
+            if dist > 0.6 and r.random() < 0.025 and w > 2.2:
+                split = r.uniform(0.55, 0.75)
+                wb = w * math.sqrt(1 - split)
+                da = r.uniform(0.45, 0.85) * r.choice((-1, 1))
+                grow(u, v, ang + da, wb / max(0.2, (1 - dist / L) ** 0.8 * 0.75), dist, depth + 1, L * r.uniform(0.7, 0.9))
+                w0 *= math.sqrt(split); ang -= da * 0.3
+        # fine tip fades out
+    for (tu, tv) in trees:
+        n = r.randint(5, 7)
+        base = r.uniform(0, math.tau)
+        for k in range(n):
+            ang = base + k * math.tau / n + r.uniform(-0.25, 0.25)
+            w0 = r.uniform(4.5, 6.5)
+            grow(tu + math.cos(ang) * 0.18, tv + math.sin(ang) * 0.18, ang, w0, 0.0, 0)
+    px = f.img.load()
+    # buried stretches: a low darker mound line in the soil
+    for p in mounds:
+        if p in f.plane and p not in mask:
+            q = px[p]; px[p] = (int(q[0] * 0.8), int(q[1] * 0.8), int(q[2] * 0.8), q[3])
+    # shadows, longer under raised parts
+    for p in mask:
+        for dy in range(1, 2 + height[p]):
+            s = (p[0] + (1 if dy > 1 else 0), p[1] + dy)
+            if s not in mask and s in f.plane:
+                q = px[s]; k = 0.55 if dy == 1 else 0.72
+                px[s] = (int(q[0] * k), int(q[1] * k), int(q[2] * k), q[3])
+    for (x, y) in mask:
+        if (x, y) not in f.plane:
+            continue
+        k = 2
+        if (x, y - 1) not in mask: k = 4
+        elif (x, y + 1) not in mask: k = 0
+        elif (x - 1, y) not in mask: k = 3
+        elif (x + 1, y) not in mask: k = 1
+        if height[(x, y)] == 3 and k == 2:
+            k = 3   # flanges catch more light
+        px[x, y] = ramp[k] + (255,)
+    # bark grain and moss on top of the bigger roots
+    for (x, y) in list(mask)[::9]:
+        if (x, y) in f.plane and (x, y - 1) in mask and (x, y + 1) in mask:
+            px[x, y] = ramp[1] + (255,)
+    for (x, y) in list(mask)[::31]:
+        if (x, y) in f.plane and (x, y - 1) not in mask:
+            px[x, y] = (88, 124, 54, 255)
+    # trunk footprint (the tree picture stands on this tile in the game)
+    for (tu, tv) in trees:
+        cx, cy = f.screen(tu, tv)
+        for dx in range(-5, 6):
+            for dy in range(-3, 4):
+                if dx * dx / 25 + dy * dy / 9 <= 1:
+                    px[int(cx + dx), int(cy + dy)] = ramp[1 if dx > 0 else 2] + (255,)
