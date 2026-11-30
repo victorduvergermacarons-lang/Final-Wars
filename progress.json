@@ -12344,6 +12344,46 @@
       "preview": [
         "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@west_2026-11-29_preview.gif"
       ]
+    },
+    "CL-02-1": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-02/CL-02-1_2026-11-30_1.png",
+        "art/CL-02/CL-02-1_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 13.73686933517456
+      }
+    },
+    "CL-02-2": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-02/CL-02-2_2026-11-30_1.png",
+        "art/CL-02/CL-02-2_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 15.861560821533203
+      }
+    },
+    "CL-02-3": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-02/CL-02-3_2026-11-30_1.png",
+        "art/CL-02/CL-02-3_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 15.195252180099487
+      }
+    },
+    "CL-02-4": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-02/CL-02-4_2026-11-30_1.png",
+        "art/CL-02/CL-02-4_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 15.697571992874146
+      }
     }
   },
   "failures": {
@@ -12393,21 +12433,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-16",
-      "made": [
-        "south-west/idle",
-        "south-west/walk",
-        "south-west/cast",
-        "south-west/getting-hit",
-        "south-west/death",
-        "south-west/downed",
-        "south-west/revived"
-      ],
-      "failed": [],
-      "stopped": "",
-      "source": "pixellab.ai web app, Animate with text V3 (by Claude)"
-    },
     {
       "date": "2026-11-16",
       "made": [
@@ -13622,6 +13647,17 @@
         "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north",
         "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-west",
         "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-30",
+      "made": [
+        "CL-02-1",
+        "CL-02-2",
+        "CL-02-3",
+        "CL-02-4"
       ],
       "failed": [],
       "stopped": ""
