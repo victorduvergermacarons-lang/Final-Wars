@@ -6305,6 +6305,121 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "CL-06",
+   "asset": "Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with a shallow hollow carved under an overhanging lip, the dark band is that hollow in shadow, grass lip on top. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/carved_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/bush_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous wall of oak and birch trees, four tiles long: the green shapes are full overlapping leaf crowns, the brown band below is trunks and shady undergrowth. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/canopy_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/ivy_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the notch to the foot, wet dark stone beside it, grass lip on top. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/fall_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous edge, four tiles long: a grey-brown boulder cliff in the style of the game's chunky faceted boulders with a grass lip, that turns into a dense hedgerow of round leafy green bushes partway along. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/mixbush_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous edge, four tiles long: a grey-brown boulder cliff in the style of the game's chunky faceted boulders with a grass lip, that turns into a wall of oak and birch trees partway along, crowns above, trunks below. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/mixcanopy_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with rounded boulders and cracks, a grass lip with roots, stepping down to the ground at its low end beside a road. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/roadend_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with rounded boulders and cracks, a grass lip with roots, stepping down to the ground at its low end beside a road. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/roadend_R.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
