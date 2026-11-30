@@ -163,6 +163,7 @@ func _process(delta: float) -> void:
 	if fire.sim == null:
 		fire.attach(self)
 	fire.air_areas = session.air_areas() if session.has_method("air_areas") else []
+	fire.now = session.now()
 	var burnt_changed := fire.sync_ground(session.ground_zones(), session.now(), session.grid(), session.zone())
 	if not burnt_changed.is_empty():
 		refresh_tiles(burnt_changed)

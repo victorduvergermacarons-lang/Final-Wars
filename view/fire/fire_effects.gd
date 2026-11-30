@@ -71,6 +71,12 @@ var air_areas: Array = []
 var _actors: Array = []
 ## Each gliding hero's puff state (AirKinds.glide_step), by actor id.
 var _glide_st := {}
+## The host's time now (set with air_areas), for areas already running when we saw them.
+var now := 0.0
+## The live areas that have their look, by area id; casts seen ("kind:caster" -> our time).
+var _area_looks := {}
+var _area_casts := {}
+const AREA_ABILITY := {"tornado": &"A10", "hurricane": &"A15", "storm_front": &"A17", "pressure_lock": &"A18"}
 ## Water for the fire this frame (WaterRopes.water_points).
 var water: Array = []
 ## Extra water for benches and tests (kept; added to `water`).
@@ -358,8 +364,43 @@ func start_air(ev: Dictionary) -> void:
 							and (viewer == null or not a.is_hostile_to(viewer)):
 						out.append(AirField.cell_of(a.move.pos))
 				return out}
+	for kind in AREA_ABILITY:
+		if AREA_ABILITY[kind] == id:
+			_area_casts["%s:%d" % [kind, cid]] = now
+	var n0 := air.els.size()
 	AirKinds.start(air, id, AirField.cell_of(Vector2(ev.get("from", Vector2.ZERO))), AirField.cell_of(Vector2(ev.get("to", Vector2.ZERO))),
 			float(ev.get("mastery", 0.0)), side, held, cid, aim, world)
+	# Already running (we came after its cast): its elements start that far along.
+	var late := int(ev.get("late_frames", 0))
+	for k in range(n0, air.els.size()):
+		air.els[k].age = mini(int(air.els[k].age) + late, int(air.els[k].life) - 1)
+
+
+## Areas that were up before we saw their cast (a player joining, or walking into the zone):
+## their look starts from the host's area, that far along.
+func _late_areas() -> void:
+	var live := {}
+	for en in air_areas:
+		var aid := int(en.get("id", -1))
+		live[aid] = true
+		if _area_looks.has(aid):
+			continue
+		if now - float(en.get("start", now)) < 0.5:
+			continue # its cast event may still be on its way
+		var kind := str(en.get("kind", ""))
+		var cid := int(en.get("caster", -1))
+		_area_looks[aid] = true
+		var key := "%s:%d" % [kind, cid]
+		if not AREA_ABILITY.has(kind) or (_area_casts.has(key) and now - float(_area_casts[key]) < 2.0):
+			continue # its cast started the look
+		var p := Vector2(en.get("pos", Vector2.ZERO))
+		var c := _actor_of(cid)
+		start_air({"type": "cast", "air": true, "ability": AREA_ABILITY[kind], "source": cid,
+				"from": c.move.pos if c != null else p, "to": p, "mastery": float(en.get("mastery", 0.0)),
+				"eye": bool(en.get("eye", false)), "late_frames": roundi(maxf(0.0, now - float(en.get("start", now))) * 60.0)})
+	for aid in _area_looks.keys():
+		if not live.has(aid):
+			_area_looks.erase(aid)
 
 
 func _actor_of(id: int) -> Actor:
@@ -456,6 +497,7 @@ func advance(dt: float, actors: Array) -> void:
 		return
 	var t0 := Time.get_ticks_usec()
 	_actors = actors
+	_late_areas()
 	var ta := Time.get_ticks_usec()
 	var air_steps := air.advance(dt)
 	prof.field = Time.get_ticks_usec() - ta

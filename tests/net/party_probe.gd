@@ -53,7 +53,7 @@ func _host(port: int, players: int, scenario: String) -> void:
 		_finish(false, "host: could not listen on %d" % port)
 		return
 	var world: World = game.session.world
-	var at_start := players - 1 if scenario == "fire" else players # fire: the last guest joins late
+	var at_start := players - 1 if scenario in ["fire", "air"] else players # fire, air: the last guest joins late
 	if not await _wait_until(func(): return world.heroes().size() == at_start):
 		_finish(false, "host: only %d of %d players joined" % [world.heroes().size(), players])
 		return
@@ -81,6 +81,8 @@ func _host(port: int, players: int, scenario: String) -> void:
 			await _host_duel(town, guests)
 		"fire":
 			await _host_fire(town, guests, players)
+		"air":
+			await _host_air(town, guests, players)
 		_:
 			_finish(false, "host: unknown scenario %s" % scenario)
 
@@ -261,7 +263,7 @@ func _join(port: int, players: int, scenario: String, index: int) -> void:
 		_finish(false, "%s: never welcomed" % me)
 		return
 	var heroes := func(): return session.actors().filter(func(a): return a is Hero).size()
-	var want := players - 1 if (scenario == "fire" and index < players - 1) else players
+	var want := players - 1 if (scenario in ["fire", "air"] and index < players - 1) else players
 	if not await _wait_until(func(): return heroes.call() >= want):
 		_finish(false, "%s: only ever saw %d heroes" % [me, heroes.call()])
 		return
@@ -278,6 +280,8 @@ func _join(port: int, players: int, scenario: String, index: int) -> void:
 			await _join_duel(session, index)
 		"fire":
 			await _join_fire(session, index)
+		"air":
+			await _join_air(session, index)
 		_:
 			_finish(false, "%s: unknown scenario %s" % [me, scenario])
 	game.store.delete(me)
@@ -561,3 +565,133 @@ func _join_fire(session: ClientSession, index: int) -> void:
 				return
 	print("FIREWINDOWS %s %d" % [me, view.fire.effects.size()])
 	_finish(true, "%s: its fire windows hold every burning tile until the host's time%s" % [me, " (joined late)" if index == 2 else ""])
+
+
+# --- Air physics (phase 4): casts, the Tornado's path, lifts, glides, a late joiner ---------
+
+const AIR_FOE := Vector2i(16, 20)
+
+## Host: a still enemy; the host's Tornado on it, dragged east; the last guest joins while
+## it is up; then Air Palm toward the guests. The first guest glides and throws the enemy
+## up with Updraft (its side, _join_air).
+func _host_air(town: WorldSim, guests: Array, players: int) -> void:
+	var hero: Hero = game.session.local_hero()
+	# A real creature (clients build actors from content ids): a neutral stag, made sturdy.
+	var foe := town.add_enemy(ContentDB.enemies[&"stag"], town.find_free_tile_near(AIR_FOE))
+	foe.stats.hp = 100000.0
+	foe.hp = 100000.0
+	print("AIRFOE %d" % foe.id)
+	for id in [&"A10", &"A01"]:
+		TreeRules.master(hero, ContentDB.abilities[id])
+	hero.mana = 999.0
+	game.session.send_intent({"type": "cast", "ability": &"A10", "target": -1, "aim": foe.move.pos})
+	if not await _wait_until(func(): return not town.air.of_kind("tornado").is_empty()):
+		_finish(false, "host: no Tornado")
+		return
+	var tor: Dictionary = town.air.of_kind("tornado")[0]
+	var p0: Vector2 = tor.pos
+	game.session.send_intent({"type": "air_drag", "point": p0, "restart": true})
+	game.session.send_intent({"type": "air_drag", "point": p0 + Vector2(0.6, 0)}) # a short drag: slow, so it stays in reach
+	if not await _wait_until(func(): return game.session.world.heroes().size() == players):
+		_finish(false, "host: the late guest never joined")
+		return
+	if not await _wait_until(func(): return town.air.of_kind("tornado").is_empty()):
+		_finish(false, "host: the Tornado never ended")
+		return
+	print("AIRPATH host from %s to %s" % [p0, tor.pos])
+	# The first guest's glide, as the host sees it.
+	if not await _wait_until(func(): return str(guests[0].air_move.get("kind", "")) == "glide"):
+		_finish(false, "host: never saw the guest glide")
+		return
+	if not await _wait_until(func(): return foe.buffs.has(&"air_lifted", town.now)):
+		_finish(false, "host: the guest's Updraft never lifted the enemy")
+		return
+	await get_tree().create_timer(2.5).timeout
+	hero.cooldowns = Cooldowns.new()
+	game.session.send_intent({"type": "cast", "ability": &"A01", "target": -1, "aim": guests[0].move.pos})
+	await get_tree().create_timer(2.0).timeout
+	_finish(true, "host: Tornado cast on the enemy and dragged %.1f tiles east; saw the glide and the lift" % (Vector2(tor.pos).x - p0.x))
+
+
+func _join_air(session: ClientSession, index: int) -> void:
+	var view: WorldView = game.get_node("WorldView")
+	var hero := session.local_hero()
+	var tornado := func() -> Dictionary:
+		for en in session.air_areas():
+			if str(en.kind) == "tornado":
+				return en
+		return {}
+	var foe := func() -> Actor:
+		for a in session.actors():
+			if a is Enemy and (a as Enemy).def.id == &"stag":
+				return a
+		return null
+	# The host's Tornado, its look and its catch (the late guest joins while it is up).
+	if not await _wait_until(func(): return not tornado.call().is_empty()):
+		_finish(false, "%s: never saw the Tornado" % me)
+		return
+	var x0: float = Vector2(tornado.call().pos).x
+	var looks := func(): return view.fire.air.els.any(func(e): return str(e.vis) == "tornado")
+	if not await _wait_until(looks):
+		_finish(false, "%s: the Tornado has no look%s" % [me, " (joined late)" if index == 2 else ""])
+		return
+	if not await _wait_until(func(): return foe.call() != null and (foe.call() as Actor).buffs.has(&"air_caught", session.now())):
+		_finish(false, "%s: never saw the enemy caught" % me)
+		return
+	var moved := [0.0] # lambdas capture by value: written through an array
+	if not await _wait_until(func():
+			var t: Dictionary = tornado.call()
+			if t.is_empty():
+				return true
+			moved[0] = Vector2(t.pos).x - x0
+			return moved[0] > 1.0):
+		_finish(false, "%s: the Tornado didn't follow the drag" % me)
+		return
+	print("AIRPATH %s moved %.2f east" % [me, moved[0]])
+	if index == 1:
+		# Air Step: a glide, steered; then Updraft on the enemy once the Tornado has gone.
+		for id in [&"A03", &"A16"]:
+			session.send_intent({"type": "debug", "line": "master %s" % id})
+		await get_tree().create_timer(0.5).timeout
+		session.send_intent({"type": "cast", "ability": &"A03", "target": -1, "aim": hero.move.pos})
+		if not await _wait_until(func(): return str(session.local_hero().air_move.get("kind", "")) == "glide"):
+			_finish(false, "%s: Air Step never started a glide" % me)
+			return
+		var p0 := session.local_hero().move.pos
+		for i in 20:
+			session.send_intent({"type": "move", "dir": Vector2i(1, 1), "face": 0.0})
+			await get_tree().create_timer(0.05).timeout
+		session.send_intent({"type": "move", "dir": Vector2i.ZERO, "face": 0.0})
+		if session.local_hero().move.pos.distance_to(p0) < 1.0:
+			_finish(false, "%s: the glide didn't move" % me)
+			return
+		await _wait_until(func(): return tornado.call().is_empty())
+		await get_tree().create_timer(1.0).timeout
+		var f: Actor = foe.call()
+		session.send_intent({"type": "cast", "ability": &"A16", "target": f.id, "aim": f.move.pos})
+	else:
+		# Another player's glide, as we see it.
+		if not await _wait_until(func():
+				return session.actors().any(func(a): return a is Hero and a.id != session.local_hero_id and str((a as Hero).air_move.get("kind", "")) == "glide")):
+			_finish(false, "%s: never saw the other guest glide" % me)
+			return
+	# The lift: the enemy thrown up, drawn up in the air.
+	var up := [0.0]
+	if not await _wait_until(func():
+			var f: Actor = foe.call()
+			if f == null or not f.buffs.has(&"air_lifted", session.now()):
+				return false
+			up[0] = float(view._air_pose(f).up)
+			return up[0] > 20.0):
+		_finish(false, "%s: never saw the enemy thrown up" % me)
+		return
+	# The host's Air Palm: its push reached our air (push targets are picked per viewer).
+	var host_id := -1
+	for a in session.actors():
+		if a is Hero and (a as Hero).display_name == "Host":
+			host_id = a.id
+	if not await _wait_until(func(): return view.fire.air.pushes.any(func(q): return int(q.caster_id) == host_id)):
+		_finish(false, "%s: the host's Air Palm push never reached our air" % me)
+		return
+	_finish(true, "%s: saw the Tornado%s and its look, the catch, the drag (%.1f tiles), the glide, the lift (%.0f art px) and the push" % [
+			me, " (joined late)" if index == 2 else "", moved[0], up[0]])
