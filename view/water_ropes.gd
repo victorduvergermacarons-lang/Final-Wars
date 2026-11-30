@@ -288,13 +288,22 @@ func _hook_air(e: Dictionary, h: Hero, by_id: Dictionary) -> void:
 	e.rope.ally_side = -1.0 if viewer != null and viewer != h and h.is_hostile_to(viewer) else 1.0
 	e.rope.air_rules = air_rules
 	var pos: Vector2 = h.move.pos
+	# a live push by someone hostile to this bender tears his water (the turn mode)
+	var tm := 0.0
+	for q in air.pushes:
+		if air.push_live(q, int(air_rules.turn_win if air_rules != null else 30)):
+			var c: Actor = by_id.get(int(q.caster_id))
+			if c != null and h.is_hostile_to(c):
+				tm = maxf(tm, float(q.mode))
+	e.tm = tm
 	e.rope.air = func(pt: Vector3) -> Dictionary:
 		var c := AirField.cell_of(pos + tiles_of(Vector2(pt.x, pt.y)))
 		var a := air.sample(c)
 		var w: Vector2 = a.w
-		if w == Vector2.ZERO and float(a.lift) == 0.0 and float(a.spin) == 0.0:
+		if w == Vector2.ZERO and float(a.lift) == 0.0 and float(a.spin) == 0.0 and float(a.cut) == 0.0 and a.shell == null:
 			return {}
 		a.w = Vector2(w.x - w.y, w.x + w.y) / settings.WATER_SCALE
+		a.tm = tm
 		return a
 
 
@@ -304,16 +313,64 @@ func _air_out(e: Dictionary) -> void:
 	if air_parts == null or e.rope.air_out.is_empty():
 		return
 	var h: Hero = e.hero
+	var r := air_rules if air_rules != null else AirRulesDef.new()
+	var side: float = e.rope.ally_side
+	var hero_cell := AirField.cell_of(h.move.pos)
 	for o in e.rope.air_out:
+		var kind := str(o[0])
 		var pt: Vector3 = o[1]
 		var v: Vector3 = o[2]
 		var c := AirField.cell_of(h.move.pos + tiles_of(Vector2(pt.x, pt.y)))
 		var vc := Vector2(v.x + v.y, v.y - v.x) * 0.5 * settings.WATER_SCALE
 		var z := pt.z / 1.55
-		if str(o[0]) == "mist":
-			air_parts.add_part("mist", c.x, c.y, z, vc.x, vc.y, 0.05, 150.0 + air_parts.rnd() * 60.0, 1.0)
-		else:
-			air_parts.add_drop(c.x, c.y, z, vc.x, vc.y, 0.3 + air_parts.rnd() * 0.6, 0, e.rope.ally_side)
+		match kind:
+			"mist":
+				var m := air_parts.add_part("mist", c.x, c.y, z, vc.x, vc.y, 0.05, 150.0 + air_parts.rnd() * 60.0, side)
+				if o.size() > 3 and o[3] != null and not m.is_empty():
+					var up: Dictionary = o[3]
+					var d := c - Vector2(up.x, up.y)
+					var dl := maxf(d.length(), 0.001)
+					m.up = [up.x, up.y, d.x / dl, d.y / dl]
+			"mist_area":
+				var m := air_parts.add_part("mist", c.x, c.y, z, vc.x, vc.y, 0.5, 220.0, side)
+				if not m.is_empty():
+					m.area = r.tor_heal_r; m.area_at = 60
+			"mist_push": # round the air's caster and round the bender
+				var from := _push_from(h)
+				for cc in ([from, hero_cell] if from != Vector2.INF else [hero_cell]):
+					var ang := air_parts.rnd() * TAU
+					var rr := air_parts.rnd() * r.area_heal_r * 0.6
+					var m := air_parts.add_part("mist", cc.x + cos(ang) * rr, cc.y + sin(ang) * rr, 4.0 + air_parts.rnd() * 6.0, 0.0, 0.0, 0.04,
+							90.0 + air_parts.rnd() * 40.0, side)
+					if not m.is_empty():
+						m.area = r.area_heal_r; m.area_at = 15
+			"mist_orbit":
+				var sh: Dictionary = o[3]
+				var m := air_parts.add_part("mist", c.x, c.y, z, 0.0, 0.0, 0.0, 260.0, side)
+				if not m.is_empty():
+					m.orb = sh; m.oa = (c - Vector2(sh.x, sh.y)).angle()
+			"torn": # thrown back at its caster in three drops
+				for n in 3:
+					air_parts.add_drop(c.x, c.y, z, (air_parts.rnd() - 0.5) * 0.4, (air_parts.rnd() - 0.5) * 0.4, 0.4 + air_parts.rnd() * 0.4, 0, 4.0 * -side)
+					air_parts.drops[-1].seek = hero_cell
+			"dump":
+				air_parts.add_drop(c.x, c.y, z, vc.x * 0.35, vc.y * 0.35, -1.5 if v == Vector3.ZERO else 0.2, 0, side)
+				air_parts.drops[-1].dump = true
+			"ripped", "cut":
+				pass
+			_:
+				air_parts.add_drop(c.x, c.y, z, vc.x, vc.y, 0.3 + air_parts.rnd() * 0.6, 0, side)
+
+
+## Where the newest push hostile... or any live push came from (world cells), INF if none.
+func _push_from(_h: Hero) -> Vector2:
+	if air == null:
+		return Vector2.INF
+	for i in range(air.pushes.size() - 1, -1, -1):
+		var q: Dictionary = air.pushes[i]
+		if air.push_live(q, int(air_rules.turn_win if air_rules != null else 30)):
+			return q.from
+	return Vector2.INF
 
 
 func _send_shield(h: Hero, e: Dictionary, aim: Vector2, self_cast: bool, target_id: int) -> void:

@@ -367,6 +367,8 @@ func advance(dt: float, actors: Array) -> void:
 		return
 	var t0 := Time.get_ticks_usec()
 	var air_steps := air.advance(dt)
+	if air_steps > 0:
+		air_parts.units = _air_units(actors)
 	for i in air_steps:
 		air_parts.step(air, _burning)
 	_air_water.clear()
@@ -401,6 +403,23 @@ func advance(dt: float, actors: Array) -> void:
 	sim.run()
 	cpu_us = Time.get_ticks_usec() - t0
 	windows_peak = maxi(windows_peak, effects.size())
+
+
+## The units the air's particles know (mist heals, torn water flies): world cells and side.
+func _air_units(actors: Array) -> Array:
+	var viewer: Actor = null
+	for a in actors:
+		if a.id == viewer_id:
+			viewer = a
+	var out := []
+	for a in actors:
+		if not a.alive:
+			continue
+		var side := 1.0
+		if viewer != null and a != viewer and a.is_hostile_to(viewer):
+			side = -1.0
+		out.append({"id": a.id, "pos": AirField.cell_of(a.move.pos), "side": side, "z": 0.0})
+	return out
 
 
 ## Points along an effect's flame (world cells): its caster, along its aim, and its target.

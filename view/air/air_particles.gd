@@ -45,6 +45,9 @@ var tracers: Array = []
 var splash: Array = []
 ## Drops that reached flame low down this step: world cells (the fire cools there: FireEffects.extra_water).
 var on_fire: Array = []
+## The units the mist heals and torn water flies at this step: {"id", "pos" (world cells),
+## "side" (+1 the viewer's side, -1 hostile), "z" (bench px)}.
+var units: Array = []
 var rng := RandomNumberGenerator.new()
 
 
@@ -107,6 +110,11 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 		d.vz += -0.12 + (wl + sp * R.spin_lift) * R.wlift * 0.12
 		if d.rain and d.vz < -1.8:
 			d.vz = -1.8
+		if d.has("seek"): # torn water flies back at its caster
+			var sk: Vector2 = d.seek - Vector2(d.x, d.y)
+			var sl := sk.length() + 1.0
+			d.vx += R.seek * sk.x / sl
+			d.vy += R.seek * sk.y / sl
 		d.x += d.vx; d.y += d.vy; d.z += d.vz
 		if d.dump:
 			if d.z <= 0.0:
@@ -163,10 +171,7 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 				o.vz += -0.03 + wl * 0.08 + sp * 0.04
 				o.vx *= 0.95; o.vy *= 0.95
 			"mist":
-				o.vx += 0.3 * (w.x - o.vx); o.vy += 0.3 * (w.y - o.vy)
-				o.vz = 0.03 + wl * 0.5
-				if float(a.oxy) < 0.6:
-					o.l = int(o.l) + 4 # starved: mist collapses
+				_step_mist(o, w, wl, a)
 			"ember":
 				o.vz -= 0.04; o.vx *= 0.97; o.vy *= 0.97
 			"smoke":
@@ -188,6 +193,76 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 		if int(o.l) >= int(o.L):
 			parts.remove_at(k)
 	_step_tracers(air)
+
+
+## Healing mist (the bench's mist kinds): orbiting an air sphere (flung out when it flings),
+## an area that heals every ally in it once (`area`, at `area_at` frames), or drifting to the
+## nearest ally and healing the first it reaches (an updraft's only on the water's side).
+## Healing itself is the host's (air physics); this is the look and a "+" where it lands.
+func _step_mist(o: Dictionary, w: Vector2, wl: float, a: Dictionary) -> void:
+	var R := rules
+	if o.has("orb"):
+		var e = o.orb
+		if e == null or AirField.amp(e) <= 0.0:
+			o.erase("orb")
+		elif int(e.get("fling", 0)) > 0:
+			var ang: float = o.oa
+			o.vx = cos(ang) * R.fling_v * 0.7; o.vy = sin(ang) * R.fling_v * 0.7; o.vz = 0.02
+			o.erase("orb")
+			o.l = mini(int(o.l), 60)
+		else:
+			o.oa = float(o.oa) + 0.06 * signf(float(e.gam) + 1e-6)
+			o.x = float(e.x) + cos(o.oa) * float(e.R) - o.vx
+			o.y = float(e.y) + sin(o.oa) * float(e.R) - o.vy
+			o.z = 6.0 + sin(float(o.oa) * 3.0) * 3.0
+			o.vx = 0.0; o.vy = 0.0; o.vz = 0.0
+			o.l = mini(int(o.l), 40)
+		return
+	if o.has("area"):
+		if float(o.vz) > 0.0 and float(o.l) > float(o.area_at) * 0.8:
+			o.vz = -0.08
+		o.vx *= 0.95; o.vy *= 0.95
+		if int(o.l) == int(o.area_at):
+			for u in units:
+				if float(u.side) * float(o.own) > 0.0 and (u.pos as Vector2).distance_to(Vector2(o.x, o.y)) < float(o.area):
+					add_part("plus", u.pos.x + (rnd() - 0.5) * 2.0, u.pos.y + (rnd() - 0.5) * 2.0, float(u.z) + 24.0, 0.0, 0.0, 0.25, 40.0, 1.0)
+					o.used = true
+		return
+	o.vx += 0.3 * (w.x - o.vx); o.vy += 0.3 * (w.y - o.vy)
+	o.vz = 0.03 + wl * 0.5
+	if float(a.oxy) < 0.6:
+		o.l = int(o.l) + 4 # starved: mist collapses
+	if bool(o.get("used", false)) or int(o.l) <= 20:
+		return
+	var best = null
+	var bd := 1e9
+	for u in units:
+		if float(u.side) * float(o.own) <= 0.0 or not _up_ok(o, u):
+			continue
+		var d := (u.pos as Vector2).distance_to(Vector2(o.x, o.y))
+		if d < bd:
+			bd = d
+			best = u
+	if best != null and bd < 80.0:
+		var st := minf(0.45, 0.15 + bd * 0.01)
+		o.x += st * (best.pos.x - o.x) / bd
+		o.y += st * (best.pos.y - o.y) / bd
+		if bd < R.heal_r and float(o.z) < float(best.z) + 30.0:
+			o.used = true
+			o.l = maxi(int(o.l), int(o.L) - 20)
+			add_part("plus", best.pos.x, best.pos.y, float(best.z) + 24.0, 0.0, 0.0, 0.25, 40.0, 1.0)
+
+
+## An updraft's mist heals only allies on the water's side of the column (within 90 degrees).
+static func _up_ok(o: Dictionary, u: Dictionary) -> bool:
+	if not o.has("up"):
+		return true
+	var up: Array = o.up
+	var d: Vector2 = u.pos - Vector2(up[0], up[1])
+	var l := d.length()
+	if l < 0.001:
+		return true
+	return (d.x * float(up[2]) + d.y * float(up[3])) / l > 0.0
 
 
 ## The wind streaks: started at random where the wind blows, carried by it, gone where it dies.

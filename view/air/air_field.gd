@@ -205,11 +205,24 @@ func clear() -> void:
 ##  "side": the side of the strongest wind there}. Walls aren't taken into account.
 func sample(p: Vector2) -> Dictionary:
 	var acc := Accum.new()
+	var tor := false
+	var shell = null
+	var updraft = null
 	for e in els:
 		_el_at(e, p, acc)
+		match str(e.vis):
+			"tornado":
+				tor = tor or p.distance_to(Vector2(e.x, e.y)) < float(e.rc) * 3.0
+			"sphere":
+				if absf(p.distance_to(Vector2(e.x, e.y)) - float(e.R)) < 1.6 and int(e.get("fling", 0)) <= 0:
+					shell = e
+			"updraft":
+				if p.distance_to(Vector2(e.x, e.y)) < float(e.rc) * 3.0:
+					updraft = e
 	for q in fronts:
 		_front_at(q, p, acc)
-	return {"w": acc.w, "lift": acc.wl, "oxy": acc.oxy, "spin": acc.spn, "cut": acc.cut, "side": 1.0 if acc.side >= 0.0 else -1.0}
+	return {"w": acc.w, "lift": acc.wl, "oxy": acc.oxy, "spin": acc.spn, "cut": acc.cut, "side": 1.0 if acc.side >= 0.0 else -1.0,
+			"tor": tor, "shell": shell, "updraft": updraft}
 
 
 func wind_at(p: Vector2) -> Vector2:

@@ -130,6 +130,8 @@ var air := Callable()
 var air_rules: AirRulesDef
 var ally_side := 1.0
 var air_out: Array = []
+## Frames the rope stays gone after its water was ripped away or cut down (air physics).
+var gone := 0
 var rng := RandomNumberGenerator.new()
 ## Readouts (the reference's message line).
 var readout := {}
@@ -1220,6 +1222,8 @@ func _pour_off(j: int) -> void:
 ## A new point of water at the source (the hips or a water tile), joined to the tail
 ## (`linked`: tightening over LINK_FADE frames) or loose (it chases the tail).
 func _add_point(linked: bool) -> void:
+	if gone > 0:
+		return # ripped away or cut down by the air: no water for a while
 	var at := source
 	var hip := source.distance_to(Vector3(0, 0, s.HIP_Z)) < 0.5
 	var shaped := st == "idle" # forming on the orbit (lost water rebuilt on the way home chases as before)
@@ -1470,11 +1474,29 @@ func step() -> void:
 		drops.append({"p": p.p, "v": Vector3(0, 0, 0.3), "l": 14.0})
 
 
+## The whole rope falls: dumped in puddles (spin rips it away, `straight` = false: thrown by
+## the wind), or straight down (cut, pinned). It stays gone `frames` frames.
+func dump_water(straight: bool, frames: int) -> void:
+	for p in R:
+		air_out.append(["dump", p.p, Vector3.ZERO if straight else p.p - p.q])
+	var keep := target_count
+	fill_now(0)
+	target_count = keep
+	gone = frames
+
+
 ## The air on each point (the bench's waterStep): dragged toward the wind (a little for the
 ## air caster's side, hard for the other), lifted by lift and spin; air touching the
 ## water turns some of it to mist (the caster's side) or tears spray off it (the other).
+## The other side's water is torn apart by a push (thrown back at its caster), ripped out
+## of its bender's hands by a spin, dropped by a cut; the caster's side's water becomes
+## healing mist: round the caster and the bender when pushed, up high in a tornado,
+## drifting to the nearest ally otherwise, or gathered round an air sphere.
 func _step_air() -> void:
 	air_out.clear()
+	if gone > 0:
+		gone -= 1
+		return
 	if not air.is_valid():
 		return
 	var r := air_rules if air_rules != null else AirRulesDef.new()
@@ -1495,10 +1517,31 @@ func _step_air() -> void:
 		var sp: float = a.spin
 		var wl: float = a.lift
 		var touch := wm > r.mist_wind or sp > 0.4 or wl > 0.3
+		if not al and sp > 0.4:
+			dump_water(false, int(r.rip_t * 60.0)) # spin: ripped out of the bender's hands
+			air_out.append(["ripped", Vector3.ZERO, Vector3.ZERO])
+			return
+		if float(a.get("cut", 0.0)) > 0.2:
+			if not al:
+				dump_water(true, int(r.rip_t * 60.0)) # cut: it drops straight to the ground
+				air_out.append(["cut", Vector3.ZERO, Vector3.ZERO])
+				return
+			for n in 4:
+				air_out.append(["mist", p.p, Vector3((rng.randf() - 0.5) * 0.4, (rng.randf() - 0.5) * 0.4, 0.05)])
 		if al:
-			if touch and rng.randf() < r.mist_rate * minf(2.0, wm + sp * 0.5 + maxf(0.0, wl)):
-				air_out.append(["mist", p.p, v + Vector3(w.x, w.y, 0.0) * 0.4])
+			if a.get("shell") != null and rng.randf() < 0.06:
+				air_out.append(["mist_orbit", p.p, Vector3.ZERO, a.shell]) # gathered round the sphere
+			elif bool(a.get("tor", false)) and touch:
+				if rng.randf() < r.mist_rate * 0.2:
+					air_out.append(["mist_area", p.p, Vector3((rng.randf() - 0.5) * 0.4, (rng.randf() - 0.5) * 0.4, 0.5)])
+			elif wm > r.mist_wind and sp < 0.4:
+				if rng.randf() < r.mist_rate * minf(2.0, wm) * 0.5:
+					air_out.append(["mist_push", p.p, Vector3.ZERO])
+			elif touch and rng.randf() < r.mist_rate * minf(2.0, wm + sp * 0.5 + maxf(0.0, wl)):
+				air_out.append(["mist", p.p, v + Vector3(w.x, w.y, 0.0) * 0.4, a.get("updraft")])
 		else:
+			if float(a.get("tm", 0.0)) >= 1.0 and wm > r.turn_at and rng.randf() < 0.08 * r.enemy_mul:
+				air_out.append(["torn", p.p, v]) # torn apart and thrown back at its caster
 			var rs := Vector2(w.x - v.x, w.y - v.y).length() / sqrt(2.0)
 			if wm > r.mist_wind and rs > r.spray and rng.randf() < 0.25 * (rs - r.spray):
 				air_out.append(["spray", p.p, v + Vector3(w.x, w.y, 0.0) * 0.7])
