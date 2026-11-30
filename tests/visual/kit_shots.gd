@@ -54,4 +54,16 @@ func _run() -> void:
 		game.client.kit_mode = 2
 		await _frames(4)
 		await _shot("kit_3_test_stance_%s" % e)
+	# Fire round 3 (2026-11-30): Square's punches, the passives under the wheel.
+	game.free()
+	game = Game.new()
+	game.settings_path = "user://kit_shots_settings.cfg"
+	add_child(game)
+	game.start_solo(TestCharacters.make(&"fire", ContentDB))
+	await _frames(10)
+	game.session.local_hero().passive = &"F22"
+	for m in [0, 1]:
+		game.client.kit_mode = m
+		await _frames(4)
+		await _shot("kit_4_fire_round3_%d" % m)
 	get_tree().quit()

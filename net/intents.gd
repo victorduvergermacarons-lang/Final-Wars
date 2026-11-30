@@ -86,6 +86,12 @@ static func sanitize(raw: Variant) -> Dictionary:
 				if typeof(aim) != TYPE_VECTOR2 or not aim.is_finite() or absf(aim.x) > 10000.0 or absf(aim.y) > 10000.0:
 					return {}
 				out.aim = aim
+		"passive":
+			# The element passive to keep on (2026-11-30): an ability id, "" for none.
+			var pid = raw.get("ability", "")
+			if (typeof(pid) != TYPE_STRING and typeof(pid) != TYPE_STRING_NAME) or String(pid).length() > 16:
+				return {}
+			out.ability = StringName(pid)
 		"pose":
 			# The stance button switched the element kit's mode (its name): the host plays
 			# its pose for everyone (2026-11-29).

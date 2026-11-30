@@ -172,6 +172,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		use_potion("mana")
 	elif event.is_action_pressed(&"element_power", false, true):
 		press_stance_button()
+	elif event.is_action_pressed(&"flight", false, true):
+		press_flight()
+	elif event.is_action_pressed(&"next_passive", false, true):
+		next_passive()
 	elif _player_menu(event):
 		pass
 	else:
@@ -303,6 +307,8 @@ func _input(event: InputEvent) -> void:
 				release_button(i)
 		if event.is_action_released(&"element_power"):
 			release_stance_button()
+		if event.is_action_released(&"flight"):
+			release_flight()
 	# So does letting go of the hotkey that played the bar (a second press).
 	if session != null and _bar_key != &"" and event.is_action_released(_bar_key):
 		_bar_key = &""
@@ -710,6 +716,7 @@ func _fire_buffered() -> void:
 
 
 func _process(_delta: float) -> void:
+	_land_late_flight()
 	_update_holds()
 	_update_stance_button()
 	_follow_channel()
@@ -1053,19 +1060,26 @@ func press_button(slot: int) -> void:
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": true, "channel": e.held}
 		kit_fire(e.held, e)
 		return
-	if e.has("combo"):
-		var combo: Array = e.combo
-		var step := 0
-		if int(_combo.get("slot", -1)) == slot and session.render_time() - float(_combo.at) <= ElementKits.combo_reset_seconds():
-			step = (int(_combo.step) + 1) % combo.size()
-		_combo = {"slot": slot, "step": step, "at": session.render_time()}
-		kit_fire(combo[step])
+	if e.has("combo") and not e.has("hold"):
+		_combo_step(slot, e)
 		return
 	if e.has("hold") or e.has("charge") or e.has("grow"):
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
 		return
 	if e.has("tap"):
 		kit_fire(e.tap, e)
+
+
+## The next press of a button's combo (Punch, Punch, Kick): reset after
+## ElementKits.combo_reset_seconds without a press.
+func _combo_step(slot: int, e: Dictionary) -> void:
+	if true:
+		var combo: Array = e.combo
+		var step := 0
+		if int(_combo.get("slot", -1)) == slot and session.render_time() - float(_combo.at) <= ElementKits.combo_reset_seconds():
+			step = (int(_combo.step) + 1) % combo.size()
+		_combo = {"slot": slot, "step": step, "at": session.render_time()}
+		kit_fire(combo[step])
 
 
 ## A button let go: a quick tap is the tap; a held ability goes off at the size
@@ -1088,6 +1102,8 @@ func release_button(slot: int) -> void:
 		kit_fire(g.ability, p.entry, 0.0, g.size)
 	elif p.entry.has("tap"):
 		kit_fire(p.entry.tap, p.entry)
+	elif p.entry.has("combo"):
+		_combo_step(slot, p.entry) # a quick press of a combo with a hold (Fire's Square)
 
 
 ## What a held button is growing (2026-11-22): {"ability", "size" (share of the
@@ -1101,7 +1117,7 @@ func _growing(p: Dictionary) -> Dictionary:
 		var lo := float(p.entry.get("min", ElementKits.hold_min_size()))
 		return {"ability": p.entry.grow, "size": lerpf(lo, 1.0, clampf(held / full, 0.0, 1.0))}
 	if p.entry.has("hold"):
-		var tap := ElementKits.tap_seconds() if p.entry.has("tap") else 0.0
+		var tap := ElementKits.tap_seconds() if p.entry.has("tap") or p.entry.has("combo") else 0.0
 		if held < tap:
 			return {}
 		var t := clampf((held - tap) / maxf(full - tap, 0.01), 0.0, 1.0)
@@ -1293,6 +1309,73 @@ func test_fire(ability: AbilityDef) -> void:
 	kit_fire(ability, {})
 	_buffering = was
 	mouse_override = keep
+
+
+# --- Flight and passives (2026-11-30) -----------------------------------------------
+# The flight button (L3 / Shift) flies while held: pressed, the element's flight ability
+# (Fire: Jet Propulsion, a toggle) goes on; let go, it is cast again, which turns it off
+# and lands. The passives (Fire: Scorch / Overheat) are chosen one at a time.
+
+var _flying := false
+
+
+func press_flight() -> void:
+	var hero: Hero = session.local_hero()
+	var f := ElementKits.flight(hero)
+	if f == null:
+		return
+	if hero.buffs.toggled(f, session.now()) != null:
+		_flying = true # already up (a press missed its release): keep it
+		return
+	_flying = true
+	kit_fire(f)
+
+
+func release_flight() -> void:
+	if not _flying:
+		return
+	_flying = false
+	var hero: Hero = session.local_hero()
+	var f := ElementKits.flight(hero)
+	if f != null and hero.buffs.toggled(f, session.now()) != null:
+		session.send_intent({"type": "cast", "ability": f.id, "target": hero.id})
+	elif f != null:
+		_unflown = session.render_time() # the flight may not be up yet (latency): land when it is
+
+
+## A flight let go before the host's buff reached this client: turn it off once it shows.
+var _unflown := -1.0
+func _land_late_flight() -> void:
+	if _unflown < 0.0 or _flying:
+		return
+	var hero: Hero = session.local_hero()
+	var f := ElementKits.flight(hero)
+	if hero == null or f == null or session.render_time() - _unflown > 1.0:
+		_unflown = -1.0
+		return
+	if hero.buffs.toggled(f, session.now()) != null:
+		_unflown = -1.0
+		session.send_intent({"type": "cast", "ability": f.id, "target": hero.id})
+
+
+## The next passive of the element (R3 / G), or `id` (a click under the wheel).
+func next_passive(id: StringName = &"") -> void:
+	var hero: Hero = session.local_hero()
+	if hero == null:
+		return
+	var known: Array[StringName] = []
+	for p in ElementKits.passives(hero.element):
+		if hero.find_ability(p) != null:
+			known.append(p)
+	if known.is_empty():
+		return
+	if id == &"":
+		var i := known.find(hero.passive)
+		id = known[(i + 1) % known.size()]
+	if not known.has(id):
+		return
+	session.send_intent({"type": "passive", "ability": id})
+	client.say("Passive: %s" % ContentDB.abilities[id].display_name)
 
 
 # --- The stance button (R / R1, 2026-11-28) ----------------------------------------

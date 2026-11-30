@@ -1,0 +1,121 @@
+# Writes design/Controls.xlsx: every control and the ability each button triggers, per
+# element and stance, read from content/kits/element_kits.json (the game's own data) and
+# the ability names in content/tree/ability_tree.json. Run it again after changing the
+# kits; never edit the sheet by hand. Needs Excel (COM).
+#   powershell -ExecutionPolicy Bypass -File tools/write_controls_sheet.ps1
+param([string]$Out = "design/Controls.xlsx")
+
+$root = Split-Path -Parent $PSScriptRoot
+$kits = Get-Content -Raw -Encoding UTF8 (Join-Path $root "content/kits/element_kits.json") | ConvertFrom-Json
+$tree = Get-Content -Raw -Encoding UTF8 (Join-Path $root "content/tree/ability_tree.json") | ConvertFrom-Json
+$names = @{}
+foreach ($a in $tree.abilities) { $names[[string]$a.id] = [string]$a.name }
+function N($id) { if ($names.ContainsKey([string]$id)) { "$($names[[string]$id]) ($id)" } else { [string]$id } }
+
+# Each wheel button: PlayStation, Xbox, keyboard / mouse (input/input_actions.gd).
+$buttons = [ordered]@{
+  "X" = @("Square", "X", "Left click");
+  "Y" = @("Triangle", "Y", "Right click");
+  "A" = @("Cross", "A", "Q");
+  "B" = @("Circle", "B", "F");
+}
+$holdElem = $kits.hold_seconds.element
+$holdWeapon = $kits.hold_seconds.weapon
+
+# What a button entry does: [press, hold, notes].
+function Describe($e) {
+  $press = ""; $hold = ""; $notes = @()
+  if ($e.combo) { $press = (($e.combo | ForEach-Object { $names[[string]$_] }) -join ", ") + " (presses in a row)"
+                  $notes += "combo: " + (($e.combo | ForEach-Object { [string]$_ }) -join ", ") + "; resets after $($kits.combo_reset_seconds) s" }
+  if ($e.tap) { $press = N $e.tap }
+  if ($e.hold) { $hold = (N $e.hold) + " (held $holdElem s; area grows, let go early: smaller)" }
+  if ($e.grow) { $press = N $e.grow; $hold = "same, growing the longer it is held ($holdElem s)" }
+  if ($e.held) { $press = N $e.held; $hold = "flows while held (let go: stops)" }
+  if ($e.charge) { $press = N $e.charge; $hold = "held: charges, let go to cast (longer = stronger)" }
+  if ($e.in_front) { $notes += "aimed at the tile(s) in front" }
+  if ($e.forward) { $notes += "landing moves forward while held" }
+  if ($e.while_buff) { foreach ($p in $e.while_buff.PSObject.Properties) { $notes += "while $($p.Name) is on: $(N $p.Value.held) (held)" } }
+  return @($press, $hold, ($notes -join "; "))
+}
+
+$general = @(
+  @("Move", "Left stick", "Left stick", "WASD", "Any angle; speed follows the push"),
+  @("Aim", "Right stick (or Auto-lock)", "Right stick", "Mouse", "Gameplay test tab: Controller aim"),
+  @("Switch stance", "R1 (tap)", "RB (tap)", "R (tap)", "Cycles the element's stances (Testers: + Test)"),
+  @("Ultimate", "R1 (hold 2 s)", "RB (hold 2 s)", "R (hold 2 s)", "The stance's ultimate; its timing bar on R2 / Space"),
+  @("Timing bar (tap / hold)", "R2", "RT", "Space", "Ultimates' bars; Water Whip: call the water back"),
+  @("Flight (held)", "L3", "LS", "Shift", "Fire: Jet Propulsion while held"),
+  @("Next passive", "R3", "RS", "G", "Fire: Scorch / Overheat; or click it under the wheel"),
+  @("Talk, use, pick up; release when dead", "L1 (Square out of combat)", "LB", "E", ""),
+  @("Next target", "L2, D-pad right", "LT, D-pad right", "Tab", ""),
+  @("Clear target, cancel aim", "D-pad left", "D-pad left", "Esc", ""),
+  @("Health / mana potion", "D-pad up / down", "D-pad up / down", "1 / 2", ""),
+  @("Menu book (inventory)", "Share / touchpad", "View", "B (C, L, T, P)", ""),
+  @("Escape menu, cancel cast", "Options", "Menu", "Esc", "")
+)
+
+$rows = @()
+foreach ($el in $kits.elements.PSObject.Properties) {
+  $kit = $el.Value
+  $element = (Get-Culture).TextInfo.ToTitleCase($el.Name)
+  foreach ($mode in $kit.modes) {
+    $m = $kit.$mode
+    foreach ($b in $buttons.Keys) {
+      $e = $m.$b
+      if ($null -eq $e) {
+        if ($b -eq "X") { $rows += ,@($element, $mode, $b, "Weapon in hand (Sword: Slash, Bow: Quick Shot, Hammer: Smash)", "Sword: Lunge, Bow: Aimed Shot, Hammer: Ground Slam (held $holdWeapon s)", "no weapon: the wheel's own slot") }
+        continue
+      }
+      $d = Describe $e
+      $rows += ,@($element, $mode, $b, $d[0], $d[1], $d[2])
+    }
+    if ($m.ultimate) { $rows += ,@($element, $mode, "Ultimate", (N $m.ultimate), "", "hold R1 / RB / R 2 s, then its timing bar") }
+  }
+  if ($kit.flight) { $rows += ,@($element, "every stance", "Flight", (N $kit.flight), "flies while held, lands when let go or out of mana", "L3 / LS / Shift") }
+  if ($kit.passives) { $rows += ,@($element, "every stance", "Passive", (($kit.passives | ForEach-Object { N $_ }) -join " or "), "", "one at a time, applied by every hit of the element's abilities; R3 / RS / G or click under the wheel") }
+  $rows += ,@($element, $kits.test_stance, "Grid", "every built ability of the element", "", "Testers only: click a square (aims at the nearest enemy)")
+}
+
+$xl = New-Object -ComObject Excel.Application
+$xl.Visible = $false
+$xl.DisplayAlerts = $false
+try {
+  $wb = $xl.Workbooks.Add()
+  while ($wb.Worksheets.Count -gt 1) { $wb.Worksheets.Item($wb.Worksheets.Count).Delete() }
+  $ws = $wb.Worksheets.Item(1)
+  $ws.Name = "Element buttons"
+  $head = @("Element", "Stance", "Button", "Press", "Hold", "Notes")
+  for ($c = 0; $c -lt $head.Count; $c++) { $ws.Cells.Item(1, $c + 1).Value2 = $head[$c] }
+  $ws.Cells.Item(1, 7).Value2 = "PlayStation / Xbox / Keyboard"
+  $r = 2
+  foreach ($row in $rows) {
+    for ($c = 0; $c -lt 6; $c++) { $ws.Cells.Item($r, $c + 1).Value2 = [string]$row[$c] }
+    if ($buttons.Contains($row[2])) { $ws.Cells.Item($r, 7).Value2 = ($buttons[$row[2]] -join " / ") }
+    $r++
+  }
+  $ws.Range("A1:G1").Font.Bold = $true
+  $ws.Columns.Item("A:G").AutoFit() | Out-Null
+  $ws.Application.ActiveWindow.SplitRow = 1
+  $ws.Application.ActiveWindow.FreezePanes = $true
+
+  $g = $wb.Worksheets.Add([Type]::Missing, $ws)
+  $g.Name = "General"
+  $gh = @("Control", "PlayStation", "Xbox", "Keyboard / mouse", "Notes")
+  for ($c = 0; $c -lt $gh.Count; $c++) { $g.Cells.Item(1, $c + 1).Value2 = $gh[$c] }
+  $r = 2
+  foreach ($row in $general) {
+    for ($c = 0; $c -lt 5; $c++) { $g.Cells.Item($r, $c + 1).Value2 = [string]$row[$c] }
+    $r++
+  }
+  $g.Range("A1:E1").Font.Bold = $true
+  $g.Columns.Item("A:E").AutoFit() | Out-Null
+  $ws.Activate()
+  $path = Join-Path $root $Out
+  if (Test-Path $path) { Remove-Item $path }
+  $wb.SaveAs($path, 51)
+  "Wrote $path ($($rows.Count) button rows)."
+} finally {
+  if ($wb) { $wb.Close($false) }
+  $xl.Quit()
+  [void][Runtime.InteropServices.Marshal]::ReleaseComObject($xl)
+}

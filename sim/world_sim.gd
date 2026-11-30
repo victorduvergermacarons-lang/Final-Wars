@@ -811,6 +811,8 @@ func emit(event: Dictionary) -> void:
 		_add_fire_look(event)
 	_events.append(event)
 	_record(event)
+	if event.get("type", "") == "damage" and float(event.get("amount", 0.0)) > 0.0:
+		_apply_passive(event)
 	# Shoved or pulled: the hero drops its stance (crowd control, stance rework).
 	# Water Shield broken: all of its water is lost (water physics phase 4).
 	if event.get("type", "") == "shield_break":
@@ -2030,6 +2032,8 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_cancel_cast(hero)
 		"pose":
 			reason = _intent_pose(hero, str(intent.get("mode", "")))
+		"passive":
+			reason = _intent_passive(hero, StringName(intent.get("ability", &"")))
 		"channel_aim":
 			reason = _intent_channel_aim(hero, intent.aim)
 		"stance":
@@ -2254,6 +2258,46 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 	if result != AbilityResolver.Result.OK:
 		return AbilityResolver.Result.keys()[result].to_lower()
 	return ""
+
+
+# --- Passives (2026-11-30, user request) ---------------------------------------------
+# An element's passives (Fire: Scorch, Overheat; ElementKits.passives): the one the hero
+# keeps on is applied, free, to each enemy a hit of the element's sheet abilities damages
+# (not the passives' own damage). Scorch is applied again on each hit (it refreshes);
+# Overheat only when the enemy isn't already burning with it (its burn grows, then bursts).
+
+func _intent_passive(hero: Hero, id: StringName) -> String:
+	if id == &"":
+		hero.passive = &""
+		return ""
+	if not ElementKits.passives(hero.element).has(id) or hero.find_ability(id) == null:
+		return "unknown_ability"
+	hero.passive = id
+	return ""
+
+
+static var _SHEET_ID := RegEx.create_from_string("^[A-Z][0-9]+$")
+
+
+func _apply_passive(e: Dictionary) -> void:
+	var hero := get_actor(int(e.get("source", -1))) as Hero
+	if hero == null or hero.passive == &"" or not hero.alive:
+		return
+	var id := StringName(e.get("ability", &""))
+	if id == hero.passive or ElementKits.passives(hero.element).has(id) or _SHEET_ID.search(String(id)) == null:
+		return
+	var hit: AbilityDef = ContentDB.abilities.get(id)
+	var passive: AbilityDef = hero.find_ability(hero.passive)
+	var target: Actor = get_actor(int(e.get("target", -1)))
+	if hit == null or passive == null or target == null or not target.alive or hit.tree != passive.tree:
+		return
+	for eff in passive.effects:
+		if eff.buff != null and passive.id == &"F23" and target.buffs.ids().has(eff.buff.id):
+			return # Overheat: already burning with it
+	var events: Array[Dictionary] = []
+	AbilityResolver.apply_effects(ctx, hero, passive, target, events)
+	for ev in events:
+		emit(ev)
 
 
 ## The stance button switched the hero's kit mode (2026-11-29): its pose plays for
@@ -3567,6 +3611,21 @@ func _regen() -> void:
 		mana_pct += a.buffs.mana_regen_percent(now)
 		a.hp = minf(a.hp + s.hp * hp_pct / 100.0 * dt, s.hp)
 		a.mana = clampf(a.mana + s.mana * mana_pct / 100.0 * dt, 0.0, s.mana) # greyed ground drains it
+		if a.mana <= 0.0:
+			_end_draining_buffs(a)
+
+
+## Out of mana: buffs that draw it (Jet Propulsion, mana_regen_percent < 0) end, as if
+## turned off by hand (its landing burst included).
+func _end_draining_buffs(a: Actor) -> void:
+	for id in a.buffs.ids():
+		var d: BuffDef = ContentDB.buffs.get(id)
+		if d == null or d.mana_regen_percent >= 0.0:
+			continue
+		a.buffs.remove(id)
+		emit({"type": "buff_end", "target": a.id, "buff": id})
+		if d.end_ability != null:
+			_end_buff_ability(a, {"ability": d.end_ability, "radius": d.end_radius, "source": a.id})
 
 
 func _take_id() -> int:

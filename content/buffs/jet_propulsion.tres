@@ -7,7 +7,9 @@
 script = ExtResource("b")
 id = &"jet_propulsion"
 display_name = "Jet Propulsion"
-duration_seconds = 3.0
+duration_seconds = 600.0
+step_cooldown_multiplier = 0.8
+mana_regen_percent = -3.0
 flies = true
 end_ability = ExtResource("x")
 end_radius = 1.5

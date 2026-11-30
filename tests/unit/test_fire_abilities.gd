@@ -112,9 +112,12 @@ func test_overheat_grows_each_second_then_bursts_around_the_target() -> void:
 
 
 func test_jet_propulsion_flies_then_lands_on_walkable_ground() -> void:
+	# Flies while its button is held since 2026-11-30: cast again (let go), it lands.
 	assert_eq(_cast("F11"), AbilityResolver.Result.OK)
 	assert_true(hero.buffs.is_flying(world.now))
 	world.advance(3.2)
+	world.submit(hero.id, {"type": "cast", "ability": &"F11", "target": hero.id})
+	world.advance(0.2)
 	assert_false(hero.buffs.is_flying(world.now))
 	assert_true(world.grid.is_walkable(hero.tile()))
 

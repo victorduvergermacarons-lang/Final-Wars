@@ -2608,6 +2608,45 @@ Tests in `test_element_kits.gd`; shots `kit_3_test_stance_<element>` in
 `tests/visual/kit_shots.tscn`. (Replaces the Fire Tester's Test 1 / Test 2 stances of the
 same day.)
 
+## Fire kit round 3, flight, passives, the controls sheet (branch `feature/stances-ultimates`, 2026-11-30)
+
+User requests and answers. **`design/Controls.xlsx`** lists every control and what each
+button does per element and stance; it is generated from `content/kits/element_kits.json`
+(`powershell -ExecutionPolicy Bypass -File tools/write_controls_sheet.ps1`): run it again
+after changing the kits, never edit it by hand.
+
+| Fire | Square (X) | Triangle (Y) | Cross (A) | Circle (B) | Ultimate |
+|---|---|---|---|---|---|
+| Fire | Punch, Punch, Kick · hold Phoenix Kick | Fire Dart · hold Fireball | Flame Dash (grows) | Burning Ground · hold Inferno | Combustion Blast |
+| Blaze | same as Fire | Breath of Fire | Sun Warrior's Breath · hold Solar Zenith | Flame Wheel · hold Fire Whip | Lightning Bolt |
+
+- **No weapon on Fire's Square** (Fire only, user choice; Water, Earth and Air keep it). A
+  combo with a hold decides on release: a quick press plays the combo's next step, a hold
+  past 0.2 s grows the hold (`PlayerInput._combo_step`).
+- **Off every button** (user: the Test grid has them): Fire Stream, Blazing Combo.
+- **Flight** (element kit key `flight`; `ElementKits.flight`): Jet Propulsion flies while
+  **L3 / Shift** is held (new action `flight`; Circle's keyboard key moved from Shift to **F**).
+  Pressed: cast (a toggle); let go: cast again, which turns it off and lands with its burst
+  (`PlayerInput.press_flight` / `release_flight`; a release before the buff reaches the
+  client lands it when it shows). The buff lasts up to 600 s, moves ×1.25 (faster than
+  walking, `step_cooldown_multiplier` 0.8) and draws mana (`mana_regen_percent` −3: about
+  −1% of max mana a second out of combat, −2.5% in combat); out of mana it ends with its
+  burst (`WorldSim._end_draining_buffs`, any buff that draws mana). Cooldown 2 s (sheet;
+  `tools/once/fire_kit_round3_sheet.ps1`). The wheel's note says "Shift: fly".
+- **Jet flames fixed:** its fire window stayed where the hero took off and ran 3 s, so flying
+  a few tiles away took the flames at the feet out of it (they showed only sometimes). The
+  window now follows the hero (like Flame Wheel's) and the flames last until the flight ends
+  (`FireEffects._end_jet`).
+- **Passives** (kit key `passives`: Fire's Scorch F22 and Overheat F23; `Hero.passive`,
+  saved, sent to its owner): one at a time, chosen by clicking it under the wheel
+  (`PassiveRow`) or stepped with **R3 / G** (`next_passive` action, `passive` intent; none at
+  first). Applied free to each enemy damaged by a hit of the element's sheet abilities
+  (`WorldSim._apply_passive`): Scorch on every hit (it refreshes), Overheat only when the
+  enemy isn't already burning with it.
+- The Testers' grid adds a "Flight, passives" row. Tests in `test_element_kits.gd`; old
+  ones follow the new layout (`test_stance_ultimates.gd`, `test_fire_abilities.gd`,
+  `test_jet_flight.gd`); shots `kit_4_fire_round3_*` in `tests/visual/kit_shots.tscn`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3476,6 +3515,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Fire kit round 3: Square punches + hold Phoenix Kick (no weapon, Fire only); Fire Y hold Fireball, B Burning Ground / hold Inferno; Blaze Y Breath of Fire, A Sun Warrior's Breath / hold Solar Zenith, B Flame Wheel / hold Fire Whip; Jet Propulsion held on L3 / Shift; Scorch and Overheat as passives under the wheel; a generated controls sheet | User requests and answers (Fire only; flight a bit faster than walking with a little mana; passives chosen by hand; Fire Stream and Blazing Combo only in the Test grid). Mine: Circle's key Shift -> F; flight ×1.25 speed, −3% mana regen, 600 s cap, 2 s cooldown; out of mana it lands; R3 / G steps the passives; every hit of a Fire sheet ability applies the passive, Overheat only when not already burning; no passive at first; the sheet generated from the kit file. See **Fire kit round 3**. |
 | 2026-11-30 | Every Tester gets a third stance, Test: a grid of every built ability of its element (rows of 10, named by stance), clicked to use; replaces the Fire Tester's Test 1 / Test 2 | User request. Mine: the grid in place of the wheel's squares, bottom right; rows per stance then "Not on a stance"; a click aims at the nearest enemy within 14 tiles (the pointer is on the grid), else 3 tiles ahead; ally heals take two clicks; the face buttons do nothing in Test; only sheet abilities (not their landing or burst parts). See **The Testers' test stance**. |
 | 2026-11-30 | The air physics phase 1 looks (Air Palm, Gust, Air Blast) shown on real casts, on `feature/stances-ultimates` | User request. The branch fast-forwarded to `feature/air-physics` (the engine lives there). Mine: the cast event carries the look like Fire's; Gust puffs 45 frames since it is instant in play; the old sprites give way to the air. See **Air looks in play**. |
 | 2026-11-30 | Air physics plan approved (`docs/AIR_PHYSICS_PLAN.md`): the bench wins over the kits on every Air ability's look and gameplay (Air Step a 10 s glide, Tornado dragged, Suffocate a starve sphere, Air Scooter a 12 s ride, Air Blast and Gust as fronts); all 13 unbuilt Air abilities built; `fire-optimization` merged in | User answers. The plan's structure as proposed: fragment passes on the fire's windows (no compute on GL Compatibility), the air as analytic shapes sampled on the CPU elsewhere, a fire owner texture, ally judged per viewer. Not answered, so my recommendations stand until changed: stagger when the enemy caster is within 3.5 tiles; mist heal 0.25 × the ability's tier-default heal, once per ally per cast; Air Step's glide speeds kept as approved (2.25–3 tiles/s); Sky Dancer flies over anything but sight-blocking tiles; lifted enemies stay on the ground for gameplay (rooted or stunned, silenced); held Air abilities use the kits' `held` key, Stolen Breath's 2 s is look only. Wind charges: nothing builds them once Air Step and Air Scooter follow the bench (the code stays). |

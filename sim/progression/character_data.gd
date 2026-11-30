@@ -45,6 +45,7 @@ static func capture(hero: Hero) -> Dictionary:
 		"mastery_contrib": _contrib_out(hero.mastery_contrib),
 		"records": hero.records.duplicate(true),
 		"loot_bonus": hero.loot_bonus,
+		"passive": String(hero.passive),
 		"water": hero.water + hero.stance_water, # the stance water goes back to the pouch
 	}
 
@@ -79,6 +80,7 @@ static func restore(id: int, data: Dictionary, content) -> Hero:
 	hero.display_name = clean_name(str(data.get("name", "Adventurer")))
 	hero.level = clampi(_int(data.get("level"), 1), 1, MAX_LEVEL_SANITY)
 	hero.loot_bonus = maxi(int(data.get("loot_bonus", 0)), 0)
+	hero.passive = StringName(str(data.get("passive", "")))
 	hero.water = clampi(int(data.get("water", 0)), 0, 100000)
 	var elements = content.get("elements")
 	var element := StringName(str(data.get("element", "")))

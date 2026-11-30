@@ -95,9 +95,11 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 	if dir.length() < 0.01:
 		dir = Vector2.RIGHT
 	e.origin = FireEffect.place_origin(pos, dir)
-	if look.kind == "wheel":
+	if look.kind in ["wheel", "jet"]:
 		# A full ring round the hero: the window is centred on them (2026-11-28) and
-		# follows them as drawn (2026-11-29).
+		# follows them as drawn (2026-11-29). Jet Propulsion's flames too (2026-11-30):
+		# its window stayed where the hero took off, so flying a few tiles away took the
+		# flames at the feet out of it (they showed only sometimes).
 		e.origin = Vector2i(roundi(pos.x - 3.5), roundi(pos.y - 3.5))
 		e.follows = true
 		e.cast_pos = pos
@@ -116,9 +118,33 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 	if look.kind == "combo":
 		e.p_punch = (load("res://content/effects/fire/F01.tres") as FireLookDef).settings(mastery)
 		e.p_kick = (load("res://content/effects/fire/F02.tres") as FireLookDef).settings(mastery)
+	if look.kind == "jet":
+		# Flies while its button is held (2026-11-30): the flames last until the flight
+		# ends (_end_jet), not a fixed 3 s.
+		e.p["jdur"] = JET_MAX_SECONDS
 	e.done_after = FireKinds.length(e)
 	effects.append(e)
 	return e
+
+
+## The longest a held Jet Propulsion's flames run without the flight ending.
+const JET_MAX_SECONDS := 600.0
+## A jet whose flight buff hasn't reached this client by then had none (refused, or over).
+const JET_WAIT_STEPS := 60
+
+
+## Jet Propulsion's flames: once the caster's flight is over (let go, out of mana), they
+## come down as at the end of the old 3 s flight.
+func _end_jet(e: FireEffect, a: Actor) -> void:
+	if float(e.p.jdur) < JET_MAX_SECONDS:
+		return # already ending
+	var up := a.buffs.ids().has(&"jet_propulsion")
+	if up:
+		e.set_meta("flew", true)
+	if up or (not e.has_meta("flew") and e.ct < JET_WAIT_STEPS):
+		return
+	e.p["jdur"] = e.ct / 60.0
+	e.done_after = FireKinds.length(e)
 
 
 static var _has_look := {}
@@ -445,6 +471,8 @@ func _follow(e: FireEffect, actors: Array) -> void:
 	for a in actors:
 		if a.id == e.caster_id and a.alive and e.follows:
 			e.follow = a.move.pos - e.cast_pos # the ring rides with its caster; its centre stays put in the window
+			if e.look.kind == "jet":
+				_end_jet(e, a)
 		elif a.id == e.caster_id and a.alive:
 			e.hero = e.to_local(a.move.pos)
 			if e.look.kind == "stream":

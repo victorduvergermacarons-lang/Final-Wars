@@ -18,6 +18,7 @@ var hud: Hud
 var slots: Array[SlotButton] = []
 ## The stance's ultimate, above the wheel (2026-11-29).
 var ultimate: UltimateSlot
+var passive_row: PassiveRow
 ## Room above the wheel for it (its square and its name).
 const ULT_ROW := 76.0
 var _note: Label
@@ -30,7 +31,7 @@ func _init(p_hud: Hud) -> void:
 	# Each square has its name under it (2026-11-29): rows are that much taller.
 	var step := SlotButton.SIZE + Vector2(GAP, GAP + SlotButton.NAME_HEIGHT)
 	custom_minimum_size = Vector2(SlotButton.SIZE.x * 3.0 + GAP * 2.0,
-			ULT_ROW + step.y * 3.0 - GAP + NOTE_HEIGHT)
+			ULT_ROW + step.y * 3.0 - GAP + NOTE_HEIGHT + PassiveRow.HEIGHT)
 	size = custom_minimum_size
 	for i in ActionBarModel.SLOT_COUNT:
 		var b := SlotButton.new(i, hud)
@@ -51,6 +52,11 @@ func _init(p_hud: Hud) -> void:
 	_note.add_theme_constant_override("outline_size", 3)
 	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_note)
+	# The element's passives under the note (2026-11-30), right-aligned with the wheel.
+	passive_row = PassiveRow.new(hud)
+	passive_row.size = Vector2(260, PassiveRow.HEIGHT)
+	passive_row.position = Vector2(custom_minimum_size.x - 260.0, ULT_ROW + step.y * 3.0 - GAP + NOTE_HEIGHT)
+	add_child(passive_row)
 
 
 func _process(_delta: float) -> void:
@@ -78,4 +84,8 @@ func note_text() -> String:
 	if held >= 0.0 and ult != null:
 		return "%s: %d%%" % [ult.display_name, int(held * 100.0)]
 	# The ultimate has its own slot above the wheel (2026-11-29): only the stance here.
-	return "%s stance  %s: switch" % [mode, key]
+	var text := "%s stance  %s: switch" % [mode, key]
+	# The element's flight, held (2026-11-30: Fire's Jet Propulsion on L3 / Shift).
+	if ElementKits.flight(hero) != null:
+		text += "  %s: fly" % InputActions.hint(&"flight")
+	return text
