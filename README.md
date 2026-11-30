@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-399 of 410 stills done. Newest first. These are drafts: copy the
+395 of 406 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -179,29 +179,29 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural rocky cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, rounded boulders and cracks on the face, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette. T</sub>
 
-### LT-01-1 · Lighting prototype: light sources and height pieces (wall torch, Sunstone lamp, stone archway, wooden wall block) (2026-11-30)
+### LT-01-1 ·  (2026-11-30)
 
 ![LT-01-1](art/LT-01/LT-01-1_2026-11-30.png)
 
-<sub>A single iron wall torch: a short iron bracket sticking out from a wall to the lower right, holding a wooden torch with a bright orange-yellow flame on top, the wall itself not drawn. Small: the whole torch is about 14 px tall. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds</sub>
+<sub></sub>
 
-### LT-01-2 · Lighting prototype: light sources and height pieces (wall torch, Sunstone lamp, stone archway, wooden wall block) (2026-11-30)
+### LT-01-2 ·  (2026-11-30)
 
 ![LT-01-2](art/LT-01/LT-01-2_2026-11-30.png)
 
-<sub>A Sunstone lamp: a slim dark iron post about 30 px tall standing on its own, with a small iron cage on top holding a glowing gold-yellow crystal that gives off a warm golden glow, a few faint light motes around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds, a height le</sub>
+<sub></sub>
 
-### LT-01-3 · Lighting prototype: light sources and height pieces (wall torch, Sunstone lamp, stone archway, wooden wall block) (2026-11-30)
+### LT-01-3 ·  (2026-11-30)
 
 ![LT-01-3](art/LT-01/LT-01-3_2026-11-30.png)
 
-<sub>A free-standing stone archway: two square grey stone pillars about 8 px wide and 40 px tall, joined at the top by a rounded stone arch of fitted blocks, the opening between them about 24 px wide and empty and fully transparent so you can see through it, wide and tall enough for a person to walk unde</sub>
+<sub></sub>
 
-### LT-01-4 · Lighting prototype: light sources and height pieces (wall torch, Sunstone lamp, stone archway, wooden wall block) (2026-11-30)
+### LT-01-4 ·  (2026-11-30)
 
 ![LT-01-4](art/LT-01/LT-01-4_2026-11-30_1.png) ![LT-01-4](art/LT-01/LT-01-4_2026-11-30_2.png)
 
-<sub>isometric block of a wooden house wall: dark weathered horizontal planks on the two side faces with a timber beam at the top and bottom, a plank-and-shingle top, warm brown wood, soft natural texture, no repeated centered motif</sub>
+<sub></sub>
 
 ### VA-02-1 · Vael tiles, round 2 (2026-11-29)
 
