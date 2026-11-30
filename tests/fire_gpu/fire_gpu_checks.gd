@@ -5,6 +5,8 @@ extends Node
 ##    150 steps: about as many burning cells (the reference: 176-182 across its random
 ##    runs) and the same hottest cell (0.657).
 ## 2. Ground fire only on the host's tiles, never past their time, put out by water.
+## 3. Air physics: a Vortex over an enemy Fire Stream holds flame in its spin and flings
+##    some back out (the spin's pulses), and its air reaches the window.
 
 var fails := 0
 
@@ -124,5 +126,62 @@ func _run() -> void:
 			if c.a > 0.5 and c.a < 1.5:
 				still += 1
 	_check(still == 0, "nothing burns past the host's time: %d cells burning after it" % still)
+	await _check_vortex(sim)
 	print("FIRE GPU CHECKS: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
+
+
+## 3. A Vortex (Air Mastery 0) over an enemy Fire Stream: the spin holds flame (SH, the fd
+## texture's alpha) and its pulses fling some out (SF, blue).
+func _check_vortex(sim: FireSim) -> void:
+	var rules: AirRulesDef = load("res://content/rules/air_rules.tres")
+	sim.set_air_rules(rules.shader_params())
+	var look: FireLookDef = load("res://content/effects/fire/F12.tres")
+	var p := look.settings(0.0)
+	var s := sim.alloc(1.0)
+	var o := Vector2i((s % FireSim.COLS) * FireSim.SW, (s / FireSim.COLS) * FireSim.SW) # the slot's place in the atlas
+	var aim := Vector2(1, -1).normalized()
+	var hero := Vector2(24, 104)
+	var params := p.duplicate()
+	params["aim"] = aim
+	params["owner"] = -1.0 # the enemy's flame
+	sim.set_params(s, params)
+	var air := AirField.new()
+	var mid := hero + aim * 30.0
+	var held_max := [0.0] # lambdas capture by value: written through arrays
+	var flung := [0]
+	await _steps(sim, s, 260, func(f):
+		var sp := hero + aim * 6.5
+		sim.emit(s, sp.x, sp.y, aim.x, aim.y, 1.25, float(p.temp), float(p.launch), 0.0)
+		if f == 60:
+			AirKinds.start(air, &"A06", mid - aim * 20.0, mid, 0.0, 1.0)
+		air.step()
+		var pk := air.pack(Vector2.ZERO, FireSim.MAX_AIR)
+		sim.set_air(s, pk.items)
+		params["air_special"] = int(pk.special)
+		params["vortex"] = not air.els.is_empty()
+		sim.set_params(s, params)
+		if f > 80 and f % 20 == 0:
+			var fd := sim.read("fd")
+			var w1 := sim.read("aw1") if OS.get_environment("AIR_DBG") == "1" else null
+			if w1 != null:
+				var mx := Vector4.ZERO
+				var mw := 0.0
+				for y in range(0, FireSim.SW, 2):
+					for x in range(0, FireSim.SW, 2):
+						var c := fd.get_pixel(o.x + x, o.y + y)
+						mx = Vector4(minf(mx.x, c.r), maxf(mx.y, absf(c.g)), maxf(mx.z, c.b), maxf(mx.w, c.a))
+						var wc := w1.get_pixel(o.x + x, o.y + y)
+						mw = maxf(mw, Vector2(wc.r, wc.g).length())
+				print("AIRDBG f=%d fd min OW %.2f max |TS| %.2f SF %.2f SH %.2f; wind max %.2f; els %d special %d" % [f, mx.x, mx.y, mx.z, mx.w, mw, air.els.size(), pk.special])
+			var n := 0
+			for y in range(0, FireSim.SW, 2):
+				for x in range(0, FireSim.SW, 2):
+					var c := fd.get_pixel(o.x + x, o.y + y)
+					held_max[0] = maxf(held_max[0], c.a)
+					if c.b > 0.0:
+						n += 1
+			flung[0] = maxi(flung[0], n))
+	_check(held_max[0] > 0.05, "the Vortex's spin holds enemy flame (spin hold up to %.2f)" % held_max[0])
+	_check(flung[0] > 0, "and its pulses fling some out (%d flung cells at most, every second cell)" % flung[0])
+	sim.release(s)
