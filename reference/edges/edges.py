@@ -27,7 +27,7 @@ def smooth(t):
 
 class Strip:
     def __init__(self, key, facing, bounds, kind, seed):
-        assert len(bounds) == 5 and all(abs(a - b) <= 1 for a, b in zip(bounds, bounds[1:]))
+        assert len(bounds) == 5 and all(abs(a - b) <= 1 for a, b in zip(bounds, bounds[1:]))  # road ends may reach 0
         self.key, self.facing, self.bounds, self.kind = key, facing, bounds, kind
         self.rnd = random.Random(seed)
         r = self.rnd
@@ -45,10 +45,16 @@ class Strip:
         t = smooth(U - i)
         return self.bounds[i] * (1 - t) + self.bounds[i + 1] * t
 
+    def plant_part(self, U):
+        """For mixed strips: True where the strip has turned into plants."""
+        return self.kind.startswith("mix_") and U > 2.0 + 0.25 * math.sin(U * 3.0)
+
     def height(self, U, V):
         """Height in levels at strip coordinate U (0..4 along the edge) and V (0 back .. 1 front)."""
         H = self.top(U)
         k = self.kind
+        if k.startswith("mix_"):
+            k = ("bush" if k == "mix_bush" else "canopy") if self.plant_part(U) else "rock"
         if k in ("bush", "canopy"):
             h = 0.0
             for cu, cv, r in self.crowns:
@@ -75,6 +81,8 @@ class Strip:
 
     def material(self, U, V, h, nz, y_from_ground):
         k = self.kind
+        if k.startswith("mix_"):
+            k = ("bush" if k == "mix_bush" else "canopy") if self.plant_part(U) else "rock"
         if k == "bush":
             return "leaf"
         if k == "canopy":
@@ -140,17 +148,15 @@ class Strip:
 
 STRIPS = [
     # key, facing, boundary heights, kind
-    ("low_L",    "L", [2, 3, 3, 2, 2], "rock"),
-    ("mid_L",    "L", [3, 4, 5, 4, 4], "rock"),
-    ("high_L",   "L", [5, 6, 6, 5, 4], "rock"),
-    ("carved_L", "L", [3, 4, 4, 4, 3], "carved"),
-    ("bush_L",   "L", [2, 2, 3, 3, 2], "bush"),
-    ("canopy_L", "L", [4, 5, 6, 5, 5], "canopy"),
-    ("ivy_L",    "L", [4, 5, 5, 4, 4], "ivy"),
-    ("fall_L",   "L", [4, 5, 5, 5, 4], "waterfall"),
-    ("low_R",    "R", [2, 2, 3, 3, 2], "rock"),
-    ("mid_R",    "R", [4, 4, 5, 4, 3], "rock"),
-    ("high_R",   "R", [5, 6, 6, 6, 5], "rock"),
+    ("carved_R",    "R", [3, 4, 4, 4, 3], "carved"),
+    ("bush_R",      "R", [2, 3, 3, 2, 2], "bush"),
+    ("canopy_R",    "R", [5, 5, 6, 5, 4], "canopy"),
+    ("ivy_R",       "R", [4, 4, 5, 5, 4], "ivy"),
+    ("fall_R",      "R", [4, 5, 5, 5, 4], "waterfall"),
+    ("mixbush_L",   "L", [3, 4, 3, 3, 2], "mix_bush"),
+    ("mixcanopy_R", "R", [4, 5, 5, 5, 5], "mix_canopy"),
+    ("roadend_L",   "L", [4, 3, 2, 1, 0], "rock"),
+    ("roadend_R",   "R", [0, 1, 2, 3, 4], "rock"),
 ]
 
 if __name__ == "__main__":

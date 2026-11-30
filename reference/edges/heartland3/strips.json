@@ -1,0 +1,101 @@
+{
+ "carved_R": {
+  "facing": "R",
+  "bounds": [
+   3,
+   4,
+   4,
+   4,
+   3
+  ],
+  "kind": "carved"
+ },
+ "bush_R": {
+  "facing": "R",
+  "bounds": [
+   2,
+   3,
+   3,
+   2,
+   2
+  ],
+  "kind": "bush"
+ },
+ "canopy_R": {
+  "facing": "R",
+  "bounds": [
+   5,
+   5,
+   6,
+   5,
+   4
+  ],
+  "kind": "canopy"
+ },
+ "ivy_R": {
+  "facing": "R",
+  "bounds": [
+   4,
+   4,
+   5,
+   5,
+   4
+  ],
+  "kind": "ivy"
+ },
+ "fall_R": {
+  "facing": "R",
+  "bounds": [
+   4,
+   5,
+   5,
+   5,
+   4
+  ],
+  "kind": "waterfall"
+ },
+ "mixbush_L": {
+  "facing": "L",
+  "bounds": [
+   3,
+   4,
+   3,
+   3,
+   2
+  ],
+  "kind": "mix_bush"
+ },
+ "mixcanopy_R": {
+  "facing": "R",
+  "bounds": [
+   4,
+   5,
+   5,
+   5,
+   5
+  ],
+  "kind": "mix_canopy"
+ },
+ "roadend_L": {
+  "facing": "L",
+  "bounds": [
+   4,
+   3,
+   2,
+   1,
+   0
+  ],
+  "kind": "rock"
+ },
+ "roadend_R": {
+  "facing": "R",
+  "bounds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "kind": "rock"
+ }
+}
