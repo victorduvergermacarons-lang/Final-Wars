@@ -186,6 +186,10 @@ func _physics_process(_delta: float) -> void:
 	var heroes: Array = session.actors().filter(func(a): return a is Hero)
 	var seen := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
 	seen = seen.grow(320.0)
+	ropes.air = fire.air
+	ropes.air_parts = fire.air_parts
+	ropes.air_rules = fire.air_rules
+	ropes.viewer_id = session.local_hero_id
 	ropes.advance(dt, t, heroes, session.grid(), session.zone(), func(h): return seen.has_point(actor_screen_pos(h)),
 			session.rules().water_near_tiles)
 
@@ -542,6 +546,13 @@ func _draw() -> void:
 		if not fx_by_tile.has(ft):
 			fx_by_tile[ft] = []
 		fx_by_tile[ft].append(item)
+	for item in fire.air_parts.items():
+		var ft := Vector2i(item.pos)
+		if not grid.in_bounds(ft):
+			continue
+		if not fx_by_tile.has(ft):
+			fx_by_tile[ft] = []
+		fx_by_tile[ft].append(item)
 	for item in ropes.items(func(h): return actor_screen_pos(h)):
 		var ft := MoveState.tile_of(item.pos)
 		if not grid.in_bounds(ft):
@@ -827,6 +838,9 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		return
 	if item.has("rope"):
 		ropes.draw(self, item)
+		return
+	if item.has("airparts"):
+		fire.air_parts.draw(self, item, float(grid.height_at(Vector2i(item.pos))))
 		return
 	if item.has("fireband") or item.has("fireparts") or item.has("firefloor"):
 		fire.draw(self, item)

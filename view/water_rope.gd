@@ -122,6 +122,14 @@ var wrap_str := 0.0
 var source := Vector3.ZERO
 ## Still forming the orbit after entering the stance (points come FORM_EVERY frames apart).
 var forming := true
+## The air on the rope (air physics): `air.call(point)` -> {} or {"w": wind (rope px a frame),
+## "lift", "spin", "oxy", "side"} at a rope point; `ally_side` is the water's side as the
+## viewer sees it (+1 theirs, -1 hostile). Each step leaves the mist and spray it made in
+## `air_out`: [kind ("mist" / "spray"), rope point, rope velocity].
+var air := Callable()
+var air_rules: AirRulesDef
+var ally_side := 1.0
+var air_out: Array = []
 var rng := RandomNumberGenerator.new()
 ## Readouts (the reference's message line).
 var readout := {}
@@ -1289,6 +1297,7 @@ func step() -> void:
 		var gz := s.GRAV if st == "fall" or st == "shield_fall" or (st == "pour" and i < poured.size() and poured[i]) else 0.0
 		p.q = p.p
 		p.p += v - Vector3(0, 0, gz)
+	_step_air()
 	for i in M() - 1:
 		strength[i] = minf(1.0, strength[i] + 1.0 / s.LINK_FADE) if conn[i] else 0.0
 	if has_base and (st == "rise" or st == "return"):
@@ -1459,6 +1468,40 @@ func step() -> void:
 	if (st == "idle" or st == "return") and fr % s.DRIP_EVERY == 0 and M() > 0:
 		var p := R[rng.randi() % M()]
 		drops.append({"p": p.p, "v": Vector3(0, 0, 0.3), "l": 14.0})
+
+
+## The air on each point (the bench's waterStep): dragged toward the wind (a little for the
+## air caster's side, hard for the other), lifted by lift and spin; air touching the
+## water turns some of it to mist (the caster's side) or tears spray off it (the other).
+func _step_air() -> void:
+	air_out.clear()
+	if not air.is_valid():
+		return
+	var r := air_rules if air_rules != null else AirRulesDef.new()
+	for i in M():
+		var p := R[i]
+		var a: Dictionary = air.call(p.p)
+		if a.is_empty():
+			continue
+		var w: Vector2 = a.w
+		var al := ally_side * float(a.side) > 0.0
+		var v := p.p - p.q
+		var dg := r.wdrag * (r.ally_push if al else r.enemy_mul * 0.6)
+		p.p.x += dg * (w.x - v.x)
+		p.p.y += dg * (w.y - v.y)
+		p.p.z += (float(a.lift) + float(a.spin) * r.spin_lift) * r.wlift * (0.15 if al else 0.35) * 1.55
+		# the rope's px are the cells turned 45 degrees and stretched by sqrt(2): magnitudes back in cells
+		var wm := w.length() / sqrt(2.0)
+		var sp: float = a.spin
+		var wl: float = a.lift
+		var touch := wm > r.mist_wind or sp > 0.4 or wl > 0.3
+		if al:
+			if touch and rng.randf() < r.mist_rate * minf(2.0, wm + sp * 0.5 + maxf(0.0, wl)):
+				air_out.append(["mist", p.p, v + Vector3(w.x, w.y, 0.0) * 0.4])
+		else:
+			var rs := Vector2(w.x - v.x, w.y - v.y).length() / sqrt(2.0)
+			if wm > r.mist_wind and rs > r.spray and rng.randf() < 0.25 * (rs - r.spray):
+				air_out.append(["spray", p.p, v + Vector3(w.x, w.y, 0.0) * 0.7])
 
 
 func _break_all() -> void:

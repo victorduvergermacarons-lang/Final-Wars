@@ -48,6 +48,12 @@ var _acc := 0.0
 ## ropes, a rope over its own drops) darken a pixel only once.
 var _shadow_seen := {}
 var _seed := 1
+## The air (air physics): the ropes are pushed, lifted and sprayed by it, and their mist and
+## spray become its particles. Set by WorldView (FireEffects' air and particles).
+var air: AirField
+var air_parts: AirParticles
+var air_rules: AirRulesDef
+var viewer_id := -1
 
 
 func _init(s: WaterRopeSettings = null) -> void:
@@ -161,6 +167,7 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 		e.rope.move_hero(g - e.ground)
 		e.ground = g
 		e.hero = h
+		_hook_air(e, h, by_id)
 		# Where new water comes from: a water tile near, else the hips (the pouch).
 		var w = WaterTiles.nearest(water, h.move.pos, water_near)
 		e.rope.source = Vector3(0, 0, settings.HIP_Z) if w == null \
@@ -259,6 +266,7 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 			var e: Dictionary = ropes[id]
 			if not e.off:
 				e.rope.step()
+				_air_out(e)
 			if e.rope.done():
 				ropes.erase(id)
 		for id in shields.keys():
@@ -271,6 +279,43 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 
 ## Water Shield cast: the caster's rope leaves for the bubble round `target`; the
 ## caster's rope then grows back from the source (the host refills it).
+## The rope reads the air at its points (world cells), its wind turned into the rope's px.
+func _hook_air(e: Dictionary, h: Hero, by_id: Dictionary) -> void:
+	if air == null or air.is_empty():
+		e.rope.air = Callable()
+		return
+	var viewer: Actor = by_id.get(viewer_id)
+	e.rope.ally_side = -1.0 if viewer != null and viewer != h and h.is_hostile_to(viewer) else 1.0
+	e.rope.air_rules = air_rules
+	var pos: Vector2 = h.move.pos
+	e.rope.air = func(pt: Vector3) -> Dictionary:
+		var c := AirField.cell_of(pos + tiles_of(Vector2(pt.x, pt.y)))
+		var a := air.sample(c)
+		var w: Vector2 = a.w
+		if w == Vector2.ZERO and float(a.lift) == 0.0 and float(a.spin) == 0.0:
+			return {}
+		a.w = Vector2(w.x - w.y, w.x + w.y) / settings.WATER_SCALE
+		return a
+
+
+## The mist and spray a rope made this step, as the air's particles (world cells; heights
+## from the rope's art px to the bench's px).
+func _air_out(e: Dictionary) -> void:
+	if air_parts == null or e.rope.air_out.is_empty():
+		return
+	var h: Hero = e.hero
+	for o in e.rope.air_out:
+		var pt: Vector3 = o[1]
+		var v: Vector3 = o[2]
+		var c := AirField.cell_of(h.move.pos + tiles_of(Vector2(pt.x, pt.y)))
+		var vc := Vector2(v.x + v.y, v.y - v.x) * 0.5 * settings.WATER_SCALE
+		var z := pt.z / 1.55
+		if str(o[0]) == "mist":
+			air_parts.add_part("mist", c.x, c.y, z, vc.x, vc.y, 0.05, 150.0 + air_parts.rnd() * 60.0, 1.0)
+		else:
+			air_parts.add_drop(c.x, c.y, z, vc.x, vc.y, 0.3 + air_parts.rnd() * 0.6, 0, e.rope.ally_side)
+
+
 func _send_shield(h: Hero, e: Dictionary, aim: Vector2, self_cast: bool, target_id: int) -> void:
 	var r: WaterRope = e.rope
 	r.leave_hoop_now()

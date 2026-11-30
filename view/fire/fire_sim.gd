@@ -772,6 +772,14 @@ func measured_passes() -> Array:
 	return out
 
 
+## The air's rules (AirRulesDef.shader_params) on every pass that reads them.
+func set_air_rules(params: Dictionary) -> void:
+	for n in _order:
+		var m: ShaderMaterial = _passes[n].get_child(0).material
+		for k in params:
+			m.set_shader_parameter(k, params[k])
+
+
 func set_blue(on: bool) -> void:
 	blue_ramp = on
 	(_passes.band.get_child(0).material as ShaderMaterial).set_shader_parameter("blue_ramp", 1 if on else 0)

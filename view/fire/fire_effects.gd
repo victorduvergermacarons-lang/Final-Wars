@@ -11,6 +11,9 @@ var effects: Array[FireEffect] = []
 ## The air (air physics): stepped here at 60 per second of game time; each stepping window
 ## gets the fronts and elements that reach it.
 var air := AirField.new()
+var air_rules: AirRulesDef = load("res://content/rules/air_rules.tres")
+## The air's droplets, mist, steam, dust, feathers, wisps and wind streaks.
+var air_parts := AirParticles.new(air_rules)
 ## The player looking (their hero's actor id): flames are their side's or hostile to them.
 var viewer_id := -1
 
@@ -62,6 +65,8 @@ var _gusts: Array = []
 var water: Array = []
 ## Extra water for benches and tests (kept; added to `water`).
 var extra_water: Array = []
+## Rain and spray from the air that reached flame this frame (air physics).
+var _air_water: Array = []
 
 
 ## `parent` hosts the GPU passes (WorldView).
@@ -69,6 +74,7 @@ func attach(parent: Node) -> void:
 	sim = FireSim.new()
 	sim.name = "FireSim"
 	parent.add_child(sim)
+	sim.set_air_rules(air_rules.shader_params())
 
 
 ## Starts `look` for a caster at world point `pos` (ground height `h`) aiming at
@@ -313,7 +319,7 @@ func _hooks(e: FireEffect) -> void:
 				continue
 			sim.air(e.slot, c.x, c.y, 10.0, 2, 0.06, dir.x, dir.y)
 	var k := 0
-	for w in water + extra_water:
+	for w in water + extra_water + _air_water:
 		var lp := e.to_local(w.pos)
 		if lp.x < 0 or lp.y < 0 or lp.x >= FireSim.SW or lp.y >= FireSim.SW:
 			continue
@@ -360,7 +366,12 @@ func advance(dt: float, actors: Array) -> void:
 	if sim == null:
 		return
 	var t0 := Time.get_ticks_usec()
-	air.advance(dt)
+	var air_steps := air.advance(dt)
+	for i in air_steps:
+		air_parts.step(air, _burning)
+	_air_water.clear()
+	for c in air_parts.on_fire:
+		_air_water.append({"pos": AirField.world_of(c), "ground": false})
 	var viewer: Actor = null
 	for a in actors:
 		if a.id == viewer_id:
@@ -384,6 +395,15 @@ func advance(dt: float, actors: Array) -> void:
 	sim.run()
 	cpu_us = Time.get_ticks_usec() - t0
 	windows_peak = maxi(windows_peak, effects.size())
+
+
+## Whether a world-cell point is in a window holding flames (rain and spray steam there).
+func _burning(x: float, y: float) -> bool:
+	for e in effects:
+		var l := e.to_local(AirField.world_of(Vector2(x, y)) - e.follow)
+		if l.x >= 0.0 and l.y >= 0.0 and l.x < FireSim.SW and l.y < FireSim.SW and not e.ground:
+			return true
+	return false
 
 
 ## +1 if the caster is on the viewer's side (or unknown), -1 if hostile to the viewer.
