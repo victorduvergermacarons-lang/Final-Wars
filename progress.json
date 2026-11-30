@@ -12384,6 +12384,56 @@
       "usage": {
         "seconds": 15.697571992874146
       }
+    },
+    "CL-03-1": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-03/CL-03-1_2026-11-30_1.png",
+        "art/CL-03/CL-03-1_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 29.328418970108032
+      }
+    },
+    "CL-03-2": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-03/CL-03-2_2026-11-30_1.png",
+        "art/CL-03/CL-03-2_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 21.609985828399658
+      }
+    },
+    "CL-03-3": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-03/CL-03-3_2026-11-30_1.png",
+        "art/CL-03/CL-03-3_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 15.457113027572632
+      }
+    },
+    "CL-03-4": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-03/CL-03-4_2026-11-30_1.png",
+        "art/CL-03/CL-03-4_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 25.925410747528076
+      }
+    },
+    "CL-03-5": {
+      "date": "2026-11-30",
+      "files": [
+        "art/CL-03/CL-03-5_2026-11-30_1.png",
+        "art/CL-03/CL-03-5_2026-11-30_2.png"
+      ],
+      "usage": {
+        "seconds": 29.156463146209717
+      }
     }
   },
   "failures": {
@@ -12433,21 +12483,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-16",
-      "made": [
-        "north-west/idle",
-        "north-west/walk",
-        "north-west/cast",
-        "north-west/getting-hit",
-        "north-west/death",
-        "north-west/downed",
-        "north-west/revived"
-      ],
-      "failed": [],
-      "stopped": "",
-      "source": "pixellab.ai web app, Animate with text V3 (by Claude)"
-    },
     {
       "date": "2026-11-16",
       "made": [
@@ -13658,6 +13693,18 @@
         "CL-02-2",
         "CL-02-3",
         "CL-02-4"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-11-30",
+      "made": [
+        "CL-03-1",
+        "CL-03-2",
+        "CL-03-3",
+        "CL-03-4",
+        "CL-03-5"
       ],
       "failed": [],
       "stopped": ""

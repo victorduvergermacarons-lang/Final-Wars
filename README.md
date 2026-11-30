@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-390 of 401 stills done. Newest first. These are drafts: copy the
+395 of 406 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -148,6 +148,36 @@ keepers into the game's `assets/` folder by hand.
 ![CL-02-4](art/CL-02/CL-02-4_2026-11-30_1.png) ![CL-02-4](art/CL-02/CL-02-4_2026-11-30_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, a wide heavy base of fallen boulders and scree, steeper near the top. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, on</sub>
+
+### CL-03-1 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
+
+![CL-03-1](art/CL-03/CL-03-1_2026-11-30_1.png) ![CL-03-1](art/CL-03/CL-03-1_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, small moss patches. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foot fades i</sub>
+
+### CL-03-2 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
+
+![CL-03-2](art/CL-03/CL-03-2_2026-11-30_1.png) ![CL-03-2](art/CL-03/CL-03-2_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, grass and thin roots hanging over the top edge. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into</sub>
+
+### CL-03-3 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
+
+![CL-03-3](art/CL-03/CL-03-3_2026-11-30_1.png) ![CL-03-3](art/CL-03/CL-03-3_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, a narrow ledge partway down. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foo</sub>
+
+### CL-03-4 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
+
+![CL-03-4](art/CL-03/CL-03-4_2026-11-30_1.png) ![CL-03-4](art/CL-03/CL-03-4_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, big rounded boulders bulging from the face. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one</sub>
+
+### CL-03-5 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
+
+![CL-03-5](art/CL-03/CL-03-5_2026-11-30_1.png) ![CL-03-5](art/CL-03/CL-03-5_2026-11-30_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural rocky cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, rounded boulders and cracks on the face, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette. T</sub>
 
 ### VA-02-1 · Vael tiles, round 2 (2026-11-29)
 
