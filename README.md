@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-434 of 445 stills done. Newest first. These are drafts: copy the
+435 of 446 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -425,17 +425,23 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Paint these as four overlay pieces of glowing teal cave crystals growing from the floor: clusters of sharp faceted crystal prisms of different heights, a few small shards around their base. Keep four separate pieces, one per quarter, same size and place. They lie flat on the ground in the game's iso</sub>
 
-### AN-05-1 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base (2026-11-30)
+### AN-05-1 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base, ark turtle north-east walk (2026-11-30)
 
 ![AN-05-1](art/AN-05/AN-05-1_2026-11-30_preview.gif)
 
 <sub>Made from approved/ZONE-REF.png: The red salamander hound dies: its legs buckle and it slumps down onto its belly, then rolls onto its side, head dropping to the ground and tail going limp, its glowing orange spots fading to dull dark red. It ends lying still.</sub>
 
-### AN-05-2 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base (2026-11-30)
+### AN-05-2 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base, ark turtle north-east walk (2026-11-30)
 
 ![AN-05-2](art/AN-05/AN-05-2_2026-11-30.png)
 
 <sub>Made from approved/ZONE-REF.png: Ark turtle turned to face north-east</sub>
+
+### AN-05-3 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base, ark turtle north-east walk (2026-11-30)
+
+![AN-05-3](art/AN-05/AN-05-3_2026-11-30_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant mossy turtle walks slowly forward, away from the camera toward the top-right, heavy legs stepping one at a time in a steady crawl, shell rocking gently.</sub>
 
 ### VA-02-1 · Vael tiles, round 2 (2026-11-29)
 
