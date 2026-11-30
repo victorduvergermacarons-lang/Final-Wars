@@ -491,7 +491,12 @@ func _draw() -> void:
 	# (with their actors) before it.
 	var after := {}
 	var t_now: float = session.render_time()
+	# Only the actors on screen (and a margin) are drawn: an actor off screen cost a
+	# cover search and tile redraws every frame all the same (2026-11-30).
+	var seen := (get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()).grow(96.0)
 	for a in session.actors():
+		if not seen.intersects(_actor_rect(a)):
+			continue
 		var t := _draw_anchor(a)
 		if not actors_by_tile.has(t):
 			actors_by_tile[t] = []

@@ -384,6 +384,44 @@ func submit(hero_id: int, intent: Dictionary) -> void:
 	_intents.append([hero_id, intent])
 
 
+## Enemies far from every hero rest (2026-11-30, user approval): an idle enemy with
+## nobody on its threat table, not casting, alive, and more than DORMANT_TILES from every
+## living hero in its zone skips its brain and movement this tick (it stays where it is
+## and goes on as before when someone comes near). Dead ones still count down to their
+## respawn; fighting, leashing or casting ones always run. Off: `dormant_enemies`.
+const DORMANT_TILES := 30.0
+var dormant_enemies := true
+var _dormant := {} # enemy id -> true, this tick
+
+
+func _dormant_now() -> void:
+	_dormant.clear()
+	if not dormant_enemies:
+		return
+	var spots: Array[Vector2] = []
+	for h in _heroes.values():
+		if h.alive:
+			spots.append(h.move.pos)
+	var far2 := DORMANT_TILES * DORMANT_TILES
+	for enemy in _enemies.values():
+		if not enemy.alive or enemy.state != Enemy.State.IDLE or not enemy.threat.is_empty() \
+				or not enemy.casting.is_empty():
+			continue
+		var near := false
+		for p in spots:
+			if p.distance_squared_to(enemy.move.pos) <= far2:
+				near = true
+				break
+		if not near:
+			_dormant[enemy.id] = true
+			enemy.move.vel = Vector2.ZERO
+
+
+## Whether an enemy is resting this tick (far from every hero).
+func is_dormant(enemy_id: int) -> bool:
+	return _dormant.has(enemy_id)
+
+
 ## Advances one fixed tick and returns the events it produced.
 func step() -> Array[Dictionary]:
 	tick_count += 1
@@ -399,8 +437,10 @@ func step() -> Array[Dictionary]:
 		_handle_intent(entry[0], entry[1])
 	_move_heroes()
 	_update_party_scale()
+	_dormant_now()
 	for enemy in enemies():
-		EnemyBrain.update(self, enemy)
+		if not _dormant.has(enemy.id):
+			EnemyBrain.update(self, enemy)
 	_move_enemies()
 	_move_walking_npcs()
 	for id in _sorted(ctx.actors):
@@ -516,7 +556,7 @@ func _move_enemies() -> void:
 	var dt := rules.tick_seconds
 	for enemy in enemies():
 		var m := enemy.move
-		if not m.free:
+		if not m.free or _dormant.has(enemy.id):
 			continue
 		if not enemy.alive:
 			m.vel = Vector2.ZERO

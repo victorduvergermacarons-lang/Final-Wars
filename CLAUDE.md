@@ -2598,6 +2598,15 @@ Measure with `tools/perf/` (headless, no window; a headless frame costs at least
   - The 30 s wait lets a fight that was just left settle (enemies evade, heal and
 	walk home) before the zone sleeps.
   - Sim cost with one hero in town: 1.30 → 0.22 ms per tick.
+- **Far enemies rest** (branch `fire-optimization`, 2026-11-30): in a zone with heroes, an
+  idle enemy (no threat, not casting, alive) more than 30 tiles (`WorldSim.DORMANT_TILES`)
+  from every living hero skips its brain and movement that tick and stays where it is;
+  dead ones still count down to respawn. Switch: `WorldSim.dormant_enemies`. Test:
+  `tests/unit/test_dormant_enemies.gd`.
+- **Off-screen actors aren't drawn:** `WorldView` draws only units within the camera's view
+  (grown 96 px so bodies and labels at the edge still show); footsteps play only within
+  hearing (`SoundDirector`). Measure with `tools/perf/map_size_profile.tscn` (`NO_WOLVES=1`
+  for tiles alone): tiles cost little as maps grow; many awake enemies cost much more.
 
 ## Gameplay as built (end of Milestone 1, after playtest)
 
@@ -3432,6 +3441,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 | Date | Decision | Notes |
 |------|----------|-------|
 | 2026-11-30 | Merged `design/air-rework` into `feature/air-physics` (from `feature/stances-ultimates`): Wind Snare (and its Targeting Details), Storm Front, Sky Dancer, Weightless and Hurricane get the rework's wording in `design/Ability_Tree.xlsx`; `ability_tree.json` re-imported | The sheet conflicted (binary): the stances branch's sheet was kept and the rework's text written into it. Gust and Air Step keep the stances branch's kit wording (a 5-tile gust that interrupts; a 1.7-tile dash with 3 charges), since the kits rewrote them after the rework; which design wins is an open question for the air physics plan. |
+| 2026-11-30 | Enemies over 30 tiles from every hero rest; the view skips off-screen actors; footsteps only within hearing | User approval ("go ahead with both enemy optimizations"), after the map-size profile showed enemies, not tiles, cost the frame time. My choices: 30 tiles; resting only for idle enemies (fighting, leashing and casting ones always run); resting enemies keep their place (a patrol pauses); a 96 px margin round the screen. See **Performance**. |
 | 2026-11-29 | Water Whip picks the nearest enemy; mana x1/4; names under the wheel; Combustion Blast as a big Flame Wheel; Air Step 1/3; water costs and a shrinking rope; L1 fills the pouch; the title menu with a controller; the art bot's hero moves wired | User requests and choices (mana and dash read as x1/4 and x1/3; Flame Wheel's look, bigger). Mine: water costs per move, shedding every 2 frames, fill reach 3 tiles, which animation goes with which move, south-east-only drafts filled from that facing (mirrored on the left), a pose intent for the stance button, buff loops for the flight and the scooter. See **Kit fixes, the art bot's hero moves**. |
 | 2026-11-29 | Frost Shard is thrown from the hoop (Ice mode); Water Shield, Leeching Tide and Soothing Mist left off the kits for now | User choices. To remind the user of those three when the Water / Ice kits are next changed. |
 | 2026-11-29 | Fire and water physics merged into the stances branch (a full merge of `fire-optimization`, kits on top) | User choices: full merge; water rules and looks; their Jet Propulsion; Fire Stream 4 s with Mastery reach; Combustion Blast undecided (mine kept for now). Mine: only Water keeps host stances (Water = rope, Ice = hoop), Fire / Earth / Air stanceless; Water Whip and Leeching Tide targeted again; my new abilities renumbered where their ids clash, a "Kit" key for moves outside their grid; their sheet as the base with my edits replayed by script; their bar UI and stance badges dropped; per-character layouts kept. See **Merge with the fire and water physics**. |
