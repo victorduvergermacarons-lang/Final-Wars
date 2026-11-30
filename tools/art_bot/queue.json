@@ -6463,6 +6463,49 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "TX-02",
+   "asset": "Ground method B test: overlay pieces (roots, sulfur crust, crystals)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Paint these as four flat overlay pieces of thick rainforest tree roots lying across wet mud: twisted brown roots with bark texture, a little green moss, small side roots, partly sunk into the ground at the ends. Keep four separate pieces, one per quarter, same size and place. They lie flat on the ground in the game's isometric view. Top-left light, soft shading, few colours. No dark outline, no ground tile under them, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/ground/methodB/tidereach_roots_base.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Paint these as four flat overlay pieces of sulfur crust on volcanic ash: cracked pale yellow sulfur plates, small crystals at the edges, and a little bubbling yellow-green sulfur pool in some. Keep four separate pieces, one per quarter, same size and place. They lie flat on the ground in the game's isometric view. Top-left light, soft shading, few colours. No dark outline, no ground tile under them, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/ground/methodB/ashkara_sulfur_base.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Paint these as four overlay pieces of glowing teal cave crystals growing from the floor: clusters of sharp faceted crystal prisms of different heights, a few small shards around their base. Keep four separate pieces, one per quarter, same size and place. They lie flat on the ground in the game's isometric view. Top-left light, soft shading, few colours. No dark outline, no ground tile under them, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/ground/methodB/underground_crystals_base.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
