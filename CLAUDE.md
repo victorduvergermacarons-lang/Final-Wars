@@ -2678,6 +2678,25 @@ parts of round 3's table:
 - Sheet: `tools/once/fire_kit_round4_sheet.ps1`. Tests: new cases in `test_element_kits.gd`
   and `test_fire_abilities.gd`.
 
+## Fire kit round 5 (branch `feature/stances-ultimates`, 2026-11-30)
+
+User requests after playing round 4.
+- **Fire Whip's look trailed its hit by 1-3 s:** the fire runs at most one step a rendered
+  frame (`FireSim.due`), so the look's ×4 playback speed played at ×1 (about 1 s at 60 fps,
+  2 s or more at 30). Its own timings are now 4× shorter at ×1 (`wout` 0.0625, `wext` 0.125,
+  `wret` 0.1 s): it cracks 11 steps (0.183 s) after the release, when the hit lands (`release_delay_fixed` 11/60 s) (at 60 fps; slower
+  frames stretch it a little).
+- **Jet Propulsion ends quietly when cancelled:** pressed again, or when any other ability is
+  pressed while flying (`WorldSim._land_flight`), the hero lands with no burst. Only running
+  out of mana still bursts.
+- **Flame Wheel's ring is drawn the size of its damage area:** its ring radius (`wrad`) is set
+  from the sized hitbox radius (16 fire cells a tile) minus its flame reach (`frad`).
+- **Flame Wheel and Inferno grow twice as fast:** full after 2.5 s held (5 s before).
+- **Dashes go through units** (Flame Dash, Air Step, Ice Slide): walls and ledges still stop
+  them and they end clear of everyone (`Hitbox.slide` `through_units`); a dash that strikes
+  where it ends (Lunge, `hit_range`) still stops beside the first unit.
+- Tests in `test_element_kits.gd`, `test_stance_ultimates.gd`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3546,6 +3565,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | Fire round 5: Fire Whip's look as fast as its hit; Jet Propulsion cancelled (pressed again or by another ability) lands with no burst; Flame Wheel's ring the size of its damage; Flame Wheel and Inferno full after 2.5 s; dashes pass through units | User requests. Mine: the whip's look timings ÷4 at ×1 (the fire can't step faster than the frame rate); out of mana Jet still bursts; Lunge keeps stopping at its target; a dash ends at the last spot clear of units. See **Fire kit round 5**. |
 | 2026-11-30 | Jet Propulsion toggles on L3 / Shift (a press takes off, the next lands) instead of flying while held | User request and choice (L3 / Shift kept; R3 stays the passive switch). |
 | 2026-11-30 | Fire kit round 4: Breath of Fire a held channel up to 5 s aimed at the nearest enemy (else the way you walk), Fire Whip on Triangle's tap and twice as fast; Flame Wheel and Inferno (around you) grow over 5 s; Burning Ground 4 s cooldown in a plus at the nearest enemy; Phoenix Kick's look fixed | User requests and answers (plus of 5 tiles; 5 s for Inferno). Mine: breath 0.12 power a tick every 0.25 s, 12 mana a second, none up front; held past 0.2 s; auto-aim within reach + 2 tiles, steered every 0.1 s, the host keeps a steered aim 0.3 s; wheel from 30%; Inferno at least a 0.5-tile circle; Burning Ground with no enemy 3 tiles ahead. See **Fire kit round 4**. |
 | 2026-11-30 | Fire kit round 3: Square punches + hold Phoenix Kick (no weapon, Fire only); Fire Y hold Fireball, B Burning Ground / hold Inferno; Blaze Y Breath of Fire, A Sun Warrior's Breath / hold Solar Zenith, B Flame Wheel / hold Fire Whip; Jet Propulsion held on L3 / Shift; Scorch and Overheat as passives under the wheel; a generated controls sheet | User requests and answers (Fire only; flight a bit faster than walking with a little mana; passives chosen by hand; Fire Stream and Blazing Combo only in the Test grid). Mine: Circle's key Shift -> F; flight ×1.25 speed, −3% mana regen, 600 s cap, 2 s cooldown; out of mana it lands; R3 / G steps the passives; every hit of a Fire sheet ability applies the passive, Overheat only when not already burning; no passive at first; the sheet generated from the kit file. See **Fire kit round 3**. |

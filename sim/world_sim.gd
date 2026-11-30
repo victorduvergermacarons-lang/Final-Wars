@@ -2226,16 +2226,16 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 	var ability := hero.find_ability(ability_id)
 	if ability == null:
 		return "unknown_ability"
-	# A toggle (Jet Propulsion, Air Scooter) already on turns off, free.
+	# A toggle (Jet Propulsion, Air Scooter) already on turns off, free; by hand it ends
+	# quietly (2026-11-30, user: no landing burst when cancelled).
 	if ability.toggle:
 		var on := hero.buffs.toggled(ability, now)
 		if on != null:
 			hero.buffs.remove(on.id)
 			emit({"type": "buff_end", "target": hero.id, "buff": on.id})
-			if on.end_ability != null:
-				# Turned off by hand: its end comes now (Jet Propulsion lands, 2026-11-29).
-				_end_buff_ability(hero, {"ability": on.end_ability, "radius": on.end_radius, "source": hero.id})
 			return ""
+	# Any other ability pressed while flying lands the hero first, quietly (2026-11-30).
+	_land_flight(hero)
 	# A held ability let go before full size goes off at the size it had grown to.
 	if size < 1.0:
 		ability = ability.sized(size)
@@ -3632,8 +3632,18 @@ func _regen() -> void:
 			_end_draining_buffs(a)
 
 
-## Out of mana: buffs that draw it (Jet Propulsion, mana_regen_percent < 0) end, as if
-## turned off by hand (its landing burst included).
+## Ends a hero's flight (Jet Propulsion: a buff that flies), with no landing burst: another
+## ability was pressed (2026-11-30).
+func _land_flight(hero: Hero) -> void:
+	for id in hero.buffs.ids():
+		var d: BuffDef = ContentDB.buffs.get(id)
+		if d != null and d.flies:
+			hero.buffs.remove(id)
+			emit({"type": "buff_end", "target": hero.id, "buff": id})
+
+
+## Out of mana: buffs that draw it (Jet Propulsion, mana_regen_percent < 0) end, with
+## their end burst (only running out of mana bursts since 2026-11-30).
 func _end_draining_buffs(a: Actor) -> void:
 	for id in a.buffs.ids():
 		var d: BuffDef = ContentDB.buffs.get(id)

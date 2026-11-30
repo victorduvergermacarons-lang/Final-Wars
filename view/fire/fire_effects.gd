@@ -194,9 +194,14 @@ func start_from_event(ev: Dictionary, abilities: Dictionary, grid: GridModel) ->
 	# A held area let go early is that much smaller (2026-11-30: Flame Wheel, Inferno).
 	var size := clampf(float(ev.get("size", 1.0)), 0.05, 1.0)
 	if size < 1.0:
-		for key in ["wrad", "frad", "irad"]:
+		for key in ["frad", "irad"]:
 			if e.p.has(key):
 				e.p[key] = float(e.p[key]) * size
+	if look.kind == "wheel" and ab != null and ab.hitbox != null and ab.hitbox.radius > 0.0:
+		# The ring is drawn the size of the damage area (2026-11-30, user): its flames burn
+		# from wrad out about frad, so the ring sits frad inside the hit circle's edge.
+		var edge := ab.hitbox.radius * size * 16.0 # 16 fire cells a tile
+		e.p["wrad"] = maxf(edge - float(e.p.get("frad", 0.0)), 2.0)
 	if ev.has("land"):
 		e.set_meta("land", Vector2(ev.land)) # Phoenix Kick: where the leap really lands
 	if look.kind == "breathfire" and ab != null and ab.channel_seconds > 0.0:

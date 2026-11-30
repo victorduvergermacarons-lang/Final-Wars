@@ -568,16 +568,51 @@ func test_inferno_burns_around_the_hero_and_grows_with_the_hold() -> void:
 			small = z.tiles
 	assert_true(small.has(hero.tile()), "around the hero")
 	var full := CastResolver.block_circle_tiles(session.grid(), hero.move.pos, ContentDB.abilities[&"F16"].block_circle)
-	assert_lt(small.size(), full.size(), "held 1 of 5 s: smaller than full")
+	assert_lt(small.size(), full.size(), "held 1 of 2.5 s: smaller than full")
 
 
-func test_flame_wheel_grows_for_5_seconds() -> void:
+func test_flame_wheel_grows_for_2_5_seconds() -> void:
+	# Twice as fast since 2026-11-30 (user; 5 s before).
 	var e := input.kit_entry(B) if client.kit_mode == 1 else {}
 	client.kit_mode = 1
 	e = input.kit_entry(B)
-	assert_eq(float(e.seconds), 5.0)
+	assert_eq(float(e.seconds), 2.5)
 	input.press_button(B)
-	input._pressed[B].start -= 2.5
+	input._pressed[B].start -= 1.25
 	var g := input._growing(input._pressed[B])
 	assert_almost_eq(float(g.size), 0.65, 0.05, "halfway: between 30% and full")
 	input.release_button(B)
+
+
+# --- Fire round 5 (2026-11-30) ----------------------------------------------------
+
+func test_another_ability_lands_the_flight_quietly() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(0, -1))
+	hero.mana = 999.0
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_true(hero.buffs.is_flying(session.now()), "flying")
+	var hp := foe.hp
+	await _tap(A) # Flame Dash (it may wait out take-off's global cooldown first)
+	await wait_seconds(0.5)
+	assert_false(hero.buffs.is_flying(session.now()), "an ability pressed: landed")
+	input.press_flight()
+	await wait_physics_frames(4)
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_false(hero.buffs.is_flying(session.now()), "pressed again: landed")
+	assert_eq(foe.hp, hp, "no landing burst either time")
+
+
+func test_dashes_go_through_enemies() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var host: Hero = sim.get_actor(hero.id)
+	host.move.place(Vector2i(27, 18))
+	var foe := sim.add_enemy(_dummy(), Vector2i(27, 17))
+	host.mana = 999.0
+	var r := sim.cast(host, ContentDB.abilities[&"A03"] if host.find_ability(&"A03") != null else ContentDB.abilities[&"F05"], null, Vector2(27, 14))
+	assert_eq(r, AbilityResolver.Result.OK)
+	var end: Vector2 = host.move.to_point if host.move.gliding else host.move.pos
+	assert_lt(end.y, foe.move.pos.y, "past the enemy in its way")
+	assert_gt(end.distance_to(foe.move.pos), foe.move.radius + host.move.radius - 0.05, "not inside it")

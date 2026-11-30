@@ -19,14 +19,14 @@
 				"X": {"combo": ["F01", "F01", "F02"], "hold": "F15"},
 				"Y": {"tap": "F03", "hold": "F07"},
 				"A": {"grow": "F05", "min": 0.333},
-				"B": {"tap": "F08", "tap_aim": "enemy", "hold": "F16", "hold_aim": "self", "seconds": 5.0},
+				"B": {"tap": "F08", "tap_aim": "enemy", "hold": "F16", "hold_aim": "self", "seconds": 2.5},
 				"ultimate": "F18"
 			},
 			"Blaze": {
 				"X": {"combo": ["F01", "F01", "F02"], "hold": "F15"},
 				"Y": {"tap": "F06", "held": "F14", "held_aim": "enemy"},
 				"A": {"tap": "F04", "hold": "F21"},
-				"B": {"grow": "F10", "min": 0.3, "seconds": 5.0},
+				"B": {"grow": "F10", "min": 0.3, "seconds": 2.5},
 				"ultimate": "F17"
 			}
 		},

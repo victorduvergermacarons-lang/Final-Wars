@@ -117,7 +117,17 @@ func test_jet_propulsion_flies_until_turned_off() -> void:
 	world.step()
 	world.step()
 	assert_false(hero.buffs.is_flying(world.now), "turned off: down at once")
-	assert_gt(_lost(foe), 0.0, "with its burst around (2026-11-29)")
+	assert_eq(_lost(foe), 0.0, "turned off by hand: no burst (2026-11-30)")
+
+
+func test_jet_propulsion_bursts_when_its_mana_runs_out() -> void:
+	hero.mastered[&"F11"] = _a("F11")
+	hero.mana = 9999.0
+	world.cast(hero, _a("F11"), hero)
+	hero.mana = 0.0
+	world.advance(0.2)
+	assert_false(hero.buffs.is_flying(world.now), "out of mana: down")
+	assert_gt(_lost(foe), 0.0, "with its burst around")
 
 
 func test_hovering_crosses_water_and_holes_and_lands_on_ground_after() -> void:

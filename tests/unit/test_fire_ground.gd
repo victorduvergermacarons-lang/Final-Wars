@@ -118,8 +118,8 @@ func test_inferno_look_and_gameplay_burn_the_same_tiles() -> void:
 
 func test_the_whip_cracks_at_the_same_time_near_or_far() -> void:
 	var p := (load("res://content/effects/fire/F06.tres") as FireLookDef).settings(1000.0)
-	assert_eq(FireKinds.whip_hit_steps(p), 45, "0.75 s: draw-out 0.25 + extension 0.5")
-	# The look plays twice as fast since 2026-11-29 (time_scale 2): the hit at 0.375 s.
+	assert_eq(FireKinds.whip_hit_steps(p), 11, "11 steps: draw-out 0.0625 + extension 0.125 (2026-11-30, 4x shorter)")
+	# The look's own timings are 4x shorter at x1 since 2026-11-30 (the fire can't step faster than the frames).
 	var look := load("res://content/effects/fire/F06.tres") as FireLookDef
 	assert_almost_eq(ContentDB.abilities[&"F06"].release_delay_seconds, FireKinds.whip_hit_steps(p) / 60.0 / look.time_scale, 1e-6, "the gameplay hit")
 

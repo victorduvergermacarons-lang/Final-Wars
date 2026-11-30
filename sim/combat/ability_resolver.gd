@@ -344,7 +344,9 @@ static func _apply_effect(ctx: CombatContext, caster: Actor, ability: AbilityDef
 				# Toward the aim (or the target), stopping beside whatever is in the way.
 				var want := effect.base_amount + float(_extra(caster, ability, effect, ctx.now))
 				var to_aim := caster.move.pos.distance_to(ctx.cast_point)
-				var r := Hitbox.slide(ctx, caster, ctx.cast_vec, minf(want, to_aim), 0.12)
+				# Dashes go through units (2026-11-30); a dash that strikes where it ends
+				# (Lunge, hit_range) still stops beside the first.
+				var r := Hitbox.slide(ctx, caster, ctx.cast_vec, minf(want, to_aim), 0.12, ability.hit_range < 0)
 				ctx.cast_tiles = r.path
 				events.append({"type": "dash", "source": caster.id, "target": caster.id, "ability": ability.id,
 						"from": MoveState.tile_of(r.from), "to": MoveState.tile_of(r.end), "end": r.end})
