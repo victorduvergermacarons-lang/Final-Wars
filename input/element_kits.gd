@@ -165,6 +165,9 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 		out.seconds = float(raw.seconds) # its own hold time (Earth Leap)
 	if raw.has("min"):
 		out.min = float(raw.min)
+	for key in ["tap_aim", "hold_aim", "held_aim"]:
+		if raw.has(key):
+			out[key] = str(raw[key]) # "enemy" or "self" (2026-11-30)
 	for key in ["tap", "hold", "charge", "grow", "held"]:
 		var a: AbilityDef = ContentDB.abilities.get(StringName(raw.get(key, "")))
 		if a != null:

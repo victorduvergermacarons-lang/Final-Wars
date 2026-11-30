@@ -9,7 +9,8 @@ script = ExtResource("e")
 damage_type = 1
 base_amount = -1.0
 sheet_scaling = true
-power = 1.2
+power = 0.12
+can_crit = false
 
 
 [sub_resource type="Resource" id="b"]
@@ -20,7 +21,13 @@ buff = ExtResource("sc")
 [resource]
 script = ExtResource("d")
 id = &"F14"
-mana_cost = 18.0
+mana_cost = 0.0
 effects = Array[ExtResource("e")]([SubResource("a"), SubResource("b")])
 targeting = 2
 aim = 1
+channel_seconds = 5.0
+held = true
+channel_held = true
+channel_follows_aim = true
+channel_tick_seconds = 0.25
+channel_mana_per_second = 12.0

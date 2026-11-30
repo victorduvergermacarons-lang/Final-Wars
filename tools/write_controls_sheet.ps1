@@ -28,9 +28,17 @@ function Describe($e) {
   if ($e.combo) { $press = (($e.combo | ForEach-Object { $names[[string]$_] }) -join ", ") + " (presses in a row)"
                   $notes += "combo: " + (($e.combo | ForEach-Object { [string]$_ }) -join ", ") + "; resets after $($kits.combo_reset_seconds) s" }
   if ($e.tap) { $press = N $e.tap }
-  if ($e.hold) { $hold = (N $e.hold) + " (held $holdElem s; area grows, let go early: smaller)" }
-  if ($e.grow) { $press = N $e.grow; $hold = "same, growing the longer it is held ($holdElem s)" }
-  if ($e.held) { $press = N $e.held; $hold = "flows while held (let go: stops)" }
+  $secs = $holdElem
+  if ($e.seconds) { $secs = $e.seconds }
+  if ($e.hold) { $hold = (N $e.hold) + " (held $secs s; area grows, let go early: smaller)" }
+  if ($e.grow) { $press = N $e.grow; $hold = "same, growing the longer it is held (full after $secs s)" }
+  if ($e.held -and $e.tap) { $hold = (N $e.held) + " flows while held (let go: stops)" }
+  elseif ($e.held) { $press = N $e.held; $hold = "flows while held (let go: stops)" }
+  foreach ($k in @("tap_aim", "hold_aim", "held_aim")) {
+    $v = $e.$k
+    if ($v -eq "enemy") { $notes += ($k -replace "_aim", "") + ": at the nearest enemy, else the way you walk" }
+    elseif ($v -eq "self") { $notes += ($k -replace "_aim", "") + ": around you" }
+  }
   if ($e.charge) { $press = N $e.charge; $hold = "held: charges, let go to cast (longer = stronger)" }
   if ($e.in_front) { $notes += "aimed at the tile(s) in front" }
   if ($e.forward) { $notes += "landing moves forward while held" }
@@ -44,7 +52,7 @@ $general = @(
   @("Switch stance", "R1 (tap)", "RB (tap)", "R (tap)", "Cycles the element's stances (Testers: + Test)"),
   @("Ultimate", "R1 (hold 2 s)", "RB (hold 2 s)", "R (hold 2 s)", "The stance's ultimate; its timing bar on R2 / Space"),
   @("Timing bar (tap / hold)", "R2", "RT", "Space", "Ultimates' bars; Water Whip: call the water back"),
-  @("Flight (held)", "L3", "LS", "Shift", "Fire: Jet Propulsion while held"),
+  @("Flight (toggle)", "L3", "LS", "Shift", "Fire: Jet Propulsion; press to take off, again to land"),
   @("Next passive", "R3", "RS", "G", "Fire: Scorch / Overheat; or click it under the wheel"),
   @("Talk, use, pick up; release when dead", "L1 (Square out of combat)", "LB", "E", ""),
   @("Next target", "L2, D-pad right", "LT, D-pad right", "Tab", ""),
@@ -71,7 +79,7 @@ foreach ($el in $kits.elements.PSObject.Properties) {
     }
     if ($m.ultimate) { $rows += ,@($element, $mode, "Ultimate", (N $m.ultimate), "", "hold R1 / RB / R 2 s, then its timing bar") }
   }
-  if ($kit.flight) { $rows += ,@($element, "every stance", "Flight", (N $kit.flight), "flies while held, lands when let go or out of mana", "L3 / LS / Shift") }
+  if ($kit.flight) { $rows += ,@($element, "every stance", "Flight", (N $kit.flight), "press to take off, press again to land (or out of mana)", "L3 / LS / Shift") }
   if ($kit.passives) { $rows += ,@($element, "every stance", "Passive", (($kit.passives | ForEach-Object { N $_ }) -join " or "), "", "one at a time, applied by every hit of the element's abilities; R3 / RS / G or click under the wheel") }
   $rows += ,@($element, $kits.test_stance, "Grid", "every built ability of the element", "", "Testers only: click a square (aims at the nearest enemy)")
 }

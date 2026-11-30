@@ -39,3 +39,4 @@ mana_cost = 15.0
 effects = Array[ExtResource("1_w6phm")]([SubResource("Resource_vel02")])
 targeting = 3
 area_radius = 1
+area_diamond = true

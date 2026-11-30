@@ -191,6 +191,18 @@ func start_from_event(ev: Dictionary, abilities: Dictionary, grid: GridModel) ->
 		return null
 	e.target_id = int(ev.get("target", -1))
 	var ab: AbilityDef = abilities.get(StringName(ev.get("ability", "")))
+	# A held area let go early is that much smaller (2026-11-30: Flame Wheel, Inferno).
+	var size := clampf(float(ev.get("size", 1.0)), 0.05, 1.0)
+	if size < 1.0:
+		for key in ["wrad", "frad", "irad"]:
+			if e.p.has(key):
+				e.p[key] = float(e.p[key]) * size
+	if ev.has("land"):
+		e.set_meta("land", Vector2(ev.land)) # Phoenix Kick: where the leap really lands
+	if look.kind == "breathfire" and ab != null and ab.channel_seconds > 0.0:
+		# Held (2026-11-30): it breathes while the channel flows, turning with its aim.
+		e.hold_steps = roundi(ab.channel_seconds * 60.0 * look.time_scale)
+		e.done_after = e.hold_steps + 50
 	if look.kind == "stream":
 		var secs := ab.channel_seconds if ab != null and ab.channel_seconds > 0.0 else 2.0
 		e.hold_steps = roundi(secs * 60.0 * look.time_scale)
@@ -475,7 +487,7 @@ func _follow(e: FireEffect, actors: Array) -> void:
 				_end_jet(e, a)
 		elif a.id == e.caster_id and a.alive:
 			e.hero = e.to_local(a.move.pos)
-			if e.look.kind == "stream":
+			if e.look.kind in ["stream", "breathfire"]:
 				_follow_channel(e, a)
 		elif a.id == e.target_id and a.alive and e.target_id >= 0:
 			e.tg = e.to_local(a.move.pos)

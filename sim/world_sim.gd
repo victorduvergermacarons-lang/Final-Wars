@@ -804,6 +804,8 @@ func intent_ack(hero_id: int) -> int:
 
 ## The last point each hero aimed a cast at (fire physics: the looks go there).
 var _cast_aims := {}
+## The size each hero's last cast went off at (a held area let go early), 1 = full.
+var _cast_sizes := {}
 
 
 func emit(event: Dictionary) -> void:
@@ -1097,8 +1099,10 @@ func _update_casts() -> void:
 			"channel":
 				while not a.casting.is_empty() and now + 0.0001 >= c.next_tick and c.next_tick <= c.end + 0.0001:
 					c.next_tick += ability.channel_tick_seconds
-					if ability.held and ability.uses_hitbox() and ability.hitbox.is_aimed():
-						# A held stream (Fire Stream, Airflow) follows where its caster aims.
+					if ability.held and ability.uses_hitbox() and ability.hitbox.is_aimed() \
+							and now - float(c.get("steered", -INF)) > CHANNEL_STEER_SECONDS:
+						# A held stream (Fire Stream, Airflow) follows where its caster aims, unless
+						# the client steers it (channel_aim: Breath of Fire at the nearest enemy).
 						c.aim = a.move.pos + Vector2.from_angle(a.aim_angle) * maxf(ability.hitbox.reach, 1.0)
 					if ability.channel_mana_per_second > 0.0:
 						# Fire Stream drains its mana as it flows; out of mana, it stops.
@@ -1154,11 +1158,17 @@ func _intent_timing_press(hero: Hero, at: float, aim: Variant = null) -> String:
 ## paid nothing yet, so its global cooldown is given back; a wind-up or channel was
 ## paid up front and stays paid.
 ## The mouse while a channel that follows it flows (Fire Stream): its aim and facing.
+## A held channel steered by channel_aim keeps that aim this long before falling back to
+## its caster's aim angle (2026-11-30).
+const CHANNEL_STEER_SECONDS := 0.3
+
+
 func _intent_channel_aim(hero: Hero, aim: Vector2) -> String:
 	var c: Dictionary = hero.casting
 	if c.is_empty() or c.kind != "channel" or not c.ability.channel_follows_aim:
 		return ""
 	c.aim = aim
+	c.steered = now # held channels keep this aim a moment (CHANNEL_STEER_SECONDS)
 	CastResolver.face_cast(hero, c.ability, null, aim)
 	return ""
 
@@ -1383,7 +1393,10 @@ func _add_fire_look(e: Dictionary) -> void:
 	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
 	if _cast_aims.has(caster.id):
 		to = _cast_aims[caster.id]
-	if target != null and target != caster and not ability.uses_hitbox():
+	# A targeted ability's look goes to its target (2026-11-30: Phoenix Kick's leap was
+	# drawn toward the mouse while the hero leapt at the enemy).
+	if target != null and target != caster and (not ability.uses_hitbox() \
+			or ability.hitbox.shape == HitboxDef.Shape.TARGETED):
 		to = target.move.pos
 	# Air abilities carry the same data under "air" (air physics: their look, AirKinds).
 	e["fire" if ability.tree == "Fire" else "air"] = true
@@ -1392,6 +1405,9 @@ func _add_fire_look(e: Dictionary) -> void:
 	e["at"] = now
 	e["h"] = float(caster.move.ground_h)
 	e["mastery"] = Mastery.total(caster, ability.tree, now) if caster is Hero else 0.0
+	e["size"] = float(_cast_sizes.get(caster.id, 1.0))
+	if caster.move.gliding:
+		e["land"] = caster.move.to_point # a leap under way: where it really lands
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else
@@ -2206,6 +2222,7 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 		size: float = 1.0) -> String:
 	if aim is Vector2 or aim is Vector2i:
 		_cast_aims[hero.id] = Vector2(aim)
+	_cast_sizes[hero.id] = size # a held ability's size, for its look (Flame Wheel, Inferno)
 	var ability := hero.find_ability(ability_id)
 	if ability == null:
 		return "unknown_ability"

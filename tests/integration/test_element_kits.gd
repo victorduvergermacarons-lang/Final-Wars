@@ -120,7 +120,8 @@ func test_blaze_buttons() -> void:
 	client.kit_mode = 1
 	hero.mana = 9999.0
 	await _tap(Y)
-	assert_true(_cooling(&"F14"), "Triangle: Breath of Fire")
+	await wait_seconds(0.3) # it cracks 0.19 s after the cast; paid then
+	assert_true(_cooling(&"F06"), "Triangle tapped: Fire Whip (2026-11-30)")
 	await wait_seconds(0.3)
 	await _tap(A)
 	assert_true(hero.buffs.ids().has(&"fire_breath"), "Cross: Sun Warrior's Breath (no cooldown: its buff)")
@@ -130,7 +131,7 @@ func test_blaze_buttons() -> void:
 	await wait_seconds(0.3)
 	await _tap(B)
 	assert_true(_cooling(&"F10"), "Circle: Flame Wheel")
-	assert_eq(input.kit_entry(B).hold.id, &"F06", "Circle held: Fire Whip")
+	assert_eq(input.kit_entry(B).grow.id, &"F10", "held: it grows")
 	assert_eq(input.kit_entry(X).hold.id, &"F15", "Square as in Fire")
 
 
@@ -466,16 +467,18 @@ func _dummy() -> EnemyDef:
 
 # --- Fire round 3 (2026-11-30): flight held, passives -------------------------------
 
-func test_jet_propulsion_flies_while_the_flight_button_is_held() -> void:
+func test_jet_propulsion_toggles_on_the_flight_button() -> void:
+	# A press takes off, the next lands (user, 2026-11-30; it was held for a while that day).
 	hero.mana = 999.0
 	input.press_flight()
-	await wait_physics_frames(4)
-	assert_true(hero.buffs.is_flying(session.now()), "pressed: flying")
-	await wait_seconds(3.5)
-	assert_true(hero.buffs.is_flying(session.now()), "still flying past the old 3 s")
 	input.release_flight()
 	await wait_physics_frames(4)
-	assert_false(hero.buffs.is_flying(session.now()), "let go: lands")
+	assert_true(hero.buffs.is_flying(session.now()), "pressed once: flying, let go or not")
+	await wait_seconds(3.5)
+	assert_true(hero.buffs.is_flying(session.now()), "still flying past the old 3 s")
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_false(hero.buffs.is_flying(session.now()), "pressed again: lands")
 
 
 func test_jet_propulsion_is_faster_than_walking_and_draws_mana() -> void:
@@ -517,3 +520,64 @@ func test_the_jet_flames_follow_the_hero_and_end_with_the_flight() -> void:
 	e.follows = true
 	fx._end_jet(e, hero)
 	assert_almost_eq(float(e.p.jdur), 2.0, 0.01, "no flight on the hero: the flames come down now")
+
+
+# --- Fire round 4 (2026-11-30) ----------------------------------------------------
+
+func test_breath_of_fire_flows_while_triangle_is_held_at_the_nearest_enemy() -> void:
+	client.kit_mode = 1
+	hero.mana = 9999.0
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	# The mouse points away from the enemy: the breath finds it all the same.
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(0, -3)) # clear of the village well
+	input.mouse_override = Iso.to_screen(hero.move.pos + Vector2(0, 4), session.grid().height_at(hero.tile()))
+	input.press_button(Y)
+	input._pressed[Y].start -= 0.3
+	input._update_holds()
+	await wait_seconds(0.6)
+	assert_eq(hero.casting.get("ability").id, &"F14", "held: Breath of Fire flows")
+	var host: Hero = sim.get_actor(hero.id)
+	assert_lt((host.casting.aim as Vector2).distance_to(foe.move.pos), 0.5, "aimed at the enemy, not where the mouse points (its damage: test_fire_abilities)")
+	input.release_button(Y)
+	await wait_physics_frames(4)
+	assert_true(hero.casting.is_empty(), "let go: it stops")
+	assert_false(_cooling(&"F06"), "not the tap")
+
+
+func test_burning_ground_lands_on_the_nearest_enemy_in_a_plus() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(3, 1))
+	await _tap(B)
+	var tiles := []
+	for z in sim.ground_zones():
+		if z.get("ability", &"") == &"F08":
+			tiles = z.tiles
+	assert_eq(tiles.size(), 5, "a plus of 5 tiles")
+	assert_true(tiles.has(foe.tile()), "on the enemy")
+	assert_eq(ContentDB.abilities[&"F08"].cooldown_seconds, 4.0, "quicker")
+
+
+func test_inferno_burns_around_the_hero_and_grows_with_the_hold() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	hero.mana = 9999.0
+	await _hold(B, 1.0)
+	await wait_seconds(1.0) # its warning
+	var small := []
+	for z in sim.ground_zones():
+		if z.get("ability", &"") == &"F16":
+			small = z.tiles
+	assert_true(small.has(hero.tile()), "around the hero")
+	var full := CastResolver.block_circle_tiles(session.grid(), hero.move.pos, ContentDB.abilities[&"F16"].block_circle)
+	assert_lt(small.size(), full.size(), "held 1 of 5 s: smaller than full")
+
+
+func test_flame_wheel_grows_for_5_seconds() -> void:
+	var e := input.kit_entry(B) if client.kit_mode == 1 else {}
+	client.kit_mode = 1
+	e = input.kit_entry(B)
+	assert_eq(float(e.seconds), 5.0)
+	input.press_button(B)
+	input._pressed[B].start -= 2.5
+	var g := input._growing(input._pressed[B])
+	assert_almost_eq(float(g.size), 0.65, 0.05, "halfway: between 30% and full")
+	input.release_button(B)

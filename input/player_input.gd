@@ -716,7 +716,6 @@ func _fire_buffered() -> void:
 
 
 func _process(_delta: float) -> void:
-	_land_late_flight()
 	_update_holds()
 	_update_stance_button()
 	_follow_channel()
@@ -1056,6 +1055,10 @@ func press_button(slot: int) -> void:
 		return
 	if slot == 0 and InputDevice.using_pad() and _square_talks(hero):
 		return
+	if e.has("held") and e.has("tap"):
+		# A tap, or held past tap_seconds the channel (Blaze's Triangle, 2026-11-30).
+		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
+		return
 	if e.has("held"):
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": true, "channel": e.held}
 		kit_fire(e.held, e)
@@ -1099,9 +1102,9 @@ func release_button(slot: int) -> void:
 		return
 	var g := _growing(p)
 	if not g.is_empty():
-		kit_fire(g.ability, p.entry, 0.0, g.size)
+		kit_fire(g.ability, aimed(p.entry, "hold_aim", g.ability), 0.0, g.size)
 	elif p.entry.has("tap"):
-		kit_fire(p.entry.tap, p.entry)
+		kit_fire(p.entry.tap, aimed(p.entry, "tap_aim", p.entry.tap))
 	elif p.entry.has("combo"):
 		_combo_step(slot, p.entry) # a quick press of a combo with a hold (Fire's Square)
 
@@ -1133,13 +1136,23 @@ func _update_holds() -> void:
 	var shown := false
 	for slot in _pressed.keys():
 		var p: Dictionary = _pressed[slot]
+		_steer_channel(p)
 		if p.fired:
+			continue
+		if p.entry.has("held") and p.entry.has("tap") \
+				and session.render_time() - float(p.start) >= ElementKits.tap_seconds():
+			# Held past a tap: the channel flows until let go (Breath of Fire, 2026-11-30).
+			p.fired = true
+			p.channel = p.entry.held
+			p.sent = session.render_time()
+			kit_fire(p.entry.held, aimed(p.entry, "held_aim", p.entry.held))
 			continue
 		var held: float = session.render_time() - float(p.start)
 		if (p.entry.has("hold") or p.entry.has("grow")) and held >= float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))):
 			p.fired = true
 			_clear_hold_aim()
-			kit_fire(p.entry.get("hold", p.entry.get("grow")), p.entry)
+			var full: AbilityDef = p.entry.get("hold", p.entry.get("grow"))
+			kit_fire(full, aimed(p.entry, "hold_aim", full))
 			continue
 		if not shown:
 			shown = _show_hold_aim(p)
@@ -1161,7 +1174,9 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		if g.is_empty():
 			return false
 		ability = (g.ability as AbilityDef).sized(g.size)
-	if p.entry.get("forward", false):
+	if p.entry.get("hold_aim", "") != "":
+		point = aim_point_for(hero, ability, str(p.entry.hold_aim))
+	elif p.entry.get("forward", false):
 		point = forward_point(hero, ability)
 	else:
 		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
@@ -1247,6 +1262,11 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 		intent.aim = forward_point(hero, ability.sized(size) if size < 1.0 else ability)
 	elif e.get("in_front", false):
 		intent.aim = _in_front_tile(hero, _front_distance(e))
+	elif e.has("aim_at"):
+		# Aimed for the player (2026-11-30): the nearest enemy, the way you walk, or you.
+		intent.aim = e.aim_at
+		if int(e.get("target_at", -1)) >= 0 and ability.targeting == AbilityDef.TargetingMode.TARGETED:
+			intent.target = int(e.target_at)
 	else:
 		intent.aim = point_for(ability)
 		var picked := _target_for(hero, ability)
@@ -1311,51 +1331,87 @@ func test_fire(ability: AbilityDef) -> void:
 	mouse_override = keep
 
 
+# --- Aims chosen for the player (2026-11-30) -----------------------------------------
+# A kit entry's tap_aim / hold_aim / held_aim: "enemy" aims at the nearest enemy within
+# the ability's reach (+2 tiles), else the way the hero walks (else faces), as far as the
+# ability reaches (up to 3 tiles for ground areas); "self" on the hero.
+
+## `e` with the aim for its `key` filled in (aim_at, target_at), or `e` as it is.
+func aimed(e: Dictionary, key: String, ability: AbilityDef) -> Dictionary:
+	var kind := str(e.get(key, ""))
+	var hero: Hero = session.local_hero()
+	if kind == "" or hero == null:
+		return e
+	var out := e.duplicate()
+	out.aim_at = aim_point_for(hero, ability, kind)
+	var foe := _auto_enemy(hero, ability) if kind == "enemy" else null
+	out.target_at = foe.id if foe != null else -1
+	return out
+
+
+func aim_point_for(hero: Hero, ability: AbilityDef, kind: String) -> Vector2:
+	if kind == "self":
+		return hero.move.pos
+	var foe := _auto_enemy(hero, ability)
+	if foe != null:
+		return foe.move.pos
+	var reach := float(ability.max_range)
+	if ability.hitbox != null and ability.hitbox.reach > 0.0:
+		reach = ability.hitbox.reach
+	if ability.targeting == AbilityDef.TargetingMode.GROUND:
+		reach = minf(reach, 3.0)
+	return hero.move.pos + move_direction(hero) * maxf(reach, 1.0)
+
+
+func _auto_enemy(hero: Hero, ability: AbilityDef) -> Actor:
+	var reach := float(ability.max_range)
+	if ability.hitbox != null and ability.hitbox.reach > 0.0:
+		reach = maxf(reach, ability.hitbox.reach)
+	var best: Actor = null
+	for a in session.actors():
+		if _is_foe(hero, a) and a.move.pos.distance_to(hero.move.pos) <= reach + 2.0 \
+				and (best == null or a.move.pos.distance_to(hero.move.pos) < best.move.pos.distance_to(hero.move.pos)):
+			best = a
+	return best
+
+
+## A kit channel while held: its aim follows the player's choice (Breath of Fire turns
+## to the nearest enemy, or the way you walk), sent every CHANNEL_AIM_EVERY.
+func _steer_channel(p: Dictionary) -> void:
+	if not p.has("channel") or not p.has("sent"):
+		return
+	var ability: AbilityDef = p.channel
+	if not ability.channel_follows_aim or session.render_time() - float(p.sent) < CHANNEL_AIM_EVERY:
+		return
+	var hero: Hero = session.local_hero()
+	if hero == null or hero.casting.get("ability") != ability:
+		return
+	p.sent = session.render_time()
+	var kind := str(p.entry.get("held_aim", ""))
+	var point := aim_point_for(hero, ability, kind) if kind != "" else mouse_point(ability)
+	session.send_intent({"type": "channel_aim", "aim": point})
+
+
 # --- Flight and passives (2026-11-30) -----------------------------------------------
-# The flight button (L3 / Shift) flies while held: pressed, the element's flight ability
-# (Fire: Jet Propulsion, a toggle) goes on; let go, it is cast again, which turns it off
-# and lands. The passives (Fire: Scorch / Overheat) are chosen one at a time.
-
-var _flying := false
-
+# The flight button (L3 / Shift) toggles the element's flight (Fire: Jet Propulsion;
+# user, 2026-11-30): a press takes off, the next press lands (a toggle ability: cast again
+# while on, it turns off with its landing burst). The passives (Fire: Scorch / Overheat)
+# are chosen one at a time.
 
 func press_flight() -> void:
 	var hero: Hero = session.local_hero()
 	var f := ElementKits.flight(hero)
-	if f == null:
+	if hero == null or f == null:
 		return
 	if hero.buffs.toggled(f, session.now()) != null:
-		_flying = true # already up (a press missed its release): keep it
-		return
-	_flying = true
-	kit_fire(f)
+		session.send_intent({"type": "cast", "ability": f.id, "target": hero.id}) # land
+	else:
+		kit_fire(f)
 
 
+## Letting go of the flight button does nothing since it toggles (kept for the input path).
 func release_flight() -> void:
-	if not _flying:
-		return
-	_flying = false
-	var hero: Hero = session.local_hero()
-	var f := ElementKits.flight(hero)
-	if f != null and hero.buffs.toggled(f, session.now()) != null:
-		session.send_intent({"type": "cast", "ability": f.id, "target": hero.id})
-	elif f != null:
-		_unflown = session.render_time() # the flight may not be up yet (latency): land when it is
-
-
-## A flight let go before the host's buff reached this client: turn it off once it shows.
-var _unflown := -1.0
-func _land_late_flight() -> void:
-	if _unflown < 0.0 or _flying:
-		return
-	var hero: Hero = session.local_hero()
-	var f := ElementKits.flight(hero)
-	if hero == null or f == null or session.render_time() - _unflown > 1.0:
-		_unflown = -1.0
-		return
-	if hero.buffs.toggled(f, session.now()) != null:
-		_unflown = -1.0
-		session.send_intent({"type": "cast", "ability": f.id, "target": hero.id})
+	pass
 
 
 ## The next passive of the element (R3 / G), or `id` (a click under the wheel).
