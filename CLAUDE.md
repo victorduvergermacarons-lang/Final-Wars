@@ -2588,6 +2588,24 @@ the GPU fire and the water rope, the air bench; plus the `fire-optimization` and
   but no kit button; Vortex (A06) isn't built. Gameplay unchanged (air physics phase 3).
 - Test `tests/unit/test_air_casts.gd`; screenshots `tests/visual/air_cast_shots.tscn`.
 
+## The Fire Tester's test stances (branch `feature/stances-ultimates`, 2026-11-30)
+
+User request: on the Fire Tester, every Fire ability the fire physics built, to try each
+before fitting it into a kit. Two more stances after Fire and Blaze, only for the element's
+Tester character (`ElementKits.modes_of`: the kit's `test_modes`, when the hero's name is
+`TestCharacters.name_for` its element); R / R1 cycles Fire, Blaze, Test 1, Test 2. The
+Tester masters them (`all_ability_ids` counts test stances; saved Testers are topped up).
+
+| Stance | Square (X) | Triangle (Y) | Cross (A) | Circle (B) | Ultimate (hold R) |
+|---|---|---|---|---|---|
+| Test 1 | F09 Blazing Combo | F14 Breath of Fire | F15 Phoenix Kick | F10 Flame Wheel | F16 Inferno |
+| Test 2 | F22 Scorch | F23 Overheat | F08 Burning Ground | F21 Solar Zenith | — |
+
+With Fire and Blaze, every built Fire ability (20) is on a button. Each is a plain tap
+(no holds or combos); Inferno as the ultimate keeps the 2 s hold. Scorch and Overheat
+show the placeholder icon. Tests in `test_element_kits.gd`; shots `kit_3_fire_test_*` in
+`tests/visual/kit_shots.tscn`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3456,6 +3474,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-11-30 | The Fire Tester gets two test stances (Test 1, Test 2) holding the 9 built Fire abilities no stance used | User request (a menu option or a stance; "either"). Mine: stances, since the wheel already shows names, cooldowns and an ultimate; only the Tester character gets them; which ability goes on which button; all plain taps; Inferno as Test 1's ultimate, Test 2 with none. See **The Fire Tester's test stances**. |
 | 2026-11-30 | The air physics phase 1 looks (Air Palm, Gust, Air Blast) shown on real casts, on `feature/stances-ultimates` | User request. The branch fast-forwarded to `feature/air-physics` (the engine lives there). Mine: the cast event carries the look like Fire's; Gust puffs 45 frames since it is instant in play; the old sprites give way to the air. See **Air looks in play**. |
 | 2026-11-30 | Air physics plan approved (`docs/AIR_PHYSICS_PLAN.md`): the bench wins over the kits on every Air ability's look and gameplay (Air Step a 10 s glide, Tornado dragged, Suffocate a starve sphere, Air Scooter a 12 s ride, Air Blast and Gust as fronts); all 13 unbuilt Air abilities built; `fire-optimization` merged in | User answers. The plan's structure as proposed: fragment passes on the fire's windows (no compute on GL Compatibility), the air as analytic shapes sampled on the CPU elsewhere, a fire owner texture, ally judged per viewer. Not answered, so my recommendations stand until changed: stagger when the enemy caster is within 3.5 tiles; mist heal 0.25 × the ability's tier-default heal, once per ally per cast; Air Step's glide speeds kept as approved (2.25–3 tiles/s); Sky Dancer flies over anything but sight-blocking tiles; lifted enemies stay on the ground for gameplay (rooted or stunned, silenced); held Air abilities use the kits' `held` key, Stolen Breath's 2 s is look only. Wind charges: nothing builds them once Air Step and Air Scooter follow the bench (the code stays). |
 | 2026-11-30 | Merged `design/air-rework` into `feature/air-physics` (from `feature/stances-ultimates`): Wind Snare (and its Targeting Details), Storm Front, Sky Dancer, Weightless and Hurricane get the rework's wording in `design/Ability_Tree.xlsx`; `ability_tree.json` re-imported | The sheet conflicted (binary): the stances branch's sheet was kept and the rework's text written into it. Gust and Air Step keep the stances branch's kit wording (a 5-tile gust that interrupts; a 1.7-tile dash with 3 charges), since the kits rewrote them after the rework; which design wins is an open question for the air physics plan. |

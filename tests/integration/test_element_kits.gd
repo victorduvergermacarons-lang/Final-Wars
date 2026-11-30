@@ -249,6 +249,7 @@ func test_punches_and_the_kick_step_forward() -> void:
 # --- Two stances per element (2026-11-28) -----------------------------------------
 
 func test_the_stance_button_switches_on_a_tap() -> void:
+	hero.display_name = "Mara" # not the Tester: no test stances
 	assert_eq(input.mode_name(), "Fire")
 	input.press_stance_button()
 	input.release_stance_button()
@@ -380,3 +381,43 @@ func test_earth_leap_s_landing_moves_forward_while_held() -> void:
 	var far := input.forward_point(hero, (input._growing(input._pressed[A]).ability as AbilityDef).sized(input._growing(input._pressed[A]).size))
 	assert_gt(far.distance_to(hero.move.pos), near.distance_to(hero.move.pos), "held longer: further ahead")
 	input.release_button(A)
+
+
+## The Fire Tester's two test stances (2026-11-30, user request): every built Fire
+## ability no other stance uses, to try them; other Fire heroes don't get them.
+func test_the_fire_tester_has_test_stances_with_every_built_fire_ability() -> void:
+	assert_eq(ElementKits.modes_of(hero), ["Fire", "Blaze", "Test 1", "Test 2"])
+	var on_buttons := {}
+	for m in 4:
+		client.kit_mode = m
+		for slot in 4:
+			var e := input.kit_entry(slot)
+			for key in ["tap", "hold", "grow", "held"]:
+				if e.has(key):
+					on_buttons[e[key].id] = true
+			for a in e.get("combo", []):
+				on_buttons[a.id] = true
+		if ElementKits.ultimate(hero, m) != null:
+			on_buttons[ElementKits.ultimate(hero, m).id] = true
+	for id in ContentDB.abilities:
+		var a: AbilityDef = ContentDB.abilities[id]
+		if a.tree == "Fire" and FileAccess.file_exists("res://content/tree/behaviors/%s.tres" % id):
+			assert_true(on_buttons.has(id), "%s %s is on a button" % [id, a.display_name])
+			assert_true(hero.mastered.has(id), "the Fire Tester knows %s" % id)
+	client.kit_mode = 0
+	for i in 4:
+		input.switch_mode()
+	assert_eq(input.mode_name(), "Fire", "R cycles Fire, Blaze, Test 1, Test 2, back to Fire")
+	var other := Hero.new()
+	other.element = &"fire"
+	other.display_name = "Mara"
+	assert_eq(ElementKits.modes_of(other), ["Fire", "Blaze"], "only the Tester gets them")
+
+
+func test_the_test_stances_cast() -> void:
+	client.kit_mode = 2
+	hero.mana = 9999.0
+	input.press_button(B)
+	input.release_button(B)
+	await wait_physics_frames(4)
+	assert_true(_cooling(&"F10"), "Flame Wheel went off from Test 1")

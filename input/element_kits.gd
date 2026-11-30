@@ -23,6 +23,18 @@ static func modes(element: StringName) -> Array:
 	return data().elements.get(String(element), {}).get("modes", [])
 
 
+## The stances `hero` cycles through: its element's modes, plus its test_modes for the
+## element's Tester character (TestCharacters: every built ability to try).
+static func modes_of(hero: Hero) -> Array:
+	if hero == null:
+		return []
+	var kit: Dictionary = data().elements.get(String(hero.element), {})
+	var names: Array = kit.get("modes", []).duplicate()
+	if hero.display_name == TestCharacters.name_for(hero.element):
+		names.append_array(kit.get("test_modes", []))
+	return names
+
+
 ## What button `slot` (0 X, 1 Y, 2 A, 3 B) does for `hero` in `mode` (an index in
 ## modes): {"tap", "hold", "combo", "charge", "grow", "min", "in_front", "weapon": bool} with
 ## AbilityDefs (missing keys: nothing), or {} if the kit doesn't cover it (the
@@ -71,7 +83,7 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 ## The buttons of `hero`'s element in `mode` ({} without a kit).
 static func _mode(hero: Hero, mode: int) -> Dictionary:
 	var kit: Dictionary = data().elements.get(String(hero.element), {})
-	var names: Array = kit.get("modes", [])
+	var names := modes_of(hero)
 	if names.is_empty():
 		return {}
 	return kit.get(names[clampi(mode, 0, names.size() - 1)], {})
@@ -140,11 +152,11 @@ static func water_stances() -> Dictionary:
 	return out
 
 
-## Every ability in every kit (test characters master them).
+## Every ability in every kit, test stances included (test characters master them).
 static func all_ability_ids(element: StringName) -> Array[StringName]:
 	var out: Array[StringName] = []
 	var kit: Dictionary = data().elements.get(String(element), {})
-	for mode in kit.get("modes", []):
+	for mode in kit.get("modes", []) + kit.get("test_modes", []):
 		var buttons: Dictionary = kit.get(mode, {})
 		if buttons.has("ultimate") and not out.has(StringName(buttons.ultimate)):
 			out.append(StringName(buttons.ultimate))

@@ -1248,7 +1248,7 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 ## element has modes to switch.
 func switch_mode() -> bool:
 	var hero: Hero = session.local_hero()
-	var names := ElementKits.modes(hero.element) if hero != null else []
+	var names := ElementKits.modes_of(hero)
 	if names.size() < 2:
 		return false
 	client.kit_mode = (client.kit_mode + 1) % names.size()
@@ -1276,7 +1276,7 @@ var _stance_held := false
 
 func press_stance_button() -> void:
 	var hero: Hero = session.local_hero()
-	if hero == null or ElementKits.modes(hero.element).is_empty():
+	if hero == null or ElementKits.modes_of(hero).is_empty():
 		client.error("You have no element stances")
 		return
 	_stance_down = session.render_time()
@@ -1354,7 +1354,7 @@ static func _front_distance(e: Dictionary) -> int:
 ## The current mode's name ("Ice"), or "".
 func mode_name() -> String:
 	var hero: Hero = session.local_hero() if session != null else null
-	var names := ElementKits.modes(hero.element) if hero != null else []
+	var names := ElementKits.modes_of(hero)
 	return names[clampi(client.kit_mode, 0, names.size() - 1)] if not names.is_empty() else ""
 
 

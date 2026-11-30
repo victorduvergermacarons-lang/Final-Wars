@@ -43,4 +43,15 @@ func _run() -> void:
 		hero.buffs.apply(ContentDB.buffs[&"stone_skin"], sim.now)
 	await _frames(10)
 	await _shot("kit_2_wheel_and_toughness")
+	# The Fire Tester's test stances (2026-11-30).
+	game.free()
+	game = Game.new()
+	game.settings_path = "user://kit_shots_settings.cfg"
+	add_child(game)
+	game.start_solo(TestCharacters.make(&"fire", ContentDB))
+	await _frames(10)
+	for m in [2, 3]:
+		game.client.kit_mode = m
+		await _frames(4)
+		await _shot("kit_3_fire_test_%d" % (m - 1))
 	get_tree().quit()

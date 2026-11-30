@@ -1,5 +1,5 @@
 {
-	"about": "What each button does per element and stance (2026-11-28: two stances per element, each with an ultimate). Buttons: X (Square, left), Y (Triangle, top), A (Cross, bottom), B (Circle, right); R / R1 switches stance, held 2 s it uses the stance's ultimate (its timing bar is played with Space / R2). A stance without X keeps the weapon on X. Per button: tap (pressed and let go), hold (held past tap_seconds, its area grows from hold_min_size to full at hold_seconds, where it goes off by itself; let go earlier, it goes off at the size reached), grow (like a hold with no tap: from min on the first press, e.g. Flame Dash 2 tiles to 6), held (a channel that lasts while the button is held), combo (presses in a row, reset after combo_reset_seconds), charge (held, let go: longer = stronger), in_front (aimed at the tile in front of you; a number: that many tiles ahead), while_buff (another entry while you have that buff, e.g. Suffocate). Heals and buffs on allies take two presses: the first picks an ally (left stick or arrows), the second casts. Edit freely; the game reads it at start.",
+	"about": "What each button does per element and stance (2026-11-28: two stances per element, each with an ultimate). Buttons: X (Square, left), Y (Triangle, top), A (Cross, bottom), B (Circle, right); R / R1 switches stance, held 2 s it uses the stance's ultimate (its timing bar is played with Space / R2). A stance without X keeps the weapon on X. Per button: tap (pressed and let go), hold (held past tap_seconds, its area grows from hold_min_size to full at hold_seconds, where it goes off by itself; let go earlier, it goes off at the size reached), grow (like a hold with no tap: from min on the first press, e.g. Flame Dash 2 tiles to 6), held (a channel that lasts while the button is held), combo (presses in a row, reset after combo_reset_seconds), charge (held, let go: longer = stronger), in_front (aimed at the tile in front of you; a number: that many tiles ahead), while_buff (another entry while you have that buff, e.g. Suffocate). test_modes: more stances only the element's Tester character gets, after the others (the abilities no stance uses yet, to try them). Heals and buffs on allies take two presses: the first picks an ally (left stick or arrows), the second casts. Edit freely; the game reads it at start.",
 	"hold_seconds": {"weapon": 2.0, "element": 1.0},
 	"tap_seconds": 0.2,
 	"hold_min_size": 0.3,
@@ -24,6 +24,20 @@
 				"A": {"tap": "F11"},
 				"B": {"tap": "F04"},
 				"ultimate": "F17"
+			},
+			"test_modes": ["Test 1", "Test 2"],
+			"Test 1": {
+				"X": {"tap": "F09"},
+				"Y": {"tap": "F14"},
+				"A": {"tap": "F15"},
+				"B": {"tap": "F10"},
+				"ultimate": "F16"
+			},
+			"Test 2": {
+				"X": {"tap": "F22"},
+				"Y": {"tap": "F23"},
+				"A": {"tap": "F08"},
+				"B": {"tap": "F21"}
 			}
 		},
 		"water": {
