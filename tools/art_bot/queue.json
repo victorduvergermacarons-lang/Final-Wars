@@ -6166,6 +6166,145 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "CL-05",
+   "asset": "Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/low_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/mid_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/high_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with a shallow hollow carved under an overhanging lip, the dark band is that hollow in shadow, grass lip on top. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/carved_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/ivy_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the middle notch to the foot, wet dark stone beside it, grass lip on top. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/fall_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/low_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/mid_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/high_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Make four loose scree props for the foot of a grey-brown boulder cliff: top-left a low pile of fallen stones, top-right a scatter of small pebbles, bottom-left two half-buried rocks with a grass tuft, bottom-right a long low spill of gravel and stones. Keep four separate isometric props, one per quarter, same size, top-left light and soft shading. No dark outline, no ground tile under them, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/scree_base_a.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Make four small plants for the foot of a cliff: top-left a tall tuft of wild grass, top-right a green fern, bottom-left a grass tuft around a small grey stone, bottom-right a low fern with clover and a tiny white flower. Keep four separate isometric props, one per quarter, same size, top-left light and soft shading. No dark outline, no ground tile under them, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/scree_base_b.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
   }
  ]
 }
