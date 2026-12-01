@@ -2799,6 +2799,32 @@ User requests after playing round 4.
   where it ends (Lunge, `hit_range`) still stops beside the first unit.
 - Tests in `test_element_kits.gd`, `test_stance_ultimates.gd`.
 
+## Air physics on the stances branch, the test grid's descriptions (branch `feature/stances-ultimates`, 2026-12-01)
+
+User request: every Air ability on this branch, a test stance for them, and a full
+description on hover.
+- **Merge:** `feature/stances-ultimates` fast-forwarded to `feature/air-physics` (which
+  held all of this branch's work): the air physics and all 21 Air abilities (see **Air
+  physics**). Its choices hold here: Air Step is a 10 s glide (was a 1.7-tile dash with 3
+  charges), Air Scooter a 12 s ride (was a toggle), Tornado dragged with the mouse, Gust a
+  held channel; the kit buttons are unchanged.
+- **Test stance:** the Air Tester's Test grid (as every Tester's, **The Testers' test
+  stance**) lists every built Air ability: Air stance, Gale stance, then the 15 others.
+  Eye of the Storm (A21, Hurricane's passive upgrade) and Wind's Grace (A23, a passive)
+  aren't squares.
+- **Hover description** (`TestAbilityGrid._make_custom_tooltip`, `description_lines`): on
+  paper, the icon, name, ID, tree and tier, then what it does (the sheet's Effect), in
+  numbers for this hero (`ItemTooltip.ability_lines`: aim, range, mana, cooldown, effects,
+  scaling, Mastery from use), the sheet's Targeting Details, which stance it sits in, and
+  how a click uses it.
+- **Air descriptions:** the sheet's Effect (and Targeting Details where they changed) for
+  14 Air abilities rewritten to how they play since the air physics
+  (`tools/once/air_descriptions_sheet.ps1`), so every tooltip says it right.
+- **Tooltips' range:** an ability whose hitbox reaches 2 tiles or more shows that reach (its
+  `max_range` can be stale, e.g. Tornado showed "range 1").
+- Test in `test_element_kits.gd`; shot `kit_3_test_stance_air_tooltip` in
+  `tests/visual/kit_shots.tscn`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3667,6 +3693,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-01 | The air physics on `feature/stances-ultimates` (a fast-forward), the Air Tester's Test grid holding every Air ability, full descriptions on hover; the Air sheet texts rewritten to the new gameplay | User request. Mine: the air branch's versions of Air Step (glide), Air Scooter (ride), Tornado and Gust kept (the user didn't say otherwise; offered to put the kit versions back); the tooltip on paper with the sheet's Effect and Targeting Details, the numbers, the stance and the click; passives (Eye of the Storm, Wind's Grace) left out of the grid; tooltips show a hitbox's reach when it is 2 tiles or more. See **Air physics on the stances branch**. |
 | 2026-11-30 | Merged `feature/stances-ultimates` (Fire kit rounds 3–5, Tester test stances, the phase-1 Air looks on casts) into `feature/air-physics` | One conflict in kind: that branch also started Air looks from cast events (`start_air_from_event`, marked in `_add_fire_look`, Gust puffing 45 frames). This branch's path replaces it: `_add_air_look` marks Air casts and runs the host's Air rules, `FireEffects.start_air` starts every Air ability's look and follows host positions, and Gust's puffs last while its channel is held. `_add_fire_look` is Fire only again. |
 | 2026-11-30 | Air physics phases 4–5: performance, co-op, tests, docs | My choices: wind-only looks sample a 2-cell (streaks and steam 4-cell) grid per step; mist capped at 256 (a rope torn apart in a storm made 800; the heal is the host's); an area already up when a player arrives gets its look from the host's area, aged by its elapsed time (an area younger than 0.5 s waits for its cast event); Air Sphere flings on its caster's next cast of anything, as the bench. Found while checking: channelled Air abilities (Gust, Suffocate) emitted a cast on every tick, so their air and host rules restarted each tick; they now start once. Pre-existing, not fixed: `run_party_check.sh fire` fails the same way on the commit before this work (the late guest is never counted), `test_input_buffer.gd` doesn't parse, and the two-wolf balance test and a pad-menu test fail. |
 | 2026-11-30 | Air physics phase 3 (the 21 Air abilities' gameplay) built; the looks wired to cast events | Host: `AirEntities` (Tornado dragged with `air_drag` intents, Hurricane and the Eye of the Storm, Storm Front, Pressure Lock, Updraft's slam, Air Sphere's reflect, the scooter's shove) in every snapshot (`air`); movement through `AirMove`; debug `cast <ability> [x y]`. My choices: hits as small abilities (`content/abilities/air_*_hit.tres`, tree Air for Mastery); an ability whose gameplay the Air rules run may have no effects (`AbilityDef.gameplay_by_rules`); Pressure Lock closes on the aimed point within 6 tiles, as the bench (its target point); Updraft throws its target and anyone in the column for 2 s; Air Sphere goes on the target, else the unit nearest the aim, else you; a glide crosses holes (`Mover.resolve_terrain`). **Wind charges kept** (changing the plan row's "nothing builds them"): Air Step builds one per cast, the scooter one every 2 s under its 12 s `air_scooter` buff, and a hit knocks you off (the ride ends with the buff); Air Step's dash and 3 charges are gone. Gust's old `gust_wind` sprite is dropped (the air draws it). Glide puffs come from each gliding hero's velocity, so every player's glide puffs alike. |

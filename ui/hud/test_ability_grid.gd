@@ -94,9 +94,57 @@ func _gui_input(event: InputEvent) -> void:
 
 func _get_tooltip(at_position: Vector2) -> String:
 	var a := ability_at(at_position)
-	if a == null:
-		return ""
-	return "%s (%s)\nClick: use it, at the nearest enemy" % [a.display_name, a.id]
+	return String(a.id) if a != null else "" # the tooltip itself: _make_custom_tooltip
+
+
+## The full description of a square's ability (2026-12-01, user request): what it does
+## (the sheet's Effect and Targeting Details), then in numbers for this hero now
+## (ItemTooltip.ability_lines: aim, range, mana, cooldown, each effect, scaling), where it
+## sits in the kits, and how to use it from here.
+func _make_custom_tooltip(for_text: String) -> Object:
+	var a: AbilityDef = ContentDB.abilities.get(StringName(for_text))
+	var hero := _hero()
+	if a == null or hero == null:
+		return null
+	var l := RichTextLabel.new()
+	l.bbcode_enabled = true
+	l.fit_content = true
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(TOOLTIP_WIDTH, 0)
+	for font in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
+		l.add_theme_font_size_override(font, ItemTooltip.TOOLTIP_FONT_SIZE)
+	l.text = "\n".join(description_lines(a, hero, hud.session.rules(), hud.session.now(), ElementKits.test_rows(hero)))
+	# On paper, like item tooltips: its colours are ink colours.
+	l.add_theme_color_override("default_color", UiPalette.INK)
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UiPalette.paper_panel())
+	box.add_child(l)
+	return box
+
+
+const TOOLTIP_WIDTH := 360.0
+
+
+## The tooltip's lines (BBCode), apart for tests.
+static func description_lines(a: AbilityDef, hero: Hero, rules: CombatRules, now: float, rows: Array = []) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var icon := Icons.of_ability(a)
+	var title := "[b]%s[/b]  (%s, %s tier %d)" % [a.display_name, a.id, a.tree, a.tier]
+	out.append((Icons.bbcode(icon) + "  " if icon != null else "") + title)
+	var row: Dictionary = a.sheet if a.sheet is Dictionary else {}
+	var details := str(row.get("targeting_details", ""))
+	var lines := ItemTooltip.ability_lines(a, hero, rules, now)
+	out.append_array(lines) # starts with the Effect text (the ability's description)
+	if details != "":
+		out.append("[color=%s]Aim: %s[/color]" % [ItemTooltip.GREY, details])
+	var where := ""
+	for r in rows:
+		if r.label != "" and r.abilities.has(a):
+			where = r.label
+	if where != "":
+		out.append("In the kits: %s" % where)
+	out.append("[color=%s]Click: use it (at the nearest enemy, else 3 tiles ahead)[/color]" % ItemTooltip.GREY)
+	return out
 
 
 func _draw() -> void:

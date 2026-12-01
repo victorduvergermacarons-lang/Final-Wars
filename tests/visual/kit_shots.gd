@@ -54,6 +54,14 @@ func _run() -> void:
 		game.client.kit_mode = 2
 		await _frames(4)
 		await _shot("kit_3_test_stance_%s" % e)
+		if e == &"air":
+			# The hover description (2026-12-01): Tornado's, shown as its tooltip would be.
+			var grid: TestAbilityGrid = game.get_node("Hud").test_grid
+			var panel: Control = grid._make_custom_tooltip("A10")
+			panel.position = Vector2(40, 140)
+			game.get_node("Hud").add_child(panel)
+			await _frames(4)
+			await _shot("kit_3_test_stance_air_tooltip")
 	# Fire round 3 (2026-11-30): Square's punches, the passives under the wheel.
 	game.free()
 	game = Game.new()

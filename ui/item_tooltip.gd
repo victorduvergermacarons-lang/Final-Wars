@@ -104,8 +104,12 @@ static func ability_lines(ability: AbilityDef, hero: Hero, rules: CombatRules, n
 	var how: PackedStringArray = []
 	if ability.targeting != AbilityDef.TargetingMode.LEGACY:
 		how.append(TARGETING[ability.targeting])
-	if ability.max_range > 1 or ability.targeting == AbilityDef.TargetingMode.GROUND:
-		how.append("range %s%d" % ["%d–" % ability.min_range if ability.min_range > 1 else "", ability.max_range])
+	# The hitbox's reach where it has one (free movement): max_range can be stale on it.
+	var reach := float(ability.max_range)
+	if ability.hitbox != null and ability.hitbox.reach >= 2.0 and ability.targeting != AbilityDef.TargetingMode.SELF:
+		reach = ability.hitbox.reach
+	if reach > 1.0 or ability.targeting == AbilityDef.TargetingMode.GROUND:
+		how.append("range %s%s" % ["%d–" % ability.min_range if ability.min_range > 1 else "", String.num(snappedf(reach, 0.1), 1).trim_suffix(".0")])
 	elif ability.max_range == 1 and ability.target != AbilityDef.TargetType.SELF:
 		how.append("adjacent")
 	if ability.area_radius > 0:

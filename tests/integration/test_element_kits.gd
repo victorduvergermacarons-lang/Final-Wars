@@ -616,3 +616,23 @@ func test_dashes_go_through_enemies() -> void:
 	var end: Vector2 = host.move.to_point if host.move.gliding else host.move.pos
 	assert_lt(end.y, foe.move.pos.y, "past the enemy in its way")
 	assert_gt(end.distance_to(foe.move.pos), foe.move.radius + host.move.radius - 0.05, "not inside it")
+
+
+## The test grid's hover description (2026-12-01): every Air ability (21 since the air
+## physics) is in the Air Tester's grid, and each square describes what it does.
+func test_the_air_testers_grid_holds_every_air_ability_with_a_full_description() -> void:
+	var t := Hero.new()
+	t.element = &"air"
+	t.display_name = TestCharacters.name_for(&"air")
+	var listed := {}
+	var rows := ElementKits.test_rows(t)
+	for r in rows:
+		for a in r.abilities:
+			listed[a.id] = true
+	for id in ["A02", "A04", "A06", "A07", "A10", "A11", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A22"]: # A21 (Eye of the Storm) is a passive upgrade of Hurricane
+		assert_true(listed.has(StringName(id)), "%s in the Air grid" % id)
+	var tornado: AbilityDef = ContentDB.abilities[&"A10"]
+	var text := "\n".join(TestAbilityGrid.description_lines(tornado, hero, ContentDB.rules, 0.0, rows))
+	assert_string_contains(text, "Tornado")
+	assert_string_contains(text, "drag", "what it does, from the sheet")
+	assert_string_contains(text, "In the kits: Air stance", "where it sits")
