@@ -6557,6 +6557,373 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "TR-04",
+   "asset": "Tidereach vegetation (swamp-jungle look draft)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will cover it. No leaves, no ground. Buttress roots spread wide to both sides. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      192
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will cover it. No leaves, no ground. The trunk leans slightly left, roots heavier on the left. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      192
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will cover it. No leaves, no ground. A thicker trunk with a hollow between two roots. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      192
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will cover it. No leaves, no ground. A slimmer trunk, roots spreading more to the right. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      192
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Wide and flat. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Rounder and taller, with more vines. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Lopsided, heavier on the right. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Broken into three big leaf clumps with small gaps between them. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Fronds spread evenly. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Fronds taller and more upright. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Low and wide, drooping fronds. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. A smaller fern with five fronds. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. Six stalks, three cattails. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. Four tall stalks, two cattails, leaning right. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. A dense clump of short reeds, one cattail. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Roots spread evenly. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Taller arches, roots spread wider. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Roots tangled and lower, more leaves on top. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. Three pads, one with a small pale flower. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      16
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. Two big pads and one small one. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      16
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. One big pad with a pink flower and a bud. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      16
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Four vines, one ending in a curled tip. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      96
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Three vines of different lengths, one with a small flower. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      96
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    },
+    {
+     "subject": "Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Five thin vines close together like a curtain. Soft light from the top-left, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      96
+     ],
+     "negative": "dark outline, black outline, ground, grass tile, floor, shadow, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "color_file": "approved/TR-02-3.png"
+    }
+   ]
   }
  ]
 }
