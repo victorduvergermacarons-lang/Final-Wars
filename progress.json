@@ -13603,6 +13603,56 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-08-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-08/JT-08-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-08-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-08/JT-08-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-08-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-08/JT-08-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-08-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-08/JT-08-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-08-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-08/JT-08-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13652,27 +13702,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-21",
-      "made": [
-        "FX-09-1",
-        "FX-09-2",
-        "FX-08-1",
-        "FX-08-2",
-        "FX-08-3",
-        "FX-08-4",
-        "FX-08-5",
-        "FX-08-6",
-        "PL-01-3+8dir",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o",
-        "FX-07-1+boulder-bursts-up-out-of-cracked-ground-",
-        "FX-07-1+boulder-bobs-gently-up-and-down-in-the-a",
-        "FX-07-1+boulder-tumbles-end-over-end-through-the",
-        "FX-07-1+boulder-smashes-into-the-ground-rock-fra"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-21",
       "made": [
@@ -14786,6 +14815,18 @@
         "JT-07-3",
         "JT-07-4",
         "JT-07-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "JT-08-1",
+        "JT-08-2",
+        "JT-08-3",
+        "JT-08-4",
+        "JT-08-5"
       ],
       "failed": [],
       "stopped": ""
