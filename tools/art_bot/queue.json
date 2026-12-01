@@ -6924,6 +6924,83 @@
      "color_file": "approved/TR-02-3.png"
     }
    ]
+  },
+  {
+   "id": "JT-01",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots and a rounded canopy of deep green leaf clumps about as wide as the canvas, lit from the top-left, darker underneath, a few hanging vines. Deep greens, moss green, olive, warm brown bark. Soft shading, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, text, frame, teal, cyan, blue",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots and a broad canopy of deep green leaf clumps, much wider than it is tall, lit from the top-left, darker underneath, a few hanging vines. Deep greens, moss green, olive, warm brown bark. Soft shading, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, text, frame, teal, cyan, blue",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots and a very wide umbrella-shaped canopy of deep green leaf clumps spreading far out to both sides, lit from the top-left, darker underneath, hanging vines. Deep greens, moss green, olive, warm brown bark. Soft shading, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, text, frame, teal, cyan, blue",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots under an enormous canopy of deep green leaf clumps spreading across the whole width, its lower edge hanging low around the trunk, lit from the top-left, hanging vines. Deep greens, moss, olive, warm brown bark. Soft shading, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, text, frame, teal, cyan, blue",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant rainforest tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A tall straight brown trunk with wide buttress roots holding up a huge flat-topped canopy of layered deep green leaf clumps that covers the whole width, lit from the top-left, darker underneath, long hanging vines. Deep greens, moss, olive, warm brown bark. Soft shading, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, text, frame, teal, cyan, blue",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
