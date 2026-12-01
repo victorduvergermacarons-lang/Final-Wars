@@ -7155,6 +7155,83 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-04",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. Two brown trunks twisted together, about 70 pixels wide at the base, with aerial roots. Canopy of dark green leaf clumps about 250 pixels wide and 80 pixels tall, with ferns and moss growing on the branches. Only the tree, nothing under it. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A brown trunk about 60 pixels wide at the base with huge buttress roots. Canopy in three stacked flat layers of green leaves, about 310 pixels wide and 85 pixels tall, with thin vines hanging from each layer. Only the tree, nothing under it. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A brown banyan trunk about 70 pixels wide with aerial roots dropping down like extra trunks. Canopy of dark green leaf clumps about 370 pixels wide and 90 pixels tall, edges drooping low on both sides. Only the tree, nothing under it. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A tall brown trunk about 45 pixels wide with buttress roots and bare branches, holding a canopy of big separate leaf clouds about 370 pixels wide and 70 pixels tall, deep green with olive highlights, gaps between clouds. Only the tree, nothing under it. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A mossy brown trunk about 55 pixels wide with buttress roots, wrapped in climbing vines with a few red flowers. Canopy of dense dark green leaf clumps about 180 pixels wide and 80 pixels tall. Only the tree, nothing under it. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
