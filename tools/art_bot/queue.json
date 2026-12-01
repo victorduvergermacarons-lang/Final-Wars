@@ -7078,6 +7078,83 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-03",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A thick brown trunk with buttress roots about 60 pixels wide at the base. Its canopy of deep green leaf clumps is about 180 pixels wide and 70 pixels tall, lower edge hanging low around the trunk, a few vines. Only this one tree. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A thick brown trunk with buttress roots about 60 pixels wide at the base. Its canopy of dense green leaf clumps is about 250 pixels wide and 75 pixels tall, spreading far past the trunk on both sides, hanging vines. Only this one tree. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant banyan tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A gnarled brown trunk about 60 pixels wide at the base with aerial roots. Its canopy of dense green leaf clumps is about 310 pixels wide and 80 pixels tall, spreading across the whole width. Only this one tree. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant rainforest tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A thick brown trunk about 60 pixels wide at the base with buttress roots. Its enormous canopy of layered deep green leaf clumps is about 370 pixels wide and 85 pixels tall, covering the whole width, hanging vines. Only this one tree. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant kapok tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A tall brown trunk about 50 pixels wide at the base with fin-shaped buttress roots and long sideways branches. Its flat umbrella canopy of green leaf clumps is about 370 pixels wide and 60 pixels tall. Only this one tree. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
