@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-499 of 510 stills done. Newest first. These are drafts: copy the
+504 of 515 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -538,6 +538,36 @@ keepers into the game's `assets/` folder by hand.
 ![JT-08-5](art/JT-08/JT-08-5_2026-12-01.png)
 
 <sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 55 pixels wide with buttress roots and climbing vines. Long sideways branches reach both edges, carrying round clouds of glossy dark green leaves with a few orange fruits, canopy about 60</sub>
+
+### JT-09-1 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-09-1](art/JT-09/JT-09-1_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 50 pixels wide with buttress roots. Long sideways branches reach both edges, each ending in its own cloud of round leaves in dark and mid greens; the clouds join into one canopy about 55 </sub>
+
+### JT-09-2 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-09-2](art/JT-09/JT-09-2_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A twisted brown trunk about 55 pixels wide with buttress roots. Long sideways branches reach both edges, each ending in its own cloud of feathery dark green leaves; the clouds join into one canopy about 55 p</sub>
+
+### JT-09-3 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-09-3](art/JT-09/JT-09-3_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 60 pixels wide with buttress roots and moss. Long sideways branches reach both edges, each ending in a cloud of drooping olive and deep green leaves; the clouds join into one canopy about</sub>
+
+### JT-09-4 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-09-4](art/JT-09/JT-09-4_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 50 pixels wide with buttress roots. Long sideways branches reach both edges, each ending in its own cloud of round deep green leaves with a few pink flowers; the clouds join into one cano</sub>
+
+### JT-09-5 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-09-5](art/JT-09/JT-09-5_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 45 pixels wide with buttress roots. Long sideways branches reach both edges, each ending in its own cloud of round leaves in deep and yellow-green; the clouds join into one canopy about 5</sub>
 
 ### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 

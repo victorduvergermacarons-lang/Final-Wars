@@ -13653,6 +13653,56 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-09-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-09/JT-09-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-09-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-09/JT-09-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-09-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-09/JT-09-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-09-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-09/JT-09-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-09-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-09/JT-09-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13702,27 +13752,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-21",
-      "made": [
-        "FX-10-2",
-        "FX-10-3",
-        "FX-10-4",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o@east",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-east",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o@north",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-west",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o@west",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o@south-west",
-        "PL-01-3+stone-armour-cracks-all-over-and-falls-o@south",
-        "FX-08-5+the-spiralling-wind-sweeps-outward-to-th",
-        "FX-08-5+the-spiral-of-wind-spins-and-shoots-to-t"
-      ],
-      "failed": [
-        "FX-10-1"
-      ],
-      "stopped": ""
-    },
     {
       "date": "2026-11-21",
       "made": [
@@ -14827,6 +14856,18 @@
         "JT-08-3",
         "JT-08-4",
         "JT-08-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "JT-09-1",
+        "JT-09-2",
+        "JT-09-3",
+        "JT-09-4",
+        "JT-09-5"
       ],
       "failed": [],
       "stopped": ""
