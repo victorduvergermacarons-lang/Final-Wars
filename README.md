@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-484 of 495 stills done. Newest first. These are drafts: copy the
+489 of 500 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -448,6 +448,36 @@ keepers into the game's `assets/` folder by hand.
 ![JT-05-5](art/JT-05/JT-05-5_2026-12-01.png)
 
 <sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown trunk about 55 pixels wide with buttress roots and a few climbing vines. Canopy of dense dark green leaf clumps about 185 pixels wide and 70 pixels tall, as wide as the picture. The whole tree is in the picture, empty space</sub>
+
+### JT-06-1 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-06-1](art/JT-06/JT-06-1_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown trunk about 50 pixels wide with buttress roots and long sideways branches. Canopy of many round leaf clouds about 380 pixels wide and 60 pixels tall, deep green with olive highlights. Empty space above the canopy; the canop</sub>
+
+### JT-06-2 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-06-2](art/JT-06/JT-06-2_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown banyan trunk about 70 pixels wide with aerial roots hanging like curtains from the branches. Canopy of dark green leaf clumps about 380 pixels wide and 65 pixels tall, edges drooping low. Empty space above the canopy; the c</sub>
+
+### JT-06-3 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-06-3](art/JT-06/JT-06-3_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown trunk about 60 pixels wide with buttress roots. Canopy in three stacked flat tiers of broad green leaves, about 310 pixels wide and 70 pixels tall, vines hanging from each tier. Empty space above the canopy; the canopy reac</sub>
+
+### JT-06-4 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-06-4](art/JT-06/JT-06-4_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown strangler fig trunk about 60 pixels wide, a net of twisted roots. Canopy of dense dark green leaf clumps about 310 pixels wide and 65 pixels tall, with moss and ferns on the branches. Empty space above the canopy; the canop</sub>
+
+### JT-06-5 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-06-5](art/JT-06/JT-06-5_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown trunk about 55 pixels wide with buttress roots and climbing vines. Canopy of dense green leaf clumps about 250 pixels wide and 70 pixels tall, a few hanging vines. Empty space above the canopy; the canopy reaches the left a</sub>
 
 ### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 

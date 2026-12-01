@@ -13503,6 +13503,56 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-06-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-06/JT-06-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-06-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-06/JT-06-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-06-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-06/JT-06-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-06-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-06/JT-06-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-06-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-06/JT-06-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13552,14 +13602,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-20",
-      "made": [
-        "NP-02-1+fire-cast@east"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-21",
       "made": [
@@ -14766,6 +14808,18 @@
         "JT-05-3",
         "JT-05-4",
         "JT-05-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "JT-06-1",
+        "JT-06-2",
+        "JT-06-3",
+        "JT-06-4",
+        "JT-06-5"
       ],
       "failed": [],
       "stopped": ""
