@@ -13553,6 +13553,56 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-07-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-07/JT-07-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-07-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-07/JT-07-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-07-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-07/JT-07-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-07-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-07/JT-07-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-07-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-07/JT-07-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13602,102 +13652,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-21",
-      "made": [
-        "PL-01-3",
-        "FX-07-1",
-        "FX-07-2",
-        "FX-07-3",
-        "FX-07-4",
-        "FX-07-5",
-        "FX-07-6",
-        "FX-07-7",
-        "FX-07-8",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one",
-        "PL-01-1+airbending-palm-light-step-forward-thrus",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s",
-        "PL-01-1+firebending-punch-very-fast-straight-jab",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide@east",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide@north-east",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide@north",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide@north-west",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide@west",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide@south-west",
-        "PL-01-1+earthbending-root-drops-into-a-very-wide@south",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@east",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-east",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-west",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@west",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south-west",
-        "PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho@east",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-east",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-west",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho@west",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south-west",
-        "PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@east",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-east",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-west",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@west",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south-west",
-        "PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an@east",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-east",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-west",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an@west",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south-west",
-        "PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one@east",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one@north-east",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one@north",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one@north-west",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one@west",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one@south-west",
-        "PL-01-1+waterbending-whip-quick-pull-back-of-one@south",
-        "PL-01-1+airbending-palm-light-step-forward-thrus@east",
-        "PL-01-1+airbending-palm-light-step-forward-thrus@north-east",
-        "PL-01-1+airbending-palm-light-step-forward-thrus@north",
-        "PL-01-1+airbending-palm-light-step-forward-thrus@north-west",
-        "PL-01-1+airbending-palm-light-step-forward-thrus@west",
-        "PL-01-1+airbending-palm-light-step-forward-thrus@south-west",
-        "PL-01-1+airbending-palm-light-step-forward-thrus@south",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s@east",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-east",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s@north",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-west",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s@west",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s@south-west",
-        "PL-01-1+airbending-gust-winds-both-arms-to-one-s@south",
-        "PL-01-1+firebending-punch-very-fast-straight-jab@east",
-        "PL-01-1+firebending-punch-very-fast-straight-jab@north-east",
-        "PL-01-1+firebending-punch-very-fast-straight-jab@north",
-        "PL-01-1+firebending-punch-very-fast-straight-jab@north-west",
-        "PL-01-1+firebending-punch-very-fast-straight-jab@west",
-        "PL-01-1+firebending-punch-very-fast-straight-jab@south-west",
-        "PL-01-1+firebending-punch-very-fast-straight-jab@south",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at@east",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-east",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at@north",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-west",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at@west",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at@south-west",
-        "PL-01-1+firebending-kick-fast-roundhouse-kick-at@south"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-21",
       "made": [
@@ -14820,6 +14774,18 @@
         "JT-06-3",
         "JT-06-4",
         "JT-06-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "JT-07-1",
+        "JT-07-2",
+        "JT-07-3",
+        "JT-07-4",
+        "JT-07-5"
       ],
       "failed": [],
       "stopped": ""
