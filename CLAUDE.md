@@ -2799,6 +2799,38 @@ User requests after playing round 4.
   where it ends (Lunge, `hit_range`) still stops beside the first unit.
 - Tests in `test_element_kits.gd`, `test_stance_ultimates.gd`.
 
+## Fire kit round 6, ultimates charged with their bar (branch `feature/stances-ultimates`, 2026-12-01)
+
+User requests after playing round 5.
+- **Jet Propulsion across a map change:** the flight carried over but the new map's fire view
+  never restarted its flames. A view now starts the jet's flames under any hero already flying
+  (`FireEffects._late_jets`; also for a player arriving late).
+- **Fire Punch and Fire Kick hit half as hard:** power 0.5 (1.0), Kick 0.4 (0.8) and its burn
+  0.3 (0.6).
+- **Combustion Blast:** its flames cool and fade about twice as fast and launch less (`cool`
+  0.065, `fade` 0.028, `launch` 2.4 at Mastery 0), so they die out before the fire window's
+  square edge.
+- **Flame Wheel** has its own look: a wheel of 3 flaming spokes (`wspoke` 3 sources along
+  each of `wn` spokes, `FireKinds` "wheel") sweeping the whole damage disc, instead of
+  Combustion Blast's ring at the edge.
+- **Fireball** (Fire's Triangle hold) aims at the nearest enemy (`hold_aim` "enemy"). The host
+  already burst on the first enemy or wall; the drawn fireball now bursts where the host's
+  `explosion` event says (`FireEffects._boom_fireball`), not by its own reckoning, so the
+  burst and the damage come together.
+- **Inferno:** no warning (`telegraph_seconds` 0, look `itele` 0): it burns the moment it is
+  released, catching on every tile at once (`TRAIL_LOOKS`, patches lit); 3.0 tiles (2.5; look
+  `irad` 48 cells). While held, its rain falls round the hero as wide as the hold has grown
+  (`FireEffects.hold_inferno`, this player's screen only: the host hears of it on release).
+  Its window is centred on its circle (round the hero it sat to one side). The red area while
+  held is the block circle the host burns (`AimPreview`: it was a square).
+- **Ultimates charge with their bar:** R1 / R held past a tap (0.2 s) starts the stance's
+  ultimate and its timing bar at once; Space / R2 plays it while R1 is held; the hold fills
+  with the bar (0.2 + 2 s) and the ultimate goes off then, not on the press
+  (`WorldSim._played_out`: an ultimate played to the end waits for its bar's end, with no
+  grace after it). Let go before that: the bar stops, nothing paid, no stance switch
+  (`cancel_bar`).
+- Tests in `test_fire_abilities.gd`, `test_element_kits.gd`.
+
 ## Air physics on the stances branch, the test grid's descriptions (branch `feature/stances-ultimates`, 2026-12-01)
 
 User request: every Air ability on this branch, a test stance for them, and a full
@@ -3737,6 +3769,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-01 | Fire round 6: jet flames restored after a map change; Fire Punch and Kick half damage; Combustion Blast's flames die out sooner; Flame Wheel a spinning spoked wheel; Fireball at the nearest enemy, drawn bursting where the host bursts; Inferno burns on release, 3 tiles, rain while held, preview = its tiles; ultimates' bars run while R1 is held and they go off as it fills | User requests. Mine: the cause of the map bug (the flight carried over, its flames didn't); Combustion Blast made to fade faster rather than given a bigger window; the spoked wheel for Flame Wheel; the held Inferno's rain only on the player's own screen; R1 held past 0.2 s starts the bar, the full hold is 0.2 + the bar's length; letting go early cancels with no stance switch. See **Fire kit round 6**. |
 | 2026-12-01 | Air kit round 2: Hurricane centred on the hero and following him; Tornado on Gale's Circle hold, sent straight ahead; Gust on Air's Triangle held; Wind Walk / hold Weightless on Gale's Square; the scooter 20% faster with the hero standing on the ball; charges shown on the wheel; spells need no target | User requests. Mine: Gust and Updraft aim at the nearest enemy; Tornado starts a tile ahead and goes 2.5 tiles/s; Wind Fists stays on Air's Square only; a targeted spell with nobody in reach goes to the enemy nearest the aim, else whiffs (paid and shown, no effect), in instant combat only; the scooter ×1.5 (20% over Jet's ×1.25). |
 | 2026-12-01 | Air kit round 1: Wind Fists on Square in both stances (no weapon), Hurricane the ultimate, the old Air Step dash (3 charges, 3 s each), Updraft on Circle's hold, Air Scooter a toggle on L3 / R3 / Shift ended by a cast, a hit or a second press, as fast as Jet Propulsion; Gale's Cross empty; an Abilities sheet in Controls.xlsx; air drawn behind terrain fixed | User requests and answer (Gale Cross empty). Mine: the old Air Step kept its 10 s hole-crossing glide buff; Updraft aims at the nearest enemy; Tornado loses its ultimate bar to Hurricane; R3 rides because Air has no passives; the scooter no longer uses the bench's ride movement (plain walking ×1.25 under the buff); the scooter's shove keyed on its buff. See **Air kit round 1**. |
 | 2026-12-01 | The air physics on `feature/stances-ultimates` (a fast-forward), the Air Tester's Test grid holding every Air ability, full descriptions on hover; the Air sheet texts rewritten to the new gameplay | User request. Mine: the air branch's versions of Air Step (glide), Air Scooter (ride), Tornado and Gust kept (the user didn't say otherwise; offered to put the kit versions back); the tooltip on paper with the sheet's Effect and Targeting Details, the numbers, the stance and the click; passives (Eye of the Storm, Wind's Grace) left out of the grid; tooltips show a hitbox's reach when it is 2 tiles or more. See **Air physics on the stances branch**. |

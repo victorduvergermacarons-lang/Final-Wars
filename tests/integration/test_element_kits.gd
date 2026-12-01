@@ -294,19 +294,52 @@ func test_the_stance_button_switches_on_a_tap() -> void:
 	assert_eq(input.mode_name(), "Fire", "and back")
 
 
-func test_holding_the_stance_button_two_seconds_uses_the_ultimate() -> void:
+func test_holding_the_stance_button_runs_the_ultimate_bar_and_casts_when_it_fills() -> void:
+	# 2026-12-01 (user): the bar runs while R1 is held, R2 plays it, and the ultimate goes
+	# off as the hold fills (the bar's end), not on the R2 press.
 	ContentDB.rules.timing_bars_enabled = true
+	hero.mana = 999.0
 	input.press_stance_button()
-	input._stance_down -= 1.0
-	input._update_stance_button()
-	assert_almost_eq(input.stance_progress(), 0.5, 0.05, "halfway there")
-	input._stance_down -= 1.1
+	input._stance_down -= 0.3
 	input._update_stance_button()
 	await wait_physics_frames(3)
-	assert_eq(hero.casting.get("kind"), "timing", "Combustion Blast starts its timing bar")
+	assert_eq(hero.casting.get("kind"), "timing", "past a tap: Combustion Blast's bar runs")
+	assert_eq(hero.casting.ability.id, &"F18")
+	var bar: TimingBarDef = hero.casting.ability.timing_bar
+	var zone: Vector2 = bar.zones[0]
+	session.send_intent({"type": "timing_press", "at": (zone.x + zone.y) / 2.0})
+	await wait_physics_frames(3)
+	assert_eq(hero.casting.get("kind"), "timing", "played in the zone: it waits for the bar's end")
+	await wait_seconds(bar.seconds + 0.2)
+	assert_true(hero.casting.is_empty(), "the bar ended: the ultimate went off")
+	assert_gt(hero.cooldowns.ability_remaining(ContentDB.abilities[&"F18"].cooldown_key(), session.now()), 0.0, "paid")
 	assert_eq(input.mode_name(), "Fire", "no switch after an ultimate")
+	ContentDB.rules.timing_bars_enabled = false
+
+
+func test_letting_go_of_the_stance_button_early_stops_the_ultimate_bar() -> void:
+	ContentDB.rules.timing_bars_enabled = true
+	hero.mana = 999.0
+	input.press_stance_button()
+	input._stance_down -= 0.5
+	input._update_stance_button()
+	await wait_physics_frames(3)
+	assert_eq(hero.casting.get("kind"), "timing")
 	input.release_stance_button()
-	assert_eq(input.mode_name(), "Fire", "letting go after it doesn't switch either")
+	await wait_physics_frames(3)
+	assert_true(hero.casting.is_empty(), "let go early: the bar stops")
+	assert_eq(hero.cooldowns.ability_remaining(ContentDB.abilities[&"F18"].cooldown_key(), session.now()), 0.0, "nothing paid")
+	assert_eq(input.mode_name(), "Fire", "and no stance switch")
+	ContentDB.rules.timing_bars_enabled = false
+
+
+func test_fireball_held_aims_at_the_nearest_enemy() -> void:
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var foe := sim.add_enemy(_dummy(), hero.tile() + Vector2i(0, 3))
+	input.mouse_override = Iso.to_screen(hero.move.pos + Vector2(-3, 0), session.grid().height_at(hero.tile()))
+	var e: Dictionary = input.kit_entry(Y)
+	var out: Dictionary = input.aimed(e, "hold_aim", e.hold)
+	assert_lt(Vector2(out.aim_at).distance_to(foe.move.pos), 0.01, "at the foe, not the mouse")
 
 
 func test_every_element_has_two_stances_each_with_an_ultimate() -> void:

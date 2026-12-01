@@ -61,6 +61,9 @@ static func _tiles(ctx: CombatContext, hero: Actor, ability: AbilityDef, aim: Ve
 				if not ability.pierce and ability.line_shape == AbilityDef.LineShape.LINE:
 					out = _until_first_enemy(ctx, hero, out)
 		AbilityDef.TargetingMode.GROUND:
+			if ability.block_circle > 0.0:
+				# Inferno: the tiles the host burns (2026-12-01: the preview was a square)
+				return CastResolver.block_circle_tiles(ctx.grid, aim, ability.block_circle)
 			var tile := Vector2i(roundi(aim.x), roundi(aim.y))
 			out = _ground_tiles(ctx, hero, ability, tile)
 	return out

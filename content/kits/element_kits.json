@@ -17,7 +17,7 @@
 			"passives": ["F22", "F23"],
 			"Fire": {
 				"X": {"combo": ["F01", "F01", "F02"], "hold": "F15"},
-				"Y": {"tap": "F03", "hold": "F07"},
+				"Y": {"tap": "F03", "hold": "F07", "hold_aim": "enemy"},
 				"A": {"grow": "F05", "min": 0.333},
 				"B": {"tap": "F08", "tap_aim": "enemy", "hold": "F16", "hold_aim": "self", "seconds": 2.5},
 				"ultimate": "F18"

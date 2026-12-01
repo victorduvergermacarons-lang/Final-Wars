@@ -1117,7 +1117,10 @@ func _update_casts() -> void:
 				# The bar is over (a last press or release may still be on its way):
 				# a hold still held is judged as let go at the bar's end, every input
 				# not played is a miss.
-				if now + 0.0001 >= c.end + rules.timing_press_grace_seconds:
+				if c.has("played") and now + 0.0001 >= c.end:
+					# An ultimate played to the end goes off as its bar ends (2026-12-01).
+					_finish_timing(a, float(c.played))
+				elif now + 0.0001 >= c.end + (0.0 if (ability as AbilityDef).ultimate else rules.timing_press_grace_seconds):
 					var bar_end := float(c.end) - float(c.start)
 					if c.has("hold_from"):
 						_end_hold(a, bar_end)
@@ -1152,7 +1155,7 @@ func _update_casts() -> void:
 ## little clock slack).
 func _intent_timing_press(hero: Hero, at: float, aim: Variant = null) -> String:
 	var c: Dictionary = hero.casting
-	if c.is_empty() or c.kind != "timing" or c.has("hold_from"):
+	if c.is_empty() or c.kind != "timing" or c.has("hold_from") or c.has("played"):
 		return "" # the bar already ended (cancelled, or no press in time), or is held: nothing to say
 	_aim_timing_bar(hero, aim)
 	at = minf(at, now - float(c.start) + TIMING_CLOCK_SLACK)
@@ -1172,7 +1175,7 @@ func _intent_timing_press(hero: Hero, at: float, aim: Variant = null) -> String:
 		else:
 			c.results.append(TimingBarDef.tap_result(TimingBarDef.judge_tap(input, at), rules.timing_miss_power))
 	if c.next_input >= inputs.size():
-		_finish_timing(hero, at)
+		_played_out(hero, at)
 	return ""
 
 
@@ -1226,7 +1229,7 @@ func _intent_timing_release(hero: Hero, at: float, aim: Variant = null) -> Strin
 	at = clampf(at, float(c.hold_from), minf(now - float(c.start) + TIMING_CLOCK_SLACK, float(c.end) - float(c.start)))
 	_end_hold(hero, at)
 	if c.next_input >= c.ability.timing_bar.inputs().size():
-		_finish_timing(hero, at)
+		_played_out(hero, at)
 	return ""
 
 
@@ -1245,6 +1248,15 @@ func _miss_inputs(c: Dictionary, inputs: Array, upto: int) -> void:
 	while c.next_input < mini(upto, inputs.size()):
 		c.results.append(TimingBarDef.missed_input(inputs[c.next_input].kind, rules.timing_miss_power))
 		c.next_input += 1
+
+
+## Every input of the bar is played: it goes off now, or, for an ultimate, when its
+## bar ends (the stance button's hold fills then; 2026-12-01, user).
+func _played_out(caster: Actor, at: float) -> void:
+	if (caster.casting.ability as AbilityDef).ultimate:
+		caster.casting.played = at
+	else:
+		_finish_timing(caster, at)
 
 
 ## Every input is played (or the bar is over): the rest are misses, and the ability

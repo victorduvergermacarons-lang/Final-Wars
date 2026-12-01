@@ -222,14 +222,19 @@ static func step(e: FireEffect, sim: FireSim) -> void:
 				# `wn` sources evenly round the circle, so the whole ring burns at once
 				# (360 degrees, 2026-11-28; the bench swept one).
 				var n := maxi(int(p.get("wn", 1)), 1)
+				# Flame Wheel (2026-12-01): `wspoke` sources along each of the `wn` spokes, so
+				# the spinning wheel sweeps its whole damage circle (Combustion Blast keeps the
+				# ring at the edge).
+				var m := maxi(int(p.get("wspoke", 1)), 1)
 				for j in n:
 					var th := e.aim + PI * 0.5 + k * float(p.wrev) * TAU + TAU * float(j) / float(n)
-					var cx := HX + cos(th) * float(p.wrad)
-					var cy := HY + sin(th) * float(p.wrad)
 					var tn := Vector2(-sin(th), cos(th))
 					var on := Vector2(cos(th), sin(th))
 					var d := (tn * float(p.wtan) + on * (1.0 - float(p.wtan))).normalized()
-					sim.emit(s, cx, cy, d.x, d.y, float(p.frad), float(p.temp), float(p.launch), 0.0, float(p.kz0) - ZC, 0.0, 0.0, 0.0)
+					for i in m:
+						var rr := float(p.wrad) * float(i + 1) / float(m)
+						var fr := float(p.frad) * (0.6 + 0.4 * float(i + 1) / float(m))
+						sim.emit(s, HX + cos(th) * rr, HY + sin(th) * rr, d.x, d.y, fr, float(p.temp), float(p.launch), 0.0, float(p.kz0) - ZC, 0.0, 0.0, 0.0)
 		"inferno":
 			_inferno(e, sim, p)
 		"breathfire":
@@ -311,7 +316,9 @@ static func _projectile(e: FireEffect, sim: FireSim, p: Dictionary, ax: float, a
 			var l := ex.length()
 			if l > 3.0:
 				d = ex / l
-				R = minf(rng, maxf(6.0, l - 5.0)) if e.target_id < 0 else minf(rng, l)
+			# The host decides where it bursts (FireEffects._boom_fireball): its own reckoning
+			# only ends a fireball whose burst never came (2026-12-01).
+			R = rng + 24.0
 		e.proj = {"x": e.hero.x + d.x * 5.0, "y": e.hero.y + d.y * 5.0, "dx": d.x, "dy": d.y, "d": 0.0, "R": R, "end": 0, "t": 0}
 	var pr := e.proj
 	if pr.is_empty():
@@ -325,9 +332,16 @@ static func _projectile(e: FireEffect, sim: FireSim, p: Dictionary, ax: float, a
 			pr.x += pr.dx * st
 			pr.y += pr.dy * st
 			pr.d += st
-			if e.hits_unit(Vector2(pr.x, pr.y), 1.5 if fb else 0.8):
+			if fb and pr.has("boom"):
+				var bm: Vector2 = pr.boom
+				var to_b := bm - Vector2(pr.x, pr.y)
+				if to_b.dot(Vector2(pr.dx, pr.dy)) <= 0.0 or to_b.length() <= 1.5:
+					pr.x = bm.x + pr.dx * 2.0 # the burst is drawn 2 cells back (below)
+					pr.y = bm.y + pr.dy * 2.0
+					pr.end = 1
+			elif not fb and e.hits_unit(Vector2(pr.x, pr.y), 0.8):
 				pr.end = 1
-			elif pr.d >= pr.R or pr.x < 3 or pr.y < 3 or pr.x > FireSim.SW - 4 or pr.y > FireSim.SW - 4:
+			if int(pr.end) == 0 and (pr.d >= pr.R or pr.x < 3 or pr.y < 3 or pr.x > FireSim.SW - 4 or pr.y > FireSim.SW - 4):
 				pr.end = 2
 		sim.emit(e.slot, pr.x - pr.dx * 1.5, pr.y - pr.dy * 1.5, pr.dx, pr.dy, float(p.trad), float(p.ttemp), float(p.tlaunch) * float(p.dspd))
 		e.head = {"x": pr.x, "y": pr.y, "dx": pr.dx, "dy": pr.dy, "ball": fb, "size": float(p.dsize)}
@@ -468,6 +482,13 @@ static func _inferno(e: FireEffect, sim: FireSim, p: Dictionary) -> void:
 	var Lt := sec_f(e, float(p.itele))
 	var Lb := sec_f(e, float(p.idur))
 	var R := float(p.irad)
+	if e.has_meta("pre_done"):
+		return # a held Inferno's rain, let go: its drops fall on, nothing new
+	if e.get_meta("pre", false):
+		# Held (2026-12-01): only the rain, round the hero, as wide as the hold has grown.
+		e.ctr = e.tg
+		_inferno_rain(e, R, float(p.irain))
+		return
 	if ct == 0:
 		e.ctr = e.tg
 		e.blocks = inferno_blocks(e.ctr, R)
@@ -477,19 +498,24 @@ static func _inferno(e: FireEffect, sim: FireSim, p: Dictionary) -> void:
 	elif ct == Lt:
 		e.marker.t = 2.0
 		for b in e.blocks:
-			e.patch_later(b.x, b.y, 5.2, float(p.idur), 0.0)
+			e.patch_later(b.x, b.y, 5.2, float(p.idur), 3.0) # lit everywhere on release (2026-12-01)
 	elif ct < Lt + Lb:
 		sim.air(e.slot, e.ctr.x, e.ctr.y, 44.0, 1, float(p.ivort))
-		var n := float(p.irain)
-		while n > 0.0:
-			if n < 1.0 and randf() > n:
-				break
-			n -= 1.0
-			var a := randf() * TAU
-			var r := R * sqrt(randf())
-			e.drop(e.ctr.x + cos(a) * r, e.ctr.y + sin(a) * r, 36.0 + randf() * 14.0, 0.0, 0.0, -1.1 - randf() * 0.6, 0.0, 0.0)
+		_inferno_rain(e, R, float(p.irain))
 	else:
 		e.marker = {}
+
+
+## Burning drops falling on Inferno's circle: `rate` a step.
+static func _inferno_rain(e: FireEffect, R: float, rate: float) -> void:
+	var n := rate
+	while n > 0.0:
+		if n < 1.0 and randf() > n:
+			break
+		n -= 1.0
+		var a := randf() * TAU
+		var r := R * sqrt(randf())
+		e.drop(e.ctr.x + cos(a) * r, e.ctr.y + sin(a) * r, 36.0 + randf() * 14.0, 0.0, 0.0, -1.1 - randf() * 0.6, 0.0, 0.0)
 
 
 ## Inferno's circle, built from half-tile (8-cell) blocks on the world's half-tile grid

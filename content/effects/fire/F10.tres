@@ -10,5 +10,5 @@ time_scale = 1.0
 time_scale_after = 1.0
 near = 16
 far = 32
-s0 = {"wspin": 0.5, "wrev": 1.0, "wrad": 7.0, "launch": 2.6, "wtan": 0.6, "temp": 1.8, "cool": 0.035, "boom": 1.8, "fade": 0.013, "frad": 3.4, "kz0": 8.0, "wn": 3}
-m1 = {"wspin": 0.5, "wrev": 1.5, "wrad": 8.0, "launch": 3.2, "wtan": 0.6, "temp": 2.2, "cool": 0.03, "boom": 2.6, "fade": 0.011, "frad": 4.0, "kz0": 8.0, "wn": 3}
+s0 = {"wspin": 0.6, "wrev": 1.5, "wrad": 7.0, "launch": 1.8, "wtan": 0.85, "temp": 1.8, "cool": 0.05, "boom": 1.8, "fade": 0.02, "frad": 2.8, "kz0": 8.0, "wn": 3, "wspoke": 3}
+m1 = {"wspin": 0.6, "wrev": 2.0, "wrad": 8.0, "launch": 2.2, "wtan": 0.85, "temp": 2.2, "cool": 0.045, "boom": 2.6, "fade": 0.018, "frad": 3.2, "kz0": 8.0, "wn": 3, "wspoke": 3}

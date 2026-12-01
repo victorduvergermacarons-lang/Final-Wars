@@ -36,7 +36,8 @@ static var low_graphics := false
 ## look's settings. The host owns which tiles burn and until when; this is the look.
 ## Zones laid along a path: lit on every tile at once (Flame Dash: the fire starts under
 ## the hero's feet and catches all along the dash, 2026-11-28), not from their middle.
-const TRAIL_LOOKS := [&"F05"]
+## Zones that catch on every tile at once: a trail, and Inferno on release (2026-12-01).
+const TRAIL_LOOKS := [&"F05", &"F16"]
 const GROUND_LOOKS := {
 	&"F05": {"gspread": 12.0, "gh": 7.0},        # Flame Dash's trail
 	&"F08": {"gspread": 14.0, "gh": 10.0},       # Burning Ground
@@ -119,6 +120,10 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 		e.origin = Vector2i(roundi(pos.x - 3.5), roundi(pos.y - 3.5))
 		e.follows = true
 		e.cast_pos = pos
+	if look.kind == "inferno":
+		# Centred on its circle (2026-12-01): round the hero the window sat to one side and
+		# cut the circle off.
+		e.origin = Vector2i(roundi(at.x - 3.5), roundi(at.y - 3.5))
 	if look.kind == "combust":
 		# Its explosion is at the target, up to 12 tiles off (its beam is drawn in code):
 		# the window is centred there, or a far explosion fell outside it (2026-11-28).
@@ -147,6 +152,30 @@ func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector
 const JET_MAX_SECONDS := 600.0
 ## A jet whose flight buff hasn't reached this client by then had none (refused, or over).
 const JET_WAIT_STEPS := 60
+
+
+## A hero already flying when this view began (2026-12-01, user: crossing into another map
+## with Jet Propulsion on kept the flight but lost its flames; also a player arriving
+## late): the jet's flames start again under them.
+func _late_jets(actors: Array) -> void:
+	if low_graphics:
+		return
+	for a in actors:
+		if not a.alive or not a.buffs.ids().has(&"jet_propulsion"):
+			continue
+		var has := false
+		for e in effects:
+			if e.caster_id == a.id and e.look.kind == "jet":
+				has = true
+				break
+		if has:
+			continue
+		var m := Mastery.total(a, "Fire", now) if a is Hero else 0.0
+		var e := start(look_of(&"F11"), a.id, a.move.pos, a.move.ground_h, a.move.pos + a.facing_vector(), m)
+		if e != null:
+			e.set_meta("flew", true)
+			if _grid != null:
+				set_walls(e, _grid)
 
 
 ## Jet Propulsion's flames: once the caster's flight is over (let go, out of mana), they
@@ -347,11 +376,16 @@ func _ground_window(tiles: Array, ab: StringName, grid: GridModel, zone: ZoneDef
 ## An Air ability went off: its wind pushes the fire's air from `from` toward `to`.
 func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> void:
 	for ev in events:
+		if str(ev.get("type", "")) == "explosion":
+			_boom_fireball(ev)
+			continue
 		if str(ev.get("type", "")) in ["cast", "cast_start"]:
 			_fling_spheres(int(ev.get("source", -1)))
 		if str(ev.get("type", "")) in ["cast", "cast_start"] and bool(ev.get("air", false)):
 			start_air(ev)
 			continue
+		if str(ev.get("type", "")) in ["cast", "release"] and bool(ev.get("fire", false)) 				and StringName(ev.get("ability", "")) == &"F16":
+			end_hold_inferno(int(ev.get("source", -1)))
 		if str(ev.get("type", "")) in ["cast", "release"] and bool(ev.get("fire", false)):
 			# An ability released ahead of its hit (Fire Whip) starts its look at the release.
 			var ab: AbilityDef = abilities.get(StringName(ev.get("ability", "")))
@@ -365,6 +399,50 @@ func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> 
 		if ab == null or ab.tree != "Air":
 			continue
 		_gusts.append({"from": Vector2(ev.from), "to": Vector2(ev.to), "left": 20})
+
+
+## Inferno held (2026-12-01, user): its rain falls round the hero while the button is
+## held, as wide as the hold has grown (this player's own screen: the host only hears of
+## it on release); the burning starts with the cast. One per caster.
+var _pre_inferno := {}
+
+
+func hold_inferno(caster_id: int, pos: Vector2, h: float, radius_tiles: float, mastery: float) -> void:
+	if low_graphics:
+		return
+	var e: FireEffect = _pre_inferno.get(caster_id)
+	if e == null or not effects.has(e):
+		e = start(look_of(&"F16"), caster_id, pos, h, pos, mastery)
+		if e == null:
+			return
+		e.set_meta("pre", true)
+		e.done_after = 1 << 30
+		_pre_inferno[caster_id] = e
+	e.tg = e.to_local(pos)
+	e.p["irad"] = radius_tiles * FireEffect.CELLS_PER_TILE
+
+
+## The hold is over (cast or let go): no more rain from it.
+func end_hold_inferno(caster_id: int) -> void:
+	var e: FireEffect = _pre_inferno.get(caster_id)
+	_pre_inferno.erase(caster_id)
+	if e != null and effects.has(e):
+		e.set_meta("pre", false)
+		e.set_meta("pre_done", true)
+		e.done_after = e.ct + 1
+
+
+## The host's Fireball burst where it touched the first enemy or a wall (2026-12-01, user:
+## it seemed to fly through enemies, burning after the damage): the drawn fireball of that
+## caster bursts there, when it gets there, not on its own reckoning.
+func _boom_fireball(ev: Dictionary) -> void:
+	if not ev.get("at") is Vector2:
+		return
+	var cid := int(ev.get("source", -1))
+	for e in effects:
+		if e.caster_id == cid and e.look.kind == "fireball" and not e.proj.is_empty() 				and int(e.proj.end) == 0 and not e.proj.has("boom"):
+			e.proj["boom"] = e.to_local(ev.at)
+			return
 
 
 ## An Air ability's look (air physics phase 3), from its cast event: from the caster's
@@ -556,6 +634,7 @@ func advance(dt: float, actors: Array) -> void:
 	var t0 := Time.get_ticks_usec()
 	_actors = actors
 	_late_areas()
+	_late_jets(actors)
 	var ta := Time.get_ticks_usec()
 	var air_steps := air.advance(dt)
 	prof.field = Time.get_ticks_usec() - ta

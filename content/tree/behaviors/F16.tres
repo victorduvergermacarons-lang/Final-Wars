@@ -33,5 +33,5 @@ max_range = 8
 mana_cost = 25.0
 effects = Array[ExtResource("e")]([SubResource("z")])
 targeting = 3
-telegraph_seconds = 0.75
-block_circle = 2.5
+telegraph_seconds = 0.0
+block_circle = 3.0

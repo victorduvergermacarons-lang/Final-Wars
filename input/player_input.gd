@@ -1222,6 +1222,10 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
 	var pv := AimPreview.preview(session.grid(), session.rules(), session.actors(), hero, ability, point,
 			null, session.now())
+	if ability.id == &"F16" and view != null:
+		# Inferno's rain falls while it is held (2026-12-01, user); it burns on release.
+		view.fire.hold_inferno(hero.id, point, hero.move.ground_h, ability.block_circle,
+				Mastery.total(hero, "Fire", session.now()))
 	client.aim = {"ability": ability, "tiles": pv.tiles, "point": point, "valid": true, "hold": true,
 			"color": HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array())}
 	return true
@@ -1232,6 +1236,9 @@ const HOLD_AIM_COLOR := Color(1.0, 0.15, 0.1, 0.45)
 
 
 func _clear_hold_aim() -> void:
+	var hero: Hero = session.local_hero() if session != null else null
+	if view != null and hero != null:
+		view.fire.end_hold_inferno(hero.id)
 	if client != null and client.aim.get("hold", false):
 		client.aim = {}
 
@@ -1478,14 +1485,18 @@ func next_passive(id: StringName = &"") -> void:
 
 
 # --- The stance button (R / R1, 2026-11-28) ----------------------------------------
-# A tap switches stance (the element's modes); held STANCE_HOLD_SECONDS it uses the
-# current stance's ultimate, whose timing bar Space / R2 then plays.
+# A tap switches stance (the element's modes). Held past a tap, the current stance's
+# ultimate starts its timing bar at once (2026-12-01, user): Space / R2 plays it while R1
+# is still held, and the ultimate goes off as the hold fills (when the bar ends: the host
+# waits for it, AbilityDef.ultimate). Let go before that: the bar stops, nothing is paid.
 
-## Seconds the stance button must be held for the ultimate.
+## Seconds the stance button must be held for the ultimate when it has no timing bar.
 const STANCE_HOLD_SECONDS := 2.0
 ## The stance button held since (render time), while _stance_held.
 var _stance_down := 0.0
 var _stance_held := false
+## The ultimate whose bar runs while the stance button is held (null: none yet).
+var _ult_started: AbilityDef = null
 
 
 func press_stance_button() -> void:
@@ -1495,32 +1506,56 @@ func press_stance_button() -> void:
 		return
 	_stance_down = session.render_time()
 	_stance_held = true
+	_ult_started = null
 
 
 func release_stance_button() -> void:
 	if not _stance_held:
 		return
 	_stance_held = false
+	if _ult_started != null:
+		# Let go before the hold filled: the ultimate's bar stops unpaid.
+		var hero: Hero = session.local_hero()
+		if hero != null and not hero.casting.is_empty() and hero.casting.get("ability") == _ult_started:
+			session.send_intent({"type": "cancel_bar"})
+		_ult_started = null
+		return
 	switch_mode()
 
 
-## The ultimate goes off once the stance button has been held long enough.
+## The whole hold: the tap, then the ultimate's bar (or STANCE_HOLD_SECONDS without one).
+func stance_hold_seconds() -> float:
+	var ult := ElementKits.ultimate(session.local_hero(), client.kit_mode) if session != null else null
+	if ult != null and ult.timing_bar != null and session.rules().timing_bars_enabled:
+		return ElementKits.tap_seconds() + ult.timing_bar.seconds
+	return STANCE_HOLD_SECONDS
+
+
+## Held past a tap: the ultimate starts (its bar runs while the button is held); the
+## hold is over when it fills.
 func _update_stance_button() -> void:
-	if not _stance_held or session.render_time() - _stance_down < STANCE_HOLD_SECONDS:
+	if not _stance_held:
 		return
-	_stance_held = false
+	var held: float = session.render_time() - _stance_down
 	var ult := ElementKits.ultimate(session.local_hero(), client.kit_mode)
-	if ult == null:
-		client.error("This stance has no ultimate yet")
-	else:
+	var with_bar: bool = ult != null and ult.timing_bar != null and session.rules().timing_bars_enabled
+	if _ult_started == null and held >= (ElementKits.tap_seconds() if with_bar else STANCE_HOLD_SECONDS):
+		if ult == null:
+			_stance_held = false
+			client.error("This stance has no ultimate yet")
+			return
+		_ult_started = ult
 		kit_fire(ult, ElementKits.ultimate_entry(session.local_hero(), client.kit_mode))
+	if _ult_started != null and held >= stance_hold_seconds():
+		_stance_held = false # filled: the host casts it as the bar ends
+		_ult_started = null
 
 
 ## How far the stance button's hold toward the ultimate has come (0..1), or -1.
 func stance_progress() -> float:
 	if not _stance_held:
 		return -1.0
-	return clampf((session.render_time() - _stance_down) / STANCE_HOLD_SECONDS, 0.0, 1.0)
+	return clampf((session.render_time() - _stance_down) / stance_hold_seconds(), 0.0, 1.0)
 
 
 ## Square with a controller: out of combat, next to someone to talk to (or a drop

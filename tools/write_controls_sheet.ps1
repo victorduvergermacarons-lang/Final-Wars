@@ -52,7 +52,7 @@ $general = @(
   @("Move", "Left stick", "Left stick", "WASD", "Any angle; speed follows the push"),
   @("Aim", "Right stick (or Auto-lock)", "Right stick", "Mouse", "Gameplay test tab: Controller aim"),
   @("Switch stance", "R1 (tap)", "RB (tap)", "R (tap)", "Cycles the element's stances (Testers: + Test)"),
-  @("Ultimate", "R1 (hold 2 s)", "RB (hold 2 s)", "R (hold 2 s)", "The stance's ultimate; its timing bar on R2 / Space"),
+  @("Ultimate", "R1 (hold)", "RB (hold)", "R (hold)", "Held past a tap, the ultimate's timing bar runs (play it on R2 / Space); it goes off when the hold fills; let go early: cancelled"),
   @("Timing bar (tap / hold)", "R2", "RT", "Space", "Ultimates' bars; Water Whip: call the water back"),
   @("Flight (toggle)", "L3", "LS", "Shift", "Fire: Jet Propulsion; Air: Air Scooter. Press to start, again to stop"),
   @("Next passive", "R3", "RS", "G", "Fire: Scorch / Overheat (or click it under the wheel); Air: no passives, so it toggles Air Scooter too"),
@@ -79,7 +79,7 @@ foreach ($el in $kits.elements.PSObject.Properties) {
       $d = Describe $e
       $rows += ,@($element, $mode, $b, $d[0], $d[1], $d[2])
     }
-    if ($m.ultimate) { $rows += ,@($element, $mode, "Ultimate", (N $m.ultimate), "", "hold R1 / RB / R 2 s, then its timing bar") }
+    if ($m.ultimate) { $rows += ,@($element, $mode, "Ultimate", (N $m.ultimate), "", "hold R1 / RB / R: its timing bar runs (R2 / Space), it goes off when the hold fills") }
   }
   if ($kit.flight) { $rows += ,@($element, "every stance", "Flight", (N $kit.flight), "press to start, press again to stop", "L3 / LS / Shift" + $(if ($kit.passives) { "" } else { " (and R3 / RS / G)" })) }
   if ($kit.passives) { $rows += ,@($element, "every stance", "Passive", (($kit.passives | ForEach-Object { N $_ }) -join " or "), "", "one at a time, applied by every hit of the element's abilities; R3 / RS / G or click under the wheel") }

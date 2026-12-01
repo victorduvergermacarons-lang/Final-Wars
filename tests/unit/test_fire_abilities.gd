@@ -150,10 +150,50 @@ func test_inferno_burns_the_tiles_of_its_block_circle() -> void:
 	assert_true(Vector2i(12, 10) in tiles and not (Vector2i(13, 10) in tiles))
 	foe.move.place(Vector2i(8, 6))
 	assert_eq(_cast("F16", null, Vector2(8, 8)), AbilityResolver.Result.OK)
-	world.advance(0.5)
-	assert_eq(_lost(foe), 0.0, "warned 0.75 s first")
-	world.advance(2.0)
-	assert_gt(_lost(foe), 0.0, "then it burns")
+	world.advance(1.1)
+	assert_gt(_lost(foe), 0.0, "it burns from the cast, no warning (2026-12-01: the hold is the warning)")
+
+
+func test_inferno_reaches_3_tiles_and_its_preview_is_the_tiles_it_burns() -> void:
+	# 2026-12-01 (user): a bit bigger, and the red area while held the size of the spell.
+	assert_eq(_a("F16").block_circle, 3.0)
+	var at := Vector2(10, 10)
+	var pv := AimPreview.preview(world.grid, world.rules, [hero], hero, _a("F16"), at, null, world.now)
+	var want := CastResolver.block_circle_tiles(world.grid, at, 3.0)
+	assert_eq(pv.tiles.size(), want.size())
+	for t in want:
+		assert_true(t in pv.tiles)
+
+
+func test_fire_punch_and_kick_hit_half_as_hard() -> void:
+	# 2026-12-01 (user): half their damage.
+	assert_almost_eq(_a("F01").effects[0].power, 0.5, 0.001)
+	assert_almost_eq(_a("F02").effects[0].power, 0.4, 0.001)
+	assert_almost_eq(_a("F02").effects[1].power, 0.3, 0.001)
+
+
+func test_fireball_explodes_on_the_first_enemy_in_its_path() -> void:
+	foe.move.place(Vector2i(8, 5))
+	var events := []
+	assert_eq(_cast("F07", null, Vector2(12, 5)), AbilityResolver.Result.OK)
+	for i in 30:
+		events.append_array(world.step())
+	var booms := events.filter(func(e): return e.type == "explosion")
+	assert_eq(booms.size(), 1)
+	assert_lt(Vector2(booms[0].at).distance_to(foe.move.pos), 0.01, "on the enemy, not at the aim behind it")
+	assert_gt(_lost(foe), 0.0)
+
+
+func test_the_drawn_fireball_bursts_where_the_host_says() -> void:
+	var fx := FireEffects.new()
+	var e := FireEffect.new()
+	e.look = load("res://content/effects/fire/F07.tres")
+	e.caster_id = hero.id
+	e.proj = {"x": 10.0, "y": 10.0, "dx": 1.0, "dy": 0.0, "d": 0.0, "R": 999.0, "end": 0, "t": 0}
+	fx.effects.append(e)
+	fx.on_events([{"type": "explosion", "source": hero.id, "ability": &"F07", "at": Vector2(3, 0)}], {})
+	assert_true(e.proj.has("boom"), "the host's burst point")
+	assert_eq(Vector2(e.proj.boom), e.to_local(Vector2(3, 0)))
 
 
 func test_breath_of_fire_reaches_5_tiles_and_lowers_magic_defense() -> void:
