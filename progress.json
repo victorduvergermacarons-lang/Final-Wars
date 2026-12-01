@@ -13303,6 +13303,56 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-02-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-02/JT-02-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-02-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-02/JT-02-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-02-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-02/JT-02-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-02-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-02/JT-02-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-02-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-02/JT-02-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13352,21 +13402,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-17",
-      "made": [
-        "NP-02-4",
-        "NP-07-1+8dir",
-        "NP-07-1+idle",
-        "NP-07-1+talking",
-        "NP-08-1+8dir",
-        "NP-08-1+idle",
-        "NP-08-1+talking",
-        "NP-08-1+heal-cast"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-18",
       "made": [
@@ -14566,6 +14601,18 @@
         "JT-01-3",
         "JT-01-4",
         "JT-01-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "JT-02-1",
+        "JT-02-2",
+        "JT-02-3",
+        "JT-02-4",
+        "JT-02-5"
       ],
       "failed": [],
       "stopped": ""

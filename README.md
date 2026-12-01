@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-464 of 475 stills done. Newest first. These are drafts: copy the
+469 of 480 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -328,6 +328,36 @@ keepers into the game's `assets/` folder by hand.
 ![JT-01-5](art/JT-01/JT-01-5_2026-12-01.png)
 
 <sub>Pixel art giant rainforest tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A tall straight brown trunk with wide buttress roots holding up a huge flat-topped canopy of layered deep green leaf clumps that covers the whole width, lit </sub>
+
+### JT-02-1 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-02-1](art/JT-02/JT-02-1_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A kapok tree: a tall pale-brown trunk with huge fin-shaped buttress roots and a broad, layered canopy of deep green leaf clumps, much wider than tall. Only this </sub>
+
+### JT-02-2 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-02-2](art/JT-02/JT-02-2_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A banyan tree: a gnarled brown trunk with many thin aerial roots hanging from the branches to the ground, under a very wide spreading canopy of dense green leaf </sub>
+
+### JT-02-3 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-02-3](art/JT-02/JT-02-3_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A strangler fig: a twisted net of brown roots wrapped around a hollow trunk, a rounded crown of glossy dark green leaves about as wide as the canvas. Only this o</sub>
+
+### JT-02-4 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-02-4](art/JT-02/JT-02-4_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. An emergent rainforest giant: a tall straight brown trunk with buttress roots, crowned by an enormous flat umbrella canopy of layered green leaves spreading acro</sub>
+
+### JT-02-5 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-02-5](art/JT-02/JT-02-5_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A ceiba tree: a thick brown trunk with buttress roots and long branches reaching out sideways, carrying a wide canopy of several separate green leaf clouds with </sub>
 
 ### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 
