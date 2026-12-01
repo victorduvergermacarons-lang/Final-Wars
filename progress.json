@@ -13138,6 +13138,121 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west": {
+      "date": "2026-12-01",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_1.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_2.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_3.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_4.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_5.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_6.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_7.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_8.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019449655208322737
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south": {
+      "date": "2026-12-01",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_1.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_2.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_3.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_4.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_5.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_6.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_7.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_8.png",
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01870683456129498
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-4-lifts-both-arms-high-over@east": {
+      "date": "2026-12-01",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_1.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_2.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_3.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_4.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_5.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_6.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_7.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_8.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.025424562023745642
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east": {
+      "date": "2026-12-01",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_1.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_2.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_3.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_4.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_5.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_6.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_7.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_8.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023881961120499506
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_preview.gif"
+      ]
+    },
+    "PL-01-1+earth-stance-4-lifts-both-arms-high-over@north": {
+      "date": "2026-12-01",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_1.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_2.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_3.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_4.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_5.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_6.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_7.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_8.png",
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018602700187100304
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -13187,15 +13302,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-17",
-      "made": [
-        "NP-07-2",
-        "NP-08-2"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-17",
       "made": [
@@ -14395,6 +14501,18 @@
         "TR-04-19",
         "TR-04-20",
         "TR-04-21"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west",
+        "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south",
+        "PL-01-1+earth-stance-4-lifts-both-arms-high-over@east",
+        "PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east",
+        "PL-01-1+earth-stance-4-lifts-both-arms-high-over@north"
       ],
       "failed": [],
       "stopped": ""
