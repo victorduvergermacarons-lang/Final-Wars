@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-435 of 446 stills done. Newest first. These are drafts: copy the
+456 of 470 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -122,8 +122,137 @@ keepers into the game's `assets/` folder by hand.
 - **TX-01-12** (1x): HTTP 0: job 7649a496-4251-4785-b422-6b453f83e99a failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "7649a496-4251-4785-b422-6b453f83e99a", "status": "failed"
 - **TX-01-14** (1x): HTTP 0: job ad3db092-0712-4947-9093-f06f2b92eddd failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "ad3db092-0712-4947-9093-f06f2b92eddd", "status": "failed"
 - **TX-01-16** (1x): HTTP 0: job ceb94183-3b48-44e7-9d32-87f9c98056b1 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "ceb94183-3b48-44e7-9d32-87f9c98056b1", "status": "failed"
+- **TR-04-19** (1x): HTTP 422: {"detail":"Canvas must be size 32x32 area or larger"}
+- **TR-04-20** (1x): HTTP 422: {"detail":"Canvas must be size 32x32 area or larger"}
+- **TR-04-21** (1x): HTTP 422: {"detail":"Canvas must be size 32x32 area or larger"}
 
 ## Drafts
+
+### TR-04-1 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-1](art/TR-04/TR-04-1_2026-12-01.png)
+
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
+
+### TR-04-2 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-2](art/TR-04/TR-04-2_2026-12-01.png)
+
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
+
+### TR-04-3 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-3](art/TR-04/TR-04-3_2026-12-01.png)
+
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
+
+### TR-04-4 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-4](art/TR-04/TR-04-4_2026-12-01.png)
+
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
+
+### TR-04-5 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-5](art/TR-04/TR-04-5_2026-12-01.png)
+
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Wide</sub>
+
+### TR-04-6 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-6](art/TR-04/TR-04-6_2026-12-01.png)
+
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Roun</sub>
+
+### TR-04-7 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-7](art/TR-04/TR-04-7_2026-12-01.png)
+
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Lops</sub>
+
+### TR-04-8 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-8](art/TR-04/TR-04-8_2026-12-01.png)
+
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Brok</sub>
+
+### TR-04-9 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-9](art/TR-04/TR-04-9_2026-12-01.png)
+
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Fronds spread evenly. Soft light from the top-left, soft shading, limited palet</sub>
+
+### TR-04-10 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-10](art/TR-04/TR-04-10_2026-12-01.png)
+
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Fronds taller and more upright. Soft light from the top-left, soft shading, lim</sub>
+
+### TR-04-11 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-11](art/TR-04/TR-04-11_2026-12-01.png)
+
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Low and wide, drooping fronds. Soft light from the top-left, soft shading, limi</sub>
+
+### TR-04-12 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-12](art/TR-04/TR-04-12_2026-12-01.png)
+
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. A smaller fern with five fronds. Soft light from the top-left, soft shading, li</sub>
+
+### TR-04-13 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-13](art/TR-04/TR-04-13_2026-12-01.png)
+
+<sub>Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. Six stalks, three cattails. Soft light from the top-left, soft shading</sub>
+
+### TR-04-14 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-14](art/TR-04/TR-04-14_2026-12-01.png)
+
+<sub>Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. Four tall stalks, two cattails, leaning right. Soft light from the top</sub>
+
+### TR-04-15 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-15](art/TR-04/TR-04-15_2026-12-01.png)
+
+<sub>Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. A dense clump of short reeds, one cattail. Soft light from the top-lef</sub>
+
+### TR-04-16 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-16](art/TR-04/TR-04-16_2026-12-01.png)
+
+<sub>Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Roots spread evenly. Soft l</sub>
+
+### TR-04-17 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-17](art/TR-04/TR-04-17_2026-12-01.png)
+
+<sub>Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Taller arches, roots spread</sub>
+
+### TR-04-18 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-18](art/TR-04/TR-04-18_2026-12-01.png)
+
+<sub>Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Roots tangled and lower, mo</sub>
+
+### TR-04-22 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-22](art/TR-04/TR-04-22_2026-12-01.png)
+
+<sub>Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Four vines, one ending in a curled tip. Soft light</sub>
+
+### TR-04-23 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-23](art/TR-04/TR-04-23_2026-12-01.png)
+
+<sub>Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Three vines of different lengths, one with a small</sub>
+
+### TR-04-24 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-24](art/TR-04/TR-04-24_2026-12-01.png)
+
+<sub>Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Five thin vines close together like a curtain. Sof</sub>
 
 ### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 

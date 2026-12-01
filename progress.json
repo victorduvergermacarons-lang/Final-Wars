@@ -12898,6 +12898,216 @@
       "preview": [
         "art/AN-05/AN-05-3_2026-11-30_preview.gif"
       ]
+    },
+    "TR-04-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-6": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-6_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-7": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-7_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-8": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-8_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-9": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-9_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-10": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-10_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-11": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-11_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-12": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-12_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-13": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-13_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-14": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-14_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-15": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-15_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-16": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-16_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-17": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-17_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-18": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-18_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-22": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-22_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-23": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-23_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-24": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-24_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -12944,25 +13154,21 @@
     "TX-01-16": {
       "count": 1,
       "last_error": "HTTP 0: job ceb94183-3b48-44e7-9d32-87f9c98056b1 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"ceb94183-3b48-44e7-9d32-87f9c98056b1\", \"status\": \"failed\", \"created_at\": \"2026-11-29T09:00:45.219551+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 777 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
+    },
+    "TR-04-19": {
+      "count": 1,
+      "last_error": "HTTP 422: {\"detail\":\"Canvas must be size 32x32 area or larger\"}"
+    },
+    "TR-04-20": {
+      "count": 1,
+      "last_error": "HTTP 422: {\"detail\":\"Canvas must be size 32x32 area or larger\"}"
+    },
+    "TR-04-21": {
+      "count": 1,
+      "last_error": "HTTP 422: {\"detail\":\"Canvas must be size 32x32 area or larger\"}"
     }
   },
   "runs": [
-    {
-      "date": "2026-11-17",
-      "made": [
-        "south/quick-bow-shot",
-        "north/quick-bow-shot",
-        "east/quick-bow-shot",
-        "west/quick-bow-shot",
-        "south/aimed-bow-shot",
-        "north/aimed-bow-shot",
-        "east/aimed-bow-shot",
-        "west/aimed-bow-shot"
-      ],
-      "failed": [],
-      "stopped": "",
-      "source": "pixellab.ai web app, Animate with text V3 (by Claude)"
-    },
     {
       "date": "2026-11-17",
       "made": [
@@ -14148,6 +14354,38 @@
         "AN-05-3"
       ],
       "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "TR-04-1",
+        "TR-04-2",
+        "TR-04-3",
+        "TR-04-4",
+        "TR-04-5",
+        "TR-04-6",
+        "TR-04-7",
+        "TR-04-8",
+        "TR-04-9",
+        "TR-04-10",
+        "TR-04-11",
+        "TR-04-12",
+        "TR-04-13",
+        "TR-04-14",
+        "TR-04-15",
+        "TR-04-16",
+        "TR-04-17",
+        "TR-04-18",
+        "TR-04-22",
+        "TR-04-23",
+        "TR-04-24"
+      ],
+      "failed": [
+        "TR-04-19",
+        "TR-04-20",
+        "TR-04-21"
+      ],
       "stopped": ""
     }
   ],
