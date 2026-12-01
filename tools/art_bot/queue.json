@@ -7617,6 +7617,83 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-10",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 55 pixels wide with buttress roots. Long sideways branches reach both edges, each ending in its own cloud of round deep green leaves; the clouds join into one wide canopy about 50 pixels tall, hanging vines. Canopy top inside the picture; nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A twisted brown trunk about 60 pixels wide with buttress roots and moss. Long sideways branches reach both edges, each ending in a cloud of layered deep green leaves; the clouds join into one canopy about 50 pixels tall, aerial roots. Canopy top inside the picture; nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 50 pixels wide with buttress roots. Long sideways branches reach both edges, each ending in its own cloud of glossy dark green leaves with olive highlights; one canopy about 50 pixels tall. Canopy top inside the picture; nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A pale brown kapok trunk about 50 pixels wide with tall fin buttress roots. Long sideways branches reach both edges, each ending in a flat cloud of deep green leaves; one layered canopy about 45 pixels tall. Canopy top inside the picture; nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 45 pixels wide with buttress roots and climbing vines. Long sideways branches reach both edges, each ending in its own cloud of deep green leaves; one canopy about 55 pixels tall. Canopy top inside the picture; nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
