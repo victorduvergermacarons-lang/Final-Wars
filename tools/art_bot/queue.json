@@ -7309,6 +7309,83 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-06",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown trunk about 50 pixels wide with buttress roots and long sideways branches. Canopy of many round leaf clouds about 380 pixels wide and 60 pixels tall, deep green with olive highlights. Empty space above the canopy; the canopy reaches the left and right edges of the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown banyan trunk about 70 pixels wide with aerial roots hanging like curtains from the branches. Canopy of dark green leaf clumps about 380 pixels wide and 65 pixels tall, edges drooping low. Empty space above the canopy; the canopy reaches the left and right edges of the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown trunk about 60 pixels wide with buttress roots. Canopy in three stacked flat tiers of broad green leaves, about 310 pixels wide and 70 pixels tall, vines hanging from each tier. Empty space above the canopy; the canopy reaches the left and right edges of the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown strangler fig trunk about 60 pixels wide, a net of twisted roots. Canopy of dense dark green leaf clumps about 310 pixels wide and 65 pixels tall, with moss and ferns on the branches. Empty space above the canopy; the canopy reaches the left and right edges of the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view. A brown trunk about 55 pixels wide with buttress roots and climbing vines. Canopy of dense green leaf clumps about 250 pixels wide and 70 pixels tall, a few hanging vines. Empty space above the canopy; the canopy reaches the left and right edges of the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
