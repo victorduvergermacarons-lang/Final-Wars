@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-456 of 470 stills done. Newest first. These are drafts: copy the
+459 of 470 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -122,9 +122,6 @@ keepers into the game's `assets/` folder by hand.
 - **TX-01-12** (1x): HTTP 0: job 7649a496-4251-4785-b422-6b453f83e99a failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "7649a496-4251-4785-b422-6b453f83e99a", "status": "failed"
 - **TX-01-14** (1x): HTTP 0: job ad3db092-0712-4947-9093-f06f2b92eddd failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "ad3db092-0712-4947-9093-f06f2b92eddd", "status": "failed"
 - **TX-01-16** (1x): HTTP 0: job ceb94183-3b48-44e7-9d32-87f9c98056b1 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "ceb94183-3b48-44e7-9d32-87f9c98056b1", "status": "failed"
-- **TR-04-19** (1x): HTTP 422: {"detail":"Canvas must be size 32x32 area or larger"}
-- **TR-04-20** (1x): HTTP 422: {"detail":"Canvas must be size 32x32 area or larger"}
-- **TR-04-21** (1x): HTTP 422: {"detail":"Canvas must be size 32x32 area or larger"}
 
 ## Drafts
 
@@ -253,6 +250,24 @@ keepers into the game's `assets/` folder by hand.
 ![TR-04-24](art/TR-04/TR-04-24_2026-12-01.png)
 
 <sub>Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Five thin vines close together like a curtain. Sof</sub>
+
+### TR-04-19 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-19](art/TR-04/TR-04-19_2026-12-01.png)
+
+<sub>Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. The pads lie flat in the lower half of the canvas. Three pads, one with a small pale flower. Soft light from the top-left, soft shading, limited pale</sub>
+
+### TR-04-20 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-20](art/TR-04/TR-04-20_2026-12-01.png)
+
+<sub>Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. The pads lie flat in the lower half of the canvas. Two big pads and one small one. Soft light from the top-left, soft shading, limited palette, no da</sub>
+
+### TR-04-21 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
+
+![TR-04-21](art/TR-04/TR-04-21_2026-12-01.png)
+
+<sub>Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. The pads lie flat in the lower half of the canvas. One big pad with a pink flower and a bud. Soft light from the top-left, soft shading, limited pale</sub>
 
 ### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 

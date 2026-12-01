@@ -13108,6 +13108,36 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "TR-04-19": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-19_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-20": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-20_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-04-21": {
+      "date": "2026-12-01",
+      "files": [
+        "art/TR-04/TR-04-21_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13154,38 +13184,9 @@
     "TX-01-16": {
       "count": 1,
       "last_error": "HTTP 0: job ceb94183-3b48-44e7-9d32-87f9c98056b1 failed: {\"usage\": {\"type\": \"usd\", \"usd\": 0.0}, \"id\": \"ceb94183-3b48-44e7-9d32-87f9c98056b1\", \"status\": \"failed\", \"created_at\": \"2026-11-29T09:00:45.219551+00:00\", \"last_response\": {\"type\": \"error\", \"error\": \"Generation failed: Expected image of size 64x64 but got another size. Got 777 RGBA bytes, need 16384. Length is not a multiple of 4, so thi\", \"detail\": \"Generation failed: Expected image of size 64x64"
-    },
-    "TR-04-19": {
-      "count": 1,
-      "last_error": "HTTP 422: {\"detail\":\"Canvas must be size 32x32 area or larger\"}"
-    },
-    "TR-04-20": {
-      "count": 1,
-      "last_error": "HTTP 422: {\"detail\":\"Canvas must be size 32x32 area or larger\"}"
-    },
-    "TR-04-21": {
-      "count": 1,
-      "last_error": "HTTP 422: {\"detail\":\"Canvas must be size 32x32 area or larger\"}"
     }
   },
   "runs": [
-    {
-      "date": "2026-11-17",
-      "made": [
-        "NP-02-1",
-        "NP-02-2",
-        "NP-02-3",
-        "NP-07-1+8dir",
-        "NP-07-1+idle",
-        "NP-07-1+talking",
-        "NP-08-1+8dir",
-        "NP-08-1+idle",
-        "NP-08-1+talking",
-        "NP-08-1+heal-cast"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-17",
       "made": [
@@ -14386,6 +14387,16 @@
         "TR-04-20",
         "TR-04-21"
       ],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "TR-04-19",
+        "TR-04-20",
+        "TR-04-21"
+      ],
+      "failed": [],
       "stopped": ""
     }
   ],
