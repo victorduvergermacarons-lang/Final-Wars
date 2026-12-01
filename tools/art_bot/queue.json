@@ -7001,6 +7001,83 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-02",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A kapok tree: a tall pale-brown trunk with huge fin-shaped buttress roots and a broad, layered canopy of deep green leaf clumps, much wider than tall. Only this one tree, nothing else in the picture. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background, scenery, text, frame, teal, cyan, blue, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A banyan tree: a gnarled brown trunk with many thin aerial roots hanging from the branches to the ground, under a very wide spreading canopy of dense green leaf clumps. Only this one tree, nothing else in the picture. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background, scenery, text, frame, teal, cyan, blue, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A strangler fig: a twisted net of brown roots wrapped around a hollow trunk, a rounded crown of glossy dark green leaves about as wide as the canvas. Only this one tree, nothing else in the picture. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      192,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background, scenery, text, frame, teal, cyan, blue, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. An emergent rainforest giant: a tall straight brown trunk with buttress roots, crowned by an enormous flat umbrella canopy of layered green leaves spreading across the whole width. Only this one tree, nothing else in the picture. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background, scenery, text, frame, teal, cyan, blue, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A ceiba tree: a thick brown trunk with buttress roots and long branches reaching out sideways, carrying a wide canopy of several separate green leaf clouds with sky gaps between them. Only this one tree, nothing else in the picture. Green leaves, brown bark. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, floor, ground shadow, bushes, rocks, background, scenery, text, frame, teal, cyan, blue, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
