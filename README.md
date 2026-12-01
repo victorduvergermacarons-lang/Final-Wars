@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-509 of 520 stills done. Newest first. These are drafts: copy the
+519 of 530 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -598,6 +598,66 @@ keepers into the game's `assets/` folder by hand.
 ![JT-10-5](art/JT-10/JT-10-5_2026-12-01.png)
 
 <sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 45 pixels wide with buttress roots and climbing vines. Long sideways branches reach both edges, each ending in its own cloud of deep green leaves; one canopy about 55 pixels tall. Canopy </sub>
+
+### JT-11-1 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-1](art/JT-11/JT-11-1_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An ancient banyan: a thick gnarled brown trunk about 60 pixels wide, many aerial roots hanging from long sideways branches and growing into pillar-like extra trunks. One huge spreading canopy of deep green l</sub>
+
+### JT-11-2 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-2](art/JT-11/JT-11-2_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An ancient banyan: a twisted brown trunk about 55 pixels wide, curtains of thin aerial roots dropping from every branch, a few grown into thick pillars. Long branches reach both edges under a dense dark gree</sub>
+
+### JT-11-3 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-3](art/JT-11/JT-11-3_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An old banyan with a wide hollow trunk about 70 pixels wide made of fused roots, aerial roots hanging like ropes. Long branches reach both edges, each ending in a cloud of glossy green leaves; one canopy abo</sub>
+
+### JT-11-4 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-4](art/JT-11/JT-11-4_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A banyan grove tree: a brown main trunk about 50 pixels wide and four pillar roots standing like extra trunks under long sideways branches, one flat canopy of deep green leaf clouds about 50 pixels tall. Can</sub>
+
+### JT-11-5 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-5](art/JT-11/JT-11-5_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An ancient banyan: a thick brown trunk about 60 pixels wide wrapped in roots, aerial roots hanging in curtains. A dome canopy of dense deep green and olive leaf clouds about 60 pixels tall, spreading to both</sub>
+
+### JT-11-6 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-6](art/JT-11/JT-11-6_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal rainforest giant: a mossy brown trunk about 60 pixels wide with huge fin-shaped buttress roots. Long sideways branches reach both edges, hung with vines, under a dense canopy of deep green leaf cl</sub>
+
+### JT-11-7 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-7](art/JT-11/JT-11-7_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal rainforest giant: a tall straight brown trunk about 50 pixels wide with towering buttress roots and climbing vines. A layered canopy of deep green leaf clouds about 55 pixels tall spreads to both </sub>
+
+### JT-11-8 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-8](art/JT-11/JT-11-8_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal ancient jungle tree: a huge mossy brown trunk about 70 pixels wide with sprawling buttress roots, ferns on the branches, hanging vines. Canopy of dense dark green leaf clouds about 55 pixels tall </sub>
+
+### JT-11-9 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-9](art/JT-11/JT-11-9_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal rainforest giant: a brown trunk about 55 pixels wide with buttress roots like walls. Long sideways branches reach both edges, each ending in a cloud of deep green leaves; one canopy about 50 pixel</sub>
+
+### JT-11-10 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-11-10](art/JT-11/JT-11-10_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal jungle tree: a gnarled moss-covered brown trunk about 65 pixels wide with huge buttress roots and epiphytes on the branches. A broad canopy of deep green leaf clouds about 55 pixels tall, spreadin</sub>
 
 ### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 
