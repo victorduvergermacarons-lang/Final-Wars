@@ -7694,6 +7694,153 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-11",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An ancient banyan: a thick gnarled brown trunk about 60 pixels wide, many aerial roots hanging from long sideways branches and growing into pillar-like extra trunks. One huge spreading canopy of deep green leaf clouds about 55 pixels tall. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An ancient banyan: a twisted brown trunk about 55 pixels wide, curtains of thin aerial roots dropping from every branch, a few grown into thick pillars. Long branches reach both edges under a dense dark green canopy about 50 pixels tall. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An old banyan with a wide hollow trunk about 70 pixels wide made of fused roots, aerial roots hanging like ropes. Long branches reach both edges, each ending in a cloud of glossy green leaves; one canopy about 55 pixels tall. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A banyan grove tree: a brown main trunk about 50 pixels wide and four pillar roots standing like extra trunks under long sideways branches, one flat canopy of deep green leaf clouds about 50 pixels tall. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. An ancient banyan: a thick brown trunk about 60 pixels wide wrapped in roots, aerial roots hanging in curtains. A dome canopy of dense deep green and olive leaf clouds about 60 pixels tall, spreading to both edges. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal rainforest giant: a mossy brown trunk about 60 pixels wide with huge fin-shaped buttress roots. Long sideways branches reach both edges, hung with vines, under a dense canopy of deep green leaf clouds about 55 pixels tall. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal rainforest giant: a tall straight brown trunk about 50 pixels wide with towering buttress roots and climbing vines. A layered canopy of deep green leaf clouds about 55 pixels tall spreads to both edges. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal ancient jungle tree: a huge mossy brown trunk about 70 pixels wide with sprawling buttress roots, ferns on the branches, hanging vines. Canopy of dense dark green leaf clouds about 55 pixels tall reaching both edges. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal rainforest giant: a brown trunk about 55 pixels wide with buttress roots like walls. Long sideways branches reach both edges, each ending in a cloud of deep green leaves; one canopy about 50 pixels tall, vines hanging. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A colossal jungle tree: a gnarled moss-covered brown trunk about 65 pixels wide with huge buttress roots and epiphytes on the branches. A broad canopy of deep green leaf clouds about 55 pixels tall, spreading to both edges. Canopy top inside the picture, nothing under the roots. Brown bark, deep greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
