@@ -7463,6 +7463,83 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-08",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 50 pixels wide with buttress roots. Long sideways branches reach both edges of the picture, each ending in its own big cloud of round deep green leaves; the clouds join into one canopy about 60 pixels tall. The whole tree is in the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, cut off, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 55 pixels wide with buttress roots. Long sideways branches reach both edges, carrying a canopy of drooping fern-like dark green leaves about 60 pixels tall, with hanging vines. The whole tree is in the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, cut off, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown banyan trunk about 65 pixels wide. Long sideways branches reach both edges, dropping aerial roots like curtains, under a flat canopy of dark green leaf clumps about 55 pixels tall. The whole tree is in the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, cut off, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 50 pixels wide with buttress roots. Long sideways branches reach both edges, each ending in a palm-like spray of long green leaves; the sprays form a canopy about 55 pixels tall. The whole tree is in the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, cut off, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, low top-down view, as wide as the picture. A brown trunk about 55 pixels wide with buttress roots and climbing vines. Long sideways branches reach both edges, carrying round clouds of glossy dark green leaves with a few orange fruits, canopy about 60 pixels tall. The whole tree is in the picture. Brown bark, deep jungle greens. Soft shading, light from the top-left, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, ground, grass, grass patch, dirt, base, platform, tile, floor, ground shadow, bushes, rocks, background colour, scenery, text, frame, cropped, cut off, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     }
+    }
+   ]
   }
  ]
 }
