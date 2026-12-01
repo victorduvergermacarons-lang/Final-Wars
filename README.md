@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-469 of 480 stills done. Newest first. These are drafts: copy the
+474 of 485 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -358,6 +358,36 @@ keepers into the game's `assets/` folder by hand.
 ![JT-02-5](art/JT-02/JT-02-5_2026-12-01.png)
 
 <sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, the whole tree fills the canvas from the bottom edge to the top edge. A ceiba tree: a thick brown trunk with buttress roots and long branches reaching out sideways, carrying a wide canopy of several separate green leaf clouds with </sub>
+
+### JT-03-1 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-03-1](art/JT-03/JT-03-1_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A thick brown trunk with buttress roots about 60 pixels wide at the base. Its canopy of deep green leaf clumps is about 180 pixels wide and 70 pixels tall, lower edge hanging</sub>
+
+### JT-03-2 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-03-2](art/JT-03/JT-03-2_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A thick brown trunk with buttress roots about 60 pixels wide at the base. Its canopy of dense green leaf clumps is about 250 pixels wide and 75 pixels tall, spreading far pas</sub>
+
+### JT-03-3 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-03-3](art/JT-03/JT-03-3_2026-12-01.png)
+
+<sub>Pixel art giant banyan tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A gnarled brown trunk about 60 pixels wide at the base with aerial roots. Its canopy of dense green leaf clumps is about 310 pixels wide and 80 pixels tall, spreading across </sub>
+
+### JT-03-4 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-03-4](art/JT-03/JT-03-4_2026-12-01.png)
+
+<sub>Pixel art giant rainforest tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A thick brown trunk about 60 pixels wide at the base with buttress roots. Its enormous canopy of layered deep green leaf clumps is about 370 pixels wide and 85 pixels tal</sub>
+
+### JT-03-5 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-03-5](art/JT-03/JT-03-5_2026-12-01.png)
+
+<sub>Pixel art giant kapok tree for an isometric RPG, low top-down view, filling the canvas from the bottom edge to the top edge. A tall brown trunk about 50 pixels wide at the base with fin-shaped buttress roots and long sideways branches. Its flat umbrella canopy of green leaf clumps is about 370 pixel</sub>
 
 ### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 

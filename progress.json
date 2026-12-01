@@ -13353,6 +13353,56 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-03-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-03/JT-03-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-03-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-03/JT-03-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-03-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-03/JT-03-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-03-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-03/JT-03-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-03-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-03/JT-03-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13402,17 +13452,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-18",
-      "made": [
-        "NP-02-5",
-        "BO-06-1",
-        "NP-02-1+talking",
-        "NP-02-1+fire-cast"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-20",
       "made": [
@@ -14613,6 +14652,18 @@
         "JT-02-3",
         "JT-02-4",
         "JT-02-5"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "JT-03-1",
+        "JT-03-2",
+        "JT-03-3",
+        "JT-03-4",
+        "JT-03-5"
       ],
       "failed": [],
       "stopped": ""
