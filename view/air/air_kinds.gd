@@ -63,7 +63,8 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 			air.add_front({"ox": hand.x, "oy": hand.y, "a": a, "c": P.spd, "th": P.thick, "s0": P.str, "range": P.range,
 					"span": P.arc * PI / 360.0, "wake": 0.3, "carry": P.carry, "side": side})
 		&"A06":
-			air.add_el({"k": "vort", "x": to.x, "y": to.y, "gam": P.spin, "q": -P.pull, "rc": P.rc, "lift": P.lift,
+			var t0 := from + Vector2(cos(a), sin(a)) * AirField.CELLS_PER_TILE # a tile ahead of the hero, as the host (2026-12-01)
+			air.add_el({"k": "vort", "x": t0.x, "y": t0.y, "gam": P.spin, "q": -P.pull, "rc": P.rc, "lift": P.lift,
 					"life": maxi(1, roundi(P.dur * 60.0)), "vis": "vortex", "side": side})
 		_:
 			_more(air, id, P, c, from, to, a, hand, side, caster_id, world)
@@ -321,6 +322,11 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 				var ct := int(h.age)
 				if ct >= L or not air.els.has(h):
 					return false
+				# Centred on its caster as he moves (2026-12-01): the vortex, rain, gusts and eye.
+				var ctr := _pos(world, caster_id, Vector2(h.x, h.y))
+				h.x = ctr.x
+				h.y = ctr.y
+				var mid := ctr
 				var am := minf(1.0, minf(float(ct) / 40.0, float(L - ct) / 50.0))
 				var pp := _parts(world)
 				var n := float(P.rain) * am
@@ -330,17 +336,17 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 					n -= 1.0
 					var r := sqrt(rng.randf()) * float(P.R)
 					var t := rng.randf() * TAU
-					pp.add_drop(to.x + cos(t) * r, to.y + sin(t) * r, 44.0 + rng.randf() * 8.0, 0.0, 0.0, -1.6, 1, side)
+					pp.add_drop(mid.x + cos(t) * r, mid.y + sin(t) * r, 44.0 + rng.randf() * 8.0, 0.0, 0.0, -1.6, 1, side)
 				if rng.randf() < float(P.gusts) * am:
 					var r := sqrt(rng.randf()) * float(P.R) * 0.9
 					var t := rng.randf() * TAU
-					air.add_el({"k": "vort", "x": to.x + cos(t) * r, "y": to.y + sin(t) * r,
+					air.add_el({"k": "vort", "x": mid.x + cos(t) * r, "y": mid.y + sin(t) * r,
 							"gam": (-1.0 if rng.randf() < 0.5 else 1.0) * (1.0 + rng.randf() * 0.8), "rc": 2.5,
 							"life": 40 + rng.randi() % 30, "fin": 8, "fout": 25, "side": side})
 				if eye and P.has("eyeT"):
 					var Te := _secs(P.eyeT)
 					if ct == L - Te - 10:
-						air.add_el({"k": "vort", "x": to.x, "y": to.y, "gam": float(P.spin) * 0.5, "q": -float(P.eyePull) * 0.3,
+						air.add_el({"k": "vort", "x": mid.x, "y": mid.y, "gam": float(P.spin) * 0.5, "q": -float(P.eyePull) * 0.3,
 								"rc": 6.0, "lift": 0.8, "life": Te + 10, "fin": 10, "fout": 8, "vis": "eye", "side": side})
 				return true)
 

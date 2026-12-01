@@ -43,11 +43,18 @@ func of_kind(kind: String) -> Array:
 
 # --- Starting them (AirHostRules.on_cast) -----------------------------------------
 
-func add_tornado(sim: WorldSim, caster: Actor, at: Vector2, aim_angle: float, mastery: float) -> Dictionary:
+## `straight`: it travels along the aim at STRAIGHT_SPEED tiles a second, no wandering (the
+## Gale kit's Tornado, 2026-12-01); dragging it still steers it.
+const STRAIGHT_SPEED := 2.5
+
+
+func add_tornado(sim: WorldSim, caster: Actor, at: Vector2, aim_angle: float, mastery: float, straight := false) -> Dictionary:
 	var P := AirSettings.settings(&"A10", mastery)
 	var e := {"id": _id(), "kind": "tornado", "caster": caster.id, "pos": at, "start": sim.now, "until": sim.now + 5.0,
 			"mastery": mastery, "P": P, "dir": Vector2(cos(aim_angle), sin(aim_angle)), "vel": Vector2(cos(aim_angle), sin(aim_angle)) * float(P.drift) * C2T,
-			"caught": {}, "next_tick": sim.now, "ph": float(at.x * 3.1 + at.y), "c0": at}
+			"caught": {}, "next_tick": sim.now, "ph": float(at.x * 3.1 + at.y), "c0": at, "straight": straight}
+	if straight:
+		e.vel = Vector2(e.dir) * STRAIGHT_SPEED
 	list.append(e)
 	return e
 
@@ -168,7 +175,7 @@ func _drop(sim: WorldSim, a: Actor, stun: float, by: int) -> void:
 func _tick_tornado(sim: WorldSim, e: Dictionary, dt: float) -> void:
 	var caster := _caster(sim, e)
 	var age := (sim.now - float(e.start)) * 60.0
-	var wander := 0.02 if bool(e.get("dragged", false)) else 0.06
+	var wander := 0.02 if bool(e.get("dragged", false)) else (0.0 if bool(e.get("straight", false)) else 0.06)
 	var w := Vector2(sin(age * 0.05 + float(e.ph)), cos(age * 0.043 + float(e.ph) * 1.3)) * wander * C2T
 	e.pos = Vector2(e.pos) + (Vector2(e.vel) + w) * dt
 	var reach := float(e.P.rc) * 1.6 * CELL
@@ -205,6 +212,9 @@ func _is_carried(id: int) -> bool:
 ## (the further out, the longer the ride), dropped in the eye and stunned.
 func _tick_hurricane(sim: WorldSim, e: Dictionary, dt: float) -> void:
 	var caster := _caster(sim, e)
+	# The storm follows its caster, who stays in its centre (2026-12-01, user request).
+	if caster != null and caster.alive:
+		e.pos = caster.move.pos
 	var R: float = float(e.R)
 	var inside := _enemies_of(sim, caster).filter(func(a): return a.move.pos.distance_to(e.pos) <= R + a.move.radius)
 	var t := sim.now - float(e.start)
@@ -383,7 +393,7 @@ func _tick_spheres(sim: WorldSim) -> void:
 ## 0.75 s per enemy).
 func _tick_scooters(sim: WorldSim) -> void:
 	for h in sim.heroes():
-		if not h.alive or not AirMove.is_kind(h, sim.now, "scooter"):
+		if not h.alive or not h.buffs.has(&"air_scooter", sim.now):
 			continue
 		for a in _enemies_of(sim, h):
 			if a.move.pos.distance_to(h.move.pos) > a.move.radius + h.move.radius + 0.05:

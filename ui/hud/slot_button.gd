@@ -136,8 +136,17 @@ func _draw() -> void:
 				frac = maxf(frac, hero.cooldowns.gcd_fraction(now))
 			if frac > 0.0:
 				_draw_sweep(rect, frac)
-			if cd > hero.cooldowns.gcd_remaining(now) and cd > 0.0:
+			var most := AbilityResolver.max_charges(hero, ability, now)
+			var left := hero.cooldowns.charges_left(ability.cooldown_key(), most, now) if most > 1 else 0
+			if cd > hero.cooldowns.gcd_remaining(now) and cd > 0.0 and left == 0:
 				_text("%d" % ceili(cd) if cd >= 1.0 else "%.1f" % cd, Vector2(size.x * 0.5 - 8, size.y * 0.5 + 6), 16, Color(1, 1, 0.6))
+			if most > 1:
+				# Charges left (Air Step, Flame Dash, 2026-12-01): the count bottom right, one pip each.
+				_text(str(left), Vector2(size.x - 14, size.y - 5), 16, Color(1, 1, 0.6) if left > 0 else Color(1, 0.45, 0.4))
+				for i in most:
+					var c := Vector2(5 + i * 7, size.y - 6)
+					draw_circle(c, 2.5, Color(0.7, 0.9, 1.0) if i < left else Color(0.2, 0.2, 0.25))
+					draw_arc(c, 2.5, 0, TAU, 10, Color.BLACK, 1.0)
 	var key := InputActions.hint(InputActions.slot_action(index))
 	var w := _font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	_text(key, Vector2(size.x - w - 4, 13), 11, Color(0.85, 0.85, 0.9))

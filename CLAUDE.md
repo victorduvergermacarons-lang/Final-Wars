@@ -2825,6 +2825,50 @@ description on hover.
 - Test in `test_element_kits.gd`; shot `kit_3_test_stance_air_tooltip` in
   `tests/visual/kit_shots.tscn`.
 
+## Air kit round 1, the air drawn behind terrain (branch `feature/stances-ultimates`, 2026-12-01)
+
+User requests (Gale's Cross left empty: user answer), two rounds the same day. Replaces the
+air branch's Air Step glide and Air Scooter ride kept on 2026-12-01 morning.
+
+| Air | Square | Triangle | Cross | Circle | Ultimate |
+|---|---|---|---|---|---|
+| Air | Wind Fists | Air Blast · held Gust (nearest enemy) | Air Step | Air Palm · hold Updraft (nearest enemy) | Hurricane |
+| Gale | Wind Walk · hold Weightless (Suffocate: the drain) | Airflow held | (empty) | Cyclone Spin · hold Tornado | Suffocate |
+
+- **No weapon on Air's Square** either (as Fire's). A kit button given as `{}` does
+  nothing (`ElementKits.entry` returns `{"none": true}`), instead of the wheel's own slot.
+- **Hurricane (A15)** is the Air ultimate: Tornado's ultimate flag and timing bar moved to it.
+  It is centred on the hero and follows him for its 6 s (`_tick_hurricane` moves it to its
+  caster each tick; the look's vortex, rain and gusts ride with him); a self circle now.
+- **Tornado (A10)** on Gale's Circle hold: no target, it starts a tile ahead of the hero and
+  travels straight along the aim at 2.5 tiles a second, without wandering
+  (`AirEntities.add_tornado` `straight`); dragging still steers it.
+- **Spells need no target** (instant hero combat): an enemy-targeted ability cast with no
+  valid target goes to the enemy nearest the aim that it can reach and see
+  (`WorldSim._enemy_in_reach`), else it goes off at nothing (`_whiff`: mana, cooldown and the
+  global cooldown paid, its cast and look shown toward the aim, a `whiff` cast event that
+  runs no Air rules). The client no longer refuses with "No enemy in reach".
+- **Charges on the wheel:** an ability with charges (Air Step, Flame Dash) shows how many are
+  left (bottom right) and a pip per charge (`SlotButton`).
+- **Air Step (A03)** the old dash again (1.7 tiles the way you walk, 3 charges), each charge
+  back in 3 s (was 2); no glide movement (`AirHostRules.MOVE_KINDS` no longer lists it).
+- **Air Scooter (A09)** is Air's flight (`"flight": "A09"`): L3 / Shift, and R3 / G since Air
+  has no passives (`PlayerInput.next_passive`). A toggle (buff 600 s), 20% faster than Jet
+  Propulsion (×1.5), the hero standing on the ball (lifted 15 art px, the ball drawn behind
+  and kept on the ground: `WorldView._fx_anchor`), gliding over water and holes, shoving enemies run into, a wind charge
+  every 2 s; pressing it again, casting any ability (`WorldSim._land_flight`) or a hit ends
+  it. The bench's ride movement is no longer used for it. The wheel's note names the flight.
+- **Air drawn behind terrain:** air pieces (wisps, tracers, dust) had no box in
+  `WorldView._fx_rect` (a point at their tile), so walls and ledges in front weren't drawn
+  over them and lower tile faces showed where tops should. `AirParticles.rect_of` gives
+  each tile's pieces their screen box. Shots: `AIR_COVER=1` in
+  `tests/visual/air_cast_shots.tscn`.
+- **`design/Controls.xlsx`** has an **Abilities** sheet: every built ability per element,
+  where it sits (stance and button, flight, passive) or "Not on a button", with its tier,
+  cooldown and Effect text (`tools/write_controls_sheet.ps1`).
+- Sheet: `tools/once/air_kit_round1_sheet.ps1`, `air_kit_round2_sheet.ps1`. Tests in `test_element_kits.gd`,
+  `test_air_abilities.gd`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3693,6 +3737,8 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-01 | Air kit round 2: Hurricane centred on the hero and following him; Tornado on Gale's Circle hold, sent straight ahead; Gust on Air's Triangle held; Wind Walk / hold Weightless on Gale's Square; the scooter 20% faster with the hero standing on the ball; charges shown on the wheel; spells need no target | User requests. Mine: Gust and Updraft aim at the nearest enemy; Tornado starts a tile ahead and goes 2.5 tiles/s; Wind Fists stays on Air's Square only; a targeted spell with nobody in reach goes to the enemy nearest the aim, else whiffs (paid and shown, no effect), in instant combat only; the scooter ×1.5 (20% over Jet's ×1.25). |
+| 2026-12-01 | Air kit round 1: Wind Fists on Square in both stances (no weapon), Hurricane the ultimate, the old Air Step dash (3 charges, 3 s each), Updraft on Circle's hold, Air Scooter a toggle on L3 / R3 / Shift ended by a cast, a hit or a second press, as fast as Jet Propulsion; Gale's Cross empty; an Abilities sheet in Controls.xlsx; air drawn behind terrain fixed | User requests and answer (Gale Cross empty). Mine: the old Air Step kept its 10 s hole-crossing glide buff; Updraft aims at the nearest enemy; Tornado loses its ultimate bar to Hurricane; R3 rides because Air has no passives; the scooter no longer uses the bench's ride movement (plain walking ×1.25 under the buff); the scooter's shove keyed on its buff. See **Air kit round 1**. |
 | 2026-12-01 | The air physics on `feature/stances-ultimates` (a fast-forward), the Air Tester's Test grid holding every Air ability, full descriptions on hover; the Air sheet texts rewritten to the new gameplay | User request. Mine: the air branch's versions of Air Step (glide), Air Scooter (ride), Tornado and Gust kept (the user didn't say otherwise; offered to put the kit versions back); the tooltip on paper with the sheet's Effect and Targeting Details, the numbers, the stance and the click; passives (Eye of the Storm, Wind's Grace) left out of the grid; tooltips show a hitbox's reach when it is 2 tiles or more. See **Air physics on the stances branch**. |
 | 2026-11-30 | Merged `feature/stances-ultimates` (Fire kit rounds 3–5, Tester test stances, the phase-1 Air looks on casts) into `feature/air-physics` | One conflict in kind: that branch also started Air looks from cast events (`start_air_from_event`, marked in `_add_fire_look`, Gust puffing 45 frames). This branch's path replaces it: `_add_air_look` marks Air casts and runs the host's Air rules, `FireEffects.start_air` starts every Air ability's look and follows host positions, and Gust's puffs last while its channel is held. `_add_fire_look` is Fire only again. |
 | 2026-11-30 | Air physics phases 4–5: performance, co-op, tests, docs | My choices: wind-only looks sample a 2-cell (streaks and steam 4-cell) grid per step; mist capped at 256 (a rope torn apart in a storm made 800; the heal is the host's); an area already up when a player arrives gets its look from the host's area, aged by its elapsed time (an area younger than 0.5 s waits for its cast event); Air Sphere flings on its caster's next cast of anything, as the bench. Found while checking: channelled Air abilities (Gust, Suffocate) emitted a cast on every tick, so their air and host rules restarted each tick; they now start once. Pre-existing, not fixed: `run_party_check.sh fire` fails the same way on the commit before this work (the late guest is never counted), `test_input_buffer.gd` doesn't parse, and the two-wolf balance test and a pad-menu test fail. |

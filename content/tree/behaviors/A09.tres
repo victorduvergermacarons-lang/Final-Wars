@@ -21,6 +21,7 @@ id = &"A09"
 targeting = 4
 mana_cost = 8.0
 on_gcd = false
+toggle = true
 max_range = 0
 effects = Array[ExtResource("e")]([SubResource("eff_0")])
 hitbox = SubResource("hb")

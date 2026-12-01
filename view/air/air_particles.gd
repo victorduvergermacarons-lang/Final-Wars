@@ -571,3 +571,29 @@ func _draw_tracer(canvas: CanvasItem, t: Dictionary, h: float) -> void:
 			var at := (last + (p - last) * float(i) / float(steps)) / s
 			_px(canvas, at.round() * s, c, a0 * float(k + 1) / float(n))
 		last = p
+
+
+## The screen box of one tile's pieces (WorldView redraws the terrain in front of it, so
+## walls and ledges cover the air as they cover units). Tracers count their whole trail.
+func rect_of(item: Dictionary, h: float) -> Rect2:
+	var box := Rect2()
+	var first := true
+	for e in item.list:
+		var pts: Array = []
+		if e[0] == "pt":
+			var q: Array = e[1]
+			pts.append(screen(q[0], q[1], q[2], h))
+		else:
+			var d: Dictionary = e[1]
+			pts.append(screen(d.x, d.y, d.get("z", 0.0), h))
+			if e[0] == "tracer":
+				for v in (d.h as PackedVector3Array):
+					pts.append(screen(v.x, v.y, v.z, h))
+		for p in pts:
+			if first:
+				box = Rect2(p, Vector2.ZERO)
+				first = false
+			else:
+				box = box.expand(p)
+	var pad := 3.0 * PixelCamera.ART_SCALE # a piece's own few pixels round its point
+	return box.grow(pad)

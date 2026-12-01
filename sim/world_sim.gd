@@ -1457,7 +1457,8 @@ func _add_air_look(e: Dictionary) -> void:
 	e["mastery"] = mastery
 	if ability.id == &"A15":
 		e["eye"] = caster is Hero and (caster as Hero).mastered.has(&"A21") # the Eye of the Storm's look
-	AirHostRules.on_cast(self, caster, ability, to, mastery, target)
+	if not e.get("whiff", false): # a whiff only shows (nobody to hit)
+		AirHostRules.on_cast(self, caster, ability, to, mastery, target)
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else
@@ -2320,12 +2321,58 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 	hero.stance_busy_at = now # using an ability keeps a Water stance up
 	# A charged ability (Raise Pillar) gains a level per charge_seconds_per_level held.
 	ctx.charge_levels = ability.charge_levels(charge)
-	var result := cast(hero, ability, get_actor(target_id), aim)
+	var target := get_actor(target_id)
+	# Spells need no target (2026-12-01, user): an enemy-targeted ability with none goes to
+	# the enemy nearest the aim within its reach, else it goes off at nothing (a whiff:
+	# paid, its look played toward the aim). Instant hero combat only.
+	if rules.action_combat and _needs_enemy(ability) and not AbilityResolver._is_valid_target(hero, ability, target):
+		target = _enemy_in_reach(hero, ability, aim)
+		if target == null:
+			ctx.charge_levels = 0
+			return _whiff(hero, ability, aim)
+	var result := cast(hero, ability, target, aim)
 	ctx.charge_levels = 0
 	if result != AbilityResolver.Result.OK:
 		hero.walk_target = walking
 	if result != AbilityResolver.Result.OK:
 		return AbilityResolver.Result.keys()[result].to_lower()
+	return ""
+
+
+## An ability aimed at one enemy (Targeted, at an enemy).
+static func _needs_enemy(ability: AbilityDef) -> bool:
+	if ability.target != AbilityDef.TargetType.ENEMY:
+		return false
+	if ability.uses_hitbox():
+		return ability.hitbox.shape == HitboxDef.Shape.TARGETED
+	return ability.targeting == AbilityDef.TargetingMode.TARGETED
+
+
+## The enemy nearest the aim (else the hero) that the ability can reach and see now, or null.
+func _enemy_in_reach(hero: Hero, ability: AbilityDef, aim: Variant) -> Actor:
+	var from: Vector2 = Vector2(aim) if (aim is Vector2 or aim is Vector2i) else hero.move.pos
+	var best: Actor = null
+	for a in ctx.actors.values():
+		if not AbilityResolver._is_valid_target(hero, ability, a) or a is Npc:
+			continue
+		if CastResolver.validate(ctx, hero, ability, a, a.move.pos, CastResolver.Pay.FREE) != AbilityResolver.Result.OK:
+			continue
+		if best == null or a.move.pos.distance_to(from) < best.move.pos.distance_to(from):
+			best = a
+	return best
+
+
+## A targeted ability with nobody to hit: paid (mana, cooldown, global cooldown) and its
+## cast shown toward the aim, so the button always does something.
+func _whiff(hero: Hero, ability: AbilityDef, aim: Variant) -> String:
+	var r := AbilityResolver._check_cost(ctx, hero, ability, true)
+	if r != AbilityResolver.Result.OK:
+		return AbilityResolver.Result.keys()[r].to_lower()
+	var point: Vector2 = Vector2(aim) if (aim is Vector2 or aim is Vector2i) else hero.move.pos + hero.facing_vector() * 3.0
+	_cast_aims[hero.id] = point
+	CastResolver.face_cast(hero, ability, null, point)
+	AbilityResolver.pay(ctx, hero, ability)
+	emit({"type": "cast", "source": hero.id, "ability": ability.id, "aim": point, "whiff": true})
 	return ""
 
 
@@ -3686,12 +3733,12 @@ func _regen() -> void:
 			_end_draining_buffs(a)
 
 
-## Ends a hero's flight (Jet Propulsion: a buff that flies), with no landing burst: another
+## Ends a hero's flight (Jet Propulsion: a buff that flies) or Air Scooter ride, with no landing burst: another
 ## ability was pressed (2026-11-30).
 func _land_flight(hero: Hero) -> void:
 	for id in hero.buffs.ids():
 		var d: BuffDef = ContentDB.buffs.get(id)
-		if d != null and d.flies:
+		if d != null and (d.flies or id == &"air_scooter"): # the scooter too (2026-12-01)
 			hero.buffs.remove(id)
 			emit({"type": "buff_end", "target": hero.id, "buff": id})
 

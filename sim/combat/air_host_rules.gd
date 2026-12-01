@@ -142,10 +142,11 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 	var ang := (to - caster.move.pos).angle() if to.distance_to(caster.move.pos) > 0.01 else caster.facing_vector().angle()
 	match ability.id:
 		&"A10":
-			sim.air.add_tornado(sim, caster, to, ang, mastery)
+			# Sent straight ahead from the hero, no target (2026-12-01, user).
+			sim.air.add_tornado(sim, caster, caster.move.pos + Vector2(cos(ang), sin(ang)) * 1.0, ang, mastery, true)
 		&"A15":
 			var eye: bool = caster is Hero and (caster as Hero).mastered.has(&"A21")
-			sim.air.add_hurricane(sim, caster, to, mastery, eye)
+			sim.air.add_hurricane(sim, caster, caster.move.pos, mastery, eye) # on the hero, following him (2026-12-01)
 		&"A17":
 			sim.air.add_storm_front(sim, caster, ang, mastery)
 		&"A18":
@@ -189,7 +190,7 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 ## 4 tiles glide 20 s, with the caster's settings), Air Scooter (12 s ride), Sky Dancer
 ## (10 s flight). Each moves the hero through AirMove with the settings at the caster's Air
 ## Mastery.
-const MOVE_KINDS := {&"A03": "glide", &"A20": "glide", &"A09": "scooter", &"A19": "sky"}
+const MOVE_KINDS := {&"A20": "glide", &"A19": "sky"} # Air Step a dash, Air Scooter a toggled ride under its buff (2026-12-01)
 const WEIGHTLESS_TILES := 4.0
 
 

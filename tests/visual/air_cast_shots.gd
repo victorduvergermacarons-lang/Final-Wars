@@ -29,6 +29,16 @@ func _run() -> void:
 	for en in sim.enemies():
 		sim.remove_enemy(en.id)
 	var t := Vector2i(12, 18)
+	# AIR_COVER=1 (2026-12-01): behind high ground, so the tiles in front must cover the air.
+	if OS.get_environment("AIR_COVER") == "1":
+		for y in sim.grid.depth:
+			for x in sim.grid.width:
+				var p := Vector2i(x, y)
+				if t != Vector2i(12, 18):
+					break
+				if sim.grid.is_walkable(p) and sim.grid.is_walkable(p + Vector2i(3, 0)) 						and sim.grid.height_at(p) == sim.grid.height_at(p + Vector2i(3, 0)) 						and sim.grid.in_bounds(p + Vector2i(2, 2)) and sim.grid.height_at(p + Vector2i(2, 2)) >= sim.grid.height_at(p) + 3:
+					t = p
+		print("AIR COVER spot ", t)
 	hero.move.place(t)
 	hero.move.ground_h = sim.grid.height_at(t)
 	var dd := EnemyDef.new()
@@ -51,4 +61,10 @@ func _run() -> void:
 			print("  frame %d: sim %s, low %s, fronts %d, elements %d, tracers %d" % [at, fe.sim != null, FireEffects.low_graphics, fe.air.fronts.size(), fe.air.els.size(), fe.air_parts.tracers.size()])
 			get_viewport().get_texture().get_image().save_png(out_dir + "cast_%s_%02d.png" % [id, at])
 		await _frames(90)
+	# The hero standing on the Air Scooter's ball (2026-12-01).
+	TreeRules.master(hero, ContentDB.abilities[&"A09"])
+	hero.mana = hero.current_stats(sim.now).mana
+	game.session.send_intent({"type": "cast", "ability": &"A09", "target": hero.id})
+	await _frames(20)
+	get_viewport().get_texture().get_image().save_png(out_dir + "scooter_ride.png")
 	get_tree().quit()

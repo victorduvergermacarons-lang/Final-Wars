@@ -24,4 +24,4 @@ motion = 2
 motion_hz = 1.2
 motion_amount = 0.1
 split = false
-behind = false
+behind = true

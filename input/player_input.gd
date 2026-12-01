@@ -1084,6 +1084,8 @@ func press_button(slot: int) -> void:
 			return # the test stance has no buttons: its grid is clicked (test_fire)
 		use_slot(slot, InputActions.slot_action(slot))
 		return
+	if e.get("none", false):
+		return # an empty button (Gale's Cross)
 	# The second press of a heal or buff casts it on the chosen ally.
 	if not client.ally_select.is_empty():
 		if int(client.ally_select.slot) == slot:
@@ -1310,8 +1312,8 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 		var picked := _target_for(hero, ability)
 		if picked != null and ability.targeting == AbilityDef.TargetingMode.TARGETED:
 			intent.target = picked.id
-		elif ability.targeting == AbilityDef.TargetingMode.TARGETED and ability.target == AbilityDef.TargetType.ENEMY 				and (not ability.uses_hitbox() or ability.hitbox.shape == HitboxDef.Shape.TARGETED):
-			client.error("No enemy in reach")
+		elif ability.targeting == AbilityDef.TargetingMode.TARGETED and ability.target == AbilityDef.TargetType.ENEMY 				and (not ability.uses_hitbox() or ability.hitbox.shape == HitboxDef.Shape.TARGETED) 				and not session.rules().action_combat:
+			client.error("No enemy in reach") # (instant combat: the host whiffs it, 2026-12-01)
 			return
 	if charge > 0.0:
 		intent.charge = charge
@@ -1462,6 +1464,9 @@ func next_passive(id: StringName = &"") -> void:
 		if hero.find_ability(p) != null:
 			known.append(p)
 	if known.is_empty():
+		# No passives (Air): R3 / G is the element's ride too, like L3 / Shift (2026-12-01).
+		if id == &"" and ElementKits.flight(hero) != null:
+			press_flight()
 		return
 	if id == &"":
 		var i := known.find(hero.passive)

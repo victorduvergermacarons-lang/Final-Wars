@@ -6,17 +6,15 @@
 
 [sub_resource type="Resource" id="hb"]
 script = ExtResource("h")
-shape = 4
-reach = 6.0
+shape = 7
 radius = 0.3
 
 [resource]
 script = ExtResource("d")
 id = &"A10"
 gameplay_by_rules = true
-targeting = 3
+targeting = 4
 mana_cost = 20.0
-ultimate = true
 requires_line_of_sight = false
 effects = Array[ExtResource("e")]([])
 hitbox = SubResource("hb")

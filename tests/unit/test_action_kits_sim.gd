@@ -88,10 +88,13 @@ func test_stone_skin_stacks_a_third_each_press() -> void:
 	assert_eq(hero.buffs.stacks(&"stone_skin", world.now), 3)
 
 
-func test_air_step_glides_and_fills_a_wind_charge() -> void:
-	# Air physics (2026-11-30, bench wins): a 10 s glide, not a dash; it still fills a charge.
+func test_air_step_dashes_and_fills_a_wind_charge() -> void:
+	# A dash again (2026-12-01, user), 3 charges; it still fills a wind charge.
+	var start := hero.move.pos
 	_cast(&"A03", hero.move.pos + Vector2(5, 0))
-	assert_eq(str(hero.air_move.get("kind", "")), "glide")
+	world.advance(0.5)
+	assert_gt(hero.move.pos.x - start.x, 1.0, "dashed")
+	assert_true(hero.air_move.is_empty(), "no glide movement")
 	assert_eq(hero.element_points, 1)
 
 

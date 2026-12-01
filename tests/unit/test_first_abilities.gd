@@ -221,11 +221,12 @@ func test_earth_wall_digs_a_trench_in_front() -> void:
 	assert_eq(world.grid.height_at(Vector2i(5, 8)), 1)
 
 
-func test_air_step_glides_over_gaps_and_down_without_falling() -> void:
-	# Air physics (2026-11-30, bench wins): a 10 s glide steered with the movement keys.
+func test_weightless_glides_over_gaps_and_down_without_falling() -> void:
+	# Air physics (2026-11-30): a glide steered with the movement keys. Air Step is a dash
+	# again since 2026-12-01, so Weightless carries the glide here.
 	var start := hero.move.pos
-	world.cast(hero, _a("A03"), null, start + Vector2(0, -3))
-	assert_eq(str(hero.air_move.get("kind", "")), "glide", "for 10 s")
+	world.cast(hero, _a("A20"), null, start + Vector2(0, -3))
+	assert_eq(str(hero.air_move.get("kind", "")), "glide", "for 20 s")
 	world.grid.remove_tile(Vector2i(6, 5))
 	foe.move.place(Vector2i(12, 12))
 	var hb := hero.move.pos
@@ -233,7 +234,7 @@ func test_air_step_glides_over_gaps_and_down_without_falling() -> void:
 		world.submit(hero.id, {"type": "move", "dir": Vector2i(1, 1), "face": 0.0})
 		world.step()
 	assert_gt(hero.move.pos.x, hb.x + 1.2, "across the hole at (6, 5)")
-	world.advance(10.5)
+	world.advance(20.5)
 	assert_true(hero.air_move.is_empty())
 
 
@@ -409,7 +410,7 @@ func test_each_ability_has_the_planned_hitbox() -> void:
 		"F06": H.RECT, "F07": H.PROJECTILE, "F08": H.TILES, "F09": H.CONE, "F22": H.TARGETED, "W01": H.TARGETED,
 		"W02": H.TARGETED, "W03": H.TARGETED, "W04": H.PROJECTILE, "W05": H.TARGETED, "W06": H.RECT,
 		"W07": H.TARGETED, "W08": H.TARGETED, "W09": H.TILES, "A01": H.CONE, "A02": H.CONE,
-		"A03": H.NONE, "A05": H.PROJECTILE, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
+		"A03": H.DASH, "A05": H.PROJECTILE, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
 		"E05": H.TILES, "S01": H.CONE, "S04": H.DASH, "B01": H.PROJECTILE, "B02": H.PROJECTILE,
 		"H01": H.CONE, "H02": H.SELF_CIRCLE, "E25": H.CONE, "W25": H.DASH, "W26": H.SELF_CIRCLE,
 		# fire physics (2026-11-28)
@@ -417,10 +418,10 @@ func test_each_ability_has_the_planned_hitbox() -> void:
 		# the second stances and the ultimates (2026-11-28)
 		"F11": H.NONE, "F12": H.RECT, "F17": H.TARGETED, "F18": H.SELF_CIRCLE, "W13": H.SELF_CIRCLE,
 		"W23": H.SELF_CIRCLE, "E06": H.CIRCLE, "E27": H.NONE, "E11": H.CONE, "E20": H.TILES, "E26": H.LEAP,
-		"A09": H.NONE, "A10": H.CIRCLE, "A12": H.TARGETED, "A13": H.SELF_CIRCLE, "A24": H.CONE, "A25": H.RECT,
+		"A09": H.NONE, "A10": H.SELF_CIRCLE, "A12": H.TARGETED, "A13": H.SELF_CIRCLE, "A24": H.CONE, "A25": H.RECT,
 		"A26": H.TARGETED,
 		# air physics (2026-11-30)
-		"A04": H.PROJECTILE, "A06": H.CIRCLE, "A07": H.TARGETED, "A11": H.CIRCLE, "A14": H.BLINK, "A15": H.CIRCLE,
+		"A04": H.PROJECTILE, "A06": H.CIRCLE, "A07": H.TARGETED, "A11": H.CIRCLE, "A14": H.BLINK, "A15": H.SELF_CIRCLE,
 		"A16": H.TARGETED, "A17": H.CIRCLE, "A18": H.CIRCLE, "A19": H.NONE, "A20": H.NONE, "A22": H.PROJECTILE}
 	assert_eq(want.size(), FIRST.size())
 	for id in FIRST:

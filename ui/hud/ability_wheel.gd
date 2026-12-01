@@ -87,5 +87,5 @@ func note_text() -> String:
 	var text := "%s stance  %s: switch" % [mode, key]
 	# The element's flight, held (2026-11-30: Fire's Jet Propulsion on L3 / Shift).
 	if ElementKits.flight(hero) != null:
-		text += "  %s: fly" % InputActions.hint(&"flight")
+		text += "  %s: %s" % [InputActions.hint(&"flight"), ElementKits.flight(hero).display_name]
 	return text

@@ -75,14 +75,25 @@ func test_tornado_catches_carries_and_drops_an_enemy() -> void:
 	var foe := _foe(Vector2(3, 0))
 	assert_eq(_cast(&"A10", hero.move.pos + Vector2(3, 0)), AbilityResolver.Result.OK)
 	assert_eq(sim.air.of_kind("tornado").size(), 1)
-	_run(0.3)
 	var tor: Dictionary = sim.air.of_kind("tornado")[0]
+	while not tor.caught.has(foe.id) and sim.now < 2.0: # it travels out from the hero (2026-12-01)
+		world.step()
 	assert_true(tor.caught.has(foe.id), "caught up")
 	assert_true(foe.buffs.is_stunned(sim.now), "and helpless")
 	_run(5.0)
 	assert_eq(sim.air.of_kind("tornado").size(), 0, "it ends")
 	_run(0.6)
 	assert_false(foe.buffs.is_stunned(sim.now), "dropped, free again")
+
+
+func test_the_tornado_goes_straight_ahead_from_the_hero() -> void:
+	# 2026-12-01 (user): no target, sent in a straight line in front of the hero.
+	_cast(&"A10", hero.move.pos + Vector2(0, 5))
+	var tor: Dictionary = sim.air.of_kind("tornado")[0]
+	assert_lt(Vector2(tor.pos).distance_to(hero.move.pos + Vector2(0, 1)), 0.05, "a tile ahead")
+	_run(1.0)
+	assert_almost_eq(Vector2(tor.pos).x, hero.move.pos.x, 0.05, "a straight line")
+	assert_gt(Vector2(tor.pos).y - hero.move.pos.y, 3.0, "travelling ahead")
 
 
 func test_dragging_the_tornado_steers_it() -> void:
@@ -111,8 +122,19 @@ func test_the_eye_of_the_storm_carries_enemies_in_and_stuns_them() -> void:
 	while h.carried.has(foe.id) and sim.now < 6.0:
 		world.step()
 	assert_false(h.carried.has(foe.id), "it reaches the eye")
-	assert_lt(foe.move.pos.distance_to(c), 0.3, "dropped in the eye")
+	assert_lt(foe.move.pos.distance_to(hero.move.pos), 1.0, "dropped in the eye, beside the hero at its centre")
 	assert_true(foe.buffs.is_stunned(sim.now), "stunned")
+
+
+func test_hurricane_is_centred_on_its_caster_and_follows_him() -> void:
+	# 2026-12-01 (user): the hero is always in the storm's centre.
+	_cast(&"A15", hero.move.pos + Vector2(4, 0))
+	var h: Dictionary = sim.air.of_kind("hurricane")[0]
+	assert_lt(Vector2(h.pos).distance_to(hero.move.pos), 0.01, "on the hero, not the aim")
+	for i in 20:
+		world.submit(hero.id, {"type": "move", "dir": Vector2i(1, 1), "face": 0.0})
+		world.step()
+	assert_lt(Vector2(h.pos).distance_to(hero.move.pos), 0.2, "it moved with him")
 
 
 func test_pressure_lock_pins_enemies_while_it_holds() -> void:
@@ -163,11 +185,12 @@ func test_air_sphere_turns_enemy_shots_back() -> void:
 
 
 func test_movement_abilities_set_the_air_movement() -> void:
-	_cast(&"A03", hero.move.pos)
+	# Air Step is a dash again and Air Scooter a toggled buff (2026-12-01): no air movement.
+	_cast(&"A03", hero.move.pos + Vector2(2, 0))
+	assert_true(hero.air_move.is_empty(), "Air Step dashes")
+	_cast(&"A20", hero.move.pos)
 	assert_eq(str(hero.air_move.kind), "glide")
-	assert_almost_eq(float(hero.air_move.until) - sim.now, 10.0, 0.1)
-	_cast(&"A09", hero.move.pos)
-	assert_eq(str(hero.air_move.kind), "scooter")
+	assert_almost_eq(float(hero.air_move.until) - sim.now, 20.0, 0.1)
 	_cast(&"A19", hero.move.pos)
 	assert_eq(str(hero.air_move.kind), "sky")
 	_run(10.1)

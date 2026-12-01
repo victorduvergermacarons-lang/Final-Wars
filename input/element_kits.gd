@@ -159,7 +159,9 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 			raw = raw.while_buff[buff_id]
 			break
 	if raw.is_empty():
-		return {}
+		# A button the stance leaves empty on purpose ({} in the kit: Gale's Cross,
+		# 2026-12-01) does nothing, rather than falling back to the wheel's own slot.
+		return {"none": true} if not weapon and buttons.has(BUTTONS[slot]) else {}
 	var out := {"weapon": weapon, "in_front": raw.get("in_front", false), "forward": bool(raw.get("forward", false))}
 	if raw.has("seconds"):
 		out.seconds = float(raw.seconds) # its own hold time (Earth Leap)

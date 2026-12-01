@@ -1,5 +1,6 @@
 # Writes design/Controls.xlsx: every control and the ability each button triggers, per
-# element and stance, read from content/kits/element_kits.json (the game's own data) and
+# element and stance, and every built ability of each element with where it sits (or
+# "not on a button": the Testers' grid only, 2026-12-01), read from content/kits/element_kits.json (the game's own data) and
 # the ability names in content/tree/ability_tree.json. Run it again after changing the
 # kits; never edit the sheet by hand. Needs Excel (COM).
 #   powershell -ExecutionPolicy Bypass -File tools/write_controls_sheet.ps1
@@ -25,6 +26,7 @@ $holdWeapon = $kits.hold_seconds.weapon
 # What a button entry does: [press, hold, notes].
 function Describe($e) {
   $press = ""; $hold = ""; $notes = @()
+  if (@($e.PSObject.Properties).Count -eq 0) { return @("(nothing: left empty)", "", "") }
   if ($e.combo) { $press = (($e.combo | ForEach-Object { $names[[string]$_] }) -join ", ") + " (presses in a row)"
                   $notes += "combo: " + (($e.combo | ForEach-Object { [string]$_ }) -join ", ") + "; resets after $($kits.combo_reset_seconds) s" }
   if ($e.tap) { $press = N $e.tap }
@@ -52,8 +54,8 @@ $general = @(
   @("Switch stance", "R1 (tap)", "RB (tap)", "R (tap)", "Cycles the element's stances (Testers: + Test)"),
   @("Ultimate", "R1 (hold 2 s)", "RB (hold 2 s)", "R (hold 2 s)", "The stance's ultimate; its timing bar on R2 / Space"),
   @("Timing bar (tap / hold)", "R2", "RT", "Space", "Ultimates' bars; Water Whip: call the water back"),
-  @("Flight (toggle)", "L3", "LS", "Shift", "Fire: Jet Propulsion; press to take off, again to land"),
-  @("Next passive", "R3", "RS", "G", "Fire: Scorch / Overheat; or click it under the wheel"),
+  @("Flight (toggle)", "L3", "LS", "Shift", "Fire: Jet Propulsion; Air: Air Scooter. Press to start, again to stop"),
+  @("Next passive", "R3", "RS", "G", "Fire: Scorch / Overheat (or click it under the wheel); Air: no passives, so it toggles Air Scooter too"),
   @("Talk, use, pick up; release when dead", "L1 (Square out of combat)", "LB", "E", ""),
   @("Next target", "L2, D-pad right", "LT, D-pad right", "Tab", ""),
   @("Clear target, cancel aim", "D-pad left", "D-pad left", "Esc", ""),
@@ -79,9 +81,45 @@ foreach ($el in $kits.elements.PSObject.Properties) {
     }
     if ($m.ultimate) { $rows += ,@($element, $mode, "Ultimate", (N $m.ultimate), "", "hold R1 / RB / R 2 s, then its timing bar") }
   }
-  if ($kit.flight) { $rows += ,@($element, "every stance", "Flight", (N $kit.flight), "press to take off, press again to land (or out of mana)", "L3 / LS / Shift") }
+  if ($kit.flight) { $rows += ,@($element, "every stance", "Flight", (N $kit.flight), "press to start, press again to stop", "L3 / LS / Shift" + $(if ($kit.passives) { "" } else { " (and R3 / RS / G)" })) }
   if ($kit.passives) { $rows += ,@($element, "every stance", "Passive", (($kit.passives | ForEach-Object { N $_ }) -join " or "), "", "one at a time, applied by every hit of the element's abilities; R3 / RS / G or click under the wheel") }
   $rows += ,@($element, $kits.test_stance, "Grid", "every built ability of the element", "", "Testers only: click a square (aims at the nearest enemy)")
+}
+
+# Where each ability sits: id -> places ("Air stance: Circle hold").
+$label = @{ "X" = "Square"; "Y" = "Triangle"; "A" = "Cross"; "B" = "Circle" }
+$where = @{}
+function Put($id, $place) { if (-not $id) { return }; $k = [string]$id; if (-not $where.ContainsKey($k)) { $where[$k] = @() }; $where[$k] += $place }
+foreach ($el in $kits.elements.PSObject.Properties) {
+  $kit = $el.Value
+  foreach ($mode in $kit.modes) {
+    $m = $kit.$mode
+    foreach ($b in $buttons.Keys) {
+      $e = $m.$b
+      if ($null -eq $e) { continue }
+      $at = "$mode stance: $($label[$b])"
+      Put $e.tap "$at"; Put $e.hold "$at hold"; Put $e.held "$at held"; Put $e.grow "$at"; Put $e.charge "$at"
+      if ($e.combo) { foreach ($c in $e.combo) { Put $c "$at (combo)" } }
+      if ($e.while_buff) { foreach ($p in $e.while_buff.PSObject.Properties) { Put $p.Value.held "$at while $($p.Name)" } }
+    }
+    Put $m.ultimate "$mode stance: Ultimate"
+  }
+  Put $kit.flight "Flight (every stance)"
+  if ($kit.passives) { foreach ($p in $kit.passives) { Put $p "Passive (every stance)" } }
+}
+$behaviors = Join-Path $root "content/tree/behaviors"
+$abilityRows = @()
+foreach ($tr in @("Fire", "Water", "Earth", "Air")) {
+  $on = @(); $off = @()
+  foreach ($a in ($tree.abilities | Where-Object { $_.tree -eq $tr } | Sort-Object tier, id)) {
+    if (-not (Test-Path (Join-Path $behaviors "$($a.id).tres"))) { continue } # not built
+    $kind = if ($a.passive) { "passive" } else { "" }
+    $id = [string]$a.id
+    if ($where.ContainsKey($id)) { $on += ,@($tr, ($where[$id] -join "; "), $id, [string]$a.name, [string]$a.tier, [string]$a.cooldown, [string]$a.effect) }
+    else { $off += ,@($tr, $(if ($kind) { "Not on a button (passive)" } else { "Not on a button" }), $id, [string]$a.name, [string]$a.tier, [string]$a.cooldown, [string]$a.effect) }
+  }
+  $abilityRows += $on | Sort-Object { $_[1] }
+  $abilityRows += $off
 }
 
 $xl = New-Object -ComObject Excel.Application
@@ -117,11 +155,24 @@ try {
   }
   $g.Range("A1:E1").Font.Bold = $true
   $g.Columns.Item("A:E").AutoFit() | Out-Null
+  $ab = $wb.Worksheets.Add([Type]::Missing, $g)
+  $ab.Name = "Abilities"
+  $ah = @("Element", "Where", "ID", "Ability", "Tier", "Cooldown (s)", "What it does")
+  for ($c = 0; $c -lt $ah.Count; $c++) { $ab.Cells.Item(1, $c + 1).Value2 = $ah[$c] }
+  $r = 2
+  foreach ($row in $abilityRows) {
+    for ($c = 0; $c -lt 7; $c++) { $ab.Cells.Item($r, $c + 1).Value2 = [string]$row[$c] }
+    $r++
+  }
+  $ab.Range("A1:G1").Font.Bold = $true
+  $ab.Columns.Item("A:F").AutoFit() | Out-Null
+  $ab.Columns.Item("G").ColumnWidth = 100
+  $ab.Columns.Item("G").WrapText = $true
   $ws.Activate()
   $path = Join-Path $root $Out
   if (Test-Path $path) { Remove-Item $path }
   $wb.SaveAs($path, 51)
-  "Wrote $path ($($rows.Count) button rows)."
+  "Wrote $path ($($rows.Count) button rows, $($abilityRows.Count) abilities)."
 } finally {
   if ($wb) { $wb.Close($false) }
   $xl.Quit()

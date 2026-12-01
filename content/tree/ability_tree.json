@@ -4435,7 +4435,7 @@
 			"role": "Interrupt / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Breeze Scroll",
-			"effect": "Held: a gust flows from your hands while the button is held (up to 3 s), following your aim. Light damage and interrupts enemy casts. Enemy flame it hits is turned back at its caster.",
+			"effect": "Air stance, Triangle held: a gust flows from your hands while the button is held (up to 3 s), at the nearest enemy. Light damage and interrupts enemy casts. Enemy flame it hits is turned back at its caster.",
 			"targeting": "Skillshot",
 			"targeting_details": "Held: the gust flows toward your aim for up to 3 s.",
 			"mastery_required_text": "Air Mastery 0",
@@ -4501,9 +4501,9 @@
 			"role": "Mobility",
 			"item_type": "Scroll",
 			"taught_by": "Featherstep Scroll",
-			"effect": "Glide for 10 s: you ease up to top speed, dash a little each time you change direction, cross holes and drop from any height without falling. Fills a wind charge.",
+			"effect": "Dash 1.7 tiles the way you walk, passing through units. 3 charges, each back 3 s after use. Fills a wind charge.",
 			"targeting": "Ground",
-			"targeting_details": "No target: you glide where you walk.",
+			"targeting_details": "No target: the way you walk (else the way you face).",
 			"mastery_required_text": "Air Mastery 25",
 			"prerequisites_text": "—",
 			"scales_with_text": "Air Mastery",
@@ -4515,7 +4515,7 @@
 			"branch_key": 3,
 			"unlock_step": 1,
 			"item_id": "featherstep_scroll",
-			"cooldown": 2.0,
+			"cooldown": 3.0,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.4,
 			"mastery_cap": 50.0,
@@ -4690,9 +4690,9 @@
 			"role": "Mobility / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Rolling Wind Scroll",
-			"effect": "Ride a ball of air for 12 s: it builds speed, sheds some on sharp turns, glides over water and holes and shoves enemies you run into; a wind charge every 2 s. Any hit knocks you off.",
+			"effect": "Toggle: ride a ball of air, half again as fast as walking, standing on the ball, gliding over water and holes and shoving enemies you run into; a wind charge every 2 s. Pressing it again, casting any ability or taking a hit ends the ride.",
 			"targeting": "Self",
-			"targeting_details": "No target: you ride where you walk.",
+			"targeting_details": "No target: you ride where you walk. On L3 / R3 / Shift.",
 			"mastery_required_text": "Air Mastery 160",
 			"prerequisites_text": "Air Step",
 			"scales_with_text": "Air Mastery, Phys Atk",
@@ -4958,7 +4958,7 @@
 			"role": "Mobility / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Wind Walker Scroll",
-			"effect": "Blink to a spot within 7 tiles, ignoring height, with a burst of wind at both ends that lightly hurts and pushes enemies near them.",
+			"effect": "Gale stance, Square: blink to a spot within 7 tiles, ignoring height, with a burst of wind at both ends that lightly hurts and pushes enemies near them.",
 			"targeting": "Ground",
 			"targeting_details": "Pick any tile within 7. Instant.",
 			"mastery_required_text": "Air Mastery 295",
@@ -5079,7 +5079,7 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Updraft Scroll",
-			"effect": "Launch an enemy into the air for 2s (stunned, untargetable), then slam it down for damage.",
+			"effect": "Air stance, Circle held: throw the nearest enemy into the air for 2 s (stunned, untargetable), then slam it down for damage.",
 			"targeting": "Targeted",
 			"targeting_details": "Enemy within 6. 0.3s wind-up.",
 			"mastery_required_text": "Air Mastery 375",
@@ -5269,9 +5269,9 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Twister Scroll",
-			"effect": "Air ultimate: a tornado for 5 s that catches the enemies it reaches, carries them and hurts them. While it is up, hold the left mouse button and drag to send it along that line (faster the longer the drag).",
+			"effect": "Gale stance, Circle held: a tornado sent straight ahead from you for 5 s, catching, carrying and hurting the enemies it reaches. Hold the left mouse button and drag to steer it.",
 			"targeting": "Self",
-			"targeting_details": "A point within 6. While it is up, drag it with the left mouse button.",
+			"targeting_details": "No target: sent straight ahead from you.",
 			"mastery_required_text": "Air Mastery 495",
 			"prerequisites_text": "Vortex",
 			"scales_with_text": "Air Mastery, Phys Atk",
@@ -5296,22 +5296,12 @@
 				}
 			],
 			"timing": {
-				"status": "generated",
-				"seconds": 2.0,
-				"taps": [
-					[
-						0.8,
-						0.6
-					]
-				],
-				"crits": [
-					[
-						1.05,
-						0.1
-					]
-				],
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
 				"holds": [],
-				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
+				"notes": ""
 			},
 			"hitbox": {
 				"shape": "None",
@@ -5463,7 +5453,7 @@
 			"role": "Party mobility",
 			"item_type": "Scroll",
 			"taught_by": "Codex of Weightlessness",
-			"effect": "For 20 s you and your party glide: easing to top speed, dashing on each new direction, crossing holes and dropping from any height without falling.",
+			"effect": "Gale stance, Square held: for 20 s you and your party glide: easing to top speed, dashing on each new direction, crossing holes and dropping from any height without falling.",
 			"targeting": "Self",
 			"targeting_details": "You and allies within 4 tiles at the moment of casting.",
 			"mastery_required_text": "Air Mastery 650",
@@ -5520,9 +5510,9 @@
 			"role": "AoE CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Hurricane Codex",
-			"effect": "A 5x5 storm for 6 s: enemies inside are hurt, slowed and shoved. The wind carries fire, water and shots inside it.",
+			"effect": "Air ultimate: a 5x5 storm around you for 6 s, following you (you stay in its centre): enemies inside are hurt, slowed and shoved. The wind carries fire, water and shots inside it.",
 			"targeting": "Ground",
-			"targeting_details": "Pick a tile within 8. 0.5s telegraph.",
+			"targeting_details": "Around you: it follows you.",
 			"mastery_required_text": "Air Mastery 700",
 			"prerequisites_text": "Tornado",
 			"scales_with_text": "Air Mastery, Phys Atk",
@@ -5547,12 +5537,22 @@
 				}
 			],
 			"timing": {
-				"status": "none",
-				"seconds": 0.0,
-				"taps": [],
-				"crits": [],
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
 				"holds": [],
-				"notes": ""
+				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
 				"shape": "Tiles",

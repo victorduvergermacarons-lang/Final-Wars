@@ -342,7 +342,7 @@ func test_a_held_stream_ends_when_the_button_is_let_go() -> void:
 func test_suffocate_turns_square_into_the_drain() -> void:
 	_element(&"air")
 	client.kit_mode = 1
-	assert_eq(input.kit_entry(X).tap.id, &"A24", "Wind Fists")
+	assert_eq(input.kit_entry(X).tap.id, &"A14", "Wind Walk (2026-12-01)")
 	hero.buffs.apply(ContentDB.buffs[&"suffocating"], session.now())
 	assert_eq(input.kit_entry(X).held.id, &"A26", "during Suffocate: the drain while held")
 
@@ -635,4 +635,69 @@ func test_the_air_testers_grid_holds_every_air_ability_with_a_full_description()
 	var text := "\n".join(TestAbilityGrid.description_lines(tornado, hero, ContentDB.rules, 0.0, rows))
 	assert_string_contains(text, "Tornado")
 	assert_string_contains(text, "drag", "what it does, from the sheet")
-	assert_string_contains(text, "In the kits: Air stance", "where it sits")
+	assert_string_contains(text, "In the kits: Gale stance", "where it sits (Circle held, 2026-12-01)")
+	var hurricane := "
+".join(TestAbilityGrid.description_lines(ContentDB.abilities[&"A15"], hero, ContentDB.rules, 0.0, rows))
+	assert_string_contains(hurricane, "In the kits: Air stance")
+
+
+# --- Air kit round (2026-12-01) ---------------------------------------------------
+
+func test_air_buttons_wind_fists_on_square_hurricane_updraft_and_an_empty_cross() -> void:
+	_element(&"air")
+	assert_eq(input.kit_entry(X).get("tap"), ContentDB.abilities[&"A24"], "Wind Fists on Air's Square")
+	assert_false(input.kit_entry(X).weapon)
+	assert_eq(input.kit_entry(Y).get("held").id, &"A02", "Triangle held: Gust")
+	client.kit_mode = 1
+	assert_eq(input.kit_entry(X).get("tap").id, &"A14", "Gale's Square: Wind Walk")
+	assert_eq(input.kit_entry(X).get("hold").id, &"A20", "held: Weightless")
+	assert_eq(input.kit_entry(B).get("hold").id, &"A10", "Gale's Circle held: Tornado")
+	client.kit_mode = 0
+	assert_eq(ElementKits.ultimate(hero, 0).id, &"A15", "Hurricane is the Air ultimate")
+	assert_true(ElementKits.ultimate(hero, 0).ultimate)
+	assert_eq(input.kit_entry(B).get("tap").id, &"A01", "Circle's tap: Air Palm")
+	assert_eq(input.kit_entry(B).get("hold").id, &"A16", "Circle's hold: Updraft")
+	client.kit_mode = 1
+	assert_true(input.kit_entry(A).get("none", false), "Gale's Cross is empty")
+	hero.mana = 999.0
+	await _tap(A)
+	await wait_seconds(0.3)
+	assert_false(hero.buffs.has(&"air_scooter", session.now()), "it does nothing (no fallback to the wheel's slot)")
+
+
+func test_air_step_is_a_dash_with_three_charges_back_in_three_seconds() -> void:
+	var step: AbilityDef = ContentDB.abilities[&"A03"]
+	assert_eq(step.charges_base, 3)
+	assert_almost_eq(step.cooldown_seconds, 3.0, 0.01)
+	assert_true(step.effects.any(func(e): return e.kind == AbilityEffect.Kind.DASH_TO), "a dash")
+
+
+func test_air_scooter_toggles_on_shift_and_r3_and_ends_on_a_cast() -> void:
+	_element(&"air")
+	hero.mana = 999.0
+	assert_eq(ElementKits.flight(hero).id, &"A09")
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_true(hero.buffs.has(&"air_scooter", session.now()), "pressed once: riding")
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_false(hero.buffs.has(&"air_scooter", session.now()), "pressed again: off")
+	await wait_seconds(1.1)
+	input.next_passive() # R3 / G: Air has no passives, so it rides too
+	await wait_physics_frames(4)
+	assert_true(hero.buffs.has(&"air_scooter", session.now()), "R3: riding")
+	await _tap(Y) # Air Blast
+	await wait_seconds(0.5)
+	assert_false(hero.buffs.has(&"air_scooter", session.now()), "a cast ends the ride")
+	var ride: BuffDef = ContentDB.buffs[&"air_scooter"]
+	assert_true(ride.ends_on_damage, "a hit ends it")
+	assert_almost_eq(1.0 / ride.step_cooldown_multiplier, 1.2 / ContentDB.buffs[&"jet_propulsion"].step_cooldown_multiplier, 0.01, "20% faster than Jet Propulsion")
+
+
+func test_a_targeted_spell_with_nobody_in_reach_still_goes_off() -> void:
+	# 2026-12-01 (user): spells don't need targets. No enemy near: Updraft whiffs (paid, shown).
+	_element(&"air")
+	hero.mana = 999.0
+	await _hold(B, 1.1)
+	await wait_physics_frames(3)
+	assert_true(_cooling(&"A16"), "Updraft went off at nothing")

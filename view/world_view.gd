@@ -443,7 +443,7 @@ func actor_screen_pos(actor: Actor) -> Vector2:
 
 
 ## Riding the Air Scooter, the hero sits on its ball (2026-11-29): art pixels up.
-const SCOOTER_LIFT_PX := 6.0
+const SCOOTER_LIFT_PX := 15.0 # standing on the ball (its top 17 art px up; 2026-12-01)
 
 
 func ride_lift_px(actor: Actor) -> float:
@@ -643,6 +643,10 @@ func _draw_over_cache(grid: GridModel, actors_by_tile: Dictionary, after: Dictio
 func _fx_anchor(grid: GridModel, item: Dictionary) -> Vector2:
 	if item.has("actor"):
 		var off: Vector2 = item.get("offset", Vector2.ZERO)
+		if item.has("fx") and (item.fx as FxDef).id == &"air_scooter_ball":
+			# The ball stays on the ground; the hero stands on it (2026-12-01).
+			return actor_screen_pos(item.actor) + Vector2(0, ride_lift_px(item.actor) * PixelCamera.ART_SCALE) \
+					+ Iso.to_screen(off, float(item.get("lift", 0.0))) - Iso.to_screen(Vector2.ZERO, 0.0)
 		return actor_screen_pos(item.actor) + Iso.to_screen(off, float(item.get("lift", 0.0))) - Iso.to_screen(Vector2.ZERO, 0.0)
 	var tile: Vector2i = item.get("z_tile", MoveState.tile_of(item.pos)) # a projectile: its launch height
 	return Iso.to_screen(item.pos, float(grid.height_at(tile)) + float(item.get("lift", 0.0)))
@@ -653,6 +657,8 @@ func _fx_rect(grid: GridModel, item: Dictionary) -> Rect2:
 		return ropes.rect_of(item)
 	if item.has("fireband") or item.has("fireparts") or item.has("firefloor"):
 		return item.rect
+	if item.has("airparts"): # 2026-12-01: was a point, so walls in front never covered the air
+		return item.airparts.rect_of(item, float(grid.height_at(Vector2i(item.pos))))
 	var r := RING_RADIUS.x if item.has("ring") else 0.0
 	if item.has("quad") or item.has("tilefx"):
 		r = 160.0 # a strip piece or a shaded tile (and a sandstorm over its area)
