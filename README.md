@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-233 of 233 stills done. Newest first. These are drafts: copy the
+464 of 475 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -125,149 +125,149 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
-### TR-04-1 ·  (2026-12-01)
+### TR-04-1 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-1](art/TR-04/TR-04-1_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
 
-### TR-04-2 ·  (2026-12-01)
+### TR-04-2 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-2](art/TR-04/TR-04-2_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
 
-### TR-04-3 ·  (2026-12-01)
+### TR-04-3 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-3](art/TR-04/TR-04-3_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
 
-### TR-04-4 ·  (2026-12-01)
+### TR-04-4 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-4](art/TR-04/TR-04-4_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree trunk for an isometric RPG, low top-down view. A tall dark brown trunk with wide buttress roots flaring out at the base like fins, green moss patches and vertical bark streaks. It fills the canvas from the bottom edge to the top edge, the top cut off flat where leaves will </sub>
 
-### TR-04-5 ·  (2026-12-01)
+### TR-04-5 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-5](art/TR-04/TR-04-5_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Wide</sub>
 
-### TR-04-6 ·  (2026-12-01)
+### TR-04-6 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-6](art/TR-04/TR-04-6_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Roun</sub>
 
-### TR-04-7 ·  (2026-12-01)
+### TR-04-7 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-7](art/TR-04/TR-04-7_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Lops</sub>
 
-### TR-04-8 ·  (2026-12-01)
+### TR-04-8 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-8](art/TR-04/TR-04-8_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art rainforest tree canopy for an isometric RPG, seen from a low top-down view. A dense rounded cluster of overlapping leaf clumps in deep greens, lighter on the top-left, darker underneath, ragged leafy edges, a few vines hanging from the bottom. No trunk, no branches showing, no ground. Brok</sub>
 
-### TR-04-9 ·  (2026-12-01)
+### TR-04-9 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-9](art/TR-04/TR-04-9_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Fronds spread evenly. Soft light from the top-left, soft shading, limited palet</sub>
 
-### TR-04-10 ·  (2026-12-01)
+### TR-04-10 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-10](art/TR-04/TR-04-10_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Fronds taller and more upright. Soft light from the top-left, soft shading, lim</sub>
 
-### TR-04-11 ·  (2026-12-01)
+### TR-04-11 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-11](art/TR-04/TR-04-11_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. Low and wide, drooping fronds. Soft light from the top-left, soft shading, limi</sub>
 
-### TR-04-12 ·  (2026-12-01)
+### TR-04-12 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-12](art/TR-04/TR-04-12_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art jungle fern for an isometric RPG, low top-down view, about 26 pixels wide. Seven arching fronds with small leaflets spread from one base, dark green at the centre and light green at the tips. No ground, no pot. A smaller fern with five fronds. Soft light from the top-left, soft shading, li</sub>
 
-### TR-04-13 ·  (2026-12-01)
+### TR-04-13 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-13](art/TR-04/TR-04-13_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. Six stalks, three cattails. Soft light from the top-left, soft shading</sub>
 
-### TR-04-14 ·  (2026-12-01)
+### TR-04-14 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-14](art/TR-04/TR-04-14_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. Four tall stalks, two cattails, leaning right. Soft light from the top</sub>
 
-### TR-04-15 ·  (2026-12-01)
+### TR-04-15 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-15](art/TR-04/TR-04-15_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art swamp reeds for an isometric RPG, low top-down view, about 24 pixels wide. Thin olive-green stalks of different heights leaning slightly, some with brown cattail heads, plus a few long grass blades. No water, no ground. A dense clump of short reeds, one cattail. Soft light from the top-lef</sub>
 
-### TR-04-16 ·  (2026-12-01)
+### TR-04-16 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-16](art/TR-04/TR-04-16_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Roots spread evenly. Soft l</sub>
 
-### TR-04-17 ·  (2026-12-01)
+### TR-04-17 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-17](art/TR-04/TR-04-17_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Taller arches, roots spread</sub>
 
-### TR-04-18 ·  (2026-12-01)
+### TR-04-18 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-18](art/TR-04/TR-04-18_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art mangrove root cluster for an isometric RPG, low top-down view. A short brown trunk stub with six arching stilt roots bending down and outward into dark swamp water, a small tuft of leaves on top. Only the root bases touch a thin strip of dark tea-coloured water. Roots tangled and lower, mo</sub>
 
-### TR-04-22 ·  (2026-12-01)
+### TR-04-22 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-22](art/TR-04/TR-04-22_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Four vines, one ending in a curled tip. Soft light</sub>
 
-### TR-04-23 ·  (2026-12-01)
+### TR-04-23 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-23](art/TR-04/TR-04-23_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Three vines of different lengths, one with a small</sub>
 
-### TR-04-24 ·  (2026-12-01)
+### TR-04-24 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-24](art/TR-04/TR-04-24_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art hanging jungle vines for an isometric RPG, low top-down view. Thin green vines hanging straight down from the top edge with small leaves on alternating sides. They fill the canvas from the top edge to near the bottom. No branch, no ground. Five thin vines close together like a curtain. Sof</sub>
 
-### TR-04-19 ·  (2026-12-01)
+### TR-04-19 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-19](art/TR-04/TR-04-19_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. The pads lie flat in the lower half of the canvas. Three pads, one with a small pale flower. Soft light from the top-left, soft shading, limited pale</sub>
 
-### TR-04-20 ·  (2026-12-01)
+### TR-04-20 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-20](art/TR-04/TR-04-20_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. The pads lie flat in the lower half of the canvas. Two big pads and one small one. Soft light from the top-left, soft shading, limited palette, no da</sub>
 
-### TR-04-21 ·  (2026-12-01)
+### TR-04-21 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
 ![TR-04-21](art/TR-04/TR-04-21_2026-12-01.png)
 
-<sub></sub>
+<sub>Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. The pads lie flat in the lower half of the canvas. One big pad with a pink flower and a bud. Soft light from the top-left, soft shading, limited pale</sub>
 
 ### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west · Hero base body (2026-12-01)
 
@@ -299,59 +299,89 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### CL-02-1 ·  (2026-11-30)
+### JT-01-1 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-01-1](art/JT-01/JT-01-1_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots and a rounded canopy of deep green leaf clumps about as wide as the canvas, lit from the top-left, darker underneath</sub>
+
+### JT-01-2 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-01-2](art/JT-01/JT-01-2_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots and a broad canopy of deep green leaf clumps, much wider than it is tall, lit from the top-left, darker underneath, </sub>
+
+### JT-01-3 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-01-3](art/JT-01/JT-01-3_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots and a very wide umbrella-shaped canopy of deep green leaf clumps spreading far out to both sides, lit from the top-l</sub>
+
+### JT-01-4 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-01-4](art/JT-01/JT-01-4_2026-12-01.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A thick dark brown trunk with buttress roots under an enormous canopy of deep green leaf clumps spreading across the whole width, its lower edge hanging low arou</sub>
+
+### JT-01-5 · Jungle trees (canopy loop) (2026-12-01)
+
+![JT-01-5](art/JT-01/JT-01-5_2026-12-01.png)
+
+<sub>Pixel art giant rainforest tree for an isometric RPG, low top-down view. The whole tree fills the canvas from the bottom edge to the top edge. A tall straight brown trunk with wide buttress roots holding up a huge flat-topped canopy of layered deep green leaf clumps that covers the whole width, lit </sub>
+
+### CL-02-1 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 
 ![CL-02-1](art/CL-02/CL-02-1_2026-11-30_1.png) ![CL-02-1](art/CL-02/CL-02-1_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, small moss patches. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, one tile wide. Organic outline, no straight block ed</sub>
 
-### CL-02-2 ·  (2026-11-30)
+### CL-02-2 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 
 ![CL-02-2](art/CL-02/CL-02-2_2026-11-30_1.png) ![CL-02-2](art/CL-02/CL-02-2_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, a grassy top with grass blades and thin roots hanging over its upper edge. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the bac</sub>
 
-### CL-02-3 ·  (2026-11-30)
+### CL-02-3 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 
 ![CL-02-3](art/CL-02/CL-02-3_2026-11-30_1.png) ![CL-02-3](art/CL-02/CL-02-3_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, a flat narrow ledge with a deep crack halfway up. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, one tile wide. Organic</sub>
 
-### CL-02-4 ·  (2026-11-30)
+### CL-02-4 · Heartland sloped cliff rocks (test: one tile, 4 levels, organic slope) (2026-11-30)
 
 ![CL-02-4](art/CL-02/CL-02-4_2026-11-30_1.png) ![CL-02-4](art/CL-02/CL-02-4_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one natural rock crag in the style of the game's chunky faceted boulders: grey-brown stone, a few cracks, a wide heavy base of fallen boulders and scree, steeper near the top. Keep the same size, footprint and silhouette: it rises from the ground at the front to a peak at the back, on</sub>
 
-### CL-03-1 ·  (2026-11-30)
+### CL-03-1 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
 
 ![CL-03-1](art/CL-03/CL-03-1_2026-11-30_1.png) ![CL-03-1](art/CL-03/CL-03-1_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, small moss patches. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foot fades i</sub>
 
-### CL-03-2 ·  (2026-11-30)
+### CL-03-2 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
 
 ![CL-03-2](art/CL-03/CL-03-2_2026-11-30_1.png) ![CL-03-2](art/CL-03/CL-03-2_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, grass and thin roots hanging over the top edge. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into</sub>
 
-### CL-03-3 ·  (2026-11-30)
+### CL-03-3 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
 
 ![CL-03-3](art/CL-03/CL-03-3_2026-11-30_1.png) ![CL-03-3](art/CL-03/CL-03-3_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, a narrow ledge partway down. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one ridge. Its foo</sub>
 
-### CL-03-4 ·  (2026-11-30)
+### CL-03-4 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
 
 ![CL-03-4](art/CL-03/CL-03-4_2026-11-30_1.png) ![CL-03-4](art/CL-03/CL-03-4_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural rocky cliff slope in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, a few cracks, big rounded boulders bulging from the face. Keep the same size and silhouette. Its left and right ends continue into the next rock so a row joins into one</sub>
 
-### CL-03-5 ·  (2026-11-30)
+### CL-03-5 · Heartland cliff ridge rocks (test round 2: broad tops that join into one ridge) (2026-11-30)
 
 ![CL-03-5](art/CL-03/CL-03-5_2026-11-30_1.png) ![CL-03-5](art/CL-03/CL-03-5_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural rocky cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, broad rounded top, rounded boulders and cracks on the face, small moss patches, the foot fading into scree and pebbles. Keep the same size and silhouette. T</sub>
 
 ### LT-01-1 ·  (2026-11-30)
 
@@ -377,1007 +407,1007 @@ keepers into the game's `assets/` folder by hand.
 
 <sub></sub>
 
-### CL-04-1 ·  (2026-11-30)
+### CL-04-1 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-1](art/CL-04/CL-04-1_2026-11-30_1.png) ![CL-04-1](art/CL-04/CL-04-1_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
 
-### CL-04-2 ·  (2026-11-30)
+### CL-04-2 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-2](art/CL-04/CL-04-2_2026-11-30_1.png) ![CL-04-2](art/CL-04/CL-04-2_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
 
-### CL-04-3 ·  (2026-11-30)
+### CL-04-3 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-3](art/CL-04/CL-04-3_2026-11-30_1.png) ![CL-04-3](art/CL-04/CL-04-3_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
 
-### CL-04-4 ·  (2026-11-30)
+### CL-04-4 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-4](art/CL-04/CL-04-4_2026-11-30_1.png) ![CL-04-4](art/CL-04/CL-04-4_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with a shallow hollow carved under an overhanging lip, the dark band is that hollow in shadow, grass lip on top, the foot fading into scree. Keep the same size and</sub>
 
-### CL-04-5 ·  (2026-11-30) ✓ approved
+### CL-04-5 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30) ✓ approved
 
 ![CL-04-5](art/CL-04/CL-04-5_2026-11-30_1.png) ![CL-04-5](art/CL-04/CL-04-5_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps, the foot fading into grass. Keep the same size and silhouette; it rises and falls along its length. Top-left light, soft </sub>
 
-### CL-04-6 ·  (2026-11-30) ✓ approved
+### CL-04-6 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30) ✓ approved
 
 ![CL-04-6](art/CL-04/CL-04-6_2026-11-30_1.png) ![CL-04-6](art/CL-04/CL-04-6_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous wall of oak and birch trees, four tiles long: the green shapes are full overlapping leaf crowns, the brown band below is trunks and shady undergrowth, the foot fading into grass and ferns. Keep the same size and silhouette; it rises and falls along its length. Top-left </sub>
 
-### CL-04-7 ·  (2026-11-30)
+### CL-04-7 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-7](art/CL-04/CL-04-7_2026-11-30_1.png) ![CL-04-7](art/CL-04/CL-04-7_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face, the foot fading into scree. Keep the same size and silhouette; it rises and falls along its le</sub>
 
-### CL-04-8 ·  (2026-11-30)
+### CL-04-8 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-8](art/CL-04/CL-04-8_2026-11-30_1.png) ![CL-04-8](art/CL-04/CL-04-8_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the middle notch into foam at the foot, wet dark stone beside it, grass lip on top. Keep the same size and silhouette</sub>
 
-### CL-04-9 ·  (2026-11-30)
+### CL-04-9 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-9](art/CL-04/CL-04-9_2026-11-30_1.png) ![CL-04-9](art/CL-04/CL-04-9_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
 
-### CL-04-10 ·  (2026-11-30)
+### CL-04-10 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-10](art/CL-04/CL-04-10_2026-11-30_1.png) ![CL-04-10](art/CL-04/CL-04-10_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
 
-### CL-04-11 ·  (2026-11-30)
+### CL-04-11 · Heartland edge kit, round 1: low_L, mid_L, high_L, carved_L, bush_L, canopy_L, ivy_L, fall_L, low_R, mid_R, high_R (2026-11-30)
 
 ![CL-04-11](art/CL-04/CL-04-11_2026-11-30_1.png) ![CL-04-11](art/CL-04/CL-04-11_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches, the foot fading into scree and pebbles. Keep the same size and </sub>
 
-### CL-05-1 ·  (2026-11-30) ✓ approved
+### CL-05-1 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-1](art/CL-05/CL-05-1_2026-11-30_1.png) ![CL-05-1](art/CL-05/CL-05-1_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles</sub>
 
-### CL-05-2 ·  (2026-11-30) ✓ approved
+### CL-05-2 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-2](art/CL-05/CL-05-2_2026-11-30_1.png) ![CL-05-2](art/CL-05/CL-05-2_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles</sub>
 
-### CL-05-3 ·  (2026-11-30) ✓ approved
+### CL-05-3 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-3](art/CL-05/CL-05-3_2026-11-30_1.png) ![CL-05-3](art/CL-05/CL-05-3_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles</sub>
 
-### CL-05-4 ·  (2026-11-30) ✓ approved
+### CL-05-4 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-4](art/CL-05/CL-05-4_2026-11-30_1.png) ![CL-05-4](art/CL-05/CL-05-4_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with a shallow hollow carved under an overhanging lip, the dark band is that hollow in shadow, grass lip on top. The rock meets the ground in a clean edge: no scre</sub>
 
-### CL-05-5 ·  (2026-11-30) ✓ approved
+### CL-05-5 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-5](art/CL-05/CL-05-5_2026-11-30_1.png) ![CL-05-5](art/CL-05/CL-05-5_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face. The rock meets the ground in a clean edge: no scree, no pebbles, no gravel at the foot. Keep t</sub>
 
-### CL-05-6 ·  (2026-11-30) ✓ approved
+### CL-05-6 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-6](art/CL-05/CL-05-6_2026-11-30_1.png) ![CL-05-6](art/CL-05/CL-05-6_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the middle notch to the foot, wet dark stone beside it, grass lip on top. The rock meets the ground in a clean edge: </sub>
 
-### CL-05-7 ·  (2026-11-30) ✓ approved
+### CL-05-7 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-7](art/CL-05/CL-05-7_2026-11-30_1.png) ![CL-05-7](art/CL-05/CL-05-7_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles</sub>
 
-### CL-05-8 ·  (2026-11-30) ✓ approved
+### CL-05-8 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-8](art/CL-05/CL-05-8_2026-11-30_1.png) ![CL-05-8](art/CL-05/CL-05-8_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles</sub>
 
-### CL-05-9 ·  (2026-11-30) ✓ approved
+### CL-05-9 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-9](art/CL-05/CL-05-9_2026-11-30_1.png) ![CL-05-9](art/CL-05/CL-05-9_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, rounded boulders and cracks on the face, a grass lip with roots along the top, small moss patches. The rock meets the ground in a clean edge: no scree, no pebbles</sub>
 
-### CL-05-10 ·  (2026-11-30) ✓ approved
+### CL-05-10 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-10](art/CL-05/CL-05-10_2026-11-30_1.png) ![CL-05-10](art/CL-05/CL-05-10_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Make four loose scree props for the foot of a grey-brown boulder cliff: top-left a low pile of fallen stones, top-right a scatter of small pebbles, bottom-left two half-buried rocks with a grass tuft, bottom-right a long low spill of gravel and stones. Keep four separate isometric props, one per qua</sub>
 
-### CL-05-11 ·  (2026-11-30) ✓ approved
+### CL-05-11 · Heartland edge kit, round 1b: rock strips with a clean foot (low_L, mid_L, high_L, carved_L, ivy_L, fall_L, low_R, mid_R, high_R), scree props (stones, plants) (2026-11-30) ✓ approved
 
 ![CL-05-11](art/CL-05/CL-05-11_2026-11-30_1.png) ![CL-05-11](art/CL-05/CL-05-11_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Make four small plants for the foot of a cliff: top-left a tall tuft of wild grass, top-right a green fern, bottom-left a grass tuft around a small grey stone, bottom-right a low fern with clover and a tiny white flower. Keep four separate isometric props, one per quarter, same size, top-left light </sub>
 
-### CL-06-1 ·  (2026-11-30) ✓ approved
+### CL-06-1 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-1](art/CL-06/CL-06-1_2026-11-30_1.png) ![CL-06-1](art/CL-06/CL-06-1_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with a shallow hollow carved under an overhanging lip, the dark band is that hollow in shadow, grass lip on top. The rock meets the ground in a clean edge, no scre</sub>
 
-### CL-06-2 ·  (2026-11-30)
+### CL-06-2 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
 
 ![CL-06-2](art/CL-06/CL-06-2_2026-11-30_1.png) ![CL-06-2](art/CL-06/CL-06-2_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animati</sub>
 
-### CL-06-3 ·  (2026-11-30)
+### CL-06-3 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
 
 ![CL-06-3](art/CL-06/CL-06-3_2026-11-30_1.png) ![CL-06-3](art/CL-06/CL-06-3_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous wall of oak and birch trees, four tiles long: the green shapes are full overlapping leaf crowns, the brown band below is trunks and shady undergrowth. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no anima</sub>
 
-### CL-06-4 ·  (2026-11-30) ✓ approved
+### CL-06-4 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-4](art/CL-06/CL-06-4_2026-11-30_1.png) ![CL-06-4](art/CL-06/CL-06-4_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with curtains of green ivy hanging from the grass lip down the face. The rock meets the ground in a clean edge, no scree at the foot. Keep the same size and silhou</sub>
 
-### CL-06-5 ·  (2026-11-30) ✓ approved
+### CL-06-5 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-5](art/CL-06/CL-06-5_2026-11-30_1.png) ![CL-06-5](art/CL-06/CL-06-5_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a continuous cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone, a narrow white and pale blue waterfall falling through the notch to the foot, wet dark stone beside it, grass lip on top. The rock meets the ground in a clean edge, no scre</sub>
 
-### CL-06-6 ·  (2026-11-30) ✓ approved
+### CL-06-6 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-6](art/CL-06/CL-06-6_2026-11-30_1.png) ![CL-06-6](art/CL-06/CL-06-6_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous edge, four tiles long: a grey-brown boulder cliff in the style of the game's chunky faceted boulders with a grass lip, that turns into a dense hedgerow of round leafy green bushes partway along. The rock meets the ground in a clean edge, no scree at the foot. Keep the s</sub>
 
-### CL-06-7 ·  (2026-11-30)
+### CL-06-7 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30)
 
 ![CL-06-7](art/CL-06/CL-06-7_2026-11-30_1.png) ![CL-06-7](art/CL-06/CL-06-7_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous edge, four tiles long: a grey-brown boulder cliff in the style of the game's chunky faceted boulders with a grass lip, that turns into a wall of oak and birch trees partway along, crowns above, trunks below. The rock meets the ground in a clean edge, no scree at the foo</sub>
 
-### CL-06-8 ·  (2026-11-30) ✓ approved
+### CL-06-8 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-8](art/CL-06/CL-06-8_2026-11-30_1.png) ![CL-06-8](art/CL-06/CL-06-8_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with rounded boulders and cracks, a grass lip with roots, stepping down to the ground at its low end beside a road. The rock meets the ground in a clean edge, no scree at the f</sub>
 
-### CL-06-9 ·  (2026-11-30) ✓ approved
+### CL-06-9 · Heartland edge kit, round 2: carved_R, bush_R, canopy_R, ivy_R, fall_R, mixbush_L, mixcanopy_R, roadend_L, roadend_R (2026-11-30) ✓ approved
 
 ![CL-06-9](art/CL-06/CL-06-9_2026-11-30_1.png) ![CL-06-9](art/CL-06/CL-06-9_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a natural cliff ridge, four tiles long, in the style of the game's chunky faceted boulders: grey-brown stone with rounded boulders and cracks, a grass lip with roots, stepping down to the ground at its low end beside a road. The rock meets the ground in a clean edge, no scree at the f</sub>
 
-### CL-07-1 ·  (2026-11-30) ✓ approved
+### CL-07-1 · Heartland edge kit, redo: bush_R, canopy_R, mixcanopy_R (2026-11-30) ✓ approved
 
 ![CL-07-1](art/CL-07/CL-07-1_2026-11-30_1.png) ![CL-07-1](art/CL-07/CL-07-1_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Repaint this dense hedgerow of round leafy green bushes, four tiles long, Heartland countryside, a few small white and yellow flowers, darker leaves in the gaps. Keep the same shape, size and direction. Light from the top-left: the left sides of the leaves and trunks are bright, the right sides in s</sub>
 
-### CL-07-2 ·  (2026-11-30) ✓ approved
+### CL-07-2 · Heartland edge kit, redo: bush_R, canopy_R, mixcanopy_R (2026-11-30) ✓ approved
 
 ![CL-07-2](art/CL-07/CL-07-2_2026-11-30_1.png) ![CL-07-2](art/CL-07/CL-07-2_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Repaint this wall of oak and birch trees, four tiles long: full overlapping leaf crowns above, trunks and shady undergrowth below. Keep the same shape, size and direction. Light from the top-left: the left sides of the leaves and trunks are bright, the right sides in shade. Soft shading, few colours</sub>
 
-### CL-07-3 ·  (2026-11-30) ✓ approved
+### CL-07-3 · Heartland edge kit, redo: bush_R, canopy_R, mixcanopy_R (2026-11-30) ✓ approved
 
 ![CL-07-3](art/CL-07/CL-07-3_2026-11-30_1.png) ![CL-07-3](art/CL-07/CL-07-3_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Repaint this as one continuous edge, four tiles long: a grey-brown boulder cliff with a grass lip that turns into a wall of oak and birch trees partway along, the join blended so the trees grow against the rock. Keep the same shape, size and direction. Light from the top-left: the left sides of the </sub>
 
-### TX-02-1 ·  (2026-11-30)
+### TX-02-1 · Ground method B test: overlay pieces (roots, sulfur crust, crystals) (2026-11-30)
 
 ![TX-02-1](art/TX-02/TX-02-1_2026-11-30_1.png) ![TX-02-1](art/TX-02/TX-02-1_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Paint these as four flat overlay pieces of thick rainforest tree roots lying across wet mud: twisted brown roots with bark texture, a little green moss, small side roots, partly sunk into the ground at the ends. Keep four separate pieces, one per quarter, same size and place. They lie flat on the gr</sub>
 
-### TX-02-2 ·  (2026-11-30)
+### TX-02-2 · Ground method B test: overlay pieces (roots, sulfur crust, crystals) (2026-11-30)
 
 ![TX-02-2](art/TX-02/TX-02-2_2026-11-30_1.png) ![TX-02-2](art/TX-02/TX-02-2_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Paint these as four flat overlay pieces of sulfur crust on volcanic ash: cracked pale yellow sulfur plates, small crystals at the edges, and a little bubbling yellow-green sulfur pool in some. Keep four separate pieces, one per quarter, same size and place. They lie flat on the ground in the game's </sub>
 
-### TX-02-3 ·  (2026-11-30)
+### TX-02-3 · Ground method B test: overlay pieces (roots, sulfur crust, crystals) (2026-11-30)
 
 ![TX-02-3](art/TX-02/TX-02-3_2026-11-30_1.png) ![TX-02-3](art/TX-02/TX-02-3_2026-11-30_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Paint these as four overlay pieces of glowing teal cave crystals growing from the floor: clusters of sharp faceted crystal prisms of different heights, a few small shards around their base. Keep four separate pieces, one per quarter, same size and place. They lie flat on the ground in the game's iso</sub>
 
-### AN-05-1 ·  (2026-11-30)
+### AN-05-1 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base, ark turtle north-east walk (2026-11-30)
 
 ![AN-05-1](art/AN-05/AN-05-1_2026-11-30_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: The red salamander hound dies: its legs buckle and it slumps down onto its belly, then rolls onto its side, head dropping to the ground and tail going limp, its glowing orange spots fading to dull dark red. It ends lying still.</sub>
 
-### AN-05-2 ·  (2026-11-30)
+### AN-05-2 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base, ark turtle north-east walk (2026-11-30)
 
 ![AN-05-2](art/AN-05/AN-05-2_2026-11-30.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Ark turtle turned to face north-east</sub>
 
-### AN-05-3 ·  (2026-11-30)
+### AN-05-3 · Animation fixes, Nov 29 round 3: hound death (SE), ark turtle north-east base, ark turtle north-east walk (2026-11-30)
 
 ![AN-05-3](art/AN-05/AN-05-3_2026-11-30_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: The giant mossy turtle walks slowly forward, away from the camera toward the top-right, heavy legs stepping one at a time in a steady crawl, shell rocking gently.</sub>
 
-### VA-02-1 ·  (2026-11-29)
+### VA-02-1 · Vael tiles, round 2 (2026-11-29)
 
 ![VA-02-1](art/VA-02/VA-02-1_2026-11-29_1.png) ![VA-02-1](art/VA-02/VA-02-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Add snow inside each tile: soft white snow patches and frost spread over the grass top, not only along the rim, about a third of the top covered. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### VA-02-2 ·  (2026-11-29)
+### VA-02-2 · Vael tiles, round 2 (2026-11-29)
 
 ![VA-02-2](art/VA-02/VA-02-2_2026-11-29_1.png) ![VA-02-2](art/VA-02/VA-02-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Blue-grey granite mountain blocks: top-left plain granite, top-right granite with a thick snow cap, bottom-left granite with icicles on the side faces, bottom-right snow cap and icicles. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark o</sub>
 
-### VA-02-3 ·  (2026-11-29)
+### VA-02-3 · Vael tiles, round 2 (2026-11-29)
 
 ![VA-02-3](art/VA-02/VA-02-3_2026-11-29_1.png) ![VA-02-3](art/VA-02/VA-02-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: A frozen river: top-left clear blue ice with white cracks, top-right open dark meltwater, bottom-left ice with a snowy bank on its top-right edge, bottom-right ice with snowy banks on both top edges. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shadi</sub>
 
-### VA-02-4 ·  (2026-11-29)
+### VA-02-4 · Vael tiles, round 2 (2026-11-29)
 
 ![VA-02-4](art/VA-02/VA-02-4_2026-11-29_1.png) ![VA-02-4](art/VA-02/VA-02-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Steppe plants: top-left wind-bent tussock grass in straw gold, top-right thorny leafless steppe shrub, bottom-left grey boulder dusted with snow, bottom-right small frost-tipped grass tufts. Keep each small object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### VA-02-5 ·  (2026-11-29)
+### VA-02-5 · Vael tiles, round 2 (2026-11-29)
 
 ![VA-02-5](art/VA-02/VA-02-5_2026-11-29_1.png) ![VA-02-5](art/VA-02/VA-02-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Nomad props: top-left stone cairn with blue prayer scarves, top-right wooden hitching post wrapped in felt, bottom-left bronze wind chime hanging from a wooden pole, bottom-right stone fire ring with embers. Keep each object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### VA-02-6 ·  (2026-11-29)
+### VA-02-6 · Vael tiles, round 2 (2026-11-29)
 
 ![VA-02-6](art/VA-02/VA-02-6_2026-11-29.png)
 
-<sub></sub>
+<sub>A lone larch tree bent by the steppe wind, thin trunk leaning, sparse yellow-green needles, a little snow on the branches, standing on its own with no ground tile. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light fro</sub>
 
-### VA-03-1 ·  (2026-11-29) ✓ approved
+### VA-03-1 · Vael animals, from the stag (2026-11-29) ✓ approved
 
 ![VA-03-1](art/VA-03/VA-03-1_2026-11-29_1.png) ![VA-03-1](art/VA-03/VA-03-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this stag into a windmane: a stocky wild steppe horse, bay brown coat, no antlers, a long flowing pale mane and tail with faint blue sparks. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.</sub>
 
-### VA-03-2 ·  (2026-11-29)
+### VA-03-2 · Vael animals, from the stag (2026-11-29)
 
 ![VA-03-2](art/VA-03/VA-03-2_2026-11-29_1.png) ![VA-03-2](art/VA-03/VA-03-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this stag into a thunder yak: a huge bulky yak filling most of the canvas, long shaggy dark brown wool hanging to the ground, high shoulder hump, pale curved horns, no antlers. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.</sub>
 
-### VA-03-3 ·  (2026-11-29)
+### VA-03-3 · Vael animals, from the stag (2026-11-29)
 
 ![VA-03-3](art/VA-03/VA-03-3_2026-11-29_1.png) ![VA-03-3](art/VA-03/VA-03-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this stag into a drifthorn: a small stocky sandy-tan antelope, no antlers, two short straight upright amber horns, a big swollen drooping nose, thick pale winter coat. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.</sub>
 
-### TR-01-1 ·  (2026-11-29)
+### TR-01-1 · Tidereach tiles (2026-11-29)
 
 ![TR-01-1](art/TR-01/TR-01-1_2026-11-29_1.png) ![TR-01-1](art/TR-01/TR-01-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground of all four tiles into wet dark rainforest mud with scattered brown and green leaf litter, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### TR-01-2 ·  (2026-11-29)
+### TR-01-2 · Tidereach tiles (2026-11-29)
 
 ![TR-01-2](art/TR-01/TR-01-2_2026-11-29_1.png) ![TR-01-2](art/TR-01/TR-01-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground of all four tiles into deep green moss covered with tangled brown surface roots, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### TR-01-3 ·  (2026-11-29)
+### TR-01-3 · Tidereach tiles (2026-11-29)
 
 ![TR-01-3](art/TR-01/TR-01-3_2026-11-29_1.png) ![TR-01-3](art/TR-01/TR-01-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four tiles into flooded forest floor: shallow clear tea-black water with roots and fallen leaves visible under it, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### TR-01-4 ·  (2026-11-29)
+### TR-01-4 · Tidereach tiles (2026-11-29)
 
 ![TR-01-4](art/TR-01/TR-01-4_2026-11-29_1.png) ![TR-01-4](art/TR-01/TR-01-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Top-left clay riverbank block with hanging roots on its sides, top-right mud bank block with roots, bottom-left wooden plank platform block on stilts, bottom-right plank platform with a rope edge. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading.</sub>
 
-### TR-01-5 ·  (2026-11-29)
+### TR-01-5 · Tidereach tiles (2026-11-29)
 
 ![TR-01-5](art/TR-01/TR-01-5_2026-11-29_1.png) ![TR-01-5](art/TR-01/TR-01-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: River water: top-left shallow clear tea-black water, top-right shallow milky tan water, bottom-left deep tea-black water, bottom-right left half tea-black and right half milky tan, meeting without mixing. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft </sub>
 
-### TR-01-6 ·  (2026-11-29)
+### TR-01-6 · Tidereach tiles (2026-11-29)
 
 ![TR-01-6](art/TR-01/TR-01-6_2026-11-29_1.png) ![TR-01-6](art/TR-01/TR-01-6_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Rainforest plants: top-left broad jungle fern, top-right clump of hanging vines, bottom-left giant flat floating lily pad, bottom-right red-orange bromeliad. Keep each object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### TR-01-7 ·  (2026-11-29)
+### TR-01-7 · Tidereach tiles (2026-11-29)
 
 ![TR-01-7](art/TR-01/TR-01-7_2026-11-29_1.png) ![TR-01-7](art/TR-01/TR-01-7_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: River props: top-left wooden dugout canoe, top-right small woven reed raft, bottom-left glowing blue moon lantern on a wooden post, bottom-right short rope-and-plank walkway section. Keep each object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### TR-01-8 ·  (2026-11-29)
+### TR-01-8 · Tidereach tiles (2026-11-29)
 
 ![TR-01-8](art/TR-01/TR-01-8_2026-11-29.png)
 
-<sub></sub>
+<sub>A giant kapok tree trunk with wide buttress roots spreading at its base, pale grey bark, the bottom of a huge rainforest tree, cut off at the top of the canvas. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from t</sub>
 
-### TR-02-1 ·  (2026-11-29)
+### TR-02-1 · Tidereach animals (2026-11-29)
 
 ![TR-02-1](art/TR-02/TR-02-1_2026-11-29.png)
 
-<sub></sub>
+<sub>A pink river dolphin from a black-water rainforest river, long thin beak, rounded forehead, leaping out of the water with a small splash. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palett</sub>
 
-### TR-02-2 ·  (2026-11-29)
+### TR-02-2 · Tidereach animals (2026-11-29)
 
 ![TR-02-2](art/TR-02/TR-02-2_2026-11-29.png)
 
-<sub></sub>
+<sub>A giant river turtle the size of a house, mossy domed shell carrying a small wooden hut and a tiny garden on its back, wide flippers, calm old face. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, lim</sub>
 
-### TR-02-3 ·  (2026-11-29) ✓ approved
+### TR-02-3 · Tidereach animals (2026-11-29) ✓ approved
 
 ![TR-02-3](art/TR-02/TR-02-3_2026-11-29.png)
 
-<sub></sub>
+<sub>A small glowing healer frog, bright blue-green skin with glowing yellow spots, sitting on a leaf, slightly luminous. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark outline, t</sub>
 
-### AS-01-1 ·  (2026-11-29)
+### AS-01-1 · Ashkara tiles (2026-11-29)
 
 ![AS-01-1](art/AS-01/AS-01-1_2026-11-29_1.png) ![AS-01-1](art/AS-01/AS-01-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground of all four tiles into ash-grey volcanic soil with fine grey ash, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-01-2 ·  (2026-11-29)
+### AS-01-2 · Ashkara tiles (2026-11-29)
 
 ![AS-01-2](art/AS-01/AS-01-2_2026-11-29_1.png) ![AS-01-2](art/AS-01/AS-01-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four tiles into glossy black obsidian ground with faint dark red reflections and a few sharp glints, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-01-3 ·  (2026-11-29)
+### AS-01-3 · Ashkara tiles (2026-11-29)
 
 ![AS-01-3](art/AS-01/AS-01-3_2026-11-29_1.png) ![AS-01-3](art/AS-01/AS-01-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground of all four tiles into cracked pale yellow sulfur flats with a few small steam holes, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-01-4 ·  (2026-11-29)
+### AS-01-4 · Ashkara tiles (2026-11-29)
 
 ![AS-01-4](art/AS-01/AS-01-4_2026-11-29_1.png) ![AS-01-4](art/AS-01/AS-01-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground of all four tiles into charred black burnt ground with grey ash and a few glowing orange ember specks, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-01-5 ·  (2026-11-29)
+### AS-01-5 · Ashkara tiles (2026-11-29)
 
 ![AS-01-5](art/AS-01/AS-01-5_2026-11-29_1.png) ![AS-01-5](art/AS-01/AS-01-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Black basalt cliff blocks with thin glowing orange cracks on the side faces, four variants, one with a carved step in its top. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-01-6 ·  (2026-11-29)
+### AS-01-6 · Ashkara tiles (2026-11-29)
 
 ![AS-01-6](art/AS-01/AS-01-6_2026-11-29_1.png) ![AS-01-6](art/AS-01/AS-01-6_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Top-left molten orange lava, top-right lava with dark cooled crust plates, bottom-left lava with crust along its edges, bottom-right steaming turquoise hot-spring water. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-01-7 ·  (2026-11-29)
+### AS-01-7 · Ashkara tiles (2026-11-29)
 
 ![AS-01-7](art/AS-01/AS-01-7_2026-11-29_1.png) ![AS-01-7](art/AS-01/AS-01-7_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Volcanic plants: top-left red fire-lily flowers, top-right orange fire-lily clump, bottom-left red scrub grass, bottom-right dry charred scrub bush. Keep each object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### AS-01-8 ·  (2026-11-29)
+### AS-01-8 · Ashkara tiles (2026-11-29)
 
 ![AS-01-8](art/AS-01/AS-01-8_2026-11-29_1.png) ![AS-01-8](art/AS-01/AS-01-8_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Ashkaran props: top-left steam vent with a white plume, top-right iron brazier with glowing gold fire, bottom-left red banner on a black obsidian post, bottom-right wooden drying rack hung with glass fish. Keep each object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### AS-01-9 ·  (2026-11-29)
+### AS-01-9 · Ashkara tiles (2026-11-29)
 
 ![AS-01-9](art/AS-01/AS-01-9_2026-11-29.png)
 
-<sub></sub>
+<sub>A tall ash tree with a straight dark trunk and a crown of bright orange autumn leaves, standing on its own with no ground tile. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark</sub>
 
-### AS-02-1 ·  (2026-11-29)
+### AS-02-1 · Ashkara animals (2026-11-29)
 
 ![AS-02-1](art/AS-02/AS-02-1_2026-11-29.png)
 
-<sub></sub>
+<sub>An ember moth: a large night moth with dark wings and glowing orange ember spots, a soft orange glow around it, wings open. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark out</sub>
 
-### BE-01-1 ·  (2026-11-29)
+### BE-01-1 · Bedrun tiles (2026-11-29)
 
 ![BE-01-1](art/BE-01/BE-01-1_2026-11-29_1.png) ![BE-01-1](art/BE-01/BE-01-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground of all four tiles into red sandstone ground with faint layered bands, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BE-01-2 ·  (2026-11-29)
+### BE-01-2 · Bedrun tiles (2026-11-29)
 
 ![BE-01-2](art/BE-01/BE-01-2_2026-11-29_1.png) ![BE-01-2](art/BE-01/BE-01-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground of all four tiles into cool dark highland grass with fallen brown pine needles, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BE-01-3 ·  (2026-11-29)
+### BE-01-3 · Bedrun tiles (2026-11-29)
 
 ![BE-01-3](art/BE-01/BE-01-3_2026-11-29_1.png) ![BE-01-3](art/BE-01/BE-01-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four tiles into green terraced farmland with neat rows of young crops in dark soil, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BE-01-4 ·  (2026-11-29)
+### BE-01-4 · Bedrun tiles (2026-11-29)
 
 ![BE-01-4](art/BE-01/BE-01-4_2026-11-29_1.png) ![BE-01-4](art/BE-01/BE-01-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four tiles into a flat paved clan road of fitted reddish-grey stone slabs, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BE-01-5 ·  (2026-11-29)
+### BE-01-5 · Bedrun tiles (2026-11-29)
 
 ![BE-01-5](art/BE-01/BE-01-5_2026-11-29_1.png) ![BE-01-5](art/BE-01/BE-01-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Top-left red canyon block with layered strata, top-right red strata block, bottom-left grey granite mountain block, bottom-right carved stone terrace wall block. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BE-01-6 ·  (2026-11-29)
+### BE-01-6 · Bedrun tiles (2026-11-29)
 
 ![BE-01-6](art/BE-01/BE-01-6_2026-11-29_1.png) ![BE-01-6](art/BE-01/BE-01-6_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Top-left cold mountain stream over pebbles, top-right stream with white foam over rocks, bottom-left clear blue stream, bottom-right grey mine-tailings water with a scum line. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BE-01-7 ·  (2026-11-29)
+### BE-01-7 · Bedrun tiles (2026-11-29)
 
 ![BE-01-7](art/BE-01/BE-01-7_2026-11-29_1.png) ![BE-01-7](art/BE-01/BE-01-7_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Mountain plants and stones: top-left mesa scrub bush, top-right dry yellow mesa grass, bottom-left small purple crystal cluster growing from a rock, bottom-right red sandstone boulder. Keep each object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### BE-01-8 ·  (2026-11-29)
+### BE-01-8 · Bedrun tiles (2026-11-29)
 
 ![BE-01-8](art/BE-01/BE-01-8_2026-11-29_1.png) ![BE-01-8](art/BE-01/BE-01-8_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Clan props: top-left small carved ancestor shrine with incense smoke, top-right upright carved stone oath tablet, bottom-left small wooden ox-cart, bottom-right wooden water wheel. Keep each object in its quarter, same size, top-left light, soft shading. No dark outline.</sub>
 
-### BE-01-9 ·  (2026-11-29)
+### BE-01-9 · Bedrun tiles (2026-11-29)
 
 ![BE-01-9](art/BE-01/BE-01-9_2026-11-29.png)
 
-<sub></sub>
+<sub>A tall highland pine tree, dark green layered branches, straight red-brown trunk, standing on its own with no ground tile. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark outl</sub>
 
-### BE-01-10 ·  (2026-11-29)
+### BE-01-10 · Bedrun tiles (2026-11-29)
 
 ![BE-01-10](art/BE-01/BE-01-10_2026-11-29.png)
 
-<sub></sub>
+<sub>A small stone-fruit orchard tree with a round crown of green leaves and orange fruit, short gnarled trunk, standing on its own with no ground tile. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limi</sub>
 
-### BE-02-1 ·  (2026-11-29)
+### BE-02-1 · Bedrun animals (2026-11-29)
 
 ![BE-02-1](art/BE-02/BE-02-1_2026-11-29_1.png) ![BE-02-1](art/BE-02/BE-02-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this stag into a moleback ox: a broad heavy ox with a low humped back, short grey-brown fur, small eyes, big digging front claws, short curved horns, no antlers. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.</sub>
 
-### BE-02-2 ·  (2026-11-29) ✓ approved
+### BE-02-2 · Bedrun animals (2026-11-29) ✓ approved
 
 ![BE-02-2](art/BE-02/BE-02-2_2026-11-29_1.png) ![BE-02-2](art/BE-02/BE-02-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this stag into a cliff goat: a nimble mountain goat with shaggy cream and grey coat, a beard and curled back horns, no antlers. Same south-east facing and size on the canvas, same flat soft shading and simple pixel style, no dark outline.</sub>
 
-### BE-02-3 ·  (2026-11-29) ✓ approved
+### BE-02-3 · Bedrun animals (2026-11-29) ✓ approved
 
 ![BE-02-3](art/BE-02/BE-02-3_2026-11-29.png)
 
-<sub></sub>
+<sub>A granite tortoise: a very old tortoise whose shell is made of grey granite slabs with moss and a few small crystals, thick stone-grey legs. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited pal</sub>
 
-### BE-02-4 ·  (2026-11-29)
+### BE-02-4 · Bedrun animals (2026-11-29)
 
 ![BE-02-4](art/BE-02/BE-02-4_2026-11-29.png)
 
-<sub></sub>
+<sub>A burrowing wyrm: a long armoured earth worm-serpent with ochre plated segments and a round digging mouth, half its body coming up out of a hole in rocky ground. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from </sub>
 
-### BE-02-5 ·  (2026-11-29)
+### BE-02-5 · Bedrun animals (2026-11-29)
 
 ![BE-02-5](art/BE-02/BE-02-5_2026-11-29.png)
 
-<sub></sub>
+<sub>A blind cave fish: pale pinkish-white translucent fish with no eyes, long fins, a faint glow, swimming. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-left, limited palette, no dark outline, transparent ba</sub>
 
-### ZR-01-1 ·  (2026-11-29)
+### ZR-01-1 · Zone retries (2026-11-29)
 
 ![ZR-01-1](art/ZR-01/ZR-01-1_2026-11-29_1.png) ![ZR-01-1](art/ZR-01/ZR-01-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Scatter three or four small irregular patches of white snow across the middle of each grassy tile top, with gold grass showing between them. No snow rim along the edges, no icicles. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outlin</sub>
 
-### ZR-01-2 ·  (2026-11-29)
+### ZR-01-2 · Zone retries (2026-11-29)
 
 ![ZR-01-2](art/ZR-01/ZR-01-2_2026-11-29_1.png) ![ZR-01-2](art/ZR-01/ZR-01-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this rock pile into a nomad cairn: a neat stack of flat grey stones narrowing upward, a short stick on top with blue cloth prayer scarves fluttering. Same size and place in the cell, top-left light, soft shading, no dark outline.</sub>
 
-### ZR-01-3 ·  (2026-11-29)
+### ZR-01-3 · Zone retries (2026-11-29)
 
 ![ZR-01-3](art/ZR-01/ZR-01-3_2026-11-29_1.png) ![ZR-01-3](art/ZR-01/ZR-01-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground into cool highland grass: clearly green grass, a little darker than meadow grass, with a few fallen brown pine needles. It must stay green grass, not dark or blue. Four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading.</sub>
 
-### ZR-01-4 ·  (2026-11-29)
+### ZR-01-4 · Zone retries (2026-11-29)
 
 ![ZR-01-4](art/ZR-01/ZR-01-4_2026-11-29_1.png) ![ZR-01-4](art/ZR-01/ZR-01-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Set this ash tree on fire: the orange leaves become bright flames and smoke, the trunk glows at the base. Same tree shape, size, view and pixel style, no dark outline.</sub>
 
-### ZR-01-5 ·  (2026-11-29)
+### ZR-01-5 · Zone retries (2026-11-29)
 
 ![ZR-01-5](art/ZR-01/ZR-01-5_2026-11-29_1.png) ![ZR-01-5](art/ZR-01/ZR-01-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Make this ash tree charred and dead after a forest fire: no leaves, black burnt trunk and bare branches with a few glowing embers, grey ash at the base. Same shape, size, view and pixel style, no dark outline.</sub>
 
-### ZR-01-6 ·  (2026-11-29)
+### ZR-01-6 · Zone retries (2026-11-29)
 
 ![ZR-01-6](art/ZR-01/ZR-01-6_2026-11-29.png)
 
-<sub></sub>
+<sub>A cinder vulture: a black vulture with ash-grey wingtips, a bare red neck and glowing ember eyes, standing with wings half open, no ground or tile under it. Isometric 2:1 pixel art for a game where tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, soft shading, light from top-l</sub>
 
-### TR-03-1 ·  (2026-11-29)
+### TR-03-1 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-1](art/TR-03/TR-03-1_2026-11-29_1.png) ![TR-03-1](art/TR-03/TR-03-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Cover each tile top with flat tangled brown mangrove roots running across the ground and leaving at the middle of every edge, so neighbouring tiles join into one root network; green moss between roots; no stumps or trunks. Keep four separate isometric tiles, one per quarter, same shape, size, top-le</sub>
 
-### TR-03-2 ·  (2026-11-29)
+### TR-03-2 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-2](art/TR-03/TR-03-2_2026-11-29_1.png) ![TR-03-2](art/TR-03/TR-03-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground into wet dark mud with patches of bright green moss and small puddles, greener and mossier than plain mud, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### TR-03-3 ·  (2026-11-29)
+### TR-03-3 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-3](art/TR-03/TR-03-3_2026-11-29_1.png) ![TR-03-3](art/TR-03/TR-03-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change the ground into swampy mossy mud: mostly green moss with dark mud showing through, a few fallen leaves, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### TR-03-4 ·  (2026-11-29)
+### TR-03-4 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-4](art/TR-03/TR-03-4_2026-11-29_1.png) ![TR-03-4](art/TR-03/TR-03-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Swamp plants: top-left tall swamp grass block, top-right clump of reeds with cattails, bottom-left dense wet sedge grass block, bottom-right low swamp grass tuft. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dar</sub>
 
-### TR-03-5 ·  (2026-11-29) ✓ approved
+### TR-03-5 · Tidereach round 2 (2026-11-29) ✓ approved
 
 ![TR-03-5](art/TR-03/TR-03-5_2026-11-29_1.png) ![TR-03-5](art/TR-03/TR-03-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Remove the wooden hut and window from the turtle's back: the shell is now covered in thick moss, ferns, reeds and a few small flowers, like a floating island. Same turtle, pose, size and pixel style, no dark outline.</sub>
 
-### TR-03-6 ·  (2026-11-29)
+### TR-03-6 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-6](art/TR-03/TR-03-6_2026-11-29.png)
 
-<sub></sub>
+<sub>A tall kapok tree towering over the rainforest: huge pale grey trunk with wide buttress roots, a broad flat dark-green crown high up, vines hanging from the branches, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shadin</sub>
 
-### TR-03-7 ·  (2026-11-29)
+### TR-03-7 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-7](art/TR-03/TR-03-7_2026-11-29.png)
 
-<sub></sub>
+<sub>A mangrove tree growing in swamp water: twisted grey trunk standing on many arching prop roots, drooping weeping branches of bright lime-green leaves, a mossy green pool at its base. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, li</sub>
 
-### TR-03-8 ·  (2026-11-29)
+### TR-03-8 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-8](art/TR-03/TR-03-8_2026-11-29.png)
 
-<sub></sub>
+<sub>A smaller mangrove tree on arching stilt roots, dark grey bark, a rounded crown of drooping bright green leaves with hanging moss strands. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark </sub>
 
-### TR-03-9 ·  (2026-11-29)
+### TR-03-9 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-9](art/TR-03/TR-03-9_2026-11-29.png)
 
-<sub></sub>
+<sub>A tall rainforest canopy tree with a slim trunk and several layered wide crowns of dark green leaves, bromeliads and vines on the branches, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, lim</sub>
 
-### TR-03-10 ·  (2026-11-29)
+### TR-03-10 · Tidereach round 2 (2026-11-29)
 
 ![TR-03-10](art/TR-03/TR-03-10_2026-11-29.png)
 
-<sub></sub>
+<sub>A broad jungle canopy tree, short thick trunk with a very wide umbrella-shaped crown of layered green leaves and hanging lianas, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palett</sub>
 
-### TR-03-11 ·  (2026-11-29) ✓ approved
+### TR-03-11 · Tidereach round 2 (2026-11-29) ✓ approved
 
 ![TR-03-11](art/TR-03/TR-03-11_2026-11-29.png)
 
-<sub></sub>
+<sub>A swamp alligator lying low on a muddy bank, long dark olive-green armoured body, ridged back, long snout with teeth showing, short legs, facing south-east in a three-quarter isometric view, about 40 px long. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32</sub>
 
-### VA-04-1 ·  (2026-11-29)
+### VA-04-1 · Vael round 3 (2026-11-29)
 
 ![VA-04-1](art/VA-04/VA-04-1_2026-11-29_1.png) ![VA-04-1](art/VA-04/VA-04-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.</sub>
 
-### VA-04-2 ·  (2026-11-29)
+### VA-04-2 · Vael round 3 (2026-11-29)
 
 ![VA-04-2](art/VA-04/VA-04-2_2026-11-29_1.png) ![VA-04-2](art/VA-04/VA-04-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.</sub>
 
-### VA-04-3 ·  (2026-11-29)
+### VA-04-3 · Vael round 3 (2026-11-29)
 
 ![VA-04-3](art/VA-04/VA-04-3_2026-11-29_1.png) ![VA-04-3](art/VA-04/VA-04-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Redraw it facing south-east in a three-quarter isometric view: the body runs diagonally toward the bottom-right along the 2:1 grid, head at the bottom-right, we see its front and left side. Same animal, colours, size and pixel style, no dark outline.</sub>
 
-### VA-04-4 ·  (2026-11-29)
+### VA-04-4 · Vael round 3 (2026-11-29)
 
 ![VA-04-4](art/VA-04/VA-04-4_2026-11-29_1.png) ![VA-04-4](art/VA-04/VA-04-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Redraw these four props so each sits squarely on the isometric 2:1 grid, seen from the same high three-quarter angle as the game's tiles: cairn with prayer scarves, felt hitching post, wind chime on a pole, stone fire ring. Same style, size and colours, no dark outline.</sub>
 
-### VA-04-5 ·  (2026-11-29)
+### VA-04-5 · Vael round 3 (2026-11-29)
 
 ![VA-04-5](art/VA-04/VA-04-5_2026-11-29_1.png) ![VA-04-5](art/VA-04/VA-04-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Cover this pine tree with snow: thick snow resting on every layer of branches, frost on the needles, a little snow at the base. Same tree shape, size, view and pixel style, no dark outline.</sub>
 
-### AS-03-1 ·  (2026-11-29)
+### AS-03-1 · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-1](art/AS-03/AS-03-1_2026-11-29_1.png) ![AS-03-1](art/AS-03/AS-03-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into ash-grey volcanic ground: grey stone and gravel under a layer of fine pale ash, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-03-2 ·  (2026-11-29)
+### AS-03-2 · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-2](art/AS-03/AS-03-2_2026-11-29_1.png) ![AS-03-2](art/AS-03/AS-03-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into sulfur flats: pale grey stone crusted with bright yellow sulfur crystals and cracks, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-03-3 ·  (2026-11-29)
+### AS-03-3 · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-3](art/AS-03/AS-03-3_2026-11-29_1.png) ![AS-03-3](art/AS-03/AS-03-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into black obsidian: glossy black volcanic glass with sharp facets and faint dark red reflections, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-03-4 ·  (2026-11-29)
+### AS-03-4 · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-4](art/AS-03/AS-03-4_2026-11-29_1.png) ![AS-03-4](art/AS-03/AS-03-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Change all four stone tiles into charred ground: blackened stone and earth with grey ash and a few glowing orange embers, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### AS-03-5 ·  (2026-11-29)
+### AS-03-5 · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-5](art/AS-03/AS-03-5_2026-11-29.png)
 
-<sub></sub>
+<sub>A small cinder vulture, black with ash-grey wingtips, bare red neck and glowing ember eyes, standing, about 18 px tall and 14 px wide, small in the middle of the canvas with empty space around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. So</sub>
 
-### AS-03-6 ·  (2026-11-29) ✓ approved
+### AS-03-6 · Ashkara ground round 2 (2026-11-29) ✓ approved
 
 ![AS-03-6](art/AS-03/AS-03-6_2026-11-29.png)
 
-<sub></sub>
+<sub>A tiny ember moth, about 9 px wide, dark wings with glowing orange spots and a soft glow, small in the middle of the canvas with lots of empty space around it. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limi</sub>
 
-### BU-01-1 ·  (2026-11-29)
+### BU-01-1 · Bedrun underground tileset (2026-11-29)
 
 ![BU-01-1](art/BU-01/BU-01-1_2026-11-29_1.png) ![BU-01-1](art/BU-01/BU-01-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Underground cave floor: rough damp dark grey stone with pebbles; one variant with glowing teal lichen patches. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BU-01-2 ·  (2026-11-29)
+### BU-01-2 · Bedrun underground tileset (2026-11-29)
 
 ![BU-01-2](art/BU-01/BU-01-2_2026-11-29_1.png) ![BU-01-2](art/BU-01/BU-01-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Cave wall blocks of dark grey rock: top-left plain, top-right with a glowing gold Sunstone seam, bottom-left with a purple crystal vein, bottom-right with a wooden mine support beam. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outli</sub>
 
-### BU-01-3 ·  (2026-11-29)
+### BU-01-3 · Bedrun underground tileset (2026-11-29)
 
 ![BU-01-3](art/BU-01/BU-01-3_2026-11-29_1.png) ![BU-01-3](art/BU-01/BU-01-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Mine floor tiles: top-left straight rail track on wooden sleepers, top-right rail track turning a corner, bottom-left wooden plank floor, bottom-right grey stone floor with rail crossing. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark </sub>
 
-### BU-01-4 ·  (2026-11-29)
+### BU-01-4 · Bedrun underground tileset (2026-11-29)
 
 ![BU-01-4](art/BU-01/BU-01-4_2026-11-29_1.png) ![BU-01-4](art/BU-01/BU-01-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Floors of an underground clan city carved in stone: polished red-grey stone tiles with carved clan patterns, one with a bronze inlay, one with a glowing amber channel, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outli</sub>
 
-### BU-01-5 ·  (2026-11-29)
+### BU-01-5 · Bedrun underground tileset (2026-11-29)
 
 ![BU-01-5](art/BU-01/BU-01-5_2026-11-29_1.png) ![BU-01-5](art/BU-01/BU-01-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Crystal caverns: top-left purple crystal block, top-right floor of teal crystal shards, bottom-left floor with glowing blue lichen, bottom-right block of black-gold Sunstone ore. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
 
-### BU-01-6 ·  (2026-11-29)
+### BU-01-6 · Bedrun underground tileset (2026-11-29)
 
 ![BU-01-6](art/BU-01/BU-01-6_2026-11-29_1.png) ![BU-01-6](art/BU-01/BU-01-6_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Mine props: top-left small wooden mine cart full of ore, top-right timber support frame, bottom-left carved stone ancestor pillar with a lamp, bottom-right pile of grey ore rocks. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, sof</sub>
 
-### BU-01-7 ·  (2026-11-29)
+### BU-01-7 · Bedrun underground tileset (2026-11-29)
 
 ![BU-01-7](art/BU-01/BU-01-7_2026-11-29_1.png) ![BU-01-7](art/BU-01/BU-01-7_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Cave props: top-left tall stalagmite, top-right cluster of glowing blue mushrooms, bottom-left purple crystal cluster, bottom-right iron lantern on a short post. Keep each object in its quarter, standing on the same isometric 2:1 grid as the original, same size, top-left light, soft shading. No dark</sub>
 
-### ZR-02-1 ·  (2026-11-29)
+### ZR-02-1 · Round 2 retries (2026-11-29)
 
 ![ZR-02-1](art/ZR-02/ZR-02-1_2026-11-29.png)
 
-<sub></sub>
+<sub>A windmane: a stocky wild steppe horse, bay brown coat, long flowing pale mane and tail with faint blue sparks, standing, facing south-east in a three-quarter view. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left</sub>
 
-### ZR-02-2 ·  (2026-11-29)
+### ZR-02-2 · Round 2 retries (2026-11-29)
 
 ![ZR-02-2](art/ZR-02/ZR-02-2_2026-11-29.png)
 
-<sub></sub>
+<sub>A thunder yak: huge bulky yak, long shaggy dark brown wool hanging to the ground, high shoulder hump, pale curved horns, standing, facing south-east in a three-quarter view. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from</sub>
 
-### ZR-02-3 ·  (2026-11-29)
+### ZR-02-3 · Round 2 retries (2026-11-29)
 
 ![ZR-02-3](art/ZR-02/ZR-02-3_2026-11-29.png)
 
-<sub></sub>
+<sub>A drifthorn: small stocky sandy-tan antelope, two short straight upright amber horns, big swollen drooping nose, thick pale winter coat, standing, facing south-east in a three-quarter view. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft sha</sub>
 
-### ZR-02-4 ·  (2026-11-29)
+### ZR-02-4 · Round 2 retries (2026-11-29)
 
 ![ZR-02-4](art/ZR-02/ZR-02-4_2026-11-29.png)
 
-<sub></sub>
+<sub>A nomad cairn: a neat stack of flat grey stones on the ground, a short stick on top with blue prayer scarves, isometric view from above at the game's angle. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limite</sub>
 
-### ZR-02-5 ·  (2026-11-29)
+### ZR-02-5 · Round 2 retries (2026-11-29)
 
 ![ZR-02-5](art/ZR-02/ZR-02-5_2026-11-29.png)
 
-<sub></sub>
+<sub>A wooden hitching post for horses: two upright posts and a crossbar wrapped in felt, standing on the ground, isometric view from above at the game's angle, the crossbar running diagonally along the grid. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px </sub>
 
-### ZR-02-6 ·  (2026-11-29)
+### ZR-02-6 · Round 2 retries (2026-11-29)
 
 ![ZR-02-6](art/ZR-02/ZR-02-6_2026-11-29.png)
 
-<sub></sub>
+<sub>A bronze wind chime hanging from a wooden pole with a short arm, isometric view from above at the game's angle, the arm pointing diagonally along the grid. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited</sub>
 
-### ZR-02-7 ·  (2026-11-29)
+### ZR-02-7 · Round 2 retries (2026-11-29)
 
 ![ZR-02-7](art/ZR-02/ZR-02-7_2026-11-29.png)
 
-<sub></sub>
+<sub>A ring of grey stones around a small campfire with embers, isometric view from above at the game's angle, the ring an ellipse twice as wide as it is tall. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited </sub>
 
-### ZR-02-8 ·  (2026-11-29)
+### ZR-02-8 · Round 2 retries (2026-11-29)
 
 ![ZR-02-8](art/ZR-02/ZR-02-8_2026-11-29_1.png) ![ZR-02-8](art/ZR-02/ZR-02-8_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Draw thin flat brown mangrove roots lying on the mossy ground, like veins running across each tile top from edge to edge, so neighbouring tiles connect. Completely flat: nothing sticks up, no stumps or trunks. Keep four separate isometric tiles, one per quarter, same shape, size and shading. No dark</sub>
 
-### ZR-02-9 ·  (2026-11-29)
+### ZR-02-9 · Round 2 retries (2026-11-29)
 
 ![ZR-02-9](art/ZR-02/ZR-02-9_2026-11-29.png)
 
-<sub></sub>
+<sub>A giant kapok tree that fills the whole canvas from the bottom edge to the top edge: a massive pale grey trunk as wide as two people, huge buttress roots at the base, a broad dark-green crown at the very top, vines hanging down. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamon</sub>
 
-### ZR-02-10 ·  (2026-11-29)
+### ZR-02-10 · Round 2 retries (2026-11-29)
 
 ![ZR-02-10](art/ZR-02/ZR-02-10_2026-11-29.png)
 
-<sub></sub>
+<sub>A tall rainforest canopy tree that fills the whole canvas from the bottom edge to the top edge: a thick trunk and three layered wide crowns of dark green leaves stacked up its height, bromeliads and lianas on the branches. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and</sub>
 
-### ZR-03-1 ·  (2026-11-29)
+### ZR-03-1 · Vael facing, round 3 (2026-11-29)
 
 ![ZR-03-1](art/ZR-03/ZR-03-1_2026-11-29.png)
 
-<sub></sub>
+<sub>A windmane, a stocky wild steppe horse, seen in three-quarter view from the front-left and slightly above: its head and chest point toward the bottom-right corner of the canvas, its body runs diagonally back toward the top-left. Bay brown coat, long flowing pale mane and tail with faint blue sparks.</sub>
 
-### ZR-03-2 ·  (2026-11-29)
+### ZR-03-2 · Vael facing, round 3 (2026-11-29)
 
 ![ZR-03-2](art/ZR-03/ZR-03-2_2026-11-29.png)
 
-<sub></sub>
+<sub>A thunder yak, a huge bulky yak, seen in three-quarter view from the front-left and slightly above: its head and horns point toward the bottom-right corner, its body runs diagonally back toward the top-left. Long shaggy dark brown wool hanging to the ground, high shoulder hump, pale curved horns. Pi</sub>
 
-### ZR-03-3 ·  (2026-11-29)
+### ZR-03-3 · Vael facing, round 3 (2026-11-29)
 
 ![ZR-03-3](art/ZR-03/ZR-03-3_2026-11-29.png)
 
-<sub></sub>
+<sub>A drifthorn antelope seen in three-quarter view from the front-left and slightly above: its head points toward the bottom-right corner, its body runs diagonally back toward the top-left. Small stocky sandy-tan antelope, two short straight upright amber horns, big swollen drooping nose, thick pale wi</sub>
 
-### ZR-03-4 ·  (2026-11-29)
+### ZR-03-4 · Vael facing, round 3 (2026-11-29)
 
 ![ZR-03-4](art/ZR-03/ZR-03-4_2026-11-29.png)
 
-<sub></sub>
+<sub>A wooden hitching post seen from above at a 2:1 isometric angle: two upright posts and a crossbar wrapped in grey felt, the crossbar running diagonally from the top-left to the bottom-right, small shadow on the ground. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a p</sub>
 
-### ZR-03-5 ·  (2026-11-29)
+### ZR-03-5 · Vael facing, round 3 (2026-11-29)
 
 ![ZR-03-5](art/ZR-03/ZR-03-5_2026-11-29.png)
 
-<sub></sub>
+<sub>A bronze wind chime hanging from a wooden pole, seen from above at a 2:1 isometric angle, the pole's short arm pointing diagonally toward the bottom-right, a few bronze tubes hanging, small shadow on the ground. Pixel art for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person i</sub>
 
-### ZR-04-1 ·  (2026-11-29)
+### ZR-04-1 · Drifthorn fix (2026-11-29)
 
 ![ZR-04-1](art/ZR-04/ZR-04-1_2026-11-29_1.png) ![ZR-04-1](art/ZR-04/ZR-04-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous nose drooping over the mouth; a slightly stockier body. Same pose, facing, size, colours and pixel style, no dark outline.</sub>
 
-### HL-01-1 ·  (2026-11-29)
+### HL-01-1 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-1](art/HL-01/HL-01-1_2026-11-29_1.png) ![HL-01-1](art/HL-01/HL-01-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this block into a village cottage: whitewashed stone walls with dark timber beams, a steep golden thatched roof rising above into the empty space, a wooden door and two shuttered windows, a flower box. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, li</sub>
 
-### HL-01-2 ·  (2026-11-29)
+### HL-01-2 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-2](art/HL-01/HL-01-2_2026-11-29_1.png) ![HL-01-2](art/HL-01/HL-01-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this block into a farm cottage: pale stone walls, a steep golden thatched roof with a stone chimney rising into the empty space, a small woodshed lean-to on one side, a round window, a wooden door. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light </sub>
 
-### HL-01-3 ·  (2026-11-29)
+### HL-01-3 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-3](art/HL-01/HL-01-3_2026-11-29_1.png) ![HL-01-3](art/HL-01/HL-01-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this block into a small healer's hut: rough stone walls, a grey slate roof rising above, bundles of drying herbs hanging by the door, a small lantern. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-01-4 ·  (2026-11-29)
+### HL-01-4 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-4](art/HL-01/HL-01-4_2026-11-29_1.png) ![HL-01-4](art/HL-01/HL-01-4_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this block into the Floor Guild Hall: a large grey stone hall with a tall dark slate roof rising into the empty space, a big arched double door, tall windows, blue banners with a gold open-hand emblem. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, li</sub>
 
-### HL-01-5 ·  (2026-11-29)
+### HL-01-5 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-5](art/HL-01/HL-01-5_2026-11-29_1.png) ![HL-01-5](art/HL-01/HL-01-5_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this block into the Crossed Keys Inn: a big two-storey timber-framed inn, cream plaster walls, a thatched roof with two chimneys rising above, a hanging sign with two crossed keys, warm lit windows, barrels by the door. Keep the exact footprint, corners and wall height, same isometric 2:1 angle</sub>
 
-### HL-01-6 ·  (2026-11-29)
+### HL-01-6 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-6](art/HL-01/HL-01-6_2026-11-29_1.png) ![HL-01-6](art/HL-01/HL-01-6_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a round stone village well with a small wooden roof, a crank and a bucket. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-01-7 ·  (2026-11-29)
+### HL-01-7 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-7](art/HL-01/HL-01-7_2026-11-29_1.png) ![HL-01-7](art/HL-01/HL-01-7_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a market stall: a wooden counter with fruit and goods, a striped red and cream awning on four poles. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-01-8 ·  (2026-11-29)
+### HL-01-8 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-8](art/HL-01/HL-01-8_2026-11-29_1.png) ![HL-01-8](art/HL-01/HL-01-8_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a market stall: a wooden counter with cloth and pots, a striped blue and cream awning on four poles. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-01-9 ·  (2026-11-29)
+### HL-01-9 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-9](art/HL-01/HL-01-9_2026-11-29_1.png) ![HL-01-9](art/HL-01/HL-01-9_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a market stall: a wooden counter with herbs and potion bottles, a striped green and cream awning on four poles. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-01-10 ·  (2026-11-29)
+### HL-01-10 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-10](art/HL-01/HL-01-10_2026-11-29_1.png) ![HL-01-10](art/HL-01/HL-01-10_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a small graveyard shrine: a carved stone altar with candles and flowers and a stone marker behind it. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-01-11 ·  (2026-11-29)
+### HL-01-11 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-11](art/HL-01/HL-01-11_2026-11-29_1.png) ![HL-01-11](art/HL-01/HL-01-11_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a stack of wooden crates with a barrel and a grain sack. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-01-12 ·  (2026-11-29)
+### HL-01-12 · Heartland buildings and town props (2026-11-29)
 
 ![HL-01-12](art/HL-01/HL-01-12_2026-11-29_1.png) ![HL-01-12](art/HL-01/HL-01-12_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a wooden signpost with two arrow-shaped boards pointing different ways. Keep the exact footprint, corners and wall height, same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.</sub>
 
-### HL-02-1 ·  (2026-11-29)
+### HL-02-1 · Heartland buildings, round 2 (roofed massings) (2026-11-29)
 
 ![HL-02-1](art/HL-02/HL-02-1_2026-11-29_1.png) ![HL-02-1](art/HL-02/HL-02-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into the Floor Guild Hall: big grey dressed-stone hall, dark blue slate roof, an arched oak double door in the gable end with blue guild banners either side, tall narrow windows along the long wall. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block</sub>
 
-### HL-02-2 ·  (2026-11-29)
+### HL-02-2 · Heartland buildings, round 2 (roofed massings) (2026-11-29)
 
 ![HL-02-2](art/HL-02/HL-02-2_2026-11-29_1.png) ![HL-02-2](art/HL-02/HL-02-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into the Crossed Keys Inn: two storeys, cream plaster walls with dark timber framing, golden thatched roof with a chimney and two dormers, warm lit windows, a door in the gable end with a hanging sign of two crossed keys, barrels by the door. Keep the exact footprint, wall corners, roof sh</sub>
 
-### HL-02-3 ·  (2026-11-29)
+### HL-02-3 · Heartland buildings, round 2 (roofed massings) (2026-11-29)
 
 ![HL-02-3](art/HL-02/HL-02-3_2026-11-29_1.png) ![HL-02-3](art/HL-02/HL-02-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Turn this into a village cottage: whitewashed stone walls with dark timber beams, golden thatched roof, wooden door and two shuttered windows, a flower box. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. S</sub>
 
-### HL-03-1 ·  (2026-11-29)
+### HL-03-1 · Heartland trees and guild board (2026-11-29)
 
 ![HL-03-1](art/HL-03/HL-03-1_2026-11-29.png)
 
-<sub></sub>
+<sub>A broad old oak tree, thick gnarled brown trunk, a big rounded crown of layered fresh green leaves that fills the whole canvas, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette</sub>
 
-### HL-03-2 ·  (2026-11-29)
+### HL-03-2 · Heartland trees and guild board (2026-11-29)
 
 ![HL-03-2](art/HL-03/HL-03-2_2026-11-29.png)
 
-<sub></sub>
+<sub>A small apple tree for a village orchard, short trunk, a round crown of green leaves dotted with red apples, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, </sub>
 
-### HL-03-3 ·  (2026-11-29)
+### HL-03-3 · Heartland trees and guild board (2026-11-29)
 
 ![HL-03-3](art/HL-03/HL-03-3_2026-11-29.png)
 
-<sub></sub>
+<sub>A slender silver birch tree, white bark with dark marks, a light airy crown of yellow-green leaves, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transpare</sub>
 
-### HL-03-4 ·  (2026-11-29)
+### HL-03-4 · Heartland trees and guild board (2026-11-29)
 
 ![HL-03-4](art/HL-03/HL-03-4_2026-11-29.png)
 
-<sub></sub>
+<sub>A twisted thorn tree from a dark wood, crooked black-brown trunk and branches covered in long thorns, a sparse crown of dark green leaves, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limi</sub>
 
-### HL-03-5 ·  (2026-11-29)
+### HL-03-5 · Heartland trees and guild board (2026-11-29)
 
 ![HL-03-5](art/HL-03/HL-03-5_2026-11-29.png)
 
-<sub></sub>
+<sub>A wooden guild notice board on two posts with a small shingled roof, pinned parchment notices and a blue Floor Guild pennant, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, </sub>
 
-### AN-02-1 ·  (2026-11-29)
+### AN-02-1 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-1](art/AN-02/AN-02-1_2026-11-29.png)
 
-<sub></sub>
+<sub>A giant jungle hornet nest: a big grey papery nest of curved layered shells hanging from a short thick mossy mangrove branch, a dark entrance hole near the bottom, two large yellow-and-black hornets flying beside it. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds </sub>
 
-### AN-02-2 ·  (2026-11-29)
+### AN-02-2 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-2](art/AN-02/AN-02-2_2026-11-29.png)
 
-<sub></sub>
+<sub>A giant swamp hornet, about 16 px long: yellow and black striped body, long stinger, clear wings spread, hovering. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Facing south-east, seen from slightly above. Soft shading, light from top-</sub>
 
-### AN-02-3 ·  (2026-11-29)
+### AN-02-3 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-3](art/AN-02/AN-02-3_2026-11-29.png)
 
-<sub></sub>
+<sub>A moundmaker anteater: a big shaggy giant anteater with a long tube snout, grey-brown fur with a black and white stripe, huge digging claws caked in red clay, small clay mounds growing on its back. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 </sub>
 
-### AN-02-4 ·  (2026-11-29)
+### AN-02-4 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-4](art/AN-02/AN-02-4_2026-11-29.png)
 
-<sub></sub>
+<sub>A wellkeeper axolotl: a large pale blue cave axolotl the size of a dog, feathery pink-violet gills glowing softly, smooth wet skin with faint water-ripple markings, standing on four short legs. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px t</sub>
 
-### AN-02-5 ·  (2026-11-29)
+### AN-02-5 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-5](art/AN-02/AN-02-5_2026-11-29.png)
 
-<sub></sub>
+<sub>A lodebeast: a huge six-legged armoured burrowing beast, part mole and part rhino, broad digging claws, a blunt stone horn, thick grey stone plates on its back with glowing gold Sunstone crystals growing between them, wearing a simple leather harness. Pixel art creature for an isometric 2:1 game whe</sub>
 
-### AN-02-6 ·  (2026-11-29) ✓ approved
+### AN-02-6 · Stage 1 creature changes (Nov 29) (2026-11-29) ✓ approved
 
 ![AN-02-6](art/AN-02/AN-02-6_2026-11-29.png)
 
-<sub></sub>
+<sub>Burrowing wyrm turned from the side view to the game camera</sub>
 
-### AN-02-7 ·  (2026-11-29) ✓ approved
+### AN-02-7 · Stage 1 creature changes (Nov 29) (2026-11-29) ✓ approved
 
 ![AN-02-7](art/AN-02/AN-02-7_2026-11-29.png)
 
-<sub></sub>
+<sub>Salamander hound south-east frame from the game, base for its missing actions and directions</sub>
 
-### BE-02-3+idle-breathing-slowly ·  (2026-11-29)
+### BE-02-3+idle-breathing-slowly · Bedrun animals (2026-11-29)
 
 ![BE-02-3+idle-breathing-slowly](art/BE-02/BE-02-3+idle-breathing-slowly_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: idle, breathing slowly</sub>
 
-### BE-02-3+walking-slowly-forward ·  (2026-11-29)
+### BE-02-3+walking-slowly-forward · Bedrun animals (2026-11-29)
 
 ![BE-02-3+walking-slowly-forward](art/BE-02/BE-02-3+walking-slowly-forward_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: walking slowly forward</sub>
 
-### AN-02-8 ·  (2026-11-29)
+### AN-02-8 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-8](art/AN-02/AN-02-8_2026-11-29.png)
 
-<sub></sub>
+<sub>A moundmaker anteater: a giant anteater with a long low body, a very long thin tapered snout pointing forward and down close to the ground, a huge bushy fan tail, coarse grey-brown fur with a black and white shoulder stripe, big curved digging claws caked in red clay, walking on its knuckles. Pixel </sub>
 
-### AN-02-9 ·  (2026-11-29)
+### AN-02-9 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-9](art/AN-02/AN-02-9_2026-11-29.png)
 
-<sub></sub>
+<sub>A wellkeeper axolotl: a big salamander-like cave axolotl the size of a dog, walking on four short legs with small hands, a wide flat head with three feathery pink-violet gills sticking out on each side, pale blue smooth wet skin with faint ripple markings, a long finned tail. Pixel art creature for </sub>
 
 ### EN-05-1+8dir · Moon jaguars (2026-11-29)
 
@@ -1391,587 +1421,587 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/EN-07-1.png: 8 directions of the approved picture</sub>
 
-### VA-03-1+8dir ·  (2026-11-29)
+### VA-03-1+8dir · Vael animals, from the stag (2026-11-29)
 
 ![VA-03-1+8dir](art/VA-03/VA-03-1+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/VA-03-1.png: 8 directions of the approved picture</sub>
 
-### TR-02-3+8dir ·  (2026-11-29)
+### TR-02-3+8dir · Tidereach animals (2026-11-29)
 
 ![TR-02-3+8dir](art/TR-02/TR-02-3+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/TR-02-3.png: 8 directions of the approved picture</sub>
 
-### BE-02-2+8dir ·  (2026-11-29)
+### BE-02-2+8dir · Bedrun animals (2026-11-29)
 
 ![BE-02-2+8dir](art/BE-02/BE-02-2+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/BE-02-2.png: 8 directions of the approved picture</sub>
 
-### BE-02-3+8dir ·  (2026-11-29)
+### BE-02-3+8dir · Bedrun animals (2026-11-29)
 
 ![BE-02-3+8dir](art/BE-02/BE-02-3+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: 8 directions of the approved picture</sub>
 
-### TR-03-5+8dir ·  (2026-11-29)
+### TR-03-5+8dir · Tidereach round 2 (2026-11-29)
 
 ![TR-03-5+8dir](art/TR-03/TR-03-5+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/TR-03-5.png: 8 directions of the approved picture</sub>
 
-### TR-03-11+8dir ·  (2026-11-29)
+### TR-03-11+8dir · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+8dir](art/TR-03/TR-03-11+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: 8 directions of the approved picture</sub>
 
-### AS-03-6+8dir ·  (2026-11-29)
+### AS-03-6+8dir · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-6+8dir](art/AS-03/AS-03-6+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AS-03-6.png: 8 directions of the approved picture</sub>
 
-### AN-02-6+8dir ·  (2026-11-29)
+### AN-02-6+8dir · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-6+8dir](art/AN-02/AN-02-6+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AN-02-6.png: 8 directions of the approved picture</sub>
 
-### AN-02-7+8dir ·  (2026-11-29)
+### AN-02-7+8dir · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+8dir](art/AN-02/AN-02-7+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: 8 directions of the approved picture</sub>
 
-### AN-02-7+running-fast ·  (2026-11-29)
+### AN-02-7+running-fast · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+running-fast](art/AN-02/AN-02-7+running-fast_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: running fast</sub>
 
-### AN-02-7+collapsing-and-dying-its-glowing-spots-f ·  (2026-11-29)
+### AN-02-7+collapsing-and-dying-its-glowing-spots-f · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+collapsing-and-dying-its-glowing-spots-f](art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
 
-### EN-05-1+idle-breathing-slowly-tail-swaying@south-east ·  (2026-11-29)
+### EN-05-1+idle-breathing-slowly-tail-swaying@south-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+idle-breathing-slowly-tail-swaying@south-east](art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: idle, breathing slowly, tail swaying</sub>
 
-### EN-05-1+idle-breathing-slowly-tail-swaying@north-east ·  (2026-11-29)
+### EN-05-1+idle-breathing-slowly-tail-swaying@north-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+idle-breathing-slowly-tail-swaying@north-east](art/EN-05/EN-05-1+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: idle, breathing slowly, tail swaying</sub>
 
-### EN-05-1+running-fast@south-east ·  (2026-11-29)
+### EN-05-1+running-fast@south-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+running-fast@south-east](art/EN-05/EN-05-1+running-fast@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: running fast</sub>
 
-### EN-05-1+running-fast@north-east ·  (2026-11-29)
+### EN-05-1+running-fast@north-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+running-fast@north-east](art/EN-05/EN-05-1+running-fast@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: running fast</sub>
 
-### EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east ·  (2026-11-29)
+### EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east](art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: pouncing forward and swiping with a front paw</sub>
 
-### EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east ·  (2026-11-29)
+### EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east](art/EN-05/EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: pouncing forward and swiping with a front paw</sub>
 
-### EN-05-1+collapsing-to-the-ground-and-dying@south-east ·  (2026-11-29)
+### EN-05-1+collapsing-to-the-ground-and-dying@south-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+collapsing-to-the-ground-and-dying@south-east](art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: collapsing to the ground and dying</sub>
 
-### EN-05-1+collapsing-to-the-ground-and-dying@north-east ·  (2026-11-29)
+### EN-05-1+collapsing-to-the-ground-and-dying@north-east · Moon jaguars (2026-11-29)
 
 ![EN-05-1+collapsing-to-the-ground-and-dying@north-east](art/EN-05/EN-05-1+collapsing-to-the-ground-and-dying@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-05-1.png: collapsing to the ground and dying</sub>
 
-### EN-07-1+idle-standing-still-runes-glowing-softly@south-east ·  (2026-11-29)
+### EN-07-1+idle-standing-still-runes-glowing-softly@south-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+idle-standing-still-runes-glowing-softly@south-east](art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: idle, standing still, runes glowing softly</sub>
 
-### EN-07-1+idle-standing-still-runes-glowing-softly@north-east ·  (2026-11-29)
+### EN-07-1+idle-standing-still-runes-glowing-softly@north-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+idle-standing-still-runes-glowing-softly@north-east](art/EN-07/EN-07-1+idle-standing-still-runes-glowing-softly@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: idle, standing still, runes glowing softly</sub>
 
-### EN-07-1+walking-forward-with-heavy-steps@south-east ·  (2026-11-29)
+### EN-07-1+walking-forward-with-heavy-steps@south-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+walking-forward-with-heavy-steps@south-east](art/EN-07/EN-07-1+walking-forward-with-heavy-steps@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: walking forward with heavy steps</sub>
 
-### EN-07-1+walking-forward-with-heavy-steps@north-east ·  (2026-11-29)
+### EN-07-1+walking-forward-with-heavy-steps@north-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+walking-forward-with-heavy-steps@north-east](art/EN-07/EN-07-1+walking-forward-with-heavy-steps@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: walking forward with heavy steps</sub>
 
-### EN-07-1+raising-both-fists-and-slamming-them-ont@south-east ·  (2026-11-29)
+### EN-07-1+raising-both-fists-and-slamming-them-ont@south-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+raising-both-fists-and-slamming-them-ont@south-east](art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: raising both fists and slamming them onto the ground</sub>
 
-### EN-07-1+raising-both-fists-and-slamming-them-ont@north-east ·  (2026-11-29)
+### EN-07-1+raising-both-fists-and-slamming-them-ont@north-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+raising-both-fists-and-slamming-them-ont@north-east](art/EN-07/EN-07-1+raising-both-fists-and-slamming-them-ont@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: raising both fists and slamming them onto the ground</sub>
 
-### EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east ·  (2026-11-29)
+### EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east](art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: crumbling apart into a pile of rubble</sub>
 
-### EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east ·  (2026-11-29)
+### EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east · Stone sentinels (2026-11-29)
 
 ![EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east](art/EN-07/EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/EN-07-1.png: crumbling apart into a pile of rubble</sub>
 
-### TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east ·  (2026-11-29)
+### TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east · Tidereach animals (2026-11-29)
 
 ![TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east](art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-02-3.png: idle, throat pulsing and its spots glowing</sub>
 
-### TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east ·  (2026-11-29)
+### TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east · Tidereach animals (2026-11-29)
 
 ![TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east](art/TR-02/TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-02-3.png: idle, throat pulsing and its spots glowing</sub>
 
-### TR-02-3+hopping-forward@south-east ·  (2026-11-29)
+### TR-02-3+hopping-forward@south-east · Tidereach animals (2026-11-29)
 
 ![TR-02-3+hopping-forward@south-east](art/TR-02/TR-02-3+hopping-forward@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-02-3.png: hopping forward</sub>
 
-### TR-02-3+hopping-forward@north-east ·  (2026-11-29)
+### TR-02-3+hopping-forward@north-east · Tidereach animals (2026-11-29)
 
 ![TR-02-3+hopping-forward@north-east](art/TR-02/TR-02-3+hopping-forward@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-02-3.png: hopping forward</sub>
 
-### BE-02-3+idle-breathing-slowly@north-east ·  (2026-11-29)
+### BE-02-3+idle-breathing-slowly@north-east · Bedrun animals (2026-11-29)
 
 ![BE-02-3+idle-breathing-slowly@north-east](art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: idle, breathing slowly</sub>
 
-### BE-02-3+walking-slowly-forward@north-east ·  (2026-11-29)
+### BE-02-3+walking-slowly-forward@north-east · Bedrun animals (2026-11-29)
 
 ![BE-02-3+walking-slowly-forward@north-east](art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: walking slowly forward</sub>
 
-### TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east ·  (2026-11-29)
+### TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east](art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-5.png: idle, breathing slowly, head bobbing gently</sub>
 
-### TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east ·  (2026-11-29)
+### TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east](art/TR-03/TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-5.png: idle, breathing slowly, head bobbing gently</sub>
 
-### TR-03-5+walking-slowly-forward@south-east ·  (2026-11-29)
+### TR-03-5+walking-slowly-forward@south-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-5+walking-slowly-forward@south-east](art/TR-03/TR-03-5+walking-slowly-forward@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-5.png: walking slowly forward</sub>
 
-### TR-03-5+walking-slowly-forward@north-east ·  (2026-11-29)
+### TR-03-5+walking-slowly-forward@north-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-5+walking-slowly-forward@north-east](art/TR-03/TR-03-5+walking-slowly-forward@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-5.png: walking slowly forward</sub>
 
-### TR-03-11+idle-lying-still-tail-swaying-slightly@south-east ·  (2026-11-29)
+### TR-03-11+idle-lying-still-tail-swaying-slightly@south-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+idle-lying-still-tail-swaying-slightly@south-east](art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: idle, lying still, tail swaying slightly</sub>
 
-### TR-03-11+idle-lying-still-tail-swaying-slightly@north-east ·  (2026-11-29)
+### TR-03-11+idle-lying-still-tail-swaying-slightly@north-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+idle-lying-still-tail-swaying-slightly@north-east](art/TR-03/TR-03-11+idle-lying-still-tail-swaying-slightly@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: idle, lying still, tail swaying slightly</sub>
 
-### TR-03-11+crawling-forward-low-to-the-ground@south-east ·  (2026-11-29)
+### TR-03-11+crawling-forward-low-to-the-ground@south-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+crawling-forward-low-to-the-ground@south-east](art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: crawling forward low to the ground</sub>
 
-### TR-03-11+crawling-forward-low-to-the-ground@north-east ·  (2026-11-29)
+### TR-03-11+crawling-forward-low-to-the-ground@north-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+crawling-forward-low-to-the-ground@north-east](art/TR-03/TR-03-11+crawling-forward-low-to-the-ground@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: crawling forward low to the ground</sub>
 
-### TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east ·  (2026-11-29)
+### TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east](art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: lunging forward and snapping its jaws shut</sub>
 
-### TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east ·  (2026-11-29)
+### TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east](art/TR-03/TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: lunging forward and snapping its jaws shut</sub>
 
-### TR-03-11+rolling-onto-its-back-and-dying@south-east ·  (2026-11-29)
+### TR-03-11+rolling-onto-its-back-and-dying@south-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+rolling-onto-its-back-and-dying@south-east](art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: rolling onto its back and dying</sub>
 
-### TR-03-11+rolling-onto-its-back-and-dying@north-east ·  (2026-11-29)
+### TR-03-11+rolling-onto-its-back-and-dying@north-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+rolling-onto-its-back-and-dying@north-east](art/TR-03/TR-03-11+rolling-onto-its-back-and-dying@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: rolling onto its back and dying</sub>
 
-### AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east ·  (2026-11-29)
+### AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east](art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AS-03-6.png: flying in place, wings flapping, embers glowing</sub>
 
-### AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east ·  (2026-11-29)
+### AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east · Ashkara ground round 2 (2026-11-29)
 
 ![AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east](art/AS-03/AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AS-03-6.png: flying in place, wings flapping, embers glowing</sub>
 
-### AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east ·  (2026-11-29)
+### AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east](art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-6.png: rising up out of a hole in the ground, dirt spraying</sub>
 
-### AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east ·  (2026-11-29)
+### AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east](art/AN-02/AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-6.png: rising up out of a hole in the ground, dirt spraying</sub>
 
-### AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east ·  (2026-11-29)
+### AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east](art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-6.png: rearing back and firing sharp green crystal shards from its back</sub>
 
-### AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east ·  (2026-11-29)
+### AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east](art/AN-02/AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-6.png: rearing back and firing sharp green crystal shards from its back</sub>
 
-### AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east ·  (2026-11-29)
+### AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east](art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-6.png: idle, swaying slowly, mouth opening and closing</sub>
 
-### AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east ·  (2026-11-29)
+### AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east](art/AN-02/AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-6.png: idle, swaying slowly, mouth opening and closing</sub>
 
-### AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east ·  (2026-11-29)
+### AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east](art/AN-02/AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: idle, breathing, smoke rising from its back</sub>
 
-### AN-02-7+running-fast@north-east ·  (2026-11-29)
+### AN-02-7+running-fast@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+running-fast@north-east](art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: running fast</sub>
 
-### AN-02-7+biting-forward@north-east ·  (2026-11-29)
+### AN-02-7+biting-forward@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+biting-forward@north-east](art/AN-02/AN-02-7+biting-forward@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: biting forward</sub>
 
-### AN-02-7+crouching-and-pouncing-forward@north-east ·  (2026-11-29)
+### AN-02-7+crouching-and-pouncing-forward@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+crouching-and-pouncing-forward@north-east](art/AN-02/AN-02-7+crouching-and-pouncing-forward@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: crouching and pouncing forward</sub>
 
-### AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east ·  (2026-11-29)
+### AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east](art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
 
-### CL-01-1 ·  (2026-11-29)
+### CL-01-1 · Heartland steep cliffs (map edges) (2026-11-29)
 
 ![CL-01-1](art/CL-01/CL-01-1_2026-11-29_1.png) ![CL-01-1](art/CL-01/CL-01-1_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Make each block the top of a steep earth cliff: grass on top, and on the two side faces a band of dark soil with roots and grass blades hanging over the lip, rough grey-brown rock below. All four different, texture spread over the whole tile, no repeated shapes. Keep four separate isometric blocks, </sub>
 
-### CL-01-2 ·  (2026-11-29)
+### CL-01-2 · Heartland steep cliffs (map edges) (2026-11-29)
 
 ![CL-01-2](art/CL-01/CL-01-2_2026-11-29_1.png) ![CL-01-2](art/CL-01/CL-01-2_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Make the side faces of each block a natural steep cliff: rough grey-brown layered rock, uneven cracks, a few thin roots and moss patches. All four different, no bricks, no mortar lines, no repeated shapes. Top face plain rock. Keep four separate isometric blocks, one per quarter, same shape, size, t</sub>
 
-### CL-01-3 ·  (2026-11-29)
+### CL-01-3 · Heartland steep cliffs (map edges) (2026-11-29)
 
 ![CL-01-3](art/CL-01/CL-01-3_2026-11-29_1.png) ![CL-01-3](art/CL-01/CL-01-3_2026-11-29_2.png)
 
-<sub></sub>
+<sub>Made from approved/ZONE-REF.png: Make each block the foot of a cliff: rough grey-brown rock sides with scree, small fallen stones and grass tufts along the bottom; top face rocky ground with pebbles. All four different, no repeated shapes. Keep four separate isometric blocks, one per quarter, same shape, size, top-left light and so</sub>
 
-### CL-01-4 ·  (2026-11-29)
+### CL-01-4 · Heartland steep cliffs (map edges) (2026-11-29)
 
 ![CL-01-4](art/CL-01/CL-01-4_2026-11-29.png)
 
-<sub></sub>
+<sub>A clump of bushes and ferns hanging over the edge of a grassy cliff top, leaves spilling down. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds. Soft shading, light from top-left, limited palette, no dark outline, transparent background.</sub>
 
-### CL-01-5 ·  (2026-11-29)
+### CL-01-5 · Heartland steep cliffs (map edges) (2026-11-29)
 
 ![CL-01-5](art/CL-01/CL-01-5_2026-11-29.png)
 
-<sub></sub>
+<sub>A curtain of ivy and tree roots hanging down a rock cliff face, thin and leafy, no rock drawn. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds. Soft shading, light from top-left, limited palette, no dark outline, transparent background.</sub>
 
-### TX-01-9 ·  (2026-11-29)
+### TX-01-9 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
 
 ![TX-01-9](art/TX-01/TX-01-9_2026-11-29.png)
 
-<sub></sub>
+<sub>A flat isometric diamond-shaped patch of dark rainforest mud ground, about 4 by 4 tiles, with thin twisting tree roots snaking across it, small puddles and moss, no objects standing on it. Isometric 2:1 pixel art, seen from above at the angle of a game where ground tiles are 32x16 diamonds. Soft sha</sub>
 
-### AN-03-1 ·  (2026-11-29)
+### AN-03-1 · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-1](art/AN-03/AN-03-1_2026-11-29.png)
 
-<sub></sub>
+<sub>A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly a</sub>
 
-### AN-03-2 ·  (2026-11-29) ✓ approved
+### AN-03-2 · Re-faced creature bases (Nov 29 review) (2026-11-29) ✓ approved
 
 ![AN-03-2](art/AN-03/AN-03-2_2026-11-29.png)
 
-<sub></sub>
+<sub>A sleek black moon jaguar with silver rosettes and pale blue eyes, standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly a</sub>
 
-### AN-03-3 ·  (2026-11-29) ✓ approved
+### AN-03-3 · Re-faced creature bases (Nov 29 review) (2026-11-29) ✓ approved
 
 ![AN-03-3](art/AN-03/AN-03-3_2026-11-29.png)
 
-<sub></sub>
+<sub>A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light fro</sub>
 
-### AN-03-4 ·  (2026-11-29)
+### AN-03-4 · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-4](art/AN-03/AN-03-4_2026-11-29.png)
 
-<sub></sub>
+<sub>A small teal healer frog with glowing yellow spots, sitting. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light fro</sub>
 
-### TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east ·  (2026-11-29)
+### TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east · Tidereach animals (2026-11-29)
 
 ![TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east](art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-02-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
-### TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east ·  (2026-11-29)
+### TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east · Tidereach animals (2026-11-29)
 
 ![TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east](art/TR-02/TR-02-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-02-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
-### TR-03-11+walking-forward-body-and-tail-swinging-f@south-east ·  (2026-11-29)
+### TR-03-11+walking-forward-body-and-tail-swinging-f@south-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+walking-forward-body-and-tail-swinging-f@south-east](art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@south-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: walking forward, body and tail swinging from side to side in an S-shaped wave like a real alligator, the tail trailing straight behind and never curling back toward the body</sub>
 
-### TR-03-11+walking-forward-body-and-tail-swinging-f@north-east ·  (2026-11-29)
+### TR-03-11+walking-forward-body-and-tail-swinging-f@north-east · Tidereach round 2 (2026-11-29)
 
 ![TR-03-11+walking-forward-body-and-tail-swinging-f@north-east](art/TR-03/TR-03-11+walking-forward-body-and-tail-swinging-f@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/TR-03-11.png: walking forward, body and tail swinging from side to side in an S-shaped wave like a real alligator, the tail trailing straight behind and never curling back toward the body</sub>
 
-### AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east ·  (2026-11-29)
+### AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east](art/AN-02/AN-02-7+idle-breathing-smoke-rising-ne-redo-a-re@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: idle breathing, smoke rising (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
 
-### AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east ·  (2026-11-29)
+### AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east](art/AN-02/AN-02-7+running-fast-long-tail-swinging-ne-redo-@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: running fast, long tail swinging (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
 
-### AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east ·  (2026-11-29)
+### AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east](art/AN-02/AN-02-7+biting-forward-hard-ne-redo-a-red-salama@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: biting forward hard (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
 
-### AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east ·  (2026-11-29)
+### AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east](art/AN-02/AN-02-7+crouching-then-pouncing-forward-ne-redo-@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: crouching then pouncing forward (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
 
-### AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east ·  (2026-11-29)
+### AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east](art/AN-02/AN-02-7+collapsing-and-dying-spots-fading-ne-red@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: collapsing and dying, spots fading (NE redo): a red salamander hound, a low lizard-like dog with a long thick tapering lizard tail and glowing spots</sub>
 
-### TX-01-10 ·  (2026-11-29)
+### TX-01-10 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
 
 ![TX-01-10](art/TX-01/TX-01-10_2026-11-29_1.png) ![TX-01-10](art/TX-01/TX-01-10_2026-11-29_2.png)
 
-<sub></sub>
+<sub>isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture</sub>
 
-### TX-01-11 ·  (2026-11-29)
+### TX-01-11 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
 
 ![TX-01-11](art/TX-01/TX-01-11_2026-11-29_1.png) ![TX-01-11](art/TX-01/TX-01-11_2026-11-29_2.png)
 
-<sub></sub>
+<sub>isometric ground block of dark rainforest mud with thin twisting tree roots crossing the top from edge to edge, irregular, no repeated shapes, no centered motif, soft natural texture</sub>
 
-### TX-01-13 ·  (2026-11-29)
+### TX-01-13 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
 
 ![TX-01-13](art/TX-01/TX-01-13_2026-11-29_1.png) ![TX-01-13](art/TX-01/TX-01-13_2026-11-29_2.png)
 
-<sub></sub>
+<sub>isometric ground block of dark grey cave rock floor with one or two small teal crystals growing off-centre, irregular texture, no repeated shapes</sub>
 
-### TX-01-15 ·  (2026-11-29)
+### TX-01-15 · Ground tile methods test (isometric tile endpoint, tiles pro, scene cut) (2026-11-29)
 
 ![TX-01-15](art/TX-01/TX-01-15_2026-11-29_1.png) ![TX-01-15](art/TX-01/TX-01-15_2026-11-29_2.png)
 
-<sub></sub>
+<sub>isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes</sub>
 
-### AN-03-2+8dir ·  (2026-11-29)
+### AN-03-2+8dir · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+8dir](art/AN-03/AN-03-2+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: 8 directions of the approved picture</sub>
 
-### AN-03-2+idle-breathing-slowly-tail-swaying ·  (2026-11-29)
+### AN-03-2+idle-breathing-slowly-tail-swaying · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+idle-breathing-slowly-tail-swaying](art/AN-03/AN-03-2+idle-breathing-slowly-tail-swaying_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: idle, breathing slowly, tail swaying</sub>
 
-### AN-03-2+running-fast ·  (2026-11-29)
+### AN-03-2+running-fast · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+running-fast](art/AN-03/AN-03-2+running-fast_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: running fast</sub>
 
-### AN-03-2+pouncing-forward-and-swiping-with-a-fron ·  (2026-11-29)
+### AN-03-2+pouncing-forward-and-swiping-with-a-fron · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+pouncing-forward-and-swiping-with-a-fron](art/AN-03/AN-03-2+pouncing-forward-and-swiping-with-a-fron_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: pouncing forward and swiping with a front paw</sub>
 
-### AN-03-2+collapsing-to-the-ground-and-dying ·  (2026-11-29)
+### AN-03-2+collapsing-to-the-ground-and-dying · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+collapsing-to-the-ground-and-dying](art/AN-03/AN-03-2+collapsing-to-the-ground-and-dying_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: collapsing to the ground and dying</sub>
 
-### AN-03-3+8dir ·  (2026-11-29)
+### AN-03-3+8dir · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+8dir](art/AN-03/AN-03-3+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: 8 directions of the approved picture</sub>
 
-### AN-03-3+idle-throat-pulsing-and-its-spots-glowin ·  (2026-11-29)
+### AN-03-3+idle-throat-pulsing-and-its-spots-glowin · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+idle-throat-pulsing-and-its-spots-glowin](art/AN-03/AN-03-3+idle-throat-pulsing-and-its-spots-glowin_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: idle, throat pulsing and its spots glowing</sub>
 
-### AN-03-3+hopping-forward-crouches-lifts-both-fron ·  (2026-11-29)
+### AN-03-3+hopping-forward-crouches-lifts-both-fron · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+hopping-forward-crouches-lifts-both-fron](art/AN-03/AN-03-3+hopping-forward-crouches-lifts-both-fron_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
-### AN-04-1 ·  (2026-11-29)
+### AN-04-1 · Salamander hound north-east base (redo) (2026-11-29)
 
 ![AN-04-1](art/AN-04/AN-04-1_2026-11-29.png)
 
-<sub></sub>
+<sub>A red salamander hound: a low, long-bodied lizard-like dog with four short legs, a long thick tapering lizard tail held straight behind, glowing orange spots. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind and slightly above, walking away up-righ</sub>
 
-### AN-04-2 ·  (2026-11-29)
+### AN-04-2 · Salamander hound north-east base (redo) (2026-11-29)
 
 ![AN-04-2](art/AN-04/AN-04-2_2026-11-29.png)
 
-<sub></sub>
+<sub>A red salamander hound: a low, long-bodied lizard-like dog with four short legs, a long thick tapering lizard tail held straight behind, glowing orange spots. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind and slightly above, walking away up-righ</sub>
 
-### AN-03-2+idle-breathing-slowly-tail-swaying@north-east ·  (2026-11-29)
+### AN-03-2+idle-breathing-slowly-tail-swaying@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+idle-breathing-slowly-tail-swaying@north-east](art/AN-03/AN-03-2+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: idle, breathing slowly, tail swaying</sub>
 
-### AN-03-2+running-fast@north-east ·  (2026-11-29)
+### AN-03-2+running-fast@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+running-fast@north-east](art/AN-03/AN-03-2+running-fast@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: running fast</sub>
 
-### AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east ·  (2026-11-29)
+### AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east](art/AN-03/AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: pouncing forward and swiping with a front paw</sub>
 
-### AN-03-2+collapsing-to-the-ground-and-dying@north-east ·  (2026-11-29)
+### AN-03-2+collapsing-to-the-ground-and-dying@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+collapsing-to-the-ground-and-dying@north-east](art/AN-03/AN-03-2+collapsing-to-the-ground-and-dying@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: collapsing to the ground and dying</sub>
 
-### AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east ·  (2026-11-29)
+### AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east](art/AN-03/AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: idle, throat pulsing and its spots glowing</sub>
 
-### AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east ·  (2026-11-29)
+### AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east](art/AN-03/AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
 ### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@east · Hero base body (2026-11-29)
 
@@ -2033,77 +2063,77 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### AN-01-1 ·  (2026-11-28)
+### AN-01-1 · Vael animals missing from the art branch (2026-11-28)
 
 ![AN-01-1](art/AN-01/AN-01-1_2026-11-28.png)
 
-<sub></sub>
+<sub>a thunder yak from the cold steppe of the world of Veyra: a huge shaggy yak twice a person's height, long dark brown-grey wool hanging to its hooves, pale curved horns, a felt saddle blanket with a rolled felt tent tied on its back, breath steaming. About 44 px tall on a 64x64 canvas. Single creatur</sub>
 
-### AN-01-2 ·  (2026-11-28)
+### AN-01-2 · Vael animals missing from the art branch (2026-11-28)
 
 ![AN-01-2](art/AN-01/AN-01-2_2026-11-28.png)
 
-<sub></sub>
+<sub>a ghost leopard from the frozen mountains of the world of Veyra: a snow leopard with thick smoky-white fur, faint grey rosettes, a very long thick tail, pale ice-blue eyes, a thin wisp of blizzard mist trailing from its fur. About 20 px tall and 36 px long on a 48x48 canvas. Single creature sprite, </sub>
 
-### AN-01-3 ·  (2026-11-28)
+### AN-01-3 · Vael animals missing from the art branch (2026-11-28)
 
 ![AN-01-3](art/AN-01/AN-01-3_2026-11-28.png)
 
-<sub></sub>
+<sub>a saiga antelope from the cold steppe of the world of Veyra: a small sandy-tan antelope with a large drooping bulbous nose, short pale amber ringed horns, thin legs, white belly, thick winter coat. About 20 px tall on a 48x48 canvas. Single creature sprite, facing south-east (front three-quarter iso</sub>
 
-### TS-01-1 ·  (2026-11-28)
+### TS-01-1 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
 
 ![TS-01-1](art/TS-01/TS-01-1_2026-11-28_1.png) ![TS-01-1](art/TS-01/TS-01-1_2026-11-28_2.png)
 
-<sub></sub>
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into cold steppe grass: short wind-flattened grass, muted gold-green with pale straw-coloured dry tufts, four slightly different variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light an</sub>
 
-### TS-01-2 ·  (2026-11-28)
+### TS-01-2 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
 
 ![TS-01-2](art/TS-01/TS-01-2_2026-11-28_1.png) ![TS-01-2](art/TS-01/TS-01-2_2026-11-28_2.png)
 
-<sub></sub>
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into frosted steppe grass: short grass with pale blue-white frost on the tips and small thin snow patches, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. N</sub>
 
-### TS-01-3 ·  (2026-11-28)
+### TS-01-3 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
 
 ![TS-01-3](art/TS-01/TS-01-3_2026-11-28_1.png) ![TS-01-3](art/TS-01/TS-01-3_2026-11-28_2.png)
 
-<sub></sub>
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into packed snow: smooth white snow with pale blue shadows and faint wind ripples; sides show packed snow over frozen dark earth, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left li</sub>
 
-### TS-01-4 ·  (2026-11-28)
+### TS-01-4 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
 
 ![TS-01-4](art/TS-01/TS-01-4_2026-11-28_1.png) ![TS-01-4](art/TS-01/TS-01-4_2026-11-28_2.png)
 
-<sub></sub>
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into pale grey gravel desert: cold grey-beige gravel with small pebbles and a few dry cracks, four variants. Keep the same layout: four separate isometric blocks, one per quarter, same diamond tops, side faces, size, top-left light and soft shading. No dark outlin</sub>
 
-### TS-01-5 ·  (2026-11-28)
+### TS-01-5 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
 
 ![TS-01-5](art/TS-01/TS-01-5_2026-11-28_1.png) ![TS-01-5](art/TS-01/TS-01-5_2026-11-28_2.png)
 
-<sub></sub>
+<sub>Made from approved/TS-REF.png: Add hoarfrost to all four tiles: keep the same gold-green steppe grass texture and colours, only the grass tips turn white with frost and a few tiny white specks; it must still read clearly as grass, not ice or water. Keep the same layout: four separate isometric blocks, one per quarter, same diamon</sub>
 
-### TS-01-6 ·  (2026-11-28)
+### TS-01-6 · Vael ground tiles (edits of the iso_basic tileset) (2026-11-28)
 
 ![TS-01-6](art/TS-01/TS-01-6_2026-11-28_1.png) ![TS-01-6](art/TS-01/TS-01-6_2026-11-28_2.png)
 
-<sub></sub>
+<sub>Made from approved/TS-REF.png: Change the ground of all four tiles into flat cold gravel: grey-beige gravel with evenly scattered tiny pebbles, a perfectly flat top with nothing sticking up, four variants; the side faces show packed grey earth. Keep the same layout: four separate isometric blocks, one per quarter, same diamond to</sub>
 
-### AN-01-4 ·  (2026-11-28)
+### AN-01-4 · Vael animals missing from the art branch (2026-11-28)
 
 ![AN-01-4](art/AN-01/AN-01-4_2026-11-28.png)
 
-<sub></sub>
+<sub>a saiga antelope: small stocky sandy-tan antelope with a big swollen drooping trunk-like nose that hangs over its mouth, two short straight upright waxy amber horns with rings, no antlers, thick pale winter coat, white belly, short thin legs. About 18 px tall on a 48x48 canvas. Single creature sprit</sub>
 
-### AN-01-5 ·  (2026-11-28)
+### AN-01-5 · Vael animals missing from the art branch (2026-11-28)
 
 ![AN-01-5](art/AN-01/AN-01-5_2026-11-28.png)
 
-<sub></sub>
+<sub>a thunder yak: huge yak, very long shaggy dark brown-grey wool hanging like a skirt to the ground and hiding its legs, a high shoulder hump, pale upturned horns, a rolled white felt tent tied on its back, breath steaming. About 40 px tall on a 64x64 canvas. Single creature sprite, facing south-east </sub>
 
-### AN-01-6 ·  (2026-11-28)
+### AN-01-6 · Vael animals missing from the art branch (2026-11-28)
 
 ![AN-01-6](art/AN-01/AN-01-6_2026-11-28_1.png) ![AN-01-6](art/AN-01/AN-01-6_2026-11-28_2.png)
 
-<sub></sub>
+<sub>Made from approved/AN-REF.png: Turn this deer into a saiga antelope: remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous trunk that droops over the mouth; slightly stockier body, thick pale sandy winter coat. Same pose, size, view and pixel sty</sub>
 
 ### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 

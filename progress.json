@@ -13253,6 +13253,56 @@
       "preview": [
         "art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_preview.gif"
       ]
+    },
+    "JT-01-1": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-01/JT-01-1_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-01-2": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-01/JT-01-2_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-01-3": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-01/JT-01-3_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-01-4": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-01/JT-01-4_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-01-5": {
+      "date": "2026-12-01",
+      "files": [
+        "art/JT-01/JT-01-5_2026-12-01.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -13302,15 +13352,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-17",
-      "made": [
-        "NP-07-3",
-        "NP-08-3"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-17",
       "made": [
@@ -14513,6 +14554,18 @@
         "PL-01-1+earth-stance-4-lifts-both-arms-high-over@east",
         "PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east",
         "PL-01-1+earth-stance-4-lifts-both-arms-high-over@north"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-01",
+      "made": [
+        "JT-01-1",
+        "JT-01-2",
+        "JT-01-3",
+        "JT-01-4",
+        "JT-01-5"
       ],
       "failed": [],
       "stopped": ""
