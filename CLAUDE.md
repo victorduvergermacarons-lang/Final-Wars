@@ -2901,6 +2901,34 @@ air branch's Air Step glide and Air Scooter ride kept on 2026-12-01 morning.
 - Sheet: `tools/once/air_kit_round1_sheet.ps1`, `air_kit_round2_sheet.ps1`. Tests in `test_element_kits.gd`,
   `test_air_abilities.gd`.
 
+## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; not built yet)
+
+User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
+damage, some control), with every button planned in **`design/Water_Stance_Plan.xlsx`** (the
+user's draft: commit c7c4226d; completed and answered since; edited by hand from now on, the
+scripts `tools/once/make_water_stance_plan*.ps1` are kept for the record). Its tabs: Water kit
+(every button, its ability and what to build), Mechanics, Animations, Left over, Questions,
+Build order. Orange cells / `*` are my proposals.
+- **Wet and Freeze:** water hits leave enemies (and the tiles of Water Pulse, Water Jet, Water
+  Dash, Healing Rain) Wet, as long as burning ground lasts; an ice ability turns a Wet enemy
+  Frozen for 2 s (no move, no action) and wet tiles into frozen tiles that slow; Wet goes once
+  frozen; the next hit on a frozen enemy shatters it for one big hit.
+- **Moon / Blood schemes:** two Water passives, chosen out of combat, count in both stances:
+  Moon (healing, shields, slows and freeze length up), Blood (damage up). The Water stance's
+  Cross hold and ultimate change with them: Water Blessing / Tidal Resurgence (Moon),
+  Bloodbending / Life Extraction (Blood).
+- **Octopus Arms (W20, Square hold):** 4 arms a cast, 8 at most, up to 2 min; each strikes once
+  on its own (2 while 8 are out) and fades; a large water cost (balance later).
+- **In `Ability_Tree.xlsx`** (`tools/once/water_redesign_sheet.ps1`): new W27 Water Dash, W28
+  Water Blessing, W29 Life Extraction, W30 Ice Punch, W31 Freeze, W32 Frost Breath, W33 Ice
+  Skating, W34 Blood Stance (Key "Kit", Blood Stance "Passive"; no icons yet: placeholders,
+  listed in `test_icons.gd`); reworded W11 Water Jet, W17 Healing Rain, W19 Bloodbending, W20
+  Octopus Arms, W21 Moon Stance (was Full Moon). Built abilities (W09, the wet / freeze
+  additions) keep their text until built. 166 abilities.
+- Still open on the Questions tab: freeze lockout and bosses, Water Blessing's water, the
+  Bloodbending rule, Life Extraction healing, Frost Spikes' pillar, the empty Ice Cross hold,
+  Tidal Resurgence's range, Ice Skating over water, Ice Punch as a combo.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3769,6 +3797,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-02 | Water redesign planned on two stances (design/Water_Stance_Plan.xlsx); W27-W34 added to the ability sheet | User design and answers: Wet lasts as long as burning tiles, wet tiles freeze into slowing tiles, Wet goes once frozen; a frozen enemy's next hit shatters it for one big hit; Moon / Blood passives chosen out of combat, both count in the Ice stance (Moon: slows and freeze, Blood: damage); Octopus Arms up to 2 min, one strike each (two while 8 are out), heavy water cost for later; add the new IDs. Mine: the IDs and tiers (1, 2 or 5), item names, proposed numbers (orange in the plan); built abilities keep their sheet text until built. See **The Water redesign plan**. |
 | 2026-12-01 | Fire round 6: jet flames restored after a map change; Fire Punch and Kick half damage; Combustion Blast's flames die out sooner; Flame Wheel a spinning spoked wheel; Fireball at the nearest enemy, drawn bursting where the host bursts; Inferno burns on release, 3 tiles, rain while held, preview = its tiles; ultimates' bars run while R1 is held and they go off as it fills | User requests. Mine: the cause of the map bug (the flight carried over, its flames didn't); Combustion Blast made to fade faster rather than given a bigger window; the spoked wheel for Flame Wheel; the held Inferno's rain only on the player's own screen; R1 held past 0.2 s starts the bar, the full hold is 0.2 + the bar's length; letting go early cancels with no stance switch. See **Fire kit round 6**. |
 | 2026-12-01 | Air kit round 2: Hurricane centred on the hero and following him; Tornado on Gale's Circle hold, sent straight ahead; Gust on Air's Triangle held; Wind Walk / hold Weightless on Gale's Square; the scooter 20% faster with the hero standing on the ball; charges shown on the wheel; spells need no target | User requests. Mine: Gust and Updraft aim at the nearest enemy; Tornado starts a tile ahead and goes 2.5 tiles/s; Wind Fists stays on Air's Square only; a targeted spell with nobody in reach goes to the enemy nearest the aim, else whiffs (paid and shown, no effect), in instant combat only; the scooter ×1.5 (20% over Jet's ×1.25). |
 | 2026-12-01 | Air kit round 1: Wind Fists on Square in both stances (no weapon), Hurricane the ultimate, the old Air Step dash (3 charges, 3 s each), Updraft on Circle's hold, Air Scooter a toggle on L3 / R3 / Shift ended by a cast, a hit or a second press, as fast as Jet Propulsion; Gale's Cross empty; an Abilities sheet in Controls.xlsx; air drawn behind terrain fixed | User requests and answer (Gale Cross empty). Mine: the old Air Step kept its 10 s hole-crossing glide buff; Updraft aims at the nearest enemy; Tornado loses its ultimate bar to Hurricane; R3 rides because Air has no passives; the scooter no longer uses the bench's ride movement (plain walking ×1.25 under the buff); the scooter's shove keyed on its buff. See **Air kit round 1**. |

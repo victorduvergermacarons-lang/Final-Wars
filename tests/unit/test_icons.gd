@@ -20,12 +20,17 @@ const KNOWN_GAPS := [
 	# The scrolls of the 8 element kit moves (2026-11-22 to 2026-11-28, merged 2026-11-29).
 	&"stone_fist_scroll", &"earth_leap_scroll", &"unbreakable_defense_scroll", &"ice_slide_scroll",
 	&"frost_ring_scroll", &"wind_fists_scroll", &"airflow_scroll", &"suffocating_grip_scroll",
+	# The scrolls of the Water redesign's new abilities (2026-12-02).
+	&"water_dash_scroll", &"water_blessing_scroll", &"life_extraction_codex", &"ice_knuckles_scroll",
+	&"freeze_scroll", &"frost_breath_scroll", &"ice_skates_scroll", &"blood_moon_codex",
 ]
 ## Abilities the stance rework added (2026-11-23), not in the icon set yet: the
 ## placeholder. The icons of the four it merged away (F13, E10, E12, A08) stay unused.
 const NEW_ABILITY_GAPS := [&"F22", &"F23", &"E21", &"E22", &"E23", &"E24", &"A22", &"A23", &"W24",
 	# the element kit moves (merged 2026-11-29)
-	&"E25", &"E26", &"E27", &"W25", &"W26", &"A24", &"A25", &"A26"]
+	&"E25", &"E26", &"E27", &"W25", &"W26", &"A24", &"A25", &"A26",
+	# the Water redesign (2026-12-02, design/Water_Stance_Plan.xlsx)
+	&"W27", &"W28", &"W29", &"W30", &"W31", &"W32", &"W33", &"W34"]
 const ELEMENTS := ["Fire", "Earth", "Water", "Air"]
 
 
@@ -36,7 +41,7 @@ func _bending() -> Array:
 
 func test_every_bending_ability_has_its_icon() -> void:
 	var abilities := _bending()
-	assert_eq(abilities.size(), 98, "F01-F23, E01-E27, W01-W26, A01-A26 minus F13, E10, E12, A08")
+	assert_eq(abilities.size(), 106, "F01-F23, E01-E27, W01-W34, A01-A26 minus F13, E10, E12, A08")
 	for a: AbilityDef in abilities:
 		var path := "%s%s.png" % [Icons.ABILITY_DIR, a.id]
 		if NEW_ABILITY_GAPS.has(a.id):
@@ -76,7 +81,7 @@ func test_retired_items_and_every_scroll_have_their_own_icon() -> void:
 	for id in [&"sword", &"staff", &"hunting_bow", &"greataxe", &"shield", &"holy_charm"]:
 		assert_not_null(ContentDB.items[id].icon, "retired %s" % id)
 	var scrolls := ContentDB.items.values().filter(func(i): return i.is_scroll)
-	assert_eq(scrolls.size(), 98)
+	assert_eq(scrolls.size(), 106)
 	var paths := {}
 	for it in scrolls:
 		if it.icon != null:

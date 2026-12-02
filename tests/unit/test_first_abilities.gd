@@ -79,7 +79,7 @@ func test_the_first_abilities_are_implemented_and_the_rest_are_not() -> void:
 	for id in built:
 		assert_true(_a(id).implemented, id)
 	var others: Array = db.tree.ids().filter(func(id): return not String(id) in built)
-	assert_eq(others.size(), 158 - built.size())
+	assert_eq(others.size(), 166 - built.size())
 	for id in others:
 		assert_false(db.abilities[StringName(id)].implemented, String(id))
 

@@ -60,7 +60,7 @@
 				"Blessings",
 				"Ice"
 			],
-			"abilities": 26
+			"abilities": 34
 		},
 		{
 			"name": "Air",
@@ -3626,21 +3626,21 @@
 			"role": "Damage",
 			"item_type": "Scroll",
 			"taught_by": "Pressure Jet Scroll",
-			"effect": "High-pressure jet that pierces every enemy in a 5-tile line.",
+			"effect": "Water stance (Triangle held): a high-pressure jet that keeps pushing back the first enemy it hits, up to 4 s, leaving it Wet.",
 			"targeting": "Skillshot",
-			"targeting_details": "Aim at any angle. Instant piercing jet along a 5-tile line.",
+			"targeting_details": "Line of 5 in front, stops at the first enemy; flows while held.",
 			"mastery_required_text": "Water Mastery 415",
 			"prerequisites_text": "Water Pulse",
 			"scales_with_text": "Water Mastery, Magic Atk",
 			"mastery_contribution": "+25 Water Mastery when learned, +1 per use vs. enemies near your level, up to 150",
-			"notes": "",
+			"notes": "Water redesign (2026-12-02): Water stance, Triangle held.",
 			"tier": 4,
 			"mastery_required": 415,
 			"stance": 4,
 			"branch_key": 2,
 			"unlock_step": 1,
 			"item_id": "pressure_jet_scroll",
-			"cooldown": 12.0,
+			"cooldown": 8.0,
 			"mastery_on_learn": 25.0,
 			"mastery_per_use": 1.0,
 			"mastery_cap": 150.0,
@@ -3754,21 +3754,21 @@
 			"role": "CC / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Crimson Moon Codex",
-			"effect": "Control an enemy's movement for 3s and damage it each second.",
+			"effect": "Water stance, Blood scheme (Cross hold): seize one enemy within 6 tiles for 3 s; it attacks the nearest other enemy within 4 tiles, else runs away from you, taking damage every second.",
 			"targeting": "Targeted",
-			"targeting_details": "Enemy within 6. While it lasts, you stand still and steer its steps with your movement keys.",
+			"targeting_details": "Enemy within 6.",
 			"mastery_required_text": "Water Mastery 495",
 			"prerequisites_text": "Ice Wall",
 			"scales_with_text": "Water Mastery, Magic Atk",
 			"mastery_contribution": "+25 Water Mastery when learned, +2.0 per use vs. enemies near your level, up to 150",
-			"notes": "",
+			"notes": "Water redesign (2026-12-02): Water stance, Cross hold with the Blood scheme.",
 			"tier": 4,
 			"mastery_required": 495,
 			"stance": 4,
 			"branch_key": 4,
 			"unlock_step": 3,
 			"item_id": "crimson_moon_codex",
-			"cooldown": 60.0,
+			"cooldown": 30.0,
 			"mastery_on_learn": 25.0,
 			"mastery_per_use": 2.0,
 			"mastery_cap": 150.0,
@@ -3814,14 +3814,14 @@
 			"role": "AoE heal",
 			"item_type": "Scroll",
 			"taught_by": "Monsoon Scroll",
-			"effect": "3x3 zone that heals allies inside for 10s.",
+			"effect": "Water stance (Circle hold): a 3x3 rain zone that follows you for 10 s, healing allies inside every second; enemies inside are left Wet.",
 			"targeting": "Ground",
-			"targeting_details": "Pick a tile within 7; 3x3 zone.",
+			"targeting_details": "Centred on you; it follows you.",
 			"mastery_required_text": "Water Mastery 550",
 			"prerequisites_text": "Spirit Water",
 			"scales_with_text": "Water Mastery, 0.45 Magic Atk, 0.55 Phys Def",
 			"mastery_contribution": "+50 Water Mastery when learned, +2 per use vs. enemies near your level, up to 200",
-			"notes": "",
+			"notes": "Water redesign (2026-12-02): Water stance, Circle hold.",
 			"tier": 5,
 			"mastery_required": 550,
 			"stance": 5,
@@ -4063,27 +4063,27 @@
 		},
 		{
 			"id": "W20",
-			"name": "Octopus Form",
+			"name": "Octopus Arms",
 			"tree": "Water",
 			"branch": "Currents",
 			"role": "Self buff / Damage",
 			"item_type": "Scroll",
 			"taught_by": "Eight Arms Scroll",
-			"effect": "10s: eight water tentacles block projectiles and lash adjacent enemies automatically.",
+			"effect": "Water stance (Square hold): 4 water arms rise round you and wait up to 2 min; each strikes once at the nearest enemy within 3 tiles, pushing it back 1 tile and leaving it Wet, then fades. Cast again for 4 more (8 at most); while 8 are out each strikes twice.",
 			"targeting": "Self",
-			"targeting_details": "Casts when you enter stance 5 (if off cooldown). Tentacles automatically hit adjacent enemies and block incoming projectiles.",
+			"targeting_details": "Arms round you strike enemies within 3 tiles on their own.",
 			"mastery_required_text": "Water Mastery 750",
 			"prerequisites_text": "Water Jet",
 			"scales_with_text": "Water Mastery, Magic Atk",
 			"mastery_contribution": "+50 Water Mastery when learned, +4 per use vs. enemies near your level, up to 200",
-			"notes": "Stance 5 entry cast.",
+			"notes": "Water redesign (2026-12-02): Water stance, Square hold.",
 			"tier": 5,
 			"mastery_required": 750,
 			"stance": 5,
 			"entry_cast": true,
 			"unlock_step": 4,
 			"item_id": "eight_arms_scroll",
-			"cooldown": 45.0,
+			"cooldown": 10.0,
 			"mastery_on_learn": 50.0,
 			"mastery_per_use": 4.0,
 			"mastery_cap": 200.0,
@@ -4184,27 +4184,22 @@
 		},
 		{
 			"id": "W21",
-			"name": "Full Moon",
+			"name": "Moon Stance",
 			"tree": "Water",
 			"branch": "Blessings",
 			"role": "Passive",
 			"item_type": "Scroll",
 			"taught_by": "Full Moon Codex",
-			"effect": "Passive: all water damage, healing and buffs +10% at 200, +20% at 400 and +30% at 600 Water Mastery.",
+			"effect": "Passive, Moon scheme: healing, shields, slows and freeze length +20% in both stances; the Water stance's Cross hold is Water Blessing and its ultimate Tidal Resurgence. Chosen out of combat.",
 			"targeting": "Self",
-			"targeting_details": "Always on once learned.",
-			"mastery_required_text": "Water Mastery 200 / 400 / 600",
+			"targeting_details": "Always on while chosen.",
+			"mastery_required_text": "Water Mastery 100",
 			"prerequisites_text": "—",
 			"scales_with_text": "Water Mastery, Magic Atk",
 			"mastery_contribution": "+10 Water Mastery when learned (passive: no per-use gain)",
-			"notes": "",
+			"notes": "Water redesign (2026-12-02): the Moon scheme (was Full Moon).",
 			"tier": 2,
-			"mastery_levels": [
-				200,
-				400,
-				600
-			],
-			"mastery_required": 200,
+			"mastery_required": 100,
 			"passive": true,
 			"item_id": "full_moon_codex",
 			"cooldown": 0.0,
@@ -9457,6 +9452,432 @@
 				"abilities": [],
 				"mastery": []
 			}
+		},
+		{
+			"id": "W27",
+			"name": "Water Dash",
+			"tree": "Water",
+			"branch": "Currents",
+			"role": "Mobility",
+			"item_type": "Scroll",
+			"taught_by": "Water Dash Scroll",
+			"effect": "Water stance (Cross): ride a wave 3 tiles the way you walk, through enemies; the enemies crossed are left Wet.",
+			"targeting": "Ground",
+			"targeting_details": "Dash up to 3 tiles the way you walk",
+			"mastery_required_text": "Water Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "water_dash_scroll",
+			"cooldown": 4.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Dash",
+				"range": 3.0,
+				"width": 0.6,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W28",
+			"name": "Water Blessing",
+			"tree": "Water",
+			"branch": "Blessings",
+			"role": "Party shield",
+			"item_type": "Scroll",
+			"taught_by": "Water Blessing Scroll",
+			"effect": "Water stance, Moon scheme (Cross hold): you and every ally within 4 tiles gain a water shield for 10 s, as strong as your rope's water.",
+			"targeting": "Self",
+			"targeting_details": "You and allies within 4 tiles",
+			"mastery_required_text": "Water Mastery 100",
+			"prerequisites_text": "",
+			"scales_with_text": "Water Mastery, 0.45 Magic Atk, 0.55 Phys Def",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 2,
+			"mastery_required": 100,
+			"kit": true,
+			"item_id": "water_blessing_scroll",
+			"cooldown": 25.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"mastery": "Water"
+				},
+				{
+					"stat": "mag_atk",
+					"coef": 0.45
+				},
+				{
+					"stat": "phys_def",
+					"coef": 0.55
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Self Circle",
+				"radius": 4.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W29",
+			"name": "Life Extraction",
+			"tree": "Water",
+			"branch": "Currents",
+			"role": "Ultimate / Drain",
+			"item_type": "Scroll",
+			"taught_by": "Life Extraction Codex",
+			"effect": "Water ultimate, Blood scheme: drains a large share of the health of every enemy within 4 tiles over 3 s; the ground loses its colour and your Water Pouch fills up.",
+			"targeting": "Self",
+			"targeting_details": "Circle of 4 around you",
+			"mastery_required_text": "Water Mastery 550",
+			"prerequisites_text": "",
+			"scales_with_text": "Water Mastery, Magic Atk",
+			"mastery_contribution": "+50 Water Mastery when learned (passive: no per-use gain)",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 5,
+			"mastery_required": 550,
+			"kit": true,
+			"item_id": "life_extraction_codex",
+			"cooldown": 90.0,
+			"mastery_on_learn": 50.0,
+			"mastery_per_use": 0.0,
+			"mastery_cap": 0.0,
+			"scales_with": [
+				{
+					"mastery": "Water"
+				},
+				{
+					"stat": "mag_atk"
+				}
+			],
+			"timing": {
+				"status": "generated",
+				"seconds": 2.0,
+				"taps": [
+					[
+						0.8,
+						0.6
+					]
+				],
+				"crits": [
+					[
+						1.05,
+						0.1
+					]
+				],
+				"holds": [],
+				"notes": "Ultimate (template): hold R / R1, Space / R2 in the green zone; it goes off when the hold fills."
+			},
+			"hitbox": {
+				"shape": "Self Circle",
+				"radius": 4.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W30",
+			"name": "Ice Punch",
+			"tree": "Water",
+			"branch": "Ice",
+			"role": "Damage",
+			"item_type": "Scroll",
+			"taught_by": "Ice Knuckles Scroll",
+			"effect": "Ice stance (Square): ice knuckles, a quick punch at the enemies just in front.",
+			"targeting": "Skillshot",
+			"targeting_details": "Cone in front, 1.4 tiles",
+			"mastery_required_text": "Water Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "Water Mastery, Magic Atk",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "ice_knuckles_scroll",
+			"cooldown": 0.4,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"mastery": "Water"
+				},
+				{
+					"stat": "mag_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Cone",
+				"range": 1.4,
+				"angle": 90.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W31",
+			"name": "Freeze",
+			"tree": "Water",
+			"branch": "Ice",
+			"role": "CC",
+			"item_type": "Scroll",
+			"taught_by": "Freeze Scroll",
+			"effect": "Ice stance (Square hold): freeze a Wet enemy within 5 tiles for 2 s: it can't move or act, and the next hit shatters the ice for one big hit. It is no longer Wet. A dry enemy is only slowed.",
+			"targeting": "Targeted",
+			"targeting_details": "Enemy within 5",
+			"mastery_required_text": "Water Mastery 100",
+			"prerequisites_text": "",
+			"scales_with_text": "Water Mastery, Magic Atk",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 2,
+			"mastery_required": 100,
+			"kit": true,
+			"item_id": "freeze_scroll",
+			"cooldown": 8.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"mastery": "Water"
+				},
+				{
+					"stat": "mag_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Targeted",
+				"range": 5.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W32",
+			"name": "Frost Breath",
+			"tree": "Water",
+			"branch": "Ice",
+			"role": "Damage / CC",
+			"item_type": "Scroll",
+			"taught_by": "Frost Breath Scroll",
+			"effect": "Ice stance (Triangle held): up to 3 s, a 4-tile cone of frost: light damage, slows, and freezes Wet enemies it keeps in the cone for 1 s.",
+			"targeting": "Skillshot",
+			"targeting_details": "Cone in front, 4 tiles, while held",
+			"mastery_required_text": "Water Mastery 100",
+			"prerequisites_text": "",
+			"scales_with_text": "Water Mastery, Magic Atk",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 2,
+			"mastery_required": 100,
+			"kit": true,
+			"item_id": "frost_breath_scroll",
+			"cooldown": 10.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"mastery": "Water"
+				},
+				{
+					"stat": "mag_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "Cone",
+				"range": 4.0,
+				"angle": 60.0,
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W33",
+			"name": "Ice Skating",
+			"tree": "Water",
+			"branch": "Ice",
+			"role": "Mobility",
+			"item_type": "Scroll",
+			"taught_by": "Ice Skates Scroll",
+			"effect": "Flight (L3 / Shift), a toggle: glide on ice about 20% faster than walking; water under you freezes so you can skate across rivers.",
+			"targeting": "Self",
+			"targeting_details": "Toggle (flight button)",
+			"mastery_required_text": "Water Mastery 0",
+			"prerequisites_text": "",
+			"scales_with_text": "",
+			"mastery_contribution": "+5 Water Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "ice_skates_scroll",
+			"cooldown": 2.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "None",
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Kit"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "W34",
+			"name": "Blood Stance",
+			"tree": "Water",
+			"branch": "Blessings",
+			"role": "Passive",
+			"item_type": "Scroll",
+			"taught_by": "Blood Moon Codex",
+			"effect": "Passive, Blood scheme: damage +20% in both stances; the Water stance's Cross hold is Bloodbending and its ultimate Life Extraction. Chosen out of combat.",
+			"targeting": "Self",
+			"targeting_details": "Always on while chosen.",
+			"mastery_required_text": "Water Mastery 100",
+			"prerequisites_text": "",
+			"scales_with_text": "Water Mastery, Magic Atk",
+			"mastery_contribution": "+10 Water Mastery when learned (passive: no per-use gain)",
+			"notes": "Water redesign (2026-12-02): see design/Water_Stance_Plan.xlsx.",
+			"tier": 2,
+			"mastery_required": 100,
+			"passive": true,
+			"item_id": "blood_moon_codex",
+			"cooldown": 0.0,
+			"mastery_on_learn": 10.0,
+			"mastery_per_use": 0.0,
+			"mastery_cap": 0.0,
+			"scales_with": [
+				{
+					"mastery": "Water"
+				},
+				{
+					"stat": "mag_atk"
+				}
+			],
+			"timing": {
+				"status": "none",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": ""
+			},
+			"hitbox": {
+				"shape": "None",
+				"pierce": false
+			},
+			"extra": {
+				"Key (stance → branch)": "Passive"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
 		}
 	],
 	"items": [
@@ -10723,6 +11144,70 @@
 			"tree": "Earth",
 			"tier": 5,
 			"ability": "E27"
+		},
+		{
+			"id": "water_dash_scroll",
+			"name": "Water Dash Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 1,
+			"ability": "W27"
+		},
+		{
+			"id": "water_blessing_scroll",
+			"name": "Water Blessing Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 2,
+			"ability": "W28"
+		},
+		{
+			"id": "life_extraction_codex",
+			"name": "Life Extraction Codex",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 5,
+			"ability": "W29"
+		},
+		{
+			"id": "ice_knuckles_scroll",
+			"name": "Ice Knuckles Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 1,
+			"ability": "W30"
+		},
+		{
+			"id": "freeze_scroll",
+			"name": "Freeze Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 2,
+			"ability": "W31"
+		},
+		{
+			"id": "frost_breath_scroll",
+			"name": "Frost Breath Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 2,
+			"ability": "W32"
+		},
+		{
+			"id": "ice_skates_scroll",
+			"name": "Ice Skates Scroll",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 1,
+			"ability": "W33"
+		},
+		{
+			"id": "blood_moon_codex",
+			"name": "Blood Moon Codex",
+			"type": "Scroll",
+			"tree": "Water",
+			"tier": 2,
+			"ability": "W34"
 		}
 	],
 	"rules": [

@@ -52,8 +52,8 @@ func test_column_letters() -> void:
 func test_real_sheet_imports_cleanly() -> void:
 	var result := AbilityTreeImporter.convert(XlsxReader.read(SHEET))
 	assert_eq(result.errors, PackedStringArray())
-	assert_eq(result.data.abilities.size(), 158, "150 on the stance sheet, +8 kit moves")
-	assert_eq(result.data.items.size(), 158)
+	assert_eq(result.data.abilities.size(), 166, "150 on the stance sheet, +8 kit moves, +8 Water redesign (2026-12-02)")
+	assert_eq(result.data.items.size(), 166)
 	assert_eq(result.data.trees.size(), 7)
 
 
@@ -226,7 +226,7 @@ func test_slugs() -> void:
 
 func test_game_loads_the_trees() -> void:
 	var tree := AbilityTreeData.load_file()
-	assert_eq(tree.abilities.size(), 158)
+	assert_eq(tree.abilities.size(), 166)
 	assert_eq(tree.tier_mastery, {1: 0, 2: 100, 3: 225, 4: 375, 5: 550}, "stance rework")
 	assert_eq(tree.id_of("Flame Dash"), &"F05")
 	assert_eq(tree.ability(&"F05").taught_by, "Scroll of Burning Feet")
