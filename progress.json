@@ -14068,6 +14068,106 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-13-1": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-1_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-2": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-2_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-3": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-3_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-4": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-4_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-5": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-5_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-6": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-6_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-7": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-7_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-8": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-8_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-9": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-9_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-13-10": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-13/JT-13-10_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -14117,48 +14217,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-22",
-      "made": [
-        "PL-01-1+fire-stance-2-settles-into-a-firebending",
-        "PL-01-1+fire-stance-3-drops-into-a-low-springy-c",
-        "PL-01-1+fire-stance-4-presses-the-palms-together",
-        "PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide",
-        "PL-01-1+earth-stance-2-plants-the-feet-and-slams",
-        "PL-01-1+earth-stance-3-steps-into-a-very-wide-lo",
-        "PL-01-1+earth-stance-4-lifts-both-arms-high-over",
-        "PL-01-1+earth-stance-5-spreads-both-arms-wide-an",
-        "PL-01-1+water-stance-1-one-hand-draws-up-from-th",
-        "PL-01-1+water-stance-2-both-hands-trace-a-large-",
-        "PL-01-1+water-stance-3-both-hands-gather-in-fron",
-        "PL-01-1+water-stance-4-both-arms-swing-up-and-ou",
-        "PL-01-1+water-stance-5-raises-both-arms-high-and",
-        "PL-01-1+air-stance-1-light-hop-onto-the-balls-of",
-        "PL-01-1+air-stance-2-turns-once-on-the-spot-with",
-        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-",
-        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir",
-        "PL-01-1+air-stance-5-raises-both-arms-straight-u",
-        "PL-01-1+bending-push-thrusts-both-open-palms-str",
-        "PL-01-1+bending-channel-holds-both-palms-forward",
-        "PL-01-1+bending-overhead-slam-raises-both-arms-h",
-        "PL-01-1+bending-ground-press-crouches-and-presse",
-        "PL-01-1+bending-breath-inhales-deeply-with-the-c",
-        "PL-01-1+lightning-bending-two-fingers-trace-a-qu",
-        "PL-01-1+combustion-focus-brings-both-hands-up-be",
-        "PL-01-1+bending-spin-attack-spins-a-full-turn-wi",
-        "PL-01-1+bending-leap-strike-jumps-forward-and-up",
-        "PL-01-1+bending-dash-crouches-and-bursts-forward",
-        "PL-01-1+bending-flight-airborne-loop-the-body-le",
-        "PL-01-1+air-scooter-ride-loop-of-crouching-and-b",
-        "PL-01-1+bending-blessing-a-gentle-two-handed-ges",
-        "PL-01-1+bending-revive-kneels-on-one-knee-and-sl",
-        "PL-01-1+bending-control-both-hands-clawed-and-tw",
-        "PL-01-1+bending-taunt-stomps-forward-with-the-ch",
-        "PL-01-1+bending-storm-call-both-arms-circle-over"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-22",
       "made": [
@@ -15169,6 +15227,23 @@
         "JT-12-8",
         "JT-12-9",
         "JT-12-10"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-03",
+      "made": [
+        "JT-13-1",
+        "JT-13-2",
+        "JT-13-3",
+        "JT-13-4",
+        "JT-13-5",
+        "JT-13-6",
+        "JT-13-7",
+        "JT-13-8",
+        "JT-13-9",
+        "JT-13-10"
       ],
       "failed": [],
       "stopped": ""
