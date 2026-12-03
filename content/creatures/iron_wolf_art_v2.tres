@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/wolf_iron-idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/no_shadow/wolf_iron-idle.png" id="3_fidle"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/wolf_iron-walk.png" id="4_walk"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/no_shadow/wolf_iron-walk.png" id="5_fwalk"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/wolf_iron-run.png" id="6_run"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/no_shadow/wolf_iron-run.png" id="7_frun"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/wolf_iron-bite.png" id="8_bite"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/no_shadow/wolf_iron-bite.png" id="9_fbite"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/wolf_iron-howl.png" id="10_howl"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/no_shadow/wolf_iron-howl.png" id="11_fhowl"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/wolf_iron-hit.png" id="12_hit"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/no_shadow/wolf_iron-hit.png" id="13_fhit"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/wolf_iron-death.png" id="14_death"]
+[ext_resource type="Texture2D" path="res://assets/creatures/wolf/v2/no_shadow/wolf_iron-death.png" id="15_fdeath"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("2_idle"),
+"walk": ExtResource("4_walk"),
+"run": ExtResource("6_run"),
+"bite": ExtResource("8_bite"),
+"howl": ExtResource("10_howl"),
+"hit": ExtResource("12_hit"),
+"death": ExtResource("14_death")
+}
+flash_sheets = {
+"idle": ExtResource("3_fidle"),
+"walk": ExtResource("5_fwalk"),
+"run": ExtResource("7_frun"),
+"bite": ExtResource("9_fbite"),
+"howl": ExtResource("11_fhowl"),
+"hit": ExtResource("13_fhit"),
+"death": ExtResource("15_fdeath")
+}
+frame_size = Vector2i(64, 64)
+rows = PackedStringArray("sw", "se", "nw", "ne", "s", "e", "n", "w")
+feet = Vector2(32.0, 46.0)
+head_y = 16.0
+fps = {
+"idle": 8.0,
+"bite": 50.0,
+"howl": 10.0,
+"hit": 20.0,
+"death": 10.0
+}
+run_px_per_frame = {
+"walk": {"sw": 2.174, "se": 2.174, "nw": 2.174, "ne": 2.174, "s": 1.375, "e": 2.75, "n": 1.375, "w": 2.75},
+"run": {"sw": 3.953, "se": 3.953, "nw": 3.953, "ne": 3.953, "s": 2.5, "e": 5.0, "n": 2.5, "w": 5.0}
+}
+looping = PackedStringArray("idle", "walk", "run")
+timed_abilities = {
+&"wolf_bite": ["bite", 12],
+&"wolf_howl": ["howl", -1]
+}
+recovery_frames = {
+"bite": 2
+}
+corpse_seconds = 4.0
+fade_seconds = 1.0
+flash_seconds = 0.1
+anchors_path = "res://assets/creatures/wolf/v2/wolf_iron.json"

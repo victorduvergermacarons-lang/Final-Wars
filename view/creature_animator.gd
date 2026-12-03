@@ -7,6 +7,12 @@ extends RefCounted
 ## host's wind-up has ended.
 
 var _attacks := {} # actor id -> {"anim", "start", "hit_at", "resolved"}
+var _hits := {} # actor id -> render time it was last hit (creatures with a "hit" sheet)
+
+
+## A creature took damage at render time `t` (WorldView, from the damage event).
+func note_hit(actor_id: int, t: float) -> void:
+	_hits[actor_id] = t
 ## The frame a hero with art shows (PL-01-1, 4 facings since 2026-11-16), from the
 ## host's times in Hero.anim (sent in snapshots), so every player sees the same frame
 ## at the same moment. In order:
@@ -174,14 +180,22 @@ func pick(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
 
 
 func _pick(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
-	var dir := CreatureArtDef.direction_for(actor.facing)
+	# 8-row art (the creature tool's) faces the exact angle; 4-row art the grid facing.
+	var dir := art.direction_for_angle(actor.facing_angle, actor.facing)
 	if not actor.alive:
 		_attacks.erase(actor.id)
+		_hits.erase(actor.id)
 		return _death_frame(actor as Enemy, art, t, dir) if actor is Enemy else {}
 	var attack := _attack_frame(actor as Enemy, art, t) if actor is Enemy else {}
 	if not attack.is_empty():
 		attack.dir = dir
 		return attack
+	# Just hit, with a hit sheet: the hit reaction once (it gives way to attacks).
+	if art.sheets.has("hit") and _hits.has(actor.id):
+		var since := t - float(_hits[actor.id])
+		if since >= 0.0 and since < art.duration("hit"):
+			return _once(art, "hit", dir, since, false)
+		_hits.erase(actor.id)
 	if actor.move.free and not actor.move.gliding and actor.move.is_moving(t):
 		# Free movement: the run cycle follows the distance walked, so the feet
 		# match the ground at any speed and in any direction. Art with a walk

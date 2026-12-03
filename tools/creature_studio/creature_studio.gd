@@ -65,17 +65,21 @@ func _ready() -> void:
 	var hero := CreatureRigData.load_png(ProjectSettings.globalize_path(HERO_SHEET))
 	if hero != null:
 		hero_tex = ImageTexture.create_from_image(hero.get_region(Rect2i(0, 48, 48, 48)))
-	var g := CreatureExporter.new("") if false else null
 	_build_ui()
 	if not ids.is_empty():
 		_load_creature(ids[0])
 
 
 func _build_ui() -> void:
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(8, 8)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE, Control.PRESET_MODE_MINSIZE, 8)
+	scroll.custom_minimum_size = Vector2(262, 0)
+	add_child(scroll)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(8, 8)
 	panel.custom_minimum_size = Vector2(250, 0)
-	add_child(panel)
+	scroll.add_child(panel)
 	var box := VBoxContainer.new()
 	panel.add_child(box)
 	var title := Label.new()

@@ -1525,6 +1525,7 @@ func _on_events(events: Array) -> void:
 				var hit = session.get_actor(e.target)
 				if hit is Enemy and (hit as Enemy).def.art != null:
 					_flash_until[e.target] = t + (hit as Enemy).def.art.flash_seconds
+					_animator.note_hit(e.target, t)
 			"heal":
 				_float(e.target, ("+%d!" if e.crit else "+%d") % e.amount, Color(0.4, 1, 0.4), t)
 			"mana":

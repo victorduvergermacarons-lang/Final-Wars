@@ -12,16 +12,18 @@ func before_all() -> void:
 
 func test_wolf_sheets_have_the_expected_frames() -> void:
 	assert_not_null(art)
-	var expected := {"idle": 4, "run": 8, "bite": 15, "death": 12, "howl": 9}
+	# The creature tool's sheets (2026-12-03): 8 rows, one per facing.
+	var expected := {"idle": 12, "walk": 8, "run": 8, "bite": 15, "howl": 9, "hit": 5, "death": 12}
+	assert_eq(art.rows.size(), 8)
 	for anim in expected:
 		assert_eq(art.frame_count(anim), expected[anim], anim)
-		assert_eq((art.sheets[anim] as Texture2D).get_height(), 4 * 64, "%s: 4 rows, one per facing" % anim)
+		assert_eq((art.sheets[anim] as Texture2D).get_height(), 8 * 64, "%s: 8 rows, one per facing" % anim)
 
 
 func test_sprite_frames_have_every_animation_and_direction() -> void:
 	var sf := art.build_sprite_frames()
-	for anim in ["idle", "run", "bite", "howl", "death"]:
-		for dir in CreatureArtDef.DIRECTIONS:
+	for anim in ["idle", "walk", "run", "bite", "howl", "hit", "death"]:
+		for dir in art.rows:
 			var name := StringName("%s_%s" % [anim, dir])
 			assert_true(sf.has_animation(name), name)
 			assert_eq(sf.get_frame_count(name), art.frame_count(anim), name)

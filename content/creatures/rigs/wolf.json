@@ -60,6 +60,16 @@
 	"springs": [
 		{"bones": ["tail1", "tail2", "tail3"], "stiffness": 140, "damping": 11, "gain": 1}
 	],
+	"game": {
+		"art_file": "res://content/creatures/wolf_art_v2.tres",
+		"timed_abilities": {"wolf_bite": ["bite", 12], "wolf_howl": ["howl", -1]},
+		"recovery_frames": {"bite": 2},
+		"corpse_seconds": 4.0, "fade_seconds": 1.0, "flash_seconds": 0.1,
+		"variant_art_files": {"iron": "res://content/creatures/iron_wolf_art_v2.tres"}
+	},
+	"variants": {
+		"iron": {"fur": ["#101218", "#1a1d24", "#2c3139", "#4f5660", "#858d98", "#c4cbd4"]}
+	},
 	"groups": {
 		"ears": [["ear_l.pitch", 1], ["ear_r.pitch", 1]],
 		"spine_flex": [["spine.pitch", 0.5], ["chest.pitch", 0.5]],
@@ -79,18 +89,18 @@
 		"walk": {"frames": 8, "loop": true, "gait": {"type": "walk", "distance": 22, "lift": 1.8, "bob": 0.35, "head_bob": 2, "curl": 45}, "tracks": {
 			"tail1.yaw": {"osc": [5, 1, 0]}
 		}},
-		"run": {"frames": 8, "loop": true, "gait": {"type": "gallop", "distance": 40, "lift": 3, "bob": 0.9, "pitch": 4, "flex": 8, "head_bob": 3, "curl": 55}, "tracks": {
+		"run": {"frames": 8, "loop": true, "gait": {"type": "gallop", "distance": 40, "lift": 3, "bob": 0.9, "pitch": 3, "flex": 6, "head_bob": 2.5, "curl": 55}, "tracks": {
 			"neck.pitch": -12, "head.pitch": -6, "ears": 15, "tail1.pitch": -8
 		}},
 		"bite": {"frames": 15, "fps": 50, "events": {"hit": 12}, "tracks": {
-			"body.x": [[0, 0], [0.35, -1.5], [0.86, 3, "snap"], [1, 2]],
+			"body.x": [[0, 0], [0.35, -2], [0.86, 4.5, "snap"], [1, 3]],
 			"body.z": [[0, 0], [0.35, -1], [0.86, -0.5], [1, -0.3]],
 			"body.pitch": [[0, 0], [0.35, 3], [0.86, -4, "snap"], [1, -2]],
 			"neck.pitch": [[0, 0], [0.35, 6], [0.86, -18, "snap"], [1, -12]],
 			"head.pitch": [[0, 0], [0.35, 6], [0.7, -6], [0.86, -14, "snap"], [1, -8]],
-			"jaw.pitch": [[0, 0], [0.3, 0], [0.7, -30, "out"], [0.86, -2, "snap"], [1, 0]],
+			"jaw.pitch": [[0, 0], [0.3, -5], [0.7, -42, "out"], [0.86, -2, "snap"], [1, 0]],
 			"ears": [[0, 0], [0.35, 25], [0.86, 30], [1, 20]],
-			"fronts.fx": [[0, 0], [0.6, 0], [0.86, 1.5, "snap"], [1, 1.5]]
+			"fronts.fx": [[0, 0], [0.6, 0], [0.86, 2.5, "snap"], [1, 2.5]]
 		}},
 		"howl": {"frames": 9, "fps": 10, "events": {"call": 8}, "tracks": {
 			"body.x": [[0, 0], [0.35, -2], [0.85, -2], [1, -0.5]],

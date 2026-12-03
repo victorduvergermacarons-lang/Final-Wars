@@ -78,6 +78,8 @@ func bake(only_anims: PackedStringArray = PackedStringArray()) -> Dictionary:
 ## frames whose rig output changed since they were corrected.
 func apply_edits(baked: Dictionary) -> PackedStringArray:
 	var stale := PackedStringArray()
+	if variant != "":
+		return stale # hand edits are drawn in the base colours: palette variants don't take them
 	var man := _edit_manifest()
 	for key in man:
 		var e: Dictionary = man[key]
@@ -140,6 +142,7 @@ func export_all(write_reviews := true) -> PackedStringArray:
 	var f := FileAccess.open(asset_dir() + stem() + ".json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(meta, "\t", false) + "\n")
 	f.close()
+	write_art_def(meta)
 	if variant == "":
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ART_ROOT + id))
 		var ase := aseprite(baked)
@@ -264,8 +267,9 @@ func import_aseprite(path: String) -> int:
 		log_lines.append("Frame size %dx%d doesn't match the rig's %s" % [ase.width, ase.height, rig.frame_size])
 		return -1
 	var baked := bake()
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(edits_dir()))
-	var man := {}
+	var man := _edit_manifest()
+	# The Aseprite file holds every frame, so it replaces all earlier edits.
+	man.clear()
 	for t in ase.tags:
 		var a := str(t.name)
 		if not baked.has(a):
@@ -280,9 +284,57 @@ func import_aseprite(path: String) -> int:
 				var generated: Image = baked[a][d][i].image
 				if _hash_image(edited) == _hash_image(generated):
 					continue
-				var file := "%s__%s__%02d.png" % [a, d, i]
-				edited.save_png(edits_dir() + file)
-				man["%s/%s/%d" % [a, d, i]] = {"anim": a, "dir": d, "frame": i, "file": file, "base": _hash_image(generated)}
+				_store_edit(man, a, d, i, edited, generated)
+	_save_edits(man)
+	return man.size()
+
+
+## Reads back one animation's sheet PNG edited by hand (8 rows, the exported
+## layout): frames that differ from the rig's output become edits; that
+## animation's other edits are dropped. Returns how many of its frames are edited.
+func import_sheet(a: String, path: String) -> int:
+	if not rig.animations.has(a):
+		log_lines.append("%s has no animation %s" % [id, a])
+		return -1
+	var img := CreatureRigData.load_png(path)
+	if img == null:
+		log_lines.append("Couldn't read " + path)
+		return -1
+	var fw := rig.frame_size.x
+	var fh := rig.frame_size.y
+	var n := rig.frame_count(a)
+	if img.get_width() != fw * n or img.get_height() != fh * RigRenderer.ROW_ORDER.size():
+		log_lines.append("%s is %dx%d; the %s sheet is %dx%d (%d frames of %dx%d, 8 rows)" % [path.get_file(),
+				img.get_width(), img.get_height(), a, fw * n, fh * 8, n, fw, fh])
+		return -1
+	var baked := bake(PackedStringArray([a]))
+	var man := _edit_manifest()
+	for k in man.keys():
+		if str(man[k].anim) == a:
+			man.erase(k)
+	var count := 0
+	for r in RigRenderer.ROW_ORDER.size():
+		var d: String = RigRenderer.ROW_ORDER[r]
+		for i in n:
+			var edited := img.get_region(Rect2i(i * fw, r * fh, fw, fh))
+			var generated: Image = baked[a][d][i].image
+			if _hash_image(edited) != _hash_image(generated):
+				_store_edit(man, a, d, i, edited, generated)
+				count += 1
+	_save_edits(man)
+	log_lines.append("%s %s: %d hand-edited frames stored in %s" % [id, a, count, edits_dir()])
+	return count
+
+
+func _store_edit(man: Dictionary, a: String, d: String, i: int, edited: Image, generated: Image) -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(edits_dir()))
+	var file := "%s__%s__%02d.png" % [a, d, i]
+	edited.save_png(edits_dir() + file)
+	man["%s/%s/%d" % [a, d, i]] = {"anim": a, "dir": d, "frame": i, "file": file, "base": _hash_image(generated)}
+
+
+func _save_edits(man: Dictionary) -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(edits_dir()))
 	# Drop edit files that are no longer edits.
 	var dir := DirAccess.open(edits_dir())
 	if dir != null:
@@ -295,8 +347,87 @@ func import_aseprite(path: String) -> int:
 	var mf := FileAccess.open(edits_dir() + "edits.json", FileAccess.WRITE)
 	mf.store_string(JSON.stringify(man, "\t", true) + "\n")
 	mf.close()
-	log_lines.append("%s: %d hand-edited frames stored in %s" % [id, man.size(), edits_dir()])
-	return man.size()
+	log_lines.append("%s: %d hand-edited frames in all, in %s" % [id, man.size(), edits_dir()])
+
+
+## Writes the game's CreatureArtDef for these sheets (rig "game": "art_file", or
+## "variant_art_files" for a palette variant), with the frame size, feet,
+## rows, frame rates, walk/run speeds and the rig's game settings (which
+## ability plays which animation and its hit frame, recovery frames, corpse
+## timings). Nothing in it is typed by hand, so it always matches the sheets.
+func write_art_def(meta: Dictionary) -> void:
+	var game: Dictionary = rig.doc.get("game", {})
+	var path := str(game.get("art_file", "")) if variant == "" else str(game.get("variant_art_files", {}).get(variant, ""))
+	if path == "":
+		return
+	var lines := PackedStringArray()
+	lines.append('[gd_resource type="Resource" script_class="CreatureArtDef" format=3]')
+	lines.append("")
+	lines.append('[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]')
+	var ids := {}
+	var n := 2
+	for a in meta.animations:
+		for sub in ["", "no_shadow/"]:
+			var rid := "%d_%s%s" % [n, "f" if sub != "" else "", a]
+			ids[sub + a] = rid
+			lines.append('[ext_resource type="Texture2D" path="%s%s%s" id="%s"]' % [asset_dir(), sub, meta.animations[a].sheet, rid])
+			n += 1
+	lines.append("")
+	lines.append("[resource]")
+	lines.append('script = ExtResource("1_art")')
+	var sheets := PackedStringArray()
+	var flashes := PackedStringArray()
+	var fps := PackedStringArray()
+	var loops := PackedStringArray()
+	var px := PackedStringArray()
+	for a in meta.animations:
+		var e: Dictionary = meta.animations[a]
+		sheets.append('"%s": ExtResource("%s")' % [a, ids[a]])
+		flashes.append('"%s": ExtResource("%s")' % [a, ids["no_shadow/" + a]])
+		if e.has("screen_px_per_frame"):
+			var per := PackedStringArray()
+			for d in e.screen_px_per_frame:
+				per.append('"%s": %s' % [d, _num(e.screen_px_per_frame[d])])
+			px.append('"%s": {%s}' % [a, ", ".join(per)])
+		else:
+			fps.append('"%s": %s' % [a, _num(e.fps)])
+		if bool(e.loop):
+			loops.append('"%s"' % a)
+	lines.append("sheets = {\n%s\n}" % ",\n".join(sheets))
+	lines.append("flash_sheets = {\n%s\n}" % ",\n".join(flashes))
+	lines.append("frame_size = Vector2i(%d, %d)" % [rig.frame_size.x, rig.frame_size.y])
+	var rows := PackedStringArray()
+	for r in RigRenderer.ROW_ORDER:
+		rows.append('"%s"' % r)
+	lines.append("rows = PackedStringArray(%s)" % ", ".join(rows))
+	lines.append("feet = Vector2(%s, %s)" % [_num(rig.feet.x), _num(rig.feet.y)])
+	lines.append("head_y = %s" % _num(meta.head_y))
+	lines.append("fps = {\n%s\n}" % ",\n".join(fps))
+	lines.append("run_px_per_frame = {\n%s\n}" % ",\n".join(px))
+	lines.append("looping = PackedStringArray(%s)" % ", ".join(loops))
+	var timed := PackedStringArray()
+	var ta: Dictionary = game.get("timed_abilities", {})
+	for k in ta:
+		timed.append('&"%s": ["%s", %d]' % [k, ta[k][0], int(ta[k][1])])
+	lines.append("timed_abilities = {\n%s\n}" % ",\n".join(timed))
+	var rec := PackedStringArray()
+	var rf: Dictionary = game.get("recovery_frames", {})
+	for k in rf:
+		rec.append('"%s": %d' % [k, int(rf[k])])
+	lines.append("recovery_frames = {\n%s\n}" % ",\n".join(rec))
+	for k in ["corpse_seconds", "fade_seconds", "flash_seconds"]:
+		if game.has(k):
+			lines.append("%s = %s" % [k, _num(float(game[k]))])
+	lines.append('anchors_path = "%s"' % (asset_dir() + stem() + ".json"))
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string("\n".join(lines) + "\n")
+	f.close()
+	log_lines.append("wrote " + path)
+
+
+static func _num(v) -> String:
+	var x := float(v)
+	return str(snappedf(x, 0.001)) if not is_equal_approx(x, roundf(x)) else "%.1f" % x
 
 
 # --- Checks ---------------------------------------------------------------------

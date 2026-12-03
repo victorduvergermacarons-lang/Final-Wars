@@ -35,6 +35,9 @@ var light := Vector3(0, 0, 1)
 var tone_gain := 2.0
 ## How much of a step the light must change before a pixel changes step (0.5 = plain rounding).
 var tone_deadzone := 0.7
+## At most this many ramp steps away from the reference's colour, so a creature
+## lying on its side or seen from behind keeps its own colours.
+var max_shift := 1.0
 var shadow_color := Color8(21, 29, 40)
 var shadow_alpha := 0.42
 var shadow_soft := 0.45
@@ -61,6 +64,7 @@ func _init(r: CreatureRigData, animator: RigAnimator = null, with_references := 
 	light = _light_dir(float(l.get("toward_camera", 0.45)), float(l.get("up", 0.85)), float(l.get("right", -0.3)))
 	tone_gain = float(st.get("tone_gain", 2.0))
 	tone_deadzone = float(st.get("tone_deadzone", 0.7))
+	max_shift = float(st.get("max_shift", 1.0))
 	var sh: Dictionary = st.get("shadow", {})
 	shadow_color = Color.html(str(sh.get("color", "#151d28")))
 	shadow_alpha = float(sh.get("alpha", 0.42))
@@ -415,7 +419,7 @@ func _colour(pid: int, q: Vector3, n: Vector3, blink: bool) -> int:
 ## into stripes.
 func _shift(d_lit: float) -> float:
 	var d := tone_gain * d_lit
-	return signf(d) * floorf(absf(d) + 1.0 - tone_deadzone)
+	return clampf(signf(d) * floorf(absf(d) + 1.0 - tone_deadzone), -max_shift, max_shift)
 
 
 func _lit(mat: String, lit: float, _unused, _u2: float) -> int:

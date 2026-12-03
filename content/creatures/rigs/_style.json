@@ -3,6 +3,8 @@
 	"supersample": 4,
 	"min_cover": 0.5,
 	"tone_gain": 2.0,
+	"tone_deadzone": 0.7,
+	"max_shift": 1,
 	"light": {"toward_camera": 0.45, "up": 0.85, "right": 0.0},
 	"shadow": {"color": "#151d28", "alpha": 0.42, "soft": 0.5},
 	"outline": false

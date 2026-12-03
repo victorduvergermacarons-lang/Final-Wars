@@ -26,7 +26,7 @@ func test_idle_loops_at_its_frame_rate() -> void:
 	var a := anim.pick(wolf, art, 10.0)
 	assert_eq(a.anim, "idle")
 	var b := anim.pick(wolf, art, 10.0 + 1.0 / art.anim_fps("idle"))
-	assert_eq(b.frame, (a.frame + 1) % 4, "one frame later")
+	assert_eq(b.frame, (a.frame + 1) % art.frame_count("idle"), "one frame later")
 
 
 func test_facing_picks_the_row() -> void:
@@ -89,12 +89,38 @@ func test_dead_creature_shows_nothing_yet() -> void:
 
 
 func test_a_running_wolf_plays_its_run_cycle_by_the_ground_covered() -> void:
+	wolf.state = Enemy.State.COMBAT # it runs in a fight (walks out of one)
 	wolf.move.vel = Vector2(3.0, 0.0)
-	wolf.move.odometer = 0.0
+	wolf.move.screen_odometer = 0.0
 	var a := anim.pick(wolf, art, 1.0)
 	assert_eq(a.anim, "run")
-	wolf.move.odometer = 1.0 / art.run_frames_per_tile # a frame's worth of ground
+	# A frame's worth of ground on screen, for this facing (the run's own stride).
+	wolf.move.screen_odometer = float(art.run_px_per_frame["run"][a.dir]) + 0.001
 	assert_eq(anim.pick(wolf, art, 1.0).frame, (a.frame + 1) % art.frame_count("run"))
+
+
+func test_a_wolf_walks_out_of_a_fight_with_its_own_stride() -> void:
+	wolf.move.vel = Vector2(1.0, 0.0)
+	wolf.move.screen_odometer = 0.0
+	var a := anim.pick(wolf, art, 1.0)
+	assert_eq(a.anim, "walk")
+	wolf.move.screen_odometer = float(art.run_px_per_frame["walk"][a.dir]) + 0.001
+	assert_eq(anim.pick(wolf, art, 1.0).frame, 1)
+
+
+func test_eight_facings_follow_the_exact_angle() -> void:
+	var expect := ["se", "s", "sw", "w", "nw", "n", "ne", "e"]
+	for k in 8:
+		wolf.face_angle(k * PI / 4.0)
+		assert_eq(anim.pick(wolf, art, 1.0).dir, expect[k], "angle %d°" % (k * 45))
+
+
+func test_a_hit_plays_the_hit_reaction_once() -> void:
+	anim.note_hit(wolf.id, 5.0)
+	var p := anim.pick(wolf, art, 5.06)
+	assert_eq(p.anim, "hit")
+	assert_eq(p.frame, 1, "20 fps: frame 1 at 0.06 s")
+	assert_eq(anim.pick(wolf, art, 5.0 + art.duration("hit") + 0.01).anim, "idle", "then back to idle")
 
 
 func test_wolf_stays_put_during_the_bite_and_its_recovery() -> void:

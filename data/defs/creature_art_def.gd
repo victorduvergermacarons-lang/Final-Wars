@@ -27,8 +27,9 @@ const DIRECTIONS := ["sw", "se", "nw", "ne"]
 ## travels per frame; the cycle may span several tiles).
 @export var fps: Dictionary = {"idle": 6.0, "bite": 30.0, "howl": 10.0, "death": 10.0}
 @export var run_frames_per_tile: int = 4
-## Optional, per facing (a `rows` name): art pixels the body moves on screen per
-## run frame, measured from the planted foot. When set, the run cycle follows
+## Optional, per facing (a `rows` name), or per animation and facing
+## ({"walk": {dir: px}, "run": {dir: px}}, the creature tool's sheets): art pixels
+## the body moves on screen per run frame, measured from the planted foot. When set, the run cycle follows
 ## the distance walked on screen (MoveState.screen_odometer) instead of tiles, so
 ## the feet match the ground whichever way it walks (the hero: walking up the
 ## screen covers half the pixels of walking across it).
@@ -299,7 +300,10 @@ func run_frame(move: MoveState, dir: String, anim: String = "run", t: float = 0.
 	var n := maxi(frame_count(anim), 1)
 	if fps.has(anim):
 		return int(t * anim_fps(anim)) % n
-	var px := float(run_px_per_frame.get(dir, 0.0))
+	# Per facing, or per animation then facing (a walk and a run with their own
+	# strides: {"walk": {dir: px}, "run": {dir: px}}).
+	var per = run_px_per_frame.get(anim, run_px_per_frame)
+	var px := float(per.get(dir, 0.0)) if per is Dictionary else 0.0
 	if px > 0.0:
 		return int(move.screen_odometer / px) % n
 	return int(move.odometer * run_frames_per_tile) % n

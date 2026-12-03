@@ -47,7 +47,9 @@ duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
-wording.
+wording. **Creature tool** (8-direction creature animations from a rig per creature, branch
+`creature-animations`, 2026-12-03): the wolf is built and waiting for visual approval; see
+**Creature tool** and `docs/creature-tool.md`.
 
 ## Working agreements
 - Propose structure/architecture changes and wait for approval before implementing them.
@@ -490,6 +492,35 @@ How-to: `docs/tilesets.md`.
 - **Greenfields:** a pack of 3 wolves in the north-west corner at (2,1), (4,1) and
   (3,3), 15+ tiles from the lone wolves.
 - Other enemies keep the placeholder diamond until they get art.
+
+## Creature tool: 8-direction creature animations (branch `creature-animations`, 2026-12-03)
+
+User brief: replace PixelLab for creatures with a tool that rigs each approved creature
+once and poses every facing and animation from that rig. Six creatures, in order: wolf,
+boar, Moon Jaguar, Moundmaker Anteater, Healer Frog, Wellkeeper Axolotl. Plan and the
+user's answers: `docs/creature-animations/PLAN.md`; progress: `docs/creature-animations/PROGRESS.md`;
+how to use it: `docs/creature-tool.md`.
+- **Tool:** `tools/creature_studio/` (GDScript): a rig per creature in
+  `content/creatures/rigs/<id>.json` (bones, IK legs, rounded solids, colour ramps, the
+  reference, animations as keyframe tracks and gaits), drawn through the game's own 2:1
+  projection at 4×4 samples per pixel; colours taken from the approved reference
+  (projected onto the body) and relit at most one step; soft baked shadow; springs for
+  tails and ears. A fitter matches a rig's outline to its reference.
+- **Output:** `assets/creatures/<id>/v2/` (sheets with 8 rows SW SE NW NE S E N W, a
+  `no_shadow/` copy, `<id>.json` metadata with events, footsteps, anchors and a pixel
+  hash), `content/creatures/<id>_art_v2.tres` (written by the tool),
+  `art/creatures/<id>/<id>.aseprite` (hand edits come back through
+  `art/creatures/<id>/edits/`), review images in `docs/creature-animations/<id>/`.
+- **Commands:** `godot --headless --path . -- --export-creatures [ids]`,
+  `-- --creature-self-test`, `-- --import-creature <id>` (the `CreatureTool` autoload,
+  idle in normal runs). Preview: `tools/creature_studio/creature_studio.tscn` (F6).
+- **Style (one for all, user 2026-12-03):** the in-game wolf and boar's: no outline,
+  soft navy shadow, light from above; `content/creatures/rigs/_style.json`.
+- **Game:** enemies with 8-row art face their exact angle; a `hit` sheet plays when
+  hit (the white flash stays); walks and runs have their own stride
+  (`run_px_per_frame` per animation). The wolf and Iron Wolf use the new sheets
+  (`wolf_art_v2.tres`, `iron_wolf_art_v2.tres`; the Iron Wolf is the rig's "iron"
+  palette); the old sheets are kept until the user approves.
 
 ## Hero art (PL-01-1, 4 facings and weapon sets, 2026-11-16)
 
@@ -2990,6 +3021,8 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-03 | Creature tool, step 2: the wolf | Mine: the wolf's rig fitted to the in-game SE idle frame only (the approved NE frame isn't the same animal in 3D: head turned, tail to the ground); all 8 facings drawn from the rig, none mirrored (the light is fixed to the screen, so mirrors would be lit from the wrong side); relighting moves a colour at most one step (a dead wolf kept turning pale); hit 5 frames @ 20 fps; walk 8 frames (one tile per cycle), run an 8-frame gallop (1.8 tiles per cycle); the Iron Wolf as a palette variant; enemies with 8-row art face their exact angle; the old wolf sheets stay until the user approves. |
+| 2026-12-03 | Creature animation plan approved, with the user's answers | Wolf and boar keep their size, the axolotl its own (the boar's), the anteater and frog scaled down, the jaguar native; one style for all (chosen: the wolf and boar's, no outline); both jaguar eyes glow; frog attack: poison spit; no frog tile; new creatures as art and preview only; wolf bite 0.24 s; hit reactions in game; no lighter wolf belly. Branch `creature-animations` from `main`. |
 | 2026-11-28 | Going over a ledge: covered by the drawn height; 1-level steps drawn as a ramp across the edge; falls start moving down | User report and approval of both parts of the proposal. My numbers: the ramp is 0.3 tiles wide (halfway at the edge); falls start at 3 levels/s down; the drawn height follows the ramp exactly unless it jumps by more than 0.8 of a level in a tick (then it eases at 8 levels/s as before). The ramp is used by every unit that moves with the Mover (heroes, enemies, client prediction); it is drawing only, so the host's ground, falls and damage don't change apart from falls landing a little sooner. |
 | 2026-11-28 | Water physics second follow-ups: the shield's rope doesn't regrow on screen; highlights on thin water; Healing Touch's water spirals back down before joining the orbit; stances drop after 20 s idle; new water spirals out of the waist (pouch) or flows over from the river, linked into the rope as it comes; bigger drops; the action bar shows Water abilities ready while water can be had; the whip from the hoop isn't twice as long; stance 2 abilities from the rope | User report and requests. My choices: the heal's water turns once on the way down; a stance 2 ability from stance 1 goes off 0.5 s after the press (the hoop rising), only with 27 water in all, else the press just tries stance 2; new water takes 0.6 s to reach its place, starting half a turn behind it, 4 px from the waist; red on the bar only when the hero has no water at all (in the stance, a shield or a throw, the pouch, or a water tile within 3 tiles); the cause of the double-length whip: the hoop's points were still at its wider spacing when thrown. |
 | 2026-11-28 | Water physics follow-ups: Hilda sells the pouch; stance 1 twice as fast; Frost Shard a third of the cooldown and damage, drawn as in the demo; stance 1 abilities from the hoop; the Water Shield holds the whole rope; Healing Touch's mist and return arc; the whip's early press; input buffering | User request. User answers: twice as fast for both entering and the refill (8.5 frames a point); a stance 1 ability pressed in stance 2 goes off 0.25 s after the press; Frost Shard off a shield round an ally goes along you → ally, onward; input buffer 0.3 s. User rules: no stance 1 rebuild while the shield is out; another whole-rope ability or a stance recalls it; shards off the shield cost it points and absorb. My choices: a recalled shield ends on its target and its water comes home × the share left (all of it before it is up, and it never goes up); a shard leaves the bubble 0.45 tiles from its holder's centre; a shard taking the last of the shield ends it (its water lost); the client throw waits up to 0.6 s for a recalled bubble's rope to get home; a hero in a Water stance always keeps a rope to draw (the cause of "half the water disappears" and of the whole-heal mist being cut: the rope was dropped when the stance water hit 0); buffering covers every ability except aimed ones without a bar, and only cooldowns, the GCD and casts (not range or mana). Whip bug: a second press before the hit settled the water at once, so the hit sent the refilled rope out again and lost it; now kept and settled after the hit. |
