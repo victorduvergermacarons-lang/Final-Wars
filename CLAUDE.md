@@ -521,6 +521,21 @@ how to use it: `docs/creature-tool.md`.
   (`run_px_per_frame` per animation). The wolf and Iron Wolf use the new sheets
   (`wolf_art_v2.tres`, `iron_wolf_art_v2.tres`; the Iron Wolf is the rig's "iron"
   palette); the old sheets are kept until the user approves.
+- **Old Grizzlehide** (2026-12-03, approved by the user in a web viewer): not from a rig
+  but from a free animated 3D model, WildMesh 3D's "Realistic Animated Bear" (CC BY 4.0:
+  credit in `assets/creatures/old_grizzlehide/CREDITS.txt`; the game's credits must show
+  it). Drawn outside the repo through the same 2:1 projection (camera 30° above the
+  ground), 4×4 samples per pixel, five colours of the Apollo palette the wolf and boar use
+  (#151d28 #341c27 #4d2b32 #7a4841 #ad7757), light from above and toward the camera, no
+  outline, the soft navy shadow; head scaled 1.2×; the model's root motion held in place.
+  Sheets `assets/creatures/old_grizzlehide/v2/` (+ `no_shadow/`), 128×112 frames, 8 rows,
+  feet (64, 80), head_y 40; art data `content/creatures/old_grizzlehide_art.tres`, linked
+  from `old_grizzlehide.tres` (it was a placeholder diamond). Animations: idle 16 @ 4.8,
+  walk 8 and run 8 (by distance: 4.477 and 11.192 art px per frame across the screen,
+  half up and down, 0.79 on the diagonals, from the model's own travel), cleave 29 @ 25
+  (the rear-up swipe; hit frame 16 = Cleave's 0.64 s wind-up, 12 recovery frames), hit 6
+  @ 20, death 12 @ 10. Charge has no sheet: the fallback (hold the last run frame, lunge).
+  Screenshots: `CREATURE=old_grizzlehide` in `tests/visual/creature_v2_shots.tscn`.
 
 ## Hero art (PL-01-1, 4 facings and weapon sets, 2026-11-16)
 
@@ -3021,6 +3036,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-03 | Old Grizzlehide from a free 3D model | User: creatures may come from free animated 3D models whose licence allows commercial use, turned into 8-direction sheets in the wolf and boar's style and the 2:1 grid; the bear's size (52 art px long, side view), a 1.2× head, the smooth motion of the model (a blockier key-pose test was turned down). Mine: brown on the Apollo ramp; Charge left on the fallback (the model's running bite looks like running on the spot during the telegraph). |
 | 2026-12-03 | Creature tool, step 2: the wolf | Mine: the wolf's rig fitted to the in-game SE idle frame only (the approved NE frame isn't the same animal in 3D: head turned, tail to the ground); all 8 facings drawn from the rig, none mirrored (the light is fixed to the screen, so mirrors would be lit from the wrong side); relighting moves a colour at most one step (a dead wolf kept turning pale); hit 5 frames @ 20 fps; walk 8 frames (one tile per cycle), run an 8-frame gallop (1.8 tiles per cycle); the Iron Wolf as a palette variant; enemies with 8-row art face their exact angle; the old wolf sheets stay until the user approves. |
 | 2026-12-03 | Creature animation plan approved, with the user's answers | Wolf and boar keep their size, the axolotl its own (the boar's), the anteater and frog scaled down, the jaguar native; one style for all (chosen: the wolf and boar's, no outline); both jaguar eyes glow; frog attack: poison spit; no frog tile; new creatures as art and preview only; wolf bite 0.24 s; hit reactions in game; no lighter wolf belly. Branch `creature-animations` from `main`. |
 | 2026-11-28 | Going over a ledge: covered by the drawn height; 1-level steps drawn as a ramp across the edge; falls start moving down | User report and approval of both parts of the proposal. My numbers: the ramp is 0.3 tiles wide (halfway at the edge); falls start at 3 levels/s down; the drawn height follows the ramp exactly unless it jumps by more than 0.8 of a level in a tick (then it eases at 8 levels/s as before). The ramp is used by every unit that moves with the Mover (heroes, enemies, client prediction); it is drawing only, so the host's ground, falls and damage don't change apart from falls landing a little sooner. |

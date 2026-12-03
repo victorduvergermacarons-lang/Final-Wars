@@ -47,6 +47,13 @@ How to use the tool: `docs/creature-tool.md`. Branch: `creature-animations` (fro
 - Review images: `docs/creature-animations/wolf/` (contact sheet, reference
   comparison, old vs new, GIFs).
 
+## Old Grizzlehide (from a 3D model, 2026-12-03)
+
+Not part of the rig tool: the WildMesh 3D bear (CC BY 4.0) rendered through the same 2:1
+projection and style outside the repo, approved by the user and added to the game
+(`old_grizzlehide_art.tres`). See **Creature tool** in `CLAUDE.md`. The scripts that made
+it (a three.js renderer and a styling step) aren't in the repo yet.
+
 ## Known issues / to decide with the user
 
 - N, NE and NW views show the wolf's raised head stacked over its shoulders (the
