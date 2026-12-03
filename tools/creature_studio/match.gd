@@ -43,7 +43,7 @@ func _loop(m: RigMatcher, path: String, best: Dictionary, max_passes: int) -> Di
 		var kind: String = kinds[k % 2]
 		var keep := m.doc.duplicate(true)
 		var t := Time.get_ticks_msec()
-		m.variation = k
+		m.variation = k + 1
 		if kind == "anim":
 			m.pass_anim()
 		else:
