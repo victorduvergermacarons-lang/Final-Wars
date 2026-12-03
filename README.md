@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-559 of 570 stills done. Newest first. These are drafts: copy the
+565 of 576 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -364,6 +364,42 @@ keepers into the game's `assets/` folder by hand.
 ![JT-15-10](art/JT-15/JT-15-10_2026-12-03.png)
 
 <sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long vines and hanging moss trail from the crown all the way down to the ground. Brown bark, deep jungle greens. Soft shading, light from the</sub>
+
+### JT-16-1 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-16-1](art/JT-16/JT-16-1_2026-12-03_1.png) ![JT-16-1](art/JT-16/JT-16-1_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-1.png: Add many long thin green vines hanging from the edge of the crown all the way down to the ground, like a curtain around the trunk. Keep the tree, crown and trunk exactly as they are.</sub>
+
+### JT-16-2 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-16-2](art/JT-16/JT-16-2_2026-12-03_1.png) ![JT-16-2](art/JT-16/JT-16-2_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-1.png: Add thick brown aerial roots and thin leafy vines dropping from the branches under the crown all the way down to the ground. Keep everything else the same.</sub>
+
+### JT-16-3 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-16-3](art/JT-16/JT-16-3_2026-12-03_1.png) ![JT-16-3](art/JT-16/JT-16-3_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-1.png: Add a few long leafy jungle vines hanging from the crown down to the ground on both sides of the trunk. Keep everything else the same.</sub>
+
+### JT-16-4 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-16-4](art/JT-16/JT-16-4_2026-12-03_1.png) ![JT-16-4](art/JT-16/JT-16-4_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-2.png: Add many long thin green vines hanging from the edge of the crown all the way down to the ground, like a curtain around the trunk. Keep the tree, crown and trunk exactly as they are.</sub>
+
+### JT-16-5 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-16-5](art/JT-16/JT-16-5_2026-12-03_1.png) ![JT-16-5](art/JT-16/JT-16-5_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-2.png: Add thick brown aerial roots and thin leafy vines dropping from the branches under the crown all the way down to the ground. Keep everything else the same.</sub>
+
+### JT-16-6 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-16-6](art/JT-16/JT-16-6_2026-12-03_1.png) ![JT-16-6](art/JT-16/JT-16-6_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-2.png: Add a few long leafy jungle vines hanging from the crown down to the ground on both sides of the trunk. Keep everything else the same.</sub>
 
 ### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west · Hero base body (2026-12-02)
 
