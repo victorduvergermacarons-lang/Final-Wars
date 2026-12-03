@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-549 of 560 stills done. Newest first. These are drafts: copy the
+559 of 570 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -304,6 +304,66 @@ keepers into the game's `assets/` folder by hand.
 ![JT-14-10](art/JT-14/JT-14-10_2026-12-03.png)
 
 <sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of round green lea</sub>
+
+### JT-15-1 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-1](art/JT-15/JT-15-1_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Many long green vines hang from the edge of the crown all the way down to the ground, like curtains around the trunk. Brown bark, deep jungle</sub>
+
+### JT-15-2 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-2](art/JT-15/JT-15-2_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Thick brown aerial roots and thin green vines drop from the branches all the way down to the ground. Brown bark, deep jungle greens. Soft sha</sub>
+
+### JT-15-3 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-3](art/JT-15/JT-15-3_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long leafy vines hang from all around the crown down to the ground, some swaying apart to show the trunk. Brown bark, deep jungle greens. Sof</sub>
+
+### JT-15-4 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-4](art/JT-15/JT-15-4_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Curtains of hanging vines with small leaves fall from the crown to the ground on both sides. Brown bark, deep jungle greens. Soft shading, li</sub>
+
+### JT-15-5 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-5](art/JT-15/JT-15-5_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long vines and hanging moss trail from the crown all the way down to the ground. Brown bark, deep jungle greens. Soft shading, light from the</sub>
+
+### JT-15-6 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-6](art/JT-15/JT-15-6_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Many long green vines hang from the edge of the crown all the way down to the ground, like curtains around the trunk. Brown bark, deep jungle</sub>
+
+### JT-15-7 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-7](art/JT-15/JT-15-7_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Thick brown aerial roots and thin green vines drop from the branches all the way down to the ground. Brown bark, deep jungle greens. Soft sha</sub>
+
+### JT-15-8 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-8](art/JT-15/JT-15-8_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long leafy vines hang from all around the crown down to the ground, some swaying apart to show the trunk. Brown bark, deep jungle greens. Sof</sub>
+
+### JT-15-9 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-9](art/JT-15/JT-15-9_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Curtains of hanging vines with small leaves fall from the crown to the ground on both sides. Brown bark, deep jungle greens. Soft shading, li</sub>
+
+### JT-15-10 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-15-10](art/JT-15/JT-15-10_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long vines and hanging moss trail from the crown all the way down to the ground. Brown bark, deep jungle greens. Soft shading, light from the</sub>
 
 ### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west · Hero base body (2026-12-02)
 

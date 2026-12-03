@@ -14268,6 +14268,106 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-15-1": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-1_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-2": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-2_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-3": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-3_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-4": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-4_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-5": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-5_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-6": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-6_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-7": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-7_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-8": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-8_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-9": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-9_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-15-10": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-15/JT-15-10_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -14317,49 +14417,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-23",
-      "made": [
-        "FX-16-1",
-        "FX-16-2",
-        "FX-16-3",
-        "FX-16-4",
-        "FX-16-5",
-        "FX-16-6",
-        "FX-16-7",
-        "FX-16-8",
-        "FX-16-9",
-        "FX-16-10",
-        "FX-16-11",
-        "FX-16-12",
-        "FX-16-13",
-        "FX-16-14",
-        "FX-16-15",
-        "FX-16-16",
-        "FX-16-17",
-        "FX-16-18",
-        "FX-16-19",
-        "FX-16-20",
-        "FX-16-21",
-        "FX-16-22",
-        "FX-16-23",
-        "FX-16-24",
-        "FX-16-25",
-        "FX-16-26",
-        "FX-16-27",
-        "FX-16-28",
-        "FX-16-29",
-        "FX-16-30",
-        "FX-16-31",
-        "FX-16-32",
-        "FX-16-33",
-        "FX-16-34",
-        "FX-16-35",
-        "FX-16-36"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-23",
       "made": [
@@ -15349,6 +15406,23 @@
         "JT-14-8",
         "JT-14-9",
         "JT-14-10"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-03",
+      "made": [
+        "JT-15-1",
+        "JT-15-2",
+        "JT-15-3",
+        "JT-15-4",
+        "JT-15-5",
+        "JT-15-6",
+        "JT-15-7",
+        "JT-15-8",
+        "JT-15-9",
+        "JT-15-10"
       ],
       "failed": [],
       "stopped": ""
