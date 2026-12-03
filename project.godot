@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 ContentDB="*res://autoload/content_db.gd"
 Net="*res://autoload/net.gd"
 Audio="*res://autoload/audio.gd"
+CreatureTool="*res://autoload/creature_tool.gd"
 
 [display]
 
