@@ -8519,6 +8519,115 @@
      "init_file": "art/JT-13/JT-13-2_2026-12-03.png"
     }
    ]
+  },
+  {
+   "id": "JT-16",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Add many long thin green vines hanging from the edge of the crown all the way down to the ground, like a curtain around the trunk. Keep the tree, crown and trunk exactly as they are.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-1",
+     "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Add thick brown aerial roots and thin leafy vines dropping from the branches under the crown all the way down to the ground. Keep everything else the same.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-1",
+     "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Add a few long leafy jungle vines hanging from the crown down to the ground on both sides of the trunk. Keep everything else the same.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-1",
+     "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Add many long thin green vines hanging from the edge of the crown all the way down to the ground, like a curtain around the trunk. Keep the tree, crown and trunk exactly as they are.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-2",
+     "base_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    },
+    {
+     "subject": "Add thick brown aerial roots and thin leafy vines dropping from the branches under the crown all the way down to the ground. Keep everything else the same.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-2",
+     "base_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    },
+    {
+     "subject": "Add a few long leafy jungle vines hanging from the crown down to the ground on both sides of the trunk. Keep everything else the same.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-2",
+     "base_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    }
+   ]
   }
  ]
 }
