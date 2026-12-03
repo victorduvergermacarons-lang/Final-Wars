@@ -96,8 +96,13 @@ func channels(anim: String, u: float) -> Dictionary:
 	var a := rig.anim(anim)
 	var tracks := _tracks(anim)
 	var ch := {}
+	var nframes := rig.frame_count(anim)
+	var loop := rig.loops(anim)
 	for name in tracks:
-		var v := sample(tracks[name], u)
+		var tr = tracks[name]
+		var v := sample(tr, u)
+		if tr is Dictionary and tr.has("per_frame"):
+			v += per_frame_value(tr.per_frame, u, nframes, loop)
 		_add(ch, str(name), v)
 	var gait: Dictionary = a.get("gait", {})
 	var legs := {}
@@ -154,6 +159,22 @@ func _add(ch: Dictionary, name: String, v: float) -> void:
 	ch[name] = float(ch.get(name, 0.0)) + v
 
 
+## A "per_frame" list's value at u: exactly the frame's value on each frame,
+## straight lines between (wrapping round for loops). Fitted poses live here.
+static func per_frame_value(vals: Array, u: float, n: int, loop: bool) -> float:
+	if vals.is_empty():
+		return 0.0
+	var p := u * float(n) if loop else u * float(maxi(n - 1, 1))
+	var i0 := int(floor(p + 0.0001))
+	var f := clampf(p - float(i0), 0.0, 1.0)
+	if f < 0.0002:
+		f = 0.0
+	var m := vals.size()
+	var a := float(vals[posmod(i0, m) if loop else clampi(i0, 0, m - 1)])
+	var b := float(vals[posmod(i0 + 1, m) if loop else clampi(i0 + 1, 0, m - 1)])
+	return lerpf(a, b, f)
+
+
 ## A track's value at u: keys (eased between keys) plus an optional oscillation.
 static func sample(track, u: float) -> float:
 	var v := 0.0
@@ -162,6 +183,8 @@ static func sample(track, u: float) -> float:
 		keys = track
 	elif track is Dictionary:
 		keys = track.get("keys", [])
+		if keys.is_empty() and not track.has("osc"):
+			return 0.0
 		if track.has("osc"):
 			var o: Array = track.osc
 			v += float(o[0]) * sin(TAU * (float(o[1]) * u + (float(o[2]) if o.size() > 2 else 0.0)))

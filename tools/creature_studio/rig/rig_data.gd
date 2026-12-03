@@ -22,6 +22,8 @@ var style: Dictionary = {}
 
 var frame_size := Vector2i(64, 64)
 var feet := Vector2(32, 46)
+## Facing -> whole-pixel shift of where the creature is drawn in its frame.
+var view_offsets: Dictionary = {}
 ## Body size factor (1 = the reference's own size); applied to every length.
 var scale := 1.0
 
@@ -108,6 +110,10 @@ func load_doc(d: Dictionary, base_style: Dictionary, default_id := "", images: D
 	id = str(doc.get("id", default_id))
 	frame_size = _v2i(doc.get("frame", [64, 64]))
 	feet = _v2(doc.get("feet", [32, 46]))
+	view_offsets.clear()
+	var vo: Dictionary = doc.get("view_offsets", {})
+	for dk in vo:
+		view_offsets[str(dk)] = Vector2i(int(vo[dk][0]), int(vo[dk][1]))
 	scale = float(doc.get("scale", 1.0))
 	_read_materials()
 	_read_bones()
@@ -271,8 +277,12 @@ func _read_references() -> String:
 			img = img.get_region(Rect2i(int(rc[0]), int(rc[1]), int(rc[2]), int(rc[3])))
 		if bool(r.get("flip", false)):
 			img.flip_x()
-		references.append({"image": img, "facing": str(r.get("facing", "se")),
-				"origin": _v2(r.get("origin", [img.get_width() * 0.5, img.get_height() * 0.8])),
+		var facing := str(r.get("facing", "se"))
+		# "origin": "view" = where the rig draws that facing (feet + view offset):
+		# for frames cut from sheets drawn at the rig's own frame size.
+		var org: Vector2 = feet + Vector2(view_offsets.get(facing, Vector2i.ZERO)) if str(r.get("origin", "")) == "view" \
+				else _v2(r.get("origin", [img.get_width() * 0.5, img.get_height() * 0.8]))
+		references.append({"image": img, "facing": facing, "origin": org,
 				"path": p, "use_colours": bool(r.get("colours", true)), "pose": str(r.get("pose", "idle"))})
 	return ""
 

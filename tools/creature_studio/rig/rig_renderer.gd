@@ -319,10 +319,11 @@ func render(pose: RigPose, dir: String, blink := false, with_shadow := true) -> 
 	var ws := w * ss
 	var hs := h * ss
 	var _t := Time.get_ticks_usec()
+	_cur_dir = dir
 	var parts := _part_transforms(pose)
 	var fb := facing_basis(dir)
 	var sb := screen_basis()
-	var origin := rig.feet
+	var origin := origin_for(dir)
 	var zbuf := PackedFloat32Array()
 	zbuf.resize(ws * hs)
 	zbuf.fill(-1.0e9)
@@ -388,8 +389,8 @@ func _colour(pid: int, q: Vector3, n: Vector3, blink: bool) -> int:
 				if m.index != null and not (blink and str(m.blink) != ""):
 					return _ramp(mat, float(m.index))
 				return _lit(mat, lit, null, 0.0)
-	# The approved reference.
-	for ref in _refs:
+	# The approved reference(s): one drawn facing this way first.
+	for ref in _refs_for(_cur_dir):
 		if not ref.use:
 			continue
 		var hit := {} if debug_mirror_only else _ref_lookup(ref, pid, q, false)
@@ -587,6 +588,7 @@ func _with_shadow(body: Image, parts: Array, w: int, h: int) -> Image:
 	dark.resize(w * h)
 	var fb := facing_basis(_shadow_dir)
 	var fbi := fb.inverse()
+	var org := origin_for(_shadow_dir)
 	for t in parts:
 		var tt: Transform3D = t
 		var wl := tt.basis
@@ -614,7 +616,7 @@ func _with_shadow(body: Image, parts: Array, w: int, h: int) -> Image:
 		var hi := Vector2(-INF, -INF)
 		for corner in [Vector2(-ex, -ey), Vector2(ex, -ey), Vector2(-ex, ey), Vector2(ex, ey)]:
 			var g: Vector3 = fb * Vector3(cx + corner.x, cy + corner.y, 0.0)
-			var sc := Vector2(SX * (g.x - g.y), SY * (g.x + g.y)) + rig.feet
+			var sc := Vector2(SX * (g.x - g.y), SY * (g.x + g.y)) + origin_for(_shadow_dir)
 			lo = lo.min(sc)
 			hi = hi.max(sc)
 		var x0 := maxi(int(floor(lo.x)), 0)
@@ -623,8 +625,8 @@ func _with_shadow(body: Image, parts: Array, w: int, h: int) -> Image:
 		var y1 := mini(int(ceil(hi.y)), h - 1)
 		for y in range(y0, y1 + 1):
 			for x in range(x0, x1 + 1):
-				var sx := float(x) + 0.5 - rig.feet.x
-				var sy := float(y) + 0.5 - rig.feet.y
+				var sx := float(x) + 0.5 - org.x
+				var sy := float(y) + 0.5 - org.y
 				var c := fbi * Vector3((sx / SX + sy / SY) * 0.5, (sy / SY - sx / SX) * 0.5, 0.0)
 				var dx := c.x - cx
 				var dy := c.y - cy
@@ -647,6 +649,31 @@ func _with_shadow(body: Image, parts: Array, w: int, h: int) -> Image:
 
 
 var _shadow_dir := "se"
+var _cur_dir := "se"
+var _ref_order := {}
+
+
+## The references in the order a facing looks them up: those drawn facing that
+## way first, then the others in file order.
+func _refs_for(dir: String) -> Array:
+	if not _ref_order.has(dir):
+		var same: Array = []
+		var rest: Array = []
+		for r in _refs:
+			(same if str(r.facing) == dir else rest).append(r)
+		_ref_order[dir] = same + rest
+	return _ref_order[dir]
+
+
+## Where the creature's origin is drawn in the frame for a facing: the feet
+## point plus the rig's whole-pixel offset for that facing ("view_offsets", e.g.
+## to stand where an older sheet's art stood).
+func origin_for(dir: String) -> Vector2:
+	return rig.feet + Vector2(view_offset(dir))
+
+
+func view_offset(dir: String) -> Vector2i:
+	return rig.view_offsets.get(dir, Vector2i.ZERO)
 
 
 ## Anchor points on screen, relative to the feet point (x right, y up), the hero
@@ -655,14 +682,14 @@ func anchors(pose: RigPose, dir: String) -> Dictionary:
 	var out := {}
 	for n in rig.anchors:
 		var a: Dictionary = rig.anchors[n]
-		var p := project(dir, pose.point(a.bone, a.pos))
+		var p := project(dir, pose.point(a.bone, a.pos)) + Vector2(view_offset(dir))
 		out[n] = [snappedf(p.x, 0.5), snappedf(-p.y, 0.5)]
 	for leg in rig.legs:
 		var j: PackedVector3Array = pose.leg_joints.get(leg.name, PackedVector3Array())
 		if j.is_empty():
 			continue
 		var foot := j[j.size() - 1]
-		var p := project(dir, Vector3(foot.x, foot.y, 0.0))
+		var p := project(dir, Vector3(foot.x, foot.y, 0.0)) + Vector2(view_offset(dir))
 		out["foot_" + str(leg.name)] = [snappedf(p.x, 0.5), snappedf(-p.y, 0.5)]
 	return out
 
@@ -671,7 +698,7 @@ func anchors(pose: RigPose, dir: String) -> Dictionary:
 ## [[from, to], ...].
 func joints(pose: RigPose, dir: String) -> Array:
 	var out: Array = []
-	var o := rig.feet
+	var o := origin_for(dir)
 	for b in rig.bones:
 		if pose.bones.has(b.parent):
 			out.append([o + project(dir, (pose.bones[b.parent] as Transform3D).origin), o + project(dir, (pose.bones[b.name] as Transform3D).origin)])
