@@ -4,9 +4,14 @@ extends GutTest
 
 const ContentDBScript := preload("res://autoload/content_db.gd")
 const FIRST := ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F22",
+		"F10", "F11", "F12", "F14", "F15", "F16", "F18", "F23", # fire physics, 2026-11-28
+		"F21", # Solar Zenith, a self buff (2026-11-28)
 		"W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09",
 		"A01", "A02", "A03", "A05", "E01", "E02", "E03", "E04", "E05",
-		"S01", "S04", "B01", "B02", "H01", "H02"]
+		"S01", "S04", "B01", "B02", "H01", "H02", "E25", "W25", "W26",
+		# 2026-11-28: the second stances and the ultimates
+		"F17", "W13", "W23", "E06", "E27", "E11", "E20", "E26",
+		"A09", "A10", "A12", "A13", "A24", "A25", "A26"]
 ## Built later for tanking (2026-11-17, tests/unit/test_earth_tanking.gd).
 const EARTH_TANKING := ["E07", "E08", "E14", "E15", "W12"] # E02 Stone Skin is in FIRST; W12 built 2026-11-25
 
@@ -72,7 +77,7 @@ func test_the_first_abilities_are_implemented_and_the_rest_are_not() -> void:
 	for id in built:
 		assert_true(_a(id).implemented, id)
 	var others: Array = db.tree.ids().filter(func(id): return not String(id) in built)
-	assert_eq(others.size(), 150 - built.size())
+	assert_eq(others.size(), 158 - built.size())
 	for id in others:
 		assert_false(db.abilities[StringName(id)].implemented, String(id))
 
@@ -118,31 +123,23 @@ func test_fire_kick_burns_over_time() -> void:
 	assert_gt(_lost(foe), up_front, "the burn ticks")
 
 
-func test_kindle_boosts_the_next_three_fire_abilities() -> void:
-	world.cast(hero, _a("F01"), foe)
-	var plain := _lost(foe)
-	world.cast(hero, _a("F04"), hero)
-	assert_true(hero.buffs.has(&"kindled", world.now), "Kindle doesn't use its own charge")
-	for i in 3:
-		world.advance(2.1)
-		var before := _lost(foe)
-		world.cast(hero, _a("F01"), foe)
-		assert_gt(_lost(foe) - before, plain, "boosted hit %d" % (i + 1))
-	assert_false(hero.buffs.has(&"kindled", world.now), "three charges used")
-
-
-func test_sun_warriors_breath_restores_mana_over_10s() -> void:
+## Since 2026-11-28 Sun Warrior's Breath is the Blaze stance's Fire Breath: no
+## cost, no cooldown, the next attack deals +50%.
+func test_fire_breath_boosts_the_next_attack_only() -> void:
 	assert_eq(_a("F04").display_name, "Sun Warrior's Breath")
 	assert_eq(ContentDB_items_name("sun_warriors_breath_scroll"), "Sun Warrior's Breath Scroll")
-	world.rules.in_combat_mana_regen_percent = 0.0
-	world.rules.out_of_combat_mana_regen_percent = 0.0
-	hero.mana = 100.0
+	world.cast(hero, _a("F01"), foe)
+	var plain := _lost(foe)
+	var mana := hero.mana
 	world.cast(hero, _a("F04"), hero)
-	var after_cost := hero.mana
-	world.advance(10.5)
-	assert_almost_eq(hero.mana - after_cost, 50.0, 1.5, "10% of 500 max Mana")
-	world.advance(5.0)
-	assert_almost_eq(hero.mana - after_cost, 50.0, 1.5, "and no more after 10 s")
+	assert_eq(hero.mana, mana, "no mana")
+	assert_true(hero.buffs.has(&"fire_breath", world.now), "the breath doesn't use its own charge")
+	assert_true(hero.cooldowns.can_use(_a("F04"), world.now + 0.3), "no cooldown")
+	world.advance(2.1)
+	var before := _lost(foe)
+	world.cast(hero, _a("F01"), foe)
+	assert_almost_eq(_lost(foe) - before, plain * 1.5, 2.0, "+50% on the next hit")
+	assert_false(hero.buffs.has(&"fire_breath", world.now), "used up")
 
 
 func ContentDB_items_name(id: String) -> String:
@@ -168,6 +165,7 @@ func test_flame_dash_gets_a_charge_per_300_fire_mastery() -> void:
 func test_fire_whip_hits_every_enemy_in_the_line() -> void:
 	var second := world.add_enemy(foe.def, Vector2i(8, 5))
 	world.cast(hero, _a("F06"), null, Vector2(8, 5))
+	world.advance(0.8) # the lash cracks 0.75 s after the cast (fire physics)
 	assert_gt(_lost(foe), 0.0)
 	assert_gt(_lost(second), 0.0)
 
@@ -200,7 +198,7 @@ func test_fire_whip_pulls_only_the_first_enemy_a_tile() -> void:
 	var second := world.add_enemy(still, Vector2i(10, 5))
 	foe.move.place(Vector2i(12, 12))
 	world.cast(hero, _a("F06"), null, Vector2(10, 5))
-	world.advance(0.3)
+	world.advance(0.75 + 0.3) # the lash cracks 0.75 s after the cast (fire physics), then the pull
 	foe = first
 	assert_almost_eq(foe.move.pos.x, 7.0, 0.15, "the first one hit comes a tile closer")
 	assert_almost_eq(second.move.pos.x, 10.0, 0.05, "the one behind it only takes the lash")
@@ -222,8 +220,12 @@ func test_earth_wall_digs_a_trench_in_front() -> void:
 
 
 func test_air_step_glides_over_gaps_and_down_without_falling() -> void:
-	world.cast(hero, _a("A03"), hero)
+	# Air Step is a dash (element kits) that also glides (fire / water branch).
+	var start := hero.move.pos
+	world.cast(hero, _a("A03"), null, start + Vector2(0, -3))
+	world.advance(0.6)
 	assert_true(hero.buffs.is_gliding(world.now), "for 10 s")
+	hero.move.place(Vector2i(start))
 	world.grid.remove_tile(Vector2i(6, 5))
 	foe.move.place(Vector2i(12, 12))
 	var hb := hero.move.pos
@@ -242,7 +244,10 @@ func test_air_step_drops_from_any_height_without_falling() -> void:
 	hero.move.place(Vector2i(5, 5))
 	hero.move.ground_h = 8
 	foe.move.place(Vector2i(12, 12))
-	world.cast(hero, _a("A03"), hero)
+	world.cast(hero, _a("A03"), null, Vector2(2, 5))
+	world.advance(0.6)
+	hero.move.place(Vector2i(5, 5))
+	hero.move.ground_h = 8
 	var hp := hero.hp
 	for i in 15:
 		world.submit(hero.id, {"type": "move", "dir": Vector2i(1, 1), "face": 0.0})
@@ -376,41 +381,54 @@ func test_tidal_blessing_adds_both_defenses() -> void:
 
 
 func test_air_palm_and_air_blast_knock_back() -> void:
-	world.cast(hero, _a("A01"), foe)
+	world.cast(hero, _a("A01"), null, foe.move.pos)
+	world.advance(0.3)
 	assert_eq(foe.tile(), Vector2i(7, 5))
 	world.grid.set_tile(Vector2i(9, 5), 0, false)
-	world.advance(1.1)
+	world.advance(4.1)
 	var before := _lost(foe)
-	world.cast(hero, _a("A05"), foe)
-	assert_eq(foe.tile(), Vector2i(8, 5), "stopped by the wall")
+	world.cast(hero, _a("A05"), null, foe.move.pos) # a projectile now (2026-11-22)
+	var pushed: Array = world.advance(0.8).filter(func(e): return e.type == "pushed")
+	assert_eq(pushed.size(), 1)
+	assert_eq(pushed[0].to, Vector2i(8, 5), "stopped by the wall")
 	assert_gt(_lost(foe) - before, 25.0, "damage plus impact")
 
 
 func test_gust_interrupts_a_cast() -> void:
-	foe.casting = {"kind": "cast", "ability": _a("F01"), "end": world.now + 5.0}
-	world.cast(hero, _a("A02"), foe)
+	foe.casting = {"kind": "cast", "ability": _a("F01"), "end": world.now + 5.0, "start": world.now, "target": -1,
+			"aim": null, "next_tick": world.now + 5.0, "bonus": 1.0}
+	world.cast(hero, _a("A02"), null, foe.move.pos)
+	world.advance(0.3)
 	assert_true(foe.casting.is_empty())
 
 
-func test_air_step_is_a_burst_of_speed() -> void:
-	var before := Mover.speed_of(hero, world.rules, world.now)
-	world.cast(hero, _a("A03"), hero)
-	assert_true(hero.buffs.has(&"air_step", world.now))
-	assert_almost_eq(Mover.speed_of(hero, world.rules, world.now) / before, 1.4, 0.01, "+40% speed")
-	world.advance(4.1)
-	assert_almost_eq(Mover.speed_of(hero, world.rules, world.now), before, 0.001, "for 4 s")
+func test_air_step_is_a_short_dash_that_fills_a_wind_charge() -> void:
+	# 2026-11-22: a dash, not a burst of speed; a third as long since 2026-11-29 (user).
+	foe.move.place(Vector2i(5, 9))
+	var from := hero.move.pos
+	world.cast(hero, _a("A03"), null, from + Vector2(0, -5))
+	world.advance(0.6)
+	assert_almost_eq(from.distance_to(hero.move.pos), 1.7, 0.3)
+	assert_eq(hero.element_points, 1)
 
 
 ## Free movement, phase 4: every implemented ability's shape (docs/FREE_MOVEMENT_PLAN.md §6).
 func test_each_ability_has_the_planned_hitbox() -> void:
 	var H := HitboxDef.Shape
-	var want := {"F01": H.TARGETED, "F02": H.TARGETED, "F03": H.PROJECTILE, "F04": H.NONE, "F05": H.DASH,
-		"F06": H.RECT, "F07": H.PROJECTILE, "F08": H.TILES, "F09": H.TARGETED, "F22": H.TARGETED, "W01": H.TARGETED,
+	var want := {"F01": H.CONE, "F02": H.CONE, "F03": H.PROJECTILE, "F04": H.NONE, "F05": H.DASH,
+		"F06": H.RECT, "F07": H.PROJECTILE, "F08": H.TILES, "F09": H.CONE, "F22": H.TARGETED, "W01": H.TARGETED,
 		"W02": H.TARGETED, "W03": H.TARGETED, "W04": H.PROJECTILE, "W05": H.TARGETED, "W06": H.RECT,
-		"W07": H.TARGETED, "W08": H.TARGETED, "W09": H.TILES, "A01": H.TARGETED, "A02": H.TARGETED,
-		"A03": H.NONE, "A05": H.TARGETED, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
-		"E05": H.TILES, "S01": H.CONE, "S04": H.DASH, "B01": H.TARGETED, "B02": H.PROJECTILE,
-		"H01": H.CONE, "H02": H.SELF_CIRCLE}
+		"W07": H.TARGETED, "W08": H.TARGETED, "W09": H.TILES, "A01": H.CONE, "A02": H.PROJECTILE,
+		"A03": H.DASH, "A05": H.PROJECTILE, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
+		"E05": H.TILES, "S01": H.CONE, "S04": H.DASH, "B01": H.PROJECTILE, "B02": H.PROJECTILE,
+		"H01": H.CONE, "H02": H.SELF_CIRCLE, "E25": H.CONE, "W25": H.DASH, "W26": H.SELF_CIRCLE,
+		# fire physics (2026-11-28)
+		"F10": H.SELF_CIRCLE, "F14": H.CONE, "F15": H.TARGETED, "F16": H.TILES, "F23": H.TARGETED, "F21": H.NONE,
+		# the second stances and the ultimates (2026-11-28)
+		"F11": H.NONE, "F12": H.RECT, "F17": H.TARGETED, "F18": H.SELF_CIRCLE, "W13": H.SELF_CIRCLE,
+		"W23": H.SELF_CIRCLE, "E06": H.CIRCLE, "E27": H.NONE, "E11": H.CONE, "E20": H.TILES, "E26": H.LEAP,
+		"A09": H.NONE, "A10": H.NONE, "A12": H.NONE, "A13": H.SELF_CIRCLE, "A24": H.CONE, "A25": H.RECT,
+		"A26": H.TARGETED}
 	assert_eq(want.size(), FIRST.size())
 	for id in FIRST:
 		var hb: HitboxDef = _a(id).hitbox
@@ -437,6 +455,7 @@ func test_slash_aims_at_the_mouse_at_any_angle() -> void:
 func test_fire_whip_follows_the_mouse() -> void:
 	foe.move.place(Vector2i(7, 6)) # not on any of the 8 directions from (5, 5)
 	world.cast(hero, _a("F06"), null, Vector2(9, 7))
+	world.advance(0.8)
 	assert_gt(_lost(foe), 0.0)
 
 
@@ -458,7 +477,8 @@ func test_lunge_steps_in_and_strikes() -> void:
 
 func test_quick_shot_hits_at_range() -> void:
 	foe.move.place(Vector2i(10, 5))
-	world.cast(hero, _a("B01"), foe)
+	world.cast(hero, _a("B01"), null, foe.move.pos)
+	world.advance(0.6)
 	assert_gt(_lost(foe), 0.0)
 
 

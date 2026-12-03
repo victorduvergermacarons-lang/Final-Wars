@@ -35,9 +35,6 @@ var _last_t := 0.0
 ## Seismic Sense, while it runs: {"on": hero id, "at", "for", "speed"} (WorldView's
 ## screen shader reads it).
 var sense := {}
-## The fire dragon leaving along an aim: hero id -> {"at", "to"} (a stance-5 Fire cast).
-var _dragon_leaves := {}
-const DRAGON_UNCOIL := 0.4
 
 
 ## Takes the "fx" events of a batch (unknown effects are skipped). An event may
@@ -53,6 +50,8 @@ func on_events(events: Array, effects: Dictionary) -> void:
 					"for": float(e.get("for", 2.0))})
 			continue
 		var fx: FxDef = effects.get(StringName(e.get("fx", "")))
+		if FireEffects.draws(StringName(e.get("ability", ""))) and not (fx != null and fx.with_fire_look):
+			continue # the fire physics draws it (FireEffects)
 		if fx == null:
 			continue
 		if fx.tile_mode == FxDef.TileMode.SENSE:
@@ -162,6 +161,9 @@ func items(t: float, actors: Array, telegraphs: Array, abilities: Dictionary, ef
 				out.append_array(held_items(fx, t, a))
 	# A ground zone's effect on each of its tiles while it lasts (Flame Dash's trail).
 	for z in world.get("zones", []):
+		# Burning zones are drawn by the fire physics (FireEffects), unless on low graphics.
+		if not FireEffects.low_graphics and FireEffects.GROUND_LOOKS.has(StringName(z.get("ability", ""))):
+			continue
 		var ability: AbilityDef = abilities.get(StringName(z.get("ability", "")))
 		if ability == null or ability.fx_tiles == &"":
 			continue
@@ -181,6 +183,8 @@ func items(t: float, actors: Array, telegraphs: Array, abilities: Dictionary, ef
 		var ability: AbilityDef = abilities.get(StringName(p.get("ability", "")))
 		if ability == null or ability.fx_projectile == &"":
 			continue
+		if FireEffects.draws(ability.id):
+			continue # its head and trail are the fire physics' (Fire Dart, Fireball)
 		var fx: FxDef = effects.get(ability.fx_projectile)
 		if fx == null:
 			continue
@@ -264,25 +268,6 @@ func stance_items(t: float, actors: Array, effects: Dictionary, art_for: Callabl
 			continue
 		var since := maxf(t - float(a.stance_at), 0.0)
 		var fx: FxDef = effects.get(StringName(key)) if key != "" else null
-		if fx != null and fx.ribbon:
-			# The fire dragon: coiled around the hero; a stance-5 Fire cast makes it
-			# uncoil toward the aim and leave (it comes back coiled after).
-			var leave: Dictionary = _dragon_leaves.get(a.id, {})
-			var uncoil := 0.0
-			var alpha := 1.0
-			if not leave.is_empty():
-				var k := (t - float(leave.at)) / DRAGON_UNCOIL
-				if k >= 0.0 and k < 2.5:
-					uncoil = clampf(k, 0.0, 1.0)
-					alpha = clampf(2.0 - k, 0.0, 1.0) if k > 1.0 else 1.0
-					if k > 2.0:
-						alpha = clampf((k - 2.0) * 2.0, 0.0, 1.0) # back, coiled
-						uncoil = 0.0
-			var to: Vector2 = leave.get("to", a.move.pos + a.facing_vector() * 3.0)
-			for q in ribbon_quads(fx, a.move.pos, to, since, 0, 0.0, 0.0, a.tile(), uncoil):
-				q.alpha = alpha
-				out.append(q)
-			continue
 		if fx == null:
 			for half in [-1, 1]:
 				out.append({"ring": RING_COLORS.get(a.stance_tree, Color.WHITE), "alpha": RING_ALPHA, "pos": a.move.pos,
@@ -329,6 +314,8 @@ static func apply_motion(item: Dictionary, fx: FxDef, since: float) -> Dictionar
 			item.lift = float(item.lift) + sin(phase * TAU) * fx.motion_amount
 		FxDef.Motion.FLICKER:
 			item.mirror = int(floor(phase)) % 2 == 1
+		FxDef.Motion.BLINK:
+			alpha *= 1.0 if fmod(phase, 1.0) < 0.5 else 0.2
 		FxDef.Motion.SWAY:
 			item.angle = sin(phase * TAU) * fx.motion_amount
 			item.rotate = true
@@ -361,20 +348,6 @@ static func projectile_dir(p: Dictionary) -> Vector2:
 	return to_end.normalized() if to_end.length_squared() > 0.0 else Vector2(p.get("dir", Vector2.RIGHT))
 
 
-## Called by WorldView with every event batch: casts of stance-5 Fire abilities.
-func on_casts(events: Array, abilities: Dictionary) -> void:
-	for e in events:
-		if e.get("type", "") != "cast":
-			continue
-		var a: AbilityDef = abilities.get(StringName(e.get("ability", "")))
-		if a == null or a.tree != "Fire" or a.stance != 5:
-			continue
-		var leave := {"at": float(e.get("at", _last_t))}
-		if e.has("point"):
-			leave.to = Vector2(e.point)
-		_dragon_leaves[int(e.get("source", -1))] = leave
-
-
 ## The pieces of a ribbon from `from` toward `to`, starting at the caster's hand.
 func ribbon_items(fx: FxDef, from: Vector2, to: Vector2, since: float, seed: int, reach: float, caster: Actor,
 		art_for: Callable, anim: String) -> Array:
@@ -392,9 +365,9 @@ func ribbon_items(fx: FxDef, from: Vector2, to: Vector2, since: float, seed: int
 ## A ribbon's quads plus its end pieces (tip, head, impact, hand burst), and a few
 ## particles thrown off it. `hand_lift`: the hand's height in levels.
 func ribbon_quads(fx: FxDef, from: Vector2, to: Vector2, since: float, seed: int, reach: float, hand_lift: float,
-		base_tile: Vector2i, uncoil := 0.0) -> Array:
+		base_tile: Vector2i) -> Array:
 	var out := []
-	var pts := RibbonPath.points(fx, from, to, since, seed, maxf(reach, from.distance_to(to)), hand_lift, uncoil)
+	var pts := RibbonPath.points(fx, from, to, since, seed, maxf(reach, from.distance_to(to)), hand_lift)
 	if pts.size() < 2:
 		return out
 	var alpha := fx.alpha_at(since)
@@ -585,5 +558,4 @@ func clear() -> void:
 	_events.clear()
 	_codes.clear()
 	_particles.clear()
-	_dragon_leaves.clear()
 	sense = {}

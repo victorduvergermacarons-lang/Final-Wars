@@ -1,0 +1,182 @@
+[gd_resource type="Resource" script_class="ZoneDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/zone_def.gd" id="s_zone"]
+[ext_resource type="Resource" path="res://content/prototype/lighting/lighting_test.tres" id="lighting"]
+[ext_resource type="Script" path="res://data/defs/zone_sprite.gd" id="s_sprite"]
+[ext_resource type="Texture2D" path="res://assets/prototype/lighting/pine_tree.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/prototype/lighting/apple_tree.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/prototype/lighting/sunstone_lamp.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/prototype/lighting/standing_lamp.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/prototype/lighting/wall_torch.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/prototype/lighting/stone_arch.png" id="tex_5"]
+
+[sub_resource type="Resource" id="sprite_0"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_0")
+tile = Vector2i(26, 3)
+feet = Vector2(15.0, 55.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_1"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_1")
+tile = Vector2i(28, 9)
+feet = Vector2(18.5, 48.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_2"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_0")
+tile = Vector2i(27, 22)
+feet = Vector2(15.0, 55.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_3"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_1")
+tile = Vector2i(22, 24)
+feet = Vector2(18.5, 48.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_4"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_0")
+tile = Vector2i(5, 23)
+feet = Vector2(15.0, 55.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_5"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_1")
+tile = Vector2i(11, 26)
+feet = Vector2(18.5, 48.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_6"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_0")
+tile = Vector2i(15, 22)
+feet = Vector2(15.0, 55.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_7"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_0")
+tile = Vector2i(28, 27)
+feet = Vector2(15.0, 55.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_8"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_1")
+tile = Vector2i(2, 28)
+feet = Vector2(18.5, 48.0)
+blocks = true
+
+[sub_resource type="Resource" id="sprite_9"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_5")
+tile = Vector2i(17, 13)
+feet = Vector2(20.0, 46.0)
+blocks = false
+over = true
+
+[sub_resource type="Resource" id="sprite_10"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_2")
+tile = Vector2i(5, 5)
+feet = Vector2(6.5, 50.0)
+blocks = true
+light = &"sunstone"
+light_at = Vector2(7.0, 4.0)
+
+[sub_resource type="Resource" id="sprite_11"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_2")
+tile = Vector2i(18, 7)
+feet = Vector2(6.5, 50.0)
+blocks = true
+light = &"sunstone"
+light_at = Vector2(7.0, 4.0)
+
+[sub_resource type="Resource" id="sprite_12"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_3")
+tile = Vector2i(24, 12)
+feet = Vector2(9.0, 45.0)
+blocks = true
+light = &"fire_lamp"
+light_at = Vector2(9.0, 4.0)
+
+[sub_resource type="Resource" id="sprite_13"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_4")
+tile = Vector2i(12, 14)
+feet = Vector2(5.5, 21.0)
+lift = -1.6
+offset = Vector2(0.5, 0.0)
+blocks = false
+light = &"torch"
+light_at = Vector2(6.0, 4.0)
+
+[sub_resource type="Resource" id="sprite_14"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_4")
+tile = Vector2i(15, 11)
+feet = Vector2(5.5, 21.0)
+lift = -1.6
+offset = Vector2(0.0, 0.5)
+blocks = false
+light = &"torch"
+light_at = Vector2(6.0, 4.0)
+
+[sub_resource type="Resource" id="sprite_15"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_4")
+tile = Vector2i(19, 11)
+feet = Vector2(5.5, 21.0)
+lift = -1.0
+offset = Vector2(0.5, 0.0)
+blocks = false
+light = &"torch"
+light_at = Vector2(6.0, 4.0)
+
+[sub_resource type="Resource" id="sprite_16"]
+script = ExtResource("s_sprite")
+texture = ExtResource("tex_4")
+tile = Vector2i(9, 2)
+feet = Vector2(5.5, 21.0)
+lift = -0.6
+offset = Vector2(0.5, 0.0)
+blocks = false
+light = &"torch"
+light_at = Vector2(6.0, 4.0)
+
+[resource]
+script = ExtResource("s_zone")
+id = &"lighting_test"
+display_name = "Lighting Test (prototype)"
+ambience = &"ambience_town"
+height_rows = PackedStringArray("666666666633333333330000000000", "666666666633333333330000000000", "666666666633333333330000000000", "666666666633333333330000000000", "666666666654333333330000000000", "666666666654333333330000000000", "666666666633333333332100000000", "666666666633333333332100000000", "666666666633333333330000000000", "666666666633333333330000000000", "333333333333333333330004000000", "333333333333777777330000000000", "333333333333733333330000000000", "333333333333733333330000000000", "333333733333733333330000000000", "333333333333733333330000000000", "333333333333733333330004000000", "333333333333333333330000000000", "333333333333333333330000000000", "333333333333333333330000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000", "000000000000000000000000000000")
+walk_rows = PackedStringArray("..............................", "..............................", "..............................", "..........................#...", "..............................", ".....#........................", "..............................", "..................#...........", "..............................", "............................#.", ".......................#......", "............######............", "............#...........#.....", "............#.................", "......#.....#.................", "............#.................", "............#..........#......", "..............................", "..............................", "..............................", "..............................", "..............................", "...............#...........#..", ".....#........................", "......................#.......", "..............................", "...........#..................", "............................#.", "..#...........................", "..............................")
+graveyards = Array[Vector2i]([Vector2i(27, 26)])
+hero_spawns = Array[Vector2i]([Vector2i(24, 7), Vector2i(25, 6), Vector2i(24, 8), Vector2i(26, 7)])
+sprites = Array[ExtResource("s_sprite")]([SubResource("sprite_0"), SubResource("sprite_1"), SubResource("sprite_2"), SubResource("sprite_3"), SubResource("sprite_4"), SubResource("sprite_5"), SubResource("sprite_6"), SubResource("sprite_7"), SubResource("sprite_8"), SubResource("sprite_9"), SubResource("sprite_10"), SubResource("sprite_11"), SubResource("sprite_12"), SubResource("sprite_13"), SubResource("sprite_14"), SubResource("sprite_15"), SubResource("sprite_16")])
+lighting = ExtResource("lighting")
+tileset = &"iso_basic"
+terrain_rows = PackedStringArray("rrrrrrrrrrccccccccckgggggggggg", "rrrrrrrrrrccccccccckgggggggggg", "rrrrrrrrrrccccccccckgggggggngg", "rrrrrrrrrrccccccccckggggggggng", "rrrrrrrrrrccccccccckgggggggggg", "rrrrrrrrrrccccccccckgggggggggg", "rrrrrrrrrrccccccccckccgggggggg", "rrrrrrrrrrccccccccckccpppppppp", "rrrrrrrrrrccccccccckgggggpgggg", "rrrrrrrrrrccccccccckgggggpgggg", "ccccccccccccccccccckgggsgpgggg", "ccccccccccccoooooockgggggpgggg", "ccccccccccccocccccckgggggpgggg", "ccccccccccccoccccpppgggggpgggg", "ccccccscccccocccccckgggggpgggg", "ccccccccccccocccccckgggggpgggg", "ccccccccccccocccccckgggsgpgggg", "ccccccccccccccccccckgggggpgggg", "ccccccccccccccccccckgggggpgggg", "kkkkkkkkkkkkkkkkkkkkgggggpgggg", "gggggggggggggggggggggggggpgggg", "gggggggggggggggggggggggggpgggg", "ggggggggggggggggggggggnggpgggg", "gggggggggggggggggggggggngpgggg", "gggggggggggggggggggggggggpgggg", "ggngggggggggggnggggggggggpgggg", "gggngggggggggggggggggggggggggg", "gggggggggggggggggggggggggggggg", "gggggggggggggggggggggggggggggg", "gggggggggggggggggggggggggggggg")
+terrain_legend = {
+"g": "grass",
+"n": "dark_grass",
+"p": "path",
+"c": "cobble",
+"r": "rocky_ground",
+"k": "grey_rock",
+"s": "stone_wall",
+"o": "wood_wall"
+}
+prop_rows = PackedStringArray("..............................", "..............................", "..............................", ".......................f......", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "............................f.", "..............................", "..............................", "..............................", "..............................", "...........................f..", "..............................", "..............................", "..............................", "....f.........................", "..............................", "..............................", "..............................", ".....................f........", ".........f....................", "..............................", "..............................")
+prop_legend = {
+"f": "flowers"
+}
+sight_rows = PackedStringArray("..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................", "..............................")

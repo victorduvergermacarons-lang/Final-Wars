@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-250 keys, 13 with a file, 237 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+302 keys, 13 with a file, 289 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -230,19 +230,43 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 |-----|-----------|------|
 | `fire_blazing_combo_cast` | Blazing Combo is used | **missing** |
 | `fire_blazing_combo_hit` | Blazing Combo lands on someone | **missing** |
+| `fire_breath_of_fire_cast` | Breath of Fire is used | **missing** |
+| `fire_breath_of_fire_hit` | Breath of Fire lands on someone | **missing** |
 | `fire_burning_ground_burn_hit` | Burning Ground: its ground zone hurts someone standing in it | **missing** |
 | `fire_burning_ground_cast` | Burning Ground is used | **missing** |
+| `fire_combustion_blast_cast` | Combustion Blast is used | **missing** |
+| `fire_combustion_blast_hit` | Combustion Blast lands on someone | **missing** |
 | `fire_dart_cast` | Fire Dart is used | **missing** |
 | `fire_dart_hit` | Fire Dart lands on someone | **missing** |
 | `fire_fireball_cast` | Fireball is used | **missing** |
 | `fire_fireball_hit` | Fireball lands on someone | **missing** |
 | `fire_flame_dash_burn_hit` | Flame Dash: its ground zone hurts someone standing in it | **missing** |
 | `fire_flame_dash_cast` | Flame Dash is used | **missing** |
+| `fire_flame_wheel_cast` | Flame Wheel is used | **missing** |
+| `fire_flame_wheel_hit` | Flame Wheel lands on someone | **missing** |
+| `fire_inferno_burn_hit` | Inferno: its ground zone hurts someone standing in it | **missing** |
+| `fire_inferno_cast` | Inferno is used | **missing** |
+| `fire_jet_propulsion_cast` | Jet Propulsion is used | **missing** |
+| `fire_jet_propulsion_landing_cast` | Jet Propulsion landing is used | **missing** |
+| `fire_jet_propulsion_landing_hit` | Jet Propulsion landing lands on someone | **missing** |
 | `fire_kick_cast` | Fire Kick is used | **missing** |
 | `fire_kick_hit` | Fire Kick lands on someone | **missing** |
+| `fire_lightning_bolt_cast` | Lightning Bolt is used | **missing** |
+| `fire_lightning_bolt_hit` | Lightning Bolt lands on someone | **missing** |
+| `fire_overheat_burst_cast` | Overheat burst is used | **missing** |
+| `fire_overheat_burst_hit` | Overheat burst lands on someone | **missing** |
+| `fire_overheat_cast` | Overheat is used | **missing** |
+| `fire_phoenix_kick_cast` | Phoenix Kick is used | **missing** |
+| `fire_phoenix_kick_fire_cast` | Phoenix Kick fire is used | **missing** |
+| `fire_phoenix_kick_fire_hit` | Phoenix Kick fire lands on someone | **missing** |
+| `fire_phoenix_kick_landing_cast` | Phoenix Kick landing is used | **missing** |
+| `fire_phoenix_kick_landing_hit` | Phoenix Kick landing lands on someone | **missing** |
 | `fire_punch_cast` | Fire Punch is used | **missing** |
 | `fire_punch_hit` | Fire Punch lands on someone | **missing** |
 | `fire_scorch_cast` | Scorch is used | **missing** |
+| `fire_solar_zenith_cast` | Solar Zenith is used | **missing** |
+| `fire_stream_cast` | Fire Stream is used | **missing** |
+| `fire_stream_hit` | Fire Stream lands on someone | **missing** |
 | `fire_sun_warrior_s_breath_cast` | Sun Warrior's Breath is used | **missing** |
 | `fire_whip_cast` | Fire Whip is used | **missing** |
 | `fire_whip_hit` | Fire Whip lands on someone | **missing** |
@@ -252,10 +276,15 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | Key | Plays when | File |
 |-----|-----------|------|
 | `water_flow_state_cast` | Flow State is used | **missing** |
+| `water_frost_ring_cast` | Frost Ring is used | **missing** |
+| `water_frost_ring_hit` | Frost Ring lands on someone | **missing** |
 | `water_frost_shard_cast` | Frost Shard is used | **missing** |
 | `water_frost_shard_hit` | Frost Shard lands on someone | **missing** |
 | `water_healing_touch_cast` | Healing Touch is used | **missing** |
 | `water_healing_touch_hit` | Healing Touch lands on someone | yes |
+| `water_ice_prison_cast` | Ice Prison is used | **missing** |
+| `water_ice_prison_hit` | Ice Prison lands on someone | **missing** |
+| `water_ice_slide_cast` | Ice Slide is used | **missing** |
 | `water_ice_spikes_cast` | Ice Spikes is used | **missing** |
 | `water_ice_spikes_hit` | Ice Spikes lands on someone | **missing** |
 | `water_leeching_tide_cast` | Leeching Tide is used | **missing** |
@@ -266,6 +295,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `water_shield_hit` | Water Shield lands on someone | **missing** |
 | `water_soothing_mist_cast` | Soothing Mist is used | **missing** |
 | `water_tidal_blessing_cast` | Tidal Blessing is used | **missing** |
+| `water_tidal_resurgence_cast` | Tidal Resurgence is used | **missing** |
 | `water_whip_cast` | Water Whip is used | **missing** |
 | `water_whip_hit` | Water Whip lands on someone | yes |
 
@@ -276,14 +306,25 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `earth_armor_cast` | Earth Armor is used | **missing** |
 | `earth_boulder_shield_cast` | Boulder Shield is used | **missing** |
 | `earth_boulder_shield_hit` | Boulder Shield lands on someone | **missing** |
+| `earth_earthquake_cast` | Earthquake is used | **missing** |
+| `earth_earthquake_hit` | Earthquake lands on someone | **missing** |
+| `earth_leap_cast` | Earth Leap is used | **missing** |
+| `earth_leap_hit` | Earth Leap lands on someone | **missing** |
 | `earth_metalbending_cast` | Metalbending is used | **missing** |
 | `earth_raise_pillar_cast` | Raise Pillar is used | **missing** |
 | `earth_rock_throw_cast` | Rock Throw is used | **missing** |
 | `earth_rock_throw_hit` | Rock Throw lands on someone | **missing** |
 | `earth_rumbling_taunt_cast` | Rumbling Taunt is used | **missing** |
+| `earth_seismic_blast_cast` | Seismic Blast is used | **missing** |
+| `earth_seismic_blast_hit` | Seismic Blast lands on someone | **missing** |
 | `earth_seismic_stomp_cast` | Seismic Stomp is used | **missing** |
 | `earth_seismic_stomp_hit` | Seismic Stomp lands on someone | **missing** |
+| `earth_sinkhole_cast` | Sinkhole is used | **missing** |
+| `earth_sinkhole_hit` | Sinkhole lands on someone | **missing** |
+| `earth_stone_fist_cast` | Stone Fist is used | **missing** |
+| `earth_stone_fist_hit` | Stone Fist lands on someone | **missing** |
 | `earth_stone_skin_cast` | Stone Skin is used | **missing** |
+| `earth_unbreakable_defense_cast` | Unbreakable Defense is used | **missing** |
 | `earth_wall_cast` | Earth Wall is used | **missing** |
 | `earth_wall_hit` | Earth Wall lands on someone | **missing** |
 
@@ -291,13 +332,24 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 | Key | Plays when | File |
 |-----|-----------|------|
+| `air_airflow_cast` | Airflow is used | **missing** |
+| `air_airflow_hit` | Airflow lands on someone | **missing** |
 | `air_blast_cast` | Air Blast is used | **missing** |
 | `air_blast_hit` | Air Blast lands on someone | **missing** |
+| `air_cyclone_spin_cast` | Cyclone Spin is used | **missing** |
+| `air_cyclone_spin_hit` | Cyclone Spin lands on someone | **missing** |
 | `air_gust_cast` | Gust is used | yes |
 | `air_gust_hit` | Gust lands on someone | **missing** |
 | `air_palm_cast` | Air Palm is used | **missing** |
 | `air_palm_hit` | Air Palm lands on someone | yes |
+| `air_scooter_cast` | Air Scooter is used | **missing** |
 | `air_step_cast` | Air Step is used | **missing** |
+| `air_suffocate_cast` | Suffocate is used | **missing** |
+| `air_suffocating_grip_cast` | Suffocating Grip is used | **missing** |
+| `air_suffocating_grip_hit` | Suffocating Grip lands on someone | **missing** |
+| `air_tornado_cast` | Tornado is used | **missing** |
+| `air_wind_fists_cast` | Wind Fists is used | **missing** |
+| `air_wind_fists_hit` | Wind Fists lands on someone | **missing** |
 
 ### Creatures (audio/sfx/creatures)
 

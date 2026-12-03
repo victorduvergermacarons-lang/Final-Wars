@@ -1,9 +1,11 @@
 class_name SlotButton
 extends Control
-## One action bar slot: click to use, right-click to clear, drag to move (or off
-## the bar to clear), drop an ability from the spellbook onto it. Draws its own cooldown sweep.
+## One slot of the ability wheel: click to use, right-click to clear, drag to move
+## (or off the wheel to clear), drop an ability from the spellbook onto it. Draws its
+## own cooldown sweep and the button that fires it (keyboard or controller, whichever
+## was used last).
 
-const SIZE := Vector2(56, 56)
+const SIZE := Vector2(64, 64)
 const TINTS := {
 	Targeting.Usability.READY: Color(0.22, 0.24, 0.3),
 	Targeting.Usability.COOLDOWN: Color(0.22, 0.24, 0.3),
@@ -44,11 +46,28 @@ func _process(_delta: float) -> void:
 
 ## For item slots, the consumable (else null).
 func _item() -> ItemDef:
+	if not _kit().is_empty():
+		return null
 	var id := hud.client.action_bar.slots[index]
 	return ContentDB.items.get(ActionBarModel.item_id_of(id)) if ActionBarModel.is_item_slot(id) else null
 
 
+## The element kit's entry for this button ({} if the kit doesn't cover it).
+func _kit() -> Dictionary:
+	return hud.input.kit_entry(index) if hud.input != null else {}
+
+
+## The kit ability a press would use now: the tap, the combo's next step, the charge.
+func _kit_ability(e: Dictionary) -> AbilityDef:
+	if e.has("combo"):
+		return e.combo[0]
+	return e.get("tap", e.get("held", e.get("charge", e.get("grow", e.get("hold")))))
+
+
 func _ability() -> AbilityDef:
+	var kit := _kit()
+	if not kit.is_empty():
+		return _kit_ability(kit)
 	var id := hud.client.action_bar.slots[index]
 	if id == &"" or ActionBarModel.is_stance_slot(id):
 		return null
@@ -75,7 +94,7 @@ func _draw_stance(rect: Rect2, entry: StringName, hero: Hero) -> void:
 	draw_rect(rect, c.lightened(0.4) if held else c, false, 3.0 if held else 1.0)
 	_text(String(st[0]).left(1), Vector2(6, 22), 18, c.lightened(0.5))
 	_text(str(st[1]), Vector2(size.x * 0.5 - 4, size.y - 9), 22, Color.WHITE)
-	_text(hud.client.action_bar.key_label(index), Vector2(size.x - 14, 13), 11, Color(0.85, 0.85, 0.9))
+	_text(InputActions.hint(InputActions.slot_action(index)), Vector2(size.x - 14, 13), 11, Color(0.85, 0.85, 0.9))
 
 
 func _draw() -> void:
@@ -94,8 +113,7 @@ func _draw() -> void:
 		usable = Targeting.usability(hero, ability, hud.session.get_actor(hud.client.target_id),
 				hud.session.grid(), hud.session.rules(), now, hud.session.actors())
 	draw_rect(rect, TINTS[usable] if ability != null else Color(0.1, 0.1, 0.12, 0.8))
-	var hovered := hud.bind_mode and hud.hovered_slot == index
-	draw_rect(rect, Color(1, 0.85, 0.2) if hovered else Color(0.5, 0.5, 0.55), false, 2.0 if hovered else 1.0)
+	draw_rect(rect, Color(0.5, 0.5, 0.55), false, 1.0)
 	if ability != null:
 		# Its icon (a potion's item icon) at a whole screen scale, centred; the
 		# ability's name only where there is no icon (Sword, Bow, Hammer arts).
@@ -120,21 +138,40 @@ func _draw() -> void:
 				_draw_sweep(rect, frac)
 			if cd > hero.cooldowns.gcd_remaining(now) and cd > 0.0:
 				_text("%d" % ceili(cd) if cd >= 1.0 else "%.1f" % cd, Vector2(size.x * 0.5 - 8, size.y * 0.5 + 6), 16, Color(1, 1, 0.6))
-	_text(hud.client.action_bar.key_label(index), Vector2(size.x - 14, 13), 11, Color(0.85, 0.85, 0.9))
-	if ability != null and ability.stance > 0 and STANCE_COLORS.has(ability.tree):
-		_draw_stance_badge(ability, hero)
+	var key := InputActions.hint(InputActions.slot_action(index))
+	var w := _font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	_text(key, Vector2(size.x - w - 4, 13), 11, Color(0.85, 0.85, 0.9))
+	# The kit's second use of the button: hold (or a combo's or charge's note).
+	var kit := _kit()
+	var second := ""
+	if kit.has("hold"):
+		second = "hold: " + kit.hold.display_name
+	elif kit.has("combo"):
+		second = " > ".join(kit.combo.map(func(a): return a.display_name.get_slice(" ", 1).left(5)))
+	elif kit.has("charge"):
+		second = "hold to grow"
+	if second != "":
+		_text(second.left(16), Vector2(3, 25), 9, Color(0.75, 0.85, 1.0))
+	# A held button fills a ring toward its hold (or its charge).
+	var p: float = hud.input.hold_progress(index) if hud.input != null else -1.0
+	if p >= 0.0:
+		draw_arc(rect.get_center(), size.x * 0.46, -PI / 2.0, -PI / 2.0 + TAU * p, 32, Color(1, 0.85, 0.3), 3.0)
+	# Its name under the square (user, 2026-11-29), centred, cut to NAME_WIDTH.
+	if ability != null:
+		_draw_name(ability.display_name if ability.display_name != "" else String(ability.id))
 
 
-## A bending ability's stance in the slot's corner (its element's colour and the
-## stance number), lit while that stance is held: pressing an ability of another
-## stance enters that stance first (2026-11-28).
-func _draw_stance_badge(ability: AbilityDef, hero: Hero) -> void:
-	var c: Color = STANCE_COLORS[ability.tree]
-	var held: bool = hero != null and hero.stance_tree == ability.tree and hero.stance == ability.stance
-	var box := Rect2(Vector2(2, size.y - 16), Vector2(14, 14))
-	draw_rect(box, c.darkened(0.1 if held else 0.6))
-	draw_rect(box, c.lightened(0.5) if held else c.darkened(0.2), false, 1.0)
-	_text(str(ability.stance), box.position + Vector2(4, 12), 11, Color.WHITE if held else Color(0.8, 0.8, 0.85))
+## Room under each square for its name (the wheel leaves it free).
+const NAME_HEIGHT := 14.0
+const NAME_WIDTH := 92.0
+const NAME_FONT := 11
+
+
+func _draw_name(n: String) -> void:
+	while n.length() > 3 and _font.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_FONT).x > NAME_WIDTH:
+		n = n.left(n.length() - 2) + "."
+	var w := _font.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_FONT).x
+	_text(n, Vector2((size.x - w) * 0.5, size.y + NAME_HEIGHT - 2.0), NAME_FONT, Color(1, 0.95, 0.8))
 
 
 func _draw_sweep(rect: Rect2, fraction: float) -> void:
@@ -183,7 +220,7 @@ static func _tooltip(a: AbilityDef) -> String:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and not hud.bind_mode:
+	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			hud.input.use_slot(index)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
@@ -192,11 +229,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_MOUSE_ENTER:
-		hud.hovered_slot = index
-	elif what == NOTIFICATION_MOUSE_EXIT and hud.hovered_slot == index:
-		hud.hovered_slot = -1
-	elif what == NOTIFICATION_DRAG_END and _dragging:
+	if what == NOTIFICATION_DRAG_END and _dragging:
 		_dragging = false
 		if not get_viewport().gui_is_drag_successful():
 			drop_off_bar()
@@ -224,6 +257,8 @@ func _get_drag_data(_at: Vector2) -> Variant:
 func _can_drop_data(_at: Vector2, data: Variant) -> bool:
 	if typeof(data) != TYPE_DICTIONARY:
 		return false
+	if not _kit().is_empty():
+		return false # the element kit decides this button
 	if data.has("item_from"):
 		return _dragged_consumable(data) != null
 	return data.has("slot") or data.has("ability")

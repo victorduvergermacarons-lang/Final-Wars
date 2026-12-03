@@ -23,6 +23,7 @@ var settings_window: SettingsWindow
 func _ready() -> void:
 	Audio.set_context(MusicTrackDef.Context.TITLE)
 	Audio.set_ambience(&"")
+	add_child(PadMenuFocus.new(self)) # a controller can work the menu (2026-11-29)
 	# Written in the menu book: the title and your character on the left page,
 	# how to play on the right.
 	var book := BookView.new(false)
@@ -50,6 +51,7 @@ func _ready() -> void:
 	_new_name = LineEdit.new()
 	_new_name.placeholder_text = "New character name"
 	_new_name.max_length = 16
+	_new_name.focus_mode = Control.FOCUS_CLICK # the D-pad skips text fields
 	_new_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	create_row.add_child(_new_name)
 	create_row.add_child(_button("Create", _on_create))
@@ -84,6 +86,7 @@ func _ready() -> void:
 		box.add_child(_button("Map Editor", func(): map_editor_requested.emit()))
 	box.add_child(_button("Settings", func():
 		settings_window.visible = not settings_window.visible))
+	box.add_child(_button("Exit Game", quit_game))
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -102,6 +105,12 @@ func _page(page: Control) -> VBoxContainer:
 	box.add_theme_constant_override("separation", 10)
 	page.add_child(box)
 	return box
+
+
+## Exit Game (2026-11-28): closes the game from the title menu (nothing is running
+## yet, so there is nothing to save).
+func quit_game() -> void:
+	get_tree().quit()
 
 
 func show_status(text: String) -> void:
@@ -196,6 +205,7 @@ func _field(parent: Control, label_text: String, value: String) -> LineEdit:
 	parent.add_child(label)
 	var edit := LineEdit.new()
 	edit.text = value
+	edit.focus_mode = Control.FOCUS_CLICK # the D-pad skips text fields
 	parent.add_child(edit)
 	return edit
 

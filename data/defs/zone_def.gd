@@ -36,6 +36,10 @@ extends Resource
 ## Placeholder objects (wells, tents, carts…) drawn as shapes with labels; they
 ## block their tile (baked into walk_rows / sight_rows for tiled zones).
 @export var decor: Array[ZoneDecor] = []
+## Scenery drawn from its own picture (trees, archways, lamps; ZoneSprite).
+@export var sprites: Array[ZoneSprite] = []
+## Lighting (day and night, lamps, shadows, normal maps); null = drawn as always.
+@export var lighting: LightingDef
 ## Dungeons: a way out that opens once every enemy in the copy is dead (the
 ## Silent Shaft: a portal in the Foreman's chamber back to Deepcut's mine
 ## entrance); null = none. It works like any exit, for every hero who steps on it.
@@ -120,11 +124,24 @@ func decor_at(p: Vector2i) -> ZoneDecor:
 
 
 var _decor_by_tile := {}
+var _sprites_by_tile := {}
+
+
+## The scenery pieces standing on tile `p` (ZoneSprite), possibly none.
+func sprites_at(p: Vector2i) -> Array:
+	if _sprites_by_tile.is_empty() and not sprites.is_empty():
+		for sp in sprites:
+			if sp != null:
+				if not _sprites_by_tile.has(sp.tile):
+					_sprites_by_tile[sp.tile] = []
+				_sprites_by_tile[sp.tile].append(sp)
+	return _sprites_by_tile.get(p, [])
 
 
 ## Objects were moved (the map editor): look them up afresh.
 func forget_decor_cache() -> void:
 	_decor_by_tile.clear()
+	_sprites_by_tile.clear()
 
 
 ## The terrain kind at `p` ("" outside the map or without a terrain layer).
@@ -140,10 +157,14 @@ func terrain_at(p: Vector2i) -> String:
 ## Slippery tiles (a terrain's "friction" below 1 in its tileset), baked with the
 ## walk rows: tile -> friction. None today.
 var friction_tiles := {}
+## Water tiles (the tileset's water terrains, no blocking prop or decor on them),
+## baked with the walk rows: tile -> true. Hovering units cross them.
+var water_tiles := {}
 
 
 func bake_walkability(ts: TilesetData) -> void:
 	friction_tiles = {}
+	water_tiles = {}
 	var walk: PackedStringArray = []
 	var sight: PackedStringArray = []
 	for y in terrain_rows.size():
@@ -154,6 +175,8 @@ func bake_walkability(ts: TilesetData) -> void:
 			var baked := bake_tile(ts, p)
 			if baked.friction != 1.0:
 				friction_tiles[p] = baked.friction
+			if baked.get("water", false):
+				water_tiles[p] = true
 			wrow += "." if baked.walkable else "#"
 			srow += "#" if baked.blocks_sight else "."
 		walk.append(wrow)
@@ -179,7 +202,11 @@ func bake_tile(ts: TilesetData, p: Vector2i) -> Dictionary:
 	if d != null:
 		walkable = walkable and not d.blocks_walk()
 		blocks = blocks or d.blocks_sight()
-	return {"walkable": walkable, "blocks_sight": blocks, "friction": ts.terrain_friction(terrain)}
+	for sp in sprites_at(p):
+		walkable = walkable and not sp.blocks
+		blocks = blocks or sp.blocks_sight
+	var water := ts.is_water_terrain(terrain) and not blocks and d == null
+	return {"walkable": walkable, "blocks_sight": blocks, "friction": ts.terrain_friction(terrain), "water": water}
 
 
 ## Problems with the terrain layer against its tileset (empty = fine).

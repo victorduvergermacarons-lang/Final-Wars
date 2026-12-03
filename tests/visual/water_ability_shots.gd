@@ -202,7 +202,7 @@ func _run() -> void:
 		await _wait(1.5)
 		await _shot("w4_19_shield_home")
 	if only == "" or only == "shard":
-		await _ready_again()
+		await _ready_again(2) # Ice mode: off the hoop since the merge with the kits (2026-11-29)
 		_cast(&"W04", dummy, dummy.move.pos)
 		var waited := 0.0
 		for when in [0.05, 0.12, 0.2, 0.3, 0.45, 0.7]:

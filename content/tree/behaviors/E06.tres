@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="2_def"]
+[ext_resource type="Resource" path="res://content/buffs/sinkhole_stuck.tres" id="b0"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("1_eff")
+damage_type = 0
+base_amount = -1
+sheet_scaling = true
+power = 0.4
+
+[sub_resource type="Resource" id="eff_1"]
+script = ExtResource("1_eff")
+kind = 4
+buff = ExtResource("b0")
+
+[sub_resource type="Resource" id="eff_2"]
+script = ExtResource("1_eff")
+kind = 16
+applies = 2
+base_amount = -1
+duration_seconds = 2
+
+[resource]
+script = ExtResource("2_def")
+id = &"E06"
+max_range = 3
+mana_cost = 8
+targeting = 3
+requires_line_of_sight = false
+effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("eff_1"), SubResource("eff_2")])

@@ -286,6 +286,28 @@ func add_npc(def: NpcDef, tile: Vector2i, facing: Vector2i = Vector2i.DOWN) -> N
 
 ## A ground zone owned by `source` (an encounter's greyed tiles): applies
 ## `zone_ability` to whoever stands on `tiles` every `tick` seconds until `until`.
+## The tiles a segment crosses (a leap's path), in order from `a`.
+func _segment_tiles(a: Vector2, b: Vector2) -> Array:
+	var out := []
+	var n := maxi(ceili(a.distance_to(b) / 0.25), 1)
+	for i in n + 1:
+		var t := MoveState.tile_of(a.lerp(b, float(i) / n))
+		if grid.in_bounds(t) and grid.has_tile(t) and not out.has(t):
+			out.append(t)
+	return out
+
+
+## A leap's burning ground where it went and where it landed (AbilityDef.landing_zone_ability).
+func _landing_zone(caster: Actor, ability: AbilityDef, trail: Array, center: Vector2, radius: float) -> void:
+	var tiles: Array = trail.duplicate()
+	for t in Hitbox.tiles_in(grid, Hitbox.outline("circle", center, Vector2.RIGHT, radius, 0.0, center)):
+		if not tiles.has(t):
+			tiles.append(t)
+	tiles = tiles.filter(func(t): return grid.is_walkable(t))
+	if not tiles.is_empty():
+		add_ground_zone(caster.id, tiles, ability, ability.landing_zone_ability, 1.0, now + ability.landing_zone_seconds)
+
+
 func add_ground_zone(source: int, tiles: Array, ability: AbilityDef, zone_ability: AbilityDef, tick: float,
 		until: float) -> void:
 	ctx.requests.append({"type": "zone", "source": source, "tiles": tiles, "ability": ability,
@@ -391,6 +413,8 @@ func step() -> Array[Dictionary]:
 	_update_pending_hits()
 	_update_terrain_and_zones()
 	_tick_heals_over_time()
+	_tick_periodic_buffs()
+	_land_chain_hops()
 	_update_combat_state()
 	drops.expire(now)
 	_update_rolls()
@@ -412,7 +436,12 @@ func step() -> Array[Dictionary]:
 	_track_water()
 	_watch_water_shields()
 	for id in _sorted(ctx.actors):
-		ctx.actors[id].buffs.expire(now)
+		var owner: Actor = ctx.actors[id]
+		owner.buffs.expire(now)
+		# A buff's end ability (Overheat's burst), from whoever applied it, on the owner.
+		for en in owner.buffs.ended:
+			_end_buff_ability(owner, en)
+		owner.buffs.ended.clear()
 	_record_history()
 	ctx.record_positions()
 	return _events
@@ -458,7 +487,13 @@ func _move_heroes() -> void:
 			wish = _walk_wish(hero, dt)
 		# Walking while casting slows the hero (Mover.cast_move_factor) instead of
 		# cancelling; a fall still cancels, and knockbacks do where they're resolved.
-		var r := Mover.step(hero, wish, dt, grid, rules, now)
+		var flying := hero.buffs.is_flying(now)
+		var r := Mover.step(hero, wish, dt, grid, rules, now, flying)
+		if flying:
+			hero.set_meta("was_flying", true)
+		elif hero.has_meta("was_flying"):
+			hero.remove_meta("was_flying")
+			_land_from_flight(hero)
 		if r.fell:
 			cancel_cast(hero, "moved")
 			emit({"type": "fall", "target": hero.id, "levels": m.z})
@@ -523,7 +558,7 @@ func _walk_wish(hero: Hero, dt: float) -> Vector2:
 	if d.length() <= reach or now > hero.walk_deadline:
 		if d.length() <= reach and Mover.speed_of(hero, rules, now) > 0.0:
 			m.pos = hero.walk_target
-			Mover.resolve_terrain(hero, grid, false, hero.buffs.is_gliding(now))
+			Mover.resolve_terrain(hero, grid, hero.buffs.is_flying(now), hero.buffs.is_gliding(now), now)
 		m.vel = Vector2.ZERO
 		hero.walk_target = null
 		return Vector2.ZERO
@@ -592,7 +627,8 @@ func _separate_units() -> void:
 			Mover.separate_pair(h, other, h.move.gliding or (h is Enemy and not h.casting.is_empty()), fixed)
 	for h in list:
 		if not h.move.gliding:
-			Mover.resolve_terrain(h, grid, h is Enemy and (h as Enemy).airborne(now), h.buffs.is_gliding(now))
+			var flies: bool = (h is Enemy and (h as Enemy).airborne(now)) or (h is Hero and h.buffs.is_flying(now))
+			Mover.resolve_terrain(h, grid, flies, h.buffs.is_gliding(now), now)
 
 
 # --- Dungeons: party wipes ---------------------------------------------------------
@@ -726,7 +762,13 @@ func intent_ack(hero_id: int) -> int:
 	return _acks.get(hero_id, 0)
 
 
+## The last point each hero aimed a cast at (fire physics: the looks go there).
+var _cast_aims := {}
+
+
 func emit(event: Dictionary) -> void:
+	if event.get("type", "") in ["cast", "release"] and not event.has("fire"):
+		_add_fire_look(event)
 	_events.append(event)
 	_record(event)
 	# Shoved or pulled: the hero drops its stance (crowd control, stance rework).
@@ -870,7 +912,8 @@ func cast(caster: Actor, ability: AbilityDef, target: Actor, aim: Variant = null
 func _cast_targeted(caster: Actor, ability: AbilityDef, target: Actor, aim: Variant) -> AbilityResolver.Result:
 	var timed := ability.cast_seconds > 0.0 or ability.windup_seconds > 0.0 or ability.channel_seconds > 0.0 \
 			or _has_timing_bar(caster, ability)
-	if timed:
+	# Instant hero combat keeps only ultimates' bars and held channels.
+	if timed and not (rules.action_combat and caster is Hero and not ability.ultimate and not ability.held):
 		return _start_timed_cast(caster, ability, target, aim)
 	if caster is Hero and ability.release_delay_seconds > 0.0 and ability.timing_bar == null:
 		return _release_now(caster as Hero, ability, target, aim) # (bars switched off: at once, as before)
@@ -885,10 +928,12 @@ func _release_now(hero: Hero, ability: AbilityDef, target: Actor, aim: Variant) 
 	var r := CastResolver.validate(ctx, hero, ability, target, aim)
 	if r != AbilityResolver.Result.OK:
 		return r
+	if _locks_on(hero, ability, target):
+		aim = target.move.pos # Fire Whip at the selected enemy
 	var point: Variant = CastResolver.aim_point(hero, target, aim)
 	CastResolver.face_cast(hero, ability, target, aim)
 	if ability.on_gcd:
-		hero.cooldowns.trigger_gcd(now, rules.gcd_seconds * hero.buffs.cooldown_multiplier(now))
+		hero.cooldowns.trigger_gcd(now, rules.gcd_for(hero) * hero.buffs.cooldown_multiplier(now))
 	if ability.water_whole_rope and WaterBending.uses_stance_water(ability):
 		WaterBending.send_out(hero, ability, now, target.id if target != null else hero.id)
 	var t_id := target.id if target != null else -1
@@ -902,9 +947,15 @@ func _release_now(hero: Hero, ability: AbilityDef, target: Actor, aim: Variant) 
 	return AbilityResolver.Result.OK
 
 
+## Whether `ability` goes at `target` rather than the mouse (AbilityDef.prefers_target):
+## a living enemy of the caster.
+func _locks_on(caster: Actor, ability: AbilityDef, target: Actor) -> bool:
+	return ability.prefers_target and target != null and target != caster and target.alive and caster.is_hostile_to(target)
+
+
 ## Only heroes play timing bars (enemies cast those abilities straight away).
 func _has_timing_bar(caster: Actor, ability: AbilityDef) -> bool:
-	return caster is Hero and ability.timing_bar != null and rules.timing_bars_enabled
+	return caster is Hero and ability.timing_bar != null and rules.timing_bars_enabled 			and (not rules.action_combat or ability.ultimate)
 
 
 ## Starts a cast time, wind-up, channel or timing bar (see AbilityDef). Cast times
@@ -927,7 +978,7 @@ func _start_timed_cast(caster: Actor, ability: AbilityDef, target: Actor, aim: V
 	var gcd_before := caster.cooldowns.gcd_timer()
 	if kind == "cast" or kind == "timing":
 		if ability.on_gcd:
-			caster.cooldowns.trigger_gcd(now, rules.gcd_seconds * caster.buffs.cooldown_multiplier(now))
+			caster.cooldowns.trigger_gcd(now, rules.gcd_for(caster) * caster.buffs.cooldown_multiplier(now))
 	else:
 		AbilityResolver.pay(ctx, caster, ability)
 	caster.casting = {"ability": ability, "target": target.id if target != null else -1, "aim": point,
@@ -1004,6 +1055,17 @@ func _update_casts() -> void:
 			"channel":
 				while not a.casting.is_empty() and now + 0.0001 >= c.next_tick and c.next_tick <= c.end + 0.0001:
 					c.next_tick += ability.channel_tick_seconds
+					if ability.held and ability.uses_hitbox() and ability.hitbox.is_aimed():
+						# A held stream (Fire Stream, Airflow) follows where its caster aims.
+						c.aim = a.move.pos + Vector2.from_angle(a.aim_angle) * maxf(ability.hitbox.reach, 1.0)
+					if ability.channel_mana_per_second > 0.0:
+						# Fire Stream drains its mana as it flows; out of mana, it stops.
+						var cost := ability.channel_mana_per_second * ability.channel_tick_seconds
+						if a.mana + 0.0001 < cost:
+							a.casting = {}
+							emit({"type": "channel_end", "source": a.id, "ability": ability.id, "why": "mana"})
+							break
+						a.mana -= cost
 					var tick_ok := _finish_cast(a, ability, target, c.aim, CastResolver.Pay.FREE, c.bonus)
 					if a is Hero and ability.water_per_tick > 0 and tick_ok == AbilityResolver.Result.OK:
 						_to_pouch(a as Hero, ability.water_per_tick) # Leeching Tide draws water home
@@ -1049,6 +1111,16 @@ func _intent_timing_press(hero: Hero, at: float, aim: Variant = null) -> String:
 ## Esc: the hero stops casting (walking no longer does). A cast or timing bar has
 ## paid nothing yet, so its global cooldown is given back; a wind-up or channel was
 ## paid up front and stays paid.
+## The mouse while a channel that follows it flows (Fire Stream): its aim and facing.
+func _intent_channel_aim(hero: Hero, aim: Vector2) -> String:
+	var c: Dictionary = hero.casting
+	if c.is_empty() or c.kind != "channel" or not c.ability.channel_follows_aim:
+		return ""
+	c.aim = aim
+	CastResolver.face_cast(hero, c.ability, null, aim)
+	return ""
+
+
 func _intent_cancel_cast(hero: Hero) -> String:
 	var c: Dictionary = hero.casting
 	if c.is_empty():
@@ -1208,7 +1280,12 @@ func _update_releases() -> void:
 		ctx.timing_power = r.power
 		ctx.release_locked = true
 		_release_events = []
+		var locked := get_actor(r.target)
+		if _locks_on(caster, r.ability, locked):
+			r.aim = locked.move.pos # where it is now: the whip follows it
+			ctx.locked_target = locked
 		var res := _finish_cast(caster, r.ability, get_actor(r.target), r.aim, CastResolver.Pay.COMPLETE, r.bonus)
+		ctx.locked_target = null
 		if caster is Hero and r.ability.water_back == AbilityDef.WaterBack.UNUSED_HEAL \
 				and (caster as Hero).water_out.get("ability", &"") == r.ability.id:
 			# Healing Touch: the share of the heal full health turned away comes back.
@@ -1226,6 +1303,52 @@ func _update_releases() -> void:
 			emit({"type": "cast_failed", "source": caster.id, "ability": r.ability.id,
 					"reason": AbilityResolver.Result.keys()[res].to_lower()})
 	_releases = waiting
+
+
+## Jet Propulsion ended (fire physics): the hero comes down on the nearest walkable tile
+## (from where it hovers, out to 6 tiles).
+func _land_from_flight(hero: Hero) -> void:
+	var t := hero.tile()
+	if grid.is_walkable(t) and not Mover.blocks(grid, t, grid.height_at(t), 99, false):
+		hero.move.ground_h = grid.height_at(t)
+		return
+	for r in range(1, 7):
+		var best := Vector2i(-1, -1)
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue
+				var c := t + Vector2i(dx, dy)
+				if grid.in_bounds(c) and grid.is_walkable(c) and not is_occupied(c) \
+						and (best.x < 0 or Vector2(c).distance_to(hero.move.pos) < Vector2(best).distance_to(hero.move.pos)):
+					best = c
+		if best.x >= 0:
+			hero.move.place(best)
+			hero.move.ground_h = grid.height_at(best)
+			emit({"type": "landed", "target": hero.id, "tile": best})
+			return
+
+
+## A Fire ability went off (fire physics): what every player needs to play its look on
+## their own GPU: where from, the aimed point (the mouse's floor point, else the target,
+## else ahead), the caster's Fire Mastery and the host's time. Gameplay never reads it.
+func _add_fire_look(e: Dictionary) -> void:
+	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
+	var caster: Actor = get_actor(int(e.get("source", -1)))
+	if ability == null or caster == null or ability.tree != "Fire":
+		return
+	var target: Actor = get_actor(int(e.get("target", -1)))
+	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
+	if _cast_aims.has(caster.id):
+		to = _cast_aims[caster.id]
+	if target != null and target != caster and not ability.uses_hitbox():
+		to = target.move.pos
+	e["fire"] = true
+	e["from"] = caster.move.pos
+	e["to"] = to
+	e["at"] = now
+	e["h"] = float(caster.move.ground_h)
+	e["mastery"] = Mastery.total(caster, "Fire", now) if caster is Hero else 0.0
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else
@@ -1318,8 +1441,19 @@ func _finish_cast(caster: Actor, ability: AbilityDef, target: Actor, aim: Varian
 		_pending_hits.append(out.pending)
 	else:
 		_credit_mastery(caster, ability, out.events)
+	# A leap's landing hit (Phoenix Kick), where and when it comes down.
+	if ability.landing_ability != null:
+		for ev in out.events:
+			if str(ev.get("type", "")) == "dash" and ev.has("end"):
+				var hit := {"caster": caster.id, "ability": ability.landing_ability, "at": now + float(ev.get("seconds", 0.35)),
+						"bonus": 1.0, "circle": [Vector2(ev.end), ability.landing_radius]}
+				if ability.landing_zone_ability != null and ability.landing_zone_seconds > 0.0:
+					hit.zone = {"ability": ability, "trail": _segment_tiles(Vector2(ev.get("from_pos", ev.get("from", caster.move.pos))), Vector2(ev.end))}
+				_pending_hits.append(hit)
 	if not ctx.release_locked:
 		_emit_fx(caster, ability, ability.fx_cast, target, aim) # released ones played theirs at the release
+	if ability.slides_pillar_tiles > 0:
+		_try_slide_pillar(caster, ability, aim)
 	return out.result
 
 
@@ -1327,7 +1461,7 @@ func _finish_cast(caster: Actor, ability: AbilityDef, target: Actor, aim: Varian
 ## [{"source", "ability", "tiles", "at"}].
 func pending_hits() -> Array:
 	var out := _pending_hits.map(func(h): return {"source": h.caster, "ability": h.ability.id,
-			"tiles": h.tiles, "at": h.at, "outline": h.get("outline", PackedVector2Array()),
+			"tiles": h.get("tiles", []), "at": h.at, "outline": h.get("outline", PackedVector2Array()),
 			"from": h.get("from", Vector2.ZERO), "start": h.get("start", h.at),
 			"to": h.circle[0] if h.has("circle") else Vector2.ZERO})
 	# Wind-ups aimed at the ground (Grizzlehide's Charge) or swipes (Crushing Blow,
@@ -1372,9 +1506,12 @@ func _update_pending_hits() -> void:
 			ctx.cast_vec = (h.circle[0] - caster.move.pos).normalized() if h.circle[0] != caster.move.pos else Vector2.RIGHT
 			HitboxResolver.hit_circle(ctx, caster, h.ability, h.circle[0], h.circle[1], events)
 			ctx.continuous = false
+			if h.has("zone"):
+				_landing_zone(caster, h.zone.ability, h.zone.trail, h.circle[0], h.circle[1])
 		else:
 			CastResolver.hit_tiles(ctx, caster, h.ability, h.tiles, h.grace, events)
 		ctx.damage_bonus = 1.0
+		ctx.spent_points = 0
 		ctx.force_crit = false
 		_emit_resolved(events)
 		_credit_mastery(caster, h.ability, events)
@@ -1465,14 +1602,112 @@ func _raise_terrain(r: Dictionary) -> void:
 		grid.set_tile(t, new_h, walkable)
 	if delta.is_empty():
 		return
-	_terrain.append({"delta": delta, "blocked": blocked, "until": r.until})
+	_terrain.append({"delta": delta, "blocked": blocked, "until": r.until, "source": r.source, "ability": r.ability})
 	emit({"type": "terrain", "source": r.source, "ability": r.ability, "tiles": delta.keys(), "levels": r.levels,
 			"until": r.until})
 
 
+# --- Sliding pillars (2026-11-22, Earth's Stone Fist) ----------------------------
+# Punching your own raised tile (Raise Pillar) slides it along the punch's 8-way
+# direction, a tile every CombatRules.pillar_slide_tile_seconds, for the ability's
+# slides_pillar_tiles. It stops at the map's edge, a wall, a rise of more than one
+# level, or a unit: an enemy it runs into takes pillar_slide_damage per pillar
+# level and is knocked back pillar_slide_knockback tiles.
+
+## [{"change": the _terrain entry, "tile", "dir": Vector2i, "left", "next", "source", "ability"}]
+var _slides: Array = []
+
+
+func _try_slide_pillar(caster: Actor, ability: AbilityDef, aim: Variant) -> void:
+	var toward: Vector2 = caster.move.pos + caster.facing_vector()
+	if aim is Vector2 or aim is Vector2i:
+		toward = Vector2(aim)
+	var v: Vector2 = toward - caster.move.pos
+	if v.length() < 0.01:
+		v = caster.facing_vector()
+	var dir := TileGeometry.snap8(v)
+	if dir == Vector2i.ZERO:
+		return
+	for reach in [0.8, 1.4]:
+		var t := MoveState.tile_of(caster.move.pos + v.normalized() * reach)
+		for change in _terrain:
+			if change.get("source", -1) == caster.id and change.delta.has(t) and int(change.delta[t]) > 0 \
+					and not _slides.any(func(s): return s.change == change):
+				_slides.append({"change": change, "tile": t, "dir": dir, "left": ability.slides_pillar_tiles,
+						"next": now + rules.pillar_slide_tile_seconds, "source": caster.id, "ability": ability})
+				emit({"type": "pillar_slide", "source": caster.id, "tile": t, "dir": dir})
+				return
+
+
+func _update_slides() -> void:
+	var going: Array = []
+	for s in _slides:
+		var change: Dictionary = s.change
+		if not _terrain.has(change) or not change.delta.has(s.tile):
+			continue # it came down meanwhile
+		while now + 0.0001 >= s.next and s.left > 0:
+			s.next += rules.pillar_slide_tile_seconds
+			if not _slide_step(s):
+				s.left = 0
+				break
+			s.left -= 1
+		if s.left > 0:
+			going.append(s)
+	_slides = going
+
+
+## Moves a sliding pillar one tile. False if it stopped.
+func _slide_step(s: Dictionary) -> bool:
+	var change: Dictionary = s.change
+	var from: Vector2i = s.tile
+	var to: Vector2i = from + s.dir
+	var levels := int(change.delta[from])
+	var ground := grid.height_at(from) - levels
+	if not grid.has_tile(to) or not _terrain_base_walkable.get(to, grid.is_walkable(to)) \
+			or grid.height_at(to) > ground + 1 or _terrain.any(func(c): return c.delta.has(to)):
+		return false
+	var hit := _unit_on(to)
+	if hit != null:
+		var caster := get_actor(s.source)
+		if caster != null and caster.is_hostile_to(hit) and not hit.evading:
+			var events: Array[Dictionary] = []
+			AbilityResolver._impact(ctx, caster, s.ability, hit, rules.pillar_slide_damage * levels, events)
+			var r := Hitbox.slide(ctx, hit, Vector2(s.dir).normalized(), float(rules.pillar_slide_knockback), 0.15)
+			events.append({"type": "pushed", "source": caster.id, "target": hit.id, "ability": s.ability.id,
+					"from": MoveState.tile_of(r.from), "to": MoveState.tile_of(r.end), "end": r.end,
+					"stopped_by": r.stopped_by})
+			_emit_resolved(events)
+		return false
+	# Down where it was, up where it goes.
+	var still_blocked: bool = change.blocked.has(from)
+	change.delta.erase(from)
+	change.blocked.erase(from)
+	grid.set_tile(from, ground, _terrain_base_walkable.get(from, true))
+	if not _terrain.any(func(c): return c.delta.has(from)):
+		_terrain_base_walkable.erase(from)
+	_terrain_base_walkable[to] = grid.is_walkable(to)
+	grid.set_tile(to, grid.height_at(to) + levels, grid.is_walkable(to) and not still_blocked)
+	change.delta[to] = levels
+	if still_blocked:
+		change.blocked[to] = true
+	s.tile = to
+	emit({"type": "terrain_end", "tiles": [from]})
+	emit({"type": "terrain", "source": s.source, "ability": &"E03", "tiles": [to], "levels": levels, "until": change.until})
+	return true
+
+
+## A living unit whose body covers tile `t`, or null.
+func _unit_on(t: Vector2i) -> Actor:
+	for id in _sorted(ctx.actors):
+		var a: Actor = ctx.actors[id]
+		if a.alive and a.covers(t):
+			return a
+	return null
+
 ## Each change expires on its own: its height is taken off again, so stacked
 ## pillars come down one by one and the ground ends where it started.
 func _update_terrain_and_zones() -> void:
+	_update_slides()
 	var ended: Array = []
 	for i in range(_terrain.size() - 1, -1, -1):
 		if now + 0.0001 >= _terrain[i].until:
@@ -1504,6 +1739,7 @@ func _update_terrain_and_zones() -> void:
 						continue # fliers pass over burning ground
 					AbilityResolver.apply_effects(ctx, owner, z.zone_ability, a, events)
 			ctx.damage_bonus = 1.0
+			ctx.spent_points = 0
 			_emit_resolved(events)
 			_credit_mastery(owner, z.ability, events)
 		if owner != null and now + 0.0001 < z.until:
@@ -1598,6 +1834,7 @@ func _fly_continuous(p: Projectile, caster: Actor) -> bool:
 			_credit_mastery(caster, p.ability, events)
 			return false
 		ctx.damage_bonus = p.damage_bonus
+		ctx.spent_points = p.spent_points
 		ctx.force_crit = p.force_crit
 		ctx.continuous = true
 		ctx.cast_vec = p.dirv
@@ -1605,6 +1842,7 @@ func _fly_continuous(p: Projectile, caster: Actor) -> bool:
 		AbilityResolver.apply_effects(ctx, caster, p.ability, u, events)
 		ctx.continuous = false
 		ctx.damage_bonus = 1.0
+		ctx.spent_points = 0
 		ctx.force_crit = false
 		if not p.pierce:
 			emit({"type": "projectile_end", "id": p.id, "tile": u.tile(), "target": u.id})
@@ -1654,9 +1892,11 @@ func _fly_skillshot(p: Projectile, caster: Actor) -> bool:
 				continue
 			p.hit_ids[a.id] = true
 			ctx.damage_bonus = p.damage_bonus
+			ctx.spent_points = p.spent_points
 			ctx.force_crit = p.force_crit
 			AbilityResolver.apply_effects(ctx, caster, p.ability, a, events)
 			ctx.damage_bonus = 1.0
+			ctx.spent_points = 0
 			ctx.force_crit = false
 			if not p.pierce:
 				stopped_at = i
@@ -1731,13 +1971,14 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 	var reason := ""
 	match kind:
 		"move":
-			reason = _intent_move(hero, intent.get("dir", Vector2i.ZERO), intent.get("face", hero.aim_angle))
+			reason = _intent_move(hero, Mover.wish_of(intent), intent.get("face", hero.aim_angle))
 		"step":
 			reason = _intent_step(hero, intent.get("to", hero.tile()))
 		"face":
 			reason = _intent_face(hero, intent.get("dir", Vector2i.ZERO))
 		"cast":
-			reason = _intent_cast(hero, intent.get("ability", &""), intent.get("target", -1), intent.get("aim"))
+			reason = _intent_cast(hero, intent.get("ability", &""), intent.get("target", -1), intent.get("aim"),
+					float(intent.get("charge", 0.0)), float(intent.get("size", 1.0)))
 		"release":
 			reason = _intent_release(hero)
 		"timing_press":
@@ -1746,6 +1987,10 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_timing_release(hero, intent.get("at", 0.0), intent.get("aim"))
 		"cancel_cast":
 			reason = _intent_cancel_cast(hero)
+		"pose":
+			reason = _intent_pose(hero, str(intent.get("mode", "")))
+		"channel_aim":
+			reason = _intent_channel_aim(hero, intent.aim)
 		"stance":
 			reason = _intent_stance(hero, intent.get("tree", ""), intent.get("stance", 0), intent.get("target", -1),
 					intent.get("aim"))
@@ -1859,9 +2104,9 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 		emit({"type": "rejected", "target": hero.id, "intent": kind, "reason": reason})
 
 
-## Free movement: the held direction (screen-relative, 8 ways) and the mouse angle.
-func _intent_move(hero: Hero, dir: Vector2i, face: float) -> String:
-	hero.wish = Mover.screen_to_grid(dir)
+## Free movement: the wish (from the held keys or the stick, grid space) and the aim angle.
+func _intent_move(hero: Hero, wish: Vector2, face: float) -> String:
+	hero.wish = wish
 	if hero.wish != Vector2.ZERO:
 		hero.walk_target = null
 	if is_finite(face):
@@ -1912,10 +2157,26 @@ func _intent_face(hero: Hero, dir: Vector2i) -> String:
 	return ""
 
 
-func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Variant = null) -> String:
+func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Variant = null, charge: float = 0.0,
+		size: float = 1.0) -> String:
+	if aim is Vector2 or aim is Vector2i:
+		_cast_aims[hero.id] = Vector2(aim)
 	var ability := hero.find_ability(ability_id)
 	if ability == null:
 		return "unknown_ability"
+	# A toggle (Jet Propulsion, Air Scooter) already on turns off, free.
+	if ability.toggle:
+		var on := hero.buffs.toggled(ability, now)
+		if on != null:
+			hero.buffs.remove(on.id)
+			emit({"type": "buff_end", "target": hero.id, "buff": on.id})
+			if on.end_ability != null:
+				# Turned off by hand: its end comes now (Jet Propulsion lands, 2026-11-29).
+				_end_buff_ability(hero, {"ability": on.end_ability, "radius": on.end_radius, "source": hero.id})
+			return ""
+	# A held ability let go before full size goes off at the size it had grown to.
+	if size < 1.0:
+		ability = ability.sized(size)
 	# A bending ability is cast from its stance: casting one (an old action bar slot,
 	# a test) puts the hero in that stance first, without its entry cast.
 	if ability.stance > 0 and ability.tree != "" and (hero.stance_tree != ability.tree or hero.stance != ability.stance) \
@@ -1938,14 +2199,29 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 			return ""
 	if ability.water_whole_rope and WaterBending.uses_stance_water(ability) and not hero.shield_out.is_empty():
 		recall_shield(hero) # it needs the whole rope: the shield's water comes back first
+	if TreeContent.STANCELESS_TREES.has(ability.tree) and hero.stance > 0 and ability.stance == 0:
+		set_stance(hero, "", 0, "cast") # a Fire ability drops any stance held (its water goes home)
 	var walking: Variant = hero.walk_target
 	hero.walk_target = null # casting ends an automatic walk (held keys still cancel casts)
 	hero.stance_busy_at = now # using an ability keeps a Water stance up
+	# A charged ability (Raise Pillar) gains a level per charge_seconds_per_level held.
+	ctx.charge_levels = ability.charge_levels(charge)
 	var result := cast(hero, ability, get_actor(target_id), aim)
+	ctx.charge_levels = 0
 	if result != AbilityResolver.Result.OK:
 		hero.walk_target = walking
 	if result != AbilityResolver.Result.OK:
 		return AbilityResolver.Result.keys()[result].to_lower()
+	return ""
+
+
+## The stance button switched the hero's kit mode (2026-11-29): its pose plays for
+## every player (CreatureArtDef.ability_anims "pose:<mode>", through Hero.anim.act).
+func _intent_pose(hero: Hero, mode: String) -> String:
+	if not hero.alive or not ElementKits.modes(hero.element).has(mode):
+		return "no_such_stance"
+	hero.anim.act = StringName("pose:" + mode)
+	hero.anim.act_at = now
 	return ""
 
 
@@ -1954,15 +2230,20 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 ## cast its four abilities, the hero stays in it after casting. Shift (a "stance"
 ## intent with 0), death and crowd control (stun, silence, sleep, root, a fall, a
 ## knockback or pull) drop it. Entering never starts the global cooldown; a stance's
-## entry cast (Fire Punch, Seismic Stomp, Octopus Form) goes off as it is entered when
+## entry cast (Seismic Stomp, Octopus Form) goes off as it is entered when
 ## the hero has it and it is off cooldown.
 
 const BENDING_TREES := ["Fire", "Earth", "Water", "Air"]
+## The elements with stances: Fire has none since 2026-11-28 (user: its abilities cast
+## straight away, and casting one drops another element's stance).
+## Earth and Air neither since the merge with the element kits (2026-11-29): only
+## Water holds a stance on the host, for its rope (Water mode) and hoop (Ice mode).
+const STANCE_TREES := ["Water"]
 
 
 ## "" if `hero` can take up a stance of `tree` now, else why not.
 func can_hold_stance(hero: Hero, tree: String) -> String:
-	if not BENDING_TREES.has(tree):
+	if not STANCE_TREES.has(tree):
 		return "no_such_stance"
 	if not hero.alive:
 		return "dead"
@@ -2256,7 +2537,8 @@ func _intent_fill_water(hero: Hero) -> String:
 	return ""
 
 
-## Fills the pouch while the hero stands still and takes no damage.
+## Fills the pouch while the hero takes no damage and stays within water_fill_reach
+## of water (2026-11-29, user: walking no longer stops it; 2 tiles).
 func _update_pouch_fill(hero: Hero, dt: float) -> void:
 	if hero.pouch_fill.is_empty():
 		return
@@ -2264,7 +2546,7 @@ func _update_pouch_fill(hero: Hero, dt: float) -> void:
 	var stop := ""
 	if not hero.alive:
 		stop = "dead"
-	elif hero.move.pos.distance_to(f.pos) > 0.05:
+	elif WaterTiles.nearest(WaterTiles.of(zone), hero.move.pos, rules.water_fill_reach) == null:
 		stop = "moved"
 	elif hero.hp < int(f.hp):
 		stop = "hit"
@@ -2696,6 +2978,101 @@ func _on_death(actor: Actor) -> void:
 
 
 ## Heal-over-time and damage-over-time ticks.
+## Buffs with periodic jobs (2026-11-22): auras (the Tornado pulls and hurts
+## enemies around its bearer) and element point gains (Air Scooter). Also: a hero
+## whose hover ended over water or a hole is set on the nearest ground.
+## A buff's end ability ({"ability", "radius", "source"}) on its owner: a circle hit
+## from whoever applied it (Overheat's burst, Jet Propulsion's landing), and its
+## landing effect there.
+func _end_buff_ability(owner: Actor, en: Dictionary) -> void:
+	if get_actor(int(en.source)) == null:
+		en.source = owner.id # a buff on yourself (Jet Propulsion) has no source: its owner's
+	_pending_hits.append({"caster": int(en.source), "ability": en.ability, "at": now, "bonus": 1.0,
+			"circle": [owner.move.pos, float(en.radius)]})
+	var ab: AbilityDef = en.ability
+	if ab.fx_land != &"":
+		emit({"type": "fx", "fx": ab.fx_land, "source": owner.id, "ability": ab.id, "from": owner.move.pos,
+				"to": owner.move.pos, "at": now, "target": -1})
+
+
+## Chained hits whose time has come (HitboxResolver._chain): the hop lands on its
+## target if it is still up, with the bolt drawn from the enemy before it.
+func _land_chain_hops() -> void:
+	if ctx.chain_hops.is_empty():
+		return
+	var keep: Array = []
+	var due: Array = []
+	for h in ctx.chain_hops:
+		(due if now >= float(h.at) else keep).append(h)
+	ctx.chain_hops = keep
+	for h in due:
+		var caster: Actor = get_actor(int(h.caster))
+		var target: Actor = get_actor(int(h.target))
+		var from: Actor = get_actor(int(h.from))
+		if caster == null or target == null or not target.alive:
+			continue
+		var ability: AbilityDef = h.ability
+		var events: Array[Dictionary] = []
+		events.append({"type": "chain", "source": caster.id, "from": int(h.from), "target": target.id, "ability": ability.id})
+		AbilityResolver.apply_effects(ctx, caster, ability, target, events)
+		for e in events:
+			emit(e)
+		if ability.fx_cast != &"":
+			var start: Vector2 = from.move.pos if from != null else caster.move.pos
+			# No source: the bolt starts at the enemy it leaps from, not at a hand.
+			var fx := {"type": "fx", "fx": ability.fx_cast, "source": -1, "by": caster.id, "ability": ability.id, "from": start,
+					"to": target.move.pos, "at": now, "target": target.id}
+			fx.merge({"reach": start.distance_to(target.move.pos), "seed": absi(hash([ability.id, target.id, roundi(now * 1000.0)])) % 100000}, true)
+			emit(fx)
+
+
+func _tick_periodic_buffs() -> void:
+	for id in _sorted(ctx.actors):
+		var a: Actor = ctx.actors[id]
+		if not a.alive:
+			continue
+		for p in a.buffs.periodic(now):
+			var d: BuffDef = p.def
+			var entry: Dictionary = p.entry
+			if d.aura_ability != null:
+				if now + 0.0001 >= float(entry.get("next_aura", 0.0)):
+					entry.next_aura = now + d.aura_tick_seconds
+					var events: Array[Dictionary] = []
+					HitboxResolver.resolve(ctx, a, d.aura_ability, a, a.move.pos, {"events": events})
+					_emit_resolved(events)
+			if d.point_every_seconds > 0.0 and a is Hero:
+				if not entry.has("next_point"):
+					entry.next_point = now + d.point_every_seconds
+				elif now + 0.0001 >= float(entry.next_point):
+					entry.next_point = now + d.point_every_seconds
+					var h := a as Hero
+					h.element_points = mini(h.element_points + 1, rules.element_points_max)
+		if not a is Hero:
+			continue
+		var h := a as Hero
+		var hovering := h.buffs.hovers(now)
+		if h.was_hovering and not hovering and not h.move.falling() and not h.move.gliding:
+			var t := h.tile()
+			if not grid.has_tile(t) or (grid.hoverable(t) and not grid.is_walkable(t)):
+				var land := _nearest_ground(t)
+				if land != t:
+					h.move.place(land)
+		h.was_hovering = hovering
+
+
+## The nearest walkable tile to `t` (within 6), else `t`.
+func _nearest_ground(t: Vector2i) -> Vector2i:
+	for r in range(1, 7):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue
+				var q := t + Vector2i(dx, dy)
+				if grid.has_tile(q) and grid.is_walkable(q):
+					return q
+	return t
+
+
 func _tick_heals_over_time() -> void:
 	for id in _sorted(ctx.actors):
 		var a: Actor = ctx.actors[id]

@@ -37,7 +37,6 @@ func before_each() -> void:
 	hero.water = 200
 	hero.stance_water = 24
 	client = ClientState.new()
-	InputActions.apply_action_bar_keys(client.action_bar)
 	view = WorldView.new()
 	add_child(view)
 	view.setup(session, client, ContentDB.zones[&"crossing"])
@@ -195,18 +194,19 @@ func test_a_second_press_fires_an_aimed_ability_without_a_bar() -> void:
 	var start := hero.move.pos
 	_press(&"S04", &"") # a click on the bar: aiming
 	assert_true(input.is_aiming())
+	input._held = Vector2i(1, -1) # walking grid north: a dash goes the way you walk
 	_press(&"S04", &"action_slot_3") # then its key
 	assert_false(input.is_aiming(), "fired")
 	await wait_physics_frames(15)
-	assert_almost_eq(rad_to_deg((hero.move.pos - start).angle()), -90.0, 10.0, "toward the cursor")
+	assert_almost_eq(rad_to_deg((hero.move.pos - start).angle()), -90.0, 10.0, "the way you walk")
 
 
 func test_a_held_key_is_not_a_second_press() -> void:
 	# Key repeat sends echo events; they must not play the bar.
 	var ev := InputEventKey.new()
-	ev.physical_keycode = client.action_bar.keys[0]
+	ev.physical_keycode = KEY_Q # slot 3's key
 	ev.pressed = true
-	client.action_bar.slots[0] = &"S01"
+	client.action_bar.slots[2] = &"S01"
 	input._unhandled_input(ev)
 	await wait_physics_frames(4)
 	assert_eq(hero.casting.get("kind", ""), "timing", "the press started the bar")

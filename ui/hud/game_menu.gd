@@ -1,36 +1,53 @@
 class_name GameMenu
 extends PanelContainer
-## The Escape menu: Resume, Keybinds, Leave game, and five tabs: the message log
-## (everything that has happened this session), the controls (every how-to that
-## used to sit on screen and in the menus), how keybinding works, the volumes
+## The Escape menu: Resume, Leave game, and four tabs: the message log
+## (everything that has happened this session), the controls (keyboard and
+## controller, and every how-to), the volumes
 ## (Sound), and test settings (game speed). Plain boxes
 ## for now (Godot's default look), not the menu book.
 
-const CONTROLS := """[b]Moving and fighting[/b]
-WASD or the arrow keys: move (two keys walk along the grid) · the mouse: face that way
-E: talk to the person next to you · right-click someone to talk
-Click someone, or Tab, to target · Esc: clear the target
-1–9, 0: use the action bar · Ctrl+1–6 (or < >): switch action bar page
-Bending stances: a stance slot (your element's stances 1–5 start on keys 1–5) enters that
-stance; in a stance, keys 1–4 cast its four abilities (the panel above the bar), 5–0 keep
-their slots (another stance there switches to it), and Shift leaves the stance
-Aimed abilities go where the mouse points
-Hold an aimed ability's key to aim, release to cast (or press it again) · Esc or right-click: cancel
-Timing bar: right-click, Space or the ability's key again on a green zone for full power, on a yellow zone for
-a sure critical strike; on a blue zone press and hold until it ends. Walking while
-casting slows you down; Esc cancels the cast, and another ability's key switches to
-that one
-R: release to the graveyard when dead · mouse wheel: zoom
+## The Controls tab: one row per control, keyboard and controller (from
+## InputActions, so it always matches the game), then how things work.
+const CONTROL_ROWS := [
+	["Move", "WASD (two keys walk along the grid)", "Left stick (any angle)"],
+	["Aim", "The mouse", "Right stick, or auto-lock (Gameplay test tab)"],
+	["Square: weapon or stance move (talks near people out of combat)", &"action_slot_1"],
+	["Stance move (Y / Triangle)", &"action_slot_2"],
+	["Stance move (A / Cross)", &"action_slot_3"],
+	["Stance move (B / Circle)", &"action_slot_4"],
+	["Switch stance (tap); hold 2 s: the stance's ultimate", &"element_power"],
+	["Timing bar (an ultimate's bar)", &"timing_press"],
+	["Talk, use, pick up; release when dead", &"interact"],
+	["Next target", &"target_next"],
+	["Clear target, cancel aim", &"cancel_aim"],
+	["Health potion", &"potion_health"],
+	["Mana potion", &"potion_mana"],
+	["Menu book (inventory)", &"toggle_inventory"],
+	["Cancel cast, close menus, this menu", &"target_clear"],
+]
+
+const CONTROLS_NOTES := """[b]Your element's stances[/b] (the wheel, bottom right, shows them; R / R1 switches, held 2 s: the ultimate, then Space / R2 in its timing bar)
+Fire: Y Fire Dart (hold 1 s: Fire Whip) · A Flame Dash (tap 2 tiles, hold up to 6) · B Punch, Punch, Kick · ultimate Combustion Blast
+Blaze: Square Blazing Combo · Y Fire Stream while held · A Jet Propulsion (fly 3 s over rocks, rivers and holes) · B Fire Breath (next attack +50%) · ultimate Lightning Bolt (ricochets)
+Water: Y Water Whip · A Water Pulse · B Healing Touch · ultimate Tidal Resurgence (revives allies around you)
+Ice: Y Frost Shard · A Ice Slide · B Frost Ring · ultimate Ice Prison (freezes enemies around you)
+Earth: Y Stone Fist (hold: Rock Throw; punch your pillar to slide it) · A Stone Skin, tap up to 3 times (hold: taunt) · B hold to raise a pillar in front · ultimate Unbreakable Defense
+Quake: Square Stone Fist · Y hold: a seismic wave growing wider and longer (slows) · A Earth Leap · B Sinkhole in front (holds enemies 2 s) · ultimate Seismic Blast (the 9 tiles in front)
+Air: Y Air Blast · A Air Step, a long dash that fills a wind dot · B Air Palm; Palm and Blast spend the dots · ultimate Tornado (pulls enemies in, 5 s)
+Gale: Square Wind Fists · Y Airflow while held (pushes back) · A Air Scooter on / off (a hit knocks you off) · B Cyclone Spin · ultimate Suffocate (10 s: hold Square to drain an enemy)
+Heals on allies: press, choose an ally with the left stick or arrows, press again.
+Weapons on Square (first stances): sword Slash (hold: Lunge), bow Quick Shot (hold: Aimed Shot), hammer Smash (hold: Ground Slam).
+Held moves show their area in red as it grows; let go early and it goes off at that size.
+Attacks go where you aim: no target needed. Dashes go the way you walk.
+Mouse wheel: zoom.
+
+[b]Menus with a controller[/b]
+D-pad or left stick: move between buttons and items · Cross: select (an item: equip, use, learn, sell in a shop) · Circle: close · L1 / R1: the book's pages or this menu's tabs
 
 [b]Menus[/b] (the menu book)
 P Spellbook · T Ability trees · C Character · B Inventory · L Quests
+Drag an ability from the Spellbook or the trees onto a slot of the wheel (bottom right).
 Drag the book's top edge to move it.
-
-[b]Spellbook and trees[/b]
-Drag an ability onto the action bar.
-
-[b]Character[/b]
-Permanent Mastery unlocks a tree's abilities, each at its own level; Mastery from gear only adds power.
 
 [b]Inventory[/b]
 Drag to move or equip · right-click to equip or take off
@@ -38,23 +55,31 @@ Shift+click to split a stack · Ctrl+right-click to destroy
 Drop a scroll (or your weapon) on the learning slot to learn its ability.
 
 [b]Shop[/b]
-Right-click an item in your bag to sell it. Drag the shop by its title to move it.
+Right-click an item in your bag to sell it. Drag the shop by its title to move it."""
 
-[b]Escape[/b]
-Esc cancels aiming, then closes open menus, then clears your target, then opens
-this menu."""
 
-const KEYBINDS := """[b]Keybinds[/b]
-Press [b]Keybinds[/b] above, then hover an action bar slot and press the key you want
-for it. Esc, or the Keybinds button again, finishes.
-
-Movement, targeting and menu keys are reserved and can't be bound to a slot.
-Your keybinds and action bar layout are saved on this computer."""
+## The Controls tab's text.
+static func controls_text() -> String:
+	var table := "[table=3][cell][b]Action[/b]   [/cell][cell][b]Keyboard / mouse[/b]   [/cell][cell][b]Controller[/b][/cell]"
+	for row in CONTROL_ROWS:
+		var keys: String
+		var pad: String
+		if row.size() == 3:
+			keys = row[1]
+			pad = row[2]
+		else:
+			keys = InputActions.hint(row[1], InputDevice.Kind.KEYBOARD)
+			pad = InputActions.hint(row[1], InputDevice.Kind.GAMEPAD)
+		table += "[cell]%s   [/cell][cell]%s   [/cell][cell]%s[/cell]" % [row[0], keys if keys != "" else "—",
+				pad if pad != "" else "—"]
+	return "[b]Controls[/b] (keyboard and mouse · controller)\n" + table + "[/table]\n\n" + CONTROLS_NOTES
 
 var hud: Hud
+var _tabs: TabContainer
 var _log: RichTextLabel
 var _shown_lines := -1
-var _bind: Button
+var _controls: RichTextLabel
+var _controls_revision := -1
 var _speed_slider: HSlider
 var _speed_box: SpinBox
 var _dungeon_testing: CheckBox
@@ -83,18 +108,14 @@ func _init(p_hud: Hud) -> void:
 	var buttons := HBoxContainer.new()
 	box.add_child(buttons)
 	buttons.add_child(_button("Resume (Esc)", func(): visible = false))
-	_bind = _button("Keybinds", func():
-		hud.set_bind_mode(not hud.bind_mode)
-		visible = false)
-	buttons.add_child(_bind)
 	buttons.add_child(_button("Leave game", func(): hud.leave_requested.emit()))
 	var tabs := TabContainer.new()
+	_tabs = tabs
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(tabs)
 	_log = _text_tab(tabs, "Log")
 	_log.scroll_following = true
-	_text_tab(tabs, "Controls").text = CONTROLS
-	_text_tab(tabs, "Keybinds").text = KEYBINDS
+	_controls = _text_tab(tabs, "Controls")
 	sound = SettingsWindow.new()
 	sound.name = "Sound"
 	sound.embedded = true
@@ -102,6 +123,12 @@ func _init(p_hud: Hud) -> void:
 	tabs.add_child(sound)
 	tabs.add_child(_speed_tab())
 	visible = false
+
+
+## L1 / R1 with a controller: the previous / next tab, wrapping around.
+func turn_tab(direction: int) -> void:
+	if _tabs != null and _tabs.get_tab_count() > 0:
+		_tabs.current_tab = posmod(_tabs.current_tab + direction, _tabs.get_tab_count())
 
 
 ## "Gameplay test": the game speed (CombatRules.game_speed), as a slider
@@ -146,7 +173,7 @@ func _speed_tab() -> Control:
 	var place := OptionButton.new()
 	place.focus_mode = Control.FOCUS_NONE
 	place.add_item("Under your hero", TimingBarView.Place.BELOW_HERO)
-	place.add_item("Above the action bar", TimingBarView.Place.ACTION_BAR)
+	place.add_item("At the bottom of the screen", TimingBarView.Place.ACTION_BAR)
 	place.select(place.get_item_index(hud.timing_bar.place))
 	place.item_selected.connect(func(i: int): hud.set_timing_bar_place(place.get_item_id(i)))
 	place_row.add_child(place)
@@ -158,6 +185,20 @@ func _speed_tab() -> Control:
 	mode.select(mode.get_item_index(hud.timing_bar.mode))
 	mode.item_selected.connect(func(i: int): hud.set_timing_bar_mode(mode.get_item_id(i)))
 	page.add_child(mode)
+	# How the controller aims when the right stick is let go.
+	var aim_row := HBoxContainer.new()
+	aim_row.add_theme_constant_override("separation", 10)
+	page.add_child(aim_row)
+	var aim_label := Label.new()
+	aim_label.text = "Controller aim"
+	aim_row.add_child(aim_label)
+	var aim := OptionButton.new()
+	aim.focus_mode = Control.FOCUS_NONE
+	aim.add_item("Auto-lock: the nearest enemy ahead (the right stick overrides)", ClientState.PadAim.AUTO_LOCK)
+	aim.add_item("Twin-stick: always the right stick", ClientState.PadAim.TWIN_STICK)
+	aim.select(aim.get_item_index(hud.client.pad_aim))
+	aim.item_selected.connect(func(i: int): hud.set_pad_aim(aim.get_item_id(i)))
+	aim_row.add_child(aim)
 	# The timing bar mechanic itself, on or off (off: abilities go off at once).
 	_timing_bars = CheckBox.new()
 	_timing_bars.focus_mode = Control.FOCUS_NONE
@@ -176,6 +217,28 @@ func _speed_tab() -> Control:
 	_dungeon_testing.toggled.connect(func(on: bool):
 		hud.session.send_intent({"type": "dungeon_testing", "on": on}))
 	page.add_child(_dungeon_testing)
+	# Fire physics: low graphics keeps the old flame sprites (saved per player).
+	var low_fire := CheckBox.new()
+	low_fire.focus_mode = Control.FOCUS_NONE
+	low_fire.text = "Low graphics fire: flame sprites instead of the fire physics"
+	low_fire.set_pressed_no_signal(FireEffects.low_graphics)
+	low_fire.toggled.connect(func(on: bool): hud.set_fire_low_graphics(on))
+	page.add_child(low_fire)
+	# Fire quality: Low halves the fluid's pressure and extension passes and redraws the
+	# flames every other frame; Auto picks Low on integrated graphics.
+	var fq_row := HBoxContainer.new()
+	var fq_label := Label.new()
+	fq_label.text = "Fire quality:"
+	fq_row.add_child(fq_label)
+	var fq := OptionButton.new()
+	fq.focus_mode = Control.FOCUS_NONE
+	fq.add_item("Auto (now %s)" % ("Low: integrated graphics" if FireSim.integrated_graphics() else "High"), FireSim.Quality.AUTO)
+	fq.add_item("High", FireSim.Quality.HIGH)
+	fq.add_item("Low (faster: simpler swirl, flames redrawn 30 times a second)", FireSim.Quality.LOW)
+	fq.select(fq.get_item_index(FireSim.quality))
+	fq.item_selected.connect(func(i: int): hud.set_fire_quality(fq.get_item_id(i)))
+	fq_row.add_child(fq)
+	page.add_child(fq_row)
 	for d in [["Show water rope points (only on your screen)", "debug_rope_points"],
 			["Show the water rope's return path", "debug_rope_path"]]:
 		var box := CheckBox.new()
@@ -189,6 +252,47 @@ func _speed_tab() -> Control:
 			else:
 				WorldView.debug_rope_path = on)
 		page.add_child(box)
+	# Lighting prototype (maps with lighting: goto lighting_test): only on this screen.
+	page.add_child(HSeparator.new())
+	for d in [["Lighting: day and night, lamps, shadows (maps with lighting; only on your screen)", "lighting"],
+			["Normal maps: sprites and tiles that have one catch the light by their shape", "normals"]]:
+		var box := CheckBox.new()
+		box.focus_mode = Control.FOCUS_NONE
+		box.text = d[0]
+		var key: String = d[1]
+		box.set_pressed_no_signal(WorldLighting.enabled if key == "lighting" else WorldLighting.normal_maps)
+		box.toggled.connect(func(on: bool):
+			if key == "lighting":
+				WorldLighting.set_enabled(on)
+			else:
+				WorldLighting.set_normal_maps(on))
+		page.add_child(box)
+	var cost_row := HBoxContainer.new()
+	var cost_label := Label.new()
+	cost_label.text = "Lighting cost (only on your screen):"
+	cost_row.add_child(cost_label)
+	var cost_pick := OptionButton.new()
+	cost_pick.focus_mode = Control.FOCUS_NONE
+	for c in [["Auto (cheapest on integrated graphics)", WorldLighting.Cost.AUTO], ["Full", WorldLighting.Cost.FULL],
+			["Saver (lamp shadows only, fire merged)", WorldLighting.Cost.SAVER],
+			["Saver, fire as a glow", WorldLighting.Cost.SAVER_GLOW]]:
+		cost_pick.add_item(c[0], c[1])
+	cost_pick.select(cost_pick.get_item_index(WorldLighting.cost))
+	cost_pick.item_selected.connect(func(i: int): hud.set_lighting_cost(cost_pick.get_item_id(i)))
+	cost_row.add_child(cost_pick)
+	page.add_child(cost_row)
+	var hours := HBoxContainer.new()
+	var hours_label := Label.new()
+	hours_label.text = "Time of day (every player):"
+	hours.add_child(hours_label)
+	for h in ["dawn", "day", "dusk", "night", "run"]:
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.text = h.capitalize() if h != "run" else "Let it run"
+		var line := "time %s" % (h if h == "run" else "hold " + h)
+		b.pressed.connect(func(): hud.session.send_intent({"type": "debug", "line": line}))
+		hours.add_child(b)
+	page.add_child(hours)
 	show_speed(hud.session.rules().game_speed)
 	# Dragging sends only on release, so the host isn't flooded while dragging.
 	_speed_slider.value_changed.connect(func(v: float): _speed_box.set_value_no_signal(v))
@@ -229,7 +333,9 @@ static func speed_text(value: float) -> String:
 func _process(_delta: float) -> void:
 	if not visible:
 		return
-	_bind.text = "Done binding" if hud.bind_mode else "Keybinds"
+	if _controls_revision != InputDevice.revision:
+		_controls_revision = InputDevice.revision
+		_controls.text = controls_text()
 	var lines: Array[String] = hud.client.history
 	if lines.size() != _shown_lines:
 		_shown_lines = lines.size()

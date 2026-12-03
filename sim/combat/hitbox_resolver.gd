@@ -18,6 +18,16 @@ extends RefCounted
 ## - TILES: the tile under the aim (terrain, ground zones), as before.
 
 
+## How far a shape reaches: its hitbox's reach, or for a line that grows with Mastery
+## (Fire Stream, AbilityDef.reach_by_mastery) the flame's reach at the caster's Mastery.
+static func reach_of(ctx: CombatContext, caster: Actor, ability: AbilityDef) -> float:
+	var r := ability.reach_by_mastery
+	if r == Vector2.ZERO or not (caster is Hero):
+		return ability.hitbox.reach
+	var g := FireLookDef.growth(Mastery.total(caster, ability.tree, ctx.now))
+	return r.x + (r.y - r.x) * g
+
+
 ## Why the cast can't go off (Result), checked before paying.
 static func validate(ctx: CombatContext, caster: Actor, ability: AbilityDef, target: Actor, aim: Variant) -> AbilityResolver.Result:
 	var hb := ability.hitbox
@@ -102,6 +112,8 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 				# A locked-on throw (Hurled Sunstone) reaches its target wherever it went.
 				if target == caster or ability.locks_on or ctx.release_locked or Hitbox.gap(caster, target) <= reach + 0.05:
 					AbilityResolver.apply_effects(ctx, caster, ability, target, events)
+					if ability.chain_count > 0:
+						_chain(ctx, caster, ability, target, events)
 				else:
 					events.append({"type": "whiff", "source": caster.id, "ability": ability.id, "tile": target.tile()})
 			AbilityResolver.apply_area_effects(ctx, caster, ability,
@@ -111,6 +123,12 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 			var poly := shape_outline(ctx, caster, ability, point)
 			events.append({"type": "cast", "source": caster.id, "target": -1, "ability": ability.id, "outline": poly})
 			hit_shape(ctx, caster, ability, origin, dir, point, events)
+			if ability.lunge_tiles > 0.0 and caster.alive:
+				# A punch steps forward (Fire Punch, Fire Kick), after the hit.
+				var r := Hitbox.slide(ctx, caster, dir, ability.lunge_tiles, 0.1)
+				if r.end.distance_to(r.from) > 0.01:
+					events.append({"type": "dash", "source": caster.id, "target": caster.id, "ability": ability.id,
+							"from": MoveState.tile_of(r.from), "to": MoveState.tile_of(r.end), "end": r.end})
 		HitboxDef.Shape.CIRCLE, HitboxDef.Shape.LOB:
 			var center := clamp_point(caster, point, hb.reach)
 			var poly := Hitbox.outline("circle", center, dir, hb.radius, 0.0, center)
@@ -129,7 +147,11 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 			hit_circle(ctx, caster, ability, origin, hb.radius, events, ability.target == AbilityDef.TargetType.ALLY)
 		HitboxDef.Shape.PROJECTILE:
 			AbilityResolver.apply_caster_effects(ctx, caster, ability, events)
-			var reach := Hitbox.clear_distance(ctx.grid, origin, dir, hb.reach, ctx.rules.los_height_tolerance)
+			var far := hb.reach
+			if ability.stops_at_aim:
+				# Fireball: it bursts at the aimed point if nothing is hit before it
+				far = clampf(origin.distance_to(point), 0.5, hb.reach)
+			var reach := Hitbox.clear_distance(ctx.grid, origin, dir, far, ctx.rules.los_height_tolerance)
 			var p := Projectile.new()
 			p.caster_id = caster.id
 			p.ability = ability
@@ -166,9 +188,45 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 				AbilityResolver.apply_area_effects(ctx, caster, ability, ctx.cast_tiles, events)
 			elif hb.radius > 0.0 and AbilityResolver.has_target_effects(ability):
 				hit_circle_at(ctx, caster, ability, end, hb.radius, events)
+			if hb.shape == HitboxDef.Shape.LEAP and ability.fx_land != &"":
+				# Its landing effect where it comes down, as it lands (Earth Leap's ring of
+				# lifting tiles, 2026-11-29).
+				events.append({"type": "fx", "fx": ability.fx_land, "source": caster.id, "ability": ability.id,
+						"from": end, "to": end, "at": ctx.now + 0.35, # (the leap takes 0.35 s)
+						"radius": maxf(hb.radius, 1.0)})
 		HitboxDef.Shape.TILES:
 			pass # handled as a GROUND ability on the tile grid (CastResolver)
 	ctx.continuous = false
+
+
+## A chained hit (Lightning Bolt): from `first`, jumps to the nearest affected unit
+## not yet hit within chain_range, up to chain_count times (a "chain" event per jump).
+## The time between two hops of a chained hit (Lightning Bolt's ricochet).
+const CHAIN_HOP_SECONDS := 0.09
+
+
+static func _chain(ctx: CombatContext, caster: Actor, ability: AbilityDef, first: Actor,
+		events: Array[Dictionary]) -> void:
+	var hit := {first.id: true}
+	var from := first
+	for i in ability.chain_count:
+		var best: Actor = null
+		var best_d := INF
+		for a in _candidates(ctx, caster, ability):
+			if hit.has(a.id) or a == caster:
+				continue
+			var d := a.move.pos.distance_to(from.move.pos)
+			if d <= ability.chain_range and d < best_d \
+					and Hitbox.has_los(ctx.grid, from.move.pos, a.move.pos, ctx.rules.los_height_tolerance):
+				best = a
+				best_d = d
+		if best == null:
+			return
+		# Each hop lands CHAIN_HOP_SECONDS after the one before (WorldSim._land_chain_hops).
+		ctx.chain_hops.append({"caster": caster.id, "ability": ability, "from": from.id, "target": best.id,
+				"at": ctx.now + CHAIN_HOP_SECONDS * (i + 1)})
+		hit[best.id] = true
+		from = best
 
 
 ## Every unit the cone or rectangle touches (that the caster can see); a
@@ -176,8 +234,9 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 static func hit_shape(ctx: CombatContext, caster: Actor, ability: AbilityDef, origin: Vector2, dir: Vector2,
 		point: Vector2, events: Array[Dictionary]) -> void:
 	var hb := ability.hitbox
-	var reach := Hitbox.clear_distance(ctx.grid, origin, dir, hb.reach, ctx.rules.los_height_tolerance) \
-			if hb.shape == HitboxDef.Shape.RECT else hb.reach
+	var full := reach_of(ctx, caster, ability)
+	var reach := Hitbox.clear_distance(ctx.grid, origin, dir, full, ctx.rules.los_height_tolerance) \
+			if hb.shape == HitboxDef.Shape.RECT else full
 	var victims: Array[Actor] = []
 	for a in _candidates(ctx, caster, ability):
 		var c := a.move.pos
@@ -191,6 +250,13 @@ static func hit_shape(ctx: CombatContext, caster: Actor, ability: AbilityDef, or
 			nearest = v
 	if hb.shape == HitboxDef.Shape.RECT and not hb.pierce and victims.size() > 1:
 		victims = [nearest]
+	var locked := ctx.locked_target
+	if locked != null and locked.alive and _candidates(ctx, caster, ability).has(locked) \
+			and origin.distance_to(locked.move.pos) <= full + locked.move.radius:
+		# Locked on the selected enemy (Fire Whip): it is hit, and is the first one.
+		if not victims.has(locked):
+			victims.append(locked)
+		nearest = locked
 	ctx.first_victim = nearest
 	_apply_all(ctx, caster, ability, victims, events, MoveState.tile_of(point))
 	ctx.first_victim = null

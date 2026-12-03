@@ -6,6 +6,12 @@ extends RefCounted
 ## shape, effects, ranges…). Abilities without behavior are marked unimplemented.
 
 const BEHAVIOR_DIR := "res://content/tree/behaviors"
+## Trees whose abilities cast without a stance (the sheet's stances are layout only).
+## Fire since 2026-11-28 (the other branch); Earth and Air since the merge with the
+## element kits (2026-11-29): their two stances are the kits' modes, on the client.
+## Water keeps host stances for its water (the rope, the hoop): its kit moves take the
+## stance of their mode (ElementKits.water_stances, applied by ContentDB).
+const STANCELESS_TREES := ["Fire", "Earth", "Air"]
 
 
 ## {"abilities": {id: AbilityDef}, "items": {id: ItemDef}}.
@@ -35,6 +41,12 @@ static func build(data: AbilityTreeData, tuning: TreeTuning, behavior_dir: Strin
 		ability.stance = int(row.get("stance", 0))
 		ability.branch_key = int(row.get("branch_key", 0))
 		ability.entry_cast = bool(row.get("entry_cast", false))
+		if STANCELESS_TREES.has(String(row.tree)):
+			# Fire casts with no stance (2026-11-28, user): the sheet's stance and branch stay
+			# as layout only; Fire Punch, stance 1's entry cast, is an ordinary ability.
+			ability.sheet_stance = ability.stance
+			ability.stance = 0
+			ability.entry_cast = false
 		ability.passive = bool(row.get("passive", false))
 		ability.upgrades = StringName(row.get("upgrades", ""))
 		ability.mastery_levels = row.get("mastery_levels", [])
@@ -42,6 +54,8 @@ static func build(data: AbilityTreeData, tuning: TreeTuning, behavior_dir: Strin
 		_apply_timing(ability, row.get("timing", {}))
 		# Walking while casting it: the sheet's percentage, else the rules' default.
 		ability.cast_move_speed = float(row.cast_move_speed_pct) / 100.0 if row.has("cast_move_speed_pct") else -1.0
+		ability.manual_aim = bool(row.get("manual_aim", false))
+		ability.wheel_slot = AbilityDef.WHEEL_SLOTS.find(row.get("wheel_slot", ""))
 		if row.has("hitbox"):
 			ability.sheet_hitbox = HitboxDef.from_data(row.hitbox)
 			# Free movement: implemented abilities use their sheet hitbox (a behavior

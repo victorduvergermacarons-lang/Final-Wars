@@ -7,6 +7,9 @@ extends Resource
 
 ## Where it sits: at the caster (toward its target or aim) or at a point (a landing).
 enum Anchor { CASTER, POINT }
+## Drawn even for an ability the fire physics draws (FireEffects.draws: its other
+## sprites give way to the fire): Sun Warrior's Breath's ring of flames (2026-11-29).
+@export var with_fire_look := false
 
 @export var id: StringName = &""
 @export var sheet: Texture2D
@@ -54,7 +57,8 @@ enum Anchor { CASTER, POINT }
 ## mirrors it now and then (flames), SWAY rocks it a little either way.
 ## PULSE breathes its opacity (70-100%), DROP falls from `motion_amount` levels
 ## above onto its place over the first 40% of its time (a dropped boulder).
-enum Motion { NONE, SPIN, BOB, ORBIT, FLICKER, SWAY, PULSE, DROP }
+## BLINK (2026-11-29): on and off motion_hz times a second (Seismic Stomp's red area).
+enum Motion { NONE, SPIN, BOB, ORBIT, FLICKER, SWAY, PULSE, DROP, BLINK }
 @export var motion: Motion = Motion.NONE
 ## Cycles per second (turns for SPIN and ORBIT).
 @export var motion_hz: float = 0.5
@@ -111,7 +115,7 @@ func hit_seconds() -> float:
 @export var ribbon: bool = false
 ## LINE: straight (streams, jets, cables, lightning). WHIP: a curve that reaches out,
 ## snaps and pulls back. FIGURE8: an infinity sign around the caster (Lightning
-## Redirection). COIL: loops around the caster (the fire dragon). ROPE: the caster's
+## Redirection). COIL: unused (it was the fire dragon of Fire stance 5, removed 2026-11-28; kept so saved paths keep their numbers). ROPE: the caster's
 ## Water stance 1 rope is thrown at the target (the Water Whip since 2026-11-26; see
 ## WaterRope, drawn by WaterRopes): the event only says when and where; its hit frame
 ## at its fps is the hit (30 at 60 = 0.5 s).

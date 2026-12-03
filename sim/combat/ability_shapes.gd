@@ -6,6 +6,8 @@ extends RefCounted
 
 ## Whether `ability` would affect `actor` when cast by `caster`.
 static func affects(caster: Actor, ability: AbilityDef, actor: Actor) -> bool:
+	if ability.target == AbilityDef.TargetType.DEAD_ALLY: # a mass revive (Tidal Resurgence)
+		return actor != null and actor != caster and not actor.alive and caster.is_ally_of(actor)
 	if actor == null or actor == caster or not actor.alive:
 		return false
 	if ability.target == AbilityDef.TargetType.ENEMY:

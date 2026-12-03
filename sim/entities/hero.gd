@@ -27,6 +27,11 @@ var records := {"kills": 0, "damage": 0.0, "healing": 0.0, "deaths": 0, "quests"
 ## Bad-luck bonus added to boss rolls (LootRolls): +10 per Need roll lost, +15 per
 ## chosen Pass, 0 after winning one. Saved with the character.
 var loot_bonus := 0
+## Element points (Air's wind charges), 0..CombatRules.element_points_max; not saved.
+var element_points := 0
+## Was hovering (Jet Propulsion, Air Scooter) last tick: when it ends over water or a
+## hole the hero is set on the nearest ground (WorldSim._tick_periodic_buffs).
+var was_hovering := false
 ## Water points in the Water Pouch (it counts while a pouch is in the bag; saved).
 var water := 0
 ## Water in the stance (the Water stance 1 rope, the stance 2 hoop; WaterBending).

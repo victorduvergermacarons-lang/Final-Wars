@@ -3,6 +3,7 @@ extends GutTest
 ## it, every player sees it), its branch abilities cast from it and the hero stays in
 ## it; Shift (stance 0), death and crowd control drop it; entering never starts the
 ## global cooldown; a stance's entry cast goes off as it is entered when ready.
+## Fire has no stances since 2026-11-28: its abilities cast straight away.
 
 var world: World
 var sim: WorldSim
@@ -62,8 +63,8 @@ func test_casting_keeps_the_stance_and_another_key_switches() -> void:
 	assert_lt(hero.cooldowns.ability_remaining(&"W01", world.now) - 0.0, 5.0)
 	assert_gt(hero.cooldowns.gcd_remaining(world.now), 0.0, "casting starts the global cooldown")
 	assert_eq([hero.stance_tree, hero.stance], ["Water", 1], "the hero stays in the stance")
-	_stance("Fire", 1)
-	assert_eq([hero.stance_tree, hero.stance], ["Fire", 1], "another stance key switches")
+	_stance("Earth", 1)
+	assert_eq([hero.stance_tree, hero.stance], ["Water", 1], "Earth has no host stance since the merge with the element kits")
 	_stance("", 0)
 	assert_eq(hero.stance, 0, "Shift leaves")
 
@@ -71,8 +72,10 @@ func test_casting_keeps_the_stance_and_another_key_switches() -> void:
 func test_an_unknown_element_is_refused() -> void:
 	world.submit(hero.id, {"type": "stance", "tree": "Air", "stance": 1, "target": -1})
 	var events := world.step()
-	assert_eq(hero.stance, 0, "no Air ability known")
-	assert_true(_of(events, "rejected").any(func(e): return e.get("reason", "") == "unknown_element"))
+	assert_eq(hero.stance, 0, "no Air stance")
+	# Only Water holds a stance on the host since the merge with the element kits
+	# (2026-11-29); Earth and Air's two stances are the kits' modes.
+	assert_true(_of(events, "rejected").any(func(e): return e.get("reason", "") == "no_such_stance"))
 
 
 func test_crowd_control_drops_the_stance() -> void:
@@ -94,27 +97,37 @@ func test_crowd_control_drops_the_stance() -> void:
 	assert_eq(hero.stance, 0, "death drops it")
 
 
-func test_fire_1_throws_fire_punch_as_it_is_entered() -> void:
-	var hp := wolf.hp
+func test_fire_has_no_stance() -> void:
 	var events := _stance("Fire", 1, wolf.id)
-	assert_eq(hero.stance, 1)
+	assert_eq(hero.stance, 0, "there is no Fire stance to enter")
+	assert_true(_of(events, "rejected").any(func(e): return e.get("reason", "") == "no_such_stance"))
+	assert_false(ContentDB.abilities[&"F01"].entry_cast, "Fire Punch is an ordinary ability")
+	assert_eq(ContentDB.abilities[&"F01"].stance, 0)
+	assert_eq(ContentDB.abilities[&"F01"].sheet_stance, 1, "the sheet's stance is kept as layout")
+	assert_false(PlayerInput.needs_stance(hero, ContentDB.abilities[&"F02"]), "pressing a Fire ability casts it")
+
+
+func test_a_fire_ability_casts_with_no_stance_and_drops_another() -> void:
+	var hp := wolf.hp
+	world.submit(hero.id, {"type": "cast", "ability": &"F01", "target": wolf.id})
+	world.step()
 	assert_lt(wolf.hp, hp, "Fire Punch went off")
-	assert_true(_of(events, "cast").any(func(e): return e.ability == &"F01"))
-	var cd := hero.cooldowns.ability_remaining(&"F01", world.now)
-	assert_gt(cd, 0.0)
+	assert_eq(hero.stance, 0, "and took no stance")
 	_stance("Water", 1)
-	world.advance(1.1) # past the global cooldown, Fire Punch still cooling down
-	hp = wolf.hp
-	events = _stance("Fire", 1, wolf.id)
-	assert_eq([hero.stance_tree, hero.stance], ["Fire", 1], "on cooldown the key only enters the stance")
-	assert_eq(wolf.hp, hp)
-	assert_false(_of(events, "cast").any(func(e): return e.ability == &"F01"))
+	world.advance(1.2)
+	assert_eq([hero.stance_tree, hero.stance], ["Water", 1])
+	world.submit(hero.id, {"type": "cast", "ability": &"F02", "target": wolf.id})
+	var events := world.step()
+	assert_true(_of(events, "cast").any(func(e): return e.ability == &"F02"), "Fire Kick went off")
+	assert_eq(hero.stance, 0, "casting Fire leaves the Water stance (user, 2026-11-28)")
 
 
-func test_earth_1_stomps_as_it_is_entered() -> void:
+func test_earth_has_no_host_stance() -> void:
+	# Since the merge with the element kits (2026-11-29): no Earth stance, so no entry
+	# cast either (Seismic Stomp is a kit move: Stone Skin's hold).
 	var events := _stance("Earth", 1)
-	assert_true(_of(events, "cast").any(func(e): return e.ability == &"E04"), "Seismic Stomp")
-	assert_eq(hero.stance, 1)
+	assert_false(_of(events, "cast").any(func(e): return e.ability == &"E04"), "no Seismic Stomp")
+	assert_eq(hero.stance, 0)
 
 
 func test_casting_a_bending_ability_from_elsewhere_takes_its_stance() -> void:
@@ -127,7 +140,7 @@ func test_stance_abilities_by_key() -> void:
 	assert_eq(WorldSim.stance_ability(ContentDB.abilities, "Water", 1, 1).id, &"W01", "1 then 1: Healing Touch")
 	assert_eq(WorldSim.stance_ability(ContentDB.abilities, "Water", 1, 3).id, &"W12", "1 then 3: Water Shield")
 	assert_eq(WorldSim.stance_ability(ContentDB.abilities, "Water", 4, 4).id, &"W19", "4 then 4: Bloodbending")
-	assert_eq(WorldSim.stance_ability(ContentDB.abilities, "Fire", 1, 1).id, &"F02", "Fire 1 → 1: Fire Kick")
+	assert_null(WorldSim.stance_ability(ContentDB.abilities, "Fire", 1, 1), "no Fire stances")
 
 
 # --- Stance looks (what a held stance shows around the hero) ---
@@ -139,7 +152,9 @@ func _art() -> CreatureArtDef:
 func test_every_stance_has_a_look_or_a_ring() -> void:
 	var art := _art()
 	var unapproved := []
-	for tree in ["Fire", "Earth", "Water", "Air"]:
+	for n in range(1, 6):
+		assert_eq(art.stance_look("Fire", n), "", "Fire stance looks are gone")
+	for tree in ["Earth", "Water", "Air"]:
 		for n in range(1, 6):
 			var key := art.stance_look(tree, n)
 			if key == "":
@@ -169,14 +184,10 @@ func test_earth_stances_turn_more_of_the_body_to_stone() -> void:
 func test_held_stance_gives_its_items_and_a_ring_when_unapproved() -> void:
 	var painter := FxPainter.new()
 	var art_for := func(_a): return _art()
-	sim.set_stance(hero, "Fire", 1)
-	var items := painter.stance_items(1.0, [hero], ContentDB.effects, art_for)
-	assert_eq(items.size(), 2, "the fire ring, split around the hero")
-	assert_true(items[0].behind and not items[1].behind)
-	assert_false(items[1].behind, "its front half goes in front of the hero")
 	sim.set_stance(hero, "Air", 1)
-	items = painter.stance_items(1.0, [hero], ContentDB.effects, art_for)
+	var items := painter.stance_items(1.0, [hero], ContentDB.effects, art_for)
 	assert_true(items.size() == 2 and items[0].has("ring"), "a faint ring until the art is approved")
+	assert_true(items[0].behind and not items[1].behind, "split around the hero: its front half in front")
 	sim.set_stance(hero, "Earth", 2)
 	assert_eq(painter.stance_items(1.0, [hero], ContentDB.effects, art_for).size(), 0, "stone is a body look")
 	sim.set_stance(hero, "", 0)

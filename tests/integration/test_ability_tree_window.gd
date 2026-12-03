@@ -32,7 +32,7 @@ func test_states_follow_the_rules() -> void:
 	assert_eq(AbilityTreeWindow.state_of(hero, _a("F01")), S.LEARNING, "Ember Fist Scroll is in the learning slot")
 	assert_eq(AbilityTreeWindow.state_of(hero, _a("F03")), S.LEARNABLE, "tier 1, no prerequisites")
 	assert_eq(AbilityTreeWindow.state_of(hero, _a("F06")), S.LOCKED, "needs Fire Stream and 260 Fire Mastery")
-	assert_eq(AbilityTreeWindow.state_of(hero, _a("F10")), S.NOT_IN_GAME)
+	assert_eq(AbilityTreeWindow.state_of(hero, _a("F19")), S.NOT_IN_GAME)
 	TreeRules.master(hero, _a("F03"))
 	assert_eq(AbilityTreeWindow.state_of(hero, _a("F03")), S.MASTERED)
 	assert_string_contains(AbilityTreeWindow.lock_reason(hero, _a("F06")), "Fire Mastery 260")
@@ -64,10 +64,10 @@ func test_drag_a_usable_ability_onto_the_bar() -> void:
 	assert_null(canvas.node(&"F03").drag_payload(), "not usable yet: no drag")
 	var data = canvas.node(&"F01").drag_payload()
 	assert_eq(data, {"ability": &"F01"})
-	var slot: SlotButton = hud.find_children("*", "SlotButton", true, false)[9]
+	var slot: SlotButton = hud.find_children("*", "SlotButton", true, false)[3]
 	assert_true(slot._can_drop_data(Vector2.ZERO, data))
 	slot._drop_data(Vector2.ZERO, data)
-	assert_eq(game.client.action_bar.slots[9], &"F01")
+	assert_eq(game.client.action_bar.slots[3], &"F01")
 
 
 func test_water_shows_each_abilitys_own_step() -> void:

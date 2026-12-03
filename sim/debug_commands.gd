@@ -15,7 +15,9 @@ const HELP := """Commands:
   goto <zone>                  go to a zone's start (town, crossing, deepcut_road, deepcut, windsteppe, greenfields, wilds, tidereach_shore, silent_shaft)
   gold <n>                     set your gold
   fx <ability>                 play an ability's effects from you toward the cursor (no damage, no cooldown)
-  fx <Tree>:<n>                hold a stance (its look) without its checks; Shift leaves it"""
+  fx <Tree>:<n>                hold a stance (its look) without its checks; Shift leaves it
+  time <hour>                  set the time of day: dawn, day, dusk, night or 0–1 (on maps with lighting)
+  time hold <hour> | time run  stop the day at an hour, or let it run again"""
 
 ## Stats that scale with an enemy's level when spawned above or below its own.
 const LEVEL_STATS := [Stat.Id.HP, Stat.Id.PHYS_ATK, Stat.Id.MAG_ATK, Stat.Id.PHYS_DEF, Stat.Id.MAG_DEF]
@@ -51,6 +53,8 @@ static func run(world: WorldSim, hero: Hero, line: String, content, aim = null) 
 			return _ok("Healed; cooldowns reset.")
 		"goto":
 			return _goto(world, hero, args, content)
+		"time":
+			return _time(world, args)
 		"fx":
 			return _fx(world, hero, args, content, aim)
 		"gold":
@@ -78,7 +82,7 @@ static func _fx(world: WorldSim, hero: Hero, args: Array, content, aim) -> Dicti
 	if text.contains(":"):
 		var tree := _tree_name(text.get_slice(":", 0))
 		var n := int(text.get_slice(":", 1))
-		if not WorldSim.BENDING_TREES.has(tree) or n < 1 or n > 5:
+		if not WorldSim.STANCE_TREES.has(tree) or n < 1 or n > 5:
 			return _fail("Usage: fx <Fire|Earth|Water|Air>:<1-5>")
 		world.set_stance(hero, tree, n)
 		return _ok("Holding %s stance %d (Shift leaves it)." % [tree, n])
@@ -142,6 +146,40 @@ static func _with(a: Dictionary, b: Dictionary) -> Dictionary:
 	var out := a.duplicate()
 	out.merge(b, true)
 	return out
+
+
+## Named hours of the lighting cycle (LightingDef.tint_times: dawn 0, day 0.25,
+## dusk 0.5, night 0.75).
+const HOURS := {"dawn": 0.02, "day": 0.25, "dusk": 0.5, "night": 0.8}
+
+
+static func _time(world: WorldSim, args: Array) -> Dictionary:
+	if args.is_empty():
+		return _fail("Usage: time <dawn|day|dusk|night|0-1>, time hold <hour>, time run")
+	var hold := false
+	if args[0].to_lower() == "run":
+		world.rules.day_fixed = -1.0
+		return _ok("The day runs.")
+	if args[0].to_lower() == "hold":
+		hold = true
+		args = args.slice(1)
+		if args.is_empty():
+			return _fail("Usage: time hold <hour>")
+	var word: String = args[0].to_lower()
+	var t := -1.0
+	if HOURS.has(word):
+		t = HOURS[word]
+	elif word.is_valid_float():
+		t = fposmod(float(word), 1.0)
+	else:
+		return _fail("Hours: dawn, day, dusk, night or 0-1.")
+	var cycle := 120.0
+	if world.zone.lighting != null:
+		cycle = world.zone.lighting.cycle_seconds
+	# The clock everyone shares is the zone's; shift the cycle so it reads `t` now.
+	world.rules.day_offset = fposmod(t - world.now / maxf(1.0, cycle), 1.0)
+	world.rules.day_fixed = t if hold else -1.0
+	return _ok("Time of day: %s%s." % [word, " (held)" if hold else ""])
 
 
 static func _goto(world: WorldSim, hero: Hero, args: Array, content) -> Dictionary:

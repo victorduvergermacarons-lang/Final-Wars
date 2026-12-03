@@ -1,5 +1,6 @@
 class_name Mover
 extends RefCounted
+
 ## Free movement for one unit over one tick: acceleration toward the wished
 ## direction, sliding collision against the terrain, height rules, and falls under
 ## gravity. Pure: the host (WorldSim) and a client predicting its own hero run the
@@ -17,6 +18,10 @@ extends RefCounted
 ## Speed (tiles/s) the actor may move at now: its base (heroes: walk_speed,
 ## enemies: their own), the combat factor, Speed (each point = 1% faster, up to 3×),
 ## slows and Haste (the buffs' step multiplier), nothing while rooted or stunned.
+## How far above the ground it took off from a flying hero (Jet Propulsion) can still
+## fly over: rocks, props, water, low walls; not a house wall (user, 2026-11-28).
+const HERO_FLY_RISE := 2
+
 static func speed_of(actor: Actor, rules: CombatRules, now: float) -> float:
 	if actor.buffs.is_rooted(now) or actor.buffs.is_stunned(now):
 		return 0.0
@@ -57,7 +62,7 @@ static func step(actor: Actor, wish: Vector2, dt: float, grid: GridModel, rules:
 	if m.falling():
 		m.vz += md.gravity * dt
 		m.z -= m.vz * dt
-		_slide(actor, m.vel * dt, grid, md, flying, glide)
+		_slide(actor, m.vel * dt, grid, md, flying, glide, now)
 		if m.z <= 0.0:
 			out.landed = m.fall_from - m.ground_h
 			m.z = 0.0
@@ -73,7 +78,7 @@ static func step(actor: Actor, wish: Vector2, dt: float, grid: GridModel, rules:
 	else:
 		var full := maxf(speed, actor.base_move_speed(rules))
 		m.vel = m.vel.move_toward(Vector2.ZERO, full / maxf(md.decel_time, 0.001) * friction * dt)
-	var started := _slide(actor, m.vel * dt, grid, md, flying, glide)
+	var started := _slide(actor, m.vel * dt, grid, md, flying, glide, now)
 	if started:
 		out.fell = true
 	if not m.falling():
@@ -116,27 +121,30 @@ static func ramp_height(grid: GridModel, pos: Vector2, ground_h: int, md: Moveme
 ## Moves by `delta` in sub-steps, pushing out of solid tiles after each and
 ## tracking the ground. True if a fall started.
 static func _slide(actor: Actor, delta: Vector2, grid: GridModel, md: MovementDef, flying: bool,
-		glide := false) -> bool:
+		glide := false, now := 0.0) -> bool:
 	var m := actor.move
 	var n := maxi(ceili(delta.length() / maxf(md.substep, 0.01)), 1)
 	var fell := false
 	for i in n:
 		var before := m.pos
 		m.pos += delta / n
-		resolve_terrain(actor, grid, flying, glide)
+		resolve_terrain(actor, grid, flying, glide, now)
 		m.odometer += before.distance_to(m.pos)
 		m.screen_odometer += MoveState.screen_length(m.pos - before)
-		if _update_ground(actor, grid, md, flying, glide):
+		if _update_ground(actor, grid, md, flying, glide, now):
 			fell = true
 	return fell
 
 
 ## When the centre enters a new tile: the ground under it changes; a big enough
 ## drop starts a fall. True if a fall started.
-static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flying: bool, glide := false) -> bool:
+static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flying: bool, glide := false,
+		now := 0.0) -> bool:
 	var m := actor.move
 	if glide and not grid.has_tile(m.to_tile):
 		return false # over a gap: it keeps the height it left from
+	if grid.hoverable(m.to_tile) and actor.buffs.hovers(now) and not m.falling():
+		return false # hovering over water or a hole keeps its height
 	var h := grid.height_at(m.to_tile)
 	if h == m.ground_h:
 		return false
@@ -157,9 +165,15 @@ static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flyin
 
 ## Whether the tile `t` stops a unit standing at height `from_h` with `jump`.
 static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying: bool, fly_rise := 1,
-		glide := false) -> bool:
+		glide := false, over_props := false, hover := false) -> bool:
+	if hover and grid.hoverable(t):
+		return false # hovering over water or a hole (Air Scooter)
 	if not grid.has_tile(t): # off the map, or a hole in its shape (a glider crosses holes)
 		return not (glide and grid.in_bounds(t))
+	if flying and over_props:
+		# A hero's flight (Jet Propulsion): over rocks, props and water alike, but not over
+		# anything more than HERO_FLY_RISE levels above (a house wall).
+		return grid.height_at(t) - from_h > HERO_FLY_RISE
 	if flying:
 		return grid.blocks_sight(t) or (not grid.is_walkable(t) and grid.height_at(t) - from_h > fly_rise)
 	if not grid.is_walkable(t):
@@ -169,8 +183,10 @@ static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying:
 
 ## Pushes the actor's circle out of every solid tile around it, removing the
 ## velocity into the wall (so it slides along it).
-static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glide := false) -> void:
+static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glide := false, now := 0.0) -> void:
 	var m := actor.move
+	var over_props := flying and actor is Hero
+	var hover := actor.buffs.hovers(now)
 	var r := m.radius
 	var jump := StatCalc.jump_levels(actor.stats)
 	var from_h := m.ground_h + int(ceilf(m.z)) if m.falling() else m.ground_h
@@ -180,7 +196,7 @@ static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glid
 		for dy in range(-reach, reach + 1):
 			for dx in range(-reach, reach + 1):
 				var t := c + Vector2i(dx, dy)
-				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, glide):
+				if (dx == 0 and dy == 0) or not blocks(grid, t, from_h, jump, flying, 1, glide, over_props, hover):
 					continue
 				var lo := Vector2(t) - Vector2(0.5, 0.5)
 				var hi := Vector2(t) + Vector2(0.5, 0.5)
@@ -240,6 +256,22 @@ static func fall_damage(levels: int, max_hp: float, md: MovementDef) -> float:
 ## W = up the screen = grid (−1, −1). Two keys walk exactly along a grid line
 ## (on the 2:1 isometric grid those run at 26.6° on screen, not 45°):
 ## W+A = grid (−1, 0), W+D = grid (0, −1), S+D = grid (1, 0), S+A = grid (0, 1).
+## A stick direction on screen (x right, y down, length 0..1: how far it's pushed)
+## as a grid-space wish of the same length. Unlike the keys' 8 directions, any
+## angle: straight up the screen is between grid up and grid left.
+static func stick_to_grid(stick: Vector2) -> Vector2:
+	var s := stick.limit_length(1.0)
+	var g := Vector2(s.x * 0.5 + s.y, s.y - s.x * 0.5)
+	return g.normalized() * s.length() if g != Vector2.ZERO else Vector2.ZERO
+
+
+## The wish of a move intent: the stick if it has one, else the held keys.
+static func wish_of(intent: Dictionary) -> Vector2:
+	if intent.get("stick") is Vector2:
+		return stick_to_grid(intent.stick)
+	return screen_to_grid(intent.get("dir", Vector2i.ZERO))
+
+
 static func screen_to_grid(dir: Vector2i) -> Vector2:
 	var sx := clampi(dir.x, -1, 1)
 	var sy := clampi(dir.y, -1, 1)

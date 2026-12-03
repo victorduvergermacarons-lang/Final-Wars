@@ -99,11 +99,24 @@ enum LineShape { LINE, CONE, ARC }
 
 # --- Stances (2026-11-23; from the sheet's Key column, set by TreeContent) ---
 ## The stance (1-5, = the tier) it is cast from; 0: not a stance ability (weapon arts,
-## passives, enemy abilities).
+## passives, enemy abilities; and Fire, which casts with no stance since 2026-11-28).
 var stance: int = 0
+## A channel that drains this much mana a second while it flows (stops when out), and
+## follows the aim the caster sends meanwhile (`channel_aim` intents): Fire Stream.
+@export var channel_mana_per_second := 0.0
+## While channelling, its aim follows the caster's mouse (channel_aim intents).
+@export var channel_follows_aim := false
+## The channel runs while its key is held: letting go stops it (a cancel_cast intent).
+@export var channel_held := false
+## A mouse-aimed ability that goes at the selected enemy instead when one is in reach:
+## aimed at it as it goes off (wherever it moved), hit, and its "first unit" effects
+## land on it (Fire Whip, 2026-11-28). With no enemy selected, it follows the mouse.
+@export var prefers_target := false
+## The sheet's stance where the game ignores it (Fire: layout only).
+var sheet_stance: int = 0
 ## Its branch key in that stance (1-4); 0 for an entry cast.
 var branch_key: int = 0
-## Cast on entering its stance (Fire Punch, Seismic Stomp, Octopus Form).
+## Cast on entering its stance (Seismic Stomp, Octopus Form; Fire Punch was until 2026-11-28).
 var entry_cast: bool = false
 ## Always on once learned: never cast. A passive upgrade changes `upgrades`.
 var passive: bool = false
@@ -166,6 +179,93 @@ var sheet_hitbox: HitboxDef
 ## default (CombatRules.cast_move_speed_default). Tree abilities take it from the
 ## sheet's Cast Move Speed (%) column.
 @export var cast_move_speed: float = -1.0
+## On a controller, always aimed by hand with the right stick (hold, aim, let go),
+## whatever the player's aim setting. From the sheet's Manual Aim column.
+@export var manual_aim: bool = false
+## Where it first goes on the ability wheel: an index in WHEEL_SLOTS (0 X attack,
+## 1 Y ranged, 2 A dash / defense, 3 B the rest); -1 = by itself (weapon arts on X,
+## the rest on B). From the sheet's Wheel Slot column.
+@export var wheel_slot: int = -1
+## Element points (2026-11-22, Air's wind charges, shown as dots over the hero): a
+## hero using it gains one (up to CombatRules.element_points_max)…
+@export var builds_points: bool = false
+## …or spends them all: +point_damage_bonus damage and +1 knockback tile each, and
+## a stun (point_stun) when full.
+@export var spends_points: bool = false
+## Held to charge (Raise Pillar): +1 terrain level per charge_seconds_per_level held,
+## up to charge_max_extra extra levels.
+@export var charge_max_extra: int = 0
+@export var charge_seconds_per_level: float = 0.5
+## Hitting your own raised terrain (a pillar) slides it this many tiles (Stone Fist).
+@export var slides_pillar_tiles: int = 0
+## The caster steps this far (tiles) toward the aim as it goes off (Fire Punch,
+## Fire Kick), stopping at walls and units; it hits from where it started.
+@export var lunge_tiles: float = 0.0
+## A stance's ultimate (2026-11-22): it keeps its timing bar while combat is
+## instant (CombatRules.action_combat), played with Space / R2.
+@export var ultimate: bool = false
+## A channel that lasts while its button is held (Fire Stream, Airflow, the
+## Suffocate drain): kept while combat is instant; letting go ends it (cancel_cast).
+@export var held: bool = false
+## Casting it again while its buff is on the caster turns the buff off, free
+## (Jet Propulsion, Air Scooter).
+@export var toggle: bool = false
+## A targeted hit then jumps to the nearest enemy not yet hit within chain_range
+## tiles, up to chain_count more times (Lightning Bolt).
+@export var chain_count: int = 0
+@export var chain_range: float = 4.0
+
+
+## Extra levels for holding its button seconds (0 if it isn't charged).
+func charge_levels(seconds: float) -> int:
+	if charge_max_extra <= 0 or charge_seconds_per_level <= 0.0:
+		return 0
+	return clampi(int(floor(seconds / charge_seconds_per_level)), 0, charge_max_extra)
+
+
+## Copies of this ability at a smaller size, by size step (sized()).
+var _sized := {}
+
+
+## This ability with its area at `fraction` of full size (2026-11-22: a held
+## ability let go early goes off where its growing area had got to). Lengths
+## (cones, lines, projectiles, dashes, throws) and radii scale; a dash's distance
+## too. Same id, cooldown, cost and damage. Itself at full size or without a hitbox.
+func sized(fraction: float) -> AbilityDef:
+	var f := snappedf(clampf(fraction, 0.05, 1.0), 0.05)
+	if f >= 1.0 or hitbox == null:
+		return self
+	if _sized.has(f):
+		return _sized[f]
+	var a: AbilityDef = duplicate(false)
+	var hb: HitboxDef = hitbox.duplicate()
+	match hb.shape:
+		HitboxDef.Shape.CONE:
+			hb.reach *= f
+			hb.angle = maxf(hb.angle * f, 20.0) # it widens as it grows
+		HitboxDef.Shape.RECT, HitboxDef.Shape.PROJECTILE, HitboxDef.Shape.DASH:
+			hb.reach *= f
+		HitboxDef.Shape.CIRCLE, HitboxDef.Shape.SELF_CIRCLE:
+			hb.radius *= f
+		HitboxDef.Shape.LEAP:
+			hb.reach *= f # a held leap goes further; its landing area stays (2026-11-29)
+		HitboxDef.Shape.LOB:
+			hb.reach *= f
+			hb.radius = maxf(hb.radius * f, 0.3)
+	hb.reach = maxf(hb.reach, hb.min_reach)
+	a.hitbox = hb
+	var effects: Array[AbilityEffect] = []
+	for e in a.effects:
+		if e != null and e.kind == AbilityEffect.Kind.DASH_TO:
+			e = e.duplicate()
+			e.base_amount *= f
+		effects.append(e)
+	a.effects = effects
+	_sized[f] = a
+	return a
+
+
+const WHEEL_SLOTS := ["X", "Y", "A", "B"]
 ## Charges: uses stored up to max (base + 1 per mastery_per_charge tree Mastery);
 ## each recharges in cooldown_seconds, one at a time. 0 = no charges.
 @export var charges_base: int = 0
@@ -206,6 +306,26 @@ var release_delay_seconds: float = 0.0
 @export var tier: int = 0
 ## Tree abilities without behavior data yet can't be learned or used.
 @export var implemented: bool = true
+
+# --- Fire physics (2026-11-28) ---
+## Hit when a leap lands (Phoenix Kick), on everyone within `landing_radius` tiles of
+## where the caster comes down; the leap's own time later.
+@export var landing_ability: AbilityDef
+@export var landing_radius: float = 1.5
+## A leap's burning ground (Phoenix Kick, 2026-11-28): tiles along the leap and within
+## landing_radius of where it lands burn this long, ticking landing_zone_ability each
+## second on enemies there (as Flame Dash's trail). The zones are the ability's own, so its
+## fire look lays its fuel on them.
+@export var landing_zone_ability: AbilityDef
+@export var landing_zone_seconds := 0.0
+## An area of half-tile blocks (Inferno): every tile with a block whose centre is within
+## this many tiles of the aimed point burns, as the look draws it. 0: not used.
+@export var block_circle: float = 0.0
+## A line's reach grows with Fire Mastery like the flame's look (Fire Stream): from x at
+## none to y at the limit, by Mastery / (180 + Mastery). (0, 0): the hitbox's range.
+@export var reach_by_mastery := Vector2.ZERO
+## A projectile that bursts at the aimed point if it hits nothing first (Fireball).
+@export var stops_at_aim: bool = false
 ## The spreadsheet row (see AbilityTreeData): prerequisites, Mastery values, texts.
 var sheet: Dictionary = {}
 

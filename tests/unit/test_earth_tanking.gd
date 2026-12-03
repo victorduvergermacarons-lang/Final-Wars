@@ -166,12 +166,15 @@ func test_metalbending_never_taunts_even_under_stone_skin() -> void:
 func test_stone_skin_raises_defense_and_threat_while_up() -> void:
 	var mult := AbilityResolver.defense_threat_multiplier(world.ctx, tank)
 	var def := tank.current_stats(world.now).phys_def
-	world.cast(tank, _a("E02"), null)
-	assert_eq(tank.current_stats(world.now).phys_def, def + 20.0)
+	# Stone Skin stacks to 3 (element kits): each cast a third of +20, three casts +20.
+	for i in 3:
+		world.cast(tank, _a("E02"), null)
+		world.advance(1.1)
+	assert_almost_eq(tank.current_stats(world.now).phys_def, def + 20.0, 0.01)
 	assert_almost_eq(AbilityResolver.defense_threat_multiplier(world.ctx, tank),
 			mult + 20.0 / world.rules.threat_def_divisor, 0.001)
-	world.advance(11.0)
-	assert_eq(tank.current_stats(world.now).phys_def, def, "gone after 10 s")
+	world.advance(10.0)
+	assert_eq(tank.current_stats(world.now).phys_def, def, "gone 10 s after the last")
 
 
 func test_earth_armor_is_a_big_defense_boost_that_slows() -> void:

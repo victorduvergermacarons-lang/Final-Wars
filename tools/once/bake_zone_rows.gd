@@ -2,15 +2,19 @@ extends SceneTree
 ## One-off companion of make_act1_zones.py: bakes walk_rows and sight_rows of the
 ## generated zone files from the tileset (exactly as ContentDB does at load) and
 ## writes them back into the files, so the copies on disk match.
-## Usage: godot --headless --path . -s res://tools/once/bake_zone_rows.gd
+## Usage: godot --headless --path . -s res://tools/once/bake_zone_rows.gd [-- res://other/zone.tres …]
+## (zone files named after "--" are baked instead of the list below).
 
 const ZONES := ["town", "crossing", "deepcut_road", "deepcut", "windsteppe", "tidereach_shore", "silent_shaft"]
 
 
 func _init() -> void:
 	var tilesets := TilesetData.load_all()
-	for id in ZONES:
-		var path := "res://content/zones/%s.tres" % id
+	var paths: Array = OS.get_cmdline_user_args()
+	if paths.is_empty():
+		paths = ZONES.map(func(id): return "res://content/zones/%s.tres" % id)
+	for path: String in paths:
+		var id := path.get_file().get_basename()
 		var zone: ZoneDef = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
 		zone.bake_walkability(tilesets[zone.tileset])
 		var text := FileAccess.get_file_as_string(path)

@@ -1,18 +1,23 @@
-[gd_resource type="Resource" script_class="CombatRules" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CombatRules" format=3]
 
 [ext_resource type="Script" path="res://data/defs/combat_rules.gd" id="1_rules"]
 [ext_resource type="Resource" path="res://content/rules/movement.tres" id="2_move"]
 [ext_resource type="Resource" path="res://content/rules/party_play.tres" id="3_pp"]
+[ext_resource type="Resource" path="res://content/buffs/wind_stun.tres" id="4_stun"]
 
 [resource]
 script = ExtResource("1_rules")
 movement = ExtResource("2_move")
 party_play = ExtResource("3_pp")
+point_stun = ExtResource("4_stun")
 walk_tile_seconds = 0.4
 combat_step_base_seconds = 1.5
 combat_step_min_seconds = 0.5
 speed_half_point = 100.0
 gcd_seconds = 1.0
+action_combat = true
+mana_cost_scale = 0.25
+water_fill_reach = 2.0
 los_height_tolerance = 1.0
 base_hit_percent = 95.0
 hit_percent_per_point = 1.0

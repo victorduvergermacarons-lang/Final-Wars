@@ -19,6 +19,9 @@ var _friction := {}
 ## 0 where the map has no tile (ZoneDef.NO_TILE): a wall for walkers and fliers,
 ## height 0 and open to line of sight, so shots fly over it.
 var _exists := PackedByteArray()
+## Water tiles (rivers, ponds; ZoneDef.water_tiles): hovering units glide over
+## them and over holes (BuffDef.hover).
+var _water := {}
 
 
 func _init(p_width: int = 0, p_depth: int = 0, fill_height: int = 0) -> void:
@@ -53,6 +56,8 @@ static func from_zone(zone: ZoneDef) -> GridModel:
 				grid.set_blocks_sight(Vector2i(x, y), zone.sight_rows[y][x] == "#")
 	for t in zone.friction_tiles:
 		grid.set_friction(t, zone.friction_tiles[t])
+	for t in zone.water_tiles:
+		grid._water[t] = true
 	return grid
 
 
@@ -101,6 +106,18 @@ func blocks_sight(p: Vector2i) -> bool:
 
 func set_blocks_sight(p: Vector2i, blocks: bool) -> void:
 	_sight_blocked[_index(p)] = 1 if blocks else 0
+
+
+## Water, or a hole inside the map: a hovering unit can glide over it.
+func hoverable(p: Vector2i) -> bool:
+	return in_bounds(p) and (_water.has(p) or not has_tile(p))
+
+
+func set_water(p: Vector2i, water: bool) -> void:
+	if water:
+		_water[p] = true
+	else:
+		_water.erase(p)
 
 
 func is_walkable(p: Vector2i) -> bool:

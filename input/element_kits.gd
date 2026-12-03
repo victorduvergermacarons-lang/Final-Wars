@@ -1,0 +1,168 @@
+class_name ElementKits
+extends RefCounted
+## The Hades-style button layouts (2026-11-22): what X, Y, A and B do for each
+## element and mode, and the weapon on X. Read from content/kits/element_kits.json
+## (see its "about"); client-side only: the host still checks every cast.
+
+const PATH := "res://content/kits/element_kits.json"
+const BUTTONS := ["X", "Y", "A", "B"]
+
+static var _data: Dictionary = {}
+
+
+static func data() -> Dictionary:
+	if _data.is_empty():
+		var f := FileAccess.open(PATH, FileAccess.READ)
+		var parsed = JSON.parse_string(f.get_as_text()) if f != null else null
+		_data = parsed if parsed is Dictionary else {"elements": {}, "weapons": {}}
+	return _data
+
+
+## The modes of `element` (["Water", "Ice"]), [] without a kit.
+static func modes(element: StringName) -> Array:
+	return data().elements.get(String(element), {}).get("modes", [])
+
+
+## What button `slot` (0 X, 1 Y, 2 A, 3 B) does for `hero` in `mode` (an index in
+## modes): {"tap", "hold", "combo", "charge", "grow", "min", "in_front", "weapon": bool} with
+## AbilityDefs (missing keys: nothing), or {} if the kit doesn't cover it (the
+## wheel's own slot is used then).
+static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
+	if hero == null:
+		return {}
+	var raw: Dictionary = {}
+	var weapon := false
+	var buttons := _mode(hero, mode)
+	if slot == 0 and not buttons.has("X"):
+		var tree := weapon_tree(hero)
+		raw = data().weapons.get(tree, {})
+		weapon = not raw.is_empty()
+	else:
+		if buttons.is_empty():
+			return {}
+		raw = buttons.get(BUTTONS[slot], {})
+	# A button can change while a buff is on (Suffocate turns Square into the drain).
+	var ids := hero.buffs.ids()
+	for buff_id in raw.get("while_buff", {}):
+		if ids.has(StringName(buff_id)):
+			raw = raw.while_buff[buff_id]
+			break
+	if raw.is_empty():
+		return {}
+	var out := {"weapon": weapon, "in_front": raw.get("in_front", false), "forward": bool(raw.get("forward", false))}
+	if raw.has("seconds"):
+		out.seconds = float(raw.seconds) # its own hold time (Earth Leap)
+	if raw.has("min"):
+		out.min = float(raw.min)
+	for key in ["tap", "hold", "charge", "grow", "held"]:
+		var a: AbilityDef = ContentDB.abilities.get(StringName(raw.get(key, "")))
+		if a != null:
+			out[key] = a
+	var combo: Array[AbilityDef] = []
+	for id in raw.get("combo", []):
+		var a: AbilityDef = ContentDB.abilities.get(StringName(id))
+		if a != null:
+			combo.append(a)
+	if not combo.is_empty():
+		out.combo = combo
+	return out
+
+
+## The buttons of `hero`'s element in `mode` ({} without a kit).
+static func _mode(hero: Hero, mode: int) -> Dictionary:
+	var kit: Dictionary = data().elements.get(String(hero.element), {})
+	var names: Array = kit.get("modes", [])
+	if names.is_empty():
+		return {}
+	return kit.get(names[clampi(mode, 0, names.size() - 1)], {})
+
+
+## The ultimate of `hero`'s stance `mode` (held R / R1), or null.
+static func ultimate(hero: Hero, mode: int) -> AbilityDef:
+	if hero == null:
+		return null
+	return ContentDB.abilities.get(StringName(_mode(hero, mode).get("ultimate", "")))
+
+
+## How the ultimate of stance `mode` is aimed: {"in_front": n} (Seismic Blast: the
+## tiles that many ahead), else {}.
+static func ultimate_entry(hero: Hero, mode: int) -> Dictionary:
+	var n = _mode(hero, mode).get("ultimate_in_front") if hero != null else null
+	return {"in_front": n} if n != null else {}
+
+
+## Seconds a button must be held for its "hold" ability.
+static func hold_seconds(weapon: bool) -> float:
+	var h: Dictionary = data().get("hold_seconds", {})
+	return float(h.get("weapon" if weapon else "element", 2.0 if weapon else 1.0))
+
+
+## A button held longer than this is a hold, not a tap: its area starts growing.
+static func tap_seconds() -> float:
+	return float(data().get("tap_seconds", 0.2))
+
+
+## A hold's area when it starts growing, as a share of the full area.
+static func hold_min_size() -> float:
+	return float(data().get("hold_min_size", 0.3))
+
+
+static func combo_reset_seconds() -> float:
+	return float(data().get("combo_reset_seconds", 1.0))
+
+
+## "Sword", "Bow" or "Hammer" for the weapon in hand, else "".
+static func weapon_tree(hero: Hero) -> String:
+	var w: ItemDef = hero.equipped_in(EquipSlot.Id.MAIN_HAND)
+	return w.tree if w != null and w.tree in ["Sword", "Bow", "Hammer"] else ""
+
+
+## Water's kit moves and the host stance each is cast from: {id: n}, n = its mode's
+## index + 1 (Water 1, the rope; Ice 2, the hoop). Weapon arts aren't included.
+static func water_stances() -> Dictionary:
+	var out := {}
+	var kit: Dictionary = data().elements.get("water", {})
+	var names: Array = kit.get("modes", [])
+	for i in names.size():
+		var buttons: Dictionary = kit.get(names[i], {})
+		var ids: Array = []
+		if buttons.has("ultimate"):
+			ids.append(buttons.ultimate)
+		for k in buttons:
+			if buttons[k] is Dictionary:
+				for key in ["tap", "hold", "charge", "grow", "held"]:
+					if buttons[k].has(key):
+						ids.append(buttons[k][key])
+				ids.append_array(buttons[k].get("combo", []))
+		for id in ids:
+			if not out.has(StringName(id)):
+				out[StringName(id)] = i + 1
+	return out
+
+
+## Every ability in every kit (test characters master them).
+static func all_ability_ids(element: StringName) -> Array[StringName]:
+	var out: Array[StringName] = []
+	var kit: Dictionary = data().elements.get(String(element), {})
+	for mode in kit.get("modes", []):
+		var buttons: Dictionary = kit.get(mode, {})
+		if buttons.has("ultimate") and not out.has(StringName(buttons.ultimate)):
+			out.append(StringName(buttons.ultimate))
+		var entries: Array = []
+		for k in buttons:
+			if buttons[k] is Dictionary:
+				entries.append(buttons[k])
+				for alt in buttons[k].get("while_buff", {}).values():
+					entries.append(alt)
+		for b in entries:
+			for key in ["tap", "hold", "charge", "grow", "held"]:
+				if b.has(key) and not out.has(StringName(b[key])):
+					out.append(StringName(b[key]))
+			for id in b.get("combo", []):
+				if not out.has(StringName(id)):
+					out.append(StringName(id))
+	for w in data().weapons.values():
+		for key in ["tap", "hold"]:
+			if w.has(key) and not out.has(StringName(w[key])):
+				out.append(StringName(w[key]))
+	return out

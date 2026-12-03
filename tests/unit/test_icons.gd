@@ -17,20 +17,26 @@ const KNOWN_GAPS := [
 	# The scrolls of the 9 abilities the stance rework added (2026-11-23).
 	&"scorch_scroll", &"kindling_heart_scroll", &"shrapnel_scroll", &"iron_cable_scroll",
 	&"boulder_crush_scroll", &"bedrock_codex", &"wind_blade_scroll", &"gentle_wind_codex", &"glacier_wall_scroll",
+	# The scrolls of the 8 element kit moves (2026-11-22 to 2026-11-28, merged 2026-11-29).
+	&"stone_fist_scroll", &"earth_leap_scroll", &"unbreakable_defense_scroll", &"ice_slide_scroll",
+	&"frost_ring_scroll", &"wind_fists_scroll", &"airflow_scroll", &"suffocating_grip_scroll",
 ]
 ## Abilities the stance rework added (2026-11-23), not in the icon set yet: the
 ## placeholder. The icons of the four it merged away (F13, E10, E12, A08) stay unused.
-const NEW_ABILITY_GAPS := [&"F22", &"F23", &"E21", &"E22", &"E23", &"E24", &"A22", &"A23", &"W24"]
+const NEW_ABILITY_GAPS := [&"F22", &"F23", &"E21", &"E22", &"E23", &"E24", &"A22", &"A23", &"W24",
+	# the element kit moves (merged 2026-11-29)
+	&"E25", &"E26", &"E27", &"W25", &"W26", &"A24", &"A25", &"A26"]
 const ELEMENTS := ["Fire", "Earth", "Water", "Air"]
 
 
 func _bending() -> Array:
-	return ContentDB.abilities.values().filter(func(a): return ELEMENTS.has(a.tree))
+	# Tree abilities only (from the sheet): not their parts (Overheat's burst, Phoenix Kick's landing).
+	return ContentDB.abilities.values().filter(func(a): return ELEMENTS.has(a.tree) and not a.sheet.is_empty())
 
 
 func test_every_bending_ability_has_its_icon() -> void:
 	var abilities := _bending()
-	assert_eq(abilities.size(), 90, "F01-F23, E01-E24, W01-W24, A01-A23 minus F13, E10, E12, A08")
+	assert_eq(abilities.size(), 98, "F01-F23, E01-E27, W01-W26, A01-A26 minus F13, E10, E12, A08")
 	for a: AbilityDef in abilities:
 		var path := "%s%s.png" % [Icons.ABILITY_DIR, a.id]
 		if NEW_ABILITY_GAPS.has(a.id):
@@ -70,12 +76,12 @@ func test_retired_items_and_every_scroll_have_their_own_icon() -> void:
 	for id in [&"sword", &"staff", &"hunting_bow", &"greataxe", &"shield", &"holy_charm"]:
 		assert_not_null(ContentDB.items[id].icon, "retired %s" % id)
 	var scrolls := ContentDB.items.values().filter(func(i): return i.is_scroll)
-	assert_eq(scrolls.size(), 90)
+	assert_eq(scrolls.size(), 98)
 	var paths := {}
 	for it in scrolls:
 		if it.icon != null:
 			paths[it.icon.resource_path] = true
-	assert_eq(paths.size(), 81, "each scroll its own icon (but the 9 new ones), not one shared scroll")
+	assert_eq(paths.size(), 81, "each scroll its own icon (but the 17 new ones), not one shared scroll")
 
 
 func test_missing_icons_fall_back_to_the_placeholder() -> void:
