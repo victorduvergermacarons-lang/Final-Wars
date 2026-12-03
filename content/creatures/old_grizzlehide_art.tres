@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/old_grizzlehide-idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/no_shadow/old_grizzlehide-idle.png" id="3_fidle"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/old_grizzlehide-walk.png" id="4_walk"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/no_shadow/old_grizzlehide-walk.png" id="5_fwalk"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/old_grizzlehide-run.png" id="6_run"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/no_shadow/old_grizzlehide-run.png" id="7_frun"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/old_grizzlehide-cleave.png" id="8_cleave"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/no_shadow/old_grizzlehide-cleave.png" id="9_fcleave"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/old_grizzlehide-hit.png" id="10_hit"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/no_shadow/old_grizzlehide-hit.png" id="11_fhit"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/old_grizzlehide-death.png" id="12_death"]
+[ext_resource type="Texture2D" path="res://assets/creatures/old_grizzlehide/v2/no_shadow/old_grizzlehide-death.png" id="13_fdeath"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("2_idle"),
+"walk": ExtResource("4_walk"),
+"run": ExtResource("6_run"),
+"cleave": ExtResource("8_cleave"),
+"hit": ExtResource("10_hit"),
+"death": ExtResource("12_death")
+}
+flash_sheets = {
+"idle": ExtResource("3_fidle"),
+"walk": ExtResource("5_fwalk"),
+"run": ExtResource("7_frun"),
+"cleave": ExtResource("9_fcleave"),
+"hit": ExtResource("11_fhit"),
+"death": ExtResource("13_fdeath")
+}
+frame_size = Vector2i(128, 112)
+rows = PackedStringArray("sw", "se", "nw", "ne", "s", "e", "n", "w")
+feet = Vector2(64.0, 80.0)
+head_y = 40.0
+fps = {
+"idle": 4.8,
+"cleave": 25.0,
+"hit": 20.0,
+"death": 10.0
+}
+run_px_per_frame = {
+"walk": {"sw": 3.54, "se": 3.54, "nw": 3.54, "ne": 3.54, "s": 2.239, "e": 4.477, "n": 2.239, "w": 4.477},
+"run": {"sw": 8.848, "se": 8.848, "nw": 8.848, "ne": 8.848, "s": 5.596, "e": 11.192, "n": 5.596, "w": 11.192}
+}
+looping = PackedStringArray("idle", "walk", "run")
+timed_abilities = {
+&"grizzly_cleave": ["cleave", 16]
+}
+recovery_frames = {
+"cleave": 12
+}
+corpse_seconds = 4.0
+fade_seconds = 1.0
+flash_seconds = 0.1
