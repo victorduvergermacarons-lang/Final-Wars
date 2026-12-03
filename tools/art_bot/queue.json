@@ -8628,6 +8628,177 @@
      "base_file": "art/JT-13/JT-13-2_2026-12-03.png"
     }
    ]
+  },
+  {
+   "id": "JT-17",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves. A few long green vines hang from the edge of the canopy down toward the ground. Brown bark, deep jungle greens. Soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, tall trunk, visible trunk top, bare branches, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 70
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves and big glossy leaves. A few long green vines hang from the edge of the canopy down toward the ground. Brown bark, deep jungle greens. Soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, tall trunk, visible trunk top, bare branches, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 70
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves. A few long green vines hang from the edge of the canopy down toward the ground. Brown bark, deep jungle greens. Soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, tall trunk, visible trunk top, bare branches, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 100
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves with ferns and epiphytes in it. A few long green vines hang from the edge of the canopy down toward the ground. Brown bark, deep jungle greens. Soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, tall trunk, visible trunk top, bare branches, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 100
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves and big glossy leaves. A few long green vines hang from the edge of the canopy down toward the ground. Brown bark, deep jungle greens. Soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, tall trunk, visible trunk top, bare branches, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 130
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves with ferns and epiphytes in it. A few long green vines hang from the edge of the canopy down toward the ground. Brown bark, deep jungle greens. Soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, tall trunk, visible trunk top, bare branches, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 130
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Change the view to a steeper angle from higher above: the canopy becomes an oval that tends toward a circle and hides the top of the trunk; only the lower trunk and roots show below it. Add a few long green vines hanging from the canopy edge. Keep the colours and style.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-1",
+     "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Make the canopy rounder, an oval close to a circle, and lower it so it covers the upper trunk, as if seen from a steep angle above. Add three or four thin vines hanging from the canopy toward the ground. Keep the colours and style.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-1",
+     "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Seen from a steep high angle: round oval canopy covering most of the trunk, denser jungle leaves, a few hanging vines. Keep the colours and style.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-1",
+     "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Make it look more like a jungle tree seen steeply from above: an almost circular oval crown of broad tropical leaves hiding the top of the trunk, buttress roots below, a few vines hanging down. Keep the colours and style.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "JT-13-1",
+     "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    }
+   ]
   }
  ]
 }
