@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-539 of 550 stills done. Newest first. These are drafts: copy the
+549 of 560 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -244,6 +244,66 @@ keepers into the game's `assets/` folder by hand.
 ![JT-13-10](art/JT-13/JT-13-10_2026-12-03.png)
 
 <sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Banyan crown of dense te</sub>
+
+### JT-14-1 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-1](art/JT-14/JT-14-1_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Dense dome of round deep</sub>
+
+### JT-14-2 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-2](art/JT-14/JT-14-2_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of mossy olive and</sub>
+
+### JT-14-3 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-3](art/JT-14/JT-14-3_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Wide crown of feathery g</sub>
+
+### JT-14-4 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-4](art/JT-14/JT-14-4_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of glossy dark gre</sub>
+
+### JT-14-5 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-5](art/JT-14/JT-14-5_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of round green lea</sub>
+
+### JT-14-6 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-6](art/JT-14/JT-14-6_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Dense dome of round deep</sub>
+
+### JT-14-7 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-7](art/JT-14/JT-14-7_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of mossy olive and</sub>
+
+### JT-14-8 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-8](art/JT-14/JT-14-8_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Wide crown of feathery g</sub>
+
+### JT-14-9 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-9](art/JT-14/JT-14-9_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of glossy dark gre</sub>
+
+### JT-14-10 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-14-10](art/JT-14/JT-14-10_2026-12-03.png)
+
+<sub>Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of round green lea</sub>
 
 ### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west · Hero base body (2026-12-02)
 

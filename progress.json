@@ -14168,6 +14168,106 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "JT-14-1": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-1_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-2": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-2_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-3": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-3_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-4": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-4_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-5": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-5_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-6": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-6_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-7": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-7_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-8": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-8_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-9": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-9_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-14-10": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-14/JT-14-10_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -14217,18 +14317,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-22",
-      "made": [
-        "PL-01-1+fire-stance-2-settles-into-a-firebending@east",
-        "PL-01-1+fire-stance-2-settles-into-a-firebending@north-east",
-        "PL-01-1+fire-stance-2-settles-into-a-firebending@north",
-        "PL-01-1+fire-stance-2-settles-into-a-firebending@north-west",
-        "PL-01-1+fire-stance-2-settles-into-a-firebending@west"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-23",
       "made": [
@@ -15244,6 +15332,23 @@
         "JT-13-8",
         "JT-13-9",
         "JT-13-10"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-03",
+      "made": [
+        "JT-14-1",
+        "JT-14-2",
+        "JT-14-3",
+        "JT-14-4",
+        "JT-14-5",
+        "JT-14-6",
+        "JT-14-7",
+        "JT-14-8",
+        "JT-14-9",
+        "JT-14-10"
       ],
       "failed": [],
       "stopped": ""
