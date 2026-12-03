@@ -33,8 +33,31 @@ const POSE_CHANNELS := {
 	"legs_body": 0.25,
 }
 
+## How far each pose channel may move from the animation's own curve (per-frame
+## offset limits), and per-animation exceptions (the old bite rears up, the old
+## death rolls over).
+const POSE_LIMITS := {
+	"body.x": [-4.0, 4.0], "body.y": [-2.0, 2.0], "body.z": [-4.0, 4.0], "body.pitch": [-25.0, 25.0],
+	"body.roll": [-15.0, 15.0], "body.yaw": [-20.0, 20.0], "spine.pitch": [-15.0, 15.0], "chest.pitch": [-15.0, 15.0],
+	"neck.pitch": [-30.0, 30.0], "neck.yaw": [-25.0, 25.0], "head.pitch": [-30.0, 30.0], "head.yaw": [-25.0, 25.0],
+	"jaw.pitch": [-35.0, 10.0], "ear_l.pitch": [-30.0, 30.0], "ear_r.pitch": [-30.0, 30.0],
+	"tail1.pitch": [-40.0, 40.0], "tail1.yaw": [-30.0, 30.0], "tail2.pitch": [-35.0, 35.0], "tail3.pitch": [-35.0, 35.0],
+	"front_l.fx": [-5.0, 5.0], "front_l.fy": [-2.5, 2.5], "front_l.fz": [0.0, 5.0],
+	"front_r.fx": [-5.0, 5.0], "front_r.fy": [-2.5, 2.5], "front_r.fz": [0.0, 5.0],
+	"hind_l.fx": [-5.0, 5.0], "hind_l.fy": [-2.5, 2.5], "hind_l.fz": [0.0, 5.0],
+	"hind_r.fx": [-5.0, 5.0], "hind_r.fy": [-2.5, 2.5], "hind_r.fz": [0.0, 5.0],
+	"legs_body": [0.0, 0.3],
+}
+const POSE_LIMITS_BY_ANIM := {
+	"bite": {"body.pitch": [-25.0, 60.0], "body.z": [-4.0, 8.0]},
+	"death": {"body.roll": [-60.0, 60.0], "body.pitch": [-60.0, 60.0], "body.z": [-6.0, 8.0], "legs_body": [0.0, 1.0]},
+}
+
 var id := ""
 var doc: Dictionary
+## The hand-measured rig the shape and skeleton limits are measured from (rig
+## "match.anchor"), so repeated passes can't drift far from it.
+var anchor: Dictionary = {}
 var style: Dictionary
 var images: Dictionary = {}
 var rows: Array = []
@@ -59,6 +82,11 @@ func _init(rig: CreatureRigData) -> void:
 	fh = rig.frame_size.y
 	var m: Dictionary = doc.get("match", {})
 	rows = m.get("rows", ["sw", "se", "nw", "ne"])
+	var ap := str(m.get("anchor", ""))
+	if ap != "" and FileAccess.file_exists(ap):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(ap))
+		if parsed is Dictionary:
+			anchor = parsed
 	var sheets: Dictionary = m.get("sheets", {})
 	for a in sheets:
 		var img := CreatureRigData.load_png(ProjectSettings.globalize_path(str(sheets[a])))
@@ -208,6 +236,9 @@ func _params(kind: String) -> Array:
 		for i in (d.get("parts", []) as Array).size():
 			var p: Dictionary = d.parts[i]
 			var axes := [0, 1, 2] if bool(p.get("mirror", false)) else [0, 2]
+			# Leg pieces keep covering their bone: only their thickness changes.
+			if str(p.bone).contains("."):
+				axes = []
 			if str(p.get("shape", "ellipsoid")) == "capsule":
 				for k in ["from", "to"]:
 					for a in axes:
@@ -244,47 +275,125 @@ func _params(kind: String) -> Array:
 	return ps
 
 
+## A position parameter: within 1.5 px of the anchor rig's value (3 without one).
 func _pos(path: Array) -> Dictionary:
 	var v := float(_get_at(doc, path))
-	return {"path": path, "v0": v, "lo": v - 3.0, "hi": v + 3.0, "step": 1.0, "whole": false}
+	var a := _anchor_value(path, v)
+	var tol := 1.5 if not anchor.is_empty() else 3.0
+	return {"path": path, "v0": a, "lo": a - tol, "hi": a + tol, "step": 0.75, "whole": false}
 
 
+## A size parameter: 0.8–1.25 times the anchor rig's value.
 func _size(path: Array) -> Dictionary:
 	var v := float(_get_at(doc, path))
-	return {"path": path, "v0": v, "lo": v * 0.6, "hi": v * 1.6, "step": maxf(v * 0.2, 0.3), "whole": false}
+	var a := _anchor_value(path, v)
+	return {"path": path, "v0": a, "lo": a * 0.8, "hi": a * 1.25, "step": maxf(a * 0.1, 0.2), "whole": false}
 
 
-## Coordinate descent on shape or skeleton parameters, outline over sampled frames.
+func _anchor_value(path: Array, fallback: float) -> float:
+	if anchor.is_empty():
+		return fallback
+	var x = anchor
+	for k in path:
+		if x is Dictionary and x.has(k):
+			x = x[k]
+		elif x is Array and k is int and k < x.size():
+			x = x[k]
+		else:
+			return fallback
+	return float(x) if (x is float or x is int) else fallback
+
+
+## Coordinate descent on shape or skeleton parameters, outline over sampled
+## frames; each solid's (or bone's) changes are then kept only if the full score
+## (outline and colour) over a few frames goes down too.
 func pass_rig(kind: String, sweeps := 2) -> void:
-	var ps := _shuffled(_params(kind))
+	var groups := {}
+	for p in _params(kind):
+		var key := str(p.path.slice(0, 2))
+		if not groups.has(key):
+			groups[key] = []
+		groups[key].append(p)
 	var frames := sample_frames()
+	var check := check_frames()
 	var d := doc.duplicate(true)
 	var best := float(outline_sum(d, frames))
 	var start := best
-	for scale in [1.0, 0.5, 0.25]:
-		for _s in sweeps:
-			var improved := false
-			for p in ps:
-				var cur := float(_get_at(d, p.path))
-				var step: float = 1.0 if p.whole else float(p.step) * scale
-				if p.whole and scale < 1.0:
-					continue
-				for dir in [1.0, -1.0]:
-					var v: float = clampf(cur + dir * step, float(p.lo), float(p.hi))
-					if is_equal_approx(v, cur):
+	var full := full_diff(d, check)
+	var full_start := full
+	for key in _shuffled(groups.keys()):
+		var keep := d.duplicate(true)
+		var keep_best := best
+		for scale in [1.0, 0.5]:
+			for _s in sweeps:
+				var improved := false
+				for p in groups[key]:
+					var cur := float(_get_at(d, p.path))
+					var step: float = 1.0 if p.whole else float(p.step) * scale
+					if p.whole and scale < 1.0:
 						continue
-					_set_at(d, p.path, int(v) if p.whole else snappedf(v, 0.05))
-					var s := float(outline_sum(d, frames)) + _reg(p, v)
-					if s < best - 0.5:
-						best = s
-						cur = v
-						improved = true
-						break
-					_set_at(d, p.path, int(cur) if p.whole else snappedf(cur, 0.05))
-			if not improved:
-				break
-	log_lines.append("%s pass: sampled outline %d -> %d" % [kind, int(start), int(best)])
+					for dir in [1.0, -1.0]:
+						var v: float = clampf(cur + dir * step, float(p.lo), float(p.hi))
+						if is_equal_approx(v, cur):
+							continue
+						_set_at(d, p.path, int(v) if p.whole else snappedf(v, 0.05))
+						var s := float(outline_sum(d, frames)) + _reg(p, v)
+						if s < best - 0.5:
+							best = s
+							cur = v
+							improved = true
+							break
+						_set_at(d, p.path, int(cur) if p.whole else snappedf(cur, 0.05))
+				if not improved:
+					break
+		if best < keep_best - 0.5:
+			var f := full_diff(d, check)
+			if f < full:
+				full = f
+			else:
+				d = keep
+				best = keep_best
+	log_lines.append("%s pass: sampled outline %d -> %d, checked full %d -> %d" % [kind, int(start), int(best), full_start, full])
 	doc = d
+
+
+## A handful of frames for the colour-and-outline checks.
+func check_frames() -> Array:
+	var out: Array = []
+	for a in targets:
+		var n: int = (targets[a][rows[0]] as Array).size()
+		for i in range(variation % 3, n, 3):
+			out.append([a, i])
+	return out
+
+
+## Outline and colour difference over `frames`, every matched facing.
+func full_diff(d: Dictionary, frames: Array) -> int:
+	var b := build(d, true)
+	var t := 0
+	for f in frames:
+		t += frame_full(b, str(f[0]), int(f[1]))
+	return t
+
+
+func frame_full(b: Array, a: String, i: int) -> int:
+	var an: RigAnimator = b[1]
+	var ren: RigRenderer = b[2]
+	var pose := an.frame_pose(a, i)
+	var t := 0
+	for dname in rows:
+		var body: Image = ren.render(pose, dname, pose.blink, false).body
+		var tg: Image = targets[a][dname][i].img
+		var bd := body.get_data()
+		var td := tg.get_data()
+		for k in range(0, bd.size(), 4):
+			var p_on := bd[k + 3] > 127
+			var q_on := td[k + 3] > 127
+			if p_on != q_on:
+				t += 1
+			elif p_on and (bd[k] != td[k] or bd[k + 1] != td[k + 1] or bd[k + 2] != td[k + 2]):
+				t += 1
+	return t
 
 
 func _reg(p: Dictionary, v: float) -> float:
@@ -319,7 +428,17 @@ func pass_anim(sweeps := 2) -> void:
 				pf.fill(0.0)
 				tr["per_frame"] = pf
 			tracks[c] = tr
+		var limits: Dictionary = POSE_LIMITS.duplicate()
+		var extra: Dictionary = POSE_LIMITS_BY_ANIM.get(a, {})
+		for c in extra:
+			limits[c] = extra[c]
 		for i in n:
+			if a == "idle" and i == 0:
+				continue # the pose the colours are taken from
+			var saved := {}
+			for c in POSE_CHANNELS:
+				saved[c] = float(tracks[c].per_frame[i])
+			var full_before := frame_full(build(d, true), a, i)
 			var b := build(d)
 			var best := float(frame_outline(b, a, i))
 			before += int(best)
@@ -345,6 +464,10 @@ func pass_anim(sweeps := 2) -> void:
 					if not improved:
 						break
 			after += int(best)
+			# Keep the new pose only if outline and colour together improved.
+			if frame_full(build(d, true), a, i) >= full_before:
+				for c in POSE_CHANNELS:
+					tracks[c].per_frame[i] = saved[c]
 		log_lines.append("anim %s: frames fitted" % a)
 	log_lines.append("anim pass: outline %d -> %d (with the pull toward smooth poses)" % [before, after])
 	doc = d
@@ -364,7 +487,7 @@ func _pose_reg(c: String, v: float, pf: Array, i: int) -> float:
 		nb += float(pf[i + 1])
 		cnt += 1
 	if cnt > 0:
-		r += 0.3 * pow((v - nb / cnt) / (unit * 4.0), 2.0)
+		r += 2.0 * pow((v - nb / cnt) / (unit * 4.0), 2.0)
 	return r
 
 
