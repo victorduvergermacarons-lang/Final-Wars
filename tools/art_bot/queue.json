@@ -8018,6 +8018,173 @@
      "init_file": "art/JT-03/JT-03-2_2026-12-01.png"
     }
    ]
+  },
+  {
+   "id": "JT-13",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Dense dome of round deep green leaf clouds. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 160
+     },
+     "init_file": "reference/inits/JT-12-3_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Crown of dark green leaf clumps with olive highlights and a few pink flowers. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "reference/inits/JT-12-3_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Wide crown of feathery light and deep green leaves. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 160
+     },
+     "init_file": "reference/inits/JT-12-5_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Wide flat crown of layered deep green leaves with vines at the edges. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "reference/inits/JT-12-5_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Broad crown of round bright and deep green leaf clouds. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 160
+     },
+     "init_file": "reference/inits/JT-12-6_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Broad crown of glossy dark green leaves with orange fruits. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "reference/inits/JT-12-6_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Round crown of big dark green leaf balls with highlights on top. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 160
+     },
+     "init_file": "reference/inits/JT-12-8_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Round crown of mossy olive and deep green leaf clumps. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "reference/inits/JT-12-8_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Banyan crown of round green leaf clouds with aerial roots hanging at the edges. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 160
+     },
+     "init_file": "reference/inits/JT-12-9_256.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle: most of the picture is the broad round top of the crown, leaf clumps seen from above; only a short piece of trunk and roots shows at the bottom. The tree fills the whole canvas. Banyan crown of dense teal-free deep green leaves with hanging aerial roots at the edges. Nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "reference/inits/JT-12-10_256.png"
+    }
+   ]
   }
  ]
 }
