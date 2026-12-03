@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-565 of 576 stills done. Newest first. These are drafts: copy the
+575 of 586 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -400,6 +400,66 @@ keepers into the game's `assets/` folder by hand.
 ![JT-16-6](art/JT-16/JT-16-6_2026-12-03_1.png) ![JT-16-6](art/JT-16/JT-16-6_2026-12-03_2.png)
 
 <sub>Made from approved/JT-13-2.png: Add a few long leafy jungle vines hanging from the crown down to the ground on both sides of the trunk. Keep everything else the same.</sub>
+
+### JT-17-1 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-1](art/JT-17/JT-17-1_2026-12-03.png)
+
+<sub>Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves. A few long g</sub>
+
+### JT-17-2 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-2](art/JT-17/JT-17-2_2026-12-03.png)
+
+<sub>Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves and big gloss</sub>
+
+### JT-17-3 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-3](art/JT-17/JT-17-3_2026-12-03.png)
+
+<sub>Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves. A few long g</sub>
+
+### JT-17-4 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-4](art/JT-17/JT-17-4_2026-12-03.png)
+
+<sub>Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves with ferns an</sub>
+
+### JT-17-5 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-5](art/JT-17/JT-17-5_2026-12-03.png)
+
+<sub>Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves and big gloss</sub>
+
+### JT-17-6 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-6](art/JT-17/JT-17-6_2026-12-03.png)
+
+<sub>Pixel art jungle tree for an isometric RPG viewed from a steep angle high above, so the canopy hides the top of the trunk and only the lower trunk and buttress roots show beneath it. The canopy is an oval that tends toward a circle, wider than it is tall, dense with broad jungle leaves with ferns an</sub>
+
+### JT-17-7 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-7](art/JT-17/JT-17-7_2026-12-03_1.png) ![JT-17-7](art/JT-17/JT-17-7_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-1.png: Change the view to a steeper angle from higher above: the canopy becomes an oval that tends toward a circle and hides the top of the trunk; only the lower trunk and roots show below it. Add a few long green vines hanging from the canopy edge. Keep the colours and style.</sub>
+
+### JT-17-8 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-8](art/JT-17/JT-17-8_2026-12-03_1.png) ![JT-17-8](art/JT-17/JT-17-8_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-1.png: Make the canopy rounder, an oval close to a circle, and lower it so it covers the upper trunk, as if seen from a steep angle above. Add three or four thin vines hanging from the canopy toward the ground. Keep the colours and style.</sub>
+
+### JT-17-9 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-9](art/JT-17/JT-17-9_2026-12-03_1.png) ![JT-17-9](art/JT-17/JT-17-9_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-1.png: Seen from a steep high angle: round oval canopy covering most of the trunk, denser jungle leaves, a few hanging vines. Keep the colours and style.</sub>
+
+### JT-17-10 · Jungle trees (canopy loop) (2026-12-03)
+
+![JT-17-10](art/JT-17/JT-17-10_2026-12-03_1.png) ![JT-17-10](art/JT-17/JT-17-10_2026-12-03_2.png)
+
+<sub>Made from approved/JT-13-1.png: Make it look more like a jungle tree seen steeply from above: an almost circular oval crown of broad tropical leaves hiding the top of the trunk, buttress roots below, a few vines hanging down. Keep the colours and style.</sub>
 
 ### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west · Hero base body (2026-12-02)
 
