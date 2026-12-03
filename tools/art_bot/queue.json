@@ -8799,6 +8799,180 @@
      "base_file": "art/JT-13/JT-13-1_2026-12-03.png"
     }
    ]
+  },
+  {
+   "id": "TR-05",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Change the water in all four tiles into opaque light brown silty river water, the colour of a muddy jungle river after rain: warm tan and orange-brown. Top tiles shallow and lighter, bottom tiles deeper and a little darker, gentle ripples. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "ZONE-REF",
+     "base_file": "reference/zones/tr_t3.png"
+    },
+    {
+     "subject": "Change all four tiles into a muddy light brown jungle river: opaque milky orange-tan water with soft lighter streaks of silt and small cream ripples, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "ZONE-REF",
+     "base_file": "reference/zones/tr_t3.png"
+    },
+    {
+     "subject": "Make all four tiles light brown silty river water, opaque, warm caramel and tan, with slow swirls of lighter sediment, calm surface. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "ZONE-REF",
+     "base_file": "reference/zones/tr_t3.png"
+    },
+    {
+     "subject": "Recolour all four tiles to light muddy brown river water like clay-coloured floodwater, tan to orange-brown, a few pale ripple lines; no blue. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "low top-down"
+     },
+     "op": "edit",
+     "base": "ZONE-REF",
+     "base_file": "reference/zones/tr_t3.png"
+    },
+    {
+     "subject": "Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, gentle ripples. Top-left light, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, blue, teal, cyan, green water, clear water, grass, rocks, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "init_image_strength": 150
+     },
+     "init_file": "reference/inits/silt64.png"
+    },
+    {
+     "subject": "Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, lighter streaks of sediment and small cream ripples. Top-left light, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, blue, teal, cyan, green water, clear water, grass, rocks, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "init_image_strength": 220
+     },
+     "init_file": "reference/inits/silt64.png"
+    },
+    {
+     "subject": "Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, calm, with slow swirls of silt. Top-left light, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, blue, teal, cyan, green water, clear water, grass, rocks, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "init_image_strength": 300
+     },
+     "init_file": "reference/inits/silt64.png"
+    },
+    {
+     "subject": "Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, gentle ripples. Top-left light, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, blue, teal, cyan, green water, clear water, grass, rocks, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "init_image_strength": 200
+     },
+     "init_file": "reference/zones/tr_t3.png",
+     "color_file": "reference/inits/brown_river.png"
+    },
+    {
+     "subject": "Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, lighter streaks of sediment and small cream ripples. Top-left light, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, blue, teal, cyan, green water, clear water, grass, rocks, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "init_image_strength": 260
+     },
+     "init_file": "reference/zones/tr_t3.png",
+     "color_file": "reference/inits/brown_river.png"
+    },
+    {
+     "subject": "Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, calm, with slow swirls of silt. Top-left light, soft shading, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, blue, teal, cyan, green water, clear water, grass, rocks, text, frame",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "isometric": true,
+      "init_image_strength": 320
+     },
+     "init_file": "reference/zones/tr_t3.png",
+     "color_file": "reference/inits/brown_river.png"
+    }
+   ]
   }
  ]
 }
