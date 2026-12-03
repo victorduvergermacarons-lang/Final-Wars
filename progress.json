@@ -13968,6 +13968,106 @@
       "preview": [
         "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@east_2026-12-02_preview.gif"
       ]
+    },
+    "JT-12-1": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-1_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-2": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-2_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-3": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-3_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-4": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-4_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-5": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-5_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-6": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-6_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-7": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-7_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-8": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-8_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-9": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-9_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "JT-12-10": {
+      "date": "2026-12-03",
+      "files": [
+        "art/JT-12/JT-12-10_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -14017,81 +14117,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-22",
-      "made": [
-        "FX-12-2",
-        "FX-12-3",
-        "FX-12-4",
-        "FX-12-5",
-        "FX-12-6",
-        "FX-12-7",
-        "FX-12-8",
-        "FX-12-9",
-        "FX-12-10",
-        "FX-12-11",
-        "FX-12-12",
-        "FX-12-13",
-        "FX-13-1",
-        "FX-13-2",
-        "FX-13-3",
-        "FX-13-4",
-        "FX-13-5",
-        "FX-13-6",
-        "FX-13-7",
-        "FX-13-8",
-        "FX-13-9",
-        "FX-13-10",
-        "FX-13-11",
-        "FX-13-12",
-        "FX-13-13",
-        "FX-13-14",
-        "FX-13-15",
-        "FX-13-16",
-        "FX-13-17",
-        "FX-13-18",
-        "FX-13-19",
-        "FX-13-20",
-        "FX-13-21",
-        "FX-14-1",
-        "FX-14-2",
-        "FX-14-3",
-        "FX-14-4",
-        "FX-14-5",
-        "FX-14-6",
-        "FX-14-7",
-        "FX-14-8",
-        "FX-14-9",
-        "FX-14-10",
-        "FX-14-11",
-        "FX-14-12",
-        "FX-14-13",
-        "FX-14-14",
-        "FX-14-15",
-        "FX-14-16",
-        "FX-14-17",
-        "FX-14-18",
-        "FX-15-1",
-        "FX-15-2",
-        "FX-15-3",
-        "FX-15-4",
-        "FX-15-5",
-        "FX-15-6",
-        "FX-15-7",
-        "FX-15-8",
-        "FX-15-9",
-        "FX-15-10",
-        "FX-15-11",
-        "FX-15-12",
-        "FX-15-13",
-        "FX-15-14",
-        "FX-15-15",
-        "FX-15-16",
-        "FX-15-17"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-22",
       "made": [
@@ -15127,6 +15152,23 @@
         "PL-01-1+earth-stance-4-lifts-both-arms-high-over@south-west",
         "PL-01-1+earth-stance-4-lifts-both-arms-high-over@south",
         "PL-01-1+earth-stance-5-spreads-both-arms-wide-an@east"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-03",
+      "made": [
+        "JT-12-1",
+        "JT-12-2",
+        "JT-12-3",
+        "JT-12-4",
+        "JT-12-5",
+        "JT-12-6",
+        "JT-12-7",
+        "JT-12-8",
+        "JT-12-9",
+        "JT-12-10"
       ],
       "failed": [],
       "stopped": ""
