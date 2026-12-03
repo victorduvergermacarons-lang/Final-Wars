@@ -54,6 +54,22 @@ projection and style outside the repo, approved by the user and added to the gam
 (`old_grizzlehide_art.tres`). See **Creature tool** in `CLAUDE.md`. The scripts that made
 it (a three.js renderer and a styling step) aren't in the repo yet.
 
+## Matching the old wolf (2026-12-03, user request)
+
+Goal: the rig's wolf closer to the in-game wolf in SW, SE, NW and NE, same frame counts,
+fewer differing pixels per frame. Tool: `tools/creature_studio/match.gd` +
+`rig/rig_matcher.gd` (shape, per-frame pose and skeleton passes, scored on all 192 old
+frames). Log: `docs/creature-animations/wolf/match_log.md`; pictures
+`match_result_<facing>.png` (old / before / now).
+- 313.6 -> 223.1 differing pixels per frame (idle 143, run 221, bite 201, howl 186, death 306).
+- An unguarded first run reached 213 but melted the wolf into a blob; redone with limits
+  anchored to the hand-measured rig (`content/creatures/rigs/anchors/wolf.json`), pose
+  limits, colours checked in the search.
+- Skeleton: shorter back kept; taller hind legs made the outline better but colours worse
+  (not kept).
+- **Not exported yet:** the game still shows the earlier export; the self-test will report
+  the rig changed until `--export-creatures wolf` is run.
+
 ## Known issues / to decide with the user
 
 - N, NE and NW views show the wolf's raised head stacked over its shoulders (the

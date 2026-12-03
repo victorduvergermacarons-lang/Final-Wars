@@ -1,3 +1,6 @@
+# Wolf: matching the old in-game frames
+
+## First run (no guards; melted into a blob, discarded)
 - 04:58:16 start: total 60206 (outline 43658, colour 16548) = 313.6 px per frame [idle 179, run 303, bite 313, howl 287, death 387]
 - 04:59:00 start: total 60206 (outline 43658, colour 16548) = 313.6 px per frame [idle 179, run 303, bite 313, howl 287, death 387]
 - 05:12:16 pass 1 shapes (796 s): total 54118 (outline 34942, colour 19176) = 281.9 px per frame [idle 207, run 268, bite 262, howl 269, death 350] -> kept
@@ -17,3 +20,33 @@
 - 06:25:39 pass 2 anim (177 s): total 40850 (outline 21549, colour 19301) = 212.8 px per frame [idle 114, run 208, bite 192, howl 175, death 303] -> no improvement (2 in a row)
 - 06:34:34 pass 3 shapes (535 s): total 41198 (outline 21317, colour 19881) = 214.6 px per frame [idle 110, run 214, bite 196, howl 173, death 304] -> no improvement (3 in a row)
 - 06:37:27 pass 4 anim (174 s): total 40841 (outline 21555, colour 19286) = 212.7 px per frame [idle 114, run 208, bite 192, howl 175, death 303] -> no improvement (4 in a row)
+- 06:46:58 pass 5 shapes (570 s): total 41259 (outline 21281, colour 19978) = 214.9 px per frame [idle 112, run 214, bite 196, howl 175, death 303] -> no improvement (5 in a row)
+
+## Guarded run (from the hand-measured rig)
+- 06:49:10 start: total 57735 (outline 42898, colour 14837) = 300.7 px per frame [idle 149, run 286, bite 295, howl 277, death 386]
+- 06:49:54 start: total 57735 (outline 42898, colour 14837) = 300.7 px per frame [idle 149, run 286, bite 295, howl 277, death 386]
+- 06:57:27 pass 1 shapes (453 s): total 53905 (outline 39044, colour 14861) = 280.8 px per frame [idle 138, run 279, bite 271, howl 251, death 364] -> kept
+- 07:02:56 pass 2 anim (328 s): total 45035 (outline 26945, colour 18090) = 234.6 px per frame [idle 138, run 226, bite 219, howl 197, death 320] -> kept
+- 07:06:58 pass 3 shapes (243 s): total 44912 (outline 26004, colour 18908) = 233.9 px per frame [idle 136, run 224, bite 218, howl 196, death 321] -> kept
+- 07:12:17 pass 4 anim (318 s): total 43832 (outline 24363, colour 19469) = 228.3 px per frame [idle 136, run 218, bite 209, howl 195, death 316] -> kept
+- 07:15:05 pass 5 shapes (168 s): total 43826 (outline 24359, colour 19467) = 228.3 px per frame [idle 137, run 218, bite 208, howl 195, death 315] -> no improvement (1 in a row)
+- 07:19:33 pass 6 anim (267 s): total 43741 (outline 24212, colour 19529) = 227.8 px per frame [idle 136, run 218, bite 208, howl 194, death 315] -> kept
+- 07:22:31 pass 7 shapes (178 s): total 43614 (outline 24164, colour 19450) = 227.2 px per frame [idle 135, run 219, bite 208, howl 192, death 314] -> kept
+- 07:27:07 pass 8 anim (277 s): total 43561 (outline 24115, colour 19446) = 226.9 px per frame [idle 135, run 219, bite 208, howl 192, death 314] -> no improvement (1 in a row)
+- 07:30:15 pass 9 shapes (188 s): total 43617 (outline 24181, colour 19436) = 227.2 px per frame [idle 134, run 219, bite 208, howl 192, death 314] -> no improvement (2 in a row)
+- 07:34:50 pass 10 anim (275 s): total 43556 (outline 24117, colour 19439) = 226.9 px per frame [idle 135, run 219, bite 208, howl 192, death 313] -> no improvement (3 in a row)
+- 07:37:38 pass 11 shapes (167 s): total 43614 (outline 24169, colour 19445) = 227.2 px per frame [idle 135, run 219, bite 208, howl 192, death 314] -> no improvement (4 in a row)
+- 07:42:12 pass 12 anim (274 s): total 43559 (outline 24118, colour 19441) = 226.9 px per frame [idle 135, run 219, bite 208, howl 192, death 314] -> no improvement (5 in a row)
+- 07:43:03 start: total 43612 (outline 24164, colour 19448) = 227.1 px per frame [idle 134, run 219, bite 208, howl 192, death 314]
+- 07:48:47 trial shorter back: total 43351 (outline 24509, colour 18842) = 225.8 px per frame [idle 156, run 222, bite 204, howl 189, death 307] -> kept
+- 07:54:37 trial taller hind legs: total 43501 (outline 23859, colour 19642) = 226.6 px per frame [idle 168, run 220, bite 204, howl 194, death 303] -> not better
+- 08:00:46 trial shorter back and taller hind legs: total 43501 (outline 23859, colour 19642) = 226.6 px per frame [idle 168, run 220, bite 204, howl 194, death 303] -> not better
+- 08:07:40 skeleton pass + anim pass: total 42963 (outline 23834, colour 19129) = 223.8 px per frame [idle 142, run 222, bite 203, howl 186, death 307] -> kept
+- loop again on the new skeleton
+- 08:08:35 start: total 42963 (outline 23834, colour 19129) = 223.8 px per frame [idle 142, run 222, bite 203, howl 186, death 307]
+- 08:11:53 pass 1 shapes (198 s): total 42834 (outline 23809, colour 19025) = 223.1 px per frame [idle 143, run 221, bite 201, howl 186, death 306] -> kept
+- 08:16:30 pass 2 anim (277 s): total 42789 (outline 23772, colour 19017) = 222.9 px per frame [idle 143, run 220, bite 201, howl 186, death 306] -> no improvement (1 in a row)
+- 08:19:51 pass 3 shapes (201 s): total 42802 (outline 23766, colour 19036) = 222.9 px per frame [idle 144, run 221, bite 201, howl 186, death 306] -> no improvement (2 in a row)
+- 08:24:18 pass 4 anim (267 s): total 42797 (outline 23765, colour 19032) = 222.9 px per frame [idle 143, run 220, bite 201, howl 186, death 306] -> no improvement (3 in a row)
+- 08:27:20 pass 5 shapes (182 s): total 42803 (outline 23771, colour 19032) = 222.9 px per frame [idle 143, run 221, bite 201, howl 186, death 306] -> no improvement (4 in a row)
+- 08:32:14 pass 6 anim (295 s): total 42785 (outline 23741, colour 19044) = 222.8 px per frame [idle 143, run 220, bite 201, howl 186, death 306] -> no improvement (5 in a row)
