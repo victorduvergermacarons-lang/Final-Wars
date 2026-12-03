@@ -7841,6 +7841,183 @@
      }
     }
    ]
+  },
+  {
+   "id": "JT-12",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A banyan with aerial roots hanging from wide branches; a dense dome of round deep green leaf clouds. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 300
+     },
+     "init_file": "art/JT-11/JT-11-4_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A banyan with pillar roots and a flat, wide crown of dark green leaf clumps with olive highlights. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 180
+     },
+     "init_file": "art/JT-11/JT-11-4_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A brown trunk with buttress roots; a broad crown of layered deep green leaf clouds, a few vines. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 300
+     },
+     "init_file": "art/JT-02/JT-02-4_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A mossy brown trunk; a wide crown of feathery dark green leaves with a few pink flowers. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 180
+     },
+     "init_file": "art/JT-02/JT-02-4_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A twisted brown trunk; a round crown of glossy dark green leaves with olive highlights. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 300
+     },
+     "init_file": "art/JT-03/JT-03-3_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A brown trunk with climbing vines; a crown of drooping fern-like green leaves. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      320,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 180
+     },
+     "init_file": "art/JT-03/JT-03-3_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A brown trunk with buttress roots; a very wide crown of many round leaf clouds in deep and mid greens. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 300
+     },
+     "init_file": "art/JT-06/JT-06-1_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A pale brown kapok trunk; a flat, wide layered crown of deep green leaves. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      384,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 180
+     },
+     "init_file": "art/JT-06/JT-06-1_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A brown trunk with buttress roots; a dense crown of round green leaf clouds with orange fruits. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 300
+     },
+     "init_file": "art/JT-03/JT-03-2_2026-12-01.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from above at the same three-quarter isometric angle as the start picture: the top of the canopy is visible, the trunk short and foreshortened. A gnarled brown trunk with moss; a crown of dark green leaf clumps and hanging vines. Canopy top inside the picture, nothing under the roots. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true,
+      "init_image_strength": 180
+     },
+     "init_file": "art/JT-03/JT-03-2_2026-12-01.png"
+    }
+   ]
   }
  ]
 }
