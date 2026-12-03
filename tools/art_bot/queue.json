@@ -8352,6 +8352,173 @@
      "init_file": "art/JT-13/JT-13-2_2026-12-03.png"
     }
    ]
+  },
+  {
+   "id": "JT-15",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Many long green vines hang from the edge of the crown all the way down to the ground, like curtains around the trunk. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 140
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Thick brown aerial roots and thin green vines drop from the branches all the way down to the ground. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long leafy vines hang from all around the crown down to the ground, some swaying apart to show the trunk. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 140
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Curtains of hanging vines with small leaves fall from the crown to the ground on both sides. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 90
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long vines and hanging moss trail from the crown all the way down to the ground. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "art/JT-13/JT-13-1_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Many long green vines hang from the edge of the crown all the way down to the ground, like curtains around the trunk. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 140
+     },
+     "init_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Thick brown aerial roots and thin green vines drop from the branches all the way down to the ground. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long leafy vines hang from all around the crown down to the ground, some swaying apart to show the trunk. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 140
+     },
+     "init_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Curtains of hanging vines with small leaves fall from the crown to the ground on both sides. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 90
+     },
+     "init_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    },
+    {
+     "subject": "Pixel art giant jungle tree for an isometric RPG, seen from high above at a steep top-down angle, the broad round top of the crown filling most of the canvas. Long vines and hanging moss trail from the crown all the way down to the ground. Brown bark, deep jungle greens. Soft shading, light from the top-left, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      256,
+      256
+     ],
+     "negative": "dark outline, black outline, side view, eye level, low angle, ground, grass, grass ellipse, ground circle, dirt, base, platform, floor, ground shadow, bushes, rocks, sky, mountains, background colour, scenery, text, frame, cropped, small tree, teal, cyan, purple, lime",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "init_image_strength": 110
+     },
+     "init_file": "art/JT-13/JT-13-2_2026-12-03.png"
+    }
+   ]
   }
  ]
 }
