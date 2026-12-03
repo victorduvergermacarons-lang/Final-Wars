@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-575 of 586 stills done. Newest first. These are drafts: copy the
+585 of 596 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -460,6 +460,66 @@ keepers into the game's `assets/` folder by hand.
 ![JT-17-10](art/JT-17/JT-17-10_2026-12-03_1.png) ![JT-17-10](art/JT-17/JT-17-10_2026-12-03_2.png)
 
 <sub>Made from approved/JT-13-1.png: Make it look more like a jungle tree seen steeply from above: an almost circular oval crown of broad tropical leaves hiding the top of the trunk, buttress roots below, a few vines hanging down. Keep the colours and style.</sub>
+
+### TR-05-1 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-1](art/TR-05/TR-05-1_2026-12-03_1.png) ![TR-05-1](art/TR-05/TR-05-1_2026-12-03_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change the water in all four tiles into opaque light brown silty river water, the colour of a muddy jungle river after rain: warm tan and orange-brown. Top tiles shallow and lighter, bottom tiles deeper and a little darker, gentle ripples. Keep four separate isometric tiles, one per quarter, same sh</sub>
+
+### TR-05-2 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-2](art/TR-05/TR-05-2_2026-12-03_1.png) ![TR-05-2](art/TR-05/TR-05-2_2026-12-03_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Change all four tiles into a muddy light brown jungle river: opaque milky orange-tan water with soft lighter streaks of silt and small cream ripples, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### TR-05-3 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-3](art/TR-05/TR-05-3_2026-12-03_1.png) ![TR-05-3](art/TR-05/TR-05-3_2026-12-03_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Make all four tiles light brown silty river water, opaque, warm caramel and tan, with slow swirls of lighter sediment, calm surface. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### TR-05-4 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-4](art/TR-05/TR-05-4_2026-12-03_1.png) ![TR-05-4](art/TR-05/TR-05-4_2026-12-03_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Recolour all four tiles to light muddy brown river water like clay-coloured floodwater, tan to orange-brown, a few pale ripple lines; no blue. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.</sub>
+
+### TR-05-5 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-5](art/TR-05/TR-05-5_2026-12-03.png)
+
+<sub>Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, gentle ripples. Top-left light, soft shading, limited palette, no dark outline, transparent background.</sub>
+
+### TR-05-6 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-6](art/TR-05/TR-05-6_2026-12-03.png)
+
+<sub>Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, lighter streaks of sediment and small cream ripples. Top-left light, soft shading, limited palette, no dark ou</sub>
+
+### TR-05-7 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-7](art/TR-05/TR-05-7_2026-12-03.png)
+
+<sub>Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, calm, with slow swirls of silt. Top-left light, soft shading, limited palette, no dark outline, transparent ba</sub>
+
+### TR-05-8 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-8](art/TR-05/TR-05-8_2026-12-03.png)
+
+<sub>Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, gentle ripples. Top-left light, soft shading, limited palette, no dark outline, transparent background.</sub>
+
+### TR-05-9 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-9](art/TR-05/TR-05-9_2026-12-03.png)
+
+<sub>Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, lighter streaks of sediment and small cream ripples. Top-left light, soft shading, limited palette, no dark ou</sub>
+
+### TR-05-10 · Jungle trees (canopy loop) (2026-12-03)
+
+![TR-05-10](art/TR-05/TR-05-10_2026-12-03.png)
+
+<sub>Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, calm, with slow swirls of silt. Top-left light, soft shading, limited palette, no dark outline, transparent ba</sub>
 
 ### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west · Hero base body (2026-12-02)
 

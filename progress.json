@@ -14528,6 +14528,106 @@
       "usage": {
         "seconds": 26.886810302734375
       }
+    },
+    "TR-05-1": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-1_2026-12-03_1.png",
+        "art/TR-05/TR-05-1_2026-12-03_2.png"
+      ],
+      "usage": {
+        "seconds": 19.333154439926147
+      }
+    },
+    "TR-05-2": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-2_2026-12-03_1.png",
+        "art/TR-05/TR-05-2_2026-12-03_2.png"
+      ],
+      "usage": {
+        "seconds": 18.871185064315796
+      }
+    },
+    "TR-05-3": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-3_2026-12-03_1.png",
+        "art/TR-05/TR-05-3_2026-12-03_2.png"
+      ],
+      "usage": {
+        "seconds": 19.87097692489624
+      }
+    },
+    "TR-05-4": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-4_2026-12-03_1.png",
+        "art/TR-05/TR-05-4_2026-12-03_2.png"
+      ],
+      "usage": {
+        "seconds": 34.480284690856934
+      }
+    },
+    "TR-05-5": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-5_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-05-6": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-6_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-05-7": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-7_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-05-8": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-8_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-05-9": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-9_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-05-10": {
+      "date": "2026-12-03",
+      "files": [
+        "art/TR-05/TR-05-10_2026-12-03.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -14577,18 +14677,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-24",
-      "made": [
-        "PL-01-1+fire-stance-2-settles-into-a-firebending@south-west",
-        "PL-01-1+fire-stance-2-settles-into-a-firebending@south",
-        "PL-01-1+fire-stance-3-drops-into-a-low-springy-c@east",
-        "PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-east",
-        "PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-24",
       "made": [
@@ -15502,6 +15590,23 @@
         "JT-17-8",
         "JT-17-9",
         "JT-17-10"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-03",
+      "made": [
+        "TR-05-1",
+        "TR-05-2",
+        "TR-05-3",
+        "TR-05-4",
+        "TR-05-5",
+        "TR-05-6",
+        "TR-05-7",
+        "TR-05-8",
+        "TR-05-9",
+        "TR-05-10"
       ],
       "failed": [],
       "stopped": ""
