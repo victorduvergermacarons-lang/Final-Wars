@@ -67,6 +67,9 @@ static func sanitize(raw: Variant) -> Dictionary:
 				if (typeof(size) != TYPE_FLOAT and typeof(size) != TYPE_INT) or not is_finite(float(size)):
 					return {}
 				out.size = clampf(float(size), 0.05, 1.0)
+			# A held channel the client steers with channel_aim (Breath of Fire at enemies).
+			if raw.get("steered", false) == true:
+				out.steered = true
 		"stance":
 			# Enter (or switch to) stance `stance` of `tree`; 0 leaves. Optional target
 			# and aim for the stance's entry cast (Fire Punch, Seismic Stomp, Octopus Form).

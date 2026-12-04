@@ -2870,7 +2870,16 @@ recharged; abilities and looks were often cancelled or missing. Causes found and
   them in about 10 s, after which new looks never showed. A new cast now takes the window of a
   look that is only burning out, an ability's own before ground fire's, the one furthest into
   its fade first (`FireEffects._alloc`, counted in `FireEffects.evicted`).
-- Tests: new cases in `test_element_kits.gd` and `test_fire_effect.gd`.
+- **Breath of Fire** (same day, user: the flow stopped, turned elsewhere, or came from another
+  point than the hero): its fire window stayed where it started, so walking took the hero out of
+  it; it now moves on to a new window once the hero has walked 1.25 tiles
+  (`FireEffects.HANDOVER_WALK_CELLS`). Its aim jumped between enemies and fell back to the
+  hero's facing (the mouse) with none in reach, and the host swung it to the mouse 0.3 s after a
+  late steer. Now it stays on the enemy it picked while that one lives within reach + 4 tiles;
+  with none it turns only the way you walk, else keeps its way (`PlayerInput._steady_channel_aim`);
+  a steered channel (the cast's `steered`, then `channel_aim`) keeps its last aim on the host.
+  Gust held on Air's Triangle steers the same way.
+- Tests: new cases in `test_element_kits.gd`, `test_fire_effect.gd` and `test_fire_abilities.gd`.
 
 ## Air physics on the stances branch, the test grid's descriptions (branch `feature/stances-ultimates`, 2026-12-01)
 

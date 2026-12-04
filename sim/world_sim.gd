@@ -1129,7 +1129,9 @@ func _update_casts() -> void:
 				while not a.casting.is_empty() and now + 0.0001 >= c.next_tick and c.next_tick <= c.end + 0.0001:
 					c.next_tick += ability.channel_tick_seconds
 					if ability.held and ability.uses_hitbox() and ability.hitbox.is_aimed() \
-							and now - float(c.get("steered", -INF)) > CHANNEL_STEER_SECONDS:
+							and not c.has("steered"):
+						# (Once steered it keeps the client's aim: a late steer swung it to the
+						# mouse, 2026-12-04.)
 						# A held stream (Fire Stream, Airflow) follows where its caster aims, unless
 						# the client steers it (channel_aim: Breath of Fire at the nearest enemy).
 						c.aim = a.move.pos + Vector2.from_angle(a.aim_angle) * maxf(ability.hitbox.reach, 1.0)
@@ -1187,9 +1189,8 @@ func _intent_timing_press(hero: Hero, at: float, aim: Variant = null) -> String:
 ## paid nothing yet, so its global cooldown is given back; a wind-up or channel was
 ## paid up front and stays paid.
 ## The mouse while a channel that follows it flows (Fire Stream): its aim and facing.
-## A held channel steered by channel_aim keeps that aim this long before falling back to
-## its caster's aim angle (2026-11-30).
-const CHANNEL_STEER_SECONDS := 0.3
+## A held channel steered by channel_aim keeps the last aim it was sent (2026-12-04; it
+## fell back to its caster's aim angle 0.3 s after the last one, 2026-11-30).
 
 
 func _intent_channel_aim(hero: Hero, aim: Vector2) -> String:
@@ -1197,7 +1198,7 @@ func _intent_channel_aim(hero: Hero, aim: Vector2) -> String:
 	if c.is_empty() or c.kind != "channel" or not c.ability.channel_follows_aim:
 		return ""
 	c.aim = aim
-	c.steered = now # held channels keep this aim a moment (CHANNEL_STEER_SECONDS)
+	c.steered = now # a steered channel keeps the aim it is sent
 	CastResolver.face_cast(hero, c.ability, null, aim)
 	return ""
 
@@ -2101,6 +2102,8 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 		"cast":
 			reason = _intent_cast(hero, intent.get("ability", &""), intent.get("target", -1), intent.get("aim"),
 					float(intent.get("charge", 0.0)), float(intent.get("size", 1.0)))
+			if reason == "" and intent.get("steered", false) and hero.casting.get("kind", "") == "channel":
+				hero.casting.steered = now # the client steers it (channel_aim) from the start
 		"release":
 			reason = _intent_release(hero)
 		"timing_press":

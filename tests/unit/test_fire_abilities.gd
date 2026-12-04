@@ -337,3 +337,40 @@ func test_phoenix_kicks_look_goes_where_the_hero_lands() -> void:
 		assert_true(ev[0].has("land"), "with where the leap lands")
 		world.advance(0.6)
 		assert_lt(Vector2(ev[0].land).distance_to(hero.move.pos), 0.3, "where the hero really landed")
+
+
+## 2026-12-04 (user: Breath of Fire turned elsewhere): a channel the client steers keeps
+## the last aim it was sent, from its first tick; it no longer swings to the mouse's angle.
+func test_a_steered_breath_keeps_its_aim() -> void:
+	hero.mana = 900.0
+	world.submit(hero.id, {"type": "cast", "ability": &"F14", "target": -1, "aim": Vector2(8, 5), "steered": true})
+	world.step()
+	assert_eq(hero.casting.get("ability"), _a("F14"), "breathing")
+	hero.aim_angle = PI * 0.5 # the mouse points elsewhere
+	world.advance(1.0)
+	assert_eq(hero.casting.aim, Vector2(8, 5), "still at the enemy")
+	world.submit(hero.id, {"type": "channel_aim", "aim": Vector2(5, 8)})
+	world.advance(1.0)
+	assert_eq(hero.casting.aim, Vector2(5, 8), "steered: the new aim, kept")
+
+
+## 2026-12-04 (user: the breath came from another point than the hero): walking while it
+## flows moves the flow on to a new window placed where the hero is.
+func test_the_breath_moves_on_with_a_walking_hero() -> void:
+	var fe := FireEffects.new()
+	fe.sim = FireSim.new()
+	add_child_autofree(fe.sim)
+	var e := fe.start(FireEffects.look_of(&"F14"), hero.id, hero.move.pos, 0.0, Vector2(8, 5), 0.0)
+	e.hold_steps = 300
+	e.done_after = 350
+	hero.casting = {"ability": _a("F14"), "kind": "channel", "aim": Vector2(8, 5)}
+	hero.move.place(Vector2i(5, 6)) # a tile sideways: still the same window
+	fe._follow(e, [hero])
+	assert_eq(fe.effects.size(), 1)
+	hero.move.place(Vector2i(5, 7)) # two tiles
+	fe._follow(e, [hero])
+	assert_true(e.handed_over, "the old window burns out")
+	assert_eq(fe.effects.size(), 2, "a new window flows from the hero")
+	var n: FireEffect = fe.effects[1]
+	assert_lt(n.to_world(n.hero).distance_to(hero.move.pos), 0.1, "from where the hero stands")
+	hero.casting = {}

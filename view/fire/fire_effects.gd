@@ -884,6 +884,11 @@ func _follow(e: FireEffect, actors: Array) -> void:
 			e.tg = e.to_local(a.move.pos)
 
 
+## A stream or breath moves on to a new window once its caster has walked this far
+## (fire cells, 16 a tile) from where its window started.
+const HANDOVER_WALK_CELLS := 20.0
+
+
 ## Fire Stream follows its caster's mouse while the host's channel flows (its aim is in
 ## the caster's cast state) and stops when the channel ends (let go, out of mana).
 func _follow_channel(e: FireEffect, a: Actor) -> void:
@@ -895,7 +900,10 @@ func _follow_channel(e: FireEffect, a: Actor) -> void:
 		e.tg = e.to_local(c.aim)
 		# Turned well away from the way its window faces: the stream goes on in a new window
 		# placed for the new direction, and this one burns out.
-		if d.length() > 0.5 and absf(d.angle_to(e.place_dir)) > 0.9 and e.ct < e.hold_steps and not e.handed_over:
+		# Walked away from where it started (2026-12-04, user: the breath came from another
+		# point than the hero, or stopped): the window stays put, so the flow moves on too.
+		var walked := e.hero.distance_to(e.start) > HANDOVER_WALK_CELLS
+		if (walked or (d.length() > 0.5 and absf(d.angle_to(e.place_dir)) > 0.9)) and e.ct < e.hold_steps and not e.handed_over:
 			e.handed_over = true
 			var n := start(e.look, e.caster_id, a.move.pos, e.base_h, c.aim, e.mastery)
 			if n != null:

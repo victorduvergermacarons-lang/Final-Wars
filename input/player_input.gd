@@ -1211,7 +1211,14 @@ func _update_holds() -> void:
 			p.fired = true
 			p.channel = p.entry.held
 			p.sent = session.render_time()
-			kit_fire(p.entry.held, aimed(p.entry, "held_aim", p.entry.held))
+			var e := aimed(p.entry, "held_aim", p.entry.held)
+			if str(p.entry.get("held_aim", "")) == "enemy":
+				e.steered = true
+				p.locked = int(e.get("target_at", -1)) # it stays on that enemy (_steady_channel_aim)
+				var at = e.get("aim_at")
+				if at is Vector2 and (at as Vector2).distance_to(session.local_hero().move.pos) > 0.01:
+					p.dir = ((at as Vector2) - session.local_hero().move.pos).normalized()
+			kit_fire(p.entry.held, e)
 			continue
 		var held: float = session.render_time() - float(p.start)
 		var full: AbilityDef = p.entry.get("hold", p.entry.get("grow"))
@@ -1374,6 +1381,8 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 		intent.charge = charge
 	if size < 1.0:
 		intent.size = size
+	if e.get("steered", false):
+		intent.steered = true
 	session.send_intent(intent)
 
 
@@ -1483,8 +1492,34 @@ func _steer_channel(p: Dictionary) -> void:
 		return
 	p.sent = session.render_time()
 	var kind := str(p.entry.get("held_aim", ""))
-	var point := aim_point_for(hero, ability, kind) if kind != "" else mouse_point(ability)
+	var point := _steady_channel_aim(p, hero, ability) if kind == "enemy" 			else (aim_point_for(hero, ability, kind) if kind != "" else mouse_point(ability))
 	session.send_intent({"type": "channel_aim", "aim": point})
+
+
+## Where a held channel aimed at enemies points now, without jumping about (2026-12-04,
+## user: Breath of Fire turned elsewhere): it stays on the enemy it picked while that one
+## lives within reach + 4 tiles; with none, it turns only the way the player walks, and
+## otherwise keeps its way (it used to fall back to the hero's facing, which follows the mouse).
+func _steady_channel_aim(p: Dictionary, hero: Hero, ability: AbilityDef) -> Vector2:
+	var reach := maxf(float(ability.hitbox.reach) if ability.hitbox != null else float(ability.max_range), 1.0)
+	var locked: Actor = null
+	for a in session.actors():
+		if a.id == int(p.get("locked", -1)):
+			locked = a
+	if locked == null or not locked.alive or locked.move.pos.distance_to(hero.move.pos) > reach + 4.0:
+		locked = _auto_enemy(hero, ability)
+		p.locked = locked.id if locked != null else -1
+	var dir: Vector2
+	if locked != null:
+		dir = locked.move.pos - hero.move.pos
+	elif _held != Vector2i.ZERO or _stick != Vector2.ZERO:
+		dir = move_direction(hero)
+	else:
+		dir = p.get("dir", hero.facing_vector())
+	if dir.length() < 0.01:
+		dir = p.get("dir", hero.facing_vector())
+	p.dir = dir.normalized()
+	return locked.move.pos if locked != null else hero.move.pos + p.dir * reach
 
 
 # --- Flight and passives (2026-11-30) -----------------------------------------------

@@ -815,3 +815,31 @@ func test_a_channel_let_go_before_it_could_start_never_flows() -> void:
 	input.release_button(Y)
 	await wait_seconds(0.6)
 	assert_true(hero.casting.is_empty(), "let go: the buffered breath never starts")
+
+
+## 2026-12-04 (user: Breath of Fire turned elsewhere): it stays on the enemy it picked,
+## even when another comes closer, and with none keeps its way unless you walk.
+func test_the_breath_stays_on_its_enemy() -> void:
+	client.kit_mode = 1
+	hero.mana = 9999.0
+	var sim: WorldSim = session.world.zone_of(hero.id)
+	var first := sim.add_enemy(_dummy(), hero.tile() + Vector2i(0, -3))
+	input.press_button(Y)
+	input._pressed[Y].start -= 0.3
+	input._update_holds()
+	assert_eq(int(input._pressed[Y].locked), first.id)
+	var second := sim.add_enemy(_dummy(), hero.tile() + Vector2i(2, 0)) # closer
+	await wait_seconds(0.4)
+	var host: Hero = sim.get_actor(hero.id)
+	assert_lt((host.casting.aim as Vector2).distance_to(first.move.pos), 0.5, "still on the first")
+	var p: Dictionary = input._pressed[Y]
+	p.locked = -1
+	first.alive = false
+	second.alive = false
+	var way: Vector2 = p.dir
+	hero.aim_angle = way.angle() + PI # facing (the mouse) turned round
+	p.sent = -10.0
+	input._steer_channel(p)
+	await wait_physics_frames(3)
+	assert_lt((host.casting.aim - hero.move.pos).normalized().distance_to(way), 0.05, "no enemy, not walking: its way kept")
+	input.release_button(Y)
