@@ -721,9 +721,23 @@ func ready_in(hero: Hero, ability: AbilityDef) -> float:
 	if ability.on_gcd:
 		wait = maxf(wait, hero.cooldowns.gcd_remaining(now))
 	var c: Dictionary = hero.casting
-	if not c.is_empty() and c.get("kind", "") != "timing":
+	# (Instant combat: a new press takes over from a channel or a bar, 2026-12-04.)
+	if not c.is_empty() and c.get("kind", "") != "timing" and not session.rules().action_combat:
 		wait = maxf(wait, float(c.get("end", now)) - now)
 	return maxf(wait, 0.0)
+
+
+## A press that can't go: the reason at once, without waiting for the host.
+func _say_not_ready(ability: AbilityDef) -> void:
+	var hero: Hero = session.local_hero()
+	if hero != null:
+		client.error("%s: ready in %.1f s" % [ability.display_name, ready_in(hero, ability)])
+
+
+## Whether a held button's ability can go now (or within the input buffer).
+func _ready_soon(ability: AbilityDef) -> bool:
+	var hero: Hero = session.local_hero()
+	return hero != null and ready_in(hero, ability) <= BUFFER_SECONDS
 
 
 ## Aimed abilities without a bar start aiming on the press; only the release casts,
@@ -1100,6 +1114,10 @@ func press_button(slot: int) -> void:
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
 		return
 	if e.has("held"):
+		if not _ready_soon(e.held):
+			# Still recharging: it flows the moment it can while the button is held.
+			_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
+			return
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": true, "channel": e.held}
 		kit_fire(e.held, e)
 		return
@@ -1141,12 +1159,17 @@ func release_button(slot: int) -> void:
 		kit_fire(p.entry.charge, p.entry, held)
 		return
 	var g := _growing(p)
-	if not g.is_empty():
+	# A hold still recharging when let go: the button's tap goes instead, so the press
+	# does something (2026-12-04); with no tap, the host says why.
+	var hold_waits: bool = not g.is_empty() and not _ready_soon(g.ability) 			and (p.entry.has("tap") or p.entry.has("combo"))
+	if not g.is_empty() and not hold_waits:
 		kit_fire(g.ability, aimed(p.entry, "hold_aim", g.ability), 0.0, g.size)
 	elif p.entry.has("tap"):
 		kit_fire(p.entry.tap, aimed(p.entry, "tap_aim", p.entry.tap))
 	elif p.entry.has("combo"):
 		_combo_step(slot, p.entry) # a quick press of a combo with a hold (Fire's Square)
+	elif p.entry.has("held"):
+		_say_not_ready(p.entry.held) # a channel let go before it could flow
 
 
 ## What a held button is growing (2026-11-22): {"ability", "size" (share of the
@@ -1179,19 +1202,26 @@ func _update_holds() -> void:
 		_steer_channel(p)
 		if p.fired:
 			continue
-		if p.entry.has("held") and p.entry.has("tap") \
-				and session.render_time() - float(p.start) >= ElementKits.tap_seconds():
-			# Held past a tap: the channel flows until let go (Breath of Fire, 2026-11-30).
+		if p.entry.has("held") and (not p.entry.has("tap") \
+				or session.render_time() - float(p.start) >= ElementKits.tap_seconds()):
+			# Held past a tap: the channel flows until let go (Breath of Fire, 2026-11-30);
+			# still recharging, it waits and flows the moment it can (2026-12-04).
+			if not _ready_soon(p.entry.held):
+				continue
 			p.fired = true
 			p.channel = p.entry.held
 			p.sent = session.render_time()
 			kit_fire(p.entry.held, aimed(p.entry, "held_aim", p.entry.held))
 			continue
 		var held: float = session.render_time() - float(p.start)
-		if (p.entry.has("hold") or p.entry.has("grow")) and held >= float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))):
+		var full: AbilityDef = p.entry.get("hold", p.entry.get("grow"))
+		if full != null and held >= float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.weapon))) \
+				and _ready_soon(full):
+			# Full size: it goes off. Still recharging, it stays at full size while held
+			# and goes off the moment it can (2026-12-04, user: it was sent into its
+			# cooldown, refused, and never went off once recharged).
 			p.fired = true
 			_clear_hold_aim()
-			var full: AbilityDef = p.entry.get("hold", p.entry.get("grow"))
 			kit_fire(full, aimed(p.entry, "hold_aim", full))
 			continue
 		if not shown:
@@ -1594,6 +1624,8 @@ func _end_channel(ability: AbilityDef) -> void:
 	var hero: Hero = session.local_hero()
 	if hero == null:
 		return
+	if _buffered.get("ability") == ability:
+		_buffered = {} # buffered, not started yet: it never starts (it would flow unheld)
 	var c = hero.casting.get("ability")
 	if c is AbilityDef and (c as AbilityDef).id == ability.id:
 		session.send_intent({"type": "cancel_cast"})

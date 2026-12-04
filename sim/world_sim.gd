@@ -2285,9 +2285,6 @@ func _intent_face(hero: Hero, dir: Vector2i) -> String:
 
 func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Variant = null, charge: float = 0.0,
 		size: float = 1.0) -> String:
-	if aim is Vector2 or aim is Vector2i:
-		_cast_aims[hero.id] = Vector2(aim)
-	_cast_sizes[hero.id] = size # a held ability's size, for its look (Flame Wheel, Inferno)
 	var ability := hero.find_ability(ability_id)
 	if ability == null:
 		return "unknown_ability"
@@ -2299,6 +2296,21 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 			hero.buffs.remove(on.id)
 			emit({"type": "buff_end", "target": hero.id, "buff": on.id})
 			return ""
+	# A cast that can't go (cooldown, mana, stunned, silenced) is refused before it
+	# changes anything (2026-12-04, user: a refused press landed the flight, dropped
+	# the stance or changed the aim and size of a look already under way).
+	# (A bar it takes over from gives its global cooldown back, so that one doesn't count.)
+	var takes_over := rules.action_combat and hero.casting.has("gcd_before")
+	var cant := _cast_refusal(hero, ability, not takes_over)
+	if cant != "":
+		return cant
+	if aim is Vector2 or aim is Vector2i:
+		_cast_aims[hero.id] = Vector2(aim)
+	_cast_sizes[hero.id] = size # a held ability's size, for its look (Flame Wheel, Inferno)
+	# Instant hero combat: a new press takes over from a held channel or an ultimate's
+	# bar (2026-12-04, user: every input acts at once; it was refused as busy).
+	if rules.action_combat and not hero.casting.is_empty():
+		_interrupt_own_cast(hero)
 	# Any other ability pressed while flying lands the hero first, quietly (2026-11-30).
 	_land_flight(hero)
 	# A held ability let go before full size goes off at the size it had grown to.
@@ -2349,6 +2361,31 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 	if result != AbilityResolver.Result.OK:
 		return AbilityResolver.Result.keys()[result].to_lower()
 	return ""
+
+
+## Why `ability` can't be cast now, before anything else is checked, or "": stunned,
+## silenced, short of mana, or its cooldown or the global cooldown still running.
+## (Water, range and targets are checked later: a stance switch can change them.)
+func _cast_refusal(hero: Hero, ability: AbilityDef, check_gcd := true) -> String:
+	var r := AbilityResolver.Result.OK
+	if hero.buffs.is_stunned(now):
+		r = AbilityResolver.Result.STUNNED
+	elif ability.is_spell() and hero.buffs.is_silenced(now):
+		r = AbilityResolver.Result.SILENCED
+	elif hero.mana + Cooldowns.EPSILON < ability.mana_cost:
+		r = AbilityResolver.Result.NOT_ENOUGH_MANA
+	elif not hero.cooldowns.can_use(ability, now, AbilityResolver.max_charges(hero, ability, now), check_gcd):
+		r = AbilityResolver.Result.ON_COOLDOWN
+	return "" if r == AbilityResolver.Result.OK else AbilityResolver.Result.keys()[r].to_lower()
+
+
+## The hero's own cast under way stops for a new one: a timing bar gives its global
+## cooldown back (as cancel_bar); a channel stays paid (as cancel_cast).
+func _interrupt_own_cast(hero: Hero) -> void:
+	var c: Dictionary = hero.casting
+	if c.get("kind", "") == "timing" or c.has("gcd_before"):
+		hero.cooldowns.restore_gcd(c.get("gcd_before", Vector2.ZERO))
+	cancel_cast(hero, "switched")
 
 
 ## An ability aimed at one enemy (Targeted, at an enemy).

@@ -80,3 +80,24 @@ func test_combustion_blast_beam_is_drawn_from_a_far_caster() -> void:
 	# A caster inside the window keeps its own band.
 	var near := fe.start(FireEffects.look_of(&"combust_beam"), 1, Vector2(14, 12), 0.0, Vector2(16, 13), 0.0)
 	assert_eq(FireEffects.beam_band(near), FireEffects.band_of(near.hero.x, near.hero.y))
+
+
+func test_a_new_cast_takes_the_window_of_a_look_that_is_only_fading() -> void:
+	# 2026-12-04 (user: looks not shown): with all 12 windows taken, a new cast took none
+	# and its look was dropped. It takes the window of one done emitting.
+	var fe := FireEffects.new()
+	fe.sim = FireSim.new()
+	add_child_autofree(fe.sim)
+	var dart := FireEffects.look_of(&"F03")
+	var looks: Array = []
+	for i in FireSim.SLOTS:
+		looks.append(fe.start(dart, 1, Vector2(5, 5), 0.0, Vector2(9, 5), 0.0))
+	assert_null(fe.start(dart, 1, Vector2(5, 5), 0.0, Vector2(9, 5), 0.0), "every look still emitting: nothing to take")
+	var fading: FireEffect = looks[4]
+	fading.ct = fading.done_after + 10 # burning out
+	var evicted := FireEffects.evicted
+	var e := fe.start(dart, 1, Vector2(5, 5), 0.0, Vector2(9, 5), 0.0)
+	assert_not_null(e, "the new cast gets a window")
+	assert_eq(e.slot, fading.slot, "the fading look's")
+	assert_false(fe.effects.has(fading))
+	assert_eq(FireEffects.evicted, evicted + 1)

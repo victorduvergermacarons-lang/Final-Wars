@@ -99,7 +99,7 @@ func attach(parent: Node) -> void:
 func start(look: FireLookDef, caster_id: int, pos: Vector2, h: float, at: Vector2, mastery: float) -> FireEffect:
 	if sim == null:
 		return null
-	var slot := sim.alloc(look.time_scale)
+	var slot := _alloc(look.time_scale)
 	if slot < 0:
 		dropped += 1
 		return null
@@ -350,8 +350,9 @@ func _ground_window(tiles: Array, ab: StringName, grid: GridModel, zone: ZoneDef
 		gl = own.settings(0.0) if own != null else {}
 	look.s0 = {"gspread": float(gl.get("gspread", 12.0)), "gh": float(gl.get("gh", 10.0)), "cool": 0.05, "fade": 0.03}
 	look.m1 = look.s0
-	var slot := sim.alloc(1.0)
+	var slot := _alloc(1.0)
 	if slot < 0:
+		dropped += 1
 		return null
 	var e := FireEffect.new()
 	e.look = look
@@ -616,6 +617,32 @@ func set_walls(e: FireEffect, grid: GridModel) -> void:
 				for x in 16:
 					cells[tx * 16 + x + (ty * 16 + y) * FireSim.SW] = 1
 	sim.set_walls(e.slot, cells)
+
+
+## A window for a new look. With all of them taken, a new cast takes the window of a
+## look that has stopped emitting and is only burning out (2026-12-04, user: casts
+## whose look never showed): an ability's own look before the burnt ground's char,
+## the one furthest into its fade first. -1 only when every look still emits.
+func _alloc(rate: float) -> int:
+	var slot := sim.alloc(rate)
+	if slot >= 0:
+		return slot
+	var best: FireEffect = null
+	for e in effects:
+		if e.ct <= e.done_after:
+			continue
+		if best == null or (best.ground and not e.ground) 				or (best.ground == e.ground and e.ct - e.done_after > best.ct - best.done_after):
+			best = e
+	if best == null:
+		return -1
+	sim.release(best.slot)
+	effects.erase(best)
+	evicted += 1
+	return sim.alloc(rate)
+
+
+## Looks whose fading tail gave its window to a new cast (see _alloc).
+static var evicted := 0
 
 
 ## Ends every effect at once.

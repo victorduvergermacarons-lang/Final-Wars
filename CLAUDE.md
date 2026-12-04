@@ -2847,6 +2847,31 @@ shows the hold's art, name and cooldown instead of the tap's. The wheel's ultima
 to 84 px to leave room for the top square's bar. Screenshots `tests/visual/hold_bar_shots.tscn`;
 test in `test_element_kits.gd`.
 
+## Responsive presses (branch `feature/stances-ultimates`, 2026-12-04)
+
+User report: holding a button whose hold was recharging, the ability never went off once
+recharged; abilities and looks were often cancelled or missing. Causes found and fixed:
+- **Holds fired into their cooldown:** at full size a hold was sent whatever its cooldown;
+  the host refused it (more than the 0.3 s input buffer left) and the button was spent. Now a
+  hold (or a held channel) still recharging stays at full size while held and goes off the
+  moment it can (`PlayerInput._ready_soon`, `_update_holds`). Let go before then, the
+  button's tap (or combo step) goes instead; a channel with no tap says how long is left.
+- **A buffered channel could flow unheld:** a channel pressed just before it was ready was
+  buffered; let go meanwhile, it still started later. Letting go now drops it (`_end_channel`).
+- **Refused presses changed things:** the host landed the flight, switched stance and changed
+  the aim and size of a look under way before checking cooldown and mana. It now refuses first
+  (`WorldSim._cast_refusal`: stunned, silenced, mana, cooldown and global cooldown).
+- **Busy:** in instant combat a press during a held channel (Breath of Fire, Fire Stream,
+  Airflow) or an ultimate's bar was refused as busy. The new press now takes over: the channel
+  stops (paid), a bar gives its global cooldown back (`WorldSim._interrupt_own_cast`); the
+  client no longer waits for them (`ready_in`).
+- **Fire looks dropped:** the fire has 12 GPU windows and each look keeps one 3 s after it
+  stops emitting (ground fire about 33 s, for the char). One hero pressing every 0.3 s filled
+  them in about 10 s, after which new looks never showed. A new cast now takes the window of a
+  look that is only burning out, an ability's own before ground fire's, the one furthest into
+  its fade first (`FireEffects._alloc`, counted in `FireEffects.evicted`).
+- Tests: new cases in `test_element_kits.gd` and `test_fire_effect.gd`.
+
 ## Air physics on the stances branch, the test grid's descriptions (branch `feature/stances-ultimates`, 2026-12-01)
 
 User request: every Air ability on this branch, a test stance for them, and a full
@@ -3819,6 +3844,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-04 | Presses act at once: a recharging hold waits while held and goes off when ready (let go first: the tap); a press takes over from a held channel or an ultimate's bar; refused casts change nothing; new fire looks take the windows of fading ones | User report and request ("every input to have an immediate effect"). My choices: the tap as the fallback when a hold is let go still recharging; a channel stops paid while a bar gives its global cooldown back; evict fading ability looks before ground fire's char. See **Responsive presses**. |
 | 2026-12-02 | Water redesign planned on two stances (design/Water_Stance_Plan.xlsx); W27-W34 added to the ability sheet | User design and answers: Wet lasts as long as burning tiles, wet tiles freeze into slowing tiles, Wet goes once frozen; a frozen enemy's next hit shatters it for one big hit; Moon / Blood passives chosen out of combat, both count in the Ice stance (Moon: slows and freeze, Blood: damage); Octopus Arms up to 2 min, one strike each (two while 8 are out), heavy water cost for later; add the new IDs. Mine: the IDs and tiers (1, 2 or 5), item names, proposed numbers (orange in the plan); built abilities keep their sheet text until built. See **The Water redesign plan**. Second answers the same day: one shatter damage whatever breaks it; the 8th arm's second strike stays; bosses freeze as long as others; Blessing's water large; no heal from Life Extraction; Frost Spikes' pillar; Ice Cross hold empty; Tidal Resurgence 10-15 tiles; skating not over obstacles; a single Ice Punch; fog from fire + wet kept as a later question. |
 | 2026-12-01 | Fire round 6: jet flames restored after a map change; Fire Punch and Kick half damage; Combustion Blast's flames die out sooner; Flame Wheel a spinning spoked wheel; Fireball at the nearest enemy, drawn bursting where the host bursts; Inferno burns on release, 3 tiles, rain while held, preview = its tiles; ultimates' bars run while R1 is held and they go off as it fills | User requests. Mine: the cause of the map bug (the flight carried over, its flames didn't); Combustion Blast made to fade faster rather than given a bigger window; the spoked wheel for Flame Wheel; the held Inferno's rain only on the player's own screen; R1 held past 0.2 s starts the bar, the full hold is 0.2 + the bar's length; letting go early cancels with no stance switch. See **Fire kit round 6**. |
 | 2026-12-01 | Air kit round 2: Hurricane centred on the hero and following him; Tornado on Gale's Circle hold, sent straight ahead; Gust on Air's Triangle held; Wind Walk / hold Weightless on Gale's Square; the scooter 20% faster with the hero standing on the ball; charges shown on the wheel; spells need no target | User requests. Mine: Gust and Updraft aim at the nearest enemy; Tornado starts a tile ahead and goes 2.5 tiles/s; Wind Fists stays on Air's Square only; a targeted spell with nobody in reach goes to the enemy nearest the aim, else whiffs (paid and shown, no effect), in instant combat only; the scooter ×1.5 (20% over Jet's ×1.25). |

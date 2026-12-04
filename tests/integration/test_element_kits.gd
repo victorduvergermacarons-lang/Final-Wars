@@ -748,3 +748,70 @@ func test_a_held_button_shows_the_hold_ability() -> void:
 	assert_null(input.held_ability(Y), "let go: back to the tap")
 	assert_eq(SlotButton._hold_ability(input.kit_entry(Y)), ContentDB.abilities[&"F07"], "the bar follows Fireball")
 	assert_gt(hero.cooldowns.ability_fraction(ContentDB.abilities[&"F07"].cooldown_key(), session.now()), 0.0, "recharging")
+
+
+## Puts `id` on cooldown with `remaining` seconds left.
+func _cooldown(id: StringName, remaining: float) -> void:
+	var a: AbilityDef = ContentDB.abilities[id]
+	hero.cooldowns.trigger(a, session.now() - (a.cooldown_seconds - remaining), 0.0)
+
+
+## 2026-12-04 (user): a hold still recharging when it reached full size was sent, refused,
+## and never went off once recharged. It now waits at full size and goes off the moment it can.
+func test_a_hold_still_recharging_goes_off_the_moment_it_can_while_held() -> void:
+	_cooldown(&"F07", 1.0)
+	input.press_button(Y)
+	input._pressed[Y].start -= 1.1 # held past full size
+	input._update_holds()
+	assert_false(input._pressed[Y].fired, "Fireball still recharging: it waits")
+	await wait_seconds(1.3)
+	assert_true(input._pressed[Y].fired, "recharged while held: it went off")
+	assert_gt(hero.cooldowns.ability_remaining(&"F07", session.now()), 5.0, "a fresh cooldown: Fireball was cast")
+	input.release_button(Y)
+	await wait_physics_frames(3)
+	assert_false(_cooling(&"F03"), "no Fire Dart on letting go")
+
+
+func test_letting_go_of_a_hold_still_recharging_gives_the_tap() -> void:
+	_cooldown(&"F07", 5.0)
+	await _hold(Y, 1.1)
+	assert_true(_cooling(&"F03"), "Fire Dart instead: the press did something")
+
+
+## 2026-12-04 (user): a refused press changed things anyway (it landed the flight).
+func test_a_refused_cast_changes_nothing() -> void:
+	hero.mana = 999.0
+	input.press_flight()
+	await wait_physics_frames(4)
+	assert_true(hero.buffs.is_flying(session.now()), "flying")
+	_cooldown(&"F07", 5.0)
+	session.send_intent({"type": "cast", "ability": &"F07", "target": -1, "aim": hero.move.pos + Vector2(3, 0)})
+	await wait_physics_frames(4)
+	assert_true(hero.buffs.is_flying(session.now()), "Fireball refused (cooldown): still flying")
+
+
+## 2026-12-04 (user): every press acts at once; one during a held channel was refused as busy.
+func test_a_press_during_a_held_channel_takes_over() -> void:
+	client.kit_mode = 1
+	hero.mana = 9999.0
+	input.press_button(Y)
+	input._pressed[Y].start -= 0.3
+	input._update_holds()
+	await wait_seconds(0.5)
+	assert_eq(hero.casting.get("ability").id, &"F14", "Breath of Fire flows")
+	await _tap(X)
+	assert_true(_cooling(&"F01"), "the punch went off")
+	assert_true(hero.casting.is_empty(), "and the breath stopped")
+	input.release_button(Y)
+
+
+func test_a_channel_let_go_before_it_could_start_never_flows() -> void:
+	client.kit_mode = 1
+	hero.mana = 9999.0
+	_cooldown(&"F14", 0.25) # within the input buffer
+	input.press_button(Y)
+	input._pressed[Y].start -= 0.3
+	input._update_holds()
+	input.release_button(Y)
+	await wait_seconds(0.6)
+	assert_true(hero.casting.is_empty(), "let go: the buffered breath never starts")
