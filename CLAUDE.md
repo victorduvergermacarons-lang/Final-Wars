@@ -54,6 +54,12 @@ the game actually uses today, see **Gameplay as built** below (Milestone 3 secti
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
 wording.
 
+## Knowledge graph (read this first)
+`graphify-out/` holds a map of the project's docs, spreadsheets, scripts, JSON content and art file
+names (not the GDScript): read `graphify-out/GRAPH_REPORT.md` before searching files, and use
+`graph.json` (or `/graphify query`) to find where something lives. `graph.html` opens in any browser.
+Rebuild it with `/graphify --update` after big design or doc changes.
+
 ## Working agreements
 - Propose structure/architecture changes and wait for approval before implementing them.
 - Work in small steps; commit after each one.

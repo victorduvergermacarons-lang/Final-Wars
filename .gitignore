@@ -12,3 +12,15 @@ Thumbs.db
 
 # Exports (see export_presets.cfg)
 build/
+
+# Excel lock files (left while a sheet is open)
+~$*
+
+# graphify: machine-specific settings and intermediate files (the graph itself is committed)
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_ast.json
+graphify-out/.graphify_detect.json
+graphify-out/.graphify_extract.json
+graphify-out/.graphify_semantic.json
+graphify-out/.graphify_partial.txt
