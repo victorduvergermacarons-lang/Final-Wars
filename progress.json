@@ -14743,6 +14743,121 @@
       "preview": [
         "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south-west_2026-12-03_preview.gif"
       ]
+    },
+    "PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south": {
+      "date": "2026-12-04",
+      "files": [
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_1.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_2.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_3.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_4.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_5.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_6.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_7.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_8.png",
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023848380393452114
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_preview.gif"
+      ]
+    },
+    "PL-01-1+water-stance-1-one-hand-draws-up-from-th@east": {
+      "date": "2026-12-04",
+      "files": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_1.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_2.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_3.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_4.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_5.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_6.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_7.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_8.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019193143765131634
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_preview.gif"
+      ]
+    },
+    "PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east": {
+      "date": "2026-12-04",
+      "files": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_1.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_2.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_3.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_4.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_5.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_6.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_7.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_8.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.028610718707243597
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_preview.gif"
+      ]
+    },
+    "PL-01-1+water-stance-1-one-hand-draws-up-from-th@north": {
+      "date": "2026-12-04",
+      "files": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_1.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_2.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_3.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_4.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_5.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_6.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_7.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_8.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019689978029992845
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_preview.gif"
+      ]
+    },
+    "PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west": {
+      "date": "2026-12-04",
+      "files": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_1.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_2.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_3.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_4.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_5.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_6.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_7.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_8.png",
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.026745356235239243
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -14792,18 +14907,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-25",
-      "made": [
-        "PL-01-1+fire-stance-4-presses-the-palms-together@north-east",
-        "PL-01-1+fire-stance-4-presses-the-palms-together@north",
-        "PL-01-1+fire-stance-4-presses-the-palms-together@north-west",
-        "PL-01-1+fire-stance-4-presses-the-palms-together@west",
-        "PL-01-1+fire-stance-4-presses-the-palms-together@south-west"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-26",
       "made": [
@@ -15722,6 +15825,18 @@
         "PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-west",
         "PL-01-1+earth-stance-5-spreads-both-arms-wide-an@west",
         "PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south-west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-04",
+      "made": [
+        "PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south",
+        "PL-01-1+water-stance-1-one-hand-draws-up-from-th@east",
+        "PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east",
+        "PL-01-1+water-stance-1-one-hand-draws-up-from-th@north",
+        "PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west"
       ],
       "failed": [],
       "stopped": ""

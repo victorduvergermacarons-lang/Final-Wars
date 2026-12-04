@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south · Hero base body (2026-12-04)
+
+![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
+
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@east · Hero base body (2026-12-04)
+
+![PL-01-1+water-stance-1-one-hand-draws-up-from-th@east](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
+
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east · Hero base body (2026-12-04)
+
+![PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
+
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north · Hero base body (2026-12-04)
+
+![PL-01-1+water-stance-1-one-hand-draws-up-from-th@north](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
+
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west · Hero base body (2026-12-04)
+
+![PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
+
 ### JT-12-1 ·  (2026-12-03)
 
 ![JT-12-1](art/JT-12/JT-12-1_2026-12-03.png)
