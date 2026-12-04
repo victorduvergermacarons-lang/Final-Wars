@@ -294,12 +294,12 @@ table). Numbers as built:
 - **Ability rebalance** (`tools/once/ability_rebalance.py` on the sheet; the built
   abilities' behavior files too):
   - every ranged ability +2 tiles: Hitbox Range and the range in its Effect / Targeting
-    Details text (Targeted beyond adjacent, Projectile, Lob, Circle, Line, ground Tiles;
-    not dashes, leaps, blinks, cones or adjacent attacks). Built ones: Healing Touch 4,
-    Water Whip / Flow State / Leeching Tide / Tidal Blessing / Water Pulse / Gust / Air
-    Blast / Fire Whip / Raise Pillar 5, Frost Shard / Soothing Mist / Ice Spikes / Fire
-    Dart / Burning Ground / Rock Throw / Earth Wall 6, Fireball / Quick Shot 7, Aimed
-    Shot 9.
+	Details text (Targeted beyond adjacent, Projectile, Lob, Circle, Line, ground Tiles;
+	not dashes, leaps, blinks, cones or adjacent attacks). Built ones: Healing Touch 4,
+	Water Whip / Flow State / Leeching Tide / Tidal Blessing / Water Pulse / Gust / Air
+	Blast / Fire Whip / Raise Pillar 5, Frost Shard / Soothing Mist / Ice Spikes / Fire
+	Dart / Burning Ground / Rock Throw / Earth Wall 6, Fireball / Quick Shot 7, Aimed
+	Shot 9.
   - Water's heals (Healing Touch, Soothing Mist, Spirit Water, Healing Rain): 0.45 Magic
 	Atk + 0.55 Phys Def.
   - Air: Phys Atk instead of Magic Atk; control and defense (Gust, Wind Snare, Stolen
@@ -369,7 +369,7 @@ User brief, five parts. Built on `feature/element-start`.
 	while the sheet is missing, so real sheets drop in by adding them): no attack
 	sheet: the wind-up holds the last run frame, then a 6 art px lunge toward its facing
 	on the hit (0.2 s); no death sheet: idle's first frame tips over (0.35 s), lies 4 s,
-    fades 1 s. Hits use the usual white flash.
+	fades 1 s. Hits use the usual white flash.
   - Screenshots: `tests/visual/critter_shots.tscn`.
 - **Stag** (`content/enemies/stag.tres`, neutral): level 3, HP 260, PhysAtk 13, PhysDef 8,
   MagDef 6, Evasion 6, 3.3 tiles/s, aggro 0, leash 18, 70 XP, 2 AP, respawn 60 s; Antler
@@ -407,12 +407,12 @@ User brief, five parts. Built on `feature/element-start`.
   fight) or the Grey Heart (it never moves). The testing grounds grew to fit.
 - **Dungeons:**
   - Enemies in a dungeon copy don't respawn while any hero is inside: the timer starts
-    over each tick, and runs as usual once the last hero has left (`EnemyBrain`, DEAD).
+	over each tick, and runs as usual once the last hero has left (`EnemyBrain`, DEAD).
   - **Way out** (`ZoneDef.cleared_exit`): once every enemy in the copy is dead (summoned
-    adds aside), an exit opens (`WorldSim.way_out_open`, a `way_out` event, sent in
-    snapshots): a pulsing golden ring of light with "Way out" over it, a message ("A way
+	adds aside), an exit opens (`WorldSim.way_out_open`, a `way_out` event, sent in
+	snapshots): a pulsing golden ring of light with "Way out" over it, a message ("A way
 	out glows open in the Foreman's chamber") and the key `world_way_out`. Stepping on it
-    works for every hero, like any exit. Silent Shaft: (52, 17) in the Foreman's chamber
+	works for every hero, like any exit. Silent Shaft: (52, 17) in the Foreman's chamber
     to Deepcut (34, 12), just outside the mine entrance.
   - Tests in `tests/unit/test_dungeons.gd`.
 ## Threat and tanking (branch `feature/threat-tanking`, 2026-11-17)
@@ -526,9 +526,9 @@ merged; files copied). Checklist: `docs/playtest-checklist-hero-art.md`.
   (`adventurer.tres`). A hero without art is still a circle.
 - **Measured on the art:**
   - **Feet:** midway between the two soles on the first idle frame: x 22.25–25 and
-    y 37.5–39 across the facings, so each facing's row is shifted by whole pixels onto
-    one point, (24, 38): the hero doesn't jump when turning. The PL-02 bodies are lined up
-    by overlaying their standing stills on PL-01-1's (81–94% overlap after 0–2 px; their
+	y 37.5–39 across the facings, so each facing's row is shifted by whole pixels onto
+	one point, (24, 38): the hero doesn't jump when turning. The PL-02 bodies are lined up
+	by overlaying their standing stills on PL-01-1's (81–94% overlap after 0–2 px; their
     scabbard and bow hang below the feet and fool a sole test).
   - **Walk:** the widest step is 8–10.5 art px across (a tile along a grid axis is 16),
     so a 9-frame cycle (two steps) covers 1.19 tiles: 8 frames per tile
@@ -639,13 +639,13 @@ everything on them, their size and how they connect (part 2). How-to:
   grid shows where tiles can go. Holes can't be painted or hold things; the check names
   things left on one; at least one tile stays.
   - **Storage:** `ZoneDef.NO_TILE` (a space) in `height_rows` and `terrain_rows`, `#` in
-    walk rows, `.` in prop and sight rows; `ZoneDef.has_tile`, `GridModel.has_tile` /
-    `remove_tile`.
+	walk rows, `.` in prop and sight rows; `ZoneDef.has_tile`, `GridModel.has_tile` /
+	`remove_tile`.
   - **In play** (user choice): a hole is a wall, like the map's outside: nobody walks or
     flies into it (`Mover.blocks`, `GridModel.can_fly`, the pathfinder), enemies path
     round it; it is height 0 and open to sight, so spells and arrows fly over it. Ground
     areas, shape footprints, terrain changes and Earth Wall leave holes out. Drawn as
-    nothing; the tiles behind show their sides, like the map's edge. A map edge's gate is
+	nothing; the tiles behind show their sides, like the map's edge. A map edge's gate is
     the tiles that exist along that side of the rectangle.
   - Tests: `tests/unit/test_map_shapes.gd`, `test_map_shape_edit.gd`, Shape cases in
     `tests/integration/test_map_editor.gd`; screenshots `tests/visual/map_shape_shots.tscn`
@@ -743,11 +743,11 @@ A flying elite (`content/enemies/sunscale_drake.tres`), level 6, MELEE AI, heavy
   - Then the new effect `CHARGE_THROUGH` moves the drake along the lane at
 	0.16 s per tile.
   - Each enemy its body reaches gets `searing_dive_hit`: 18 + 0.9×MagAtk magical,
-    a shove sideways (`AbilityEffect.push_aside`) toward the side of the lane it was
-    on, just out of the marked lane (1 tile from an edge lane, 2 from the centre,
-    whatever its weight; `CombatContext.push_tiles`), then a 1.5 s stun
-    (`searing_dive_stun`) that starts once the shove lands. Anyone still in the way
-    stops the dive.
+	a shove sideways (`AbilityEffect.push_aside`) toward the side of the lane it was
+	on, just out of the marked lane (1 tile from an edge lane, 2 from the centre,
+	whatever its weight; `CombatContext.push_tiles`), then a 1.5 s stun
+	(`searing_dive_stun`) that starts once the shove lands. Anyone still in the way
+	stops the dive.
   - The swept tiles burn for 2 s.
 - **Airborne passive:** a knockback from an Air ability (`grounded_by_tree`) applies
   `drake_grounded` even when its weight cancels the push: stunned 3 s and 25% more
@@ -826,14 +826,14 @@ is missing from it.
 - **Keys** (`SoundCatalog`, `data/sound_catalog.gd`, built from the content):
   - hero abilities: `<tree>_<ability>_cast` when used and `…_hit` where they land.
     The tree is fire, water, earth or air, or weapon for Sword/Bow/Hammer, and its
-    name isn't repeated (`fire_dart_cast`).
+	name isn't repeated (`fire_dart_cast`).
   - creature attacks: `creature_<enemy>_<ability>` and `…_hit`; creatures also have
-    `_aggro`, `_hurt`, `_death`, `_step` (+ `_grounded`, `_enrage`).
+	`_aggro`, `_hurt`, `_death`, `_step` (+ `_grounded`, `_enrage`).
   - parts of abilities (ground-zone ticks, dive hits) only have a `_hit` key.
-    Abilities that never damage, heal or shield have no `_hit` key, and potions
-    (`world_…_cast`) have none either.
+	Abilities that never damage, heal or shield have no `_hit` key, and potions
+	(`world_…_cast`) have none either.
   - footsteps `footstep_<terrain>` per walkable terrain (`footstep_default` without a
-    tileset), `ambience_<zone>` per zone (or `ZoneDef.ambience`), `ui_…`, `world_…`.
+	tileset), `ambience_<zone>` per zone (or `ZoneDef.ambience`), `ui_…`, `world_…`.
 - **`SoundDirector`** (`view/sound_director.gd`, made by `Game`, client side): turns
   events into keys. A wind-up or cast plays its sound when it starts, not again when
   it lands; hurt sounds play at most every 0.4 s per enemy. It plays footsteps for
@@ -910,19 +910,19 @@ quest system to carry the story and adds dialogue. How to edit: `docs/quests-and
   over on accept, taken back on abandon or failure). Objective kinds added to kill,
   collect, talk and reach:
   - **Escort:** talk to the escortee (`NpcDef` with `max_hp`) to set it off along
-    `path`; it walks at 0.7 s per tile, only while a party member on the quest is
-    within 6 tiles; it's on the heroes' side meanwhile (enemies aggro on it,
-    heroes heal it). At the last point the objective is done for party members
-    within 15 tiles; it goes home 30 s later. If it dies, the quest **fails** for
+	`path`; it walks at 0.7 s per tile, only while a party member on the quest is
+	within 6 tiles; it's on the heroes' side meanwhile (enemies aggro on it,
+	heroes heal it). At the last point the objective is done for party members
+	within 15 tiles; it goes home 30 s later. If it dies, the quest **fails** for
 	everyone on it in the zone (state `failed`, saved), the giver shows "!" again
 	("(try again)", line `restart`), and it's back home 5 s later.
   - **Deliver:** talk to `npc` with the items in your bag; they're handed over and
-    party members nearby on the quest get the credit (their own copies of a
-    handed-over item go too).
+	party members nearby on the quest get the credit (their own copies of a
+	handed-over item go too).
   - **Interact:** use an object (`NpcDef` of kind Object) with E.
   - **Investigate:** examine every spot in `spots` with E (within 1 tile); spots glow
 	(a cyan ring with "?") until examined; each counts once, for party members
-    nearby; which ones were found is saved (`found`).
+	nearby; which ones were found is saved (`found`).
 - **Co-op:** a quest is the party's: when someone accepts at the giver, everyone else
   in the zone who can take it gets a prompt (`QuestPrompt`, top of the screen: Join /
   Not now; `accept_shared_quest`, no need to go to the giver). Progress counts for
@@ -953,15 +953,15 @@ music by region. Built by `tools/once/make_act1_zones.py` (+ `bake_zone_rows.gd`
 edit the zone files directly now. Screenshots: `tests/visual/zone_shots.tscn`.
 - **Map** (grid sides; offsets in the zone files):
   - Millbrook (32×32) south gate (x 8–11) ↔ the Crossing's north gate; Millbrook's
-    east side (rows 1–16) still leads to Greenfields and its north gate to the Enemy
-    Testing Grounds.
+	east side (rows 1–16) still leads to Greenfields and its north gate to the Enemy
+	Testing Grounds.
   - The Crossing (40×40): east (rows 18–21) ↔ Road to Deepcut (60×22, rows 9–12) ↔
-    Deepcut (44×40, west gate rows 16–19); west (rows 18–21) ↔ Windsteppe (56×44,
-    rows 20–23).
+	Deepcut (44×40, west gate rows 16–19); west (rows 18–21) ↔ Windsteppe (56×44,
+	rows 20–23).
   - Tidereach Shore (test, 18×14) ↔ a gate at the west end of the Enemy Testing
-    Grounds (`TestingGrounds.WEST_GATE`, opened when the zone has a west edge).
+	Grounds (`TestingGrounds.WEST_GATE`, opened when the zone has a west edge).
   - Greenfields' map and the testing grounds' layout are unchanged (Greenfields lost
-    its Act I NPCs).
+	its Act I NPCs).
 - **Millbrook:** farming village on the river (x 24–25): grey upstream (south, from
   the Crossing), clear below the mill pond; thatched houses, fields, the Village Well
   on the green, the orchard on high ground with a rocky crest, the Healer's Hut
@@ -1088,19 +1088,19 @@ encounter, the zone) and `tools/once/make_act1_quests.py` (1-07); edit the files
 Checklist: `docs/playtest-checklist-act1-full.md`.
 - **Dungeon rules (every dungeon, `ZoneDef.dungeon`):**
   - **Instanced per party:** no copy exists until the party walks in; then the party gets its
-    own (`World.dungeon_instance`, key `<zone>@<party>`, its own enemies, boss and loot). All
-    connected players are one party (rule 11), so for now there is one copy. A copy nobody has
-    been in for `dungeon_close_seconds` (60) closes; the next visit starts fresh. Zones are found
-    by key (`WorldSim.key`); `zone.id` stays the map's id, so clients load the right map.
+	own (`World.dungeon_instance`, key `<zone>@<party>`, its own enemies, boss and loot). All
+	connected players are one party (rule 11), so for now there is one copy. A copy nobody has
+	been in for `dungeon_close_seconds` (60) closes; the next visit starts fresh. Zones are found
+	by key (`WorldSim.key`); `zone.id` stays the map's id, so clients load the right map.
   - **Entry** (an exit tile into the dungeon, `ZoneDef.exits`): needs the dungeon's quest
-    (`ZoneDef.requires_quest`, active or done) and a party of `CombatRules.min_dungeon_party()`:
-    `dungeon_min_party` (3) in the real game, 1 with **dungeon testing** (`dungeon_testing`: on
-    in debug builds, a switch in the Escape menu's Gameplay test tab, sent as the
+	(`ZoneDef.requires_quest`, active or done) and a party of `CombatRules.min_dungeon_party()`:
+	`dungeon_min_party` (3) in the real game, 1 with **dungeon testing** (`dungeon_testing`: on
+	in debug builds, a switch in the Escape menu's Gameplay test tab, sent as the
     `dungeon_testing` intent, allowed where the debug console is). Refused: a red message.
   - **Party wipe:** when every hero in a dungeon is dead at once, after
-    `wipe_respawn_seconds` (3) everyone stands up at its entrance (the zone's first graveyard)
-    at half health and mana, and enemies forget them. A boss goes back to the start of its
-    current phase, not full health.
+	`wipe_respawn_seconds` (3) everyone stands up at its entrance (the zone's first graveyard)
+	at half health and mana, and enemies forget them. A boss goes back to the start of its
+	current phase, not full health.
   - **Lifts:** an exit with no `to_zone` (or its own) moves you within the map.
 - **The Silent Shaft** (`content/zones/silent_shaft.tres`, 66×30, region Bedrun, music context
   dungeon): entered by stepping into Deepcut's mine entrance (34, 11); you arrive at (3, 14).
@@ -1114,27 +1114,27 @@ Checklist: `docs/playtest-checklist-act1-full.md`.
      **Old Shift Office** (south) with the **Grey Overseer** (level 9, 760 HP; drops tier-2
      scrolls 35% each, potions, a Sunstone Shard).
   3. **The Foreman's chamber** (x 47–64): grey floor, gold seams, four pillars, the Foreman
-     before the Grey Heart on its dais.
+	 before the Grey Heart on its dais.
   New placeholder tiles 137–146 (mine floor and stone, grey rock, gold and spent seams,
   Sunstone and grey clusters). Steward Brann leaves Deepcut once 1-06 is handed in (world flag
   `brann_descended`, `NpcDef.gone_after_flag`): he has become the Foreman.
 - **The boss** (`content/encounters/foreman.tres`, `BossEncounterDef`, run by `BossEncounter`):
   - **The Foreman** (level 10 elite, `dungeon_boss`: scales with the party like other enemies;
-    HP 1100 solo, PhysAtk 16, PhysDef 18, MagDef 22; heavy; leash 16; +45% health per extra hero,
-    `EnemyDef.party_hp_per_hero`): Pick-Hammer (an 80° cone of 1.5 tiles, 14 + 0.75×PhysAtk,
-    2.4 s, 0.7 s wind-up), **Ground Slam** (a circle of 1.5 tiles at his target, marked red for
-    1.0 s, 12 + 0.6×PhysAtk, 8 s) and **Mine-Cart Charge** (a lane 2–5 long marked for 1.1 s, then
-    a rush and 8 + 0.6×PhysAtk, 15 s). Values as of the free-movement balance pass. Threat decides his target: the
-    tank holds him (taunts work).
+	HP 1100 solo, PhysAtk 16, PhysDef 18, MagDef 22; heavy; leash 16; +45% health per extra hero,
+	`EnemyDef.party_hp_per_hero`): Pick-Hammer (an 80° cone of 1.5 tiles, 14 + 0.75×PhysAtk,
+	2.4 s, 0.7 s wind-up), **Ground Slam** (a circle of 1.5 tiles at his target, marked red for
+	1.0 s, 12 + 0.6×PhysAtk, 8 s) and **Mine-Cart Charge** (a lane 2–5 long marked for 1.1 s, then
+	a rush and 8 + 0.6×PhysAtk, 15 s). Values as of the free-movement balance pass. Threat decides his target: the
+	tank holds him (taunts work).
   - **The Grey Heart** (level 10, 300 HP solo, +45% per extra hero, `immobile`, drawn as a cracked black-gold
 	crystal leaking smoke, `EnemyDef.Look.CRYSTAL`): fights beside him, shielded ("Immune",
 	"Shielded by the Foreman") until phase 3.
   - **Phase 1** (100–60%): slams and charges; tank and spread.
   - **Phase 2** (below 60%): the Heart pulses every 12 s: one Grey Husk climbs out (90 HP solo,
-    at most 2) and 6 tiles around the heroes turn grey for 12 s (`greyed`: steps ×1.5, −3% of
-    max mana per second).
+	at most 2) and 6 tiles around the heroes turn grey for 12 s (`greyed`: steps ×1.5, −3% of
+	max mana per second).
   - **Phase 3** (below 25%): the Foreman enrages (**Grey Fury**: +30% damage, cooldowns ×0.85),
-    the Heart opens and pulses every 9 s (8 grey tiles, no husks). He can't fall below 5% while it
+	the Heart opens and pulses every 9 s (8 grey tiles, no husks). He can't fall below 5% while it
     beats. **Breaking the Heart ends the fight:** he falls with it (his kill and XP go to the
     party), adds and grey fade, and Caedan comes down to the chamber door (50, 15).
   - Its numbers are plain values, tuned by playtesting (the bot boss-fight benchmark and its
@@ -1181,16 +1181,16 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
   - Values in `content/rules/movement.tres` (`MovementDef`, `CombatRules.movement`):
     3 tiles/s in and out of combat (`combat_speed_factor` 1.0), full speed in 0.1 s, stop
     in 0.08 s, hero radius 0.3. Speed stat +1% per point (up to ×3); slows and Haste act
-    through the buffs' step multiplier (×1.5 slow = 2 tiles/s); roots and stuns stop it.
+	through the buffs' step multiplier (×1.5 slow = 2 tiles/s); roots and stuns stop it.
   - Input: WASD give 8 directions: one key walks straight along the screen (W = up the
-    screen), two keys walk exactly along a grid line (W+A grid left, W+D grid up, S+D
-    grid right, S+A grid down; since 2026-11-15, they used to cut across at 45° on
-    screen and drift off the row); diagonals no faster. Sent
+	screen), two keys walk exactly along a grid line (W+A grid left, W+D grid up, S+D
+	grid right, S+A grid down; since 2026-11-15, they used to cut across at 45° on
+	screen and drift off the row); diagonals no faster. Sent
 	as `{"type": "move", "dir": Vector2i (screen), "face": angle}` with the mouse's
     grid-space angle. In combat the hero faces the mouse, otherwise where it walks;
     `facing` is the nearest of the 4 grid directions (sprites).
   - Collisions: unwalkable tiles and the map's outside are solid squares; a tile more
-    than the unit's Jump above is a cliff face; units slide along them. Heroes push each
+	than the unit's Jump above is a cliff face; units slide along them. Heroes push each
     other (the lighter more) and are pushed out of enemies and NPCs.
   - Drops are always allowed: 1 level is a step down (drawn smoothly); 2+ levels is a
     fall under gravity (40 levels/s², 60% of the speed carried, no steering, casts
@@ -1199,38 +1199,38 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
   - **Going over a ledge** (2026-11-28, user: walking off the back of a ledge looked like
     clipping through it):
     - **Covered by drawn height:** a tile in front covers a unit only when its top is
-      above the unit's feet as drawn (`WorldView.actor_draw_height`, `_covers`); it used
-      the ground tile's height, so a ledge cut off the legs of a hero still level with it.
+	  above the unit's feet as drawn (`WorldView.actor_draw_height`, `_covers`); it used
+	  the ground tile's height, so a ledge cut off the legs of a hero still level with it.
     - **1-level steps are a ramp** 0.3 tiles wide centred on the edge (`Mover.ramp_height`,
       `MovementDef.step_ramp_width`): the body goes down (or up) while crossing, halfway at
-      the edge, by distance not time. Changes the ramp doesn't explain (terrain rising
-      under a unit, a teleport) still ease in at `step_smooth_rate`.
-    - **Falls start moving down** at `fall_start_speed` (3 levels/s), so leaving a ledge is
-      one arc. The ground still changes when the centre crosses; fall damage and landing
-      are the host's as before.
+	  the edge, by distance not time. Changes the ramp doesn't explain (terrain rising
+	  under a unit, a teleport) still ease in at `step_smooth_rate`.
+	- **Falls start moving down** at `fall_start_speed` (3 levels/s), so leaving a ledge is
+	  one arc. The ground still changes when the centre crosses; fall damage and landing
+	  are the host's as before.
     - Screenshots: `tests/visual/ledge_shots.tscn` (steps and falls, away from the camera
       and toward it, a shot every 0.05 s). Tests in `tests/unit/test_mover.gd`.
   - `{"type": "step", "to": tile}` walks to a tile's centre (tests, later click-to-move);
-    a cast ends such a walk, a held key cancels a cast bar.
+	a cast ends such a walk, a held key cancels a cast bar.
   - Map edges: pushing against a side that leads somewhere leaves through it.
   - Terrain friction (`friction` on a tileset terrain) lowers acceleration (ice); none set.
   - Enemies and NPCs still step tile to tile (gliding between centres, 0.4 s per tile out
-    of combat) until phase 5. Abilities still resolve on tiles until phases 3–4.
+	of combat) until phase 5. Abilities still resolve on tiles until phases 3–4.
   - Balance targets that assumed tile steps are pending until phase 6.
   - Screenshots: `tests/visual/free_move_shots.tscn`.
 - **Phase 2 (done): networking.**
   - Input: a `move` intent every sim tick while a key is held (and whenever the
-    direction or the mouse angle changes), each with its own sequence number.
+	direction or the mouse angle changes), each with its own sequence number.
   - **Prediction** (`ClientWorld.predict_move` / `predict_tick`, driven by
-    `ClientSession` at the sim's tick rate): the local hero moves at once with the same
+	`ClientSession` at the sim's tick rate): the local hero moves at once with the same
     `Mover` as the host, remembering the input each tick used. On each snapshot it takes
-    the host's position after the acknowledged input and replays the later ticks; a
-    difference under 1.5 tiles fades out over 0.1 s (`MoveState.smooth_offset`), a bigger
-    one (a teleport) snaps. A forced move (knockback, glide) is left to the host.
+	the host's position after the acknowledged input and replays the later ticks; a
+	difference under 1.5 tiles fades out over 0.1 s (`MoveState.smooth_offset`), a bigger
+	one (a teleport) snaps. A forced move (knockback, glide) is left to the host.
   - **Interpolation:** everyone else is drawn 0.1 s behind the newest snapshot, between
-    buffered snapshots (`MoveState.samples`, `INTERP_DELAY`), so uneven arrival never shows.
+	buffered snapshots (`MoveState.samples`, `INTERP_DELAY`), so uneven arrival never shows.
   - The host keeps 2 s of exact positions per hero (`perceived_pos`, `positions_within`)
-    for enemies' reaction delay and for forgiving hits (phase 3).
+	for enemies' reaction delay and for forgiving hits (phase 3).
   - Network check: guests walk all 8 directions, stop, and must agree with the host
     within 0.25 tiles; `NETCHECK_DELAY=0.1` holds every guest intent 100 ms
     (`ClientSession.send_delay`). Both pass with 4 players (0.00 tiles apart after settling).
@@ -1248,16 +1248,16 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     count where they were within the 0.1 s grace window). Knockbacks, pulls and dashes
     slide in continuous space and stop at walls, cliffs and units (`Hitbox.slide`).
   - Aim indicators: the exact shape follows the mouse (blue, red when it can't be
-    cast); telegraphs with an outline draw in red, brighter as they land
-    (`WorldView._draw_outlines`). Tiles abilities keep the tile preview.
+	cast); telegraphs with an outline draw in red, brighter as they land
+	(`WorldView._draw_outlines`). Tiles abilities keep the tile preview.
   - **Spreadsheet:** eight columns at the end of the Abilities tab (Hitbox Shape,
-    Hitbox Range, Hitbox Angle, Hitbox Width, Hitbox Radius, Projectile Speed,
+	Hitbox Range, Hitbox Angle, Hitbox Width, Hitbox Radius, Projectile Speed,
 	Projectile Size, Pierce) and a "Hitbox Rules" note on the Timing Rules tab, filled
-    for all 145 abilities from the plan's tables (`tools/once/fill_hitbox_columns.py`;
-    it patches the file's XML, because openpyxl would drop the cached results of the
-    sheet's formulas, which the importer reads). The importer checks the shape name,
+	for all 145 abilities from the plan's tables (`tools/once/fill_hitbox_columns.py`;
+	it patches the file's XML, because openpyxl would drop the cached results of the
+	sheet's formulas, which the importer reads). The importer checks the shape name,
     the values each shape needs, negatives and Pierce (Yes / No); `TreeContent` keeps
-    each as `AbilityDef.sheet_hitbox` until phase 4 makes it the ability's hitbox.
+	each as `AbilityDef.sheet_hitbox` until phase 4 makes it the ability's hitbox.
   - Tests: `tests/unit/test_hitboxes.gd`, hitbox cases in `test_ability_import.gd`.
 - **Phase 4 (done): all 32 abilities on hitboxes.** Each implemented ability uses its
   sheet hitbox (`TreeContent`; shapes in the plan's §6 table, checked by
@@ -1272,18 +1272,18 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     Raise Pillar and Earth Wall stay on the tiles.
   - Aims are the exact mouse point (`PlayerInput.mouse_point`), always (since 2026-11-15:
     no lock-on to the targeted enemy, and a cursor off the map still gives the direction
-    toward it); a timing bar's inputs re-aim every mouse-aimed ability, Slash's cone
+	toward it); a timing bar's inputs re-aim every mouse-aimed ability, Slash's cone
     included (`WorldSim.is_mouse_aimed`); a circle aimed too far
     lands at the edge of its range (grid abilities still refuse it).
   - **Air Step** is now +40% speed for 4 s (the "free steps" no longer exist).
   - Outlines are drawn flat at the height under their centre, so they don't tear
-    across ledges. Screenshots `fm5`–`fm7` in `tests/visual/free_move_shots.tscn`.
+	across ledges. Screenshots `fm5`–`fm7` in `tests/visual/free_move_shots.tscn`.
   - Balance targets the new shapes moved (dodging wind-ups, the hammer alone vs a
-    Wolf, the drake vs a level-7 group) are pending until phase 6.
+	Wolf, the drake vs a level-7 group) are pending until phase 6.
 - **Phase 5 (done): enemies move freely and attack with hitboxes.**
   - **Navigation** (`Navigator`): A* over the tile graph (the same height, ramp, cliff,
-    large-body and flight rules as before; no squeezing past corners), string-pulled
-    into straight runs, then followed with the heroes' `Mover` (acceleration,
+	large-body and flight rules as before; no squeezing past corners), string-pulled
+	into straight runs, then followed with the heroes' `Mover` (acceleration,
     collisions, falls). A brain calls `Navigator.go` with a goal tile; it searches
     again when the goal changes, every 0.5 s, or when the path runs out.
   - **Speeds** (`EnemyDef.move_speed`, tiles/s): Salamander Hound 3.5, Fen Skirmisher
@@ -1294,44 +1294,44 @@ centre of tile (x, y) is the point (x, y); `tile()` is the tile under the centre
     Grizzlehide, Foreman 0.45; the drake 1.35; the Grey Heart 0.6. Free movers push
     each other apart by weight.
   - **Attacks** (hitboxes in each ability's .tres, aimed where the enemy saw its target
-    `reaction_seconds` ago; reach checked in continuous space, `EnemyBrain.reaches`):
-    bites, rakes, slashes and swipes are cones (70–120°, 1.2–1.8 tiles; the drake's
-    rake 2.7 and breath 5.3 from its centre); Shadow Bolt a projectile; Grizzlehide's,
-    the boar's and the Foreman's charges are dashes with a telegraphed lane; Cinder
-    Pounce a leap onto a circle beside its prey; the Foreman's Ground Slam a circle of
-    1.5 at the target, telegraphed 1.0 s (was 1.8 s). The drake's Searing Dive stays on
-    its tile lane (`CHARGE_THROUGH`), and Ember Trail on the tiles the hound leaves.
+	`reaction_seconds` ago; reach checked in continuous space, `EnemyBrain.reaches`):
+	bites, rakes, slashes and swipes are cones (70–120°, 1.2–1.8 tiles; the drake's
+	rake 2.7 and breath 5.3 from its centre); Shadow Bolt a projectile; Grizzlehide's,
+	the boar's and the Foreman's charges are dashes with a telegraphed lane; Cinder
+	Pounce a leap onto a circle beside its prey; the Foreman's Ground Slam a circle of
+	1.5 at the target, telegraphed 1.0 s (was 1.8 s). The drake's Searing Dive stays on
+	its tile lane (`CHARGE_THROUGH`), and Ember Trail on the tiles the hound leaves.
   - Escorted NPCs walk their route the same way (0.7 s per tile, 1.43 tiles/s).
   - **Removed:** tile stepping for everyone (`WorldSim.try_step`, step cooldowns, the
 	"free steps" buff field). `combat_step_seconds` and `walk_tile_seconds` stay in
-    the data files unused; `combat_step_base_seconds / combat_step_min_seconds` caps
-    how much the Speed stat can raise walking speed (×3).
+	the data files unused; `combat_step_base_seconds / combat_step_min_seconds` caps
+	how much the Speed stat can raise walking speed (×3).
   - Dodge warnings (debug builds, at load) now compare against the time to move a tile
-    plus the reaction time (0.63 s); most enemy wind-ups (0.3–0.6 s) are under it, to
-    be tuned in phase 6.
+	plus the reaction time (0.63 s); most enemy wind-ups (0.3–0.6 s) are under it, to
+	be tuned in phase 6.
   - Network check: Guest3 spawns a Bandit Brute and runs out of its telegraphed swipe
-    over the network (also with `NETCHECK_DELAY=0.1`). Since phase 6 it does this in
-    the Enemy Testing Grounds (`goto`), so the brute can't pull other guests into combat.
+	over the network (also with `NETCHECK_DELAY=0.1`). Since phase 6 it does this in
+	the Enemy Testing Grounds (`goto`), so the brute can't pull other guests into combat.
 - **Phase 6 (done): balance.** Every target in `tests/balance/test_balance.gd` is met and
   enforced again (the ones pending since the timing bars included); numbers from
   `tests/balance/balance_report.tscn`.
   - **Fair telegraphs:** big enemy attacks are `AbilityDef.dodgeable` and give at least
     0.63 s (a tile at 3 tiles/s plus 0.3 s to react): Crushing Blow 0.8 s; Cleave, Hollow
-    Rake, Overseer's Crush, Pick-Hammer 0.7 s; Cinder Pounce 0.67 s; Shadow Bolt 7 tiles/s
-    (0.71 s over its range); charges 1.0–1.1 s; Ground Slam 1.0 s; breath 0.8 s; dive 1.0 s.
-    Quick bites (wolf, hound, boar, Skirmisher, Talon Rake) stay chip damage. Debug builds
-    warn at load about a dodgeable attack under that time.
+	Rake, Overseer's Crush, Pick-Hammer 0.7 s; Cinder Pounce 0.67 s; Shadow Bolt 7 tiles/s
+	(0.71 s over its range); charges 1.0–1.1 s; Ground Slam 1.0 s; breath 0.8 s; dive 1.0 s.
+	Quick bites (wolf, hound, boar, Skirmisher, Talon Rake) stay chip damage. Debug builds
+	warn at load about a dodgeable attack under that time.
   - **Combat pacing:** Wolf bite 2.5 s (was 2.0), Wolf HP 200 (230); hound bite 2.0 s (1.6);
-    Shadow Bolt 3.0 s (2.5), Goblin Shaman HP 130 (160); Talon Rake 3.0 s (2.5), drake HP
-    2200 (3000); Fire Dart mana 10 (6).
+	Shadow Bolt 3.0 s (2.5), Goblin Shaman HP 130 (160); Talon Rake 3.0 s (2.5), drake HP
+	2200 (3000); Fire Dart mana 10 (6).
   - **The Foreman:** HP 1100 (800), Pick-Hammer 14 + 0.75×PhysAtk (8 + 0.6), Grey Fury +30%
-    (+15%), Grey Heart 300 HP (150); both grow +45% health per extra hero instead of +70%
-    (`EnemyDef.party_hp_per_hero`).
+	(+15%), Grey Heart 300 HP (150); both grow +45% health per extra hero instead of +70%
+	(`EnemyDef.party_hp_per_hero`).
   - A unit mid-attack stands firm: pushes from other units don't move it.
   - **Bots** (`BalanceSim.bot_turn`) move continuously: close in to each ability's reach
 	(`bot_reach`), aim at positions, never swing at empty air; with "dodge" they run out of
-    telegraph outlines (sidestepping when straight back is blocked), step off burning
-    ground and wait rather than walk into a marked shape. The level-5 group's damage
+	telegraph outlines (sidestepping when straight back is blocked), step off burning
+	ground and wait rather than walk into a marked shape. The level-5 group's damage
     dealers and healer dodge; tanks hold still.
   - Measured (bots): starter vs a Wolf 9.0 s, 36% HP lost (dodging: 10%); sword, bow or
     hammer alone win; a pair beats 2 Wolves (70%); a caster spends 64% of its mana on a
@@ -1349,24 +1349,24 @@ Multi-client checks: `tests/net/run_party_check.sh loot | roll | bind | trade | 
 and two clients on localhost; each passes).
 - **Personal loot** (`GroundDrops`, `sim/loot/ground_drops.gd`; `WorldSim._loot_kill`):
   - A kill's gold and crafting materials (`ItemDef.is_material`: nothing to wear, use or learn,
-    no quest) are rolled once and **copied** to every hero who fought (on its threat table),
-    straight into the bag; what doesn't fit drops at their feet.
+	no quest) are rolled once and **copied** to every hero who fought (on its threat table),
+	straight into the bag; what doesn't fit drops at their feet.
   - Everything else is rolled for each fighter and **drops on the ground** for that hero only,
     scattered within 0.8 tiles: only they are sent it (Snapshot private `drops`), only they can
 	pick it up (E within 1.6 tiles, `pick_up` intent). Drops last 300 s. The old "bag full"
     loot window is gone (leftovers lie on the ground instead).
   - Drawn as a light beam in the rarity's colour (white, green, blue, purple, gold;
-    `Rarity.BEAM_COLORS`) with the item's name in your colour.
+	`Rarity.BEAM_COLORS`) with the item's name in your colour.
   - Party feed on pickup: "<Player> looted <Item> [Rarity]"; a Rare or better drop also says
     so. Sounds by rarity: `world_loot_common` … `world_loot_legendary` (`Rarity.SOUND_KEYS`,
     listed in `AUDIO_SPEC.md`).
   - After a boss (elite or dungeon boss): an end-of-fight summary (`BossLootSummary`, top
-    centre, 12 s) of what each player got; roll winners are added as they're decided.
+	centre, 12 s) of what each player got; roll winners are added as they're decided.
   - **Legendary** rarity added (gold; its bag border reuses Epic's until drawn). No chests
     exist yet; drops are generic, so a chest only needs to call the same code.
 - **Boss rolls** (`LootRolls`, `sim/loot/loot_rolls.gd`; bosses only, user choice):
   - A boss's **key items** (scrolls, tree weapons, or gear that would raise at least one
-    fighter's stats over what they wear in that place) are rolled once for the party; every
+	fighter's stats over what they wear in that place) are rolled once for the party; every
     fighter gets a window (`RollWindow`: item with tooltip, the boss, a 30 s bar, your bonus,
     Need / Greed / Pass). No answer or leaving = Pass without the bonus.
   - Everyone who chose Need or Greed rolls 1-100 + their bonus (all shown); the winner comes
@@ -1377,40 +1377,40 @@ and two clients on localhost; each passes).
   - Feed: "Mara: Need 87 (+25) = 112" per player, then "Mara wins <Item>." (`Hud.roll_lines`).
   - The winner gets it in the bag (else at their feet). A winner who has left the zone or the
     game: a **claim box** (`World.claims`, by character name, saved by the host in
-    `user://world.json`), delivered when they're next in the world.
+	`user://world.json`), delivered when they're next in the world.
 - **Binding** (`Binding`, `sim/loot/binding.gd`; a bag stack's `bind`):
   - Bind on Pickup: scrolls, and boss key items won in a roll; bound once they're yours. A
-    looted one can still be traded to a member of the fight it dropped in for 20 min (its
+	looted one can still be traded to a member of the fight it dropped in for 20 min (its
 	`until` and `fight`), shown in the tooltip ("Tradeable to Ana, Bo for 19:42").
   - Bind on Equip: other gear; free in the bag, bound once worn (everything worn is bound; it
-    comes back to the bag bound).
+	comes back to the bag bound).
   - Unbound: materials, consumables, quest items, gold.
   - Tooltips show the state ("Bind on Pickup" / "Bind on Equip" / "Not bound" /
 	"Soulbound"). Bound and free stacks never merge. Saves keep "bound" and drop the trade
-    window (it ran on that session's clock).
+	window (it ran on that session's clock).
 - **Trading** (`Trades`, `sim/social/trades.gd`; `TradeWindow`, `RequestWindow`):
   - Right-click another player (their unit frame, or the hero in the world): Trade / Duel.
     The target gets a centred request (Accept / Decline, declines itself after 30 s); both
     within 6 tiles, out of combat, not already trading.
   - Each side adds tradeable bag stacks (and sets gold): they leave the bag into **escrow** on
-    the host at once (can't be used, dropped or sold). Bound items can't go in, except Bind on
+	the host at once (can't be used, dropped or sold). Bound items can't go in, except Bind on
     Pickup items still in their window going to someone from that fight. 6 slots a side.
   - Offer locks a side; any change unlocks both. Both offered: the **contract** (exactly what
     each gives and gets), Accept / Decline. Both accept: one swap of everything (refused, all
-    returned, if a bag can't hold what it gets).
+	returned, if a bag can't hold what it gets).
   - Decline at any stage, a disconnect, moving out of range, dying or entering combat
-    cancels: everything back to its owner (to their feet if the bag is full). Feed lines for
-    done and cancelled trades. A save mid-trade keeps escrowed items (`Hero.escrow`).
+	cancels: everything back to its owner (to their feet if the bag is full). Feed lines for
+	done and cancelled trades. A save mid-trade keeps escrowed items (`Hero.escrow`).
 - **Duels** (`WorldSim` "Duels"; WoW rules):
   - Right-click Duel; the centred request as for trades (within 15 tiles; none in dungeons).
   - Accepted: a flag at the midpoint with a 10-tile boundary circle, a 3 s countdown over it,
-    then the two are hostile to each other only (`Actor.duel_with`, `duel_live`;
-    `is_hostile_to`, `is_ally_of`). Nobody else can damage or be damaged by them
-    (`Actor.damage_allowed`), and idle enemies don't aggro on them. Pets / companions don't
-    exist yet.
+	then the two are hostile to each other only (`Actor.duel_with`, `duel_live`;
+	`is_hostile_to`, `is_ally_of`). Nobody else can damage or be damaged by them
+	(`Actor.damage_allowed`), and idle enemies don't aggro on them. Pets / companions don't
+	exist yet.
   - The duel ends when a duelist would drop to 1 HP: they stay at 1 HP, alive, and yield.
 	Also: leaving the boundary shows "Return to the duel area: N" and forfeits after 10 s;
-    a disconnect or leaving the zone forfeits; dying to something else ends it.
+	a disconnect or leaving the zone forfeits; dying to something else ends it.
   - At the end: the buffs and debuffs each put on the other are removed; health, cooldowns,
 	items, gold and XP are untouched. Players within 30 tiles of the flag read "<Winner> has
 	defeated <Loser> in a duel." The flag stays 3 s.
@@ -1493,14 +1493,14 @@ two CSV maps, contact sheets and every sliced icon). Helper: `Icons` (`data/icon
 - **In the data:**
   - Abilities: the **Icon** column at the end of the Abilities tab of
     `design/Ability_Tree.xlsx` (a path such as `assets/icons/abilities/F07.png`; added by
-    `tools/once/add_icon_column.py`), read by the importer (an error if it isn't a .png
-    under `assets/icons/`, a warning if the file is missing) into `ability_tree.json`
-    (`icon`), and set as `AbilityDef.icon` by `TreeContent`. Sword, Bow and Hammer rows are
-    empty: those abilities keep showing their name.
+	`tools/once/add_icon_column.py`), read by the importer (an error if it isn't a .png
+	under `assets/icons/`, a warning if the file is missing) into `ability_tree.json`
+	(`icon`), and set as `AbilityDef.icon` by `TreeContent`. Sword, Bow and Hammer rows are
+	empty: those abilities keep showing their name.
   - Items: `ItemDef.icon`. The item files in `content/items/` point at their PNG
-    (`tools/once/link_item_icons.py`); scrolls and tree weapons (built from the sheet) get
-    `assets/icons/items/<item_id>.png` by id in `TreeContent`. The six retired items have
-    icons too. `design/Item_Database.xlsx` has an **Icon** column (`tools/item_database.gd`).
+	(`tools/once/link_item_icons.py`); scrolls and tree weapons (built from the sheet) get
+	`assets/icons/items/<item_id>.png` by id in `TreeContent`. The six retired items have
+	icons too. `design/Item_Database.xlsx` has an **Icon** column (`tools/item_database.gd`).
 - **Missing:** the placeholder, and one warning per missing id when the content first
   loads (`ContentDB`, once per run), never a crash. Exceptions: weapon-tree abilities
   (their name) and the five Legs items in `Icons.KEEP_NAME` (their name). Known gaps
@@ -1587,14 +1587,14 @@ Checklist: `docs/playtest-checklist-stances-and-effects.md`.
 - **Controls as built 2026-11-23** (`PlayerInput`, `ActionBarModel`):
   - Out of a stance, 1–0 are the action bar. Stances are bar entries
 	(`stance:<Tree>:<n>`); your element's 1–5 start in slots 1–5, other elements' in
-    free slots; any stance can go in any slot. Bending abilities left the bar once.
+	free slots; any stance can go in any slot. Bending abilities left the bar once.
   - A stance key enters that stance (entering never starts the GCD); in a stance keys
-    1–4 cast its branches (`WorldSim.stance_ability`) and you stay in it; 5–0 keep their
-    slots (another stance key switches). **Shift** leaves. Bar pages are **Ctrl+1–6**.
+	1–4 cast its branches (`WorldSim.stance_ability`) and you stay in it; 5–0 keep their
+	slots (another stance key switches). **Shift** leaves. Bar pages are **Ctrl+1–6**.
   - Entry casts when entered and off cooldown: Fire 1 Fire Punch, Earth 1 Seismic Stomp,
-    Water 5 Octopus Form.
+	Water 5 Octopus Form.
   - Crowd control drops the stance: stun, silence, root, sleep, knockback, pull, a fall;
-    so does death. Casting a bending ability from the bar takes its stance.
+	so does death. Casting a bending ability from the bar takes its stance.
 - **Network:** a `stance` intent (tree, n, target, aim); the host validates and keeps
   `Hero.stance_tree / stance / stance_at`, sent in snapshots (`stance`).
 - **Stance panel** (`ui/hud/stance_panel.gd`) above the action bar: element, stance number,
@@ -2248,7 +2248,7 @@ and the player right-clicks on its zones.
   - Generated (AI drafts, in the game, to be confirmed), by tree feel: Fire late snaps
     (F02, F03, F06–F09), Water holds (W01, W04–W07, W09), Air early beats (A01, A05),
     Earth one heavy late beat (E01), Hammer late heavy beats (H01, H02). Instants
-    marked "none": F04, F05, W03, W08, A02, A03, E03, E04, E05, S04 (dashes,
+	marked "none": F04, F05, W03, W08, A02, A03, E03, E04, E05, S04 (dashes,
     interrupts, buffs, taunt, terrain).
   - The other 113 abilities: Not implemented.
   - A bar replaces the ability's cast time or wind-up (Aimed Shot's draw, Smash's).
@@ -2836,6 +2836,16 @@ User requests after playing round 5.
   grace after it). Let go before that: the bar stops, nothing paid, no stance switch
   (`cancel_bar`).
 - Tests in `test_fire_abilities.gd`, `test_element_kits.gd`.
+
+## Hold cooldowns on the wheel (branch `feature/stances-ultimates`, 2026-12-04)
+
+User request. A square whose button has a hold ability (`hold`, or the channel of a tap +
+`held` button; `SlotButton._hold_ability`) shows that ability's cooldown in a thin bar just
+above it: golden while ready; while it recharges a grey bar grows from the left over the
+cooldown, golden again once full. Held past a tap (`PlayerInput.held_ability`), the square
+shows the hold's art, name and cooldown instead of the tap's. The wheel's ultimate row grew
+to 84 px to leave room for the top square's bar. Screenshots `tests/visual/hold_bar_shots.tscn`;
+test in `test_element_kits.gd`.
 
 ## Air physics on the stances branch, the test grid's descriptions (branch `feature/stances-ultimates`, 2026-12-01)
 

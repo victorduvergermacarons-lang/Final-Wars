@@ -1259,6 +1259,24 @@ func hold_progress(slot: int) -> float:
 	return -1.0
 
 
+## The hold ability a held button will use (2026-12-04, shown on its square): its
+## `hold`, or the channel of a tap + `held` button, once held past a tap; else null.
+func held_ability(slot: int) -> AbilityDef:
+	var p: Dictionary = _pressed.get(slot, {})
+	if p.is_empty():
+		return null
+	var e: Dictionary = p.entry
+	var second: AbilityDef = e.get("hold") if e.has("hold") else (e.get("held") if e.has("held") and e.has("tap") else null)
+	if second == null:
+		return null
+	if p.has("channel"):
+		return second
+	if p.fired:
+		return null
+	var tap := ElementKits.tap_seconds() if e.has("tap") or e.has("combo") else 0.0
+	return second if session.render_time() - float(p.start) >= tap else null
+
+
 ## The tile in front of the hero, the way it aims (in_front abilities).
 func _in_front_tile(hero: Hero, distance := 1) -> Vector2:
 	var facing := _sent_angle if absf(_sent_angle) <= PI else hero.aim_angle

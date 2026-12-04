@@ -734,3 +734,17 @@ func test_a_targeted_spell_with_nobody_in_reach_still_goes_off() -> void:
 	await _hold(B, 1.1)
 	await wait_physics_frames(3)
 	assert_true(_cooling(&"A16"), "Updraft went off at nothing")
+
+
+## The square shows the hold's ability once held past a tap (2026-12-04), and the
+## hold's cooldown bar reads that ability.
+func test_a_held_button_shows_the_hold_ability() -> void:
+	input.press_button(Y)
+	assert_null(input.held_ability(Y), "still a tap: the tap's art")
+	input._pressed[Y].start -= 0.3
+	assert_eq(input.held_ability(Y), ContentDB.abilities[&"F07"], "held: Fireball's art")
+	input.release_button(Y)
+	await wait_physics_frames(3)
+	assert_null(input.held_ability(Y), "let go: back to the tap")
+	assert_eq(SlotButton._hold_ability(input.kit_entry(Y)), ContentDB.abilities[&"F07"], "the bar follows Fireball")
+	assert_gt(hero.cooldowns.ability_fraction(ContentDB.abilities[&"F07"].cooldown_key(), session.now()), 0.0, "recharging")

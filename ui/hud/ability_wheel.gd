@@ -20,7 +20,8 @@ var slots: Array[SlotButton] = []
 var ultimate: UltimateSlot
 var passive_row: PassiveRow
 ## Room above the wheel for it (its square and its name).
-const ULT_ROW := 76.0
+## (84 since 2026-12-04: room for the top square's hold bar under the ultimate's name.)
+const ULT_ROW := 84.0
 var _note: Label
 var _shown_revision := -1
 

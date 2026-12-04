@@ -101,6 +101,11 @@ func _draw() -> void:
 	var rect := Rect2(Vector2.ZERO, size)
 	var entry := hud.client.action_bar.slots[index]
 	var ability := _ability()
+	# Held past a tap, the square shows the hold's ability (2026-12-04): its art,
+	# name and cooldown.
+	var holding: AbilityDef = hud.input.held_ability(index) if hud.input != null else null
+	if holding != null:
+		ability = holding
 	var hero: Hero = hud.session.local_hero()
 	var now: float = hud.session.now()
 	var usable := Targeting.Usability.UNAVAILABLE
@@ -147,6 +152,9 @@ func _draw() -> void:
 					var c := Vector2(5 + i * 7, size.y - 6)
 					draw_circle(c, 2.5, Color(0.7, 0.9, 1.0) if i < left else Color(0.2, 0.2, 0.25))
 					draw_arc(c, 2.5, 0, TAU, 10, Color.BLACK, 1.0)
+	# The hold's cooldown, a bar above the square (2026-12-04).
+	if hero != null and holding == null:
+		_draw_hold_cooldown(_hold_ability(_kit()), hero, now)
 	var key := InputActions.hint(InputActions.slot_action(index))
 	var w := _font.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	_text(key, Vector2(size.x - w - 4, 13), 11, Color(0.85, 0.85, 0.9))
@@ -168,6 +176,37 @@ func _draw() -> void:
 	# Its name under the square (user, 2026-11-29), centred, cut to NAME_WIDTH.
 	if ability != null:
 		_draw_name(ability.display_name if ability.display_name != "" else String(ability.id))
+
+
+## The ability a button's hold uses: its `hold`, or the channel of a tap + `held`
+## button (null when the button has no hold).
+static func _hold_ability(kit: Dictionary) -> AbilityDef:
+	if kit.has("hold"):
+		return kit.hold
+	if kit.has("held") and kit.has("tap"):
+		return kit.held
+	return null
+
+
+const HOLD_BAR_HEIGHT := 4.0
+const HOLD_READY := Color(1.0, 0.8, 0.25)
+const HOLD_RECHARGE := Color(0.6, 0.6, 0.62)
+
+
+## The hold's cooldown (2026-12-04), a thin bar just above the square: golden
+## while ready; while it recharges a grey bar grows from the left over the
+## cooldown and turns golden when it reaches the end.
+func _draw_hold_cooldown(a: AbilityDef, hero: Hero, now: float) -> void:
+	if a == null:
+		return
+	# Just above the square (inside it, the keys' names covered it).
+	var bar := Rect2(1.0, -HOLD_BAR_HEIGHT - 3.0, size.x - 2.0, HOLD_BAR_HEIGHT)
+	draw_rect(bar.grow(1.0), Color(0.05, 0.05, 0.07, 0.9))
+	var left := hero.cooldowns.ability_fraction(a.cooldown_key(), now)
+	if left <= 0.0:
+		draw_rect(bar, HOLD_READY)
+	else:
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * (1.0 - left), bar.size.y)), HOLD_RECHARGE)
 
 
 ## Room under each square for its name (the wheel leaves it free).
