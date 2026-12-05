@@ -261,6 +261,17 @@ func test_fire_whip_hits_the_selected_enemy_wherever_the_mouse_is() -> void:
 	assert_lt(foe.move.pos.distance_to(hero.move.pos), Vector2(8, 6).distance_to(hero.move.pos) - 0.5, "pulled toward the caster")
 
 
+func test_fire_whip_drags_its_enemy_to_punching_distance() -> void:
+	# 2026-12-05 (user): the whip drags what it hits right up to you, to punch it.
+	foe.move.place(Vector2i(9, 5)) # 4 tiles away
+	assert_eq(_cast("F06", foe, Vector2(9, 5)), AbilityResolver.Result.OK)
+	world.advance(1.0) # it cracks at 0.18 s, then the drag slides (0.15 s a tile)
+	assert_gt(_lost(foe), 0.0, "hit")
+	var gap := foe.move.pos.distance_to(hero.move.pos) - foe.move.radius - hero.move.radius
+	assert_lt(gap, 0.3, "dragged up to the hero")
+	assert_lt(foe.move.pos.distance_to(hero.move.pos), _a("F01").hitbox.reach, "within the punch's reach")
+
+
 func test_fire_whip_without_a_target_follows_the_mouse() -> void:
 	foe.move.place(Vector2i(8, 5))
 	assert_eq(_cast("F06", null, Vector2(5, 12)), AbilityResolver.Result.OK)

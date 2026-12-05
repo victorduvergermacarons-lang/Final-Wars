@@ -185,7 +185,7 @@ values live in `content/rules/default_rules.tres` and `content/tree/tuning.tres`
 | F03 | Fire Dart | Spark Scroll | Skillshot, any angle, 6.5, 16 t/s; no bar (2026-11-28) | 1.0 | 10 | 2 |
 | F04 | Sun Warrior's Breath | Sun Warrior's Breath Scroll | Self | next 3 Fire casts +30% (20 s), +10% max Mana over 10 s, off GCD | 10 | 20 |
 | F05 | Flame Dash | Scroll of Burning Feet | Ground 8-way, 3 | dash 3, trail burns 6 s (0.4/s; was 3 s until 2026-11-28), from the start tile, catching on every tile at once; charges 1 +1/300 | 10 | 8 |
-| F06 | Fire Whip | Lash of Embers Scroll | At the selected enemy in reach (follows it until the crack; `AbilityDef.prefers_target`), else a skillshot line 5 toward the mouse, pierce; no bar; cracks 0.75 s after the cast (2026-11-28) | 1.1, that enemy (or the first) pulled 1 | 10 | 6 |
+| F06 | Fire Whip | Lash of Embers Scroll | At the selected enemy in reach (follows it until the crack; `AbilityDef.prefers_target`), else a skillshot line 5 toward the mouse, pierce; no bar; cracks 0.75 s after the cast (2026-11-28) | 1.1, that enemy (or the first) dragged right up to you, to punching distance (pulled 1 until 2026-12-05) | 10 | 6 |
 | F07 | Fireball | Scroll of the Fireball | Projectile 7, 12 t/s, bursts at the aimed point or the first unit, radius 1.5; no bar (2026-11-28) | 1.2 | 15 | 8 |
 | F08 | Burning Ground | Scorched Earth Scroll | Ground 4, 3×3 zone 6 s | 0.35 per s | 15 | 14 |
 | F09 | Blazing Combo | Blazing Fist Scroll | Targeted, adjacent; no bar (2026-11-28) | 3 × 0.5, knockback 1 | 12 | 10 |
@@ -3908,6 +3908,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-05 | Fire Whip drags the enemy it hits right up to the hero, to punching distance | User request. Mine: the first enemy hit only (as before), a pull of up to 7 tiles that stops touching the hero; the drag slides 0.15 s a tile (about 0.5 s from the whip's 5-tile reach). |
 | 2026-12-05 | The Testers' test stance is off until turned on in the Gameplay test tab; Square no longer talks or picks up (only L1 / E) | User requests. Mine: saved per player like the other test options; off while in it goes back to the first stance. |
 | 2026-12-05 | Fire combo: 1.5 s pause after the kick; Flame Wheel one spin throwing one round of flames, 2 tiles, flames sized to the hold | User requests ("1 or 2 s", "a bit" bigger, flames showing the area). Mine: 1.5 s; the kick locks the punch and itself; presses in the pause don't advance the combo; 1.5 -> 2 tiles; a 0.35 s single turn; flames die up to x1.6 sooner and fly x0.6 slower at the smallest hold. See **Fire kit round 7**. |
 | 2026-12-04 | Fire windows follow what they draw (stream and breath their caster, dart and fireball their head); a Fire channel's look starts once | User report (the breath came out of a square) and choice (squares that follow, over one fire grid for the screen). The cause found: every channel tick started a new look in a new window. Mine: 12 cells of slack, 2 tiles of margin ahead of a shot, whole-tile moves of at most 2 a step. See **Fire windows that follow**. |

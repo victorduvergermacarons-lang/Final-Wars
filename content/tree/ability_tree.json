@@ -729,7 +729,7 @@
 			"role": "Damage / CC",
 			"item_type": "Scroll",
 			"taught_by": "Lash of Embers Scroll",
-			"effect": "Lash a 5-tile line; it cracks 0.75s after the cast. The first enemy hit is pulled 1 tile toward you.",
+			"effect": "Lash a 5-tile line. The first enemy hit is dragged right up to you, to punching distance.",
 			"targeting": "Skillshot",
 			"targeting_details": "Aim one of 8 directions. Instant 5-tile line; hits every enemy in it.",
 			"mastery_required_text": "Fire Mastery 260",
