@@ -15,7 +15,7 @@ power = 1.1
 script = ExtResource("1_sweiq")
 kind = 12
 base_amount = 7.0
-move_delay_seconds = 0.08
+move_delay_seconds = 0.25
 move_seconds = 0.3
 first_only = true
 
