@@ -827,11 +827,15 @@ var _cast_sizes := {}
 
 
 func emit(event: Dictionary) -> void:
-	if event.get("type", "") in ["cast", "release"] and not event.has("fire") and not event.has("air"):
+	var et: String = event.get("type", "")
+	# A Fire look starts once too (2026-12-04): as a channel starts (Breath of Fire, Fire
+	# Stream), not on each of its ticks, which started a new look in a new window 4 times a
+	# second, filled every window and drew the breath out of the old ones' squares.
+	if (et in ["cast", "release"] and not _is_channel_tick(event) or et == "cast_start" and event.get("kind", "") == "channel") \
+			and not event.has("fire") and not event.has("air"):
 		_add_fire_look(event)
 	# An Air ability's air starts once: when it goes off, or as its channel starts (Gust,
 	# Suffocate); a channel's ticks (a "cast" each) don't start it again.
-	var et: String = event.get("type", "")
 	if (et == "cast" and not _is_channel_tick(event) or et == "cast_start" and event.get("kind", "") == "channel") \
 			and not event.has("air"):
 		_add_air_look(event)

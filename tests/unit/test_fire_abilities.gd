@@ -354,23 +354,93 @@ func test_a_steered_breath_keeps_its_aim() -> void:
 	assert_eq(hero.casting.aim, Vector2(5, 8), "steered: the new aim, kept")
 
 
-## 2026-12-04 (user: the breath came from another point than the hero): walking while it
-## flows moves the flow on to a new window placed where the hero is.
-func test_the_breath_moves_on_with_a_walking_hero() -> void:
+## 2026-12-04 (user: the breath came out of a square, and far-thrown fire was cut off):
+## its window follows the hero as they walk and turn, by whole tiles, and stays one window.
+func test_the_breath_window_follows_the_hero() -> void:
 	var fe := FireEffects.new()
 	fe.sim = FireSim.new()
 	add_child_autofree(fe.sim)
 	var e := fe.start(FireEffects.look_of(&"F14"), hero.id, hero.move.pos, 0.0, Vector2(8, 5), 0.0)
 	e.hold_steps = 300
 	e.done_after = 350
-	hero.casting = {"ability": _a("F14"), "kind": "channel", "aim": Vector2(8, 5)}
-	hero.move.place(Vector2i(5, 6)) # a tile sideways: still the same window
-	fe._follow(e, [hero])
-	assert_eq(fe.effects.size(), 1)
-	hero.move.place(Vector2i(5, 7)) # two tiles
-	fe._follow(e, [hero])
-	assert_true(e.handed_over, "the old window burns out")
-	assert_eq(fe.effects.size(), 2, "a new window flows from the hero")
-	var n: FireEffect = fe.effects[1]
-	assert_lt(n.to_world(n.hero).distance_to(hero.move.pos), 0.1, "from where the hero stands")
+	var o0 := e.origin
+	hero.casting = {"ability": _a("F14"), "kind": "channel", "aim": Vector2(12, 5)}
+	for y in [6, 7, 8, 9, 10]:
+		hero.move.place(Vector2i(5, y))
+		for k in 3: # a few steps: at most 2 tiles a step
+			fe._follow(e, [hero])
+			fe._keep_in_window(e)
+	assert_eq(fe.effects.size(), 1, "still one window")
+	assert_ne(e.origin, o0, "the window moved")
+	assert_lt(e.to_world(e.hero).distance_to(hero.move.pos), 0.1, "it flows from the hero")
+	var want := (Vector2(64, 64) - Vector2(cos(e.aim), sin(e.aim)) * 56.6).clamp(Vector2(12, 12), Vector2(116, 116))
+	assert_lte(absf(e.hero.x - want.x), FireEffects.KEEP_SLACK)
+	assert_lte(absf(e.hero.y - want.y), FireEffects.KEEP_SLACK)
+	# turned right round: the window slides to put the hero behind the new way
+	e.aim = PI
+	for k in 6:
+		fe._follow(e, [hero])
+		fe._keep_in_window(e)
+	assert_gt(e.hero.x, 64.0, "the hero now near the far side, the breath has room ahead")
 	hero.casting = {}
+
+
+## Shifting a window keeps every local point where it is in the world.
+func test_a_shifted_window_keeps_its_points_in_the_world() -> void:
+	var e := FireEffect.new()
+	e.origin = Vector2i(3, 4)
+	e.hero = Vector2(20, 30)
+	e.tg = Vector2(90, 40)
+	e.proj = {"x": 50.0, "y": 60.0, "boom": Vector2(70, 60)}
+	e.parts = [{"x": 10.0, "y": 11.0}]
+	var w_hero := e.to_world(e.hero)
+	var w_tg := e.to_world(e.tg)
+	var w_proj := e.to_world(Vector2(e.proj.x, e.proj.y))
+	var w_part := e.to_world(Vector2(e.parts[0].x, e.parts[0].y))
+	e.shift_window(null, Vector2i(2, -1))
+	assert_eq(e.origin, Vector2i(5, 3))
+	assert_almost_eq(e.to_world(e.hero), w_hero, Vector2(0.001, 0.001))
+	assert_almost_eq(e.to_world(e.tg), w_tg, Vector2(0.001, 0.001))
+	assert_almost_eq(e.to_world(Vector2(e.proj.x, e.proj.y)), w_proj, Vector2(0.001, 0.001))
+	assert_almost_eq(e.to_world(Vector2(e.parts[0].x, e.parts[0].y)), w_part, Vector2(0.001, 0.001))
+
+
+## A fireball's window keeps its head inside: it flies its whole range and bursts there,
+## not at the window's edge.
+func test_a_fireball_window_follows_its_head() -> void:
+	var fe := FireEffects.new()
+	fe.sim = FireSim.new()
+	add_child_autofree(fe.sim)
+	var e := fe.start(FireEffects.look_of(&"F07"), hero.id, hero.move.pos, 0.0, hero.move.pos + Vector2(8, 0), 0.0)
+	var o0 := e.origin
+	var ended := false
+	for k in 200:
+		if e.proj.is_empty() and k > 0:
+			break
+		fe._follow(e, [hero])
+		fe._keep_in_window(e)
+		FireKinds.step(e, fe.sim)
+		e.ct += 1
+		e.f += 1
+		if not e.proj.is_empty() and int(e.proj.end) != 0 and not ended:
+			ended = true
+			assert_gte(float(e.proj.d), float(e.proj.R) - 1.0, "flew its whole range, not stopped at the window's edge")
+	assert_true(ended, "it ended")
+	assert_gt(e.origin.x, o0.x, "the window moved along with the fireball")
+
+
+## 2026-12-04 (user: the breath came out of a square): a Fire channel's look starts once,
+## as the channel starts; its ticks (a "cast" each) carry none (they started a new look in
+## a new window 4 times a second and filled every window).
+func test_a_fire_channel_starts_its_look_once() -> void:
+	hero.mana = 900.0
+	world.submit(hero.id, {"type": "cast", "ability": &"F14", "target": -1, "aim": Vector2(8, 5), "steered": true})
+	var evs: Array = []
+	for i in 40:
+		evs.append_array(world.step())
+	var looks: Array = evs.filter(func(e): return e.get("fire", false) and e.get("ability", &"") == &"F14")
+	var ticks: Array = evs.filter(func(e): return e.get("type", "") == "cast" and e.get("ability", &"") == &"F14")
+	assert_gt(ticks.size(), 3, "it ticked")
+	assert_eq(looks.size(), 1, "one look for the whole breath")
+	if looks.size() == 1:
+		assert_eq(looks[0].type, "cast_start")

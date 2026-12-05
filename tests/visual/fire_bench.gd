@@ -89,6 +89,10 @@ func _run() -> void:
 		await _far_beam_bench(sim, t)
 		get_tree().quit()
 		return
+	if ability == &"walk_breath" or ability == &"far_fireball":
+		await _follow_bench(sim, t)
+		get_tree().quit()
+		return
 	var look: FireLookDef = load("res://content/effects/fire/%s.tres" % ability)
 	stress = stress or OS.get_environment("FIRE_STRESS") == "1" or "--stress" in OS.get_cmdline_user_args()
 	var ms_idle := await _frame_ms(20)
@@ -334,3 +338,66 @@ func _stress_bench(sim: WorldSim, t: Vector2i) -> void:
 	print("STRESS fire CPU (GDScript side): %.2f ms average a frame; windows in use at most %d of %d; looks skipped %d" % [cavg,
 			FireEffects.windows_peak, FireSim.SLOTS, FireEffects.dropped])
 	await _shot("stress", Vector2(t))
+
+
+## FIRE_ABILITY=walk_breath: Breath of Fire (F14) held for real while the hero walks 2 s one
+## way, then turns round and walks back; FIRE_ABILITY=far_fireball: Fireball (F07) at a
+## point at its full range. Full-screen shots every 0.25 s (2026-12-04: windows follow
+## what they draw; the breath must always come from the hero and never be cut off).
+func _follow_bench(sim: WorldSim, t: Vector2i) -> void:
+	Mastery.add_permanent(hero, "Fire", 500)
+	hero.mana = 9999.0
+	dummy.move.place(Vector2i(1, 1))
+	dummy.move.pos = Vector2(1, 1)
+	# open ground 5 tiles all round, so the hero can walk
+	var best := t
+	for y in range(6, sim.grid.depth - 6):
+		for x in range(6, sim.grid.width - 6):
+			var c := Vector2i(x, y)
+			var ok := true
+			for dy in range(-3, 4):
+				for dx in range(-3, 4):
+					var q := c + Vector2i(dx, dy)
+					if not sim.grid.is_walkable(q) or sim.grid.blocks_sight(q) or sim.grid.height_at(q) != sim.grid.height_at(c) or sim.is_occupied(q):
+						ok = false
+						break
+				if not ok:
+					break
+			if ok:
+				best = c
+				break
+		if best != t:
+			break
+	print("follow bench: hero at ", best, " (was ", t, ")")
+	t = best
+	hero.move.place(t)
+	hero.move.ground_h = sim.grid.height_at(t)
+	view.camera.step_zoom(-1)
+	await _frames(5)
+	var id := "fireball" if ability == &"far_fireball" else "breath"
+	var t0 := world.zone_of(hero.id).now
+	if ability == &"far_fireball":
+		TreeRules.master(hero, ContentDB.abilities[&"F07"])
+		world.submit(hero.id, {"type": "cast", "ability": &"F07", "target": -1, "aim": Vector2(t) + Vector2(1, -1).normalized() * 7.0})
+	else:
+		TreeRules.master(hero, ContentDB.abilities[&"F14"])
+		world.submit(hero.id, {"type": "cast", "ability": &"F14", "target": -1, "aim": Vector2(t) + Vector2(4, 0), "steered": true})
+	var k := 0
+	var seq := 0
+	while world.zone_of(hero.id).now < t0 + 4.8:
+		var el := world.zone_of(hero.id).now - t0
+		if id == "breath":
+			var back := el > 2.4
+			var dir := Vector2i(1, -1) if back else Vector2i(-1, 1) # screen: down-left, then up-right
+			var aim := hero.move.pos + (Vector2(-4, 0) if back else Vector2(4, 0))
+			seq += 1
+			world.submit(hero.id, {"type": "move", "dir": dir, "face": 0.0, "seq": seq})
+			world.submit(hero.id, {"type": "channel_aim", "aim": aim})
+		if el >= 0.25 * k:
+			print("  %.2f s hero %s, fire windows at %s" % [el, hero.move.pos, view.fire.effects.map(func(x): return x.origin)])
+			await _frames(1)
+			get_viewport().get_texture().get_image().save_png(out_dir + "follow_%s_%02d.png" % [id, k])
+			k += 1
+		await _frames(1)
+	print("follow bench %s: %d shots" % [id, k])
+

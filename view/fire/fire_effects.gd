@@ -387,6 +387,9 @@ func on_events(events: Array, abilities: Dictionary, grid: GridModel = null) -> 
 			continue
 		if str(ev.get("type", "")) in ["cast", "release"] and bool(ev.get("fire", false)) 				and StringName(ev.get("ability", "")) == &"F16":
 			end_hold_inferno(int(ev.get("source", -1)))
+		if str(ev.get("type", "")) == "cast_start" and bool(ev.get("fire", false)):
+			start_from_event(ev, abilities, grid) # a channel: its look starts once, as it starts
+			continue
 		if str(ev.get("type", "")) in ["cast", "release"] and bool(ev.get("fire", false)):
 			# An ability released ahead of its hit (Fire Whip) starts its look at the release.
 			var ab: AbilityDef = abilities.get(StringName(ev.get("ability", "")))
@@ -602,21 +605,17 @@ func _hooks(e: FireEffect) -> void:
 ## Walls for a new effect: tiles of its window that rise more than a level above its
 ## ground, block sight, or don't exist.
 func set_walls(e: FireEffect, grid: GridModel) -> void:
-	var cells := PackedByteArray()
-	cells.resize(FireSim.SW * FireSim.SW)
+	var solid := []
+	solid.resize(64)
 	for ty in 8:
 		for tx in 8:
 			var t := e.origin + Vector2i(tx, ty)
-			var solid := false
+			var s := false
 			if grid != null:
-				solid = not grid.in_bounds(t) or not grid.has_tile(t) or grid.blocks_sight(t) \
+				s = not grid.in_bounds(t) or not grid.has_tile(t) or grid.blocks_sight(t) \
 						or float(grid.height_at(t)) > e.base_h + 1.0
-			if not solid:
-				continue
-			for y in 16:
-				for x in 16:
-					cells[tx * 16 + x + (ty * 16 + y) * FireSim.SW] = 1
-	sim.set_walls(e.slot, cells)
+			solid[ty * 8 + tx] = s
+	sim.set_wall_tiles(e.slot, solid)
 
 
 ## A window for a new look. With all of them taken, a new cast takes the window of a
@@ -697,6 +696,8 @@ func advance(dt: float, actors: Array) -> void:
 			continue
 		if sim.due(e.slot, dt) > 0:
 			e.owner = e.side_fixed if e.side_fixed != 0.0 else _side(e.caster_id, viewer, actors)
+			_follow(e, actors)
+			_keep_in_window(e)
 			var tk := Time.get_ticks_usec()
 			var pk := air.pack(Vector2(e.origin) + e.follow, FireSim.MAX_AIR)
 			prof.pack = Time.get_ticks_usec() - tk
@@ -704,7 +705,6 @@ func advance(dt: float, actors: Array) -> void:
 			e.air_special = int(pk.special)
 			e.push = _push_for(e, actors)
 			e.vortex = _has_vis(e, "vortex")
-			_follow(e, actors)
 			e.units = _units(e, actors, viewer)
 			sim.set_units(e.slot, e.units)
 			_hooks(e)
@@ -884,9 +884,52 @@ func _follow(e: FireEffect, actors: Array) -> void:
 			e.tg = e.to_local(a.move.pos)
 
 
-## A stream or breath moves on to a new window once its caster has walked this far
-## (fire cells, 16 a tile) from where its window started.
-const HANDOVER_WALK_CELLS := 20.0
+## Windows follow what they draw (2026-12-04, user: the breath came out of a square, and
+## far-thrown fire was cut off at its edge): a stream or breath keeps its caster where the
+## window was placed for its aim, a dart or fireball keeps its head 2 tiles inside. The
+## window moves by whole tiles (its tile diagonals stay the world's), at most 2 a step.
+const KEEP_SLACK := 12.0   ## cells the caster may drift before the window moves
+const KEEP_MARGIN := 32.0  ## cells a projectile's head stays inside the window's edges
+const KEEP_MAX_TILES := 2
+
+
+func _keep_in_window(e: FireEffect) -> void:
+	var d := Vector2i.ZERO
+	match e.look.kind:
+		"stream", "breathfire":
+			if e.hold_steps > 0 and e.ct >= e.hold_steps:
+				return # no longer flowing: what is left burns out where it is
+			var dir := Vector2(cos(e.aim), sin(e.aim))
+			var want := (Vector2(64, 64) - dir * 56.6).clamp(Vector2(12, 12), Vector2(116, 116))
+			var dev := e.hero - want
+			d = Vector2i(_tiles_for(dev.x), _tiles_for(dev.y))
+		"dart", "fireball":
+			if e.proj.is_empty() or int(e.proj.end) != 0:
+				return
+			d = Vector2i(_tiles_out(float(e.proj.x), float(e.proj.dx)), _tiles_out(float(e.proj.y), float(e.proj.dy)))
+	if d == Vector2i.ZERO:
+		return
+	d = d.clamp(Vector2i(-KEEP_MAX_TILES, -KEEP_MAX_TILES), Vector2i(KEEP_MAX_TILES, KEEP_MAX_TILES))
+	e.shift_window(sim, d)
+	if _grid != null:
+		set_walls(e, _grid)
+
+
+## Whole tiles to move for a drift of `dev` cells past KEEP_SLACK (0 within it).
+static func _tiles_for(dev: float) -> int:
+	if absf(dev) <= KEEP_SLACK:
+		return 0
+	return int(signf(dev)) * maxi(1, roundi(absf(dev) / FireEffect.CELLS_PER_TILE))
+
+
+## Whole tiles to move so a point `v` cells across the window, heading `dv`, keeps
+## KEEP_MARGIN ahead of it inside the window (never back: the shot starts near a corner).
+static func _tiles_out(v: float, dv: float) -> int:
+	if dv < 0.0 and v < KEEP_MARGIN:
+		return -ceili((KEEP_MARGIN - v) / FireEffect.CELLS_PER_TILE)
+	if dv > 0.0 and v > FireSim.SW - KEEP_MARGIN:
+		return ceili((v - (FireSim.SW - KEEP_MARGIN)) / FireEffect.CELLS_PER_TILE)
+	return 0
 
 
 ## Fire Stream follows its caster's mouse while the host's channel flows (its aim is in
@@ -898,23 +941,8 @@ func _follow_channel(e: FireEffect, a: Actor) -> void:
 		if d.length() > 0.5:
 			e.aim_t = d.angle()
 		e.tg = e.to_local(c.aim)
-		# Turned well away from the way its window faces: the stream goes on in a new window
-		# placed for the new direction, and this one burns out.
-		# Walked away from where it started (2026-12-04, user: the breath came from another
-		# point than the hero, or stopped): the window stays put, so the flow moves on too.
-		var walked := e.hero.distance_to(e.start) > HANDOVER_WALK_CELLS
-		if (walked or (d.length() > 0.5 and absf(d.angle_to(e.place_dir)) > 0.9)) and e.ct < e.hold_steps and not e.handed_over:
-			e.handed_over = true
-			var n := start(e.look, e.caster_id, a.move.pos, e.base_h, c.aim, e.mastery)
-			if n != null:
-				if _grid != null:
-					set_walls(n, _grid)
-				n.target_id = e.target_id
-				n.hold_steps = maxi(e.hold_steps - e.ct, 1)
-				n.done_after = n.hold_steps
-				n.ct = 0
-			e.hold_steps = e.ct
-			e.done_after = e.ct
+		# (Turning or walking used to hand the flow over to a new window, which made it seem
+		# to come out of a square: the window follows instead, _keep_in_window.)
 	elif e.ct > 30 and e.ct < e.hold_steps:
 		e.hold_steps = e.ct # the channel ended early: the stream stops flowing
 		e.done_after = e.ct

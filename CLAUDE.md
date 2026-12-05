@@ -2872,14 +2872,44 @@ recharged; abilities and looks were often cancelled or missing. Causes found and
   its fade first (`FireEffects._alloc`, counted in `FireEffects.evicted`).
 - **Breath of Fire** (same day, user: the flow stopped, turned elsewhere, or came from another
   point than the hero): its fire window stayed where it started, so walking took the hero out of
-  it; it now moves on to a new window once the hero has walked 1.25 tiles
-  (`FireEffects.HANDOVER_WALK_CELLS`). Its aim jumped between enemies and fell back to the
+  it (fixed for good by **Fire windows that follow**, below). Its aim jumped between enemies and fell back to the
   hero's facing (the mouse) with none in reach, and the host swung it to the mouse 0.3 s after a
   late steer. Now it stays on the enemy it picked while that one lives within reach + 4 tiles;
   with none it turns only the way you walk, else keeps its way (`PlayerInput._steady_channel_aim`);
   a steered channel (the cast's `steered`, then `channel_aim`) keeps its last aim on the host.
   Gust held on Air's Triangle steers the same way.
 - Tests: new cases in `test_element_kits.gd`, `test_fire_effect.gd` and `test_fire_abilities.gd`.
+
+## Fire windows that follow (branch `feature/stances-ultimates`, 2026-12-04)
+
+User report: Breath of Fire still came out of "a square" round the hero; the user asked to
+remove the squares so far-thrown abilities show whole. User choice: windows that follow what
+they draw (a single fire grid over the screen was weighed and turned down: each window
+carries its look's own fluid settings, playback speed, contact bursts, units and air, so one
+grid meant rewriting most of the fire shader and losing Overheat's and Combustion Blast's
+slow motion).
+- **The cause:** every tick of a Fire channel (Breath of Fire, Fire Stream; 4 a second) was a
+  `cast` event carrying the fire look, so each tick started a new look in a new window placed
+  where the hero stood: the breath came out of old windows' squares and filled all 12 within
+  3 s, dropping other casts' fire. A Fire channel's look now starts once, on its `cast_start`
+  (`WorldSim.emit`, as the Air channels already did); clients start it from that event.
+- **Windows follow** (`FireEffects._keep_in_window`, each step before the air is packed): a
+  stream or breath keeps its caster where the window was placed for its aim (within 12 cells,
+  `KEEP_SLACK`); a dart or fireball keeps 2 tiles (`KEEP_MARGIN`) of window ahead of its head,
+  moving only the way it flies. A window moves by whole tiles (its tile diagonals stay the
+  world's), at most 2 a step (`KEEP_MAX_TILES`): `FireEffect.shift_window` moves every local
+  point the other way, `FireSim.shift` makes this step's state passes (the fluid's inject passes
+  and the ground's) read the last step's state that many cells along (`prm(19)`; what comes in
+  over the edge is empty) and grows the pass boxes over both places, so nothing stale is left.
+  The breath and the stream no longer hand over to new windows. Other looks keep their windows
+  (rings already follow their caster; Inferno and Combustion Blast are centred on their area).
+- Walls are set per tile (`FireSim.set_wall_tiles`, a fill per solid tile) so a moving window
+  can set them again cheaply.
+- Tests: `test_a_fire_channel_starts_its_look_once`, `test_the_breath_window_follows_the_hero`,
+  `test_a_shifted_window_keeps_its_points_in_the_world`, `test_a_fireball_window_follows_its_head`
+  (`test_fire_abilities.gd`); GPU check 4 in `tests/fire_gpu/fire_gpu_checks.gd` (a moved window
+  keeps its ground fire exactly and its flames within a cell or so); fire bench
+  `FIRE_ABILITY=walk_breath` and `far_fireball` (full-screen shots every 0.25 s).
 
 ## Air physics on the stances branch, the test grid's descriptions (branch `feature/stances-ultimates`, 2026-12-01)
 
@@ -3853,6 +3883,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-04 | Fire windows follow what they draw (stream and breath their caster, dart and fireball their head); a Fire channel's look starts once | User report (the breath came out of a square) and choice (squares that follow, over one fire grid for the screen). The cause found: every channel tick started a new look in a new window. Mine: 12 cells of slack, 2 tiles of margin ahead of a shot, whole-tile moves of at most 2 a step. See **Fire windows that follow**. |
 | 2026-12-04 | Presses act at once: a recharging hold waits while held and goes off when ready (let go first: the tap); a press takes over from a held channel or an ultimate's bar; refused casts change nothing; new fire looks take the windows of fading ones | User report and request ("every input to have an immediate effect"). My choices: the tap as the fallback when a hold is let go still recharging; a channel stops paid while a bar gives its global cooldown back; evict fading ability looks before ground fire's char. See **Responsive presses**. |
 | 2026-12-02 | Water redesign planned on two stances (design/Water_Stance_Plan.xlsx); W27-W34 added to the ability sheet | User design and answers: Wet lasts as long as burning tiles, wet tiles freeze into slowing tiles, Wet goes once frozen; a frozen enemy's next hit shatters it for one big hit; Moon / Blood passives chosen out of combat, both count in the Ice stance (Moon: slows and freeze, Blood: damage); Octopus Arms up to 2 min, one strike each (two while 8 are out), heavy water cost for later; add the new IDs. Mine: the IDs and tiers (1, 2 or 5), item names, proposed numbers (orange in the plan); built abilities keep their sheet text until built. See **The Water redesign plan**. Second answers the same day: one shatter damage whatever breaks it; the 8th arm's second strike stays; bosses freeze as long as others; Blessing's water large; no heal from Life Extraction; Frost Spikes' pillar; Ice Cross hold empty; Tidal Resurgence 10-15 tiles; skating not over obstacles; a single Ice Punch; fog from fire + wet kept as a later question. |
 | 2026-12-01 | Fire round 6: jet flames restored after a map change; Fire Punch and Kick half damage; Combustion Blast's flames die out sooner; Flame Wheel a spinning spoked wheel; Fireball at the nearest enemy, drawn bursting where the host bursts; Inferno burns on release, 3 tiles, rain while held, preview = its tiles; ultimates' bars run while R1 is held and they go off as it fills | User requests. Mine: the cause of the map bug (the flight carried over, its flames didn't); Combustion Blast made to fade faster rather than given a bigger window; the spoked wheel for Flame Wheel; the held Inferno's rain only on the player's own screen; R1 held past 0.2 s starts the bar, the full hold is 0.2 + the bar's length; letting go early cancels with no stance switch. See **Fire kit round 6**. |

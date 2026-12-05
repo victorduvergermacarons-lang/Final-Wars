@@ -7,6 +7,8 @@ extends Node
 ## 2. Ground fire only on the host's tiles, never past their time, put out by water.
 ## 3. Air physics: a Vortex over an enemy Fire Stream holds flame in its spin and flings
 ##    some back out (the spin's pulses), and its air reaches the window.
+## 4. A window that moves (FireSim.shift) keeps its fire where it was in the world: the
+##    flames and the ground fire move the other way across the window by exactly a tile.
 
 var fails := 0
 
@@ -127,6 +129,7 @@ func _run() -> void:
 				still += 1
 	_check(still == 0, "nothing burns past the host's time: %d cells burning after it" % still)
 	await _check_vortex(sim)
+	await _check_shift(sim)
 	print("FIRE GPU CHECKS: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
 
@@ -184,4 +187,64 @@ func _check_vortex(sim: FireSim) -> void:
 			flung[0] = maxi(flung[0], n))
 	_check(held_max[0] > 0.05, "the Vortex's spin holds enemy flame (spin hold up to %.2f)" % held_max[0])
 	_check(flung[0] > 0, "and its pulses fling some out (%d flung cells at most, every second cell)" % flung[0])
+	sim.release(s)
+
+
+## The burning cells of a slot in a state texture: their count and centre (local cells).
+func _burning(img: Image, slot: int, ground: bool) -> Vector3:
+	var o := Vector2i((slot % FireSim.COLS) * FireSim.SW, (slot / FireSim.COLS) * FireSim.SW)
+	var n := 0
+	var sum := Vector2.ZERO
+	for y in FireSim.SW:
+		for x in FireSim.SW:
+			var c := img.get_pixel(o.x + x, o.y + y)
+			var on := (c.a > 0.5 and c.a < 1.5) if ground else c.r > 0.05
+			if on:
+				n += 1
+				sum += Vector2(x, y)
+	var m := sum / maxf(float(n), 1.0)
+	return Vector3(float(n), m.x, m.y)
+
+
+## 4. A window moved a tile along x mid-fire: its fire stays put in the world.
+func _check_shift(sim: FireSim) -> void:
+	var look: FireLookDef = load("res://content/effects/fire/F12.tres")
+	var p := look.settings(0.0)
+	var s := sim.alloc(1.0)
+	var left := PackedFloat32Array()
+	var fade := PackedFloat32Array()
+	left.resize(64)
+	fade.resize(64)
+	var set_tiles := func(x0: int):
+		for ty in 8:
+			for tx in 8:
+				left[ty * 8 + tx] = 9000.0 if (tx >= x0 and tx <= x0 + 2 and ty >= 3 and ty <= 5) else 0.0
+				fade[ty * 8 + tx] = 300.0
+		sim.set_tiles(s, left, fade)
+	var params := p.duplicate()
+	params["aim"] = Vector2.RIGHT
+	params["ground"] = true
+	params["gspread"] = 14.0
+	params["gh"] = 10.0
+	sim.set_params(s, params)
+	set_tiles.call(3)
+	await _steps(sim, s, 60, func(f):
+		if f == 0:
+			sim.patch(s, 72.0, 72.0, 40.0, 100.0, 40.0)
+		if f < 40:
+			sim.emit(s, 40.0, 70.0, 1.0, 0.0, 1.25, float(p.temp), float(p.launch), 0.0))
+	var b_f := _burning(sim.read("fa"), s, false)
+	var b_g := _burning(sim.read("g1"), s, true)
+	# the window moves a tile along +x: the host's tiles are a tile further left in it
+	await _steps(sim, s, 1, func(_f):
+		sim.shift(s, Vector2i(1, 0))
+		set_tiles.call(2))
+	var a_f := _burning(sim.read("fa"), s, false)
+	var a_g := _burning(sim.read("g1"), s, true)
+	var dg := a_g.y - b_g.y
+	var df := a_f.y - b_f.y
+	_check(b_g.x > 200 and absf(dg + 16.0) < 1.5 and absf(a_g.x - b_g.x) < b_g.x * 0.1,
+			"a moved window keeps its ground fire in the world: %d -> %d cells, moved %.1f cells (want -16)" % [b_g.x, a_g.x, dg])
+	_check(b_f.x > 30 and absf(df + 16.0) < 4.0,
+			"and its flames: %d -> %d cells, moved %.1f cells (want about -16)" % [b_f.x, a_f.x, df])
 	sim.release(s)

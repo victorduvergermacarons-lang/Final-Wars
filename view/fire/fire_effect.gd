@@ -85,7 +85,6 @@ var p_now := {}
 var units: Array = []      # Vector3 (x, y, r) this step
 var mastery := 0.0         # the caster's Fire Mastery (a stream handed to a new window keeps it)
 var place_dir := Vector2.RIGHT # the direction the window was placed for (world)
-var handed_over := false   # a stream that went on in another window
 ## Ground patches waiting for the host's tiles: re-sent for a while, since fuel only
 ## goes where the host's zone says (it may arrive a frame later than the cast).
 var patches: Array = []
@@ -98,6 +97,42 @@ static func place_origin(pos: Vector2, dir: Vector2) -> Vector2i:
 	want = want.clamp(Vector2(12, 12), Vector2(116, 116))
 	var corner := pos - want / CELLS_PER_TILE # the world point at local (0, 0)
 	return Vector2i(roundi(corner.x + 0.5), roundi(corner.y + 0.5))
+
+
+## The window moves `d` tiles (2026-12-04: windows follow what they draw): every local
+## point moves the other way, so it stays where it is in the world. The sim reads its
+## state the same distance along (FireSim.shift).
+func shift_window(sim: FireSim, d: Vector2i) -> void:
+	if d == Vector2i.ZERO:
+		return
+	origin += d
+	var c := Vector2(d) * CELLS_PER_TILE
+	hero -= c
+	start -= c
+	tg -= c
+	land -= c
+	ctr -= c
+	if not proj.is_empty():
+		proj.x -= c.x
+		proj.y -= c.y
+		if proj.has("boom"):
+			proj.boom -= c
+	if not head.is_empty():
+		head.x -= c.x
+		head.y -= c.y
+	for o in parts:
+		o.x -= c.x
+		o.y -= c.y
+	for q in patches:
+		q.x -= c.x
+		q.y -= c.y
+	for i in units.size():
+		var u = units[i]
+		u.x -= c.x
+		u.y -= c.y
+		units[i] = u
+	if sim != null:
+		sim.shift(slot, d)
 
 
 func to_local(world: Vector2) -> Vector2:

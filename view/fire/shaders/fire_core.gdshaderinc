@@ -220,8 +220,13 @@ void fragment() {
 #if (PASS >= 1 && PASS <= 4) || PASS == 38
 // ---- INJECT: last step's contact explosion (boom), wind, then this step's sources ----
 Cell inject(Ctx X) {
-	Cell k = load(X, t_fa, t_fb, t_fc, t_air, LC);
-	if (prm(5).x > 0.5) { // a slot taken anew starts empty
+	// A window that moved (FireSim.shift, 2026-12-04): last step's state is read where it
+	// now lies; what comes in over the edge starts empty.
+	ivec2 sh = ivec2(prm(19).xy);
+	ivec2 from = LC + sh;
+	bool outside = from.x < 0 || from.y < 0 || from.x >= SW || from.y >= SW;
+	Cell k = load(X, t_fa, t_fb, t_fc, t_air, from);
+	if (prm(5).x > 0.5 || outside) { // a slot taken anew starts empty
 		k.F = 0.0; k.fu = 0.0; k.fv = 0.0; k.AG = 0.0; k.D = 0.0; k.B = 0.0; k.Z0 = 0.0; k.AH = 0.0; k.ZH = 0.0; k.u = 0.0; k.v = 0.0;
 		k.ZL = 0.0; k.OW = 0.0; k.TS = 0.0; k.SF = 0.0; k.SH = 0.0;
 	}
@@ -238,7 +243,7 @@ Cell inject(Ctx X) {
 	// (not in a slot taken anew: the sums are its last occupant's)
 	if (c1.x > 0.0 && p3.y > 0.0 && !edge2 && prm(5).x < 0.5) {
 		float EE = c1.x;
-		vec2 c = vec2(c1.y, c1.z) / EE + vec2(64.0) - vec2(ax, ay) * 2.0;
+		vec2 c = vec2(c1.y, c1.z) / EE + vec2(64.0) - vec2(ax, ay) * 2.0 - vec2(sh);
 		float En = min(EE, 30.0), Tin = c1.w / EE, zz = c2.x / EE, bm = p3.y;
 		float amt = En * bm;
 		float r = round(2.0 + bm * 4.0 + min(4.0, En * 0.25));
@@ -1206,8 +1211,10 @@ Ground gload(Ctx X, sampler2D g1, sampler2D g2, ivec2 lc) {
 #if PASS == 30 || PASS == 31
 // ---- GROUND INJECT: fuel and ignition (patches), water on the ground ----
 Ground ginject(Ctx X) {
-	Ground g = gload(X, t_g1, t_g2, LC);
-	if (prm(5).x > 0.5) { g.GU = 0.0; g.GU0 = 0.0; g.GH = 0.0; g.st = 0.0; g.GC = 0.0; g.GE = 0.0; g.wet = 0.0; }
+	ivec2 from = LC + ivec2(prm(19).xy); // a window that moved (FireSim.shift)
+	bool outside = from.x < 0 || from.y < 0 || from.x >= SW || from.y >= SW;
+	Ground g = gload(X, t_g1, t_g2, from);
+	if (prm(5).x > 0.5 || outside) { g.GU = 0.0; g.GU0 = 0.0; g.GH = 0.0; g.st = 0.0; g.GC = 0.0; g.GE = 0.0; g.wet = 0.0; }
 	if (!STEPPING) return g;
 	float left = tile_at(X, LC).x; // steps the host's fire has left on this tile (0: not burning)
 	bool edge2 = LC.x < 2 || LC.y < 2 || LC.x > SW - 3 || LC.y > SW - 3;

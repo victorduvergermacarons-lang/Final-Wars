@@ -26,7 +26,7 @@ const MAX_AIR := 48
 ## Steps after the air last reached a window during which its air rules run (the wind
 ## coupling, the still air slowing down): the fire is as before where no air has been.
 const AIR_TAIL := 600
-const PRM_W := 20 ## 16..19: the air's push on the window (air physics)
+const PRM_W := 20 ## 16..18: the air's push on the window (air physics); 19: the window's move (shift)
 const BAND_W := 260
 const BAND_H := 128
 const BANDS := 15
@@ -221,6 +221,7 @@ func alloc(rate: float = 1.0) -> int:
 
 func release(slot: int) -> void:
 	_slots.erase(slot)
+	_shift.erase(slot)
 	_params.erase(slot)
 	_units.erase(slot)
 	_sources.erase(slot)
@@ -273,6 +274,40 @@ static func _unit4(u) -> Vector4:
 ## Vector4 with their side (+1 the viewer's side, -1 hostile; flame glances off its own side).
 func set_units(slot: int, units: Array) -> void:
 	_units[slot] = units.slice(0, MAX_UNITS)
+
+
+## Walls by tile: `solid[ty * 8 + tx]` true for a solid tile of the window (a fill per
+## tile, much cheaper than set_walls' cell by cell; a window that moves sets them again).
+func set_wall_tiles(slot: int, solid: Array) -> void:
+	_clear_walls(slot)
+	var ox := (slot % COLS) * SW
+	var oy := (slot / COLS) * SW
+	for i in 64:
+		if solid[i]:
+			_wall.fill_rect(Rect2i(ox + (i % 8) * 16, oy + (i / 8) * 16, 16, 16), Color(1, 0, 0))
+
+
+## The window moves by `d` tiles (FireEffect.shift_window, 2026-12-04: windows follow
+## what they draw): this step reads the last step's state that far along, so the fire
+## stays where it was in the world; what comes in over the edge is empty. Call only on a
+## frame the slot steps (after due()).
+func shift(slot: int, d: Vector2i) -> void:
+	if not _slots.has(slot) or d == Vector2i.ZERO:
+		return
+	var c := d * 16
+	_shift[slot] = _shift.get(slot, Vector2i.ZERO) + c
+	var st: Dictionary = _slots[slot]
+	for key in ["fbox", "gbox"]:
+		var b: Rect2i = st[key]
+		if b.size.x > 0:
+			# the passes only redraw inside the box: it covers where the fire was (to empty
+			# it) as well as where it lies now
+			var moved := Rect2i(b.position - c, b.size).intersection(Rect2i(0, 0, SW, SW))
+			if moved.size.x > 0 and moved.size.y > 0:
+				st[key] = b.merge(moved)
+
+
+var _shift := {} # slot -> cells this frame's state is read along (Vector2i)
 
 
 ## Walls: `cells` is a PackedByteArray of SW * SW (1 = solid).
@@ -482,6 +517,8 @@ func run() -> void:
 		_prm.set_pixel(16, s, Color(float(push.get("mode", 0.0)), tg.x, tg.y, 1.0 if push.has("target") else 0.0))
 		_prm.set_pixel(17, s, Color(pd.x, pd.y, pc.x, pc.y))
 		var near_air: bool = used and steps - int(_slots[s].air_last) <= 120
+		var shv: Vector2i = _shift.get(s, Vector2i.ZERO) if (_ran and used) else Vector2i.ZERO
+		_prm.set_pixel(19, s, Color(float(shv.x), float(shv.y), 0.0, 0.0))
 		_prm.set_pixel(18, s, Color(float(push.get("side", 1.0)), 1.0 if bool(push.get("staggered", false)) else 0.0,
 				1.0 if near_air else 0.0, 1.0 if bool(p.get("vortex", false)) else 0.0))
 		for i in airs.size():
@@ -521,6 +558,8 @@ func run() -> void:
 			if _slots.has(k):
 				_slots[k].frames += 1
 	_clear_pending.clear()
+	if _ran:
+		_shift.clear()
 	_stepping.clear()
 	for s in _sources:
 		_sources[s] = []
