@@ -144,6 +144,25 @@ func test_flame_wheel_hits_everyone_around() -> void:
 	assert_gt(_lost(other), 0.0)
 
 
+func test_flame_wheel_throws_one_round_of_flames_sized_to_its_circle() -> void:
+	# 2026-12-05 (user): one spin, a bigger circle, flames dying sooner the shorter the hold.
+	assert_eq(_a("F10").hitbox.radius, 2.0)
+	var look: FireLookDef = load("res://content/effects/fire/F10.tres")
+	var p := look.settings(0.0)
+	assert_eq(float(p.wrev), 1.0, "a single turn")
+	assert_lt(float(p.wspin), 0.5, "a quick one")
+	var full := p.duplicate()
+	FireEffects.size_wheel(full, 2.0, 1.0)
+	var small := p.duplicate()
+	small["frad"] = float(small.frad) * 0.3
+	FireEffects.size_wheel(small, 2.0, 0.3)
+	assert_lt(float(full.wrad) + float(full.frad), 32.0, "the flames start inside the 2-tile circle")
+	assert_lt(float(small.wrad), float(full.wrad))
+	assert_gt(float(small.cool), float(full.cool), "a short hold's flames cool sooner")
+	assert_gt(float(small.fade), float(full.fade))
+	assert_lt(float(small.launch), float(full.launch), "and fly slower")
+
+
 func test_inferno_burns_the_tiles_of_its_block_circle() -> void:
 	var tiles := CastResolver.block_circle_tiles(world.grid, Vector2(10, 10), 2.5)
 	assert_eq(tiles.size(), 25, "centred on a tile: 25 tiles hold a block of the 2.5-tile circle")

@@ -53,6 +53,25 @@ func test_hero_attacks_go_off_at_once_with_a_short_gcd() -> void:
 	assert_almost_eq(hero.cooldowns.gcd_remaining(world.now), ContentDB.rules.action_gcd_seconds - 0.05, 0.06)
 
 
+func test_the_fire_kick_pauses_the_combo() -> void:
+	# 2026-12-05 (user): after Punch, Punch, Kick, a pause before punching again.
+	hero.mastered[&"F02"] = ContentDB.abilities[&"F02"]
+	_wolf_at(Vector2i(1, 0))
+	_cast(&"F02", wolf.move.pos)
+	var lock := float(ContentDB.abilities[&"F02"].locks_cooldowns[&"F01"])
+	assert_gte(lock, 1.0, "a pause of a second or more")
+	assert_almost_eq(hero.cooldowns.ability_remaining(&"F01", world.now), lock - 0.05, 0.06, "the punch waits")
+	assert_almost_eq(hero.cooldowns.ability_remaining(&"F02", world.now), lock - 0.05, 0.06, "and the kick")
+	world.advance(lock)
+	assert_eq(hero.cooldowns.ability_remaining(&"F01", world.now), 0.0, "then the combo can start again")
+
+
+func test_a_punch_does_not_pause_the_combo() -> void:
+	_wolf_at(Vector2i(1, 0))
+	_cast(&"F01", wolf.move.pos)
+	assert_lt(hero.cooldowns.ability_remaining(&"F01", world.now), 0.5)
+
+
 ## Water in the stance of its kit mode (1 the rope, 2 the hoop), full.
 func _water(n: int) -> void:
 	hero.stance_tree = "Water"

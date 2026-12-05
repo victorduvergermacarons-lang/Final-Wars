@@ -65,6 +65,10 @@ enum WaterBack { LOST, SECOND_PRESS, UNUSED_HEAL, SHIELD_LEFT }
 @export var on_gcd: bool = true
 ## Abilities with the same group share one cooldown (e.g. all potions).
 @export var cooldown_group: StringName = &""
+## Other abilities (by cooldown key) put on cooldown for that many seconds when this
+## one is used: Fire Kick, the end of the Fire combo, locks Fire Punch and itself
+## (2026-12-05, user: a pause after a full combo). Never shortens a longer cooldown.
+@export var locks_cooldowns: Dictionary = {}
 ## Ranged abilities can get the high-ground bonus.
 @export var ranged: bool = false
 @export var requires_line_of_sight: bool = true

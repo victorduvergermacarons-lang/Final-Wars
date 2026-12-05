@@ -428,6 +428,26 @@ func test_fast_presses_still_do_the_whole_fire_combo() -> void:
 	assert_true(_cooling(&"F02"), "the third press kicked")
 
 
+func test_a_full_fire_combo_pauses_then_starts_again_from_the_punch() -> void:
+	# 2026-12-05 (user): after Punch, Punch, Kick, a pause before punching again; a press
+	# in the pause doesn't count, so the next combo is whole.
+	hero.mana = 999.0
+	for i in 3:
+		await _tap(X)
+		await wait_seconds(0.45)
+	assert_true(_cooling(&"F02"), "the kick")
+	var punched := hero.cooldowns.ability_remaining(&"F01", session.now())
+	assert_gt(punched, 0.5, "the punch waits too")
+	await _tap(X)
+	assert_almost_eq(hero.cooldowns.ability_remaining(&"F01", session.now()), punched - 0.05, 0.3, "a press in the pause does nothing")
+	await wait_seconds(punched + 0.1)
+	await _tap(X)
+	await wait_seconds(0.45)
+	await _tap(X)
+	await wait_seconds(0.1)
+	assert_lt(hero.cooldowns.ability_remaining(&"F02", session.now()), 0.05, "two punches, no kick yet")
+
+
 func test_earth_leap_s_landing_moves_forward_while_held() -> void:
 	_element(&"earth")
 	assert_true(input.switch_mode())

@@ -89,6 +89,10 @@ func _run() -> void:
 		await _far_beam_bench(sim, t)
 		get_tree().quit()
 		return
+	if ability == &"wheel_reach":
+		await _wheel_bench(sim, t)
+		get_tree().quit()
+		return
 	if ability == &"walk_breath" or ability == &"far_fireball":
 		await _follow_bench(sim, t)
 		get_tree().quit()
@@ -401,3 +405,43 @@ func _follow_bench(sim: WorldSim, t: Vector2i) -> void:
 		await _frames(1)
 	print("follow bench %s: %d shots" % [id, k])
 
+
+## FIRE_ABILITY=wheel_reach: Flame Wheel let go at 30%, 65% and full size (Fire Mastery
+## 0 and 1000): how far its flames reach from the hero, in tiles, against the damage
+## circle's radius, every 0.1 s until they are gone; shots at 0.15, 0.3 and 0.5 s.
+func _wheel_bench(sim: WorldSim, t: Vector2i) -> void:
+	dummy.move.place(Vector2(t) + Vector2(6, -6))
+	var ab: AbilityDef = ContentDB.abilities[&"F10"]
+	for m in [0.0, 1000.0]:
+		for size in [0.3, 0.65, 1.0]:
+			var ev := {"type": "cast", "fire": true, "ability": &"F10", "source": hero.id, "from": Vector2(t),
+					"to": Vector2(t) + Vector2(1, -1), "h": float(sim.grid.height_at(t)), "mastery": m, "size": size}
+			var e := view.fire.start_from_event(ev, ContentDB.abilities, sim.grid)
+			var want: float = ab.hitbox.radius * float(size)
+			var line := "F10 m%d size %.2f (damage radius %.2f tiles):" % [int(m), size, want]
+			var last := -1
+			var gone := -1.0
+			while view.fire.effects.has(e) and e.ct < 300:
+				await _frames(1)
+				if e.ct / 6 == last:
+					continue
+				last = e.ct / 6
+				var img := view.fire.sim.read("fa")
+				var o := Vector2i((e.slot % FireSim.COLS) * FireSim.SW, (e.slot / FireSim.COLS) * FireSim.SW)
+				var ds := []
+				for y in FireSim.SW:
+					for x in FireSim.SW:
+						if img.get_pixel(o.x + x, o.y + y).r > 0.05:
+							ds.append(Vector2(x, y).distance_to(e.hero) / 16.0)
+				ds.sort()
+				var r: float = float(ds[int(ds.size() * 0.95)]) if ds.size() > 0 else 0.0
+				line += " %.1fs:%.2f(%d)" % [e.ct / 60.0, r, ds.size()]
+				if ds.is_empty() and e.ct > 10 and gone < 0.0:
+					gone = e.ct / 60.0
+					break
+				for sec in [0.15, 0.3, 0.5]:
+					if e.ct / 6 == int(sec * 10.0) and m > 0.0:
+						await _shot("wheel_s%d_%d" % [int(size * 100), int(sec * 100)], Vector2(t))
+			print(line, " | gone at %.1f s" % gone)
+			view.fire.clear()
+			await _frames(3)

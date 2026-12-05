@@ -1139,6 +1139,11 @@ func _combo_step(slot: int, e: Dictionary) -> void:
 		var step := 0
 		if int(_combo.get("slot", -1)) == slot and session.render_time() - float(_combo.at) <= ElementKits.combo_reset_seconds():
 			step = (int(_combo.step) + 1) % combo.size()
+		# A step that can't go yet (the pause after a full combo, 2026-12-05) doesn't
+		# count, so the combo starts again from its first punch once it can.
+		if not _ready_soon(combo[step]):
+			_say_not_ready(combo[step])
+			return
 		_combo = {"slot": slot, "step": step, "at": session.render_time()}
 		kit_fire(combo[step])
 

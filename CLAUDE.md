@@ -189,7 +189,7 @@ values live in `content/rules/default_rules.tres` and `content/tree/tuning.tres`
 | F07 | Fireball | Scroll of the Fireball | Projectile 7, 12 t/s, bursts at the aimed point or the first unit, radius 1.5; no bar (2026-11-28) | 1.2 | 15 | 8 |
 | F08 | Burning Ground | Scorched Earth Scroll | Ground 4, 3×3 zone 6 s | 0.35 per s | 15 | 14 |
 | F09 | Blazing Combo | Blazing Fist Scroll | Targeted, adjacent; no bar (2026-11-28) | 3 × 0.5, knockback 1 | 12 | 10 |
-| F10 | Flame Wheel | (sheet) | Self circle 1.5 (fire physics, 2026-11-28); look: a full ring at once, bigger and hotter | 1.0 | 12 | 10 |
+| F10 | Flame Wheel | (sheet) | Self circle 2 (1.5 until 2026-12-05); look: one quick spin throwing a round of flames, sized to the hold | 1.0 | 12 | 10 |
 | F11 | Jet Propulsion | (sheet) | Self: flies 3 s over rocks, props and water up to 2 levels above its ground (not house walls; 2026-11-28), lands on the nearest walkable tile | — | 15 | 25 |
 | F12 | Fire Stream | (sheet) | Skillshot line, a channel while its key is held, up to 10 s, following the mouse (`channel_aim` intents), ticks every 0.25 s, reach 2.25 → 5.75 tiles with Fire Mastery (2026-11-28) | 0.2 a tick | 15 a second while it flows (none up front; out of mana, it stops) | 12 |
 | F14 | Breath of Fire | (sheet) | Skillshot cone 60°, 5 tiles, 8-way | 1.2 + Magic Defense −15 for 8 s | 18 | 14 |
@@ -2880,6 +2880,25 @@ recharged; abilities and looks were often cancelled or missing. Causes found and
   Gust held on Air's Triangle steers the same way.
 - Tests: new cases in `test_element_kits.gd`, `test_fire_effect.gd` and `test_fire_abilities.gd`.
 
+## Fire kit round 7: the combo's pause, Flame Wheel's single spin (branch `feature/stances-ultimates`, 2026-12-05)
+
+User requests.
+- **A pause after a full combo:** Fire Kick (the end of Punch, Punch, Kick) puts Fire Punch
+  and itself on cooldown for 1.5 s (`AbilityDef.locks_cooldowns`, applied by
+  `Cooldowns.trigger`; never shortens a longer cooldown). The wheel's square shows it. A
+  press during the pause doesn't count as a combo step (`PlayerInput._combo_step` says
+  "ready in"), so the next combo starts whole from its first punch.
+- **Flame Wheel (F10):** one quick spin (0.35 s, one turn) throwing a single round of
+  flames out from the hero, instead of a 0.6 s wheel of 1.5-2 turns whose flames lingered
+  and spread. Circle 2 tiles (1.5). Its flames start 15% inside the circle's edge, and the
+  shorter the hold the sooner they cool and fade (up to x1.6 at 30%) and the slower they
+  fly (x0.6), so the fire seen matches the damage circle (`FireLookDef` key `wlife`,
+  `FireEffects.size_wheel`). Measured (`FIRE_ABILITY=wheel_reach` in the fire bench, 95% of
+  flame cells): full size about 1.9-2.4 tiles for 2, 65% 1.2 for 1.3, 30% 0.6 for 0.6;
+  gone 0.4-0.5 s after the cast.
+- Sheet: `tools/once/fire_kit_round7_sheet.ps1`. Tests in `test_action_kits_sim.gd`,
+  `test_element_kits.gd`, `test_fire_abilities.gd`.
+
 ## Fire windows that follow (branch `feature/stances-ultimates`, 2026-12-04)
 
 User report: Breath of Fire still came out of "a square" round the hero; the user asked to
@@ -3883,6 +3902,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-05 | Fire combo: 1.5 s pause after the kick; Flame Wheel one spin throwing one round of flames, 2 tiles, flames sized to the hold | User requests ("1 or 2 s", "a bit" bigger, flames showing the area). Mine: 1.5 s; the kick locks the punch and itself; presses in the pause don't advance the combo; 1.5 -> 2 tiles; a 0.35 s single turn; flames die up to x1.6 sooner and fly x0.6 slower at the smallest hold. See **Fire kit round 7**. |
 | 2026-12-04 | Fire windows follow what they draw (stream and breath their caster, dart and fireball their head); a Fire channel's look starts once | User report (the breath came out of a square) and choice (squares that follow, over one fire grid for the screen). The cause found: every channel tick started a new look in a new window. Mine: 12 cells of slack, 2 tiles of margin ahead of a shot, whole-tile moves of at most 2 a step. See **Fire windows that follow**. |
 | 2026-12-04 | Presses act at once: a recharging hold waits while held and goes off when ready (let go first: the tap); a press takes over from a held channel or an ultimate's bar; refused casts change nothing; new fire looks take the windows of fading ones | User report and request ("every input to have an immediate effect"). My choices: the tap as the fallback when a hold is let go still recharging; a channel stops paid while a bar gives its global cooldown back; evict fading ability looks before ground fire's char. See **Responsive presses**. |
 | 2026-12-02 | Water redesign planned on two stances (design/Water_Stance_Plan.xlsx); W27-W34 added to the ability sheet | User design and answers: Wet lasts as long as burning tiles, wet tiles freeze into slowing tiles, Wet goes once frozen; a frozen enemy's next hit shatters it for one big hit; Moon / Blood passives chosen out of combat, both count in the Ice stance (Moon: slows and freeze, Blood: damage); Octopus Arms up to 2 min, one strike each (two while 8 are out), heavy water cost for later; add the new IDs. Mine: the IDs and tiers (1, 2 or 5), item names, proposed numbers (orange in the plan); built abilities keep their sheet text until built. See **The Water redesign plan**. Second answers the same day: one shatter damage whatever breaks it; the 8th arm's second strike stays; bosses freeze as long as others; Blessing's water large; no heal from Life Extraction; Frost Spikes' pillar; Ice Cross hold empty; Tidal Resurgence 10-15 tiles; skating not over obstacles; a single Ice Punch; fog from fire + wet kept as a later question. |

@@ -244,8 +244,7 @@ func start_from_event(ev: Dictionary, abilities: Dictionary, grid: GridModel) ->
 	if look.kind == "wheel" and ab != null and ab.hitbox != null and ab.hitbox.radius > 0.0:
 		# The ring is drawn the size of the damage area (2026-11-30, user): its flames burn
 		# from wrad out about frad, so the ring sits frad inside the hit circle's edge.
-		var edge := ab.hitbox.radius * size * 16.0 # 16 fire cells a tile
-		e.p["wrad"] = maxf(edge - float(e.p.get("frad", 0.0)), 2.0)
+		FireEffects.size_wheel(e.p, ab.hitbox.radius, size)
 	if ev.has("land"):
 		e.set_meta("land", Vector2(ev.land)) # Phoenix Kick: where the leap really lands
 	if look.kind == "breathfire" and ab != null and ab.channel_seconds > 0.0:
@@ -1218,3 +1217,22 @@ func update_haze(parent: Node2D, screen_scale: float) -> void:
 		if not live.has(e):
 			_haze_nodes[e].queue_free()
 			_haze_nodes.erase(e)
+
+
+## A ring's settings for the size it was let go at (Flame Wheel, Combustion Blast). The
+## ring is drawn the size of the damage area (2026-11-30, user): its flames burn from
+## wrad out about frad, so the ring sits frad inside the hit circle's edge. Thrown flames
+## (`wlife`, Flame Wheel since 2026-12-05) fly on past where they start, so they start
+## 15% further in, and the shorter the hold the sooner they die and the slower they fly
+## (`wlife`: how much faster they cool and fade at the smallest size, 30%), so the fire
+## seen matches the damage circle (measured: FIRE_ABILITY=wheel_reach in the fire bench).
+static func size_wheel(p: Dictionary, radius: float, size: float) -> void:
+	var edge := radius * size * 16.0 # 16 fire cells a tile
+	var inset := 0.15 * edge if p.has("wlife") else 0.0
+	p["wrad"] = maxf(edge - float(p.get("frad", 0.0)) - inset, 2.0)
+	if p.has("wlife") and size < 1.0:
+		var u := clampf((size - 0.3) / 0.7, 0.0, 1.0)
+		var k := lerpf(float(p.wlife), 1.0, u)
+		p["cool"] = float(p.cool) * k
+		p["fade"] = float(p.fade) * k
+		p["launch"] = float(p.launch) * lerpf(0.6, 1.0, u)

@@ -47,6 +47,10 @@ func trigger(ability: AbilityDef, now: float, gcd_seconds: float, multiplier: fl
 			_abilities.erase(key)
 	elif duration > 0.0:
 		_abilities[key] = Vector2(now, duration)
+	for other in ability.locks_cooldowns:
+		var secs := float(ability.locks_cooldowns[other]) * multiplier
+		if secs > ability_remaining(StringName(other), now):
+			_abilities[StringName(other)] = Vector2(now, secs)
 	if ability.on_gcd and gcd_seconds > 0.0:
 		_gcd = Vector2(now, gcd_seconds * (multiplier if gcd_multiplier < 0.0 else gcd_multiplier))
 
