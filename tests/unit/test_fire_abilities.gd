@@ -265,7 +265,10 @@ func test_fire_whip_drags_its_enemy_to_punching_distance() -> void:
 	# 2026-12-05 (user): the whip drags what it hits right up to you, to punch it.
 	foe.move.place(Vector2i(9, 5)) # 4 tiles away
 	assert_eq(_cast("F06", foe, Vector2(9, 5)), AbilityResolver.Result.OK)
-	world.advance(1.0) # it cracks at 0.18 s, then the drag slides (0.15 s a tile)
+	world.advance(0.25) # it cracks at 0.18 s, then holds the enemy a beat
+	assert_gt(_lost(foe), 0.0, "the whip has touched it")
+	assert_almost_eq(foe.move.pos.distance_to(hero.move.pos), 4.0, 0.05, "not dragged yet")
+	world.advance(0.75) # then draws it in over 0.3 s
 	assert_gt(_lost(foe), 0.0, "hit")
 	var gap := foe.move.pos.distance_to(hero.move.pos) - foe.move.radius - hero.move.radius
 	assert_lt(gap, 0.3, "dragged up to the hero")

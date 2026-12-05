@@ -93,7 +93,7 @@ func _run() -> void:
 		await _wheel_bench(sim, t)
 		get_tree().quit()
 		return
-	if ability == &"walk_breath" or ability == &"far_fireball":
+	if ability == &"walk_breath" or ability == &"far_fireball" or ability == &"whip_drag":
 		await _follow_bench(sim, t)
 		get_tree().quit()
 		return
@@ -378,6 +378,9 @@ func _follow_bench(sim: WorldSim, t: Vector2i) -> void:
 	hero.move.ground_h = sim.grid.height_at(t)
 	view.camera.step_zoom(-1)
 	await _frames(5)
+	if ability == &"whip_drag":
+		await _whip_drag(t)
+		return
 	var id := "fireball" if ability == &"far_fireball" else "breath"
 	var t0 := world.zone_of(hero.id).now
 	if ability == &"far_fireball":
@@ -445,3 +448,32 @@ func _wheel_bench(sim: WorldSim, t: Vector2i) -> void:
 			print(line, " | gone at %.1f s" % gone)
 			view.fire.clear()
 			await _frames(3)
+
+
+## FIRE_ABILITY=whip_drag: Fire Whip cast for real at an enemy 4 tiles off (2026-12-05):
+## the crack, the hold, the drag and the fire coming back; a shot every 0.05 s.
+func _whip_drag(t: Vector2i) -> void:
+	var sim := world.zone_of(hero.id)
+	var d := EnemyDef.new()
+	d.id = &"bench_foe"
+	d.display_name = "Foe"
+	d.collider_radius = 0.35
+	d.stats = StatBlock.make({Stat.Id.HP: 100000})
+	d.aggro_radius = 0
+	var foe := sim.add_enemy(d, t + Vector2i(3, -3))
+	foe.move.place(Vector2(t) + Vector2(1, -1).normalized() * 4.0)
+	TreeRules.master(hero, ContentDB.abilities[&"F06"])
+	await _frames(3)
+	world.rules.game_speed = 0.2 # slowed, so the shots catch every moment
+	var t0 := sim.now
+	world.submit(hero.id, {"type": "cast", "ability": &"F06", "target": foe.id, "aim": foe.move.pos})
+	var k := 0
+	while sim.now < t0 + 0.9:
+		var el := sim.now - t0
+		if el >= 0.04 * k:
+			print("  %.2f s foe %.2f tiles from the hero" % [el, foe.move.pos.distance_to(hero.move.pos)])
+			await _frames(1)
+			get_viewport().get_texture().get_image().save_png(out_dir + "whip_drag_%02d.png" % k)
+			k += 1
+		await _frames(1)
+	print("whip drag bench: %d shots" % k)

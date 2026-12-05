@@ -625,9 +625,15 @@ static func _shove(ctx: CombatContext, caster: Actor, ability: AbilityDef, effec
 	if dist <= 0.0:
 		return
 	var r := Hitbox.slide(ctx, target, dir, dist, 0.15)
+	if target.move.gliding and (effect.move_delay_seconds > 0.0 or effect.move_seconds > 0.0):
+		# Held where it was hit for the delay (a glide whose start is still to come stays
+		# put), then moved over move_seconds.
+		target.move.start_time = ctx.now + effect.move_delay_seconds
+		if effect.move_seconds > 0.0:
+			target.move.duration = effect.move_seconds
 	events.append({"type": "pushed" if not pull else "pulled", "source": caster.id, "target": target.id,
 			"ability": ability.id, "from": MoveState.tile_of(r.from), "to": MoveState.tile_of(r.end),
-			"end": r.end, "stopped_by": r.stopped_by})
+			"end": r.end, "stopped_by": r.stopped_by, "delay": effect.move_delay_seconds})
 	if r.stopped_by != "" and r.end.distance_to(r.from) < dist - 0.05:
 		var impact := effect.impact_damage if effect.impact_damage > 0.0 else ctx.rules.collision_damage
 		_impact(ctx, caster, ability, target, impact, events)

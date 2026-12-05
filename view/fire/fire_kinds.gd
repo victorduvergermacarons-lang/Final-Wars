@@ -451,6 +451,13 @@ static func _whip(e: FireEffect, sim: FireSim, p: Dictionary, ax: float, ay: flo
 			var rp := (c2 - Tw) / Tr
 			var rs := rp * rp * (3.0 - 2.0 * rp)
 			var tug := float(p.wtug) * sin(PI * rp)
+			# Dragging its enemy (`wdrag`, Fire Whip since 2026-12-05): the whip stays on the
+			# enemy (Lm follows it) while the host pulls it in, flames trailing back to the
+			# hero, and only coils home over the last part.
+			if float(p.get("wdrag", 0.0)) > 0.0 and Lm < 80.0:
+				var hold := clampf(float(p.wdrag), 0.0, 0.95)
+				rs = 0.0 if rp < hold else smoothstep(0.0, 1.0, (rp - hold) / (1.0 - hold))
+				tug = float(p.wtug) * 0.5 * sin(PI * rp)
 			var full: Array = crack.call(1.0, Lm)
 			pts = []
 			for k in full.size():
@@ -470,6 +477,13 @@ static func _whip(e: FireEffect, sim: FireSim, p: Dictionary, ax: float, ay: flo
 			sim.emit(e.slot, tp.x, tp.y, ax, ay, 1.0, float(p.stemp), float(p.wtip), 0.0, tp.z - ZC, 0.0, 0.2, 0.0)
 		if c2 == roundi(Tw):
 			sim.pburst(e.slot, tp.x, tp.y, float(p.popR), float(p.popT), float(p.popS), 0.0)
+		# The enemy dragged in: a little fire comes back with it, streaming toward the hero.
+		if float(p.get("wdrag", 0.0)) > 0.0 and Lm < 80.0 and c2 > Tw and c2 < Tw + Tr * float(p.wdrag):
+			var bx := e.hero.x - tp.x
+			var by := e.hero.y - tp.y
+			var bl := maxf(sqrt(bx * bx + by * by), 0.001)
+			sim.emit(e.slot, tp.x, tp.y, bx / bl, by / bl, float(p.get("dragR", 0.9)), float(p.stemp),
+					float(p.get("dragS", 1.2)), 0.0, tp.z - ZC, 0.0, 0.2, 0.0)
 
 
 ## Steps until the whip cracks on its target (the gameplay hit time, constant).

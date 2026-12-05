@@ -88,6 +88,11 @@ enum DamageType {
 ## Only the first unit the cast hits gets this effect (the nearest to the caster on a
 ## piercing line): Fire Whip's pull.
 @export var first_only: bool = false
+## A knockback or pull that waits this long before it moves the unit (held in place
+## meanwhile), and takes `move_seconds` in all when > 0 (else 0.15 s a tile). Fire Whip
+## (2026-12-05, user): it cracks on the enemy, then draws it back to the hero.
+@export var move_delay_seconds: float = 0.0
+@export var move_seconds: float = 0.0
 ## TERRAIN: units on the tiles ride up with them; enemies of the caster take this
 ## much physical damage, + `lift_damage_per_mastery` per point of the tree's Mastery
 ## (then the usual Mastery power bonus and defense). Earth Wall.
