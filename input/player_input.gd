@@ -1107,8 +1107,6 @@ func press_button(slot: int) -> void:
 		else:
 			end_ally_select()
 		return
-	if slot == 0 and InputDevice.using_pad() and _square_talks(hero):
-		return
 	if e.has("held") and e.has("tap"):
 		# A tap, or held past tap_seconds the channel (Blaze's Triangle, 2026-11-30).
 		_pressed[slot] = {"entry": e, "start": session.render_time(), "fired": false}
@@ -1644,19 +1642,6 @@ func stance_progress() -> float:
 	if not _stance_held:
 		return -1.0
 	return clampf((session.render_time() - _stance_down) / stance_hold_seconds(), 0.0, 1.0)
-
-
-## Square with a controller: out of combat, next to someone to talk to (or a drop
-## to pick up), it talks instead of attacking. True if it did.
-func _square_talks(hero: Hero) -> bool:
-	if hero == null or not hero.alive or hero.in_combat(session.now()):
-		return false
-	if not nearest_drop().is_empty():
-		return pick_up_nearest()
-	if interaction(session).is_empty():
-		return false
-	talk_to_nearest()
-	return true
 
 
 ## Letting go of a held channel's button ends it (Fire Stream, Airflow, the drain).

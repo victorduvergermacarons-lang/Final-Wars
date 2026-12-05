@@ -162,6 +162,16 @@ func set_fire_quality(q: int) -> void:
 
 
 ## Fire physics or the old flame sprites (FireEffects.low_graphics), and saves the choice.
+## The Testers' test stance on or off (ElementKits.test_stance_on), saved; turned off
+## while in it, the hero goes back to their first stance.
+func set_test_stance(on: bool) -> void:
+	var hero: Hero = session.local_hero()
+	if not on and hero != null and ElementKits.is_test_mode(hero, client.kit_mode):
+		client.kit_mode = 0
+	ElementKits.test_stance_on = on
+	SettingsStore.save_ui("test_stance", on, settings_path)
+
+
 func set_fire_low_graphics(on: bool) -> void:
 	FireEffects.low_graphics = on
 	SettingsStore.save_ui("fire_low_graphics", on, settings_path)
@@ -217,6 +227,7 @@ func _build() -> void:
 	# above the action bar.
 	timing_bar = TimingBarView.new(self)
 	FireEffects.low_graphics = bool(SettingsStore.load_ui("fire_low_graphics", false, settings_path))
+	ElementKits.test_stance_on = bool(SettingsStore.load_ui("test_stance", false, settings_path))
 	var fq := int(SettingsStore.load_ui("fire_quality", FireSim.Quality.AUTO, settings_path))
 	FireSim.quality = (fq if fq in FireSim.Quality.values() else FireSim.Quality.AUTO) as FireSim.Quality
 	var saved_place := int(SettingsStore.load_ui("timing_bar_place", TimingBarView.Place.BELOW_HERO, settings_path))

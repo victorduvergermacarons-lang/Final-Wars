@@ -2631,8 +2631,8 @@ first drafts, all in the sheet, the behavior files (`tools/once/make_stance_beha
   note shows the stance, the ultimate and the hold's %); the ultimate keeps its **timing
   bar**, played with **Space / R2** (`AbilityDef.ultimate`: kept while combat is instant;
   every ultimate has the same draft bar, 2 s, tap 0.8-1.4, crit 1.05-1.15). Space / RT no
-  longer switches Water / Ice. With a controller, **Square** talks (or picks up) out of
-  combat when someone is in reach, else attacks (`_square_talks`); LB still talks. A
+  longer switches Water / Ice. With a controller, Square talked (or picked up) out of
+  combat when someone was in reach; since 2026-12-05 (user) only LB / E talks. A
   stance whose kit sets X puts its own move on Square instead of the weapon.
 - **Kits** (`content/kits/element_kits.json`; new keys `held` (a channel while the button is
   held, `AbilityDef.held`; letting go sends `cancel_cast`; it follows your aim), `while_buff`,
@@ -2697,6 +2697,12 @@ the GPU fire and the water rope, the air bench; plus the `fire-optimization` and
 - Test `tests/unit/test_air_casts.gd`; screenshots `tests/visual/air_cast_shots.tscn`.
 
 ## The Testers' test stance (branch `feature/stances-ultimates`, 2026-11-30)
+
+**Opt-in since 2026-12-05** (user: not in the base game): the Escape menu's Gameplay test
+tab has "Test stance activated" (`ElementKits.test_stance_on`, saved per player as
+`test_stance`, off by default). Off, the four Testers cycle their two stances only;
+turned off while in it, the hero goes back to their first stance. The host accepts the
+Test pose either way (`modes_of(hero, true)`).
 
 User request: on each Tester, every built ability of its element in one place, to try
 them all before fitting them into the kits. A third stance after the element's two,
@@ -3902,6 +3908,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-05 | The Testers' test stance is off until turned on in the Gameplay test tab; Square no longer talks or picks up (only L1 / E) | User requests. Mine: saved per player like the other test options; off while in it goes back to the first stance. |
 | 2026-12-05 | Fire combo: 1.5 s pause after the kick; Flame Wheel one spin throwing one round of flames, 2 tiles, flames sized to the hold | User requests ("1 or 2 s", "a bit" bigger, flames showing the area). Mine: 1.5 s; the kick locks the punch and itself; presses in the pause don't advance the combo; 1.5 -> 2 tiles; a 0.35 s single turn; flames die up to x1.6 sooner and fly x0.6 slower at the smallest hold. See **Fire kit round 7**. |
 | 2026-12-04 | Fire windows follow what they draw (stream and breath their caster, dart and fireball their head); a Fire channel's look starts once | User report (the breath came out of a square) and choice (squares that follow, over one fire grid for the screen). The cause found: every channel tick started a new look in a new window. Mine: 12 cells of slack, 2 tiles of margin ahead of a shot, whole-tile moves of at most 2 a step. See **Fire windows that follow**. |
 | 2026-12-04 | Presses act at once: a recharging hold waits while held and goes off when ready (let go first: the tap); a press takes over from a held channel or an ultimate's bar; refused casts change nothing; new fire looks take the windows of fading ones | User report and request ("every input to have an immediate effect"). My choices: the tap as the fallback when a hold is let go still recharging; a channel stops paid while a bar gives its global cooldown back; evict fading ability looks before ground fire's char. See **Responsive presses**. |

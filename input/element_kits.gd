@@ -41,14 +41,20 @@ static func passives(element: StringName) -> Array[StringName]:
 	return out
 
 
+## Whether the Testers get their test stance (2026-12-05, user: not in the base game;
+## the Escape menu's Gameplay test tab turns it on, saved per player). The host's checks
+## pass `with_test` true: the stance is the client's own.
+static var test_stance_on := false
+
+
 ## The stances `hero` cycles through: its element's modes, plus the test stance for
-## the element's Tester character (TestCharacters; 2026-11-30): no buttons, a grid of
-## every built ability of the element (TestAbilityGrid).
-static func modes_of(hero: Hero) -> Array:
+## the element's Tester character (TestCharacters; 2026-11-30) while it is turned on:
+## no buttons, a grid of every built ability of the element (TestAbilityGrid).
+static func modes_of(hero: Hero, with_test: bool = test_stance_on) -> Array:
 	if hero == null:
 		return []
 	var names: Array = modes(hero.element).duplicate()
-	if not names.is_empty() and is_tester(hero):
+	if not names.is_empty() and with_test and is_tester(hero):
 		names.append(test_stance())
 	return names
 

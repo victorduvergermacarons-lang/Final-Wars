@@ -43,7 +43,9 @@ func _run() -> void:
 		hero.buffs.apply(ContentDB.buffs[&"stone_skin"], sim.now)
 	await _frames(10)
 	await _shot("kit_2_wheel_and_toughness")
-	# Each Tester's test stance: the grid of every built ability (2026-11-30).
+	# Each Tester's test stance: the grid of every built ability (2026-11-30), turned on
+	# in the Gameplay test tab (2026-12-05).
+	ElementKits.test_stance_on = true
 	for e in TestCharacters.ELEMENTS:
 		game.free()
 		game = Game.new()

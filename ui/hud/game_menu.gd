@@ -11,7 +11,7 @@ extends PanelContainer
 const CONTROL_ROWS := [
 	["Move", "WASD (two keys walk along the grid)", "Left stick (any angle)"],
 	["Aim", "The mouse", "Right stick, or auto-lock (Gameplay test tab)"],
-	["Square: weapon or stance move (talks near people out of combat)", &"action_slot_1"],
+	["Square: weapon or stance move", &"action_slot_1"],
 	["Stance move (Y / Triangle)", &"action_slot_2"],
 	["Stance move (A / Cross)", &"action_slot_3"],
 	["Stance move (B / Circle)", &"action_slot_4"],
@@ -217,6 +217,13 @@ func _speed_tab() -> Control:
 	_dungeon_testing.toggled.connect(func(on: bool):
 		hud.session.send_intent({"type": "dungeon_testing", "on": on}))
 	page.add_child(_dungeon_testing)
+	# The Testers' test stance (2026-12-05, user): off in the base game.
+	var test_stance := CheckBox.new()
+	test_stance.focus_mode = Control.FOCUS_NONE
+	test_stance.text = "Test stance activated: the four Testers get a third stance with every ability"
+	test_stance.set_pressed_no_signal(ElementKits.test_stance_on)
+	test_stance.toggled.connect(func(on: bool): hud.set_test_stance(on))
+	page.add_child(test_stance)
 	# Fire physics: low graphics keeps the old flame sprites (saved per player).
 	var low_fire := CheckBox.new()
 	low_fire.focus_mode = Control.FOCUS_NONE

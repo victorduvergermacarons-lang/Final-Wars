@@ -2475,7 +2475,7 @@ func _apply_passive(e: Dictionary) -> void:
 ## The stance button switched the hero's kit mode (2026-11-29): its pose plays for
 ## every player (CreatureArtDef.ability_anims "pose:<mode>", through Hero.anim.act).
 func _intent_pose(hero: Hero, mode: String) -> String:
-	if not hero.alive or not ElementKits.modes_of(hero).has(mode):
+	if not hero.alive or not ElementKits.modes_of(hero, true).has(mode):
 		return "no_such_stance"
 	hero.anim.act = StringName("pose:" + mode)
 	hero.anim.act_at = now

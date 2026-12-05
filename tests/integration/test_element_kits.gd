@@ -37,6 +37,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	ContentDB.rules.action_combat = false
+	ElementKits.test_stance_on = false
 	input.free()
 	view.free()
 	session.free()
@@ -380,7 +381,8 @@ func test_suffocate_turns_square_into_the_drain() -> void:
 	assert_eq(input.kit_entry(X).held.id, &"A26", "during Suffocate: the drain while held")
 
 
-func test_square_talks_to_someone_close_out_of_combat_with_a_controller() -> void:
+func test_square_never_talks_only_l1_does() -> void:
+	# 2026-12-05 (user): Square near someone attacked or talked; only L1 (E) talks now.
 	var npc: Actor = null
 	for a in session.actors():
 		if a is Npc:
@@ -390,9 +392,9 @@ func test_square_talks_to_someone_close_out_of_combat_with_a_controller() -> voi
 	hero.move.place(npc.tile() + Vector2i(1, 0))
 	await wait_physics_frames(2)
 	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
-	assert_true(input._square_talks(hero), "Square talks")
+	await _tap(X)
 	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
-	assert_false(_cooling(&"S01"), "no Slash")
+	assert_true(_cooling(&"F01"), "Square punches, even next to someone")
 
 
 func test_testers_saved_before_get_the_new_abilities() -> void:
@@ -463,7 +465,19 @@ func test_earth_leap_s_landing_moves_forward_while_held() -> void:
 
 ## The Testers' test stance (2026-11-30, user request): a third stance with every built
 ## ability of the element in a grid, rows named by stance; other heroes don't get it.
+func test_the_test_stance_is_only_there_once_turned_on() -> void:
+	# 2026-12-05 (user): not in the base game; the Gameplay test tab turns it on.
+	var t := Hero.new()
+	t.element = &"fire"
+	t.display_name = TestCharacters.name_for(&"fire")
+	ElementKits.test_stance_on = false
+	assert_false(ElementKits.modes_of(t).has(ElementKits.test_stance()), "off: the two stances only")
+	ElementKits.test_stance_on = true
+	assert_true(ElementKits.modes_of(t).has(ElementKits.test_stance()), "on: the Tester's third stance")
+
+
 func test_every_tester_has_a_test_stance_listing_every_built_ability() -> void:
+	ElementKits.test_stance_on = true
 	for e in TestCharacters.ELEMENTS:
 		var t := Hero.new()
 		t.element = e
@@ -497,6 +511,7 @@ func test_every_tester_has_a_test_stance_listing_every_built_ability() -> void:
 
 
 func test_the_test_stance_casts_from_its_grid_not_its_buttons() -> void:
+	ElementKits.test_stance_on = true
 	client.kit_mode = 2
 	hero.mana = 9999.0
 	input.press_button(B)
