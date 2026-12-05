@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@west · Hero base body (2026-12-05)
+
+![PL-01-1+water-stance-1-one-hand-draws-up-from-th@west](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@west_2026-12-05_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
+
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@south-west · Hero base body (2026-12-05)
+
+![PL-01-1+water-stance-1-one-hand-draws-up-from-th@south-west](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@south-west_2026-12-05_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
+
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@south · Hero base body (2026-12-05)
+
+![PL-01-1+water-stance-1-one-hand-draws-up-from-th@south](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@south_2026-12-05_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
+
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@east · Hero base body (2026-12-05)
+
+![PL-01-1+water-stance-2-both-hands-trace-a-large-@east](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@east_2026-12-05_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
+
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@north-east · Hero base body (2026-12-05)
+
+![PL-01-1+water-stance-2-both-hands-trace-a-large-@north-east](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@north-east_2026-12-05_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
+
 ### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south · Hero base body (2026-12-04)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_preview.gif)
