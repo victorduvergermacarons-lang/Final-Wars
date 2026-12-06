@@ -80,6 +80,7 @@ func reload() -> void:
 	_link_ability_effects()
 	_time_releases()
 	_scale_mana_costs()
+	WaterAbilities.prepare(abilities)
 	# One warning per item or bending ability without an icon file (it shows the
 	# placeholder; see Icons), the way missing sound files warn and play nothing.
 	# Once per run (tests reload the content many times).

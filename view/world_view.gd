@@ -63,6 +63,8 @@ var _animator := CreatureAnimator.new()
 var _fx := FxPainter.new()
 ## Every hero's Water stance 1 rope on this screen (the Water Whip), stepped at 60 Hz.
 var ropes := WaterRopes.new()
+## The Water bench's looks: waves, wet and frozen ground, ice blocks, particles (WaterEffects).
+var water := WaterEffects.new()
 ## The fire on the GPU fluid (fire physics), stepped each frame in _process.
 var fire := FireEffects.new()
 var _fire_t := -1.0
@@ -162,6 +164,8 @@ func _process(delta: float) -> void:
 	_float_texts = _float_texts.filter(func(f): return t - f.t < FLOAT_TEXT_SECONDS)
 	if fire.sim == null:
 		fire.attach(self)
+	if water.ground == null:
+		water.attach(self)
 	fire.air_areas = session.air_areas() if session.has_method("air_areas") else []
 	fire.now = session.now()
 	var burnt_changed := fire.sync_ground(session.ground_zones(), session.now(), session.grid(), session.zone())
@@ -194,6 +198,8 @@ func _physics_process(_delta: float) -> void:
 	ropes.viewer_id = session.local_hero_id
 	ropes.advance(dt, t, heroes, session.grid(), session.zone(), func(h): return seen.has_point(actor_screen_pos(h)),
 			session.rules().water_near_tiles)
+	water.advance(dt, session.now(), session.actors(), session.grid(),
+			session.wet_tiles() if session.has_method("wet_tiles") else {}, session.local_hero_id)
 
 
 # --- Seismic Sense (a screen shader) -------------------------------------------
@@ -555,6 +561,13 @@ func _draw() -> void:
 		if not fx_by_tile.has(ft):
 			fx_by_tile[ft] = []
 		fx_by_tile[ft].append(item)
+	for item in water.items(grid):
+		var ft := MoveState.tile_of(item.pos)
+		if not grid.in_bounds(ft):
+			continue
+		if not fx_by_tile.has(ft):
+			fx_by_tile[ft] = []
+		fx_by_tile[ft].append(item)
 	for item in ropes.items(func(h): return actor_screen_pos(h)):
 		var ft := MoveState.tile_of(item.pos)
 		if not grid.in_bounds(ft):
@@ -655,6 +668,8 @@ func _fx_anchor(grid: GridModel, item: Dictionary) -> Vector2:
 func _fx_rect(grid: GridModel, item: Dictionary) -> Rect2:
 	if item.has("rope"):
 		return ropes.rect_of(item)
+	if item.has("wpaint") or item.has("wwave") or item.has("wtile"):
+		return water.rect_of(item)
 	if item.has("fireband") or item.has("fireparts") or item.has("firefloor"):
 		return item.rect
 	if item.has("airparts"): # 2026-12-01: was a point, so walls in front never covered the air
@@ -846,6 +861,9 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		return
 	if item.has("rope"):
 		ropes.draw(self, item)
+		return
+	if item.has("wpaint") or item.has("wwave") or item.has("wtile"):
+		water.draw(self, item)
 		return
 	if item.has("airparts"):
 		fire.air_parts.draw(self, item, float(grid.height_at(Vector2i(item.pos))))
@@ -1313,7 +1331,7 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 		draw_set_transform(feet, side * tip * PI * 0.45, Vector2(-1.0 if flip else 1.0, 1.0))
 		feet = Vector2.ZERO
 	var rect := Rect2(feet - art.feet * s, Vector2(art.frame_size) * s)
-	draw_texture_rect(tex, rect, false, color)
+	draw_texture_rect(tex, rect, false, color * water.unit_modulate(e))
 	if session.render_time() < float(_flash_until.get(e.id, -1.0)):
 		# Hit flash: no hit animation exists, so the body flashes white. The
 		# shadowless frame drawn with colours above 1 saturates to white.
@@ -1679,6 +1697,7 @@ func _queue_float_texts() -> void:
 func _on_events(events: Array) -> void:
 	_fx.on_events(events, ContentDB.effects)
 	ropes.on_events(events, ContentDB.effects)
+	water.on_events(events)
 	fire.on_events(events, ContentDB.abilities, session.grid())
 	var t: float = session.render_time()
 	for e in events:

@@ -29,7 +29,7 @@ func is_frozen(t: Vector2i) -> bool:
 static func can_hold(grid: GridModel, zone: ZoneDef, t: Vector2i) -> bool:
 	if grid == null or not grid.in_bounds(t) or not grid.has_tile(t):
 		return false
-	if zone != null and zone.water_tiles.has(t):
+	if grid.is_water(t) or (zone != null and zone.water_tiles.has(t)):
 		return false
 	return true
 

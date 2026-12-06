@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ZoneDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/zone_def.gd" id="s_zone"]
+
+[resource]
+script = ExtResource("s_zone")
+id = &"water_bench"
+display_name = "Water bench (test)"
+height_rows = PackedStringArray("000000000", "000000000", "000000200", "000000000", "000000000", "000000000", "000000000", "000000000", "000000000")
+walk_rows = PackedStringArray(".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........")
+hero_spawns = Array[Vector2i]([Vector2i(3, 4)])
+graveyards = Array[Vector2i]([Vector2i(0, 0)])
+tileset = &"iso_basic"
+terrain_rows = PackedStringArray("ggggggggg", "ggggggggg", "ggggggggg", "ggggggggg", "ggggggggg", "ggggggggg", "fffffffff", "ggggggggg", "ggggggggg")
+terrain_legend = {
+"f": "water",
+"g": "grass"
+}
+prop_rows = PackedStringArray(".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........", ".........")

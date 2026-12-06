@@ -113,6 +113,11 @@ func hoverable(p: Vector2i) -> bool:
 	return in_bounds(p) and (_water.has(p) or not has_tile(p))
 
 
+## Whether this tile is water (a river, a pond).
+func is_water(p: Vector2i) -> bool:
+	return _water.has(p)
+
+
 func set_water(p: Vector2i, water: bool) -> void:
 	if water:
 		_water[p] = true

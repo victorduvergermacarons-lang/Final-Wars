@@ -227,9 +227,7 @@ func _tick_wave(sim: WorldSim, e: Dictionary) -> void:
 			if al < float(e.s) + float(e.get("bow", 0.0)) + px(4.0) and al > float(e.s) - px(8.0) and lat < w * 0.5 + px(3.0):
 				e.hits[u.id] = true
 				if e.get("hit") != null:
-					var events: Array[Dictionary] = []
-					AbilityResolver.apply_effects(sim.ctx, caster, e.hit, u, events)
-					sim._emit_resolved(events)
+					apply_hit(sim, caster, e.hit, u, dir)
 				if bool(e.get("wet_units", true)):
 					wet_unit(sim, u)
 	if float(e.s) >= float(e.stop) - 0.0001:
@@ -246,6 +244,20 @@ func _tick_wave(sim: WorldSim, e: Dictionary) -> void:
 		var cb = e.get("on_end")
 		if cb is Callable and (cb as Callable).is_valid():
 			cb.call(sim, e)
+
+
+## Applies `hit` (an ability's hit copy) from `caster` to `u`, pushes going along `dir`.
+static func apply_hit(sim: WorldSim, caster: Actor, hit: AbilityDef, u: Actor, dir: Vector2) -> void:
+	var keep := [sim.ctx.cast_dir, sim.ctx.cast_vec, sim.ctx.continuous]
+	sim.ctx.cast_vec = dir
+	sim.ctx.cast_dir = TileGeometry.snap8(dir)
+	sim.ctx.continuous = true
+	var events: Array[Dictionary] = []
+	AbilityResolver.apply_effects(sim.ctx, caster, hit, u, events)
+	sim._emit_resolved(events)
+	sim.ctx.cast_dir = keep[0]
+	sim.ctx.cast_vec = keep[1]
+	sim.ctx.continuous = keep[2]
 
 
 # --- Timed acts ---------------------------------------------------------------
