@@ -81,7 +81,7 @@ static func pay(ctx: CombatContext, caster: Actor, ability: AbilityDef, with_gcd
 			h.cast_water[ability.id] = h.stance_water
 			h.stance_water = maxi(h.stance_water - ability.water_cost, 0)
 	caster.cooldowns.trigger(ability, ctx.now, ctx.rules.gcd_for(caster) if with_gcd else 0.0,
-			caster.buffs.cooldown_multiplier(ctx.now, ability.tree), max_charges(caster, ability, ctx.now),
+			0.0 if caster.buffs.frees_cooldown(ctx.now, ability.id) else caster.buffs.cooldown_multiplier(ctx.now, ability.tree), max_charges(caster, ability, ctx.now),
 			caster.buffs.cooldown_multiplier(ctx.now))
 
 
@@ -368,6 +368,8 @@ static func _apply_effect(ctx: CombatContext, caster: Actor, ability: AbilityDef
 				if effect.kind == AbilityEffect.Kind.LEAP and effect.base_amount > 0.0:
 					var d := spot - caster.move.pos
 					spot -= (d.normalized() if d.length() > 0.001 else Vector2.RIGHT) * effect.base_amount
+				if caster.alive and effect.kind == AbilityEffect.Kind.BLINK and Hitbox.free_spot(ctx, caster, spot) == "unit":
+					spot = _past_units(ctx, caster, spot) # behind the enemy on its spot (2026-12-06, user)
 				if caster.alive and Hitbox.free_spot(ctx, caster, spot) != "":
 					spot = _nearest_free_on_line(ctx, caster, spot)
 				if not caster.alive or Hitbox.free_spot(ctx, caster, spot) != "":
@@ -858,6 +860,22 @@ static func _share_support_threat(ctx: CombatContext, caster: Actor, target: Act
 ## The free spot nearest `spot` on the line back to the caster (2026-12-06, user: Wind
 ## Walk sometimes went nowhere when aimed at a wall, a prop or an enemy): a blink or
 ## leap lands as far along its line as it can. `spot` itself if nothing on the line is free.
+## A blink whose spot holds a unit: the first free spot beyond it on the same line, up to
+## 1.5 tiles on (Wind Walk lands behind the enemy, 2026-12-06); `spot` if none.
+static func _past_units(ctx: CombatContext, caster: Actor, spot: Vector2) -> Vector2:
+	var dir := spot - caster.move.pos
+	if dir.length() < 0.001:
+		return spot
+	dir = dir.normalized()
+	var d := 0.1
+	while d <= 1.5:
+		var p := spot + dir * d
+		if Hitbox.free_spot(ctx, caster, p) == "":
+			return p
+		d += 0.1
+	return spot
+
+
 static func _nearest_free_on_line(ctx: CombatContext, caster: Actor, spot: Vector2) -> Vector2:
 	var from := caster.move.pos
 	var length := from.distance_to(spot)

@@ -382,10 +382,10 @@ func test_the_gale_ultimate_opens_the_suffocation_state() -> void:
 	hero.mana = 999.0
 	session.world.zone_of(hero.id).cast(hero, ContentDB.abilities[&"A26"], hero)
 	assert_true(hero.buffs.has(&"suffocating", session.now()))
-	assert_almost_eq(ContentDB.buffs[&"suffocating"].duration_seconds, 45.0, 0.01)
-	assert_eq(input.kit_entry(X).tap.id, &"A12", "Square: Suffocate")
+	assert_almost_eq(ContentDB.buffs[&"suffocating"].duration_seconds, 30.0, 0.01)
+	assert_eq(input.kit_entry(X).held.id, &"A12", "Square held: Suffocate")
 	assert_eq(input.kit_entry(Y).tap.id, &"A18", "Triangle: Pressure Lock")
-	assert_eq(input.kit_entry(B).tap.id, &"A07", "Circle: Stolen Breath")
+	assert_eq(input.kit_entry(B).tap.id, &"A13", "Circle: still Cyclone Spin (Stolen Breath off, 2026-12-06)")
 	assert_eq(input.kit_entry(A).tap.id, &"A14", "Cross: still Wind Walk")
 	assert_false(ContentDB.abilities[&"A12"].ultimate, "Suffocate is an ordinary ability now")
 
@@ -727,7 +727,7 @@ func test_air_buttons_round_3() -> void:
 	_element(&"air")
 	assert_eq(input.kit_entry(X).get("tap"), ContentDB.abilities[&"A24"], "Wind Fists on Air's Square")
 	assert_false(input.kit_entry(X).weapon)
-	assert_eq(input.kit_entry(X).get("hold").id, &"A17", "Square held: Storm Front")
+	assert_eq(input.kit_entry(X).get("hold").id, &"A06", "Square held: Vortex (2026-12-06)")
 	assert_eq(input.kit_entry(Y).get("held").id, &"A25", "Triangle held: Airflow (Gust off the buttons)")
 	assert_eq(input.kit_entry(B).get("tap").id, &"A01", "Circle's tap: Air Palm")
 	assert_eq(input.kit_entry(B).get("hold").id, &"A16", "Circle's hold: Updraft")
@@ -738,20 +738,84 @@ func test_air_buttons_round_3() -> void:
 	assert_eq(input.kit_entry(Y).get("tap").id, &"A22", "Gale's Triangle: Air Blade")
 	assert_eq(input.kit_entry(Y).get("hold").id, &"A04", "held: Wind Snare")
 	assert_eq(input.kit_entry(A).get("tap").id, &"A14", "Gale's Cross: Wind Walk")
-	assert_eq(input.kit_entry(A).get("hold").id, &"A20", "held: Weightless")
+	assert_eq(input.kit_entry(A).get("hold").id, &"A17", "Cross held: Storm Front (2026-12-06)")
+	client.kit_mode = 0
+	assert_eq(input.kit_entry(A).get("hold").id, &"A20", "Air's Cross held: Weightless")
+	assert_almost_eq(float(input.kit_entry(A).seconds), 4.0, 0.01, "held 4 s")
+	client.kit_mode = 1
 	assert_eq(input.kit_entry(B).get("hold").id, &"A10", "Gale's Circle held: Tornado")
 
 
 func test_weightless_shows_its_whole_circle_while_held() -> void:
 	_element(&"air")
-	client.kit_mode = 1
 	hero.mana = 999.0
 	input.press_button(A)
 	await wait_seconds(0.5)
 	assert_true(client.aim.get("hold", false), "a red area while held")
 	assert_eq(client.aim.ability.id, &"A20")
 	assert_almost_eq(client.aim.ability.hitbox.radius, 4.0, 0.01, "the whole 4 tiles, not growing")
+	assert_eq(client.aim.color, PlayerInput.HOLD_HELP_COLOR, "blue: it only helps (2026-12-06)")
 	input.release_button(A)
+
+
+func test_holding_cross_for_a_recharging_weightless_never_dashes() -> void:
+	# 2026-12-06 (user): holding Cross must not set off Air Step's dash.
+	_element(&"air")
+	hero.mana = 999.0
+	hero.cooldowns.trigger(ContentDB.abilities[&"A20"], session.now(), 0.0)
+	var at := hero.move.pos
+	input.press_button(A)
+	await wait_seconds(0.5)
+	input.release_button(A)
+	await wait_seconds(0.4)
+	assert_lt(hero.move.pos.distance_to(at), 0.3, "no dash")
+	assert_eq(hero.cooldowns.charges_left(ContentDB.abilities[&"A03"].cooldown_key(), 3, session.now()), 3, "Air Step unused")
+
+
+func test_weightless_only_goes_off_after_a_full_hold() -> void:
+	# 2026-12-06 (user): let go before 4 s, nothing (it went off at any length).
+	_element(&"air")
+	hero.mana = 999.0
+	input.press_button(A)
+	await wait_seconds(1.5)
+	input.release_button(A)
+	await wait_seconds(0.3)
+	assert_true(hero.cooldowns.ability_remaining(&"A20", session.now()) <= 0.0, "not cast")
+	assert_true(hero.air_move.is_empty() or str(hero.air_move.get("ability", "")) != "A20", "no glide")
+
+
+func test_tornado_goes_where_its_path_is_shown() -> void:
+	# 2026-12-06 (user): it went the way the hero faced, not along the red line.
+	_element(&"air")
+	client.kit_mode = 1
+	hero.mana = 999.0
+	input.press_button(B)
+	await wait_seconds(1.3)
+	var shown: Vector2 = client.aim.point
+	await wait_seconds(3.0) # to its full 4 s, where it goes off by itself
+	var tornado: Array = session.world.zone_of(hero.id).air.of_kind("tornado")
+	assert_eq(tornado.size(), 1, "sent")
+	if tornado.size() == 1:
+		var dir: Vector2 = tornado[0].dir
+		assert_almost_eq(dir.angle_to(shown - hero.move.pos), 0.0, 0.2, "along the path shown")
+	input.release_button(B)
+
+
+func test_tornado_shows_its_path_while_held() -> void:
+	# 2026-12-06 (user): the line it travels, not a small area round the hero.
+	_element(&"air")
+	client.kit_mode = 1
+	hero.mana = 999.0
+	input.press_button(B)
+	await wait_seconds(1.3) # past its 1 s minimum
+	assert_eq(client.aim.ability.id, &"A10")
+	assert_eq(client.aim.ability.hitbox.shape, HitboxDef.Shape.RECT)
+	assert_lt(client.aim.ability.hitbox.reach, 13.5 * 0.5, "short at first (2026-12-06: it grows with the hold)")
+	assert_gt(client.aim.ability.hitbox.reach, 3.5)
+	assert_gt(PackedVector2Array(client.aim.outline).size(), 2, "drawn")
+	var real: HitboxDef = ContentDB.abilities[&"A10"].hitbox
+	assert_true(real == null or real.shape != HitboxDef.Shape.RECT, "the real Tornado unchanged")
+	input.release_button(B)
 
 
 func test_air_step_is_a_dash_with_three_charges_back_in_three_seconds() -> void:
@@ -899,3 +963,28 @@ func test_the_breath_stays_on_its_enemy() -> void:
 	await wait_physics_frames(3)
 	assert_lt((host.casting.aim - hero.move.pos).normalized().distance_to(way), 0.05, "no enemy, not walking: its way kept")
 	input.release_button(Y)
+
+
+func test_held_areas_are_blue_only_for_abilities_that_help() -> void:
+	assert_true(PlayerInput.helps_allies(ContentDB.abilities[&"A20"]), "Weightless")
+	assert_true(PlayerInput.helps_allies(ContentDB.abilities[&"F21"]), "Solar Zenith (a self buff)")
+	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"A06"]), "Vortex")
+	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"A17"]), "Storm Front hurts enemies")
+	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"F16"]), "Inferno")
+
+
+func test_wind_walk_goes_the_way_you_move() -> void:
+	# 2026-12-06 (user): the way the hero moves, else the way he faces; never the cursor.
+	assert_true(PlayerInput.is_dash(ContentDB.abilities[&"A14"]), "aimed like a dash")
+
+
+func test_storm_front_shows_the_ground_it_sweeps() -> void:
+	_element(&"air")
+	client.kit_mode = 1
+	hero.mana = 999.0
+	input.press_button(A)
+	await wait_seconds(0.5)
+	assert_eq(client.aim.ability.id, &"A17")
+	assert_eq(client.aim.ability.hitbox.shape, HitboxDef.Shape.RECT, "a rectangle, not a circle")
+	assert_gt(client.aim.ability.hitbox.width, 2.0)
+	input.release_button(A)

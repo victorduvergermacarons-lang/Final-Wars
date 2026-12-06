@@ -8,7 +8,7 @@ script = ExtResource("1_eff")
 damage_type = 0
 base_amount = -1
 sheet_scaling = true
-power = 0.35
+power = 0.1
 
 [resource]
 script = ExtResource("2_def")

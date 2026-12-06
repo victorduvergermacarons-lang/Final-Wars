@@ -3,19 +3,14 @@
 [ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
 [ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="h"]
-[ext_resource type="Resource" path="res://content/buffs/air_suffocated.tres" id="b0"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("e")
 damage_type = 0
 base_amount = -1.0
 sheet_scaling = true
-power = 0.35
-
-[sub_resource type="Resource" id="eff_1"]
-script = ExtResource("e")
-kind = 4
-buff = ExtResource("b0")
+power = 0.3
+lifesteal = 0.1
 
 [sub_resource type="Resource" id="hb"]
 script = ExtResource("h")
@@ -26,9 +21,10 @@ reach = 5.0
 script = ExtResource("d")
 id = &"A12"
 targeting = 1
-mana_cost = 15.0
+mana_cost = 0.0
 ranged = true
-channel_seconds = 3.0
-channel_tick_seconds = 1.0
-effects = Array[ExtResource("e")]([SubResource("eff_0"), SubResource("eff_1")])
+channel_seconds = 30.0
+channel_tick_seconds = 0.5
+held = true
+effects = Array[ExtResource("e")]([SubResource("eff_0")])
 hitbox = SubResource("hb")

@@ -28,44 +28,57 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 	var c := {"id": id, "P": P, "a": a, "from": from, "to": to, "side": side, "ct": 0, "rng": RandomNumberGenerator.new()}
 	(c.rng as RandomNumberGenerator).seed = hash([id, from, to])
 	var hand := from + Vector2(cos(a), sin(a)) * 3.0
+	if held.is_valid():
+		world = world.duplicate()
+		world.held = held # a held channel's look lasts while it flows (Suffocate)
 	# Push abilities turn enemy flame back (in their first frames, or while held: air physics phase 2).
 	if id in [&"A01", &"A05"]:
 		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0})
-	elif id == &"A02":
+	elif id == &"A02" or id == &"A25":
 		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0, "held": held, "aim": aim})
 	match id:
-		&"A01":
+		&"A01", &"A24":
 			air.add_front({"ox": hand.x, "oy": hand.y, "a": a, "c": P.spd, "th": 3.0, "s0": P.str, "range": P.range,
 					"span": P.arc * PI / 360.0, "carry": P.carry, "wake": 0.2, "side": side})
 			var life := maxi(1, roundi(P.range / (P.spd * 0.6)))
 			for sg in [-1.0, 1.0]:
 				air.add_el({"k": "vort", "x": hand.x - sin(a) * 2.5 * sg, "y": hand.y + cos(a) * 2.5 * sg, "gam": -sg * P.eddy, "rc": 2.0,
 						"dx": cos(a) * P.spd * 0.6, "dy": sin(a) * P.spd * 0.6, "life": life, "fin": 4, "fout": 18, "side": side})
-		&"A02":
+		&"A02", &"A25":
 			air.runners.append(func(_f: int) -> bool:
 				if not held.is_valid() or not bool(held.call()):
 					return false
 				var rng: RandomNumberGenerator = c.rng
 				var aa := float(aim.call()) if aim.is_valid() else float(c.a)
+				# From the caster as it is now (2026-12-06, user: Airflow's air didn't come
+				# out of the middle of the hero once he had moved).
+				var now_at = world.pos.call(caster_id) if world.has("pos") and caster_id >= 0 else null
+				if now_at is Vector2:
+					c.from = now_at
 				var hnd: Vector2 = c.from + Vector2(cos(aa), sin(aa)) * 3.0
 				var n: float = P.rate
 				while n > 0.0:
 					if n < 1.0 and rng.randf() > n:
 						break
 					n -= 1.0
-					var ang: float = aa + (rng.randf() - 0.5) * float(P.cone) * PI / 180.0
+					# Even on both sides of the aim, each puff curling outward (2026-12-06,
+					# user: it looked lopsided).
+					c.ct = -int(c.ct) if int(c.ct) != 0 else 1
+					var sg := float(c.ct)
+					var ang: float = aa + sg * rng.randf() * 0.5 * float(P.cone) * PI / 180.0
 					var v: Vector2 = Vector2(cos(ang), sin(ang)) * float(P.spd)
-					air.add_el({"k": "blob", "x": hnd.x + v.x, "y": hnd.y + v.y, "vx": v.x, "vy": v.y, "dx": v.x, "dy": v.y, "str": 1.0,
-							"rc": P.size, "gam": (rng.randf() - 0.5) * 2.0 * P.curl, "life": maxi(1, roundi(P.range / P.spd)),
+					air.add_el({"k": "blob", "x": hnd.x, "y": hnd.y, "vx": v.x, "vy": v.y, "dx": v.x, "dy": v.y, "str": 1.0,
+							"rc": P.size, "gam": -sg * rng.randf() * P.curl, "life": maxi(1, roundi(P.range / P.spd)),
 							"fin": 4, "fout": 14, "side": side})
 				return true)
 		&"A05":
 			air.add_front({"ox": hand.x, "oy": hand.y, "a": a, "c": P.spd, "th": P.thick, "s0": P.str, "range": P.range,
 					"span": P.arc * PI / 360.0, "wake": 0.3, "carry": P.carry, "side": side})
 		&"A06":
-			var t0 := from + Vector2(cos(a), sin(a)) * AirField.CELLS_PER_TILE # a tile ahead of the hero, as the host (2026-12-01)
-			air.add_el({"k": "vort", "x": t0.x, "y": t0.y, "gam": P.spin, "q": -P.pull, "rc": P.rc, "lift": P.lift,
-					"life": maxi(1, roundi(P.dur * 60.0)), "vis": "vortex", "side": side})
+			# At the aim, where the host pulls and the area is shown (2026-12-06, user: it was
+			# drawn a tile ahead of the hero); it lasts through its three pulls.
+			air.add_el({"k": "vort", "x": to.x, "y": to.y, "gam": P.spin, "q": -P.pull, "rc": P.rc, "lift": P.lift,
+					"life": maxi(1, roundi((AirEntities.VORTEX_PULL_EVERY * 2.0 + 0.6) * 60.0)), "vis": "vortex", "side": side})
 		_:
 			_more(air, id, P, c, from, to, a, hand, side, caster_id, world)
 	return c
@@ -223,9 +236,13 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 					"life": _secs(2.0), "vis": "updraft", "side": side})
 		&"A12": # Suffocate: air spun out of a wide sphere round the target and held out
 			var tg := _pos(world, target_id, to)
-			air.add_el({"k": "void", "no_ally": true, "damp": true, "x": tg.x, "y": tg.y, "rc": P.rv * 0.8, "rv": P.rv, "ox": P.left,
-					"q": P.push, "life": _secs(P.dur), "fin": 15, "fout": 25, "vis": "suffocate", "side": side,
+			air.add_el({"k": "void", "tgt": target_id, "no_ally": true, "damp": true, "x": tg.x, "y": tg.y, "rc": P.rv * 0.8, "rv": P.rv, "ox": P.left,
+					"q": P.push, "life": _secs(1.0) + 25, "fin": 15, "fout": 25, "vis": "suffocate", "side": side,
 					"follow": func(e: Dictionary) -> void:
+						# Held (2026-12-06, user): the sphere stays while Square is held.
+						var hd: Callable = world.get("held", Callable())
+						if hd.is_valid() and bool(hd.call()):
+							e.life = maxi(int(e.life), int(e.age) + int(e.fout) + 2)
 						var p := _pos(world, target_id, Vector2(e.x, e.y))
 						e.x = p.x
 						e.y = p.y})
@@ -266,10 +283,12 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 						e.y = lerpf(float(e.y), p.y, 0.3)})
 		&"A13": # Cyclone Spin: rings of spinning air thrown out all round
 			var n := roundi(float(P.rings))
-			var g := _secs(P.gap)
+			# Every ring thrown as the spin starts (2026-12-06, user: a second round of
+			# rings came after the spin): a few frames apart, not P.gap.
+			var g := 3
 			for k in n:
 				air.add_front({"ox": from.x, "oy": from.y, "a": 0.0, "c": P.spd, "th": 4.0, "s0": P.str, "range": P.range,
-						"spin": P.spin, "wake": 0.15, "carry": P.carry, "delay": k * g, "side": side})
+						"spin": P.spin, "wake": 0.15, "carry": P.carry, "delay": k * g, "side": side, "thin": true})
 		&"A18": # Pressure Lock: a ring closing in, then the air pressed down and held
 			var r0 := float(P.R) * 1.6
 			var pe := [null]
@@ -314,7 +333,7 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 							0.0, 0.0, 0.0, 120.0)
 				return true)
 		&"A15", &"A21": # Hurricane (and the Eye of the Storm): a huge slow spin, rain and gusts
-			var L := _secs(P.dur)
+			var L := _secs(AirEntities.HURRICANE_SECONDS) # as long as the host's storm (3 s since 2026-12-06)
 			var h := air.add_el({"k": "vort", "x": to.x, "y": to.y, "gam": P.spin, "q": -0.15, "rc": P.R * 0.3, "lift": 0.15,
 					"life": L, "fin": 40, "fout": 50, "vis": "hurricane", "R": P.R, "side": side})
 			var eye := id == &"A21" or bool(world.get("eye", false))

@@ -3435,7 +3435,7 @@ func _tick_periodic_buffs() -> void:
 		if not a is Hero:
 			continue
 		var h := a as Hero
-		var hovering := h.buffs.hovers(now)
+		var hovering := h.buffs.hovers(now) or AirMove.hovers(h, now) # Weightless too (2026-12-06)
 		if h.was_hovering and not hovering and not h.move.falling() and not h.move.gliding:
 			var t := h.tile()
 			if not grid.has_tile(t) or (grid.hoverable(t) and not grid.is_walkable(t)):

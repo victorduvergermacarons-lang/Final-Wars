@@ -825,8 +825,8 @@ func point_for(ability: AbilityDef) -> Vector2:
 ## Dashes (Flame Dash, Air Step, Ice Slide, Lunge…) go the way you walk, not where
 ## you aim or at a target (2026-11-22, user request).
 static func is_dash(ability: AbilityDef) -> bool:
-	if ability.hitbox != null and ability.hitbox.shape == HitboxDef.Shape.DASH:
-		return true
+	if ability.hitbox != null and ability.hitbox.shape in [HitboxDef.Shape.DASH, HitboxDef.Shape.BLINK]:
+		return true # a blink too (Wind Walk, 2026-12-06): the way you move, else the way you face
 	return ability.effects.any(func(e): return e != null and e.kind in [AbilityEffect.Kind.DASH, AbilityEffect.Kind.DASH_TO])
 
 
@@ -1168,6 +1168,15 @@ func release_button(slot: int) -> void:
 	# A hold still recharging when let go: the button's tap goes instead, so the press
 	# does something (2026-12-04); with no tap, the host says why.
 	var hold_waits: bool = not g.is_empty() and not _ready_soon(g.ability) 			and (p.entry.has("tap") or p.entry.has("combo"))
+	# A hold that must never become its tap (2026-12-06, user: holding for Weightless
+	# set off Air Step's dash): held past a tap and still recharging, it only says so.
+	# A hold shown whole (Weightless) goes off only once held its full time (2026-12-06,
+	# user: a short hold set it off); let go before, nothing (a quick tap is still the tap).
+	if not g.is_empty() and p.entry.get("hold_full", false):
+		return
+	if hold_waits and p.entry.get("hold_only", false):
+		_say_not_ready(g.ability)
+		return
 	if not g.is_empty() and not hold_waits:
 		kit_fire(g.ability, aimed(p.entry, "hold_aim", g.ability), 0.0, g.size)
 	elif p.entry.has("tap"):
@@ -1188,6 +1197,14 @@ func _growing(p: Dictionary) -> Dictionary:
 	if p.entry.has("grow"):
 		var lo := float(p.entry.get("min", ElementKits.hold_min_size()))
 		return {"ability": p.entry.grow, "size": lerpf(lo, 1.0, clampf(held / full, 0.0, 1.0))}
+	if p.entry.has("hold") and p.entry.has("min_hold"):
+		# Held at least min_hold to go off at all, then growing to full at its "seconds"
+		# (Tornado, 2026-12-06: 4 tiles at 1 s, its whole path 3 s later); let go before: the tap.
+		var mh := float(p.entry.min_hold)
+		if held < mh:
+			return {}
+		var tt := clampf((held - mh) / maxf(full - mh, 0.01), 0.0, 1.0)
+		return {"ability": p.entry.hold, "size": lerpf(float(p.entry.get("min", ElementKits.hold_min_size())), 1.0, tt)}
 	if p.entry.has("hold"):
 		var tap := ElementKits.tap_seconds() if p.entry.has("tap") or p.entry.has("combo") else 0.0
 		if held < tap:
@@ -1288,6 +1305,23 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		point = forward_point(hero, ability)
 	else:
 		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
+	if p.entry.has("path"):
+		# Shown as the area it travels over (2026-12-06, user: Tornado showed a small area
+		# round the hero, Storm Front a circle): a copy with a rectangle hitbox, preview only.
+		var hb := HitboxDef.new()
+		hb.shape = HitboxDef.Shape.RECT
+		hb.reach = float(p.entry.path.get("range", 10.0))
+		hb.width = float(p.entry.path.get("width", 1.0))
+		if p.entry.path.has("air"):
+			# From the Air look's own numbers at the hero's Air Mastery (Storm Front's wall).
+			var P := AirSettings.settings(StringName(p.entry.path.air), Mastery.total(hero, "Air", session.now()))
+			hb.reach = (float(P.range) + 3.0) / AirField.CELLS_PER_TILE
+			hb.width = float(P.width) / AirField.CELLS_PER_TILE
+		var g := _growing(p)
+		if not g.is_empty() and p.entry.has("min_hold"):
+			hb.reach *= float(g.size) # the Tornado goes further the longer it is held
+		ability = ability.duplicate()
+		ability.hitbox = hb
 	var pv := AimPreview.preview(session.grid(), session.rules(), session.actors(), hero, ability, point,
 			null, session.now())
 	if ability.id == &"F16" and view != null:
@@ -1295,12 +1329,33 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		view.fire.hold_inferno(hero.id, point, hero.move.ground_h, ability.block_circle,
 				Mastery.total(hero, "Fire", session.now()))
 	client.aim = {"ability": ability, "tiles": pv.tiles, "point": point, "valid": true, "hold": true,
-			"color": HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array())}
+			"color": HOLD_HELP_COLOR if helps_allies(ability) else HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array())}
 	return true
 
 
 ## The growing area of a held ability.
 const HOLD_AIM_COLOR := Color(1.0, 0.15, 0.1, 0.45)
+## The area of a held ability that only helps (2026-12-06, user: Weightless showed red).
+const HOLD_HELP_COLOR := Color(0.2, 0.55, 1.0, 0.45)
+## Abilities run by the Air rules that only help (no effects to read): Air Step's glide,
+## Sky Dancer, Weightless.
+const RULES_HELPERS := [&"A03", &"A19", &"A20"]
+
+
+## True for an ability that only buffs, heals or shields (itself or allies): its held
+## area is drawn blue, not red.
+static func helps_allies(ability: AbilityDef) -> bool:
+	if ability.id in RULES_HELPERS:
+		return true
+	if ability.gameplay_by_rules or ability.target == AbilityDef.TargetType.ENEMY or ability.effects.is_empty():
+		return false
+	for e in ability.effects:
+		if not e.kind in [AbilityEffect.Kind.HEAL, AbilityEffect.Kind.BUFF, AbilityEffect.Kind.RESTORE_MANA,
+				AbilityEffect.Kind.HEAL_OVER_TIME, AbilityEffect.Kind.SHIELD, AbilityEffect.Kind.RESURRECT]:
+			return false
+		if e.kind == AbilityEffect.Kind.BUFF and e.buff != null and e.buff.is_debuff:
+			return false
+	return true
 
 
 func _clear_hold_aim() -> void:
@@ -1391,6 +1446,8 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 	if ability.targeting == AbilityDef.TargetingMode.SELF or (ability.hitbox != null \
 			and ability.hitbox.shape in [HitboxDef.Shape.NONE, HitboxDef.Shape.SELF_CIRCLE]):
 		intent.target = hero.id
+		if e.has("path"):
+			intent.aim = point_for(ability) # Tornado goes along the path shown (2026-12-06)
 	elif e.get("forward", false):
 		intent.aim = forward_point(hero, ability.sized(size) if size < 1.0 else ability)
 	elif e.get("in_front", false):

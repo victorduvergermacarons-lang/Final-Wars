@@ -156,7 +156,7 @@ static func _update_ground(actor: Actor, grid: GridModel, md: MovementDef, flyin
 		return false # over a gap: it keeps the height it left from
 	if AirMove.is_kind(actor, now, "sky") and not grid.has_tile(m.to_tile):
 		return false # flying over a hole
-	if grid.hoverable(m.to_tile) and actor.buffs.hovers(now) and not m.falling():
+	if grid.hoverable(m.to_tile) and (actor.buffs.hovers(now) or AirMove.hovers(actor, now)) and not m.falling():
 		return false # hovering over water or a hole keeps its height
 	var h := grid.height_at(m.to_tile)
 	if h == m.ground_h:
@@ -202,7 +202,7 @@ static func blocks(grid: GridModel, t: Vector2i, from_h: int, jump: int, flying:
 static func resolve_terrain(actor: Actor, grid: GridModel, flying := false, glide := false, now := 0.0) -> void:
 	var m := actor.move
 	var over_props := flying and actor is Hero
-	var hover := actor.buffs.hovers(now) or AirMove.is_kind(actor, now, "scooter")
+	var hover := actor.buffs.hovers(now) or AirMove.is_kind(actor, now, "scooter") or AirMove.hovers(actor, now)
 	var sky := AirMove.is_kind(actor, now, "sky")
 	glide = glide or AirMove.is_kind(actor, now, "glide") # Air Step and Weightless cross holes
 	var r := m.radius

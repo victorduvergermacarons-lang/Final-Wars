@@ -6,4 +6,5 @@
 script = ExtResource("1_buff")
 id = &"suffocating"
 display_name = "Suffocation"
-duration_seconds = 45
+duration_seconds = 30
+free_abilities = Array[StringName]([&"A12"])

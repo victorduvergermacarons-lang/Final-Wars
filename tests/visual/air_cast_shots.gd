@@ -48,6 +48,44 @@ func _run() -> void:
 	dd.stats = StatBlock.make({Stat.Id.HP: 100000})
 	dd.aggro_radius = 0
 	var foe := sim.add_enemy(dd, t + Vector2i(3, 0))
+	# AIR_SPIN=1 (2026-12-06): Cyclone Spin's rings, with no water about.
+	if OS.get_environment("AIR_SPIN") == "1":
+		TreeRules.master(hero, ContentDB.abilities[&"A13"])
+		await _frames(30)
+		hero.mana = hero.current_stats(sim.now).mana
+		game.session.send_intent({"type": "cast", "ability": &"A13", "target": hero.id})
+		for at in [8, 16, 30]:
+			await _frames(8 if at < 30 else 14)
+			get_viewport().get_texture().get_image().save_png(out_dir + "spin_%03d.png" % at)
+		get_tree().quit()
+		return
+	# AIR_FLOW=1 (2026-12-06): Airflow held, its air even on both sides of the aim.
+	if OS.get_environment("AIR_FLOW") == "1":
+		TreeRules.master(hero, ContentDB.abilities[&"A25"])
+		await _frames(30)
+		hero.mana = hero.current_stats(sim.now).mana
+		game.session.send_intent({"type": "cast", "ability": &"A25", "target": -1, "aim": foe.move.pos})
+		for at in [20, 40, 80]:
+			await _frames(20 if at < 80 else 40)
+			get_viewport().get_texture().get_image().save_png(out_dir + "flow_%03d.png" % at)
+		get_tree().quit()
+		return
+	# AIR_LIFT=1 (2026-12-06): a boar thrown up by Updraft, a few levels up and turned a
+	# quarter round (head up), against one only pushed along the ground.
+	if OS.get_environment("AIR_LIFT") == "1":
+		var boar := sim.add_enemy(ContentDB.enemies[&"boar"], t + Vector2i(0, -3))
+		boar.def.aggro_radius = 0
+		sim.remove_enemy(foe.id)
+		TreeRules.master(hero, ContentDB.abilities[&"A16"])
+		await _frames(30)
+		get_viewport().get_texture().get_image().save_png(out_dir + "lift_00.png")
+		hero.mana = hero.current_stats(sim.now).mana
+		game.session.send_intent({"type": "cast", "ability": &"A16", "target": boar.id, "aim": boar.move.pos})
+		for at in [10, 30, 60, 100]:
+			await _frames(10 if at == 10 else (20 if at == 30 else (30 if at == 60 else 40)))
+			get_viewport().get_texture().get_image().save_png(out_dir + "lift_%03d.png" % at)
+		get_tree().quit()
+		return
 	for id in [&"A01", &"A02", &"A05"]:
 		TreeRules.master(hero, ContentDB.abilities[id])
 	await _frames(30)

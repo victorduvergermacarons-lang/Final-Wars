@@ -216,6 +216,14 @@ func cooldown_multiplier(now: float, tree := "") -> float:
 	return m
 
 
+## True while an active buff lets this ability go with no cooldown (BuffDef.free_abilities).
+func frees_cooldown(now: float, ability_id: StringName) -> bool:
+	for d in _active_defs(now):
+		if ability_id in d.free_abilities:
+			return true
+	return false
+
+
 ## % of max Mana restored per second by active buffs.
 func mana_regen_percent(now: float) -> float:
 	var p := 0.0

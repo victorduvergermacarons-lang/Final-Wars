@@ -3102,6 +3102,124 @@ system. Checklist: `docs/playtest-checklist-earth-bench.md`; screenshots beside 
 - Tests: `tests/unit/test_earth_bench.gd`, new cases in `test_hero_animator.gd`, `test_stance_ultimates.gd`,
   `test_earth_tanking.gd`, `test_first_abilities.gd`.
 
+## Air kit round 4 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after playing round 3. Replaces round 3's Cross buttons:
+
+| Air | Cross | | Gale | Cross |
+|---|---|---|---|---|
+| Air | Air Step · hold Weightless | | Gale | Wind Walk (no hold) |
+
+- **The Gale ultimate is Suffocation** (A26, was "Suffocating Grip"; its scroll
+  `suffocation_scroll`). In its state **Suffocate has no cooldown** (`BuffDef.free_abilities`
+  on `suffocating`, `ActiveBuffs.frees_cooldown`): pressed again and again, on one enemy or
+  the next (only the global cooldown between presses).
+- **Weightless on Air's Cross held;** a held Cross never sets off Air Step's dash, even
+  when Weightless is still recharging (kit key `hold_only`: no fall back to the tap).
+- **Airflow (A25)** shows its air (Gust's look and push turning, held while it flows) and has
+  an 8 s cooldown (1 s, so it was always ready after its 4 s flow).
+- **Tornado** shows its path while held: a line 13.5 tiles long, 1 wide, from the hero along
+  the aim (kit key `path`; a preview-only copy with a line hitbox).
+- **Units in the air** (Updraft, Wind Snare, a Tornado's catch) are drawn turned a quarter
+  round about their middle, head up (`WorldView._draw_creature`), eased in over the rise;
+  pushed units stay as they are. Updraft lifts them about 2 levels as drawn
+  (`WorldView.UPDRAFT_UP` 12 bench px; the bench's 78 threw them off screen). Shots:
+  `AIR_LIFT=1` in `tests/visual/air_cast_shots.tscn`.
+- **Cyclone Spin** throws all its rings as the spin starts, 3 frames apart (they followed
+  0.25 s apart, a second round after the spin).
+- **Icons:** Wind Fists (A24) is Fire Punch's fist and Air Blade (A22) the lightning row's
+  slash, recoloured to the Air row's blues (from `art-drafts` `icons/`; not on that branch).
+- Sheet: `tools/once/air_kit_round4_sheet.ps1`. Tests in `test_element_kits.gd`,
+  `test_air_abilities.gd`, `test_icons.gd`.
+
+## Air kit round 5 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after round 4. The Air kit now:
+
+| Air | Square | Triangle | Cross | Circle | Ultimate |
+|---|---|---|---|---|---|
+| Air | Wind Fists · hold Vortex | Air Blast · held Airflow | Air Step · hold 4 s Weightless | Air Palm · hold Updraft | Hurricane |
+| Gale | Wind Fists · hold Vortex | Air Blade · hold Wind Snare | Wind Walk · hold Storm Front | Cyclone Spin · hold Tornado | Suffocation |
+| Suffocation (45 s) | Suffocate | Pressure Lock | Wind Walk · hold Storm Front | Cyclone Spin · hold Tornado | |
+
+- **Suffocate** (A12) is a drain on each press again, like the old held Suffocating Grip:
+  0.25 power, all of it healing the hero (lifesteal 100%), no mana, no stun, no channel;
+  free of cooldown in Suffocation, so pressing again and again keeps draining (4 presses a
+  second with the 0.25 s global cooldown: about the old grip's 1.0 power a second). Its
+  look on an enemy lasts a second past the last press instead of a new sphere each press.
+- **Stolen Breath** is off the buttons (Test grid): in Suffocation, Circle stays Cyclone
+  Spin, the push all round you. **Pressure Lock** cooldown 17.5 s (35).
+- **Held areas that only help are blue** (`PlayerInput.helps_allies`, `HOLD_HELP_COLOR`):
+  only heals, buffs (not debuffs), shields, mana or revives, plus Weightless, Air Step and
+  Sky Dancer (run by the Air rules); everything else stays red.
+- **Airflow's air** comes from where the hero is now (it stayed where the flow began) and
+  its puffs alternate sides of the aim, each curling outward. Shots: `AIR_FLOW=1` in
+  `tests/visual/air_cast_shots.tscn`.
+- **Wind Fists:** a fifth of Fire Punch's damage (power 0.1) and a small Air Palm puff on
+  each punch (`AirSettings` A24).
+- Sheet: `tools/once/air_kit_round5_sheet.ps1`.
+
+## Air kit round 6 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after round 5 (buttons as round 5, but Suffocation's Square is held):
+- **Vortex** (A06) is drawn at the aimed point, where the host pulls and the red area shows
+  (it was drawn a tile ahead of the hero). It pulls enemies within 2.5 tiles a tile inward
+  **three times**, 0.8 s apart (`AirEntities.add_vortex`, kind "vortex"); the cast's hit
+  goes with the first, the later pulls hit at x1.5 and x1.8 its power
+  (`VORTEX_POWERS`; the cast's own hit lands about a third above its power).
+- **Air Blast** knocks back 2 tiles (3).
+- **Weightless** goes off only when Cross is held its full 4 s; let go earlier, nothing
+  (kit entries with `hold_full`); it lasts 10 s (20).
+- **Cyclone Spin** throws 2 weaker rings (3-4).
+- **Tornado** cooldown 22.5 s (45), and it goes along the path shown: the cast now carries
+  the aim (a self ability with a `path` sends `aim`; it went the way the hero faced).
+- **Suffocate** (A12) is **held**: a channel up to 30 s while Square is held in Suffocation
+  (kit `held`, `held_aim` "enemy"), 0.3 power every 0.5 s, a tenth healing the hero
+  (lifesteal 0.1), no mana, no cooldown in the state; its sphere stays while held.
+- **Pressure Lock** cooldown 8.75 s (17.5); **Suffocation** lasts 30 s (45).
+- Sheet: `tools/once/air_kit_round6_sheet.ps1`.
+
+## Air kit round 7 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after round 6:
+- **Hurricane** lasts 3 s (6; `AirEntities.HURRICANE_SECONDS`, the look too); the Eye of the
+  Storm spirals enemies in twice as fast so they still reach the eye.
+- **Less lag** (measured with `AIR_ONLY=A15,A13 AIR_REAL=1 AIR_MASTERY=1000` in
+  `tests/visual/air_bench.tscn`, which now prints each ability's air time): rain drops sample
+  the wind on the streaks' 4-cell grid (each drop was sampled exactly), particles other than
+  mist too; at most 150 steam (350) and 260 wind streaks (420); the Hurricane's rain and
+  gusts halved. Hurricane: particle work 55 → 10 ms a frame, frames 119 → 64 ms on this
+  machine's bench (which runs about 27 ms with no air); Cyclone Spin 116 → 53 ms.
+- **Cyclone Spin** draws a third fewer dots on its rings (front key `thin`).
+- **Weightless** hovers over rivers and holes, not walls (`AirMove.hovers`, read by
+  `Mover.blocks` / `_update_ground` and the hover landing in `WorldSim`).
+- **Tornado:** each enemy is caught at most 3 times: spun 0.8 s, thrown 1.5 tiles out, free
+  0.4 s before it can be caught again (`AirEntities.TORNADO_*`); it isn't carried all the way.
+- Sheet: `tools/once/air_kit_round7_sheet.ps1`.
+
+## Air kit round 8 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after round 7:
+- **Cyclone Spin's look:** what showed were the wind streaks its rings stir up, not the ring
+  dots: around a `thin` front a quarter of the streaks spawn, and its rings draw every other
+  dot in one layer (a quarter of the dots). Shots: `AIR_SPIN=1` in
+  `tests/visual/air_cast_shots.tscn`.
+- **Storm Front** shows the rectangle its wall sweeps while held (kit `path` {"air": "A17"}:
+  its look's range + 3 cells long, its width wide, at the hero's Air Mastery).
+- **Air Blade** a third shorter and slower: range 4 (6), 12 tiles/s (18); its look too.
+- **Wind Snare** (and any Air shot without a sprite) is drawn white with a blue rim, not as
+  a fireball.
+- **Tornado** goes as far as it is held: Circle held at least 1 s (`min_hold`; earlier, the
+  tap), 4 tiles at 1 s, its whole 13.5 tiles at 4 s, where it goes off by itself; the
+  preview grows with it (`AirEntities.tornado_seconds(size)`).
+- **Bosses and large enemies** (elite, dungeon boss, immobile, a body of several tiles:
+  `AirEntities.too_big`) aren't thrown up or carried: stunned where they stand
+  (`air_stunned`) half as long: 1 s for Updraft, 0.4 s for each Tornado catch.
+- **Wind Walk** blinks the way you move (else the way you face), like a dash
+  (`PlayerInput.is_dash` counts blinks), and lands behind an enemy on its spot
+  (`AbilityResolver._past_units`, up to 1.5 tiles on).
+- Sheet: `tools/once/air_kit_round8_sheet.ps1`.
+
 ## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; built 2026-12-06, see **Water bench port**)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
@@ -4087,6 +4205,11 @@ F. 15 debug console · 16 docs + playtest checklist.
 | 2026-12-06 | On ground at level 0 the Sinkhole's hole stays open for the host's 2 s | The terrain system can't go below 0, so the map doesn't drop there; the hole is look only on such ground. |
 | 2026-12-06 | Earth's five stances draw nothing of their own (stance look "none") | The doc: no stance visuals for Earth or Quake; the stance look is the Stone Skin shell. Without the old recolours they had fallen back to the faint "not approved" ring. |
 | 2026-12-06 | A taunt event carries its seconds; an Earth taunt draws a red "!" over the enemy | Taunts aren't in snapshots; the event reaches every client, so the mark is built from it, as the doc keeps the "!" and drops the red area. |
+| 2026-12-06 | Air kit round 8: Cyclone Spin's streaks and dots to a quarter; Storm Front's swept rectangle shown; Air Blade range 4, 12 tiles/s; Wind Snare drawn white and blue; the Tornado goes as far as it is held (4 tiles at 1 s, the whole path at 4 s); bosses and large enemies stunned in place half as long instead of lifted; Wind Walk the way you move, landing behind enemies | User requests. My readings: "it" (bosses stunned) = Updraft and the Tornado; "large" = a body of several tiles, plus elites, dungeon bosses and immobile enemies. Mine: a quarter (the user saw no change at a third: the streaks were what showed); up to 1.5 tiles past an enemy. |
+| 2026-12-06 | Air kit round 7: Hurricane 3 s and lighter (rain and particles on a coarser wind grid, fewer steam and streaks, half the rain); Cyclone Spin a third fewer dots; Weightless hovers over rivers and gaps; the Tornado catches each enemy at most 3 times | User requests. Mine: the Eye spirals in twice as fast; carry 0.8 s, throw 1.5 tiles, 0.4 s before a new catch; caps 150 steam and 260 streaks. |
+| 2026-12-06 | Air kit round 6: Vortex drawn where it pulls, three pulls each harder; Air Blast 2 tiles; Weightless only on a full 4 s hold, 10 s; Cyclone Spin 2 weaker rings; Tornado 22.5 s and along the path shown; Suffocate held to drain (10% back); Pressure Lock 8.75 s; Suffocation 30 s | User requests. My reading: "cyclone spin's direction shown in red" = the Tornado held on Circle (the only red line there). Mine: pulls 0.8 s apart at x1.5 and x1.8; Weightless 10 s; 2 rings; Suffocate 0.3 power every 0.5 s with 10% lifesteal, up to 30 s. |
+| 2026-12-06 | Air kit round 5: Vortex on Square held in both stances, Storm Front on Wind Walk held, Weightless held 4 s; Suffocate a drain on each press; Pressure Lock 17.5 s; Stolen Breath off the buttons (Cyclone Spin stays on Circle in Suffocation); held areas that only help drawn blue; Airflow's air from the hero, even on both sides; Wind Fists a fifth of Fire Punch with a puff | User requests. Mine: the push round the player is Cyclone Spin (already Gale's Circle) rather than a new ability; Suffocate 0.25 power with full lifesteal, no mana, no stun (a stun on every press would lock enemies); "helps" = only heal, buff, shield, mana, revive effects, plus the Air rules' glides. |
+| 2026-12-06 | Air kit round 4: the Gale ultimate renamed Suffocation, Suffocate free of cooldown in its state; Weightless on Air's Cross held (Gale's Cross only Wind Walk) and holding never dashes; Airflow's look and an 8 s cooldown; Tornado's path shown while held; units in the air turned head up and Updraft lower; Cyclone Spin's rings all at the start; icons for Wind Fists and Air Blade | User requests. My readings: "first instance" = the Air stance, so Weightless moved off Gale's Cross; "always available" = its 1 s cooldown. Mine: 8 s; the path 13.5 x 1 tiles (its 5 s at 2.5 tiles/s from a tile ahead); the quarter turn for every unit drawn up in the air (lifted, snared, caught), not pushed ones; about 2 levels; recoloured icons (the Air row has none left). |
 | 2026-12-06 | Air kit round 3: Storm Front on Air's Square hold, Airflow replaces Gust on Air's Triangle held; Gale: Wind Fists / hold Vortex, Air Blade / hold Wind Snare, Wind Walk / hold Weightless (its circle shown while held) on Cross; the Gale ultimate opens a 45 s Suffocation state (Suffocate, Pressure Lock, Stolen Breath on Square, Triangle, Circle); Wind Walk lands short of a blocked spot | User requests and answers (45 s; that button layout; Cross keeps Wind Walk). Mine: Suffocating Grip (A26) becomes the ultimate that opens the state (60 s cooldown, the old ultimate's bar); Suffocate a 12 s ordinary ability; the circle shown whole, not growing; a blocked blink stops at the nearest free spot on its line. See **Air kit round 3**. |
 | 2026-12-06 | A boar in Greenfields at (6, 27), by the Millbrook gate, so quest 1-01's 2 boars can be found; Millbrook keeps its 1 wolf and 1 boar | User request (none added in Millbrook). Mine: the tile, 7 tiles from the nearest wolves. Kill objectives count in any zone. |
 | 2026-12-06 | Enemies come back 2 min after dying (was 30-60 s), and every dead enemy comes back at once when no hero is in its zone | User request. Mine: the 2 min is the `EnemyDef` default and replaces the shorter timers (Brute, Skirmisher, Husk, Hound, Stag); longer ones stay (Grizzlehide 5 min, the drake 15 min); not in dungeons (their copies keep their rules) nor for debug spawns and summoned adds; a sleeping zone makes them due and they appear on its first tick awake (`WorldSim._respawn_when_empty`). Tests in `test_zone_sleep.gd`. |

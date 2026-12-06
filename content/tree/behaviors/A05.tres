@@ -14,7 +14,7 @@ power = 0.6
 [sub_resource type="Resource" id="Resource_l5y0l"]
 script = ExtResource("1_h8qdt")
 kind = 11
-base_amount = 3.0
+base_amount = 2.0
 impact_damage = 25.0
 
 [resource]

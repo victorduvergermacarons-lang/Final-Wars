@@ -179,6 +179,12 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 		out.min = float(raw.min)
 	if raw.get("hold_full", false):
 		out.hold_full = true # its area shown whole while held, not growing (Weightless)
+	if raw.has("min_hold"):
+		out.min_hold = float(raw.min_hold) # held this long before the hold goes off at all (Tornado)
+	if raw.has("path"):
+		out.path = raw.path # shown while held: the line it travels, {"range", "width"} (Tornado)
+	if raw.get("hold_only", false):
+		out.hold_only = true # held past a tap, never falls back to the tap (Air Step's dash)
 	for key in ["tap_aim", "hold_aim", "held_aim"]:
 		if raw.has(key):
 			out[key] = str(raw[key]) # "enemy" or "self" (2026-11-30)

@@ -9,12 +9,19 @@ extends RefCounted
 const S := {
 	&"A01": {"s0": {"str": 3.0, "spd": 2.0, "range": 30.0, "arc": 34.0, "carry": 0.30, "eddy": 0.9},
 			"m1": {"str": 4.2, "spd": 2.6, "range": 42.0, "arc": 40.0, "carry": 0.45, "eddy": 1.4}},
+	# Wind Fists (A24, a kit move): a small Air Palm on each punch (2026-12-06, user).
+	&"A24": {"s0": {"str": 1.6, "spd": 2.4, "range": 22.0, "arc": 40.0, "carry": 0.2, "eddy": 0.6},
+			"m1": {"str": 2.2, "spd": 2.8, "range": 30.0, "arc": 44.0, "carry": 0.3, "eddy": 0.9}},
 	&"A02": {"s0": {"spd": 1.8, "cone": 24.0, "range": 44.0, "size": 3.0, "rate": 0.5, "curl": 0.15},
 			"m1": {"spd": 2.6, "cone": 30.0, "range": 68.0, "size": 3.8, "rate": 0.7, "curl": 0.25}},
+	# Airflow (A25, a kit move): Gust's look, its air flowing while held (2026-12-06, user: it
+	# showed nothing).
+	&"A25": {"s0": {"spd": 1.8, "cone": 24.0, "range": 52.0, "size": 3.0, "rate": 0.6, "curl": 0.15},
+			"m1": {"spd": 2.6, "cone": 30.0, "range": 68.0, "size": 3.8, "rate": 0.8, "curl": 0.25}},
 	&"A03": {"s0": {"dur": 10.0, "top": 0.6, "acc": 0.05, "fric": 0.09, "start": 2.0, "burst": 1.2, "puff": 1.6, "puffR": 6.0, "chain": 0.45, "regain": 0.02},
 			"m1": {"dur": 10.0, "top": 0.8, "acc": 0.07, "fric": 0.07, "start": 2.4, "burst": 1.5, "puff": 2.4, "puffR": 9.0, "chain": 0.5, "regain": 0.025}},
-	&"A22": {"s0": {"str": 2.4, "spd": 3.0, "width": 24.0, "range": 100.0, "cut": 0.8, "gap": 0.4},
-			"m1": {"str": 3.2, "spd": 5.0, "width": 30.0, "range": 128.0, "cut": 1.0, "gap": 0.6}},
+	&"A22": {"s0": {"str": 2.4, "spd": 2.0, "width": 24.0, "range": 67.0, "cut": 0.8, "gap": 0.4},
+			"m1": {"str": 3.2, "spd": 3.33, "width": 30.0, "range": 85.0, "cut": 1.0, "gap": 0.6}},
 	&"A04": {"s0": {"spd": 1.6, "R": 3.0, "range": 96.0, "height": 18.0, "dur": 5.0, "spin": 1.6, "heat": 30.0, "cool": 0.08},
 			"m1": {"spd": 2.0, "R": 5.5, "range": 112.0, "height": 24.0, "dur": 5.0, "spin": 2.2, "heat": 45.0, "cool": 0.12}},
 	&"A07": {"s0": {"draw": 1.2, "rate": 0.25, "rv": 9.0, "left": 0.45, "max": 2.0},
@@ -39,16 +46,16 @@ const S := {
 			"m1": {"dur": 10.0, "height": 28.0, "top": 1.3, "acc": 0.025, "drag": 0.012, "swoop": 16.0, "trail": 1.8, "down": 0.8, "lag": 0.25, "rev": 0.2}},
 	&"A10": {"s0": {"spin": 2.6, "pull": 0.7, "rc": 3.5, "lift": 0.7, "dur": 4.0, "drift": 0.08, "dragK": 0.012, "dragMax": 0.5},
 			"m1": {"spin": 3.4, "pull": 1.0, "rc": 4.5, "lift": 1.0, "dur": 5.5, "drift": 0.10, "dragK": 0.015, "dragMax": 0.7}},
-	&"A13": {"s0": {"str": 3.0, "spd": 1.2, "range": 42.0, "spin": 1.2, "rings": 3.0, "gap": 0.25, "carry": 0.3},
-			"m1": {"str": 4.0, "spd": 1.5, "range": 64.0, "spin": 1.4, "rings": 4.0, "gap": 0.2, "carry": 0.45}},
+	&"A13": {"s0": {"str": 2.2, "spd": 1.2, "range": 42.0, "spin": 1.2, "rings": 2.0, "gap": 0.25, "carry": 0.3},
+			"m1": {"str": 2.8, "spd": 1.5, "range": 64.0, "spin": 1.4, "rings": 2.0, "gap": 0.2, "carry": 0.45}},
 	&"A18": {"s0": {"R": 10.0, "ring": 1.5, "str": 2.0, "down": 0.8, "rim": 0.8, "dur": 2.5},
 			"m1": {"R": 14.0, "ring": 1.8, "str": 2.8, "down": 1.2, "rim": 1.1, "dur": 3.5}},
-	&"A20": {"s0": {"dur": 20.0, "top": 0.6, "acc": 0.05, "fric": 0.09, "start": 2.0, "burst": 1.2, "puff": 1.6, "puffR": 6.0, "feath": 0.3, "chain": 0.45, "regain": 0.02},
-			"m1": {"dur": 20.0, "top": 0.8, "acc": 0.07, "fric": 0.07, "start": 2.4, "burst": 1.5, "puff": 2.4, "puffR": 9.0, "feath": 0.6, "chain": 0.5, "regain": 0.025}},
-	&"A15": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.15, "rain": 2.0, "dur": 5.0},
-			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.25, "rain": 3.5, "dur": 7.0}},
-	&"A21": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.15, "rain": 2.0, "dur": 5.0, "eyePull": 1.2, "inward": 0.16, "orbit": 0.9, "eyeT": 1.0, "stun": 1.5},
-			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.25, "rain": 3.5, "dur": 7.0, "eyePull": 1.8, "inward": 0.2, "orbit": 1.3, "eyeT": 1.0, "stun": 2.5}},
+	&"A20": {"s0": {"dur": 10.0, "top": 0.6, "acc": 0.05, "fric": 0.09, "start": 2.0, "burst": 1.2, "puff": 1.6, "puffR": 6.0, "feath": 0.3, "chain": 0.45, "regain": 0.02},
+			"m1": {"dur": 10.0, "top": 0.8, "acc": 0.07, "fric": 0.07, "start": 2.4, "burst": 1.5, "puff": 2.4, "puffR": 9.0, "feath": 0.6, "chain": 0.5, "regain": 0.025}},
+	&"A15": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.1, "rain": 1.0, "dur": 2.5},
+			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.15, "rain": 1.6, "dur": 3.5}},
+	&"A21": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.1, "rain": 1.0, "dur": 2.5, "eyePull": 1.2, "inward": 0.16, "orbit": 0.9, "eyeT": 1.0, "stun": 1.5},
+			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.15, "rain": 1.6, "dur": 3.5, "eyePull": 1.8, "inward": 0.2, "orbit": 1.3, "eyeT": 1.0, "stun": 2.5}},
 }
 
 

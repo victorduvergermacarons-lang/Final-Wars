@@ -152,6 +152,7 @@ func _run() -> void:
 						held = false
 					await _shot("air_%s_m%d_%s_%02d" % [id, m, tgt, at])
 				held = false
+				print("   prof ", FireEffects.prof, " particles ", AirParticles.prof, " drops ", view.fire.air_parts.drops.size(), " parts ", view.fire.air_parts.parts.size(), " kinds ", _kinds())
 				print("AIR BENCH %s mastery %d at %s: %.2f ms a frame on average while it acts (worst frame %.2f); %d fronts, %d elements, %d tracers" % [
 						id, m, tgt, ms.x, ms.y, view.fire.air.fronts.size(), view.fire.air.els.size(), view.fire.air_parts.tracers.size()])
 				await _frames(150)

@@ -26,7 +26,7 @@ const CELLS := 16.0
 
 ## Each ability's verbs (air-physics-abilities.md, "Per ability"); the first is its group.
 const VERBS := {
-	&"A01": ["Push"], &"A02": ["Push"], &"A03": ["Push"], &"A22": ["Cut"], &"A04": ["Spin", "Lift"],
+	&"A01": ["Push"], &"A02": ["Push"], &"A25": ["Push"], &"A03": ["Push"], &"A22": ["Cut"], &"A04": ["Spin", "Lift"],
 	&"A07": ["Starve"], &"A09": ["Spin", "Push"], &"A17": ["Push"], &"A05": ["Push"], &"A11": ["Spin"],
 	&"A14": ["Push"], &"A06": ["Spin"], &"A16": ["Lift"], &"A12": ["Starve"], &"A19": ["Lift", "Push"],
 	&"A10": ["Spin", "Lift"], &"A13": ["Spin", "Push"], &"A18": ["Starve"], &"A20": ["Push"], &"A15": ["Spin"],
@@ -50,7 +50,7 @@ static func area(id: StringName, mastery: float, from: Vector2, to: Vector2) -> 
 	match id:
 		&"A01":
 			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.arc}
-		&"A02":
+		&"A02", &"A25":
 			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.cone + 10.0}
 		&"A05":
 			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.arc}
@@ -143,7 +143,11 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 	match ability.id:
 		&"A10":
 			# Sent straight ahead from the hero, no target (2026-12-01, user).
-			sim.air.add_tornado(sim, caster, caster.move.pos + Vector2(cos(ang), sin(ang)) * 1.0, ang, mastery, true)
+			# As far as it was held (2026-12-06): 4 tiles at the shortest hold, its whole path held 3 s more.
+			var t := sim.air.add_tornado(sim, caster, caster.move.pos + Vector2(cos(ang), sin(ang)) * 1.0, ang, mastery, true)
+			var size := float(sim._cast_sizes.get(caster.id, 1.0))
+			if size < 1.0:
+				t.until = float(t.start) + AirEntities.tornado_seconds(size)
 		&"A15":
 			var eye: bool = caster is Hero and (caster as Hero).mastered.has(&"A21")
 			sim.air.add_hurricane(sim, caster, caster.move.pos, mastery, eye) # on the hero, following him (2026-12-01)
@@ -157,7 +161,10 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 			for a in sim.ctx.actors.values():
 				if a.alive and a.is_hostile_to(caster) and not (a is Npc) \
 						and (a == target or a.move.pos.distance_to(c) <= float(P.rc) * 1.5 / CELLS + a.move.radius):
-					sim.air.lift(sim, caster, a, 2.0)
+					if AirEntities.too_big(a):
+						sim.air.stun_big(sim, caster, a, 1.0) # a boss stays down: stunned half as long (2026-12-06)
+					else:
+						sim.air.lift(sim, caster, a, 2.0)
 		&"A11": # Air Sphere: on the unit targeted, else the one nearest the aim, else yourself
 			var u: Actor = target
 			if u == null:
@@ -171,12 +178,9 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 			var b: BuffDef = load("res://content/buffs/air_sphere.tres")
 			u.buffs.apply(b, sim.now, 0.0, caster.id, {"duration": 4.0, "data": {"R": float(P.R), "foe": u.is_hostile_to(caster), "caster": caster.id}})
 			sim.emit({"type": "air_sphere", "source": caster.id, "target": u.id, "foe": u.is_hostile_to(caster)})
-		&"A06": # Vortex: enemies within its circle pulled a tile toward its centre
-			for a in sim.ctx.actors.values():
-				if a.alive and a.is_hostile_to(caster) and not (a is Npc) and a.move.pos.distance_to(to) <= 2.5 + a.move.radius:
-					var d: Vector2 = to - a.move.pos
-					if d.length() > 0.3 and not (a is Enemy and (a as Enemy).def.immobile):
-						Hitbox.slide(sim.ctx, a, d.normalized(), minf(1.0, d.length() - 0.3), 0.1)
+		&"A06": # Vortex: enemies within its circle pulled a tile toward its centre, three times
+			sim.air.vortex_pull(sim, caster, to)
+			sim.air.add_vortex(sim, caster, to, ability)
 		&"A14": # Wind Walk: the landing bursts (enemies beside the landing point)
 			var hit: AbilityDef = load("res://content/abilities/air_windwalk_burst.tres")
 			for a in sim.ctx.actors.values():
