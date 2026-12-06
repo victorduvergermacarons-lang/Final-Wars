@@ -6,9 +6,9 @@ extends RefCounted
 ## (drawn x height_scale art px, as the fire). Look only; each player runs their own.
 
 const MAX_DROPS := 800
-const MAX_STEAM := 350
+const MAX_STEAM := 150 # 350 until 2026-12-06 (Hurricane lag)
 const MAX_PARTS := 900
-const MAX_TRACERS := 420
+const MAX_TRACERS := 260 # 420 until 2026-12-06
 ## Tracers tried a step (the bench's 70 over its field), here spread over the air's items.
 const TRACER_TRIES := 70
 
@@ -108,7 +108,9 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 	on_fire.clear()
 	for k in range(drops.size() - 1, -1, -1):
 		var d: Dictionary = drops[k]
-		var s := air.sample(Vector2(d.x, d.y))
+		# Rain needs no more than the streaks' grid (2026-12-06: a Hurricane's rain sampled
+		# every drop exactly, about 14 ms a frame); bent water keeps the exact wind.
+		var s := air.sample_coarse(Vector2(d.x, d.y), 4) if d.rain else air.sample(Vector2(d.x, d.y))
 		var w: Vector2 = s.w
 		var wl: float = s.lift
 		var sp: float = s.spin
@@ -176,7 +178,7 @@ func step(air: AirField, burning: Callable = Callable()) -> void:
 	t0 = Time.get_ticks_usec()
 	for k in range(parts.size() - 1, -1, -1):
 		var o: Dictionary = parts[k]
-		var a := air.sample_coarse(Vector2(o.x, o.y))
+		var a := air.sample_coarse(Vector2(o.x, o.y), 2 if o.k == "mist" else 4) # mist close, the rest on the streaks' grid
 		var w: Vector2 = a.w
 		var wl: float = a.lift
 		var sp: float = a.spin
@@ -391,7 +393,10 @@ func _front_points(q: Dictionary, out: Array) -> void:
 	var n := ceili((a1 - a0) * maxf(1.0, r) / 0.8)
 	var fade := minf(1.0, (float(q.range) + float(q.th) - r) / (2.0 * float(q.th))) if float(q.c) > 0.0 else 1.0
 	var al := (0.85 if bool(q.blade) else 0.45) * fade
+	var thin := bool(q.get("thin", false)) # every third dot dropped (Cyclone Spin, 2026-12-06)
 	for k in n + 1:
+		if thin and k % 3 == 2:
+			continue
 		var t := a0 + (a1 - a0) * float(k) / float(n)
 		var x := float(q.ox) + r * cos(t)
 		var y := float(q.oy) + r * sin(t)

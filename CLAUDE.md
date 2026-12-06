@@ -3107,6 +3107,24 @@ User requests after round 5 (buttons as round 5, but Suffocation's Square is hel
 - **Pressure Lock** cooldown 8.75 s (17.5); **Suffocation** lasts 30 s (45).
 - Sheet: `tools/once/air_kit_round6_sheet.ps1`.
 
+## Air kit round 7 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after round 6:
+- **Hurricane** lasts 3 s (6; `AirEntities.HURRICANE_SECONDS`, the look too); the Eye of the
+  Storm spirals enemies in twice as fast so they still reach the eye.
+- **Less lag** (measured with `AIR_ONLY=A15,A13 AIR_REAL=1 AIR_MASTERY=1000` in
+  `tests/visual/air_bench.tscn`, which now prints each ability's air time): rain drops sample
+  the wind on the streaks' 4-cell grid (each drop was sampled exactly), particles other than
+  mist too; at most 150 steam (350) and 260 wind streaks (420); the Hurricane's rain and
+  gusts halved. Hurricane: particle work 55 → 10 ms a frame, frames 119 → 64 ms on this
+  machine's bench (which runs about 27 ms with no air); Cyclone Spin 116 → 53 ms.
+- **Cyclone Spin** draws a third fewer dots on its rings (front key `thin`).
+- **Weightless** hovers over rivers and holes, not walls (`AirMove.hovers`, read by
+  `Mover.blocks` / `_update_ground` and the hover landing in `WorldSim`).
+- **Tornado:** each enemy is caught at most 3 times: spun 0.8 s, thrown 1.5 tiles out, free
+  0.4 s before it can be caught again (`AirEntities.TORNADO_*`); it isn't carried all the way.
+- Sheet: `tools/once/air_kit_round7_sheet.ps1`.
+
 ## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; not built yet)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
@@ -4009,6 +4027,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-06 | Air kit round 7: Hurricane 3 s and lighter (rain and particles on a coarser wind grid, fewer steam and streaks, half the rain); Cyclone Spin a third fewer dots; Weightless hovers over rivers and gaps; the Tornado catches each enemy at most 3 times | User requests. Mine: the Eye spirals in twice as fast; carry 0.8 s, throw 1.5 tiles, 0.4 s before a new catch; caps 150 steam and 260 streaks. |
 | 2026-12-06 | Air kit round 6: Vortex drawn where it pulls, three pulls each harder; Air Blast 2 tiles; Weightless only on a full 4 s hold, 10 s; Cyclone Spin 2 weaker rings; Tornado 22.5 s and along the path shown; Suffocate held to drain (10% back); Pressure Lock 8.75 s; Suffocation 30 s | User requests. My reading: "cyclone spin's direction shown in red" = the Tornado held on Circle (the only red line there). Mine: pulls 0.8 s apart at x1.5 and x1.8; Weightless 10 s; 2 rings; Suffocate 0.3 power every 0.5 s with 10% lifesteal, up to 30 s. |
 | 2026-12-06 | Air kit round 5: Vortex on Square held in both stances, Storm Front on Wind Walk held, Weightless held 4 s; Suffocate a drain on each press; Pressure Lock 17.5 s; Stolen Breath off the buttons (Cyclone Spin stays on Circle in Suffocation); held areas that only help drawn blue; Airflow's air from the hero, even on both sides; Wind Fists a fifth of Fire Punch with a puff | User requests. Mine: the push round the player is Cyclone Spin (already Gale's Circle) rather than a new ability; Suffocate 0.25 power with full lifesteal, no mana, no stun (a stun on every press would lock enemies); "helps" = only heal, buff, shield, mana, revive effects, plus the Air rules' glides. |
 | 2026-12-06 | Air kit round 4: the Gale ultimate renamed Suffocation, Suffocate free of cooldown in its state; Weightless on Air's Cross held (Gale's Cross only Wind Walk) and holding never dashes; Airflow's look and an 8 s cooldown; Tornado's path shown while held; units in the air turned head up and Updraft lower; Cyclone Spin's rings all at the start; icons for Wind Fists and Air Blade | User requests. My readings: "first instance" = the Air stance, so Weightless moved off Gale's Cross; "always available" = its 1 s cooldown. Mine: 8 s; the path 13.5 x 1 tiles (its 5 s at 2.5 tiles/s from a tile ahead); the quarter turn for every unit drawn up in the air (lifted, snared, caught), not pushed ones; about 2 levels; recoloured icons (the Air row has none left). |

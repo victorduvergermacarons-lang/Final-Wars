@@ -288,7 +288,7 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 			var g := 3
 			for k in n:
 				air.add_front({"ox": from.x, "oy": from.y, "a": 0.0, "c": P.spd, "th": 4.0, "s0": P.str, "range": P.range,
-						"spin": P.spin, "wake": 0.15, "carry": P.carry, "delay": k * g, "side": side})
+						"spin": P.spin, "wake": 0.15, "carry": P.carry, "delay": k * g, "side": side, "thin": true})
 		&"A18": # Pressure Lock: a ring closing in, then the air pressed down and held
 			var r0 := float(P.R) * 1.6
 			var pe := [null]
@@ -333,7 +333,7 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 							0.0, 0.0, 0.0, 120.0)
 				return true)
 		&"A15", &"A21": # Hurricane (and the Eye of the Storm): a huge slow spin, rain and gusts
-			var L := _secs(P.dur)
+			var L := _secs(AirEntities.HURRICANE_SECONDS) # as long as the host's storm (3 s since 2026-12-06)
 			var h := air.add_el({"k": "vort", "x": to.x, "y": to.y, "gam": P.spin, "q": -0.15, "rc": P.R * 0.3, "lift": 0.15,
 					"life": L, "fin": 40, "fout": 50, "vis": "hurricane", "R": P.R, "side": side})
 			var eye := id == &"A21" or bool(world.get("eye", false))

@@ -46,6 +46,12 @@ func of_kind(kind: String) -> Array:
 ## `straight`: it travels along the aim at STRAIGHT_SPEED tiles a second, no wandering (the
 ## Gale kit's Tornado, 2026-12-01); dragging it still steers it.
 const STRAIGHT_SPEED := 2.5
+## Tornado: how often an enemy can be caught, how long each carry lasts, how far it is
+## thrown, and the pause before it can be caught again (2026-12-06, user: 3 times).
+const TORNADO_CATCHES := 3
+const TORNADO_CARRY_SECONDS := 0.8
+const TORNADO_THROW_TILES := 1.5
+const TORNADO_REST_SECONDS := 0.4
 
 
 func add_tornado(sim: WorldSim, caster: Actor, at: Vector2, aim_angle: float, mastery: float, straight := false) -> Dictionary:
@@ -79,10 +85,14 @@ func drag(caster_id: int, point: Vector2, restart: bool) -> void:
 		e.dragged = true
 
 
+## How long a Hurricane lasts (6 s until 2026-12-06, user: halved).
+const HURRICANE_SECONDS := 3.0
+
+
 func add_hurricane(sim: WorldSim, caster: Actor, at: Vector2, mastery: float, eye: bool) -> Dictionary:
 	var id := &"A21" if eye else &"A15"
 	var P := AirSettings.settings(id, mastery)
-	var e := {"id": _id(), "kind": "hurricane", "caster": caster.id, "pos": at, "start": sim.now, "until": sim.now + 6.0,
+	var e := {"id": _id(), "kind": "hurricane", "caster": caster.id, "pos": at, "start": sim.now, "until": sim.now + HURRICANE_SECONDS,
 			"mastery": mastery, "P": P, "R": 2.5, "eye": eye, "carried": {}, "next_tick": sim.now, "next_shove": sim.now + 1.0}
 	list.append(e)
 	return e
@@ -229,15 +239,32 @@ func _tick_tornado(sim: WorldSim, e: Dictionary, dt: float) -> void:
 	var w := Vector2(sin(age * 0.05 + float(e.ph)), cos(age * 0.043 + float(e.ph) * 1.3)) * wander * C2T
 	e.pos = Vector2(e.pos) + (Vector2(e.vel) + w) * dt
 	var reach := float(e.P.rc) * 1.6 * CELL
+	# Each enemy is caught, spun and thrown out at most TORNADO_CATCHES times (2026-12-06,
+	# user: carried all along, they were left far behind it).
+	var catches: Dictionary = e.get_or_add("catches", {})
+	var free_at: Dictionary = e.get_or_add("free_at", {})
 	for a in _enemies_of(sim, caster):
-		if not e.caught.has(a.id) and a.move.pos.distance_to(e.pos) < reach + a.move.radius and not _is_carried(a.id):
+		if not e.caught.has(a.id) and a.move.pos.distance_to(e.pos) < reach + a.move.radius and not _is_carried(a.id) 				and int(catches.get(a.id, 0)) < TORNADO_CATCHES and sim.now >= float(free_at.get(a.id, 0.0)):
 			e.caught[a.id] = sim.ctx.rng.randf() * TAU
+			catches[a.id] = int(catches.get(a.id, 0)) + 1
+			free_at[a.id] = sim.now + TORNADO_CARRY_SECONDS
 			sim.cancel_cast(a, "caught")
 			sim.emit({"type": "air_caught", "source": int(e.caster), "target": a.id, "by": "tornado"})
 	for id in e.caught.keys():
 		var a := sim.get_actor(int(id))
 		if a == null or not a.alive:
 			e.caught.erase(id)
+			continue
+		if sim.now >= float(free_at.get(id, 0.0)):
+			# Thrown out of the side it spins on, and free a moment before it can be caught again.
+			e.caught.erase(id)
+			free_at[id] = sim.now + TORNADO_REST_SECONDS
+			_drop(sim, a, 0.0, int(e.caster))
+			var out: Vector2 = a.move.pos - Vector2(e.pos)
+			if out.length() < 0.01:
+				out = Vector2.RIGHT
+			Hitbox.slide(sim.ctx, a, out.normalized(), TORNADO_THROW_TILES, 0.12)
+			_hold(sim, a, int(e.caster), 0.3)
 			continue
 		e.caught[id] = float(e.caught[id]) + 0.18 * 60.0 * dt
 		a.move.pos = Vector2(e.pos) + Vector2(cos(e.caught[id]), sin(e.caught[id])) * 1.6 * CELL
@@ -256,7 +283,7 @@ func _is_carried(id: int) -> bool:
 	return false
 
 
-## Hurricane: a storm of 2.5 tiles (the sheet's 5 x 5) for 6 s: enemies inside are hurt and
+## Hurricane: a storm of 2.5 tiles (the sheet's 5 x 5) for HURRICANE_SECONDS (3 s): enemies inside are hurt and
 ## slowed every half second and shoved a tile at random every second. With the Eye of the
 ## Storm, every enemy inside is lifted and carried round it, spiralling in to the centre
 ## (the further out, the longer the ride), dropped in the eye and stunned.
@@ -280,7 +307,8 @@ func _tick_hurricane(sim: WorldSim, e: Dictionary, dt: float) -> void:
 			e.carried.erase(id)
 			continue
 		var c: Dictionary = e.carried[id]
-		c.r = maxf(0.0, float(c.r) - float(e.P.inward) * C2T * dt)
+		# Twice as fast since the storm lasts half as long (2026-12-06), so they still reach the eye.
+		c.r = maxf(0.0, float(c.r) - float(e.P.inward) * C2T * dt * (6.0 / HURRICANE_SECONDS))
 		c.a = float(c.a) + float(e.P.orbit) * C2T * dt / maxf(float(c.r), 6.0 * CELL)
 		a.move.pos = Vector2(e.pos) + Vector2(cos(c.a), sin(c.a)) * float(c.r)
 		a.move.vel = Vector2.ZERO

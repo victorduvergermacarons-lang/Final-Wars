@@ -52,10 +52,10 @@ const S := {
 			"m1": {"R": 14.0, "ring": 1.8, "str": 2.8, "down": 1.2, "rim": 1.1, "dur": 3.5}},
 	&"A20": {"s0": {"dur": 10.0, "top": 0.6, "acc": 0.05, "fric": 0.09, "start": 2.0, "burst": 1.2, "puff": 1.6, "puffR": 6.0, "feath": 0.3, "chain": 0.45, "regain": 0.02},
 			"m1": {"dur": 10.0, "top": 0.8, "acc": 0.07, "fric": 0.07, "start": 2.4, "burst": 1.5, "puff": 2.4, "puffR": 9.0, "feath": 0.6, "chain": 0.5, "regain": 0.025}},
-	&"A15": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.15, "rain": 2.0, "dur": 5.0},
-			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.25, "rain": 3.5, "dur": 7.0}},
-	&"A21": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.15, "rain": 2.0, "dur": 5.0, "eyePull": 1.2, "inward": 0.16, "orbit": 0.9, "eyeT": 1.0, "stun": 1.5},
-			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.25, "rain": 3.5, "dur": 7.0, "eyePull": 1.8, "inward": 0.2, "orbit": 1.3, "eyeT": 1.0, "stun": 2.5}},
+	&"A15": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.1, "rain": 1.0, "dur": 2.5},
+			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.15, "rain": 1.6, "dur": 3.5}},
+	&"A21": {"s0": {"R": 40.0, "spin": 1.6, "gusts": 0.1, "rain": 1.0, "dur": 2.5, "eyePull": 1.2, "inward": 0.16, "orbit": 0.9, "eyeT": 1.0, "stun": 1.5},
+			"m1": {"R": 56.0, "spin": 2.2, "gusts": 0.15, "rain": 1.6, "dur": 3.5, "eyePull": 1.8, "inward": 0.2, "orbit": 1.3, "eyeT": 1.0, "stun": 2.5}},
 }
 
 

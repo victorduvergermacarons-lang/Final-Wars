@@ -26,6 +26,13 @@ static func mode(actor: Actor, now: float) -> Dictionary:
 	return am
 
 
+## Weightless's glide hovers over water and holes, not walls (2026-12-06, user: cross
+## rivers and gaps).
+static func hovers(actor: Actor, now: float) -> bool:
+	var am := mode(actor, now)
+	return not am.is_empty() and str(am.kind) == "glide" and str(am.get("ability", "")) == "A20"
+
+
 static func is_kind(actor: Actor, now: float, kind: String) -> bool:
 	var am := mode(actor, now)
 	return not am.is_empty() and str(am.kind) == kind

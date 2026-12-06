@@ -83,7 +83,7 @@ func test_tornado_catches_carries_and_drops_an_enemy() -> void:
 	_run(5.0)
 	assert_eq(sim.air.of_kind("tornado").size(), 0, "it ends")
 	_run(0.6)
-	assert_false(foe.buffs.is_stunned(sim.now), "dropped, free again")
+	assert_false(foe.buffs.is_stunned(sim.now), "thrown out, free again")
 
 
 func test_the_tornado_goes_straight_ahead_from_the_hero() -> void:
@@ -119,7 +119,7 @@ func test_the_eye_of_the_storm_carries_enemies_in_and_stuns_them() -> void:
 	var h: Dictionary = sim.air.of_kind("hurricane")[0]
 	assert_true(h.eye)
 	assert_true(h.carried.has(foe.id), "lifted and carried round")
-	while h.carried.has(foe.id) and sim.now < 6.0:
+	while h.carried.has(foe.id) and sim.now < 4.0:
 		world.step()
 	assert_false(h.carried.has(foe.id), "it reaches the eye")
 	assert_lt(foe.move.pos.distance_to(hero.move.pos), 1.0, "dropped in the eye, beside the hero at its centre")
@@ -292,3 +292,43 @@ func test_vortex_pulls_three_times_harder_each_time() -> void:
 func test_wind_fists_hit_for_a_fifth_of_fire_punch() -> void:
 	assert_almost_eq(ContentDB.abilities[&"A24"].effects[0].power, ContentDB.abilities[&"F01"].effects[0].power / 5.0, 0.001)
 	assert_true(AirKinds.has(&"A24"), "a puff of air on each punch")
+
+
+func test_the_tornado_catches_an_enemy_three_times_at_most() -> void:
+	# 2026-12-06 (user): caught, spun and thrown out at most 3 times, not carried all along.
+	var foe := _foe(Vector2(3, 0))
+	assert_eq(_cast(&"A10", hero.move.pos + Vector2(3, 0)), AbilityResolver.Result.OK)
+	var tor: Dictionary = sim.air.of_kind("tornado")[0]
+	var held_for := 0.0
+	var start := sim.now
+	while sim.now - start < 5.2:
+		world.step()
+		if tor.caught.has(foe.id):
+			held_for += ContentDB.rules.tick_seconds if "tick_seconds" in ContentDB.rules else 0.05
+	assert_between(int(tor.get("catches", {}).get(foe.id, 0)), 1, AirEntities.TORNADO_CATCHES, "caught, at most 3 times")
+	assert_lt(held_for, AirEntities.TORNADO_CARRY_SECONDS * AirEntities.TORNADO_CATCHES + 0.3, "never carried the whole way")
+
+
+func test_weightless_hovers_over_rivers_and_holes_not_walls() -> void:
+	# 2026-12-06 (user): Weightless crosses rivers and gaps, not walls.
+	_cast(&"A20", hero.move.pos)
+	assert_true(AirMove.hovers(hero, sim.now), "Weightless hovers")
+	var water := Vector2i(-1, -1)
+	var wall := Vector2i(-1, -1)
+	for y in sim.grid.depth:
+		for x in sim.grid.width:
+			var t := Vector2i(x, y)
+			if water.x < 0 and sim.grid.hoverable(t) and sim.grid.has_tile(t):
+				water = t
+			if wall.x < 0 and sim.grid.has_tile(t) and not sim.grid.is_walkable(t) and not sim.grid.hoverable(t):
+				wall = t
+	assert_ne(water, Vector2i(-1, -1), "Greenfields has a river")
+	assert_false(Mover.blocks(sim.grid, water, sim.grid.height_at(water), 1, false, 1, true, false, true), "over the river")
+	if wall.x >= 0:
+		assert_true(Mover.blocks(sim.grid, wall, sim.grid.height_at(wall), 1, false, 1, true, false, true), "not through a wall")
+
+
+func test_the_hurricane_lasts_three_seconds() -> void:
+	_cast(&"A15", hero.move.pos)
+	var h: Dictionary = sim.air.of_kind("hurricane")[0]
+	assert_almost_eq(float(h.until) - float(h.start), 3.0, 0.01, "half of its 6 s (2026-12-06)")
