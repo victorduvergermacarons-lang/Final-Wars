@@ -143,7 +143,11 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 	match ability.id:
 		&"A10":
 			# Sent straight ahead from the hero, no target (2026-12-01, user).
-			sim.air.add_tornado(sim, caster, caster.move.pos + Vector2(cos(ang), sin(ang)) * 1.0, ang, mastery, true)
+			# As far as it was held (2026-12-06): 4 tiles at the shortest hold, its whole path held 3 s more.
+			var t := sim.air.add_tornado(sim, caster, caster.move.pos + Vector2(cos(ang), sin(ang)) * 1.0, ang, mastery, true)
+			var size := float(sim._cast_sizes.get(caster.id, 1.0))
+			if size < 1.0:
+				t.until = float(t.start) + AirEntities.tornado_seconds(size)
 		&"A15":
 			var eye: bool = caster is Hero and (caster as Hero).mastered.has(&"A21")
 			sim.air.add_hurricane(sim, caster, caster.move.pos, mastery, eye) # on the hero, following him (2026-12-01)
@@ -157,7 +161,10 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 			for a in sim.ctx.actors.values():
 				if a.alive and a.is_hostile_to(caster) and not (a is Npc) \
 						and (a == target or a.move.pos.distance_to(c) <= float(P.rc) * 1.5 / CELLS + a.move.radius):
-					sim.air.lift(sim, caster, a, 2.0)
+					if AirEntities.too_big(a):
+						sim.air.stun_big(sim, caster, a, 1.0) # a boss stays down: stunned half as long (2026-12-06)
+					else:
+						sim.air.lift(sim, caster, a, 2.0)
 		&"A11": # Air Sphere: on the unit targeted, else the one nearest the aim, else yourself
 			var u: Actor = target
 			if u == null:

@@ -52,6 +52,25 @@ const TORNADO_CATCHES := 3
 const TORNADO_CARRY_SECONDS := 0.8
 const TORNADO_THROW_TILES := 1.5
 const TORNADO_REST_SECONDS := 0.4
+## The whole path: from a tile ahead, 5 s at STRAIGHT_SPEED (13.5 tiles from the hero).
+const TORNADO_PATH_TILES := 13.5
+
+
+## How long a Tornado held to `size` of its path runs: its path is size x 13.5 tiles.
+static func tornado_seconds(size: float) -> float:
+	return maxf(0.4, (TORNADO_PATH_TILES * size - 1.0) / STRAIGHT_SPEED)
+
+
+## Bosses and large enemies aren't thrown up or carried by the air (2026-12-06, user): they
+## are stunned in place instead, half as long.
+static func too_big(a: Actor) -> bool:
+	return a.is_large() or (a is Enemy and ((a as Enemy).def.elite or (a as Enemy).def.dungeon_boss or (a as Enemy).def.immobile))
+
+
+func stun_big(sim: WorldSim, by: Actor, a: Actor, seconds: float) -> void:
+	var b: BuffDef = load("res://content/buffs/air_stunned.tres") # not air_caught: drawn on the ground
+	a.buffs.apply(b, sim.now, 0.0, by.id, {"duration": seconds})
+	sim.cancel_cast(a, "stunned")
 
 
 func add_tornado(sim: WorldSim, caster: Actor, at: Vector2, aim_angle: float, mastery: float, straight := false) -> Dictionary:
@@ -245,8 +264,14 @@ func _tick_tornado(sim: WorldSim, e: Dictionary, dt: float) -> void:
 	var free_at: Dictionary = e.get_or_add("free_at", {})
 	for a in _enemies_of(sim, caster):
 		if not e.caught.has(a.id) and a.move.pos.distance_to(e.pos) < reach + a.move.radius and not _is_carried(a.id) 				and int(catches.get(a.id, 0)) < TORNADO_CATCHES and sim.now >= float(free_at.get(a.id, 0.0)):
-			e.caught[a.id] = sim.ctx.rng.randf() * TAU
 			catches[a.id] = int(catches.get(a.id, 0)) + 1
+			if too_big(a):
+				# A boss isn't lifted: hurt and stunned where it stands, half as long.
+				free_at[a.id] = sim.now + TORNADO_CARRY_SECONDS + TORNADO_REST_SECONDS
+				stun_big(sim, caster, a, TORNADO_CARRY_SECONDS * 0.5)
+				_hit(sim, caster, a, "res://content/abilities/air_tornado_hit.tres")
+				continue
+			e.caught[a.id] = sim.ctx.rng.randf() * TAU
 			free_at[a.id] = sim.now + TORNADO_CARRY_SECONDS
 			sim.cancel_cast(a, "caught")
 			sim.emit({"type": "air_caught", "source": int(e.caster), "target": a.id, "by": "tornado"})

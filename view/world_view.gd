@@ -1535,6 +1535,10 @@ func _draw_projectiles(grid: GridModel) -> void:
 			if session.get_actor(p.source) is Enemy:
 				draw_circle(sp, 8, Color(0.6, 0.2, 0.9, 0.5))
 				draw_circle(sp, 5, Color(0.85, 0.6, 1.0))
+			elif ability != null and ability.tree == "Air":
+				# Air shots (Wind Snare): white with a blue rim (2026-12-06, user: not fire's colours).
+				draw_circle(sp, 8, Color(0.3, 0.6, 1.0, 0.6))
+				draw_circle(sp, 5, Color(0.97, 0.99, 1.0))
 			else:
 				_draw_fireball(sp)
 			continue

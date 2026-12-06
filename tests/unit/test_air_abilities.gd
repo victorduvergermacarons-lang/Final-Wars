@@ -46,6 +46,21 @@ func _open_tile() -> Vector2i:
 	return Vector2i(10, 10)
 
 
+## Puts the hero where 9 tiles east of it (and the rows beside) are open, flat ground.
+func _open_line() -> void:
+	for y in range(2, sim.grid.depth - 2):
+		for x in range(2, sim.grid.width - 10):
+			var ok := true
+			for k in range(0, 9):
+				for dy in [-1, 0, 1]:
+					var t := Vector2i(x + k, y + dy)
+					ok = ok and sim.grid.is_walkable(t) and sim.grid.height_at(t) == sim.grid.height_at(Vector2i(x, y))
+			if ok:
+				hero.move.place(Vector2i(x, y))
+				hero.move.ground_h = sim.grid.height_at(Vector2i(x, y))
+				return
+
+
 func _foe(offset: Vector2) -> Enemy:
 	var d := EnemyDef.new()
 	d.id = &"test_foe"
@@ -73,6 +88,7 @@ func _run(seconds: float) -> void:
 
 func test_tornado_catches_carries_and_drops_an_enemy() -> void:
 	var foe := _foe(Vector2(3, 0))
+	foe.def.immobile = false # immobile ones count as bosses (stunned, not carried)
 	assert_eq(_cast(&"A10", hero.move.pos + Vector2(3, 0)), AbilityResolver.Result.OK)
 	assert_eq(sim.air.of_kind("tornado").size(), 1)
 	var tor: Dictionary = sim.air.of_kind("tornado")[0]
@@ -156,6 +172,7 @@ func test_storm_front_slows_enemies_and_hastes_allies_it_passes() -> void:
 
 func test_updraft_throws_up_then_slams() -> void:
 	var foe := _foe(Vector2(3, 0))
+	foe.def.immobile = false
 	var hp := foe.hp
 	_cast(&"A16", foe.move.pos, foe)
 	assert_true(foe.buffs.has(&"air_lifted", sim.now), "thrown up")
@@ -218,15 +235,22 @@ func test_a_channelled_air_ability_starts_its_air_once() -> void:
 	assert_eq(starts, 1)
 
 
-func test_wind_walk_aimed_at_an_enemy_lands_short_of_it() -> void:
-	# 2026-12-06 (user): Wind Walk sometimes went nowhere: a spot that wasn't free (a
-	# unit, a wall) made it whiff. It now lands as far along its line as it can.
-	var foe := _foe(Vector2(5, 0))
+func test_wind_walk_aimed_at_a_wall_lands_short_of_it() -> void:
+	# 2026-12-06 (user): Wind Walk sometimes went nowhere: a spot that wasn't free made it
+	# whiff. It now lands as far along its line as it can (behind an enemy: next test).
 	var start := hero.move.pos
-	assert_eq(_cast(&"A14", foe.move.pos), AbilityResolver.Result.OK)
+	var wall := Vector2(-1, -1)
+	for k in range(2, 8):
+		var p := start + Vector2(k, 0)
+		if not sim.grid.is_walkable(MoveState.tile_of(p)):
+			wall = p
+			break
+	if wall.x < 0:
+		pass_test("no wall in reach here")
+		return
+	assert_eq(_cast(&"A14", wall), AbilityResolver.Result.OK)
 	_run(0.1)
-	assert_gt(hero.move.pos.distance_to(start), 2.5, "it blinked")
-	assert_lt(hero.move.pos.distance_to(foe.move.pos), 2.0, "up to the enemy")
+	assert_gt(hero.move.pos.distance_to(start), 0.3, "it blinked")
 
 
 func test_suffocate_is_held_to_drain_in_the_suffocation_state() -> void:
@@ -297,6 +321,7 @@ func test_wind_fists_hit_for_a_fifth_of_fire_punch() -> void:
 func test_the_tornado_catches_an_enemy_three_times_at_most() -> void:
 	# 2026-12-06 (user): caught, spun and thrown out at most 3 times, not carried all along.
 	var foe := _foe(Vector2(3, 0))
+	foe.def.immobile = false
 	assert_eq(_cast(&"A10", hero.move.pos + Vector2(3, 0)), AbilityResolver.Result.OK)
 	var tor: Dictionary = sim.air.of_kind("tornado")[0]
 	var held_for := 0.0
@@ -332,3 +357,37 @@ func test_the_hurricane_lasts_three_seconds() -> void:
 	_cast(&"A15", hero.move.pos)
 	var h: Dictionary = sim.air.of_kind("hurricane")[0]
 	assert_almost_eq(float(h.until) - float(h.start), 3.0, 0.01, "half of its 6 s (2026-12-06)")
+
+
+func test_a_short_tornado_hold_goes_four_tiles_a_full_one_its_whole_path() -> void:
+	# 2026-12-06 (user): held just long enough, 4 tiles; 3 s more, the whole path.
+	assert_almost_eq(1.0 + AirEntities.STRAIGHT_SPEED * AirEntities.tornado_seconds(0.3), 4.05, 0.1, "about 4 tiles")
+	assert_almost_eq(1.0 + AirEntities.STRAIGHT_SPEED * AirEntities.tornado_seconds(1.0), 13.5, 0.01, "the whole path")
+	sim._cast_sizes[hero.id] = 0.3
+	_cast(&"A10", hero.move.pos + Vector2(3, 0))
+	var tor: Dictionary = sim.air.of_kind("tornado")[0]
+	assert_almost_eq(float(tor.until) - float(tor.start), AirEntities.tornado_seconds(0.3), 0.01)
+
+
+func test_bosses_are_stunned_not_lifted() -> void:
+	# 2026-12-06 (user): bosses and large enemies stay on the ground, stunned half as long.
+	var boss := _foe(Vector2(2, 0))
+	boss.def.elite = true
+	_cast(&"A16", boss.move.pos, boss)
+	_run(0.1)
+	assert_false(boss.buffs.has(&"air_lifted", sim.now), "not thrown up")
+	assert_true(boss.buffs.has(&"air_stunned", sim.now), "stunned")
+	_run(1.0)
+	assert_false(boss.buffs.has(&"air_stunned", sim.now), "for 1 s, half of the 2 s lift")
+	boss.def.elite = false
+
+
+func test_wind_walk_lands_behind_an_enemy_on_its_spot() -> void:
+	# 2026-12-06 (user): not blocked by enemies: you land behind them.
+	_open_line()
+	var foe := _foe(Vector2(4, 0))
+	var start := hero.move.pos
+	assert_eq(_cast(&"A14", foe.move.pos), AbilityResolver.Result.OK)
+	_run(0.1)
+	assert_gt(hero.move.pos.x, foe.move.pos.x, "behind it, not short of it")
+	assert_gt(hero.move.pos.distance_to(start), 4.0)

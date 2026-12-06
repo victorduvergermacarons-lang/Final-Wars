@@ -825,8 +825,8 @@ func point_for(ability: AbilityDef) -> Vector2:
 ## Dashes (Flame Dash, Air Step, Ice Slide, Lunge…) go the way you walk, not where
 ## you aim or at a target (2026-11-22, user request).
 static func is_dash(ability: AbilityDef) -> bool:
-	if ability.hitbox != null and ability.hitbox.shape == HitboxDef.Shape.DASH:
-		return true
+	if ability.hitbox != null and ability.hitbox.shape in [HitboxDef.Shape.DASH, HitboxDef.Shape.BLINK]:
+		return true # a blink too (Wind Walk, 2026-12-06): the way you move, else the way you face
 	return ability.effects.any(func(e): return e != null and e.kind in [AbilityEffect.Kind.DASH, AbilityEffect.Kind.DASH_TO])
 
 
@@ -1194,6 +1194,14 @@ func _growing(p: Dictionary) -> Dictionary:
 	if p.entry.has("grow"):
 		var lo := float(p.entry.get("min", ElementKits.hold_min_size()))
 		return {"ability": p.entry.grow, "size": lerpf(lo, 1.0, clampf(held / full, 0.0, 1.0))}
+	if p.entry.has("hold") and p.entry.has("min_hold"):
+		# Held at least min_hold to go off at all, then growing to full at its "seconds"
+		# (Tornado, 2026-12-06: 4 tiles at 1 s, its whole path 3 s later); let go before: the tap.
+		var mh := float(p.entry.min_hold)
+		if held < mh:
+			return {}
+		var tt := clampf((held - mh) / maxf(full - mh, 0.01), 0.0, 1.0)
+		return {"ability": p.entry.hold, "size": lerpf(float(p.entry.get("min", ElementKits.hold_min_size())), 1.0, tt)}
 	if p.entry.has("hold"):
 		var tap := ElementKits.tap_seconds() if p.entry.has("tap") or p.entry.has("combo") else 0.0
 		if held < tap:
@@ -1271,12 +1279,20 @@ func _show_hold_aim(p: Dictionary) -> bool:
 	else:
 		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
 	if p.entry.has("path"):
-		# Shown as the line it travels (2026-12-06, user: Tornado showed a small area round
-		# the hero): a copy with a line hitbox, for the preview only.
+		# Shown as the area it travels over (2026-12-06, user: Tornado showed a small area
+		# round the hero, Storm Front a circle): a copy with a rectangle hitbox, preview only.
 		var hb := HitboxDef.new()
 		hb.shape = HitboxDef.Shape.RECT
 		hb.reach = float(p.entry.path.get("range", 10.0))
 		hb.width = float(p.entry.path.get("width", 1.0))
+		if p.entry.path.has("air"):
+			# From the Air look's own numbers at the hero's Air Mastery (Storm Front's wall).
+			var P := AirSettings.settings(StringName(p.entry.path.air), Mastery.total(hero, "Air", session.now()))
+			hb.reach = (float(P.range) + 3.0) / AirField.CELLS_PER_TILE
+			hb.width = float(P.width) / AirField.CELLS_PER_TILE
+		var g := _growing(p)
+		if not g.is_empty() and p.entry.has("min_hold"):
+			hb.reach *= float(g.size) # the Tornado goes further the longer it is held
 		ability = ability.duplicate()
 		ability.hitbox = hb
 	var pv := AimPreview.preview(session.grid(), session.rules(), session.actors(), hero, ability, point,

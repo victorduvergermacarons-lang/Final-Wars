@@ -3125,6 +3125,29 @@ User requests after round 6:
   0.4 s before it can be caught again (`AirEntities.TORNADO_*`); it isn't carried all the way.
 - Sheet: `tools/once/air_kit_round7_sheet.ps1`.
 
+## Air kit round 8 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after round 7:
+- **Cyclone Spin's look:** what showed were the wind streaks its rings stir up, not the ring
+  dots: around a `thin` front a quarter of the streaks spawn, and its rings draw every other
+  dot in one layer (a quarter of the dots). Shots: `AIR_SPIN=1` in
+  `tests/visual/air_cast_shots.tscn`.
+- **Storm Front** shows the rectangle its wall sweeps while held (kit `path` {"air": "A17"}:
+  its look's range + 3 cells long, its width wide, at the hero's Air Mastery).
+- **Air Blade** a third shorter and slower: range 4 (6), 12 tiles/s (18); its look too.
+- **Wind Snare** (and any Air shot without a sprite) is drawn white with a blue rim, not as
+  a fireball.
+- **Tornado** goes as far as it is held: Circle held at least 1 s (`min_hold`; earlier, the
+  tap), 4 tiles at 1 s, its whole 13.5 tiles at 4 s, where it goes off by itself; the
+  preview grows with it (`AirEntities.tornado_seconds(size)`).
+- **Bosses and large enemies** (elite, dungeon boss, immobile, a body of several tiles:
+  `AirEntities.too_big`) aren't thrown up or carried: stunned where they stand
+  (`air_stunned`) half as long: 1 s for Updraft, 0.4 s for each Tornado catch.
+- **Wind Walk** blinks the way you move (else the way you face), like a dash
+  (`PlayerInput.is_dash` counts blinks), and lands behind an enemy on its spot
+  (`AbilityResolver._past_units`, up to 1.5 tiles on).
+- Sheet: `tools/once/air_kit_round8_sheet.ps1`.
+
 ## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; not built yet)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
@@ -4027,6 +4050,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-06 | Air kit round 8: Cyclone Spin's streaks and dots to a quarter; Storm Front's swept rectangle shown; Air Blade range 4, 12 tiles/s; Wind Snare drawn white and blue; the Tornado goes as far as it is held (4 tiles at 1 s, the whole path at 4 s); bosses and large enemies stunned in place half as long instead of lifted; Wind Walk the way you move, landing behind enemies | User requests. My readings: "it" (bosses stunned) = Updraft and the Tornado; "large" = a body of several tiles, plus elites, dungeon bosses and immobile enemies. Mine: a quarter (the user saw no change at a third: the streaks were what showed); up to 1.5 tiles past an enemy. |
 | 2026-12-06 | Air kit round 7: Hurricane 3 s and lighter (rain and particles on a coarser wind grid, fewer steam and streaks, half the rain); Cyclone Spin a third fewer dots; Weightless hovers over rivers and gaps; the Tornado catches each enemy at most 3 times | User requests. Mine: the Eye spirals in twice as fast; carry 0.8 s, throw 1.5 tiles, 0.4 s before a new catch; caps 150 steam and 260 streaks. |
 | 2026-12-06 | Air kit round 6: Vortex drawn where it pulls, three pulls each harder; Air Blast 2 tiles; Weightless only on a full 4 s hold, 10 s; Cyclone Spin 2 weaker rings; Tornado 22.5 s and along the path shown; Suffocate held to drain (10% back); Pressure Lock 8.75 s; Suffocation 30 s | User requests. My reading: "cyclone spin's direction shown in red" = the Tornado held on Circle (the only red line there). Mine: pulls 0.8 s apart at x1.5 and x1.8; Weightless 10 s; 2 rings; Suffocate 0.3 power every 0.5 s with 10% lifesteal, up to 30 s. |
 | 2026-12-06 | Air kit round 5: Vortex on Square held in both stances, Storm Front on Wind Walk held, Weightless held 4 s; Suffocate a drain on each press; Pressure Lock 17.5 s; Stolen Breath off the buttons (Cyclone Spin stays on Circle in Suffocation); held areas that only help drawn blue; Airflow's air from the hero, even on both sides; Wind Fists a fifth of Fire Punch with a puff | User requests. Mine: the push round the player is Cyclone Spin (already Gale's Circle) rather than a new ability; Suffocate 0.25 power with full lifesteal, no mana, no stun (a stun on every press would lock enemies); "helps" = only heal, buff, shield, mana, revive effects, plus the Air rules' glides. |

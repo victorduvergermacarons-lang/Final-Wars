@@ -290,6 +290,8 @@ static func _up_ok(o: Dictionary, u: Dictionary) -> bool:
 func _step_tracers(air: AirField) -> void:
 	var boxes := []
 	for it in air.els + air.fronts:
+		if bool(it.get("thin", false)) and rnd() < 0.75:
+			continue # a quarter of the wind streaks round a thin front (Cyclone Spin, 2026-12-06)
 		var b := AirField.bounds(it)
 		if b.z > 0.0:
 			boxes.append(b)
@@ -393,9 +395,9 @@ func _front_points(q: Dictionary, out: Array) -> void:
 	var n := ceili((a1 - a0) * maxf(1.0, r) / 0.8)
 	var fade := minf(1.0, (float(q.range) + float(q.th) - r) / (2.0 * float(q.th))) if float(q.c) > 0.0 else 1.0
 	var al := (0.85 if bool(q.blade) else 0.45) * fade
-	var thin := bool(q.get("thin", false)) # every third dot dropped (Cyclone Spin, 2026-12-06)
+	var thin := bool(q.get("thin", false)) # every other dot dropped (Cyclone Spin, 2026-12-06)
 	for k in n + 1:
-		if thin and k % 3 == 2:
+		if thin and k % 2 == 1:
 			continue
 		var t := a0 + (a1 - a0) * float(k) / float(n)
 		var x := float(q.ox) + r * cos(t)
@@ -409,11 +411,13 @@ func _front_points(q: Dictionary, out: Array) -> void:
 				out.append([x, y, float(z), C_AIR, al * edge * (1.0 - absf(z - 11) / 6.0)])
 		else:
 			var Z: Array = [3, 7] if float(q.spin) != 0.0 else ([2, 5] if float(q.sign) < 0.0 else [4, 9, 14])
+			if thin:
+				Z = [5] # one layer (Cyclone Spin: a quarter of the dots in all, 2026-12-06)
 			for m in Z.size():
 				if (k + m * 3) % 7 == 0:
 					continue
 				var z := float(Z[m]) + roundf(sin(t * 5.0 + m * 2.0 + r * 0.3))
-				out.append([x, y, z, C_AIR if m == 1 else C_AIR2, al * edge * (1.1 if m == 1 else 0.8)])
+				out.append([x, y, z, C_AIR if m == 1 or thin else C_AIR2, al * edge * (1.1 if m == 1 or thin else 0.8)])
 
 
 func _el_points(e: Dictionary, out: Array) -> void:

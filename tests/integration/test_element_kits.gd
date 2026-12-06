@@ -790,9 +790,9 @@ func test_tornado_goes_where_its_path_is_shown() -> void:
 	client.kit_mode = 1
 	hero.mana = 999.0
 	input.press_button(B)
-	await wait_seconds(0.5)
+	await wait_seconds(1.3)
 	var shown: Vector2 = client.aim.point
-	await wait_seconds(ElementKits.hold_seconds(false) + 0.3)
+	await wait_seconds(3.0) # to its full 4 s, where it goes off by itself
 	var tornado: Array = session.world.zone_of(hero.id).air.of_kind("tornado")
 	assert_eq(tornado.size(), 1, "sent")
 	if tornado.size() == 1:
@@ -807,10 +807,11 @@ func test_tornado_shows_its_path_while_held() -> void:
 	client.kit_mode = 1
 	hero.mana = 999.0
 	input.press_button(B)
-	await wait_seconds(0.5)
+	await wait_seconds(1.3) # past its 1 s minimum
 	assert_eq(client.aim.ability.id, &"A10")
 	assert_eq(client.aim.ability.hitbox.shape, HitboxDef.Shape.RECT)
-	assert_almost_eq(client.aim.ability.hitbox.reach, 13.5, 0.01)
+	assert_lt(client.aim.ability.hitbox.reach, 13.5 * 0.5, "short at first (2026-12-06: it grows with the hold)")
+	assert_gt(client.aim.ability.hitbox.reach, 3.5)
 	assert_gt(PackedVector2Array(client.aim.outline).size(), 2, "drawn")
 	var real: HitboxDef = ContentDB.abilities[&"A10"].hitbox
 	assert_true(real == null or real.shape != HitboxDef.Shape.RECT, "the real Tornado unchanged")
@@ -970,3 +971,20 @@ func test_held_areas_are_blue_only_for_abilities_that_help() -> void:
 	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"A06"]), "Vortex")
 	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"A17"]), "Storm Front hurts enemies")
 	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"F16"]), "Inferno")
+
+
+func test_wind_walk_goes_the_way_you_move() -> void:
+	# 2026-12-06 (user): the way the hero moves, else the way he faces; never the cursor.
+	assert_true(PlayerInput.is_dash(ContentDB.abilities[&"A14"]), "aimed like a dash")
+
+
+func test_storm_front_shows_the_ground_it_sweeps() -> void:
+	_element(&"air")
+	client.kit_mode = 1
+	hero.mana = 999.0
+	input.press_button(A)
+	await wait_seconds(0.5)
+	assert_eq(client.aim.ability.id, &"A17")
+	assert_eq(client.aim.ability.hitbox.shape, HitboxDef.Shape.RECT, "a rectangle, not a circle")
+	assert_gt(client.aim.ability.hitbox.width, 2.0)
+	input.release_button(A)

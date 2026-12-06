@@ -48,6 +48,17 @@ func _run() -> void:
 	dd.stats = StatBlock.make({Stat.Id.HP: 100000})
 	dd.aggro_radius = 0
 	var foe := sim.add_enemy(dd, t + Vector2i(3, 0))
+	# AIR_SPIN=1 (2026-12-06): Cyclone Spin's rings, with no water about.
+	if OS.get_environment("AIR_SPIN") == "1":
+		TreeRules.master(hero, ContentDB.abilities[&"A13"])
+		await _frames(30)
+		hero.mana = hero.current_stats(sim.now).mana
+		game.session.send_intent({"type": "cast", "ability": &"A13", "target": hero.id})
+		for at in [8, 16, 30]:
+			await _frames(8 if at < 30 else 14)
+			get_viewport().get_texture().get_image().save_png(out_dir + "spin_%03d.png" % at)
+		get_tree().quit()
+		return
 	# AIR_FLOW=1 (2026-12-06): Airflow held, its air even on both sides of the aim.
 	if OS.get_environment("AIR_FLOW") == "1":
 		TreeRules.master(hero, ContentDB.abilities[&"A25"])
