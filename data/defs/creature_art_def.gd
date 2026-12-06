@@ -57,7 +57,16 @@ const DIRECTIONS := ["sw", "se", "nw", "ne"]
 ##   "strike": its strike frame (0-based);
 ##   while its cast or timing bar runs: "windup" once, then "loop" (Rock Throw:
 ##     earth_root, then earth_hold), or without them the frames before "strike",
-##     holding the last (Fire Kick's wind-up).
+##     holding the last (Fire Kick's wind-up);
+##   "holds" (earth bench, 2026-12-05): [{"frame", "from", "to"}]: the windup stops
+##     on that frame from `from` to `to` seconds into it, then carries on (Earthquake:
+##     earth_root's frame 4 from 0.32 to 0.63 s; `held_frame`);
+##   "contact": the frame the ability touches the world (an event: its hit, its
+##     heave), played from frame 0; its release delay waits for it (`strike_seconds`);
+##   "contact_at": when it goes off, the animation is timed so its contact frame
+##     shows this many seconds later (Seismic Blast's slam, 1 s into the rumble).
+## The windup and loop also play while the hero holds the ability's button (a
+## hold or a charge: Hero.anim "hold", from the host's `hold` intents).
 ## Any other ability, or one whose weapon isn't in hand, plays "cast".
 @export var ability_anims: Dictionary = {}
 ## Frames still played after an attack's hit frame, during which it stays put.
@@ -147,22 +156,57 @@ func anim_fps(anim: String) -> float:
 func ability_anim(ability_id: StringName) -> Dictionary:
 	var e = ability_anims.get(ability_id)
 	if e is Array and e.size() == 2:
-		return {"anim": str(e[0]), "weapon": str(e[1]), "strike": 0, "windup": "", "loop": "", "from_start": false}
+		return {"anim": str(e[0]), "weapon": str(e[1]), "strike": 0, "windup": "", "loop": "", "from_start": false,
+				"holds": [], "contact": -1, "contact_at": -1.0}
 	if e is Dictionary:
 		return {"anim": str(e.get("anim", "")), "weapon": str(e.get("weapon", "")), "strike": int(e.get("strike", 0)),
 				"windup": str(e.get("windup", "")), "loop": str(e.get("loop", "")),
 				"from_start": bool(e.get("from_start", false)), "launch": e.get("launch", {}),
 				"spin": float(e.get("spin", 0.0)),
-				"hand_behind": e.get("hand_behind", [])}
+				"hand_behind": e.get("hand_behind", []),
+				"holds": e.get("holds", []), "contact": int(e.get("contact", -1)),
+				"contact_at": float(e.get("contact_at", -1.0))}
 	return {}
 
 
 ## Seconds from the start of `ability_id`'s animation to its strike frame (0: none).
+## With a contact frame (earth bench, 2026-12-05), the moment the ability's
+## animation reaches it after it goes off: `contact_at` if set, else the contact
+## frame's time played from the animation's first frame.
 func strike_seconds(ability_id: StringName) -> float:
 	var e := ability_anim(ability_id)
-	if e.is_empty() or e.strike <= 0 or not sheets.has(e.anim):
+	if e.is_empty() or not sheets.has(e.anim):
+		return 0.0
+	if e.contact >= 0:
+		return e.contact_at if e.contact_at >= 0.0 else e.contact / anim_fps(e.anim)
+	if e.strike <= 0:
 		return 0.0
 	return e.strike / anim_fps(e.anim)
+
+
+## The frame of `anim` played `since` seconds from its start, with `holds`
+## ([{frame, from, to}] in seconds): it stops on `frame` from `from` to `to`
+## (getting there sooner holds it there; later, it jumps to it), then carries on
+## from that frame. `loop`: wraps (else stops on its last frame).
+func held_frame(anim: String, since: float, holds: Array, loop := false) -> int:
+	var fps_a := anim_fps(anim)
+	var n := maxi(frame_count(anim), 1)
+	var t := maxf(since, 0.0)
+	var f := floori(t * fps_a + 0.0001)
+	for h in holds:
+		var hf := int(h.frame)
+		var a := float(h.from)
+		var b := float(h.to)
+		if t < a:
+			f = mini(f, hf)
+			break
+		if t <= b:
+			f = hf
+			break
+		f = hf + floori((t - b) * fps_a + 0.0001)
+	if loop:
+		return f % n
+	return clampi(f, 0, n - 1)
 
 
 ## Seconds the whole animation takes (one cycle for loops).
@@ -225,7 +269,8 @@ func hand_behind(ability_id: StringName, dir: String) -> bool:
 
 
 ## What `tree`'s stance `n` shows (see `stance_looks`): an effect id, "look:<name>",
-## or "" (the faint ring).
+## "none" (nothing: Earth's stance look is the Stone Skin shell, earth bench), or ""
+## (the faint ring).
 func stance_look(tree: String, n: int) -> String:
 	return str(stance_looks.get("%s:%d" % [tree, n], ""))
 

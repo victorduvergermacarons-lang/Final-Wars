@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Earth abilities bench</title>
+<style>
+/* VOICE: a working bench for tuning one element's moves
+   IDEA: the game's own test ground, one ability at a time
+   PICTURE: the iso scene with the real hero, large, at the top
+   COLOUR and TYPE: warm stone and earth, one sand accent; system UI type
+   LAYOUT: scene left, the button list right, controls and sliders below */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0ea,#16130f);--ink:light-dark(#1f1b16,#ece6dc);--mut:light-dark(#615a50,#a99f91);--line:light-dark(#d6cfc3,#3a332b);--btn:light-dark(#fff,#241f19);--acc:#c9a66b;--r:8px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px;max-width:70ch}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{accent-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Earth abilities: Eloi's kit with the approved physics</h1>
+<p class="sub">Every Earth ability that's on a button in the game today, played on the game's hero (facing SE) with the approved debris, tile heave, cracks, dust and Stone Skin look. Pick one on the right; it loops.</p>
+<style>
+.ab-main{display:flex;gap:14px;align-items:flex-start}
+.ab-stage{flex:1}
+.ab-stage canvas{width:100%;image-rendering:pixelated;border-radius:var(--r);background:#1c1915;display:block}
+.ab-info{margin:8px 0 0;font-size:15px}.ab-info b{font-weight:600}.ab-info span{color:var(--mut)}
+.ab-list{width:270px;flex:none;display:flex;flex-direction:column;gap:5px}
+.ab-list h2{font-size:14px;font-weight:600;margin:8px 0 2px;color:var(--mut)}
+.ab-list button{text-align:left;font-size:14px;padding:6px 10px;display:flex;gap:8px;align-items:baseline}
+.ab-list button small{color:var(--mut);font-size:12px;flex:none;width:92px}
+.ab-list button[aria-pressed=true]{border:2px solid var(--acc);font-weight:600}
+.ab-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.ab-row label{font-size:13px;color:var(--mut);width:170px;flex:none}
+.ab-row output{font-size:13px;width:70px;text-align:right;flex:none}
+.ab-row input{flex:1}
+.ab-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ab-grid4 figure{margin:0}.ab-grid4 canvas{width:100%;image-rendering:pixelated;border-radius:var(--r);background:#1c1915;display:block}.ab-grid4 figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+@media(max-width:600px){.ab-grid4{grid-template-columns:1fr}}
+.ab-mast{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.ab-mast span{font-size:13px;color:var(--mut);width:170px}.ab-mast button[aria-pressed=true]{border:2px solid var(--acc);font-weight:600}
+.ab-ctl{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap;align-items:center}
+#aCopy{display:none;width:100%;margin-top:8px;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:var(--r);padding:8px}
+@media(max-width:760px){.ab-main{flex-direction:column}.ab-list{width:100%}}
+</style>
+<div class="ab-main">
+<div class="ab-stage"><canvas id="cv"></canvas>
+<p class="ab-info" id="aInfo"></p>
+<div class="ab-ctl">
+<button id="eP" style="min-width:84px">Pause</button>
+<button id="eB" aria-label="Previous frame">◀ Frame</button>
+<button id="eF" aria-label="Next frame">Frame ▶</button>
+<span id="eFr" style="font-size:13px;color:var(--mut);min-width:84px">Frame 0</span>
+<button id="eR">Replay</button>
+<button id="eW">Speed: 1×</button>
+<button id="eL">Loop: on</button>
+</div>
+<div class="ab-mast" id="aMast"><span>Earth Mastery</span><button data-m="0" aria-pressed="true">0</button><button data-m="180">180</button><button data-m="1000">1000 (limit)</button></div>
+<div id="eSl"></div>
+<button id="eX" style="margin-top:4px">Copy settings</button><textarea id="aCopy" rows="3" readonly aria-label="Settings text"></textarea>
+</div>
+<div class="ab-list" id="aList" role="group" aria-label="Ability"></div>
+</div>
+<script>
+// EMBEDDED ART REMOVED. loadHero() took one PNG strip, 432 x 432: the SE row (row 1) of these assets/heroes/pl01 sheets stacked in this order, 48 x 48 frames, 9 per row: idle, earth_punch, earth_root, earth_hold, bend_taunt, bend_press, bend_leap, bend_slam, earth_stance_2 (AN below maps names to rows). Ground tiles and training dummies are code-drawn stand-ins. Everything else (rocks, chunks, dust, cracks, tile heave, Stone Skin plates) is the code to port.
+{
+const W=128,H=128,N=W*H,CW=W+H+4,CH=(W+H)/2+56,OX=H+2,OY=44,VX=40,VY=34,VW=200,VH=138;
+let _s=1;const rnd=()=>{_s=_s+0x6D2B79F5|0;let t=Math.imul(_s^_s>>>15,1|_s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},hyp=Math.hypot;
+const pk=(r,g,b)=>((255<<24)|(b<<16)|(g<<8)|r)>>>0;
+const cpk=(r,g,b)=>pk(r<0?0:r>255?255:r|0,g<0?0:g>255?255:g|0,b<0?0:b>255?255:b|0);
+const hx=s=>pk(parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16));
+const SX=(x,y)=>OX+(x-y),SY=(x,y)=>OY+(x+y)*0.5;
+const ROCK=['#b58b61','#956659','#533840','#26151a'].map(hx),
+ RK={hi:hx('#f4e6dc'),tan:hx('#e7c491'),sand:hx('#b58b61'),red:hx('#956659'),plum:hx('#573c41'),plumD:hx('#422a2f'),ol:hx('#3b222b'),olD:hx('#26151a')},DC=[[216,203,176],[182,167,140],[146,132,109]];
+const STR=hx('#d8b45a'),STD=hx('#a8863c'),WOO=hx('#6a4528'),WOD=hx('#4a2f1c'),RED=hx('#e0452c'),STAR=hx('#ffe27a'),VOID=pk(28,24,21),SPK=pk(255,244,200);
+const GR0=new Float32Array(N),GG0=new Float32Array(N),GB0=new Float32Array(N);
+for(let gy=0;gy<H;gy++)for(let gx=0;gx<W;gx++){const i=gx+gy*W,c=((gx>>4)+(gy>>4))&1?[98,90,74]:[89,81,67],n=((gx*73856093^gy*19349663)>>>0)%7-3,m=(gx&15)===0||(gy&15)===0?-8:0;GR0[i]=c[0]+n+m;GG0[i]=c[1]+n+m;GB0[i]=c[2]+n+m}
+// approved physics values (earth-physics-abilities.md) + bench sliders
+const P={hold:1,pillarT:3,skinT:3,shake:2,damt:1.4,
+ chunks:7,spray:1,bounce:0.3,stay:0.1,wspd:1.4,wwid:8,crstay:0.2,crrec:1,fcurve:2.5,vtime:0.6,hitshr:0.2,shed:0.33,rip:0,dlife:1,rise:0.5,dsize:1,travel:1,land:0.9,hitc:1,
+ ftime:0.35,stag:0.45,plate:5,tint:0.85,glint:1.5};
+const SD={hold:['Hold length (of full)',0,1,0.05,2,''],pillarT:['Pillar lasts (bench)',1,15,0.5,1,' s'],skinT:['Stone Skin lasts (bench)',1,10,0.5,1,' s'],shake:['Screen shake',0,4,0.5,1,' px'],damt:['Dust amount',0,2,0.05,2,'×']};
+const HX=23.5,HY=71.5,T16=16,AX=1,AY=0; // hero tile (1,4); aim SE = +x
+const hash=(x,y,s)=>((((x+4000)*73856093)^((y+4000)*19349663)^(s*83492791))>>>0)%1000/1000;
+const ABS=[
+ ['Earth stance'],
+ ['fist','Triangle tap','Stone Fist','Short-range punch in front of you (a 1.4-tile cone). Cooldown 0.6 s.'],
+ ['slide','Triangle tap','Stone Fist into a pillar','Punching your own raised pillar slides it 5 tiles (a tile per 0.06 s); an enemy it runs into takes 20 physical per pillar level and is knocked back 2 tiles.'],
+ ['throw','Triangle hold','Rock Throw','A full-size rock pops out of the ground at frame 16, rises to about shoulder height and falls under gravity; the punch meets it at waist height and hurls it at an enemy up to 6 tiles away, arcing 0.3 s. Threat ×3.'],
+ ['skin','Cross tap ×3','Stone Skin','Each tap adds a stack (up to 3): a third of +20 Physical Defense, 10 s. Plates fly on: legs, torso, head; they drop off and crumble when it ends.'],
+ ['stomp','Cross hold','Seismic Stomp','Taunts every enemy within 2 tiles (the 5 × 5 around you; the game has 1 today) for 4 s and deals 0.7 × physical attack. Proposed mastery scaling: 3 tiles and a stronger stomp at 1000 Earth Mastery.'],
+ ['pillar','Circle charge','Raise Pillar','Raises the tile in front of you 1 level (2 from 500 Earth Mastery), +1 per 0.6 s held, up to +2, for 15 s. A unit on it is lifted.'],
+ ['unbreak','R1 hold','Unbreakable Defense','Ultimate: for 3 s you take no damage and half of every hit is thrown back at its attacker. The hero turns fully to stone.'],
+ ['Quake stance'],
+ ['qfist','Square tap','Stone Fist','Same punch as in the Earth stance.'],
+ ['quake','Triangle grow','Earthquake','Held, a seismic wave in front of you grows longer and wider (from 30%, full at 1 s, up to 5 tiles) while a short fan of cracks opens at your feet. On release the hero drops to the ground; the moment his hands touch it (0.25 s), the tiles heave from his feet outward. The cracks run a tile ahead of them and close about a tile and a half behind. Earth Mastery (proposed, visuals only): toward 1000 the heave lifts a full level, there are more and wider cracks, more dust and shake, pebbles hop while held, and the crest kicks rock chunks off the tiles. Enemies caught are damaged and slowed 3 s.'],
+ ['leap','Cross grow','Earth Leap','Held, the landing moves forward, now full after 20 frames (0.33 s), when the jump starts (the game has 1.6 s), up to 4 tiles; you crash down, damaging enemies within 1.5 tiles, and the tiles lift in a ring.'],
+ ['sink','Circle tap','Sinkhole','The tile 2 ahead rumbles 0.3 s, then sinks: 1 level (8 px) at Earth Mastery 0, a pixel deeper for every 125 Mastery, down to 2 levels (16 px) at 1000 (the game has 1). Enemies on it are stuck 2 s. Its cracks stay open until the ground comes back up.'],
+ ['blast','R1 hold','Seismic Blast','Ultimate: after a 1 s rumble, the 9 tiles 2 ahead heave up for 0.8 s (1 level at Earth Mastery 0, 2 levels at 1000), damaging and stunning enemies on them for 2 s. Toward the limit: more cracks, chunks off every edge, a heave ring around the area, more dust and shake.']];
+let ab='fist',speed=1,loop=true,MAST=0;
+const CS=[['lead','1. Lead and recede: on release the cracks run out a tile ahead of the heaving tiles, at the same speed; once they reach the end they close from your feet out to the tips'],['band','2. Lead, close behind the wave: the cracks still run a tile ahead, but they close about a tile and a half behind the crest, so only a band of cracks travels with the wave'],['leadfan','3. Soft fade: while held, a short fan of cracks (1 tile) opens at your feet; the tiles heave when his hands touch the ground; the cracks run ahead of the tiles, and just behind the raised tiles they thin and lighten over about 2 tiles until gone'],['leadband','4. Chosen, now on the bench: the short fan of 3 with the hard close of 2, about a tile and a half behind the wave']];
+// ---------- hero sprites (SE row of each animation) ----------
+const AN={idle:[0,6,1],punch:[1,20,0],root:[2,15,0],hold:[3,8,1],taunt:[4,16,0],press:[5,16,0],leap:[6,16,0],slam:[7,16,0],stance2:[8,14,0]};
+const HS=[];const key=(x,y)=>x+','+y;
+function loadHero(src,cb){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=432;c.height=432;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,432,432).data;
+ for(let r=0;r<9;r++){const fr=[];for(let f=0;f<9;f++){const m=new Map();for(let y=0;y<48;y++)for(let x=0;x<48;x++){const i=((r*48+y)*432+f*48+x)*4;if(d[i+3]>8)m.set(key(x-24,y-39),[d[i],d[i+1],d[i+2]])}fr.push(m)}HS.push(fr)}cb()};im.src=src}
+function anim(S,n){S.an={n,t0:S.t}}
+function heroFrame(S){if(S.frz&&S.t<S.frz.until)return[AN[S.frz.n][0],S.frz.f];const a=S.an,A=AN[a.n];let f=Math.floor((S.t-a.t0)*A[1]/60);if(A[2])f%=9;else if(f>8){if(f>8+Math.ceil(A[1]/6)){S.an={n:'idle',t0:S.t};return[0,0]}f=8}return[A[0],f]}
+// ---------- Stone Skin look 3 (approved) ----------
+const RAMP=[[47,34,49],[74,54,49],[91,68,51],[105,82,62],[121,96,72],[137,119,98],[153,134,109],[166,146,120]],OUTL=[26,13,28],GRD=[[36,21,39],...RAMP,[178,160,134]];
+const lerpC=(c,d,a)=>[c[0]+(d[0]-c[0])*a,c[1]+(d[1]-c[1])*a,c[2]+(d[2]-c[2])*a],lum=c=>c[0]*0.3+c[1]*0.59+c[2]*0.11;
+const bandOf=dy=>dy>=-10?1:dy>=-21?2:3;
+function plateId(dx,dy){const L=bandOf(dy),ph=P.plate|0,pv=Math.max(3,Math.round(ph*0.8)),ry=Math.floor((dy+400)/pv),cx=Math.floor((dx+400+(ry&1)*(ph>>1))/ph);return L*100000+ry*300+cx}
+function gradW(l){let t=(l-12)/(230-12);t=t<0?0:t>1?1:t;const x=t*(GRD.length-1),i=Math.min(GRD.length-2,Math.floor(x));return lerpC(GRD[i],GRD[i+1],x-i)}
+const SCACHE=new Map();
+function stoneOf(r,f){const k=r*9+f;let s=SCACHE.get(k);if(s)return s;const F=HS[r][f],px=new Map(),avg=new Map();
+ for(const[k2,c]of F){const[dx,dy]=k2.split(',').map(Number),l=lum(c);if(l<12)continue;const p=plateId(dx,dy),a=avg.get(p)||[0,0];a[0]+=l;a[1]++;avg.set(p,a)}
+ for(const[k2,c]of F){const[dx,dy]=k2.split(',').map(Number),l=lum(c),p=plateId(dx,dy);let col;
+  if(l<12)col=c;else{const a=avg.get(p);col=gradW(0.4*a[0]/a[1]+0.6*l);const v=(hash(p,7,3)-0.5)*0.08;col=col.map(x=>x*(1+v));
+   const sr=plateId(dx+1,dy)!==p&&F.has(key(dx+1,dy)),sd=plateId(dx,dy+1)!==p&&F.has(key(dx,dy+1)),su=plateId(dx,dy-1)!==p&&F.has(key(dx,dy-1)),sl=plateId(dx-1,dy)!==p&&F.has(key(dx-1,dy));
+   if(sr||sd)col=col.map(x=>x*0.72);else if(su||sl)col=col.map(x=>Math.min(255,x*1.07));col=lerpC(c,col,P.tint)}
+  px.set(k2,{dx,dy,c:col,p,L:bandOf(dy)})}
+ for(const[k2]of F){const[dx,dy]=k2.split(',').map(Number);for(const[a,b]of[[1,0],[-1,0],[0,-1]]){const x=dx+a,y=dy+b,kk=key(x,y);if(F.has(kk)||px.has(kk)||y>0)continue;px.set(kk,{dx:x,dy:y,c:OUTL,p:plateId(dx,dy),L:bandOf(dy),rim:1})}}
+ const by=new Map();for(const s2 of px.values()){let e=by.get(s2.p);if(!e){e={L:s2.L,list:[],cx:0,cy:0};by.set(s2.p,e)}e.list.push(s2);e.cx+=s2.dx;e.cy+=s2.dy}for(const e of by.values()){e.cx/=e.list.length;e.cy/=e.list.length}
+ s={px,by};SCACHE.set(k,s);return s}
+function plateParam(l,p,e){const h1=hash(p,l.seed,1),h2=hash(p,l.seed,2),h3=hash(p,l.seed,3),side=Math.abs(e.cx)<1?(h2<0.5?-1:1):Math.sign(e.cx);return{dl:h1*l.stag,ox:side*(4+h2*9),oy:-e.cy+1+h3*3,arc:3+h3*3}}
+function plateG(S,l,q,dt){const span=Math.max(1,l.ft*60),p=(S.t-dt-l.t0)/span;return Math.max(0,Math.min(1,(p-q.dl)/(1-q.dl+1e-6)))}
+function addStack(S,ft,stag){if(S.layers.length>=3)return;S.layers.push({t0:S.t,state:'form',seed:(rnd()*1e6)|0,ft,stag});dust(S,S.hx,S.hy,0,0.5,0,0,'tile')}
+function skinOn(S){return S.layers.length===3&&S.layers.every(l=>S.t-l.t0>=l.ft*60)}
+function glintOn(S,dx,dy){if(!skinOn(S))return false;const per=P.glint*60,ph=(S.t-S.glintT)%per;if(ph>30)return false;const d=dx-dy*0.6-(ph*1.6-20);return d>=0&&d<3}
+function composite(S,r,f){const F=HS[r][f],out=new Map(F);if(!S.layers.length)return out;const st=stoneOf(r,f);
+ for(let L=1;L<=3;L++){const l=S.layers[L-1];if(!l)continue;const forming=S.t-l.t0<l.ft*60;
+  for(const[p,e]of st.by){if(e.L!==L)continue;let flash=false;if(forming){const q=plateParam(l,p,e);if(plateG(S,l,q,0)<1)continue;flash=plateG(S,l,q,3)<1}
+   for(const s2 of e.list){let c=s2.c;if(flash)c=lerpC(c,[236,222,192],0.55);else if(S.hitF>0)c=lerpC(c,[236,222,192],0.35);else if(glintOn(S,s2.dx,s2.dy))c=lerpC(c,[236,222,192],0.5);out.set(key(s2.dx,s2.dy),c)}}
+  if(forming)for(const[p,e]of st.by){if(e.L!==L)continue;const q=plateParam(l,p,e),g=plateG(S,l,q,0);if(g<=0||g>=1)continue;const ee=1-(1-g)*(1-g),ox=q.ox*(1-ee),oy=q.oy*(1-ee)-Math.sin(ee*Math.PI)*q.arc;for(const s2 of e.list)out.set(key(Math.round(s2.dx+ox),Math.round(s2.dy+oy)),s2.c)}}
+ return out}
+function breakOff(S,L){const[r,f]=heroFrame(S),st=stoneOf(r,f),gz=gAt(S,S.hx,S.hy)+S.hz;let n=0;
+ for(const[p,e]of st.by){if(e.L!==L)continue;const pts=e.list.map(s2=>[s2.dx-e.cx,s2.dy-e.cy,s2.c]);let md=0;for(const q of pts)md=Math.max(md,hyp(q[0],q[1]));
+  const side=Math.abs(e.cx)<1?(rnd()<0.5?-1:1):Math.sign(e.cx),sp=0.18*(0.6+0.8*rnd()),dpt=(rnd()-0.5)*sp*0.8,h=side*sp,d=(rnd()-0.5)*1.5;
+  S.pieces.push({x:S.hx+e.cx/2+d,y:S.hy-e.cx/2+d,z:gz-e.cy,vx:h/2+dpt,vy:-h/2+dpt,vz:0.1+rnd()*0.35,a:0,va:(rnd()-0.5)*0.15,pts,md,r:Math.max(1,Math.sqrt(pts.length/3.14)),k:1,rest:0,rt:0,l:0});n++}
+ if(n)dust(S,S.hx,S.hy,gz+12,0.6,0,0,'tile')}
+function dropAll(S){for(let L=S.layers.length;L>=1;L--)breakOff(S,L);S.layers=[]}
+// ---------- drawing helpers ----------
+const px=(S,x,y,c)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<CW&&y<CH)S.b[x+y*CW]=c};
+const rect=(S,x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)px(S,x+i,y+j,c)};
+function darken(S,x,y,m){x|=0;y|=0;if(x<0||y<0||x>=CW||y>=CH)return;const k=x+y*CW,c=S.b[k];S.b[k]=pk((c&255)*m,(c>>8&255)*m,(c>>16&255)*m)}
+function blendPx(S,X,Y,c,a){if(X<0||Y<0||X>=CW||Y>=CH)return;const k=X+Y*CW,o=S.b[k];S.b[k]=cpk((o&255)*(1-a)+c[0]*a,(o>>8&255)*(1-a)+c[1]*a,(o>>16&255)*(1-a)+c[2]*a)}
+const ci=(x,y)=>{x=Math.round(x);y=Math.round(y);return(x<0?0:x>W-1?W-1:x)+(y<0?0:y>H-1?H-1:y)*W};
+const gAt=(S,x,y)=>Math.round(S.hgt[ci(x,y)]);
+const tileOf=(x,y)=>Math.max(0,Math.min(7,Math.floor(x/16)))+Math.max(0,Math.min(7,Math.floor(y/16)))*8;
+function drawGround(S){const b=S.b,h=S.hgt,cr=S.cr,lp=S.lip;b.fill(VOID);
+ for(let d=0;d<=W+H-2;d++){const g0=Math.max(0,d-H+1),g1=Math.min(W-1,d),y=OY+(d>>1);for(let gx=g0;gx<=g1;gx++){const gy=d-gx,i=gx+gy*W,x=OX+gx-gy,hh=Math.round(h[i]);
+  const hf=Math.min(gx<W-1?Math.round(h[i+1]):0,gy<H-1?Math.round(h[i+W]):0),top=y-hh,bot=Math.max(top,y-Math.min(hh,hf));
+  let m=1+0.12*(gx>0&&gx<W-1?h[i+1]-h[i-1]:0);m=m<0.65?0.65:m>1.4?1.4:m;let r=GR0[i]*m,g=GG0[i]*m,bl=GB0[i]*m;
+  const c=cr[i];if(c>0){const m2=1-0.68*c;r*=m2;g*=m2*0.98;bl*=m2*0.96}else{const L=lp[i];if(L>0){const m2=1+0.25*L;r*=m2;g*=m2;bl*=m2}}
+  const tn=S.tint[tileOf(gx,gy)];if(tn>0){r=r*(1-tn)+224*tn;g=g*(1-tn)+69*tn;bl=bl*(1-tn)+44*tn}
+  const ct=cpk(r,g,bl),cs=cpk(r*0.74,g*0.72,bl*0.7);if(top>=0&&top<CH&&x>=0&&x<CW-1){b[x+top*CW]=ct;b[x+1+top*CW]=ct}for(let Y=top+1;Y<=bot;Y++)if(Y>=0&&Y<CH&&x>=0&&x<CW-1){b[x+Y*CW]=cs;b[x+1+Y*CW]=cs}}}}
+function inPoly(v,x,y){let c=false;for(let k=0,j=v.length-1;k<v.length;j=k++){const a=v[k],b=v[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function fillPoly(S,cx,cy,v,ang,s,clipY){const c=Math.cos(ang),sn=Math.sin(ang),R=v.map(p=>[(p[0]*c-p[1]*sn)*s,(p[0]*sn+p[1]*c)*s]);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,rm=0;
+ for(const p of R){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);rm=Math.max(rm,hyp(p[0],p[1]))}
+ // colours and patchy light of the game's rock sprite (assets/effects/rock.png); the mottling turns with the rock
+ const seed=((v[0][0]*997+v[0][1]*577)*1000)|0,ic=Math.cos(-ang),is=Math.sin(-ang);
+ let drawn=0;for(let Y=Math.floor(cy+y0);Y<=Math.ceil(cy+y1);Y++)for(let X=Math.floor(cx+x0);X<=Math.ceil(cx+x1);X++){if(clipY!=null&&Y>clipY)continue;const lx=X+0.5-cx,ly=Y+0.5-cy;if(!inPoly(R,lx,ly))continue;drawn++;
+  const edge=rm>1.6&&(!inPoly(R,lx+1,ly)||!inPoly(R,lx,ly+1)||!inPoly(R,lx-1,ly)||!inPoly(R,lx,ly-1)),l=(-lx-ly*1.2)/(rm*1.5+0.01);
+  let col;if(edge)col=l>0.25?RK.ol:RK.olD;
+  else{const u=lx*ic-ly*is,w=lx*is+ly*ic,m=0.8*hash(Math.floor((u+40)/3.2),Math.floor((w+40)/3.2),seed)+0.2*hash(Math.floor(u),Math.floor(w),seed+7),l2=l+(m-0.5)*0.75;
+   if(rm<=1.6)col=l>0?RK.red:RK.plum;
+   else if(l2>0.42)col=m>0.9&&rm>3?RK.hi:RK.tan;
+   else if(l2>0.26)col=RK.sand;
+   else if(l2>0.08)col=RK.red;
+   else if(l2>-0.3)col=RK.plum;
+   else col=RK.plumD}
+  px(S,X,Y,col)}
+ if(!drawn)px(S,Math.round(cx),Math.round(cy),RK.plum)}
+function shadow(S,x,y,z,w){const gz=gAt(S,x,y);if(z-gz>48)return;const X=Math.round(SX(x,y)),Y=Math.round(SY(x,y)-gz),hw=Math.max(1,Math.round(w*(1-(z-gz)/70)));for(let i=-hw;i<=hw;i++){darken(S,X+i,Y,0.7);if(Math.abs(i)<hw-1)darken(S,X+i,Y+1,0.8)}}
+// ---------- rocks, chunks, dust (approved) ----------
+function rockShape(n){const v=[],o=rnd()*6.283;for(let k=0;k<n;k++){const a=o+k/n*6.283,q=0.82+0.22*rnd();v.push([Math.cos(a)*q,Math.sin(a)*q*0.85])}return v}
+function clip(poly,mx,my,nx,ny){const out=[];for(let k=0;k<poly.length;k++){const a=poly[k],b=poly[(k+1)%poly.length],da=(a[0]-mx)*nx+(a[1]-my)*ny,db=(b[0]-mx)*nx+(b[1]-my)*ny;if(da<=0)out.push(a);if((da<=0)!==(db<=0)){const t=da/(da-db);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
+function fracture(shape,n){let r=0;for(const p of shape)r=Math.max(r,hyp(p[0],p[1]));const Sd=[];for(let k=0;k<n;k++){const a=rnd()*6.283,d=r*0.75*Math.sqrt(rnd());Sd.push([Math.cos(a)*d,Math.sin(a)*d])}
+ const out=[];for(let k=0;k<n;k++){let poly=shape;for(let j=0;j<n&&poly.length>2;j++){if(j===k)continue;poly=clip(poly,(Sd[k][0]+Sd[j][0])/2,(Sd[k][1]+Sd[j][1])/2,Sd[j][0]-Sd[k][0],Sd[j][1]-Sd[k][1])}if(poly.length<3)continue;
+  let cx=0,cy=0;for(const p of poly){cx+=p[0];cy+=p[1]}cx/=poly.length;cy/=poly.length;const v=poly.map(p=>[p[0]-cx,p[1]-cy]);let rr=0;for(const p of v)rr=Math.max(rr,hyp(p[0],p[1]));if(rr<0.7)continue;out.push({cx,cy,v,r:rr})}return out}
+function shatter(S,shape,x,y,z,sc,n,spray,vx,vy,up){const fr=fracture(shape.map(p=>[p[0]*sc,p[1]*sc]),n);for(const c of fr){const l=hyp(c.cx,c.cy)||1,sp=spray*(0.5+0.6*rnd()),side=(rnd()-0.5)*1.2,ox=c.cx/l;
+ S.pieces.push({x:x+c.cx/2,y:y-c.cx/2,z:z-c.cy,vx:ox*0.5*sp+side*0.5*sp+vx,vy:-ox*0.5*sp+side*0.5*sp+vy,vz:(-c.cy/l)*sp*1.1+0.8*sp*(up==null?1:up)+rnd()*0.5,a:0,va:(rnd()-0.5)*0.4,v:c.v,r:c.r,k:1,rest:0,rt:0,l:0})}}
+function addPuff(S,x,y,z,R,L,vx,vy,vz){if(S.pf.length>260)return;S.pf.push({x,y,z,r:R*0.35,R,l:0,L,vx,vy,vz})}
+function dust(S,x,y,z,s,dx,dy,kind,size){s*=P.damt;if(s<=0)return;if(kind==='small'){const R=size*P.land*P.dsize;if(R<0.8)return;addPuff(S,x,y,z,R,(28+R*5)*P.dlife,0,0,0.06*P.rise);if(R>3.5)addPuff(S,x+(rnd()-0.5)*R*0.6,y+(rnd()-0.5)*R*0.6,z,R*0.7,(24+R*4)*P.dlife,(rnd()-0.5)*0.1,(rnd()-0.5)*0.1,0.06*P.rise);return}
+ const n=Math.max(1,Math.round((kind==='impact'?9:kind==='hit'?4:kind==='tile'?2:1)*Math.min(1.5,s))),j=kind==='impact'?5:kind==='hit'?1.5:2;
+ for(let k=0;k<n;k++){const a=rnd()*6.283,q=rnd()*j,sp=(kind==='impact'?0.3:0.12)*(0.5+rnd())*P.travel;
+  addPuff(S,x+Math.cos(a)*q,y+Math.sin(a)*q,z+rnd()*2,((kind==='impact'?4:kind==='hit'?2.3*P.hitc:2.2)+rnd()*(kind==='hit'?1.8*P.hitc:2.5))*P.dsize*(kind==='impact'?Math.min(1,s):1),(kind==='impact'?75:50)*P.dlife,Math.cos(a)*sp+dx*0.1*P.travel,Math.sin(a)*sp+dy*0.1*P.travel,0.12*P.rise)}}
+function stepDust(S){for(let q=S.pf.length-1;q>=0;q--){const o=S.pf[q];o.l++;o.x+=o.vx;o.y+=o.vy;o.vx*=0.965;o.vy*=0.965;o.z+=o.vz;o.vz*=0.98;const q2=o.l/o.L;o.r+=(o.R*(1+0.25*q2)*(q2>0.7?1-0.5*(q2-0.7)/0.3:1)-o.r)*0.12;if(o.l>=o.L)S.pf.splice(q,1)}}
+function drawPuff(S,o,al){const cx=SX(o.x,o.y),cy=SY(o.x,o.y)-o.z-o.r*0.5,r=o.r,ry=r*0.8,R=Math.ceil(r);if(r<0.5||al<=0)return;
+ for(let j=-Math.ceil(ry);j<=Math.ceil(ry);j++)for(let i=-R;i<=R;i++){const nx=i/r,ny=j/ry,nd=hyp(nx,ny);if(nd>1)continue;const X=Math.round(cx+i),Y=Math.round(cy+j),lt=(-nx-ny)*0.7,tn=lt>0.3?0:(ny>0.2&&lt<-0.05)?2:1,a=(nd>0.82?0.55:1)*al;if(a>=0.99)px(S,X,Y,cpk(DC[tn][0],DC[tn][1],DC[tn][2]));else blendPx(S,X,Y,DC[tn],a)}}
+function phys(S,o){if(o.rest){o.z=gAt(S,o.x,o.y);o.rt++;return}o.x+=o.vx;o.y+=o.vy;o.z+=o.vz;o.vz-=0.14;o.a+=o.va;o.l++;
+ if(o.x<2||o.y<2||o.x>W-3||o.y>H-3){o.vx=0;o.vy=0;o.x=Math.max(2,Math.min(W-3,o.x));o.y=Math.max(2,Math.min(H-3,o.y))}
+ const gz=gAt(S,o.x,o.y);if(o.z<=gz){if(o.z<gz-6){o.x-=o.vx;o.y-=o.vy;o.vx*=-0.3;o.vy*=-0.3;o.z=Math.max(o.z,gAt(S,o.x,o.y));return}o.z=gz;if(o.vz<-0.9){dust(S,o.x,o.y,gz,1,0,0,'small',o.r*o.k*Math.min(1,0.55+0.25*(-o.vz)));o.k=Math.max(0.35,o.k-P.hitshr*Math.min(1,-o.vz/2));pebble(S,o,2)}
+  if(o.vz<-0.7&&P.bounce>0){o.vz=-o.vz*P.bounce;o.vx*=0.6;o.vy*=0.6;o.va*=0.5}else{o.vz=0;o.vx*=0.7;o.vy*=0.7;o.va*=0.6;if(o.pts)o.a*=0.5;if(hyp(o.vx,o.vy)<0.05){o.rest=1;o.vs=P.stay*60}}}}
+const vp=o=>o.rest?Math.max(0,(o.rt-o.vs)/(P.vtime*60)):0;
+function pebble(S,o,n){let m=n*P.shed;n=Math.floor(m)+(rnd()<m-Math.floor(m)?1:0);for(let k=0;k<n&&S.grit.length<300;k++){const a=rnd()*6.283;S.grit.push({x:o.x,y:o.y,z:o.z+1,vx:Math.cos(a)*0.3,vy:Math.sin(a)*0.3,vz:0.5+rnd()*0.6,c:ROCK[1+((rnd()*2)|0)],l:0,L:24+rnd()*12})}}
+const scaleOf=o=>{const p=Math.min(1,vp(o)),R=p>=1?0:Math.ceil(o.r*o.k*(1-p)-1e-6);return R/o.r};
+function vanish(S,o){const p=vp(o);if(p<=0)return;const b=Math.floor(p*4);if(b>(o.sb||0)){o.sb=b;pebble(S,o,1+((rnd()*2)|0));if(b>=4||rnd()<0.5)dust(S,o.x,o.y,o.z,1,0,0,'small',o.r*o.k*0.5)}}
+function drawPiece(S,o){const s=scaleOf(o);if(s<=0.01)return;const cx=SX(o.x,o.y),cy=SY(o.x,o.y)-o.z+o.r*(1-s)*0.5;
+ if(!o.pts){fillPoly(S,cx,cy,o.v,o.a,s);return}
+ const c=Math.cos(-o.a),sn=Math.sin(-o.a),R=Math.ceil(o.md*s)+1,m=o.map||(o.map=new Map(o.pts.map(q=>[key(Math.round(q[0]),Math.round(q[1])),q[2]])));let d=0;
+ for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const u=(i*c-j*sn)/s,v=(i*sn+j*c)/s,col=m.get(key(Math.round(u),Math.round(v)));if(col){px(S,Math.round(cx+i),Math.round(cy+j),cpk(col[0],col[1],col[2]));d++}}
+ if(!d)px(S,Math.round(cx),Math.round(cy),ROCK[2])}
+function stepGrit(S){for(let q=S.grit.length-1;q>=0;q--){const g=S.grit[q];g.l++;g.x+=g.vx;g.y+=g.vy;g.z+=g.vz;g.vz-=0.12;const gz=gAt(S,g.x,g.y);if(g.z<gz){g.z=gz;g.vz=-g.vz*0.3;g.vx*=0.6;g.vy*=0.6}if(g.l>=g.L)S.grit.splice(q,1)}}
+// ---------- cracks (approved: snap open, seal from the tips) ----------
+function spawnCracks(S,x,y,o){const n=o.n,sp=o.sp||4;for(let k=0;k<n;k++){const a=o.spread!=null?o.a0+o.spread*(n>1?k/(n-1)-0.5:0)+(rnd()-0.5)*0.25:rnd()*0.4+k/n*6.283,off=o.spread!=null?3+rnd()*6:0;S.cracks.push({x:x+Math.cos(a)*off,y:y+Math.sin(a)*off,a,len:0,d0:0,max:o.len*16*(o.exact?0.85+0.15*rnd():0.6+0.6*rnd()),w:o.w||1.5,sp:o.exact?sp:(1.4+rnd()*0.6)*sp,seg:-1,key:0,tight:o.spread!=null})}
+ if(o.stamp)for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const d=hyp(i,j);if(d<o.stamp&&rnd()<0.45)S.stamps.push({x:x+i,y:y+j,r:0.5,d,key:rnd()})}}
+function stampSeams(S,ti,d){const x0=(ti&7)*16,y0=(ti>>3)*16;const edge=(xa,ya,xb,yb)=>{const n=16;for(let k=0;k<=n;k++){if(rnd()<0.18)continue;const q=k/n;S.stamps.push({x:xa+(xb-xa)*q+(rnd()-0.5)*0.8,y:ya+(yb-ya)*q+(rnd()-0.5)*0.8,r:0.55+rnd()*0.35,d,key:rnd()})}};
+ edge(x0,y0,x0+16,y0);edge(x0,y0,x0,y0+16);edge(x0+16,y0,x0+16,y0+16);edge(x0,y0+16,x0+16,y0+16);if(d>S.maxD)S.maxD=d}
+function growCracks(S){for(let q=S.cracks.length-1;q>=0;q--){const c=S.cracks[q];if(c.len>=c.max){S.cracks.splice(q,1);continue}
+ for(let s=0;s<2;s++){c.a+=(rnd()-0.5)*(c.tight?0.2:0.35);c.x+=Math.cos(c.a)*c.sp*0.5;c.y+=Math.sin(c.a)*c.sp*0.5;c.len+=c.sp*0.5;const D=c.d0+c.len,sg=Math.floor(D/4);if(sg!==c.seg){c.seg=sg;c.key=rnd()}
+  S.stamps.push({x:c.x,y:c.y,r:c.w*Math.max(0,1-c.len/c.max)+0.35,d:D,key:c.key});if(D>S.maxD)S.maxD=D;
+  if(rnd()<0.025&&c.w>0.8&&S.cracks.length<60)S.cracks.push({x:c.x,y:c.y,a:c.a+(rnd()<0.5?-1:1)*(0.5+rnd()*0.4),len:0,d0:D,max:(c.max-c.len)*0.6,w:c.w*0.6,sp:c.sp,seg:-1,key:0,tight:c.tight})}}}
+function crackMask(S){S.cr.fill(0);S.lip.fill(0);if(!S.stamps.length)return;const T=S.t-S.crack0,p=Math.max(0,Math.min(1,(T-(S.crStay==null?P.crstay:S.crStay)*60)/(P.crrec*60)));const M=S.maxD||1,sm=S.sealMode||'tips';let cut=-1;const SOFT=32;if(sm==='follow'||sm==='soft'){cut=(S.t-S.crack0)*P.wspd-S.sealLag;if(cut-(sm==='soft'?SOFT:0)>M+2){S.stamps=[];return}}else if(p>=1){S.stamps=[];return}
+ for(const k of S.stamps){if(sm==='tips'?(p>0&&k.d>M*(1-p)):sm==='hero'?(p>0&&k.d<M*p):sm==='soft'?k.d<cut-SOFT:k.d<cut)continue;const f=sm==='soft'?Math.max(0.25,Math.min(1,Math.ceil((k.d-(cut-SOFT))/SOFT*4)/4)):1,r=sm==='soft'?k.r*(0.5+0.5*f):k.r,R=Math.ceil(r)+1;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const X=Math.round(k.x+i),Y=Math.round(k.y+j);if(X<1||Y<1||X>W-2||Y>H-2)continue;const d=hyp(i,j),q=X+Y*W;if(d<=r)S.cr[q]=Math.max(S.cr[q],f);else if(d<=r+1&&i<0&&f>=1)S.lip[q]=Math.max(S.lip[q],0.8)}}}
+// ---------- tile heave (approved: whole tiles, expanding ring) ----------
+function shockVal(S,sh,cx,cy){const T=S.t-sh.t0;if(T<0)return 0;const R=(sh.r0||0)+T*sh.spd,reach=sh.reach*16,d=hyp(cx-sh.x,cy-sh.y);if(d<8||d>reach+0.5)return 0;
+ if(sh.cone){const ux=(cx-sh.x)/d,uy=(cy-sh.y)/d;if(ux*sh.cone[0]+uy*sh.cone[1]<Math.cos(sh.cone[2]))return 0}
+ const q=Math.min(1,Math.max(0,(d-16)/Math.max(1,reach-16))),A=sh.l0+(sh.l1-sh.l0)*q,x=d-R;return A*Math.exp(-(x/P.wwid)*(x/P.wwid))}
+function composeH(S){for(let ti=0;ti<64;ti++){let hv=0;for(const sh of S.shocks)hv=Math.max(hv,shockVal(S,sh,(ti&7)*16+7.5,(ti>>3)*16+7.5));hv=Math.round(hv);
+  if(S.th[ti]>=3&&hv<=1&&hv<S.th[ti])dust(S,(ti&7)*16+7.5,(ti>>3)*16+7.5,S.base[ti],S.th[ti]/8*0.6,0,0,'tile');S.th[ti]=hv;
+  const j=S.jit[ti]>0?(((S.t>>1)+ti)&1?1:0):0,val=Math.round(S.base[ti])+hv+j;const x0=(ti&7)*16,y0=(ti>>3)*16;for(let y=0;y<16;y++)for(let x=0;x<16;x++)S.hgt[x0+x+(y0+y)*W]=val}}
+// ---------- dummies ----------
+function drawDummy(S,D){const x=Math.round(SX(D.x,D.y))+(D.fl&2?1:0)+(D.slow>0&&(S.t&8)?1:0),gz=gAt(S,D.x,D.y),y=Math.round(SY(D.x,D.y)-gz-D.z);
+ rect(S,x-1,y-6,2,6,WOO);rect(S,x-3,y-16,7,10,STR);rect(S,x+2,y-16,2,10,STD);rect(S,x-3,y-13,7,1,WOD);rect(S,x-3,y-9,7,1,WOD);rect(S,x-6,y-14,13,2,WOO);rect(S,x-2,y-21,5,5,STR);rect(S,x+2,y-21,1,5,STD);
+ if(D.fl>8)for(const[a,b]of[[-3,-16],[3,-16],[-3,-7],[3,-7],[0,-20]])px(S,x+a,y+b,SPK);
+ if(D.st>0)for(let k=0;k<3;k++){const a=S.t*0.15+k*2.09;px(S,x+Math.round(Math.cos(a)*4),y-24+Math.round(Math.sin(a)*1.5),STAR)}
+ if(D.taunt>0&&(D.taunt>40||(S.t&4))){rect(S,x,y-29,1,4,RED);px(S,x,y-24,RED)}
+ if(D.slow>0)for(let k=0;k<3;k++){const a=-S.t*0.08+k*2.09;px(S,x+Math.round(Math.cos(a)*5),y+Math.round(Math.sin(a)*1.5)-1,ROCK[1])}
+ if(D.stuck>0)for(let i=-4;i<=4;i++)if(Math.abs(i)>1)px(S,x+i,y-(Math.abs(i)<3?1:0),ROCK[(i+8)%3+1])}
+function stepDummy(S,D){if(D.fl>0)D.fl--;for(const k of['st','taunt','slow','stuck'])if(D[k]>0)D[k]--;
+ if(D.kb>0){D.x+=D.kx;D.y+=D.ky;D.z=Math.max(0,Math.sin((1-D.kb/D.kb0)*Math.PI)*4);D.kb--;if(!D.kb){D.z=0;dust(S,D.x,D.y,gAt(S,D.x,D.y),0.5,0,0,'tile')}}}
+const hitD=(D,o)=>{D.fl=12;Object.assign(D,o||{})};
+const dumAt=(k,side)=>({x:HX+T16*k,y:HY+(side||0)*T16,z:0,fl:0,st:0,taunt:0,slow:0,stuck:0,kb:0});
+// ---------- scene ----------
+const MODE='bench';
+function mkScene(cv,o){cv.width=VW;cv.height=VH;const cx2=cv.getContext('2d'),IM=cx2.createImageData(CW,CH);return Object.assign({cv,cx2,IM,b:new Uint32Array(IM.data.buffer),hgt:new Float32Array(N),cr:new Float32Array(N),lip:new Float32Array(N),th:new Float32Array(64),base:new Float32Array(64),jit:new Float32Array(64),tint:new Float32Array(64)},o||{})}
+const SCN=[];
+function reset(S){Object.assign(S,{t:0,pieces:[],grit:[],cracks:[],stamps:[],maxD:0,crack0:1e9,pf:[],shocks:[],shk:0,rocks:[],layers:[],glintT:0,hitF:0,hx:HX,hy:HY,hz:0,endT:240,v:{},crStay:null,frz:null,sealMode:null,sealLag:24});
+ S.th.fill(0);S.base.fill(0);S.jit.fill(0);S.tint.fill(0);S.hgt.fill(0);anim(S,'idle');
+ const A=S.ab||(ab==='qfist'?'fist':ab);S.dum=A==='fist'?[dumAt(1.1)]:A==='slide'?[dumAt(4)]:A==='throw'?[dumAt(5)]:A==='stomp'?[dumAt(1),dumAt(0,1),dumAt(2,-1),dumAt(3,1)]:A==='pillar'?[dumAt(1)]:A==='unbreak'?[dumAt(1)]:A==='quake'?[dumAt(2,0),dumAt(4,0.6),dumAt(1.4,-2)]:A==='leap'?[dumAt(4.2,0.5),dumAt(3,-1)]:A==='sink'?[dumAt(2)]:A==='blast'?[dumAt(2),dumAt(3,1),dumAt(1,-1),dumAt(4.5,-0.5)]:[];
+ if(A==='slide')S.base[tileOf(HX+16,HY)]=16}
+const frontPt=(k)=>[HX+AX*T16*k,HY+AY*T16*k];
+function hold(full,min){return(min==null?0:min)+(1-(min||0))*P.hold}
+// ---------- the abilities ----------
+const PLAY={
+fist(S){const t=S.t,mk=MAST/1000;if(t===0)anim(S,'punch');
+ if(t===7){S.rocks.push({shape:rockShape(7),x:S.hx+6,y:S.hy,z:15,sc:3.6,vx:3,vy:0,vz:0,a:0,life:6,kind:'fist',mk});if(mk>0){for(let k=0;k<Math.round(2+3*mk);k++)pebble(S,{x:S.hx+6+rnd()*6,y:S.hy+(rnd()-0.5)*6,z:0},1.5);dust(S,S.hx+8,S.hy,0,0.3+0.4*mk,1,0,'tile')}}
+ S.endT=150},
+slide(S){const t=S.t,v=S.v,mk=MAST/1000;if(t===0)anim(S,'punch');
+ if(t===10){v.pt=tileOf(HX+16,HY);v.lv=16;v.go=1;v.n=0;v.next=10;dust(S,HX+16,HY,16,0.8*(1+mk),1,0,'hit');S.shk=P.shake*(0.3+0.2*mk);
+  if(mk>0)for(let k=0;k<Math.round(2.1*mk);k++)shatter(S,rockShape(7),HX+10+rnd()*6,HY+(rnd()-0.5)*10,16,1.8+1.2*mk,2,0.6+0.4*mk,0.6,0,1.2)}
+ if(v.go&&t>=v.next){const nt=v.pt+1,D=S.dum[0],dt=tileOf(D.x,D.y);
+  if(v.n>=5||(nt&7)===0||nt===dt){v.go=0;if(nt===dt){hitD(D,{kb:10,kb0:10,kx:3.2,ky:0});dust(S,D.x-6,D.y,0,0.8*(1+mk),1,0,'hit');S.shk=P.shake*(0.5+0.3*mk);
+    if(mk>0){for(let k=0;k<Math.round((2+4*mk)*0.7);k++)shatter(S,rockShape(7),D.x-9,D.y+(rnd()-0.5)*12,8+rnd()*6,1.8+1.5*mk,2,0.8+0.5*mk,0.4,0,1.3);S.shocks.push({t0:t,x:D.x-8,y:D.y,l0:Math.round(5*mk),l1:1,reach:1.4,spd:P.wspd})}}v.end=t}
+  else{const ox=(v.pt&7)*16+7.5,oy=(v.pt>>3)*16+7.5;S.base[nt]=S.base[v.pt];S.base[v.pt]=0;dust(S,ox,oy,0,0.7*(1+0.8*mk),0,0,'tile');pebble(S,{x:ox+4,y:oy,z:4},3+4*mk);
+   if(mk>0.3){spawnCracks(S,ox+4,oy,{n:Math.round(1+2*mk),len:0.35+0.3*mk,a0:Math.PI,spread:1.6,sp:4,w:0.8+0.4*mk});S.crack0=t}v.pt=nt;v.n++;v.next=t+3.6}}
+ if(v.end!=null&&t>v.end+P.pillarT*60){const k=Math.min(1,(t-v.end-P.pillarT*60)/20);S.base[v.pt]=16*(1-k);if(k>=1&&!v.sank){v.sank=1;dust(S,(v.pt&7)*16+7.5,(v.pt>>3)*16+7.5,0,0.8,0,0,'tile')}}
+ S.endT=(v.end||60)+P.pillarT*60+90},
+throw(S){const t=S.t,v=S.v,mk=MAST/1000,G=0.14,sc=9+3*mk,T0=16,zA=24+4*mk,zW=12;
+ // rock pops out of the ground at frame 12, peaks a little above the hero's head and falls under gravity; the punch meets it at chest height on the way down
+ if(t===0){anim(S,'root');v.shape=rockShape(9);v.x=S.hx+5;v.y=S.hy-7;v.z0=-sc*0.9;v.vz0=Math.sqrt(2*G*(zA-v.z0));const ta=v.vz0/G,tf=Math.sqrt(2*(zA-zW)/G);v.full=Math.round(T0+ta+tf-9)}
+ const hs=Math.max(T0+2,Math.round(v.full*P.hold));
+ if(t===36)anim(S,'hold');
+ if(t===T0){spawnCracks(S,v.x,v.y,{n:Math.round(4+3*mk),len:0.4+0.4*mk,stamp:2.2+mk});S.crack0=t;dust(S,v.x,v.y,0,0.6*(1+mk),0,0,'tile');for(let k=0;k<Math.round(2+4*mk);k++)pebble(S,{x:v.x+(rnd()-0.5)*8,y:v.y+(rnd()-0.5)*8,z:0},2);
+  if(mk>0)for(let k=0;k<Math.round(3*mk);k++)shatter(S,rockShape(7),v.x+(rnd()-0.5)*10,v.y+(rnd()-0.5)*10,0,1.6+1.2*mk,2,0.7,0,0,1.4);S.shk=P.shake*0.4*mk}
+ if(t>=T0&&!v.thrown&&v.t0==null){const T=t-T0,z=v.z0+v.vz0*T-0.5*G*T*T;v.rock={x:v.x,y:v.y,z:Math.max(v.z0,z),sc,a:T*0.05,clip:z<sc};if(T>0&&T<10&&T%4===1)dust(S,v.x,v.y,0,0.3,0,0,'tile')}
+ if(t===hs+2){anim(S,'punch');v.t0=t+7}
+ if(v.t0!=null&&t>=v.t0&&!v.thrown&&v.rock){const D=S.dum[0],r=v.rock,q=Math.min(1,(t-v.t0)/18);if(q===0){v.sx=r.x;v.sy=r.y;v.sz=Math.max(4,r.z)}r.clip=false;
+  r.x=v.sx+(D.x-v.sx)*q;r.y=v.sy+(D.y-v.sy)*q;r.z=v.sz+(14-v.sz)*q+Math.sin(q*Math.PI)*12;r.a+=0.25;if(mk>0&&(t-v.t0)%3===1)addPuff(S,r.x,r.y,r.z,(1.5+1.5*mk)*P.damt,26*P.dlife,0,0,0.03);
+  if(q>=1){v.thrown=1;shatter(S,v.shape,r.x,r.y,r.z,r.sc,P.chunks+Math.round(4*mk),P.spray*(1+0.3*mk),0.9,0,1);dust(S,r.x,r.y,r.z,0.6*(1+0.8*mk),-1,0,'hit');if(mk>0.5)dust(S,r.x,r.y,0,mk*0.5,0,0,'impact');S.shk=P.shake*mk;hitD(D);v.rock=null;v.end=t}}
+ S.endT=(v.end||200)+(P.stay*2+P.vtime)*60+140},
+skin(S){const t=S.t,v=S.v;for(const tt of[0,30,60])if(t===tt){anim(S,'root');addStack(S,P.ftime,P.stag)}
+ if(t===60+Math.round(P.ftime*60))S.glintT=t;
+ if(t===60+Math.round(P.skinT*60)){dropAll(S);v.end=t}
+ S.endT=(v.end||400)+(P.stay+P.vtime)*60+120},
+stomp(S){const t=S.t,v=S.v,mk=MAST/1000,rad=2+Math.floor(MAST/1000+1e-9),k=1+mk;if(t===0)anim(S,'taunt');
+ if(t===11){S.shocks.push({t0:t,x:S.hx,y:S.hy,l0:Math.round(4*k),l1:1,reach:rad+0.6,spd:P.wspd});spawnCracks(S,S.hx,S.hy,{n:Math.round(5+4*mk),len:0.9+0.7*mk,stamp:2.6});S.crack0=t;S.shk=P.shake*(0.6+0.4*mk);
+  const np=Math.round(8+4*mk);for(let q=0;q<np;q++){const a=q/np*6.283;addPuff(S,S.hx+Math.cos(a)*8,S.hy+Math.sin(a)*8,0,3*P.damt*(1+0.25*mk),(50+15*mk)*P.dlife,Math.cos(a)*0.18*(1+0.5*mk),Math.sin(a)*0.18*(1+0.5*mk),0.06*P.rise)}
+  for(const D of S.dum)if(Math.abs(D.x-S.hx)<rad*16+8&&Math.abs(D.y-S.hy)<rad*16+8)hitD(D,{taunt:240})}
+ S.tint.fill(0);if(false){const on=0,ht=tileOf(S.hx,S.hy),hx0=ht&7,hy0=ht>>3;for(let j=-rad;j<=rad;j++)for(let i=-rad;i<=rad;i++){const X=hx0+i,Y=hy0+j;if((i||j)&&X>=0&&X<8&&Y>=0&&Y<8)S.tint[X+Y*8]=on}}
+ S.endT=300},
+pillar(S){const t=S.t,v=S.v,ch=Math.round(72*P.hold),lv=1+(MAST>=500?1:0)+Math.min(2,Math.floor(ch/36+1e-6)),ti=tileOf(HX+16,HY);
+ if(t===0){anim(S,'root');v.c=0}
+ if(t===24&&ch>0)anim(S,'hold');
+ if(t<=ch&&t%12===0){spawnCracks(S,HX+16,HY,{n:2,len:0.35,stamp:t===0?2:0});S.crack0=1e9;S.jit[ti]=1}
+ const rel=ch+4;if(t===rel){anim(S,'punch');S.crack0=t;S.jit[ti]=0;v.t0=t+5}
+ if(v.t0!=null&&!v.end){const T=t-v.t0;if(T>=0){const per=6,tot=lv*per,k=Math.min(1,T/tot),e=1-(1-k)*(1-k);S.base[ti]=Math.round(lv*8*e)+(T>=tot&&T<tot+3?1:0);
+   if(T%per===0&&T<tot){dust(S,HX+16,HY,0,0.9,0,0,'tile');for(let s=0;s<3;s++)pebble(S,{x:HX+10+rnd()*12,y:HY-6+rnd()*12,z:S.base[ti]},2);S.shk=P.shake*0.4}
+   if(T===tot+3){S.base[ti]=lv*8;v.end=t;for(let k=0;k<4;k++)S.grit.push({x:HX+9+k*4,y:HY+7,z:lv*8,vx:0.1,vy:0.2,vz:0.2,c:ROCK[2],l:0,L:40})}}}
+ if(v.end&&t>v.end+P.pillarT*60){const k=Math.min(1,(t-v.end-P.pillarT*60)/24);S.base[ti]=Math.round(lv*8*(1-k));if(t%8===0&&k<1)dust(S,HX+16,HY,S.base[ti],0.6,0,0,'tile')}
+ S.endT=(v.end||150)+P.pillarT*60+60},
+unbreak(S){const t=S.t,v=S.v,D=S.dum[0];if(t===0){anim(S,'root');for(let k=0;k<3;k++)addStack(S,0.2,0.3);S.glintT=12;dust(S,S.hx,S.hy,0,1,0,0,'tile')}
+ const at=[50,95,140];for(const a of at){if(t===a)v.lt=t;}
+ if(v.lt!=null){const T=t-v.lt;D.x=HX+T16-(T<6?T*1.2:T<12?(12-T)*1.2:0);if(T===6){S.hitF=6;const sh=rockShape(6);S.rocks.push({shape:sh,x:S.hx+6,y:S.hy,z:14,sc:2.5,vx:2.4,vy:0,vz:0.6,a:0,life:9,kind:'back'});dust(S,S.hx+5,S.hy,10,0.4,0,0,'hit')}}
+ if(t===180){dropAll(S);v.end=t}
+ if(S.hitF>0)S.hitF--;
+ S.endT=180+(P.stay+P.vtime)*60+120},
+quake(S){const t=S.t,v=S.v,g=0.3+0.7*P.hold,hs=Math.round(60*P.hold),len=5*g,half=0.35+0.25*g;
+ const cs=S.cs||'leadband',mk=MAST/1000,nCr=Math.round(4+3*mk),wCr=1+0.4*mk,tsp=Math.max(0.6,len*16/Math.max(8,hs)/1.7);
+ if(t===0){anim(S,'root');S.crack0=1e9;v.sm={};
+  if(cs==='fan')spawnCracks(S,S.hx+6,S.hy,{n:4,len:len*0.85,a0:0,spread:half*1.5,sp:tsp,w:1});
+  else if(cs==='rift')spawnCracks(S,S.hx+6,S.hy,{n:1,len:len*0.9,a0:0,spread:0,sp:tsp,w:1.8,stamp:1.6});
+  else if(cs==='wave'||cs==='lead'||cs==='band')spawnCracks(S,S.hx+4,S.hy,{n:0,len:0,stamp:2});
+  else if(cs==='leadfan'||cs==='leadband')spawnCracks(S,S.hx+6,S.hy,{n:Math.round(4+2*mk),len:1+0.5*mk,a0:0,spread:half*1.5,sp:Math.max(0.3,16*(1+0.5*mk)/Math.max(8,hs)/1.7),w:wCr,stamp:mk>0.5?2:0})}
+ if(cs==='seams'&&v.go==null){const reachNow=len*16*Math.min(1,(t+1)/Math.max(1,hs));for(let ti=0;ti<64;ti++){if(v.sm[ti])continue;const cx=(ti&7)*16+7.5,cy=(ti>>3)*16+7.5,dx=cx-S.hx,dy=cy-S.hy,d=hyp(dx,dy);if(d<8||d>len*16+8||dx/d<Math.cos(half+0.12)||d>reachNow+8)continue;v.sm[ti]=1;stampSeams(S,ti,d)}}
+ if(t===19&&hs>19)S.frz={n:'root',f:4,until:Math.min(38,hs)};
+ if(t===38&&hs>38){S.an={n:'root',t0:22}}
+ if(t===58&&hs>58)anim(S,'hold');
+ if(v.go==null&&mk>0&&t>0&&t%Math.round(14-8*mk)===0)pebble(S,{x:S.hx+14+rnd()*len*12*(t/Math.max(1,hs)),y:S.hy+(rnd()-0.5)*20,z:0},2+mk*2);
+ const rel=Math.max(6,hs);if(t===rel){S.frz=null;anim(S,'press');v.go=t+15}
+ if(t===v.go){if(cs==='rift')for(const f of[0.3,0.55,0.8]){const bx=S.hx+6+len*16*0.9*f;spawnCracks(S,bx,S.hy,{n:2,len:0.55,a0:0,spread:2.2*(0.8+0.2*f),sp:3,w:1})}
+  if(cs==='wave')spawnCracks(S,S.hx+10,S.hy,{n:6,len:len*0.9,a0:0,spread:half*1.6,sp:P.wspd/1.7,w:1.2});
+  if(cs==='lead'||cs==='band'||cs==='leadfan'||cs==='leadband'){const o0=(cs==='leadfan'||cs==='leadband')?14:6;spawnCracks(S,S.hx+o0,S.hy,{n:nCr,len:len-o0/16+0.3,a0:0,spread:half*1.6,sp:P.wspd,exact:1,w:wCr});const pre=Math.max(0,Math.round((32-o0)/P.wspd));for(let k=0;k<pre;k++)growCracks(S);
+   S.sealMode=(cs==='band'||cs==='leadband')?'follow':cs==='leadfan'?'soft':'hero';S.sealLag=cs==='leadfan'?16:24}
+  S.shocks.push({t0:t,x:S.hx,y:S.hy,l0:Math.round(6+2*mk),l1:1+Math.round(mk),reach:len+0.4,spd:P.wspd,r0:16,cone:[1,0,half+0.12]});v.kick={};S.crack0=(cs==='band'||cs==='leadband'||cs==='leadfan')?t:t+Math.round(len*16/P.wspd);S.shk=P.shake*(1+0.6*mk);
+  const np=Math.round(4+4*mk);for(let k=0;k<np;k++){const a=(rnd()-0.5)*half*2;addPuff(S,S.hx+10*Math.cos(a),S.hy+10*Math.sin(a),0,(3.2+1.3*mk)*P.damt,(60+20*mk)*P.dlife,Math.cos(a)*0.25*(1+0.4*mk),Math.sin(a)*0.25*(1+0.4*mk),0.08*P.rise)}
+  v.hitT={}}
+ if(v.go!=null&&t>=v.go&&mk>0)for(let ti=0;ti<64;ti++){if(v.kick[ti]||S.th[ti]<5)continue;v.kick[ti]=1;const cx=(ti&7)*16+7.5,cy=(ti>>3)*16+7.5;dust(S,cx,cy,S.base[ti]+S.th[ti],0.35+0.5*mk,0,0,'tile');if(rnd()<mk*0.9){const dx=cx-S.hx,dy=cy-S.hy,d=hyp(dx,dy)||1;shatter(S,rockShape(7),cx+(rnd()-0.5)*8,cy+(rnd()-0.5)*8,S.th[ti],2+2.5*mk,2+Math.round(mk),0.5+0.3*mk,dx/d*0.4,dy/d*0.4,1.2)}}
+ if(v.go!=null&&t>=v.go){const R=16+(t-v.go)*P.wspd;S.dum.forEach((D,i)=>{const dx=D.x-S.hx,dy=D.y-S.hy,d=hyp(dx,dy);if(v.hitT[i]||d>len*16+8||dx/d<Math.cos(half+0.12))return;if(R>=d){v.hitT[i]=1;hitD(D,{slow:180});dust(S,D.x,D.y,0,0.5,dx/d,dy/d,'hit')}})}
+ S.endT=(v.go||60)+Math.max(len*16/P.wspd+60,(P.crstay+P.crrec)*60+40,190)},
+leap(S){const t=S.t,v=S.v,mk=MAST/1000,dist=4*(0.25+0.75*P.hold)*T16,hs=Math.round(20*P.hold);
+ if(t===0){anim(S,'root');v.tx=HX+dist;v.ty=HY}
+ const go=Math.max(4,hs);if(t===go){anim(S,'leap');v.up=t+11}
+ if(t===go+11){dust(S,S.hx,S.hy,0,0.5*(1+1.2*mk),0,0,'tile');if(mk>0){spawnCracks(S,S.hx,S.hy,{n:Math.round(2+3*mk),len:0.4+0.4*mk,stamp:1.5+mk});S.crack0=t;for(let k=0;k<Math.round(2+4*mk);k++)pebble(S,{x:S.hx+(rnd()-0.5)*8,y:S.hy+(rnd()-0.5)*8,z:0},2)}}
+ if(v.up!=null&&t>=v.up&&!v.land){const fl=24+Math.round(4*mk),q=Math.min(1,(t-v.up)/fl);S.hx=HX+(v.tx-HX)*q;S.hy=HY+(v.ty-HY)*q;S.hz=Math.sin(q*Math.PI)*(14+dist*0.12+10*mk);if(mk>0&&q<1&&(t-v.up)%4===0)addPuff(S,S.hx,S.hy,S.hz+6,(1.2+1.6*mk)*P.damt,24*P.dlife,0,0,0.02);
+  if(q>=1){v.land=t;S.hz=0;S.shocks.push({t0:t,x:S.hx,y:S.hy,l0:Math.round(6+2*mk),l1:1+Math.round(mk),reach:1.8+0.9*mk,spd:P.wspd});spawnCracks(S,S.hx,S.hy,{n:Math.round(6+4*mk),len:1+0.7*mk,stamp:2.8+1.2*mk,w:1.5+0.4*mk});S.crack0=t;dust(S,S.hx,S.hy,0,0.65*(1+0.7*mk),0,0,'impact');S.shk=P.shake*(1+0.7*mk);
+   if(mk>0)for(let k=0;k<Math.round(6*mk);k++){const a=rnd()*6.283,r2=8+rnd()*10;shatter(S,rockShape(7),S.hx+Math.cos(a)*r2,S.hy+Math.sin(a)*r2,2,1.8+1.6*mk,2,0.7+0.4*mk,Math.cos(a)*0.5,Math.sin(a)*0.5,1.3)}
+   for(const D of S.dum)if(hyp(D.x-S.hx,D.y-S.hy)<=1.5*T16+4)hitD(D)}}
+ if(v.land&&S.an.n==='leap'&&t-v.land>4)anim(S,'idle');
+ S.endT=(v.land||120)+Math.max((P.crstay+P.crrec)*60+40,170)},
+sink(S){const t=S.t,v=S.v,mk=MAST/1000,dep=8+Math.round(8*mk),ti=tileOf(HX+32,HY),D=S.dum[0];if(t===0)anim(S,'press');
+ if(t===10){S.jit[ti]=1;spawnCracks(S,HX+32,HY,{n:Math.round(5+3*mk),len:0.45+0.2*mk,stamp:3,sp:2});S.crack0=1e9;for(let k=0;k<3+Math.round(3*mk);k++)pebble(S,{x:HX+26+rnd()*12,y:HY-6+rnd()*12,z:0},2)}
+ if(t===28){S.jit[ti]=0;v.dt=t;S.crack0=t;S.crStay=125/60;spawnCracks(S,HX+32,HY,{n:Math.round(3+3*mk),len:0.5+0.3*mk,sp:3})}
+ if(v.dt!=null){const T=t-v.dt,dd=Math.round(4+3*dep/8);if(T<=dd){S.base[ti]=-Math.round(dep*T/dd);if(T===dd){hitD(D,{stuck:120});S.shk=P.shake*(0.4+0.4*mk);const np=Math.round(6+4*mk);for(let k=0;k<np;k++){const a=k/np*6.283;addPuff(S,HX+32+Math.cos(a)*9,HY+Math.sin(a)*9,0,(2.4+1.2*mk)*P.damt,(46+14*mk)*P.dlife,0,0,0.12*P.rise)}if(mk>0)for(let k=0;k<Math.round(4*mk);k++)pebble(S,{x:HX+26+rnd()*12,y:HY-6+rnd()*12,z:2},3)}}
+  if(T>=125&&T<=145){S.base[ti]=-Math.round(dep*(1-(T-125)/20));if(T===145)dust(S,HX+32,HY,0,0.6,0,0,'tile')}}
+ S.endT=300},
+blast(S){const t=S.t,v=S.v,mk=MAST/1000,lift=8+Math.round(8*mk),cx=HX+32,cy=HY,ct=tileOf(cx,cy),T9=[];for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)T9.push(ct+i+j*8);
+ if(t===34)anim(S,'slam');
+ if(t===0){for(const ti of T9)S.jit[ti]=1;spawnCracks(S,cx,cy,{n:Math.round(8+4*mk),len:1.3+0.7*mk,stamp:3+mk,sp:1.2,w:1.5+0.4*mk});S.crack0=1e9}
+ if(t>0&&t<60&&t%Math.round(10-5*mk)===0)pebble(S,{x:cx-20+rnd()*40,y:cy-20+rnd()*40,z:0},2+2*mk);
+ if(t===60){for(const ti of T9)S.jit[ti]=0;v.b=t;S.shk=P.shake*(1.2+1.3*mk);S.crack0=t+60;
+  const E=mk<0.5?[[-1,-1],[1,-1],[-1,1],[1,1]]:[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[-1,0],[1,0],[0,1]];
+  for(const[i,j]of E){const ex=cx+i*24,ey=cy+j*24;shatter(S,rockShape(8),ex,ey,4,3.5+1.5*rnd()+2*mk,Math.round(2+3*mk),0.7+0.4*mk,i*0.35,j*0.35,1.3+0.4*mk);if(mk>0.5)dust(S,ex,ey,4,0.35*mk,0,0,'impact')}
+  dust(S,cx,cy,8,1+0.6*mk,0,0,'impact');if(mk>0)S.shocks.push({t0:t,x:cx,y:cy,l0:Math.round(5*mk),l1:1,reach:2.7,spd:P.wspd});
+  for(const D of S.dum)if(Math.abs(D.x-cx)<24&&Math.abs(D.y-cy)<24)hitD(D,{st:120})}
+ if(v.b!=null){const T=t-v.b;for(const ti of T9){const dd=Math.max(Math.abs((ti&7)-(ct&7)),Math.abs((ti>>3)-(ct>>3))),T2=T-dd*2;let h=0;if(T2>=0&&T2<4)h=lift*T2/4+(T2===3?1:0);else if(T2>=4&&T2<48)h=lift;else if(T2>=48&&T2<54)h=lift*(1-(T2-48)/6);S.base[ti]=Math.round(h);if(T2===54)dust(S,(ti&7)*16+7.5,(ti>>3)*16+7.5,0,0.7*(1+0.6*mk),0,0,'tile')}}
+ S.endT=(v.b||60)+Math.max((P.crstay+P.crrec)*60+60,150)}};
+
+function stepRocks(S){for(let q=S.rocks.length-1;q>=0;q--){const r=S.rocks[q];r.x+=r.vx;r.y+=r.vy;r.z+=r.vz;r.a+=0.25;r.life--;
+ const tgt=r.kind==='back'?S.dum[0]:S.dum.find(D=>D.x>S.hx&&hyp(D.x-r.x,D.y-r.y)<5);
+ if(r.kind==='fist'&&r.sc<6+2.5*(r.mk||0))r.sc+=0.7+0.3*(r.mk||0);if(r.kind==='fist'&&r.mk>0&&r.life%2===0)pebble(S,r,r.mk);
+ if((tgt&&hyp(tgt.x-r.x,tgt.y-r.y)<5)||r.life<=0){const hitIt=tgt&&hyp(tgt.x-r.x,tgt.y-r.y)<6,mk=r.mk||0;shatter(S,r.shape,r.x,r.y,r.z,r.sc,4+Math.round(4*mk),(hitIt?0.8:0.4)*(1+0.4*mk),r.vx*0.15,0,hitIt?1:0.5);dust(S,r.x,r.y,r.z,(hitIt?0.6:0.35)*(1+0.8*mk),-1,0,'hit');if(hitIt){hitD(tgt);if(mk>0){spawnCracks(S,tgt.x,tgt.y,{n:Math.round(2+3*mk),len:0.4+0.4*mk,stamp:1+1.5*mk});S.crack0=S.t;S.shk=P.shake*0.6*mk}}S.rocks.splice(q,1)}}}
+function step(S){const A=S.ab||(ab==='qfist'?'fist':ab);PLAY[A](S);stepRocks(S);
+ if(S.shocks.length)S.shocks=S.shocks.filter(sh=>(S.t-sh.t0)*sh.spd<sh.reach*16+3*P.wwid+40);composeH(S);
+ if(S.cracks.length)growCracks(S);crackMask(S);
+ for(let q=S.pieces.length-1;q>=0;q--){const o=S.pieces[q];phys(S,o);if(o.rest)vanish(S,o);if(vp(o)>=1||o.l>900)S.pieces.splice(q,1)}
+ stepGrit(S);stepDust(S);for(const D of S.dum)stepDummy(S,D);S.shk*=0.85;S.t++;if(S.t>S.endT){if(loop)reset(S);else S.t=S.endT}}
+function drawHeroS(S){const[r,f]=heroFrame(S),hc=composite(S,r,f),gz=gAt(S,S.hx,S.hy),bx=Math.round(SX(S.hx,S.hy)),by=Math.round(SY(S.hx,S.hy)-gz-S.hz);for(const[k,c]of hc){const[dx,dy]=k.split(',').map(Number);px(S,bx+dx,by+dy,cpk(c[0],c[1],c[2]))}}
+function draw(S){drawGround(S);
+ shadow(S,S.hx,S.hy,gAt(S,S.hx,S.hy)+S.hz,6);for(const D of S.dum)shadow(S,D.x,D.y,gAt(S,D.x,D.y)+D.z,5);
+ for(const o of S.pieces){const sc=scaleOf(o);if(sc>0.3)shadow(S,o.x,o.y,o.z,Math.max(1,Math.round(o.r*0.8*sc)))}for(const r of S.rocks)shadow(S,r.x,r.y,r.z,Math.round(r.sc*0.7));if(S.v.rock)shadow(S,S.v.rock.x,S.v.rock.y,S.v.rock.z,Math.round(S.v.rock.sc*0.7));
+ const E=[[S.hx+S.hy,()=>drawHeroS(S)]];for(const D of S.dum)E.push([D.x+D.y,()=>drawDummy(S,D)]);for(const o of S.pieces)E.push([o.x+o.y,()=>drawPiece(S,o)]);
+ for(const g of S.grit)E.push([g.x+g.y,()=>px(S,Math.round(SX(g.x,g.y)),Math.round(SY(g.x,g.y)-g.z),g.c)]);
+ for(const r of S.rocks)E.push([r.x+r.y,()=>fillPoly(S,SX(r.x,r.y),SY(r.x,r.y)-r.z,r.shape.map(p=>[p[0]*r.sc,p[1]*r.sc]),r.a,1)]);
+ if(S.v.rock){const r=S.v.rock;E.push([r.x+r.y,()=>fillPoly(S,SX(r.x,r.y),SY(r.x,r.y)-r.z,S.v.shape.map(p=>[p[0]*r.sc,p[1]*r.sc]),r.a,1,r.clip?Math.round(SY(r.x,r.y)-gAt(S,r.x,r.y))+1:null)])}
+ E.sort((a,b)=>a[0]-b[0]);for(const e of E)e[1]();
+ for(const o of S.pf.slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y))){const a=Math.pow(Math.max(0,1-o.l/o.L),P.fcurve);drawPuff(S,o,Math.ceil(a*8)/8)}
+ const ox=Math.round((Math.random()-0.5)*2*S.shk),oy=Math.round((Math.random()-0.5)*S.shk);S.cx2.fillStyle='#1c1915';S.cx2.fillRect(0,0,VW,VH);S.cx2.putImageData(S.IM,ox-VX,oy-VY,VX,VY,VW,VH)}
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+function fmt(k,v){const s=SD[k];return v.toFixed(s[4])+s[5]}
+let G=0,paused=false,SEED=1;
+function stepAll(){for(const S of SCN)step(S);G++}
+function replay(){SEED=(Math.random()*1e9)|0;_s=SEED;G=0;for(const S of SCN)reset(S)}
+function goTo(n){_s=SEED;G=0;for(const S of SCN)reset(S);while(G<n)stepAll()}
+function setPause(p){paused=p;$('eP').textContent=p?'Play':'Pause'}
+{const box=$('eSl');for(const k in SD){const s=SD[k],row=document.createElement('div');row.className='ab-row';const lb=document.createElement('label'),inp=document.createElement('input'),out=document.createElement('output');
+ lb.textContent=s[0];inp.id='s_'+k;lb.htmlFor=inp.id;inp.type='range';inp.min=s[1];inp.max=s[2];inp.step=s[3];inp.value=P[k];out.textContent=fmt(k,P[k]);inp.addEventListener('input',()=>{P[k]=parseFloat(inp.value);out.textContent=fmt(k,P[k])});inp.addEventListener('change',()=>{if(paused)goTo(G);else replay()});row.append(lb,inp,out);box.append(row)}}
+function setAb(a){ab=a;for(const b of document.querySelectorAll('#aList button'))b.setAttribute('aria-pressed',b.dataset.ab===a?'true':'false');const d=ABS.find(x=>x[0]===a);$('aInfo').innerHTML='';const bb=document.createElement('b');bb.textContent=d[2]+' ';const sp=document.createElement('span');sp.textContent='('+d[1]+'). ';$('aInfo').append(bb,sp,document.createTextNode(d[3]));replay()}
+{const L=$('aList');for(const d of ABS){if(d.length===1){const h=document.createElement('h2');h.textContent=d[0];L.append(h);continue}const b=document.createElement('button');b.dataset.ab=d[0];const sm=document.createElement('small');sm.textContent=d[1];b.append(sm,document.createTextNode(d[2]));b.addEventListener('click',()=>setAb(d[0]));L.append(b)}}
+$('eR').addEventListener('click',replay);
+for(const b of document.querySelectorAll('#aMast button'))b.addEventListener('click',()=>{MAST=+b.dataset.m;for(const q of document.querySelectorAll('#aMast button'))q.setAttribute('aria-pressed',q===b?'true':'false');replay()});
+const SPD=[1,0.5,0.25,0.1],SPL=['1×','½×','¼×','⅒×'];$('eW').addEventListener('click',e=>{const k=(SPD.indexOf(speed)+1)%4;speed=SPD[k];e.currentTarget.textContent='Speed: '+SPL[k]});
+$('eL').addEventListener('click',e=>{loop=!loop;e.currentTarget.textContent='Loop: '+(loop?'on':'off')});
+$('eP').addEventListener('click',()=>setPause(!paused));
+$('eF').addEventListener('click',()=>{setPause(true);stepAll()});
+$('eB').addEventListener('click',()=>{setPause(true);if(G>0)goTo(G-1)});
+$('eX').addEventListener('click',()=>{const d=ABS.find(x=>x[0]===ab),s='Earth bench, '+d[2]+' ('+d[1]+'), Earth Mastery '+MAST+'. Settings: '+Object.keys(SD).map(k=>SD[k][0]+' '+fmt(k,P[k])).join('; ')+'.';const ta=$('aCopy');ta.value=s;ta.style.display='block';try{navigator.clipboard.writeText(s).then(()=>{$('eX').textContent='Copied, paste it in the chat'},()=>ta.select())}catch(e){ta.select()}});
+let last=performance.now(),acc=0;
+function frame(t){if(!paused){acc+=Math.min(80,t-last)/1000*60*speed;let n=0;while(acc>=1&&n<3){stepAll();acc-=1;n++}if(n===3)acc=0}else acc=0;last=t;for(const S of SCN)draw(S);$('eFr').textContent='Frame '+G;requestAnimationFrame(frame)}
+loadHero('',()=>{
+ if(MODE==='bench'){SCN.push(mkScene($('cv')));setAb('fist')}
+ else{$('aList').style.display='none';const st=$('cv').parentNode,grid=document.createElement('div');grid.className='ab-grid4';st.insertBefore(grid,$('cv'));$('cv').remove();
+  for(const[cs,lab]of CS){const fig=document.createElement('figure'),c=document.createElement('canvas'),cap=document.createElement('figcaption');cap.textContent=lab;fig.append(c,cap);grid.append(fig);SCN.push(mkScene(c,{ab:'quake',cs}))}
+  ab='quake';const d=ABS.find(x=>x[0]==='quake');$('aInfo').textContent='Earthquake (Quake stance, Triangle grow). '+d[3];replay()}
+ requestAnimationFrame(frame)});
+}
+</script>
+</main></body></html>

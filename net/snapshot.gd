@@ -34,7 +34,8 @@ static func capture(world: WorldSim, viewer_id: int) -> Dictionary:
 		d.points = hero.element_points
 		d.anim = {"died": hero.anim.died, "down": hero.anim.down, "up": hero.anim.up,
 				"hit": hero.anim.hit, "act": String(hero.anim.act), "act_at": hero.anim.act_at,
-				"buff_end": hero.anim.buff_end, "buff_end_anim": hero.anim.buff_end_anim}
+				"buff_end": hero.anim.buff_end, "buff_end_anim": hero.anim.buff_end_anim,
+				"hold": String(hero.anim.get("hold", &"")), "hold_at": hero.anim.get("hold_at", Hero.NEVER)}
 		if hero.id == viewer_id:
 			d.private = {
 				"xp": hero.xp,

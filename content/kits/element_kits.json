@@ -54,7 +54,7 @@
 		"earth": {
 			"modes": ["Earth", "Quake"],
 			"Earth": {
-				"Y": {"tap": "E25", "hold": "E01"},
+				"Y": {"tap": "E25", "hold": "E01", "seconds": 0.9},
 				"A": {"tap": "E02", "hold": "E04"},
 				"B": {"charge": "E03", "in_front": true},
 				"ultimate": "E27"
@@ -62,7 +62,7 @@
 			"Quake": {
 				"X": {"tap": "E25"},
 				"Y": {"grow": "E11", "min": 0.3},
-				"A": {"grow": "E26", "min": 0.25, "forward": true, "seconds": 1.6},
+				"A": {"grow": "E26", "min": 0.25, "forward": true, "seconds": 0.33},
 				"B": {"tap": "E06", "in_front": 2},
 				"ultimate": "E20",
 				"ultimate_in_front": 2

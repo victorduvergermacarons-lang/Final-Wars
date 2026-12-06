@@ -22,4 +22,6 @@ id = &"E11"
 max_range = 5
 mana_cost = 10
 targeting = 2
+wave_start = 0.25
+wave_speed = 5.25
 effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("eff_1")])

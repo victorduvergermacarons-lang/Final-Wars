@@ -3,6 +3,12 @@
 [ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
 [ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_scl"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_def"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="4_hb"]
+
+[sub_resource type="Resource" id="hb"]
+script = ExtResource("4_hb")
+shape = 7
+radius = 2.0
 
 [sub_resource type="Resource" id="scl_atk"]
 script = ExtResource("2_scl")
@@ -27,3 +33,7 @@ mana_cost = 8.0
 targeting = 4
 area_radius = 1
 effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("eff_1")])
+hitbox = SubResource("hb")
+square_area = true
+radius_step_mastery = 1000.0
+release_delay_from = "anim"

@@ -145,6 +145,9 @@ var mastery_levels: Array = []
 @export var flame_effect: bool = false
 ## GROUND: seconds the area is shown before it goes off (0 = at once).
 @export var telegraph_seconds: float = 0.0
+## The telegraph isn't drawn in red: the ability's own look shows the wait (the
+## earth bench's Sinkhole rumble and Seismic Blast cracks).
+@export var quiet_telegraph: bool = false
 ## Free movement: what it hits in continuous space (HitboxDef). Null = the old
 ## tile shapes above; a TILES hitbox still resolves on the tile grid.
 @export var hitbox: HitboxDef
@@ -218,6 +221,12 @@ var sheet_hitbox: HitboxDef
 ## tiles, up to chain_count more times (Lightning Bolt).
 @export var chain_count: int = 0
 @export var chain_range: float = 4.0
+## A cone or rectangle that travels as a wave (Earthquake, earth bench): each unit
+## it catches is hit wave_start seconds after the cast plus max(0, d - 1) /
+## wave_speed (d its distance in tiles), if it is still in the shape then.
+## wave_speed 0 = everyone at once.
+@export var wave_start: float = 0.0
+@export var wave_speed: float = 0.0
 
 
 ## Extra levels for holding its button seconds (0 if it isn't charged).
@@ -333,6 +342,13 @@ var release_delay_seconds: float = 0.0
 ## A line's reach grows with Fire Mastery like the flame's look (Fire Stream): from x at
 ## none to y at the limit, by Mastery / (180 + Mastery). (0, 0): the hitbox's range.
 @export var reach_by_mastery := Vector2.ZERO
+## A self circle that is a square of tiles instead (Seismic Stomp, earth bench
+## 2026-12-05: the 5 x 5 round the hero): units whose middle is within the hitbox's
+## radius + half a tile along both grid axes.
+@export var square_area: bool = false
+## The self area's radius grows a tile from this much total Mastery in its tree
+## (Seismic Stomp: 2 tiles, 3 at 1000). 0: never.
+@export var radius_step_mastery: float = 0.0
 ## A projectile that bursts at the aimed point if it hits nothing first (Fireball).
 @export var stops_at_aim: bool = false
 ## The spreadsheet row (see AbilityTreeData): prerequisites, Mastery values, texts.

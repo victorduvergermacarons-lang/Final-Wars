@@ -13,8 +13,6 @@ threat_multiplier = 3.0
 [resource]
 script = ExtResource("3_axfpq")
 id = &"E01"
-fx_land = &"rock_impact"
-fx_carried = &"rock"
 bar_goes_off_at_end = true
 release_delay_from = "anim"
 max_range = 6

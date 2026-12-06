@@ -170,8 +170,9 @@ ability_anims = {
 &"A02": {"anim": "air_gust", "strike": 3},
 &"B01": ["bow_quick_shot", "Bow"],
 &"B02": ["bow_aimed_shot", "Bow"],
-&"E01": {"anim": "earth_punch", "strike": 3, "from_start": true, "windup": "earth_root", "loop": "earth_hold"},
+&"E01": {"anim": "earth_punch", "strike": 3, "contact": 3, "from_start": true, "windup": "earth_root", "loop": "earth_hold"},
 &"E02": {"anim": "earth_root"},
+&"E03": {"anim": "earth_punch", "contact": 3, "from_start": true, "windup": "earth_root", "loop": "earth_hold"},
 &"F01": {"anim": "fire_punch", "strike": 4},
 &"F02": {"anim": "fire_kick", "strike": 5},
 &"S01": ["sword_slash", "Sword"],
@@ -189,11 +190,11 @@ ability_anims = {
 &"W06": {"anim": "bend_push", "strike": 3},
 &"W25": {"anim": "bend_dash"},
 &"W26": {"anim": "bend_press", "strike": 4},
-&"E20": {"anim": "bend_slam", "strike": 5},
-&"E26": {"anim": "bend_leap"},
+&"E20": {"anim": "bend_slam", "contact": 7, "contact_at": 1.0},
+&"E26": {"anim": "bend_leap", "contact": 3, "windup": "earth_root"},
 &"E06": {"anim": "bend_press", "strike": 4},
-&"E11": {"anim": "bend_press", "strike": 4},
-&"E04": {"anim": "bend_taunt", "strike": 4},
+&"E11": {"anim": "bend_press", "contact": 4, "windup": "earth_root", "loop": "earth_hold", "holds": [{"frame": 4, "from": 0.32, "to": 0.63}]},
+&"E04": {"anim": "bend_taunt", "contact": 3, "from_start": true},
 &"E27": {"anim": "earth_root"},
 &"A03": {"anim": "bend_dash"},
 &"A05": {"anim": "bend_push", "strike": 3},
@@ -204,7 +205,7 @@ ability_anims = {
 &"A24": {"anim": "air_palm", "strike": 4},
 &"A25": {"anim": "bend_push", "strike": 3},
 &"A26": {"anim": "bend_control", "strike": 4},
-&"E25": {"anim": "earth_punch", "strike": 3},
+&"E25": {"anim": "earth_punch", "strike": 3, "contact": 3},
 &"pose:Blaze": {"anim": "fire_stance_2"},
 &"pose:Water": {"anim": "water_stance_1"},
 &"pose:Ice": {"anim": "water_stance_2"},
@@ -214,10 +215,6 @@ ability_anims = {
 &"pose:Gale": {"anim": "air_stance_2"}
 }
 looks = {
-"stone": {"dark_color": Color(0.16, 0.16, 0.17, 1), "mid_color": Color(0.46, 0.45, 0.44, 1), "light_color": Color(0.78, 0.77, 0.74, 1), "strength": 0.9, "keep_saturation_above": 1.0, "center": 0.42, "contrast": 1.6},
-"stone_25": {"dark_color": Color(0.16, 0.16, 0.17, 1), "mid_color": Color(0.46, 0.45, 0.44, 1), "light_color": Color(0.78, 0.77, 0.74, 1), "strength": 0.9, "keep_saturation_above": 1.0, "center": 0.42, "contrast": 1.6, "coverage": 0.25, "frame_height": 48.0, "feet_y": 38.0, "body_height": 34.0},
-"stone_50": {"dark_color": Color(0.16, 0.16, 0.17, 1), "mid_color": Color(0.46, 0.45, 0.44, 1), "light_color": Color(0.78, 0.77, 0.74, 1), "strength": 0.9, "keep_saturation_above": 1.0, "center": 0.42, "contrast": 1.6, "coverage": 0.5, "frame_height": 48.0, "feet_y": 38.0, "body_height": 34.0},
-"stone_75": {"dark_color": Color(0.16, 0.16, 0.17, 1), "mid_color": Color(0.46, 0.45, 0.44, 1), "light_color": Color(0.78, 0.77, 0.74, 1), "strength": 0.9, "keep_saturation_above": 1.0, "center": 0.42, "contrast": 1.6, "coverage": 0.75, "frame_height": 48.0, "feet_y": 38.0, "body_height": 34.0}
 }
 stance_anims = {
 "Earth:1": ["earth_root", "earth_hold"]
@@ -232,12 +229,13 @@ hand_points = {
 "fire_kick": {"e": Vector2(13, 14), "n": Vector2(-1, 16), "ne": Vector2(12, 19), "nw": Vector2(-14, 13), "s": Vector2(0, 16), "se": Vector2(12, 16), "sw": Vector2(-12, 16), "w": Vector2(-11, 14)}
 }
 stance_looks = {
+"Earth:1": "none",
+"Earth:2": "none",
+"Earth:3": "none",
+"Earth:4": "none",
+"Earth:5": "none",
 "Air:3": "stance_air_ball",
 "Air:5": "stance_air_column",
-"Earth:1": "look:stone_25",
-"Earth:2": "look:stone_50",
-"Earth:3": "look:stone_75",
-"Earth:4": "look:stone",
 "Water:2": "stance_water_hoop",
 "Water:3": "stance_water_sphere",
 "Water:5": "stance_octopus"

@@ -280,6 +280,8 @@ func _apply_hero_extras(h: Hero, d: Dictionary) -> void:
 		h.anim[k] = float(anim.get(k, Hero.NEVER))
 	h.anim.act = StringName(anim.get("act", ""))
 	h.anim.buff_end_anim = str(anim.get("buff_end_anim", ""))
+	h.anim.hold = StringName(anim.get("hold", ""))
+	h.anim.hold_at = float(anim.get("hold_at", Hero.NEVER))
 	var eq := {}
 	for slot in d.eq:
 		var item: ItemDef = content.items.get(StringName(d.eq[slot]))

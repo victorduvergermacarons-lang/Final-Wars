@@ -30,4 +30,6 @@ max_range = 3
 mana_cost = 8
 targeting = 3
 requires_line_of_sight = false
+telegraph_seconds = 0.47
+quiet_telegraph = true
 effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("eff_1"), SubResource("eff_2")])

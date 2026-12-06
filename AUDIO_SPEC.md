@@ -320,7 +320,8 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `earth_earthquake_cast` | Earthquake is used | **missing** |
 | `earth_earthquake_hit` | Earthquake lands on someone | **missing** |
 | `earth_leap_cast` | Earth Leap is used | **missing** |
-| `earth_leap_hit` | Earth Leap lands on someone | **missing** |
+| `earth_leap_landing_cast` | Earth Leap landing is used | **missing** |
+| `earth_leap_landing_hit` | Earth Leap landing lands on someone | **missing** |
 | `earth_metalbending_cast` | Metalbending is used | **missing** |
 | `earth_raise_pillar_cast` | Raise Pillar is used | **missing** |
 | `earth_rock_throw_cast` | Rock Throw is used | **missing** |

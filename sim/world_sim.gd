@@ -861,6 +861,12 @@ func emit(event: Dictionary) -> void:
 	if (et == "cast" and not _is_channel_tick(event) or et == "cast_start" and event.get("kind", "") == "channel") \
 			and not event.has("water"):
 		_add_water_look(event)
+	if et in ["cast", "release"] and not _is_channel_tick(event) and not event.has("earth"):
+		_add_earth_look(event)
+	if et in ["cast", "release", "cast_start"]:
+		var holder = _heroes.get(int(event.get("source", -1)))
+		if holder != null and holder.anim.get("hold", &"") == StringName(str(event.get("ability", ""))):
+			holder.anim.hold = &"" # its hold is over: it went off
 	_events.append(event)
 	_record(event)
 	if event.get("type", "") == "damage" and float(event.get("amount", 0.0)) > 0.0:
@@ -1473,6 +1479,65 @@ func _add_fire_look(e: Dictionary) -> void:
 	e["size"] = float(_cast_sizes.get(caster.id, 1.0))
 	if caster.move.gliding:
 		e["land"] = caster.move.to_point # a leap under way: where it really lands
+
+
+## Earth looks released ahead of their hit (Rock Throw's throw): caster id -> the
+## ability, so the cast that follows doesn't start its look again.
+var _earth_released := {}
+
+
+## An Earth ability was released or went off (earth bench, 2026-12-05): its look's data
+## for every player (`earth`: from, to, the caster's Earth Mastery, the hold's size,
+## a seed; each client builds its chunks, dust and cracks from these).
+func _add_earth_look(e: Dictionary) -> void:
+	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
+	var caster: Actor = get_actor(int(e.get("source", -1)))
+	if ability == null or caster == null or ability.tree != "Earth":
+		return
+	if e.get("type", "") == "cast" and _earth_released.get(caster.id, &"") == ability.id:
+		_earth_released.erase(caster.id) # its look began on the release
+		return
+	if e.get("type", "") == "release":
+		_earth_released[caster.id] = ability.id
+	e["earth"] = earth_look(caster, ability, get_actor(int(e.get("target", -1))))
+
+
+## The look data of `ability` cast by `caster` now (also sent as a hold begins).
+func earth_look(caster: Actor, ability: AbilityDef, target: Actor = null) -> Dictionary:
+	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
+	if _cast_aims.has(caster.id):
+		to = _cast_aims[caster.id]
+	if target != null and target != caster and (not ability.uses_hitbox() \
+			or ability.hitbox.shape == HitboxDef.Shape.TARGETED):
+		to = target.move.pos
+	return {"source": caster.id, "ability": ability.id, "from": caster.move.pos, "to": to,
+			"target": target.id if target != null else -1, "at": now, "h": float(caster.move.ground_h),
+			"mastery": Mastery.total(caster, "Earth", now) if caster is Hero else 0.0,
+			"size": float(_cast_sizes.get(caster.id, 1.0)), "face": caster.facing_angle,
+			"seed": int(hash([caster.id, ability.id, snappedf(now, 0.001)])) & 0x7fffffff}
+
+
+## A hold intent (earth bench, 2026-12-05): the hero began (`on`) or stopped holding an
+## ability's button (a hold or a charge, client side); every player's view plays its
+## hold (Hero.anim "hold": its windup, Earthquake's fan of cracks, Rock Throw's rock).
+func _intent_hold(hero: Hero, ability_id: StringName, on: bool) -> String:
+	var ability: AbilityDef = ContentDB.abilities.get(ability_id)
+	if ability == null:
+		return "unknown_ability"
+	if on:
+		if not hero.alive:
+			return "dead"
+		hero.anim.hold = ability_id
+		hero.anim.hold_at = now
+		var e := {"type": "hold", "source": hero.id, "ability": ability_id}
+		if ability.tree == "Earth":
+			e["earth"] = earth_look(hero, ability)
+		emit(e)
+		return ""
+	if hero.anim.get("hold", &"") == ability_id:
+		hero.anim.hold = &""
+		emit({"type": "hold_end", "source": hero.id, "ability": ability_id, "cast": false})
+	return ""
 
 
 ## An Air ability went off (air physics): the look's data for every player (from, to, the
@@ -2167,6 +2232,8 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_cancel_cast(hero)
 		"pose":
 			reason = _intent_pose(hero, str(intent.get("mode", "")))
+		"hold":
+			reason = _intent_hold(hero, StringName(intent.get("ability", &"")), bool(intent.get("on", false)))
 		"passive":
 			reason = _intent_passive(hero, StringName(intent.get("ability", &"")))
 		"channel_aim":
@@ -3324,6 +3391,13 @@ func _land_chain_hops() -> void:
 			continue
 		var ability: AbilityDef = h.ability
 		var events: Array[Dictionary] = []
+		if h.has("wave"):
+			# Earthquake's wave reaches it: hit if it hasn't stepped out of the shape.
+			if HitboxResolver.in_wave(ability, h.wave, target):
+				AbilityResolver.apply_effects(ctx, caster, ability, target, events)
+				for e in events:
+					emit(e)
+			continue
 		events.append({"type": "chain", "source": caster.id, "from": int(h.from), "target": target.id, "ability": ability.id})
 		AbilityResolver.apply_effects(ctx, caster, ability, target, events)
 		for e in events:

@@ -464,9 +464,9 @@ func test_earth_leap_s_landing_moves_forward_while_held() -> void:
 	assert_true(input.switch_mode())
 	assert_eq(input.mode_name(), "Quake")
 	input.press_button(A)
-	input._pressed[A].start -= 0.5
+	input._pressed[A].start -= 0.25 # growing (full at 0.33 s, earth bench)
 	var near := input.forward_point(hero, (input._growing(input._pressed[A]).ability as AbilityDef).sized(input._growing(input._pressed[A]).size))
-	input._pressed[A].start -= 0.9
+	input._pressed[A].start -= 0.2
 	var far := input.forward_point(hero, (input._growing(input._pressed[A]).ability as AbilityDef).sized(input._growing(input._pressed[A]).size))
 	assert_gt(far.distance_to(hero.move.pos), near.distance_to(hero.move.pos), "held longer: further ahead")
 	input.release_button(A)

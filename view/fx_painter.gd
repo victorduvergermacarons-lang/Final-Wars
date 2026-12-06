@@ -264,7 +264,7 @@ func stance_items(t: float, actors: Array, effects: Dictionary, art_for: Callabl
 			continue # its look is the water rope or hoop (WaterRopes), not a ring or FX-15-11
 		var art: CreatureArtDef = art_for.call(a)
 		var key := art.stance_look(a.stance_tree, a.stance) if art != null else ""
-		if key.begins_with("look:"):
+		if key == "none" or key.begins_with("look:"):
 			continue
 		var since := maxf(t - float(a.stance_at), 0.0)
 		var fx: FxDef = effects.get(StringName(key)) if key != "" else null

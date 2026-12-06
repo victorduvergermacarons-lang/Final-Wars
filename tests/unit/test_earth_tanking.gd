@@ -94,6 +94,7 @@ func test_seismic_stomp_taunts_for_4s_and_hits_lightly() -> void:
 	for e in [foe, second, far]:
 		e.threat.add(ally.id, 500.0)
 	assert_eq(world.cast(tank, _a("E04"), null), AbilityResolver.Result.OK)
+	world.advance(_a("E04").release_delay_seconds + 0.05) # the stomp lands on bend_taunt's contact frame
 	for e in [foe, second]:
 		assert_eq(e.threat.target(), tank.id)
 		_forced_for(e, 4.0)
@@ -115,6 +116,7 @@ func test_seismic_stomp_hits_lighter_than_rock_throw() -> void:
 func test_the_tank_keeps_aggro_after_a_stomp() -> void:
 	foe.threat.add(ally.id, 100.0)
 	world.cast(tank, _a("E04"), null)
+	world.advance(_a("E04").release_delay_seconds + 0.05)
 	foe.threat.add(ally.id, 5.0) # the damage dealer keeps hitting a little
 	EnemyBrain.pick_target(world, foe)
 	world.advance(5.0) # past the forced time

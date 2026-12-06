@@ -68,6 +68,10 @@ var water := WaterEffects.new()
 ## The fire on the GPU fluid (fire physics), stepped each frame in _process.
 var fire := FireEffects.new()
 var _fire_t := -1.0
+## The Earth abilities' looks: rocks, chunks, dust, cracks and tile heave (earth bench).
+var earth := EarthEffects.new()
+var _earth_t := -1.0
+var _heave_seen := {} # tile -> art px drawn in the terrain cache (sunk tiles)
 var _rope_t := -1.0
 static var _frames_cache := {} # CreatureArtDef -> SpriteFrames
 ## Actor id -> render time its hit flash ends.
@@ -79,6 +83,9 @@ var _overlay: Array[Callable] = []
 ## Labels queued the same way: {pos, text, color, size, boxed}. Drawn after the
 ## overlay, nudged up so no two overlap.
 var _labels: Array = []
+const TAUNT_MARK_COLOR := Color(1.0, 0.22, 0.18)
+## Screenshot benches: no names, bars, markers or labels over the world.
+var bare := false
 
 ## Off: redraw every tile every frame (the old way, kept to compare; the
 ## screenshot test compares both with SHOTS_COMPARE_CACHE=1).
@@ -176,9 +183,76 @@ func _process(delta: float) -> void:
 	fire.advance(clampf(t - _fire_t, 0.0, 0.25) if _fire_t >= 0.0 else 0.0, session.actors())
 	fire.update_haze(self, get_viewport().get_canvas_transform().get_scale().x)
 	_fire_t = t
+	_advance_earth(t, hero)
 	_update_terrain_cache()
 	_update_sense(t)
 	queue_redraw()
+
+
+## The Earth looks (EarthEffects): stepped 60 times a second of game time, the
+## crack picture kept round the camera; sunk tiles (heave below their level) redraw
+## their cached ground; the local hero's own Earth casts shake the camera.
+func _advance_earth(t: float, hero: Actor) -> void:
+	if earth.atlas == null:
+		earth.attach(self)
+	earth.set_grid(session.grid())
+	var centre := MoveState.tile_of(Iso.from_screen(camera.position, 0.0))
+	_track_stone(session.render_time())
+	if not earth.manual:
+		earth.advance(clampf(t - _earth_t, 0.0, 0.25) if _earth_t >= 0.0 else 0.0, session.actors(), centre)
+	_earth_t = t
+	var sunk := {}
+	for p: Vector2i in earth.sim.heave:
+		if earth.sim.heave[p] < 0:
+			sunk[p] = earth.sim.heave[p]
+	if sunk != _heave_seen:
+		var changed := []
+		for p in sunk:
+			if _heave_seen.get(p, 0) != sunk[p]:
+				changed.append(p)
+		for p in _heave_seen:
+			if not sunk.has(p):
+				changed.append(p)
+		_heave_seen = sunk
+		refresh_tiles(changed)
+	var k := earth.shake_for(hero.id) if hero != null else 0.0
+	if k > 0.25:
+		var s := PixelCamera.ART_SCALE
+		camera.offset = Vector2(roundf(randf_range(-k, k)), roundf(randf_range(-k, k) * 0.5)) * s
+	else:
+		camera.offset = Vector2.ZERO
+
+
+## Hands every stone-skinned hero's frame to Stone Skin (earth.stone) before it steps.
+func _track_stone(now: float) -> void:
+	for a in session.actors():
+		if not (a is Hero):
+			continue
+		if not earth.stone.heroes.has(a.id) and int(StoneSkin.wanted(a, now)[0]) == 0:
+			continue
+		var art := _hero_art(a)
+		if art == null:
+			continue
+		var pick := _animator.pick_hero(a, art, now)
+		if pick.is_empty() or not art.sheets.has(pick.anim):
+			continue
+		earth.stone.track(a, art, pick, (actor_screen_pos(a) / PixelCamera.ART_SCALE).round(),
+				a.move.position_at(now), now)
+
+
+## Art px an actor rides up on the heaved tile under it.
+func _earth_lift(actor: Actor, p: Vector2) -> float:
+	var up := earth.lift_px(actor.id) if not earth.kinds.is_empty() else 0.0
+	if earth.sim.heave.is_empty():
+		return up
+	return up + float(earth.sim.heave_at(MoveState.tile_of(p)))
+
+
+## The centre of a tile's top on screen, as drawn now (its heave included).
+func _tile_top(t: Vector2i) -> Vector2:
+	var grid: GridModel = session.grid()
+	var h := grid.height_at(t) if grid.in_bounds(t) else 0
+	return Iso.to_screen(Vector2(t), h) - Vector2(0, earth.sim.heave_at(t) * PixelCamera.ART_SCALE)
 
 
 ## The water ropes: a fixed 60 steps per second of game time (the render clock runs
@@ -327,7 +401,8 @@ static func _highest(heights: PackedInt32Array) -> int:
 ## misses an overlap.
 func _tile_bounds(grid: GridModel, p: Vector2i) -> Rect2:
 	var c := Iso.to_screen(Vector2(p), 0.0)
-	var top := c.y - (grid.height_at(p) + 1) * Iso.LEVEL_H - Iso.TILE_W * 0.5
+	var top := c.y - (grid.height_at(p) + 1) * Iso.LEVEL_H - Iso.TILE_W * 0.5 \
+			- maxi(earth.sim.heave_at(p), 0) * PixelCamera.ART_SCALE
 	return Rect2(c.x - Iso.TILE_W * 0.5, top, Iso.TILE_W, c.y + Iso.TILE_W * 0.5 - top)
 
 
@@ -401,7 +476,7 @@ func _collect_cover(grid: GridModel, cluster: Dictionary, members: Dictionary) -
 ## `h` never hides what stands on it or at its level (a hero's feet, a ring around
 ## them, an effect lying on the ground), so it isn't drawn over them again.
 func _covers(grid: GridModel, p: Vector2i, h: float) -> bool:
-	if grid.height_at(p) > h + 0.01:
+	if grid.height_at(p) + earth.sim.heave_at(p) / 8.0 > h + 0.01:
 		return true
 	if _zone == null:
 		return true
@@ -445,8 +520,9 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Interpolated screen position of an actor's feet.
 func actor_screen_pos(actor: Actor) -> Vector2:
 	# Jet Propulsion's lift and Phoenix Kick's arc (the fire looks) raise the hero as drawn.
-	return Iso.to_screen(actor.move.position_at(session.render_time()), actor_draw_height(actor)) \
-			- Vector2(0, (fire.lift_px(actor.id) + ride_lift_px(actor)) * PixelCamera.ART_SCALE)
+	var p: Vector2 = actor.move.position_at(session.render_time())
+	return Iso.to_screen(p, actor_draw_height(actor)) \
+			- Vector2(0, (fire.lift_px(actor.id) + ride_lift_px(actor) + _earth_lift(actor, p)) * PixelCamera.ART_SCALE)
 
 
 ## Riding the Air Scooter, the hero sits on its ball (2026-11-29): art pixels up.
@@ -569,6 +645,13 @@ func _draw() -> void:
 		if not fx_by_tile.has(ft):
 			fx_by_tile[ft] = []
 		fx_by_tile[ft].append(item)
+	for item in earth.items():
+		var ft := Vector2i(item.pos)
+		if not grid.in_bounds(ft):
+			continue
+		if not fx_by_tile.has(ft):
+			fx_by_tile[ft] = []
+		fx_by_tile[ft].append(item)
 	for item in ropes.items(func(h): return actor_screen_pos(h)):
 		var ft := MoveState.tile_of(item.pos)
 		if not grid.in_bounds(ft):
@@ -599,6 +682,9 @@ func _draw() -> void:
 	_draw_duels(grid)
 	_draw_decor_labels(grid)
 	_draw_talk_prompt()
+	if bare:
+		_overlay.clear()
+		_labels = _labels.filter(func(l): return l.color == TAUNT_MARK_COLOR) # the look's "!" stays
 	for f in _overlay:
 		f.call()
 	if debug_rope_points or debug_rope_path:
@@ -626,6 +712,15 @@ func _draw_over_cache(grid: GridModel, actors_by_tile: Dictionary, after: Dictio
 		_add_member(members, p)
 		for item in fx_by_tile[p]:
 			items.append({"rect": _fx_rect(grid, item), "depth": Iso.depth(p), "h": grid.height_at(p)})
+	# Tiles heaved up (the earth looks) are drawn whole where they stand now, and
+	# whatever stands in front of them again over them.
+	var raised := {}
+	for p: Vector2i in earth.sim.heave:
+		if earth.sim.heave[p] > 0 and grid.in_bounds(p) and grid.has_tile(p):
+			raised[p] = true
+			_add_member(members, p)
+			items.append({"rect": _tile_bounds(grid, p), "depth": Iso.depth(p),
+					"h": grid.height_at(p) + earth.sim.heave[p] / 8.0})
 	var clusters := _clusters(items)
 	for c in clusters:
 		_collect_cover(grid, c, members)
@@ -635,6 +730,8 @@ func _draw_over_cache(grid: GridModel, actors_by_tile: Dictionary, after: Dictio
 		var row: Array = members[d].keys()
 		row.sort_custom(func(a, b): return _row_index[a] < _row_index[b])
 		for p in _row_order(row, after):
+			if raised.has(p):
+				_draw_tile(self, grid, p)
 			for c in clusters:
 				if c.cover.has(p):
 					_draw_tile(self, grid, p, c.rect)
@@ -667,6 +764,8 @@ func _fx_anchor(grid: GridModel, item: Dictionary) -> Vector2:
 
 
 func _fx_rect(grid: GridModel, item: Dictionary) -> Rect2:
+	if item.has("earth"):
+		return earth.rect_of(item, _tile_top)
 	if item.has("rope"):
 		return ropes.rect_of(item)
 	if item.has("wpaint") or item.has("wwave") or item.has("wtile"):
@@ -859,6 +958,9 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		return
 	if item.has("code"):
 		_draw_code_fx(grid, item)
+		return
+	if item.has("earth"):
+		earth.draw(self, item, _tile_top)
 		return
 	if item.has("rope"):
 		ropes.draw(self, item)
@@ -1056,6 +1158,8 @@ func _draw_tile(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip := Rect2(
 func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip := Rect2()) -> void:
 	var h := grid.height_at(p)
 	var front := mini(_front_height(grid, p + Vector2i(1, 0)), _front_height(grid, p + Vector2i(0, 1)))
+	# Earth heave (the earth looks): the whole column moved by whole art pixels.
+	var lift := Vector2(0, -earth.sim.heave_at(p) * PixelCamera.ART_SCALE)
 	var terrain := _zone.terrain_at(p)
 	# Plants burnt by the fire (FireEffects.burnt) show bare grass until they grow back.
 	var burnt := fire.burnt.has(p)
@@ -1065,30 +1169,35 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	var live := _cached()
 	var anim: String = str(_art.data.terrains.get(terrain, {}).get("animation", "")) if live else ""
 	for block in _art.column(terrain, p, h, front, _land_sides(p), session.render_time()):
-		var at := Iso.to_screen(Vector2(p), block[1])
+		var at := Iso.to_screen(Vector2(p), block[1]) + lift
 		if anim != "" and block[1] == h:
 			_art.draw_texture(canvas, _art.animated_texture(anim, p), at, Color.WHITE, clip)
 		else:
 			_art.draw(canvas, block[0], at, Color.WHITE, clip)
 	if _art.data.is_water_terrain(terrain):
 		if live:
-			_art.draw_texture(canvas, _art.sparkle_texture(p), Iso.to_screen(Vector2(p), h), Color.WHITE, clip)
+			_art.draw_texture(canvas, _art.sparkle_texture(p), Iso.to_screen(Vector2(p), h) + lift, Color.WHITE, clip)
 		else:
 			var sparkle := _art.sparkle_frame(p, session.render_time())
 			if sparkle >= 0:
-				_art.draw(canvas, sparkle, Iso.to_screen(Vector2(p), h))
+				_art.draw(canvas, sparkle, Iso.to_screen(Vector2(p), h) + lift)
 	# The prop goes with its tile, so the tiles in front still cover what's behind
 	# a boulder, and a unit behind it is hidden by it.
 	var group := _zone.prop_at(p)
 	if burnt and group in FireEffects.REGROW_PROPS:
 		group = ""
 	if group != "":
-		_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, clip)
+		if lift != Vector2.ZERO:
+			canvas.draw_set_transform(lift)
+			_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, Rect2(clip.position - lift, clip.size) if clip.has_area() else clip)
+			canvas.draw_set_transform(Vector2.ZERO)
+		else:
+			_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, clip)
 	var decor := _zone.decor_at(p)
 	if decor != null:
-		DecorPainter.draw(canvas, decor, Iso.to_screen(Vector2(p), h), clip)
+		DecorPainter.draw(canvas, decor, Iso.to_screen(Vector2(p), h) + lift, clip)
 	if _graveyards.has(p):
-		var c := Iso.to_screen(Vector2(p), h)
+		var c := Iso.to_screen(Vector2(p), h) + lift
 		# Drawn as thin boxes so a clip can cut them exactly.
 		for r in [Rect2(c + Vector2(-1, -12), Vector2(2, 16)), Rect2(c + Vector2(-5, -8), Vector2(10, 2))]:
 			var part: Rect2 = r if not clip.has_area() else r.intersection(clip)
@@ -1123,7 +1232,11 @@ func surface_point(grid: GridModel, p: Vector2i) -> Vector2:
 ## How high the tile in front stands (-1 off the map or at a hole, so every block
 ## of the tile behind shows its sides, as at the map's edge).
 func _front_height(grid: GridModel, p: Vector2i) -> int:
-	return grid.height_at(p) if grid.has_tile(p) else -1
+	if not grid.has_tile(p):
+		return -1
+	var off := earth.sim.heave_at(p)
+	# A tile sunk below its level (Sinkhole's extra depth) shows more of the column behind.
+	return grid.height_at(p) + (floori(off / 8.0) if off < 0 else 0)
 
 
 func _draw_actor(a: Actor) -> void:
@@ -1185,6 +1298,7 @@ func _draw_actor(a: Actor) -> void:
 				_draw_label(top + Vector2(0, -16), "Elite %s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.85, 0.3, alpha))
 			else:
 				_draw_label(top + Vector2(0, -16), "%s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.8, 0.8, alpha))
+			_draw_taunted(a, top + Vector2(0, -32))
 			_draw_bar(top + Vector2(-14, -10), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
 			_draw_cast_bar(a, feet, now)
 			if edef.flying and not (a as Enemy).airborne(now):
@@ -1193,6 +1307,7 @@ func _draw_actor(a: Actor) -> void:
 		if edef.training_dummy:
 			_draw_dummy(feet, alpha, water.unit_modulate(a))
 			_draw_label(body + Vector2(0, -26), a.display_name, Color(1, 0.9, 0.75, alpha))
+			_draw_taunted(a, body + Vector2(0, -42))
 			if a.alive:
 				_draw_bar(body + Vector2(-14, -20), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
 			return
@@ -1214,6 +1329,7 @@ func _draw_actor(a: Actor) -> void:
 			_draw_label(body + Vector2(0, -32), "Elite %s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.85, 0.3, alpha))
 		else:
 			_draw_label(body + Vector2(0, -26), "%s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.8, 0.8, alpha))
+		_draw_taunted(a, body + Vector2(0, -42 if not edef.elite else -48))
 	if a.alive:
 		var max_hp := a.current_stats(now).hp
 		_draw_bar(body + Vector2(-14, -20), 28, a.hp / maxf(max_hp, 1.0), Color(0.2, 0.85, 0.3))
@@ -1258,22 +1374,17 @@ func _hero_art(a: Actor) -> CreatureArtDef:
 	return def.art if def != null else null
 
 
-## Stone looks from least to most of the body (Earth stances 1-4, Stone Guard buffs).
-const STONE_LOOKS: Array[StringName] = [&"stone_25", &"stone_50", &"stone_75", &"stone"]
-
-
-## The look a creature's body wears: its buff's (Stone Skin), or its held stance's
-## ("look:<name>", Earth's stone); with both, the one that covers more stone.
+## The recolour look a creature's body wears (CreatureArtDef.looks): its buff's,
+## else its held stance's ("look:<name>"). Stone Skin's stone is the stone shader
+## instead (StoneSkin).
 func _body_look(e: Actor, art: CreatureArtDef) -> StringName:
 	if not e.alive:
 		return &""
 	var look: StringName = e.buffs.look(session.now())
-	if e is Hero and e.stance > 0:
+	if look == &"" and e is Hero and e.stance > 0:
 		var key := art.stance_look(e.stance_tree, e.stance)
 		if key.begins_with("look:"):
-			var held := StringName(key.trim_prefix("look:"))
-			if look == &"" or STONE_LOOKS.find(held) > STONE_LOOKS.find(look):
-				look = held
+			look = StringName(key.trim_prefix("look:"))
 	return look
 
 
@@ -1332,7 +1443,12 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 		draw_set_transform(feet, side * tip * PI * 0.45, Vector2(-1.0 if flip else 1.0, 1.0))
 		feet = Vector2.ZERO
 	var rect := Rect2(feet - art.feet * s, Vector2(art.frame_size) * s)
-	draw_texture_rect(tex, rect, false, color * water.unit_modulate(e))
+	var slot := earth.stone.slot_of(e.id) if e is Hero else Rect2()
+	if slot.size.x > 0.0 and earth.stone.shows(e.id):
+		# Stone Skin: its frame through the stone shader (the Earth atlas).
+		draw_texture_rect_region(earth.atlas.texture(), rect, slot, color * water.unit_modulate(e))
+	else:
+		draw_texture_rect(tex, rect, false, color * water.unit_modulate(e))
 	if session.render_time() < float(_flash_until.get(e.id, -1.0)):
 		# Hit flash: no hit animation exists, so the body flashes white. The
 		# shadowless frame drawn with colours above 1 saturates to white.
@@ -1487,6 +1603,8 @@ func _draw_cast_bar(a: Actor, feet: Vector2, now: float) -> void:
 func _draw_outlines(grid: GridModel) -> void:
 	var now: float = session.now()
 	for h in session.telegraphs():
+		if _quiet(h):
+			continue
 		var poly: PackedVector2Array = h.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
 			var left := clampf(float(h.at) - now, 0.0, 1.5)
@@ -1498,6 +1616,19 @@ func _draw_outlines(grid: GridModel) -> void:
 		var poly: PackedVector2Array = client.aim.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
 			_draw_ground_poly(grid, poly, client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR))
+
+
+## A red "!" over an enemy an Earth taunt holds (Seismic Stomp; EarthEffects.taunted).
+## Drawn even in a bare bench view (it is part of the look).
+func _draw_taunted(a: Actor, pos: Vector2) -> void:
+	if earth.taunted.has(a.id):
+		_labels.append({"pos": pos, "text": "!", "color": TAUNT_MARK_COLOR, "size": 18, "boxed": false})
+
+
+## A telegraph whose ability shows its own wait (AbilityDef.quiet_telegraph).
+static func _quiet(h: Dictionary) -> bool:
+	var a: AbilityDef = ContentDB.abilities.get(StringName(str(h.get("ability", ""))))
+	return a != null and a.quiet_telegraph
 
 
 ## A grid-space polygon drawn flat on the ground, at the height under its centre
@@ -1685,6 +1816,8 @@ func _draw_ellipse(center: Vector2, rx: float, ry: float, color: Color, width: f
 ## Floating combat texts join the label pass so they don't cover names or
 ## other actors' texts.
 func _queue_float_texts() -> void:
+	if bare:
+		return
 	var t: float = session.render_time()
 	for f in _float_texts:
 		var actor: Actor = session.get_actor(f.actor)
@@ -1697,6 +1830,9 @@ func _queue_float_texts() -> void:
 
 func _on_events(events: Array) -> void:
 	_fx.on_events(events, ContentDB.effects)
+	for e in events:
+		if e.has("earth") or e.get("type", "") in EarthEffects.FOLLOWED:
+			earth.on_event(e)
 	ropes.on_events(events, ContentDB.effects)
 	water.on_events(events)
 	fire.on_events(events, ContentDB.abilities, session.grid())
@@ -1799,6 +1935,8 @@ func _tile_marks() -> Dictionary:
 			for t in a.tiles():
 				_mark(marks, t, BODY_COLOR)
 	for h in session.telegraphs():
+		if _quiet(h):
+			continue
 		var left := clampf(float(h.at) - now, 0.0, 1.5)
 		var c := Color(TELEGRAPH_COLOR, 0.65 - 0.3 * left / 1.5 + 0.1 * sin(_pulse_ms() / 80.0))
 		for t in h.tiles:

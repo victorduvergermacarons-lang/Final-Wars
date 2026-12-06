@@ -424,7 +424,8 @@ static func _apply_effect(ctx: CombatContext, caster: Actor, ability: AbilityDef
 		AbilityEffect.Kind.TAUNT:
 			if target.threat != null and _taunt_allowed(ctx, caster, effect):
 				target.threat.taunt(caster.id, rules.taunt_lead_percent, ctx.now, effect.taunt_seconds)
-				events.append({"type": "taunt", "source": caster.id, "target": target.id, "ability": ability.id})
+				events.append({"type": "taunt", "source": caster.id, "target": target.id, "ability": ability.id,
+						"seconds": effect.taunt_seconds})
 
 		AbilityEffect.Kind.RESURRECT:
 			if target.alive:

@@ -50,7 +50,10 @@ duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2
 2026-11-30, all 5 phases): the air on the GPU beside the fire, its rules on fire and water, all 21 Air
 abilities from the approved bench; see **Air physics** and `docs/playtest-checklist-air-physics.md`. **Water bench
 port** (branch `feature/water-bench`, 2026-12-06, all 5 phases): the approved Water bench's looks, Wet and
-Frozen, every Water and Ice kit ability; see **Water bench port** and `docs/playtest-checklist-water-bench.md`. Tile steps, step
+Frozen, every Water and Ice kit ability; see **Water bench port** and `docs/playtest-checklist-water-bench.md`. **Earth bench**
+(branch `feature/earth-bench`, 2026-12-06, all 5 phases): the approved Earth physics (chunks, dust, cracks, tile heave)
+on all ten Earth kit abilities, Stone Skin as one plate shader, animation holds and contact frames; see **Earth bench**
+and `docs/playtest-checklist-earth-bench.md`. Both merged in `feature/water-earth` (2026-12-06). Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -3032,6 +3035,73 @@ User requests and answers. Replaces round 1's table:
 - Sheet: `tools/once/air_kit_round3_sheet.ps1`. Tests in `test_element_kits.gd`,
   `test_stance_ultimates.gd`, `test_air_abilities.gd`.
 
+## Earth bench (branch `feature/earth-bench`, 2026-12-06)
+
+User brief: the approved Earth physics (`docs/reference/earth/earth-physics-abilities.md`, the benches
+`earth-abilities-bench-code.html` and `earth-stone-skin-code.html` in the same folder) on the Earth kit's ten
+abilities, in five phases. Look only: gameplay is in the ability data; terrain goes through the game's terrain
+system. Checklist: `docs/playtest-checklist-earth-bench.md`; screenshots beside the bench: `docs/earth-bench/`.
+- **Units:** a cell is 1/16 tile (the fire's); a cell point (x, y, z art px up) is on screen at art px
+  (x - y, (x + y) / 2 - 8 - z); 1 art px = 2 world px; 60 frames a second of game time.
+- **Mastery:** every look setting is s0 + (m1 - s0) x g, g = M / (180 + M) (`EarthLookDef.settings`,
+  `content/effects/earth/<ID>.tres`): half the difference at 180, 85% at 1000 (the bench, linear, showed 18% at 180).
+  The bench's "at the limit" thresholds read g > 0, "from the middle" g >= 0.5.
+- **Shared systems** (`view/earth/`): `EarthSim` (rocks and their Voronoi chunks, pebbles, billow dust, cracks that
+  snap open and seal, whole-tile heave in pixels; caps 400 pieces, 260 puffs, 300 grit), `EarthKind` and one script a
+  look in `kinds/` (fist, slide, throw, stomp, pillar, unbreak, quake, leap, sink, blast, plus `bench_crush`),
+  `EarthEffects` (started from the host's cast, hold and damage events, which carry `earth`: `WorldSim._add_earth_look`;
+  stepped 60 times a second; each player's own). **Per-pixel work is on the GPU:** `EarthAtlas` draws rocks, chunks,
+  puffs and Stone Skin plates one art pixel per pixel into cells of one SubViewport (`earth_rock`, `earth_puff`,
+  `stone_skin` shaders); `EarthCracksView` draws every crack stamp into an iso picture round the camera
+  (`earth_crack.gdshader`). `WorldView` lays cells and cracked tile tops in its back-to-front pass, and moves tiles
+  by the heave (tiles, units and rubble ride it). No sheets, baked frames or pixel data.
+- **Holds:** an Earth ability's held button sends a `hold` intent (`net/intents.gd`, Earth only), so every player sees
+  the wind-up (the fan of cracks, the rock rising) from the host's `hold` and `hold_end` events.
+- **Animator holds and contact** (`CreatureArtDef.ability_anims`, `pl01_art.tres`): an entry's `holds`
+  ([{frame, from, to}] in seconds: the windup stops on a frame), `contact` (the frame the ability touches the world;
+  `release_delay_from = "anim"` delays its effects to it) and `contact_at` (the animation timed so its contact frame
+  shows then). Rock Throw and Raise Pillar earth_punch frame 3, Stone Fist 3, Seismic Stomp bend_taunt 3, Earth Leap
+  bend_leap 3, Earthquake bend_press 4 (earth_root held on frame 4 from 0.32 to 0.63 s), Seismic Blast bend_slam 7 at 1.0 s.
+- **Stone Skin** (look 3, approved): one shader on the hero's own frame (`stone_skin.gdshader`, all 8 facings, every
+  animation) replaces the `stone_25/50/75` recolours and the Earth stance looks: 5 x 4 brick plates, brightness 40%
+  plate average + 60% own, the 10-colour ramp, seams, the rim per stack, tint 0.85. Stacks cover legs, torso and
+  head (`StoneSkin`, `view/earth/stone_skin.gd`); plates fly on (form 0.35 s, stagger 0.45), glint every 1.5 s at
+  3 stacks, a hit cracks the top band 0.15 s then bursts it (look only: it forms again while the stack lasts), and
+  plates drop off as chunks when the buff ends. Flying and dropping plates are code-drawn pieces cut from the frame
+  (`Image.get_used_rect`, native). Unbreakable is the same shader at full coverage (form 0.2 s, stagger 0.3, glint
+  at frame 12); a hit on it throws a rock back at the attacker. Checked against a Python port of the bench
+  (`tools/stone_skin_check.py`: 0 pixels off by more than 1).
+- **Gameplay changes** (from the doc; the rest is look only):
+
+  | Ability | Before | Now |
+  |---------|--------|-----|
+  | Seismic Stomp (E04) | 3 x 3 at once | 5 x 5 square (7 x 7 from 1000 Earth Mastery: `AbilityDef.square_area`, `radius_step_mastery`), on bend_taunt's contact frame |
+  | Earth Leap (E26) | leap at once, damage at take-off | takes off on bend_leap's contact frame, 0.4 s flight, a hit within 1.5 of the landing (`earth_leap_landing`) |
+  | Earthquake (E11) | the whole cone at once | each enemy when the wave reaches it: 0.25 s + max(0, d - 1) / 5.25 s, if still in the cone (`AbilityDef.wave_start`, `wave_speed`) |
+  | Sinkhole (E06) | at once | 0.47 s after the cast (`telegraph_seconds`) |
+  | Seismic Blast (E20) | at once | 1.0 s after the cast |
+  | Kit: Rock Throw hold | 1 s | 0.9 s |
+  | Kit: Earth Leap growth | 1.6 s | 0.33 s |
+
+  Sinkhole's and Seismic Blast's waits draw no red telegraph (`AbilityDef.quiet_telegraph`): their rumble and cracks
+  show it. A taunt event now says how long it lasts; an Earth taunt (Seismic Stomp) puts a red "!" over the enemy
+  for that long (`EarthEffects.taunted`).
+- **Stance looks:** Earth's five stances draw nothing of their own (`stance_looks` "none"): the stance look is the
+  Stone Skin shell.
+- **Removed:** the sprite effects these abilities used (the rock sprite and rock_impact on Rock Throw, taunt_area on
+  Seismic Stomp, stomp_ring on Earth Leap's landing, sinkhole_sand, quake_cracks), Stone Skin's stone_shatter end animation and the stone recolours.
+- **Provisional** (still being tuned on the bench, shown as they stand): Stone Fist, Stone Fist into a pillar, Rock Throw
+  (`EarthLookDef.provisional`).
+- **Benches:** `tests/visual/earth_bench.tscn` casts for real (timing bars off, the world stepped by hand) with
+  training dummies (`EARTH_ABILITY`, `EARTH_MASTERY`, `EARTH_FRAMES`, `EARTH_HOLD`, `EARTH_SIZE`, `EARTH_DEBUG`);
+  `tools/earth_bench_shots.js` renders the HTML bench, `tools/earth_compare.py` puts them side by side.
+  `tests/visual/stone_skin_shots.tscn` for Stone Skin.
+- **Performance** (`EARTH_STRESS=1` on the bench: four earthbenders casting Seismic Blast and Earthquake every 2.5 s
+  at Mastery 1000, this container's software renderer): frames 72 ms idle, 133 ms casting; the Earth looks' CPU
+  2.2 ms a 60 Hz step and 7.0 ms of drawing prep a frame (p95 3.7 and 10.8), so about 9 ms a frame at 60 fps here.
+- Tests: `tests/unit/test_earth_bench.gd`, new cases in `test_hero_animator.gd`, `test_stance_ultimates.gd`,
+  `test_earth_tanking.gd`, `test_first_abilities.gd`.
+
 ## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; built 2026-12-06, see **Water bench port**)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
@@ -4001,6 +4071,22 @@ F. 15 debug console · 16 docs + playtest checklist.
 | Date | Decision | Notes |
 |------|----------|-------|
 | 2026-12-06 | Water bench port: the approved bench's looks and the Water / Ice kits built (`feature/water-bench`) | User brief, plan and 13 decisions approved ("Go ahead"): tall block = 2+ levels, a sight blocker or a hole; Tidal Resurgence revives at the bench's moment; water from a river within 4 tiles, then the stance, then the pouch; ice from the nearest wet tile on its line, else the pouch; one shared Frozen (next hit shatters for 40 + 1.0 × MagAtk, 4 s lockout, a thaw leaves Wet and a wet tile, bosses too); Wet enemies only (on a wet tile plus 6 s), fire dries it and loses its burn; frozen tiles slow ×1.5; the kit layout; the draft numbers; the retired effects; the bench's values over the sheet's (Pulse 6.5, Jet 6 × 0.5, wet tiles 12 s, Healing Rain 4/5 following the hero, Life Extraction 5, Octopus reach 3, no pillar on Frost Spikes). Mine (listed in the PR): the decisions noted in **Water bench port** (map edge stops waves, foam from the wave's ground, the rope giving way, Water heroes start on Moon, Freeze wets a dry target first, Ice Prison uses the shared Frozen, a simplified Tidal whirl, a blended Life Extraction tint, ground frost on the CPU). |
+| 2026-12-06 | Earth bench: the approved Earth physics on the ten Earth kit abilities, Stone Skin as one plate shader, animation holds and contact frames | User brief and plan approval ("run all five phases without stopping"). See **Earth bench**. My decisions are in the next rows. |
+| 2026-12-06 | Look settings grow with g = M / (180 + M), and the bench's "at the limit" / "from the middle" thresholds read g > 0 / g >= 0.5 | The brief's formula. At 180 the game shows half the difference (the bench showed 18%); at 1000 85%. The Sinkhole's depth is 8, 11, 14, 15 px at 0, 125, 500, 1000 (the doc's "a pixel every 125" would be 16 at 1000). |
+| 2026-12-06 | Earth Leap's flight is a fixed 24 frames (0.4 s) | The bench's arc time; the host's LEAP takes the same 0.4 s so the landing hit lands as the look does. |
+| 2026-12-06 | Crack lips are a white mix at 0.13 alpha; flying plates carry no rim pixels | My choices, to confirm in play: the lip stays light on any of the game's tilesets; the rim stays an outline of plates in place. |
+| 2026-12-06 | Kit hold times: Rock Throw 0.9 s, Earth Leap 0.33 s | The doc's timings (the punch meets the falling rock at full hold; the jump starts at 0.33 s). |
+| 2026-12-06 | The bench runs in Deepcut, casts for real with timing bars off, and dummies are points for the fist's rock | Open flat ground near a town; real casts check the host's timing; the bench's dummies are points (the rock reaches their middle). |
+| 2026-12-06 | `hold` intents for Earth abilities only | Other elements' holds have their own looks already; sending them would change nothing on screen. |
+| 2026-12-06 | A hit on Stone Skin cracks and bursts the top band, which forms again while the stack lasts | Look only: the stack count is the host's and doesn't drop on a hit. |
+| 2026-12-06 | Mirrored facings mirror the plates; plates are found with `Image.get_used_rect` (native) | Rows drawn mirrored (`mirror_rows`) must keep the same plates as their source; the per-plate bounds are the only per-pixel step on the CPU, done in native code. |
+| 2026-12-06 | The old sprite effects of Rock Throw, Seismic Stomp, Earth Leap, Sinkhole, Earthquake and Seismic Blast removed, and Stone Skin's stone_shatter end | Two rocks were drawn for Rock Throw, red areas blinked under the stomp; the Earth looks replace them. |
+| 2026-12-06 | Seismic Stomp's area is a square (5 x 5, 7 x 7 at 1000) | The doc says "2 tiles around the hero (the 5 x 5)"; a circle of 2 missed the corners. |
+| 2026-12-06 | Unbreakable forms faster than Stone Skin (0.2 s, stagger 0.3) with its glint at frame 12; a hit throws a rock back at the attacker | Its 3 s would otherwise be half spent forming; the thrown rock shows the reflected damage. |
+| 2026-12-06 | Sinkhole hits at 0.47 s and Seismic Blast at 1.0 s, without red telegraphs (`quiet_telegraph`); Earthquake hits each enemy as its wave reaches it | So the damage lands when the ground moves; the rumble and cracks are the warning. Stepping out of Earthquake's cone before the wave arrives dodges it. |
+| 2026-12-06 | On ground at level 0 the Sinkhole's hole stays open for the host's 2 s | The terrain system can't go below 0, so the map doesn't drop there; the hole is look only on such ground. |
+| 2026-12-06 | Earth's five stances draw nothing of their own (stance look "none") | The doc: no stance visuals for Earth or Quake; the stance look is the Stone Skin shell. Without the old recolours they had fallen back to the faint "not approved" ring. |
+| 2026-12-06 | A taunt event carries its seconds; an Earth taunt draws a red "!" over the enemy | Taunts aren't in snapshots; the event reaches every client, so the mark is built from it, as the doc keeps the "!" and drops the red area. |
 | 2026-12-06 | Air kit round 3: Storm Front on Air's Square hold, Airflow replaces Gust on Air's Triangle held; Gale: Wind Fists / hold Vortex, Air Blade / hold Wind Snare, Wind Walk / hold Weightless (its circle shown while held) on Cross; the Gale ultimate opens a 45 s Suffocation state (Suffocate, Pressure Lock, Stolen Breath on Square, Triangle, Circle); Wind Walk lands short of a blocked spot | User requests and answers (45 s; that button layout; Cross keeps Wind Walk). Mine: Suffocating Grip (A26) becomes the ultimate that opens the state (60 s cooldown, the old ultimate's bar); Suffocate a 12 s ordinary ability; the circle shown whole, not growing; a blocked blink stops at the nearest free spot on its line. See **Air kit round 3**. |
 | 2026-12-06 | A boar in Greenfields at (6, 27), by the Millbrook gate, so quest 1-01's 2 boars can be found; Millbrook keeps its 1 wolf and 1 boar | User request (none added in Millbrook). Mine: the tile, 7 tiles from the nearest wolves. Kill objectives count in any zone. |
 | 2026-12-06 | Enemies come back 2 min after dying (was 30-60 s), and every dead enemy comes back at once when no hero is in its zone | User request. Mine: the 2 min is the `EnemyDef` default and replaces the shorter timers (Brute, Skirmisher, Husk, Hound, Stag); longer ones stay (Grizzlehide 5 min, the drake 15 min); not in dungeons (their copies keep their rules) nor for debug spawns and summoned adds; a sleeping zone makes them due and they appear on its first tick awake (`WorldSim._respawn_when_empty`). Tests in `test_zone_sleep.gd`. |

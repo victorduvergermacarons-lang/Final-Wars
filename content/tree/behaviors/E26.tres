@@ -2,25 +2,22 @@
 
 [ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="2_def"]
+[ext_resource type="Resource" path="res://content/abilities/earth_leap_landing.tres" id="land"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("1_eff")
 kind = 14
 applies = 1
-
-[sub_resource type="Resource" id="eff_1"]
-script = ExtResource("1_eff")
-damage_type = 0
-base_amount = -1
-sheet_scaling = true
-power = 1.2
+duration_seconds = 0.4
 
 [resource]
 script = ExtResource("2_def")
 id = &"E26"
-fx_land = &"stomp_ring"
 max_range = 4
 mana_cost = 8
 targeting = 3
 requires_line_of_sight = false
-effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("eff_1")])
+effects = Array[ExtResource("1_eff")]([SubResource("eff_0")])
+release_delay_from = "anim"
+landing_ability = ExtResource("land")
+landing_radius = 1.5

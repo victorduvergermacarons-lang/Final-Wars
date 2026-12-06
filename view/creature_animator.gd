@@ -48,9 +48,9 @@ func _pick_hero(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
 	if end_anim != "" and art.sheets.has(end_anim) and ended >= 0.0 and ended < art.duration(end_anim):
 		return _once(art, end_anim, dir, ended, false)
 	var act := action_anim(hero, art)
-	var acted := t - float(times.get("act_at", Hero.NEVER))
+	var acted := t - float(times.get("act_at", Hero.NEVER)) - action_lead(hero, art)
 	var first := action_first_frame(hero, art)
-	if act != "" and acted >= 0.0 and acted < (art.frame_count(act) - first) / art.anim_fps(act):
+	if act != "" and acted >= -action_lead(hero, art) and acted < (art.frame_count(act) - first) / art.anim_fps(act):
 		var turns := float(_own(hero, art, StringName(hero.anim.act)).get("spin", 0.0)) if hero != null else 0.0
 		if turns > 0.0:
 			# A spin (Cyclone Spin, 2026-11-29): the hero turns round `spin` times over it.
@@ -115,9 +115,20 @@ static func action_first_frame(hero: Hero, art: CreatureArtDef) -> int:
 	if hero == null:
 		return 0
 	var own := _own(hero, art, StringName(hero.anim.act))
-	if own.is_empty() or own.from_start:
+	if own.is_empty() or own.from_start or own.contact >= 0:
 		return 0
 	return mini(own.strike, maxi(art.frame_count(own.anim) - 1, 0))
+
+
+## Seconds after the last ability went off before its animation starts: an entry
+## with "contact_at" is timed so its contact frame shows then (frame 0 waits).
+static func action_lead(hero: Hero, art: CreatureArtDef) -> float:
+	if hero == null:
+		return 0.0
+	var own := _own(hero, art, StringName(hero.anim.act))
+	if own.is_empty() or own.contact < 0 or own.contact_at < 0.0:
+		return 0.0
+	return maxf(0.0, own.contact_at - own.contact / art.anim_fps(own.anim))
 
 
 ## The ability's own animation entry if the hero can play it now (its weapon in
@@ -135,19 +146,31 @@ static func _own(hero: Hero, art: CreatureArtDef, ability_id: StringName) -> Dic
 ## timing bar, from the cast's host start time): its "windup" once then its "loop",
 ## or the frames before its strike frame, holding the last. {} otherwise.
 func _windup(hero: Hero, art: CreatureArtDef, dir: String, t: float) -> Dictionary:
-	if hero == null or hero.casting.is_empty():
+	if hero == null:
 		return {}
-	var ability = hero.casting.get("ability")
-	if ability == null:
+	var ability_id := StringName()
+	var since := 0.0
+	if not hero.casting.is_empty() and hero.casting.get("ability") != null:
+		ability_id = hero.casting.ability.id
+		since = t - float(hero.casting.get("start", t))
+	elif str(hero.anim.get("hold", "")) != "":
+		# Holding the ability's button (a hold or a charge): the host's `hold` time.
+		ability_id = StringName(str(hero.anim.hold))
+		since = t - float(hero.anim.get("hold_at", t))
+	else:
 		return {}
-	var own := _own(hero, art, ability.id)
+	var own := _own(hero, art, ability_id)
 	if own.is_empty():
 		return {}
-	var since := t - float(hero.casting.get("start", t))
 	if own.windup != "" and art.sheets.has(own.windup):
+		var holds: Array = own.holds
 		var w := art.duration(own.windup)
+		if not holds.is_empty():
+			# Its held frames lengthen it.
+			for h in holds:
+				w = maxf(w, float(h.to) + (art.frame_count(own.windup) - int(h.frame)) / art.anim_fps(own.windup))
 		if since < w or own.loop == "" or not art.sheets.has(own.loop):
-			return _once(art, own.windup, dir, since, true)
+			return {"anim": own.windup, "dir": dir, "frame": art.held_frame(own.windup, since, holds)}
 		var n := maxi(art.frame_count(own.loop), 1)
 		return {"anim": own.loop, "dir": dir, "frame": int((since - w) * art.anim_fps(own.loop)) % n}
 	if own.strike > 0 and not own.from_start:
