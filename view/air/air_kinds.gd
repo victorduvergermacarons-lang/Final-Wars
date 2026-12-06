@@ -28,6 +28,9 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 	var c := {"id": id, "P": P, "a": a, "from": from, "to": to, "side": side, "ct": 0, "rng": RandomNumberGenerator.new()}
 	(c.rng as RandomNumberGenerator).seed = hash([id, from, to])
 	var hand := from + Vector2(cos(a), sin(a)) * 3.0
+	if held.is_valid():
+		world = world.duplicate()
+		world.held = held # a held channel's look lasts while it flows (Suffocate)
 	# Push abilities turn enemy flame back (in their first frames, or while held: air physics phase 2).
 	if id in [&"A01", &"A05"]:
 		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0})
@@ -72,9 +75,10 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 			air.add_front({"ox": hand.x, "oy": hand.y, "a": a, "c": P.spd, "th": P.thick, "s0": P.str, "range": P.range,
 					"span": P.arc * PI / 360.0, "wake": 0.3, "carry": P.carry, "side": side})
 		&"A06":
-			var t0 := from + Vector2(cos(a), sin(a)) * AirField.CELLS_PER_TILE # a tile ahead of the hero, as the host (2026-12-01)
-			air.add_el({"k": "vort", "x": t0.x, "y": t0.y, "gam": P.spin, "q": -P.pull, "rc": P.rc, "lift": P.lift,
-					"life": maxi(1, roundi(P.dur * 60.0)), "vis": "vortex", "side": side})
+			# At the aim, where the host pulls and the area is shown (2026-12-06, user: it was
+			# drawn a tile ahead of the hero); it lasts through its three pulls.
+			air.add_el({"k": "vort", "x": to.x, "y": to.y, "gam": P.spin, "q": -P.pull, "rc": P.rc, "lift": P.lift,
+					"life": maxi(1, roundi((AirEntities.VORTEX_PULL_EVERY * 2.0 + 0.6) * 60.0)), "vis": "vortex", "side": side})
 		_:
 			_more(air, id, P, c, from, to, a, hand, side, caster_id, world)
 	return c
@@ -232,15 +236,13 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 					"life": _secs(2.0), "vis": "updraft", "side": side})
 		&"A12": # Suffocate: air spun out of a wide sphere round the target and held out
 			var tg := _pos(world, target_id, to)
-			# Pressed again and again (2026-12-06): the sphere already on that enemy lasts
-			# a second longer instead of a new one on top of it.
-			for old in air.els:
-				if str(old.get("vis", "")) == "suffocate" and int(old.get("tgt", -2)) == target_id:
-					old.life = int(old.age) + int(old.fout) + _secs(1.0)
-					return
 			air.add_el({"k": "void", "tgt": target_id, "no_ally": true, "damp": true, "x": tg.x, "y": tg.y, "rc": P.rv * 0.8, "rv": P.rv, "ox": P.left,
 					"q": P.push, "life": _secs(1.0) + 25, "fin": 15, "fout": 25, "vis": "suffocate", "side": side,
 					"follow": func(e: Dictionary) -> void:
+						# Held (2026-12-06, user): the sphere stays while Square is held.
+						var hd: Callable = world.get("held", Callable())
+						if hd.is_valid() and bool(hd.call()):
+							e.life = maxi(int(e.life), int(e.age) + int(e.fout) + 2)
 						var p := _pos(world, target_id, Vector2(e.x, e.y))
 						e.x = p.x
 						e.y = p.y})

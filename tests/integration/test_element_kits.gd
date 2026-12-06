@@ -382,8 +382,8 @@ func test_the_gale_ultimate_opens_the_suffocation_state() -> void:
 	hero.mana = 999.0
 	session.world.zone_of(hero.id).cast(hero, ContentDB.abilities[&"A26"], hero)
 	assert_true(hero.buffs.has(&"suffocating", session.now()))
-	assert_almost_eq(ContentDB.buffs[&"suffocating"].duration_seconds, 45.0, 0.01)
-	assert_eq(input.kit_entry(X).tap.id, &"A12", "Square: Suffocate")
+	assert_almost_eq(ContentDB.buffs[&"suffocating"].duration_seconds, 30.0, 0.01)
+	assert_eq(input.kit_entry(X).held.id, &"A12", "Square held: Suffocate")
 	assert_eq(input.kit_entry(Y).tap.id, &"A18", "Triangle: Pressure Lock")
 	assert_eq(input.kit_entry(B).tap.id, &"A13", "Circle: still Cyclone Spin (Stolen Breath off, 2026-12-06)")
 	assert_eq(input.kit_entry(A).tap.id, &"A14", "Cross: still Wind Walk")
@@ -770,6 +770,35 @@ func test_holding_cross_for_a_recharging_weightless_never_dashes() -> void:
 	await wait_seconds(0.4)
 	assert_lt(hero.move.pos.distance_to(at), 0.3, "no dash")
 	assert_eq(hero.cooldowns.charges_left(ContentDB.abilities[&"A03"].cooldown_key(), 3, session.now()), 3, "Air Step unused")
+
+
+func test_weightless_only_goes_off_after_a_full_hold() -> void:
+	# 2026-12-06 (user): let go before 4 s, nothing (it went off at any length).
+	_element(&"air")
+	hero.mana = 999.0
+	input.press_button(A)
+	await wait_seconds(1.5)
+	input.release_button(A)
+	await wait_seconds(0.3)
+	assert_true(hero.cooldowns.ability_remaining(&"A20", session.now()) <= 0.0, "not cast")
+	assert_true(hero.air_move.is_empty() or str(hero.air_move.get("ability", "")) != "A20", "no glide")
+
+
+func test_tornado_goes_where_its_path_is_shown() -> void:
+	# 2026-12-06 (user): it went the way the hero faced, not along the red line.
+	_element(&"air")
+	client.kit_mode = 1
+	hero.mana = 999.0
+	input.press_button(B)
+	await wait_seconds(0.5)
+	var shown: Vector2 = client.aim.point
+	await wait_seconds(ElementKits.hold_seconds(false) + 0.3)
+	var tornado: Array = session.world.zone_of(hero.id).air.of_kind("tornado")
+	assert_eq(tornado.size(), 1, "sent")
+	if tornado.size() == 1:
+		var dir: Vector2 = tornado[0].dir
+		assert_almost_eq(dir.angle_to(shown - hero.move.pos), 0.0, 0.2, "along the path shown")
+	input.release_button(B)
 
 
 func test_tornado_shows_its_path_while_held() -> void:

@@ -117,6 +117,55 @@ func lift(sim: WorldSim, by: Actor, unit: Actor, seconds: float) -> void:
 	_lifts[unit.id] = {"until": sim.now + seconds, "by": by.id}
 
 
+## Vortex (2026-12-06, user): three pulls toward its centre, VORTEX_PULL_EVERY apart; the
+## cast's own hit goes with the first; the later pulls hit with VORTEX_POWERS x its power
+## (the cast's own hit lands about a third above its power, so these stay above it).
+const VORTEX_PULL_EVERY := 0.8
+const VORTEX_POWERS := [1.5, 1.8]
+
+
+func add_vortex(sim: WorldSim, caster: Actor, at: Vector2, ability: AbilityDef) -> Dictionary:
+	var e := {"id": _id(), "kind": "vortex", "caster": caster.id, "pos": at, "start": sim.now,
+			"until": sim.now + VORTEX_PULL_EVERY * 2.0 + 0.05, "mastery": 0.0, "next": sim.now + VORTEX_PULL_EVERY,
+			"pull": 1, "ability": ability}
+	list.append(e)
+	return e
+
+
+## Every enemy within the vortex's 2.5 tiles pulled up to a tile toward its centre; returns them.
+func vortex_pull(sim: WorldSim, caster: Actor, at: Vector2) -> Array:
+	var out := []
+	for a in _enemies_of(sim, caster):
+		if a.move.pos.distance_to(at) <= 2.5 + a.move.radius:
+			out.append(a)
+			var d: Vector2 = at - a.move.pos
+			if d.length() > 0.3 and not (a is Enemy and (a as Enemy).def.immobile):
+				Hitbox.slide(sim.ctx, a, d.normalized(), minf(1.0, d.length() - 0.3), 0.1)
+	return out
+
+
+func _tick_vortex(sim: WorldSim, e: Dictionary) -> void:
+	if sim.now < float(e.next):
+		return
+	e.next = float(e.next) + VORTEX_PULL_EVERY
+	var caster := _caster(sim, e)
+	if caster == null or not caster.alive:
+		return
+	e.pull = int(e.pull) + 1
+	var hit: AbilityDef = (e.ability as AbilityDef).duplicate()
+	var k: float = VORTEX_POWERS[mini(int(e.pull) - 2, VORTEX_POWERS.size() - 1)]
+	var effs: Array[AbilityEffect] = []
+	for eff in hit.effects:
+		var c: AbilityEffect = eff.duplicate()
+		c.power = eff.power * k
+		effs.append(c)
+	hit.effects = effs
+	for a in vortex_pull(sim, caster, Vector2(e.pos)):
+		var events: Array[Dictionary] = []
+		AbilityResolver.apply_effects(sim.ctx, caster, hit, a, events)
+		sim._emit_resolved(events)
+
+
 # --- Every tick ----------------------------------------------------------------------
 
 func tick(sim: WorldSim, dt: float) -> void:
@@ -127,6 +176,7 @@ func tick(sim: WorldSim, dt: float) -> void:
 			"hurricane": _tick_hurricane(sim, e, dt)
 			"storm_front": _tick_storm_front(sim, e, dt)
 			"pressure_lock": _tick_pressure_lock(sim, e)
+			"vortex": _tick_vortex(sim, e)
 		if sim.now >= float(e.until):
 			_end(sim, e)
 			list.remove_at(i)

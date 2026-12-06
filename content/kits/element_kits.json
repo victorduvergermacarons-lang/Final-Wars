@@ -73,7 +73,7 @@
 				"ultimate": "A15"
 			},
 			"Gale": {
-				"X": {"tap": "A24", "hold": "A06", "while_buff": {"suffocating": {"tap": "A12"}}},
+				"X": {"tap": "A24", "hold": "A06", "while_buff": {"suffocating": {"held": "A12", "held_aim": "enemy"}}},
 				"Y": {"tap": "A22", "hold": "A04", "while_buff": {"suffocating": {"tap": "A18"}}},
 				"A": {"tap": "A14", "hold": "A17"},
 				"B": {"tap": "A13", "hold": "A10", "path": {"range": 13.5, "width": 1.0}},

@@ -9,8 +9,8 @@ script = ExtResource("e")
 damage_type = 0
 base_amount = -1.0
 sheet_scaling = true
-power = 0.25
-lifesteal = 1.0
+power = 0.3
+lifesteal = 0.1
 
 [sub_resource type="Resource" id="hb"]
 script = ExtResource("h")
@@ -23,5 +23,8 @@ id = &"A12"
 targeting = 1
 mana_cost = 0.0
 ranged = true
+channel_seconds = 30.0
+channel_tick_seconds = 0.5
+held = true
 effects = Array[ExtResource("e")]([SubResource("eff_0")])
 hitbox = SubResource("hb")

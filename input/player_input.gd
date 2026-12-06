@@ -1167,6 +1167,10 @@ func release_button(slot: int) -> void:
 	var hold_waits: bool = not g.is_empty() and not _ready_soon(g.ability) 			and (p.entry.has("tap") or p.entry.has("combo"))
 	# A hold that must never become its tap (2026-12-06, user: holding for Weightless
 	# set off Air Step's dash): held past a tap and still recharging, it only says so.
+	# A hold shown whole (Weightless) goes off only once held its full time (2026-12-06,
+	# user: a short hold set it off); let go before, nothing (a quick tap is still the tap).
+	if not g.is_empty() and p.entry.get("hold_full", false):
+		return
 	if hold_waits and p.entry.get("hold_only", false):
 		_say_not_ready(g.ability)
 		return
@@ -1399,6 +1403,8 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 	if ability.targeting == AbilityDef.TargetingMode.SELF or (ability.hitbox != null \
 			and ability.hitbox.shape in [HitboxDef.Shape.NONE, HitboxDef.Shape.SELF_CIRCLE]):
 		intent.target = hero.id
+		if e.has("path"):
+			intent.aim = point_for(ability) # Tornado goes along the path shown (2026-12-06)
 	elif e.get("forward", false):
 		intent.aim = forward_point(hero, ability.sized(size) if size < 1.0 else ability)
 	elif e.get("in_front", false):

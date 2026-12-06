@@ -171,12 +171,9 @@ static func _start(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vector
 			var b: BuffDef = load("res://content/buffs/air_sphere.tres")
 			u.buffs.apply(b, sim.now, 0.0, caster.id, {"duration": 4.0, "data": {"R": float(P.R), "foe": u.is_hostile_to(caster), "caster": caster.id}})
 			sim.emit({"type": "air_sphere", "source": caster.id, "target": u.id, "foe": u.is_hostile_to(caster)})
-		&"A06": # Vortex: enemies within its circle pulled a tile toward its centre
-			for a in sim.ctx.actors.values():
-				if a.alive and a.is_hostile_to(caster) and not (a is Npc) and a.move.pos.distance_to(to) <= 2.5 + a.move.radius:
-					var d: Vector2 = to - a.move.pos
-					if d.length() > 0.3 and not (a is Enemy and (a as Enemy).def.immobile):
-						Hitbox.slide(sim.ctx, a, d.normalized(), minf(1.0, d.length() - 0.3), 0.1)
+		&"A06": # Vortex: enemies within its circle pulled a tile toward its centre, three times
+			sim.air.vortex_pull(sim, caster, to)
+			sim.air.add_vortex(sim, caster, to, ability)
 		&"A14": # Wind Walk: the landing bursts (enemies beside the landing point)
 			var hit: AbilityDef = load("res://content/abilities/air_windwalk_burst.tres")
 			for a in sim.ctx.actors.values():

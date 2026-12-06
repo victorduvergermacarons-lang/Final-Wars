@@ -190,7 +190,7 @@ func test_movement_abilities_set_the_air_movement() -> void:
 	assert_true(hero.air_move.is_empty(), "Air Step dashes")
 	_cast(&"A20", hero.move.pos)
 	assert_eq(str(hero.air_move.kind), "glide")
-	assert_almost_eq(float(hero.air_move.until) - sim.now, 20.0, 0.1)
+	assert_almost_eq(float(hero.air_move.until) - sim.now, 10.0, 0.1, "10 s (20 until 2026-12-06)")
 	_cast(&"A19", hero.move.pos)
 	assert_eq(str(hero.air_move.kind), "sky")
 	_run(10.1)
@@ -229,30 +229,64 @@ func test_wind_walk_aimed_at_an_enemy_lands_short_of_it() -> void:
 	assert_lt(hero.move.pos.distance_to(foe.move.pos), 2.0, "up to the enemy")
 
 
-func test_suffocate_has_no_cooldown_in_the_suffocation_state() -> void:
-	# 2026-12-06 (user): in the state Suffocate is always ready, pressed again and again.
-	ContentDB.rules.action_combat = true # a new press takes over from a channel (instant hero combat)
+func test_suffocate_is_held_to_drain_in_the_suffocation_state() -> void:
+	# 2026-12-06 (user): held on Square, the enemy takes damage over time and only a small
+	# share comes back to the hero; no cooldown in the state.
 	var foe := _foe(Vector2(3, 0))
-	var other := _foe(Vector2(0, 3))
 	var grip: AbilityDef = ContentDB.abilities[&"A12"]
 	assert_eq(_cast(&"A26", hero.move.pos), AbilityResolver.Result.OK, "Suffocation")
 	assert_eq(ContentDB.abilities[&"A26"].display_name, "Suffocation", "renamed")
-	assert_true(hero.buffs.has(&"suffocating", sim.now))
+	assert_almost_eq(ContentDB.buffs[&"suffocating"].duration_seconds, 30.0, 0.01)
+	assert_true(grip.held, "a channel while held")
 	TreeRules.master(hero, grip)
 	hero.mana = 9999.0
 	hero.cooldowns = Cooldowns.new()
 	hero.hp = 10.0
 	var foe_hp := foe.hp
 	assert_eq(sim.cast(hero, grip, foe, foe.move.pos), AbilityResolver.Result.OK)
-	assert_lt(foe.hp, foe_hp, "each press drains at once (2026-12-06)")
-	assert_gt(hero.hp, 10.0, "and heals the hero")
 	assert_true(hero.cooldowns.ability_remaining(grip.cooldown_key(), sim.now) <= 0.0, "no cooldown in the state")
-	# Pressed again at once (instant hero combat: it goes off on the press), then on another.
-	hero.cooldowns.trigger_gcd(sim.now, 0.0)
-	assert_eq(sim.cast(hero, grip, foe, foe.move.pos), AbilityResolver.Result.OK, "again, no wait")
-	hero.cooldowns.trigger_gcd(sim.now, 0.0)
-	assert_eq(sim.cast(hero, grip, other, other.move.pos), AbilityResolver.Result.OK, "chained onto another")
-	ContentDB.rules.action_combat = false
+	_run(2.1)
+	var dealt := foe_hp - foe.hp
+	assert_gt(dealt, 0.0, "damage over time while held")
+	assert_eq(hero.casting.get("ability"), grip, "still draining")
+	assert_gt(hero.hp, 10.0, "some comes back")
+	assert_lt(hero.hp - 10.0, dealt * 0.2, "only a small share")
+
+
+func test_vortex_pulls_three_times_harder_each_time() -> void:
+	# 2026-12-06 (user): three pulls inward, each a little more damage.
+	var dir := Vector2(1, 0)
+	var spot := Vector2i(-1, -1)
+	for y in range(2, sim.grid.depth - 2):
+		for x in range(2, sim.grid.width - 10):
+			var ok := true
+			for k in range(0, 9):
+				for dy in [-1, 0, 1]:
+					var t := Vector2i(x + k, y + dy)
+					ok = ok and sim.grid.is_walkable(t) and sim.grid.height_at(t) == sim.grid.height_at(Vector2i(x, y))
+			if ok and spot.x < 0:
+				spot = Vector2i(x, y)
+	assert_ne(spot, Vector2i(-1, -1), "open ground")
+	hero.move.place(spot)
+	hero.move.ground_h = sim.grid.height_at(spot)
+	var at := hero.move.pos + dir * 4.0
+	var foe := _foe(dir * 6.0)
+	foe.def.immobile = false
+	foe.move.ground_h = sim.grid.height_at(foe.tile())
+	var hp0 := foe.hp
+	assert_eq(_cast(&"A06", at), AbilityResolver.Result.OK)
+	_run(0.1)
+	var d1 := hp0 - foe.hp
+	var dist1 := foe.move.pos.distance_to(at)
+	_run(0.8)
+	var d2 := hp0 - foe.hp - d1
+	_run(0.8)
+	var d3 := hp0 - foe.hp - d1 - d2
+	assert_gt(d1, 0.0)
+	assert_gt(d2, d1 * 1.1, "the second pull hurts more")
+	assert_gt(d3, d2 * 1.1, "the third more again")
+	assert_lt(dist1, 1.5, "pulled in by the first")
+	assert_lt(foe.move.pos.distance_to(at), dist1, "pulled in again")
 
 
 func test_wind_fists_hit_for_a_fifth_of_fire_punch() -> void:

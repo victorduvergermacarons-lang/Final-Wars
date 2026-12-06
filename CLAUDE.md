@@ -3087,6 +3087,26 @@ User requests after round 4. The Air kit now:
   each punch (`AirSettings` A24).
 - Sheet: `tools/once/air_kit_round5_sheet.ps1`.
 
+## Air kit round 6 (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests after round 5 (buttons as round 5, but Suffocation's Square is held):
+- **Vortex** (A06) is drawn at the aimed point, where the host pulls and the red area shows
+  (it was drawn a tile ahead of the hero). It pulls enemies within 2.5 tiles a tile inward
+  **three times**, 0.8 s apart (`AirEntities.add_vortex`, kind "vortex"); the cast's hit
+  goes with the first, the later pulls hit at x1.5 and x1.8 its power
+  (`VORTEX_POWERS`; the cast's own hit lands about a third above its power).
+- **Air Blast** knocks back 2 tiles (3).
+- **Weightless** goes off only when Cross is held its full 4 s; let go earlier, nothing
+  (kit entries with `hold_full`); it lasts 10 s (20).
+- **Cyclone Spin** throws 2 weaker rings (3-4).
+- **Tornado** cooldown 22.5 s (45), and it goes along the path shown: the cast now carries
+  the aim (a self ability with a `path` sends `aim`; it went the way the hero faced).
+- **Suffocate** (A12) is **held**: a channel up to 30 s while Square is held in Suffocation
+  (kit `held`, `held_aim` "enemy"), 0.3 power every 0.5 s, a tenth healing the hero
+  (lifesteal 0.1), no mana, no cooldown in the state; its sphere stays while held.
+- **Pressure Lock** cooldown 8.75 s (17.5); **Suffocation** lasts 30 s (45).
+- Sheet: `tools/once/air_kit_round6_sheet.ps1`.
+
 ## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; not built yet)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
@@ -3989,6 +4009,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-06 | Air kit round 6: Vortex drawn where it pulls, three pulls each harder; Air Blast 2 tiles; Weightless only on a full 4 s hold, 10 s; Cyclone Spin 2 weaker rings; Tornado 22.5 s and along the path shown; Suffocate held to drain (10% back); Pressure Lock 8.75 s; Suffocation 30 s | User requests. My reading: "cyclone spin's direction shown in red" = the Tornado held on Circle (the only red line there). Mine: pulls 0.8 s apart at x1.5 and x1.8; Weightless 10 s; 2 rings; Suffocate 0.3 power every 0.5 s with 10% lifesteal, up to 30 s. |
 | 2026-12-06 | Air kit round 5: Vortex on Square held in both stances, Storm Front on Wind Walk held, Weightless held 4 s; Suffocate a drain on each press; Pressure Lock 17.5 s; Stolen Breath off the buttons (Cyclone Spin stays on Circle in Suffocation); held areas that only help drawn blue; Airflow's air from the hero, even on both sides; Wind Fists a fifth of Fire Punch with a puff | User requests. Mine: the push round the player is Cyclone Spin (already Gale's Circle) rather than a new ability; Suffocate 0.25 power with full lifesteal, no mana, no stun (a stun on every press would lock enemies); "helps" = only heal, buff, shield, mana, revive effects, plus the Air rules' glides. |
 | 2026-12-06 | Air kit round 4: the Gale ultimate renamed Suffocation, Suffocate free of cooldown in its state; Weightless on Air's Cross held (Gale's Cross only Wind Walk) and holding never dashes; Airflow's look and an 8 s cooldown; Tornado's path shown while held; units in the air turned head up and Updraft lower; Cyclone Spin's rings all at the start; icons for Wind Fists and Air Blade | User requests. My readings: "first instance" = the Air stance, so Weightless moved off Gale's Cross; "always available" = its 1 s cooldown. Mine: 8 s; the path 13.5 x 1 tiles (its 5 s at 2.5 tiles/s from a tile ahead); the quarter turn for every unit drawn up in the air (lifted, snared, caught), not pushed ones; about 2 levels; recoloured icons (the Air row has none left). |
 | 2026-12-06 | Air kit round 3: Storm Front on Air's Square hold, Airflow replaces Gust on Air's Triangle held; Gale: Wind Fists / hold Vortex, Air Blade / hold Wind Snare, Wind Walk / hold Weightless (its circle shown while held) on Cross; the Gale ultimate opens a 45 s Suffocation state (Suffocate, Pressure Lock, Stolen Breath on Square, Triangle, Circle); Wind Walk lands short of a blocked spot | User requests and answers (45 s; that button layout; Cross keeps Wind Walk). Mine: Suffocating Grip (A26) becomes the ultimate that opens the state (60 s cooldown, the old ultimate's bar); Suffocate a 12 s ordinary ability; the circle shown whole, not growing; a blocked blink stops at the nearest free spot on its line. See **Air kit round 3**. |
