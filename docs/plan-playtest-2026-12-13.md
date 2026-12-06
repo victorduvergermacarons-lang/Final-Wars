@@ -14,7 +14,22 @@ Status: revised 2026-12-06; the Mastery system approved with the user's answers:
   the game, so Act I unlocks only part of each element, from both stances (some of the
   second stance), and the rest waits for later acts.
 
-## The new Mastery system (proposal)
+## One job per system (approved 2026-12-06)
+
+| System | Its one job | Comes from |
+|---|---|---|
+| Quest unlocks (new) | Which abilities you have | Quest hand-ins, by element |
+| Ability rank 1-5 (new) | How good each ability is: power, cooldown, its hold part at rank 3, extras | Fights where it hit |
+| Tree Mastery (kept) | A stat like Magic Attack: element-wide power, grander looks | Gear and item growth only |
+| Gear + item growth | Your stats and build | Quest sets, drops, levels |
+| Level | Turns gear into lasting stats; XP pacing | Kills, quests |
+
+Removed for element abilities: scrolls, the learning slot, AP, Mastery Required,
+prerequisites, Mastery on Learn, per-use Mastery. Removed: weapons and their trees.
+Unchanged (in-fight choices): stats and their formula, potions, buffs, charges, passives,
+Water's stance water, timing bars.
+
+## The new Mastery system
 
 - **Ranks:** each element ability has ranks 1 to 5. Rank 1 is the basic version.
 - **Unlocks by quest:** a new character starts with its element's punch (Water: Water Whip)
