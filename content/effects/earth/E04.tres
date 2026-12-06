@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EarthLookDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/defs/earth_look_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"E04"
+kind = "stomp"
+provisional = false
+s0 = {"lift": 4.0, "cracks": 5.0, "crack_len": 0.9, "puffs": 8.0, "puff_size": 3.0, "puff_life": 50.0, "puff_speed": 0.18, "shake": 0.6}
+m1 = {"lift": 8.0, "cracks": 9.0, "crack_len": 1.6, "puffs": 12.0, "puff_size": 3.75, "puff_life": 65.0, "puff_speed": 0.27, "shake": 1.0}

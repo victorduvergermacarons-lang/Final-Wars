@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EarthLookDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/defs/earth_look_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"E26"
+kind = "leap"
+provisional = false
+s0 = {"lift": 6.0, "lift_far": 1.0, "ring": 1.8, "cracks": 6.0, "crack_len": 1.0, "stamp": 2.8, "chunks": 0.0, "arc": 0.0, "flight": 24.0, "dust": 1.0, "shake": 1.0, "takeoff": 0.0}
+m1 = {"lift": 8.0, "lift_far": 2.0, "ring": 2.7, "cracks": 10.0, "crack_len": 1.7, "stamp": 4.0, "chunks": 6.0, "arc": 10.0, "flight": 28.0, "dust": 1.7, "shake": 1.7, "takeoff": 1.0}

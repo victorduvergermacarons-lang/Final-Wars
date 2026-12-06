@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EarthLookDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/defs/earth_look_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"E06"
+kind = "sink"
+provisional = false
+s0 = {"depth": 8.0, "cracks": 5.0, "crack_len": 0.45, "cracks2": 3.0, "crack2_len": 0.5, "pebbles": 3.0, "puffs": 6.0, "puff_size": 2.4, "puff_life": 46.0, "shake": 0.4, "land_pebbles": 0.0}
+m1 = {"depth": 16.0, "cracks": 8.0, "crack_len": 0.65, "cracks2": 6.0, "crack2_len": 0.8, "pebbles": 6.0, "puffs": 10.0, "puff_size": 3.6, "puff_life": 60.0, "shake": 0.8, "land_pebbles": 4.0}

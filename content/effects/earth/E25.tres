@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EarthLookDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/defs/earth_look_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"E25"
+kind = "fist"
+provisional = true
+s0 = {"rock_px": 6.0, "grow": 0.7, "chunks": 4.0, "spray": 1.0, "dust": 1.0, "hit_cracks": 2.0, "hit_crack_len": 0.4, "hit_stamp": 1.0, "shake": 0.0, "punch_pebbles": 2.0, "slide_top_chunks": 0.0, "slide_dust": 1.0, "slide_pebbles": 3.0, "slide_cracks": 1.0, "crash_chunks": 1.4, "crash_heave": 0.0, "punch_shake": 0.3, "crash_shake": 0.5}
+m1 = {"rock_px": 8.5, "grow": 1.0, "chunks": 8.0, "spray": 1.4, "dust": 1.8, "hit_cracks": 5.0, "hit_crack_len": 0.8, "hit_stamp": 2.5, "shake": 0.6, "punch_pebbles": 5.0, "slide_top_chunks": 2.1, "slide_dust": 1.8, "slide_pebbles": 7.0, "slide_cracks": 3.0, "crash_chunks": 4.2, "crash_heave": 5.0, "punch_shake": 0.5, "crash_shake": 0.8}

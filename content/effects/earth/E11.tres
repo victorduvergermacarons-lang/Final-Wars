@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EarthLookDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/defs/earth_look_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"E11"
+kind = "quake"
+provisional = false
+s0 = {"lift_near": 6.0, "lift_far": 1.0, "cracks": 4.0, "crack_w": 1.0, "fan": 4.0, "fan_len": 1.0, "puffs": 4.0, "puff_size": 3.2, "puff_life": 60.0, "shake": 1.0, "crest_chunks": 0.0, "pebble_every": 14.0}
+m1 = {"lift_near": 8.0, "lift_far": 2.0, "cracks": 7.0, "crack_w": 1.4, "fan": 6.0, "fan_len": 1.5, "puffs": 8.0, "puff_size": 4.5, "puff_life": 80.0, "shake": 1.6, "crest_chunks": 0.9, "pebble_every": 6.0}

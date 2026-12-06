@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stone Skin plates bench</title>
+<style>
+/* VOICE: a quiet tool bench for tuning one effect
+   IDEA: the game's own dev bench, dark like the scene canvases
+   PICTURE: the 8 hero views themselves, at the top
+   COLOUR and TYPE: warm stone greys, one sand accent; system UI type
+   LAYOUT: one column, views first, controls below */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0ea,#16130f);--ink:light-dark(#1f1b16,#ece6dc);--text-primary:var(--ink);--text-secondary:light-dark(#615a50,#a99f91);--line:light-dark(#d6cfc3,#3a332b);--btn:light-dark(#fff,#241f19);--acc:#c9a66b;--radius:8px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--text-secondary);margin:0 0 16px;font-size:15px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{accent-color:var(--acc)}
+#eCopy{display:none;width:100%;margin-top:8px;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:var(--radius);padding:8px}
+@media(max-width:600px){.ep-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ep-row label{width:120px!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Stone Skin: plates fly on, in all 8 directions</h1>
+<p class="sub">Each stack drops stone plates onto one body section of the game's hero (legs, then torso, then head), coloured from the game's stone sprite without its orange. When a stack ends, its plates drop off and crumble.</p>
+<h2 class="sr-only">Stone Skin stacks bench: stone plates fly onto the game's hero in all 8 directions, one body section per stack, and come off again when a stack ends or the hero is hit, with pause and frame-by-frame controls.</h2>
+<style>
+.ep-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.ep-row label{font-size:13px;color:var(--text-secondary);width:150px;flex:none}
+.ep-row output{font-size:13px;width:70px;text-align:right;flex:none}
+.ep-row input,.ep-row select{flex:1;min-width:0}
+.ep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ep-side canvas{width:100%;image-rendering:pixelated;border-radius:var(--radius);background:#1c1915;display:block}
+.ep-main{display:flex;gap:12px;align-items:flex-start}.ep-main .ep-grid{flex:1}
+.ep-looks{display:flex;flex-direction:column;gap:6px;width:190px;flex:none}
+.ep-looks .lk{min-height:44px;text-align:left;font-size:14px}.ep-looks .lk[aria-pressed=true]{border:2px solid var(--acc,#c9a66b);font-weight:600}
+.ep-or{font-size:13px;color:var(--text-secondary);display:flex;gap:6px;align-items:center;margin-top:4px}
+@media(max-width:700px){.ep-main{flex-direction:column}.ep-looks{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.ep-side p{font-size:12px;color:var(--text-secondary);margin:2px 0 0;text-align:center}
+</style>
+<div id="eSl" style="margin:0 0 8px"></div>
+<div class="ep-row"><label for="eAn">Hero animation</label><select id="eAn"><option value="idle">Idle</option><option value="run">Run (in place)</option></select></div>
+<div class="ep-main"><div class="ep-grid" id="eG"></div>
+<div class="ep-looks" role="group" aria-label="Stone skin look">
+<button class="lk" data-look="grey">1. Grey shader</button>
+<button class="lk" data-look="palette">2. Stone sprite palette</button>
+<button class="lk" data-look="warm" aria-pressed="true">3. Shader toward sprite colours (chosen)</button>
+<button class="lk" data-look="overlay">4. Stone sprite overlaid</button>
+<button class="lk" data-look="morph">5. Shader + outline toward sprite</button>
+<label class="ep-or"><input type="checkbox" id="eOr"> Keep the sprite's orange (look 4)</label>
+</div></div>
+<div style="display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap">
+<button id="eA" style="flex:1;min-height:44px">Add a stack</button>
+<button id="eE" style="flex:1;min-height:44px">Stack ends</button>
+<button id="eH" style="flex:1;min-height:44px">Hit the hero</button>
+<button id="eD" style="min-height:44px">Auto demo: on</button>
+</div>
+<div style="display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap;align-items:center">
+<button id="eP" style="min-height:44px;min-width:84px">Pause</button>
+<button id="eB" style="min-height:44px" aria-label="Previous frame"><i class="ti ti-chevron-left" aria-hidden="true"></i> Frame</button>
+<button id="eF" style="min-height:44px" aria-label="Next frame">Frame <i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+<span id="eFr" style="font-size:13px;color:var(--text-secondary);min-width:84px">Frame 0</span>
+<button id="eR" style="min-height:44px">Replay</button>
+<button id="eW" style="min-height:44px">Speed: 1×</button>
+</div>
+<button id="eX" style="min-height:44px;margin-top:4px">Copy settings</button><textarea id="eCopy" rows="3" readonly aria-label="Settings text"></textarea>
+<script>
+// EMBEDDED ART REMOVED. loadSheet() took assets/heroes/pl01/idle.png and run.png (432 x 384, 48 x 48 frames, 9 per row, rows SW, SE, NW, NE, S, E, N, W); loadStone() took the first column (48 x 384) of stone_shatter.png, used only by looks 4 and 5. The approved look is 3 (LOOK='warm'); the plates are built from whatever hero frame is showing, so the game needs no new art.
+{
+const W=64,H=64,CW=W+H+4,CH=(W+H)/2+56,OX=H+2,OY=44,VX=18,VY=30,VW=96,VH=60,HX=32,HY=32;
+let _s=1;const rnd=()=>{_s=_s+0x6D2B79F5|0;let t=Math.imul(_s^_s>>>15,1|_s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},hyp=Math.hypot;
+const pk=(r,g,b)=>((255<<24)|(b<<16)|(g<<8)|r)>>>0;
+const cpk=(r,g,b)=>pk(r<0?0:r>255?255:r|0,g<0?0:g>255?255:g|0,b<0?0:b>255?255:b|0);
+const SX=(x,y)=>OX+(x-y),SY=(x,y)=>OY+(x+y)*0.5;
+const DC=[[216,203,176],[182,167,140],[146,132,109]],SPK=pk(255,244,200);
+const RAMP=[[47,34,49],[74,54,49],[91,68,51],[105,82,62],[121,96,72],[137,119,98],[153,134,109],[166,146,120]],OUTL=[[0,0,0],[26,13,28],[36,21,39]];
+const CPS={grey:[pk(170,167,161),pk(140,138,133),pk(110,108,105),pk(75,74,74)],warm:[pk(166,146,120),pk(137,119,98),pk(105,82,62),pk(74,54,49)]};let CP=CPS.warm;
+const SDK=[41,41,43],SMD=[117,115,112],SLT=[199,196,189],GR=[[36,21,39],...RAMP,[178,160,134]];
+let LOOK='warm',KEEPOR=false;const STN=[];
+const hash=(x,y,s)=>((((x+4000)*73856093)^((y+4000)*19349663)^(s*83492791))>>>0)%1000/1000;
+const lerpC=(c,d,a)=>[c[0]+(d[0]-c[0])*a,c[1]+(d[1]-c[1])*a,c[2]+(d[2]-c[2])*a];
+const P={shape:3,tint:0.85,ftime:0.35,stag:0.45,plate:5,ctime:0.15,bspeed:1,glint:1.5,hitshr:0.2,stay:0.1,vtime:0.6,shed:0.33,land:0.9,fcurve:2.5,damt:1,dlife:1,rise:0.5};
+const SD={tint:['Stone tint (looks 3 and 5)',0.3,1,0.05,2,''],shape:['Shape toward sprite (look 5)',0,6,1,0,' px'],ftime:['Form time',0.1,1.5,0.05,2,' s'],stag:['Plate stagger',0,0.8,0.05,2,''],plate:['Plate size',3,8,1,0,' px'],ctime:['Crack before break',0,0.6,0.05,2,' s'],bspeed:['Break speed',0.3,2,0.05,2,'×'],glint:['Glint every (3 stacks)',0.5,4,0.1,1,' s']};
+const ROWS=['sw','se','nw','ne','s','e','n','w'],VIEWS=[['s','S'],['se','SE'],['e','E'],['ne','NE'],['n','N'],['nw','NW'],['w','W'],['sw','SW']];
+const FPS={idle:6,run:10};let ANIM='idle',ENDS='drop';
+let speed=1,auto=true;const SH={};
+const key=(x,y)=>x+','+y;
+const bandOf=dy=>dy>=-10?1:dy>=-21?2:3;
+function loadSheet(name,src,cb){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=432;c.height=384;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,432,384).data,rows=[];
+ for(let r=0;r<8;r++){const fr=[];for(let f=0;f<9;f++){const m=new Map();for(let y=0;y<48;y++)for(let x=0;x<48;x++){const i=((r*48+y)*432+f*48+x)*4;if(d[i+3]>8)m.set(key(x-24,y-39),[d[i],d[i+1],d[i+2]])}fr.push(m)}rows.push(fr)}SH[name]=rows;cb()};im.src=src}
+// --- stone plates drawn on the hero's own frame ---
+function plateId(dx,dy){const L=bandOf(dy),ph=P.plate|0,pv=Math.max(3,Math.round(ph*0.8)),ry=Math.floor((dy+400)/pv),cx=Math.floor((dx+400+(ry&1)*(ph>>1))/ph);return L*100000+ry*300+cx}
+const SCACHE=new Map();
+function stoneOf(A,row,f){const k=A+row+','+f+','+P.plate+LOOK+P.tint+','+P.shape+KEEPOR;let s=SCACHE.get(k);if(!s){s=buildStone(SH[A][row][f],row);SCACHE.set(k,s)}return s}
+const rampIdx=l=>{const i=2+Math.round((l-32)/(222-32)*5);return i<2?2:i>7?7:i};
+function buildPalette(F,px){const avg=new Map();
+ for(const[k,c]of F){const[dx,dy]=k.split(',').map(Number),l=c[0]*0.3+c[1]*0.59+c[2]*0.11;if(l<30)continue;const p=plateId(dx,dy);const a=avg.get(p)||[0,0];a[0]+=l;a[1]++;avg.set(p,a)}
+ for(const[k,c]of F){const[dx,dy]=k.split(',').map(Number),l=c[0]*0.3+c[1]*0.59+c[2]*0.11,p=plateId(dx,dy);let col;
+  if(l<30)col=l<12?c:OUTL[l<24?1:2];else{const a=avg.get(p);let i=rampIdx(0.7*a[0]/a[1]+0.3*l);if(hash(p,7,3)<0.25&&i>2)i--;
+   const sr=plateId(dx+1,dy)!==p&&F.has(key(dx+1,dy)),sd=plateId(dx,dy+1)!==p&&F.has(key(dx,dy+1)),su=plateId(dx,dy-1)!==p&&F.has(key(dx,dy-1)),sl=plateId(dx-1,dy)!==p&&F.has(key(dx-1,dy));
+   if(sr||sd)i=0;else if(su||sl)i++;col=RAMP[i<0?0:i>7?7:i]}
+  px.set(k,{dx,dy,c:col,p,L:bandOf(dy)})}}
+function toneG(l){let t=(l/255-0.45)*0.8+0.52;t=t<0.2?0.2:t>0.8?0.8:t;return t<0.5?lerpC(SDK,SMD,t*2):lerpC(SMD,SLT,(t-0.5)*2)}
+function gradW(l){let t=(l-12)/(230-12);t=t<0?0:t>1?1:t;const x=t*(GR.length-1),i=Math.min(GR.length-2,Math.floor(x));return lerpC(GR[i],GR[i+1],x-i)}
+function buildShader(F,px,warm){const avg=new Map(),mix=warm?0.4:0.7;
+ for(const[k,c]of F){const[dx,dy]=k.split(',').map(Number),l=c[0]*0.3+c[1]*0.59+c[2]*0.11;if(l<(warm?12:55))continue;const p=plateId(dx,dy);const a=avg.get(p)||[0,0];a[0]+=l;a[1]++;avg.set(p,a)}
+ for(const[k,c]of F){const[dx,dy]=k.split(',').map(Number),l=c[0]*0.3+c[1]*0.59+c[2]*0.11,p=plateId(dx,dy);let col;
+  if(!warm&&l<55)col=[52,51,52];else if(warm&&l<12)col=c;else{const a=avg.get(p),m=mix*a[0]/a[1]+(1-mix)*l;col=warm?gradW(m):toneG(m);const v=(hash(p,7,3)-0.5)*(warm?0.08:0.12);col=col.map(x=>x*(1+v));
+   const sr=plateId(dx+1,dy)!==p&&F.has(key(dx+1,dy)),sd=plateId(dx,dy+1)!==p&&F.has(key(dx,dy+1)),su=plateId(dx,dy-1)!==p&&F.has(key(dx,dy-1)),sl=plateId(dx-1,dy)!==p&&F.has(key(dx-1,dy));
+   if(sr||sd)col=col.map(x=>x*0.72);else if(su||sl)col=col.map(x=>Math.min(255,x*1.07));if(warm)col=lerpC(c,col,P.tint)}
+  px.set(k,{dx,dy,c:col,p,L:bandOf(dy)})}
+ if(!warm||LOOK==='warm')for(const[k]of F){const[dx,dy]=k.split(',').map(Number);for(const[a,b]of[[1,0],[-1,0],[0,-1]]){const x=dx+a,y=dy+b,kk=key(x,y);if(F.has(kk)||px.has(kk)||y>0)continue;px.set(kk,{dx:x,dy:y,c:warm?OUTL[1]:[30,30,33],p:plateId(dx,dy),L:bandOf(dy),rim:1})}}}
+const lum=c=>c[0]*0.3+c[1]*0.59+c[2]*0.11;
+function isOrange(c){const mx=Math.max(...c),mn=Math.min(...c),s=mx?(mx-mn)/mx:0;if(s<0.6||mx<70)return false;let h;if(mx===c[0])h=((c[1]-c[2])/(mx-mn))*60;else if(mx===c[1])h=(2+(c[2]-c[0])/(mx-mn))*60;else h=(4+(c[0]-c[1])/(mx-mn))*60;if(h<0)h+=360;return h>=12&&h<=55}
+function buildOverlay(F,px,row){const S=STN[row];for(const k of new Set([...F.keys(),...S.keys()])){const[dx,dy]=k.split(',').map(Number);let col;
+  if(S.has(k)){col=S.get(k);if(!KEEPOR&&isOrange(col))col=OUTL[2]}else{const c=F.get(k);col=lum(c)<12?c:gradW(lum(c))}
+  px.set(k,{dx,dy,c:col,p:plateId(dx,dy),L:bandOf(dy)})}}
+function buildMorph(F,px,row){buildShader(F,px,true);const S=STN[row],N=P.shape|0;let fr=[...F.keys()];const dil=new Set(fr);
+ for(let s=0;s<N;s++){const nx=[];for(const k of fr){const[x,y]=k.split(',').map(Number);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const kk=key(x+a,y+b);if(!dil.has(kk)){dil.add(kk);nx.push(kk)}}}fr=nx}
+ const added=new Set();for(const[k,c]of S){if(F.has(k)||!dil.has(k))continue;const[dx,dy]=k.split(',').map(Number);const l=lum(c);const col=isOrange(c)?gradW(l*0.55):(l<12?c:lerpC(c,gradW(l),P.tint));px.set(k,{dx,dy,c:col,p:plateId(dx,dy),L:bandOf(dy)});added.add(k)}
+ const inU=k=>px.has(k);
+ for(const[k,s]of px){const edge=!inU(key(s.dx+1,s.dy))||!inU(key(s.dx-1,s.dy))||!inU(key(s.dx,s.dy+1))||!inU(key(s.dx,s.dy-1));
+  if(added.has(k)){if(edge)s.c=[0,0,0]}else{const c=F.get(k);if(c&&lum(c)<12&&!edge)s.c=OUTL[1]}}}
+function buildStone(F,row){const px=new Map();if(LOOK==='palette')buildPalette(F,px);else if(LOOK==='overlay')buildOverlay(F,px,row);else if(LOOK==='morph')buildMorph(F,px,row);else buildShader(F,px,LOOK==='warm');
+ const by=new Map();for(const s of px.values()){let e=by.get(s.p);if(!e){e={L:s.L,list:[],cx:0,cy:0};by.set(s.p,e)}e.list.push(s);e.cx+=s.dx;e.cy+=s.dy}
+ for(const e of by.values()){e.cx/=e.list.length;e.cy/=e.list.length}
+ return{px,by}}
+// --- scenes ---
+const BG=new Uint32Array(CW*CH);
+for(let sy=0;sy<CH;sy++)for(let sx=0;sx<CW;sx++){const a=sx-OX,b=2*(sy-OY),gx=(b+a)/2,gy=(b-a)/2;let c=[28,24,21];if(gx>=0&&gy>=0&&gx<W&&gy<H){const n=((Math.floor(gx)*73856093^Math.floor(gy)*19349663)>>>0)%7-3;c=((gx>>4)+(gy>>4))&1?[98+n,90+n,74+n]:[89+n,81+n,67+n];if(((gx|0)&15)===0||((gy|0)&15)===0)c=[c[0]-8,c[1]-8,c[2]-8]}BG[sx+sy*CW]=pk(c[0],c[1],c[2])}
+function Scene(cv,row){cv.width=VW;cv.height=VH;const cx=cv.getContext('2d'),im=cx.createImageData(CW,CH);return{cv,cx,im,row,b:new Uint32Array(im.data.buffer),t:0,layers:[],leaving:[],pieces:[],grit:[],pf:[],spark:0,glintT:0,shake:0}}
+function reset(S){S.t=0;S.layers=[];S.leaving=[];S.pieces=[];S.grit=[];S.pf=[];S.spark=0;S.glintT=0;S.shake=0}
+const px=(S,x,y,c)=>{x|=0;y|=0;if(x>=0&&y>=0&&x<CW&&y<CH)S.b[x+y*CW]=c};
+function blendPx(S,X,Y,c,a){if(X<0||Y<0||X>=CW||Y>=CH)return;const k=X+Y*CW,o=S.b[k];S.b[k]=cpk((o&255)*(1-a)+c[0]*a,(o>>8&255)*(1-a)+c[1]*a,(o>>16&255)*(1-a)+c[2]*a)}
+function darken(S,x,y,m){x|=0;y|=0;if(x<0||y<0||x>=CW||y>=CH)return;const k=x+y*CW,c=S.b[k];S.b[k]=pk((c&255)*m,(c>>8&255)*m,(c>>16&255)*m)}
+const curFrame=S=>Math.floor(S.t*FPS[ANIM]/60)%9;
+// plate timing: every plate gets its own delay and start spot from a hash of its id
+function plateParam(l,p,e){const h1=hash(p,l.seed,1),h2=hash(p,l.seed,2),h3=hash(p,l.seed,3);const side=Math.abs(e.cx)<1?(h2<0.5?-1:1):Math.sign(e.cx);return{dl:h1*P.stag,ox:side*(4+h2*9),oy:-e.cy+1+h3*3,arc:3+h3*3}}
+function plateG(S,l,q,dt){const span=Math.max(1,P.ftime*60),p=(S.t-dt-(l.state==='unform'?l.tu:l.t0))/span;const g=Math.max(0,Math.min(1,(p-q.dl)/(1-q.dl+1e-6)));return l.state==='unform'?1-g:g}
+const formDone=(S,l)=>S.t-l.t0>=Math.max(1,P.ftime*60);
+function addStack(S){if(S.layers.length>=3)return;S.layers.push({t0:S.t,state:'form',seed:(rnd()*1e6)|0});puff(S,HX,HY,0,2+S.layers.length,0.3);pebble(S,HX+(rnd()-0.5)*4,HY+(rnd()-0.5)*4,0,2)}
+function hit(S){S.spark=8;S.shake=6;const top=S.layers[S.layers.length-1];if(top&&top.state!=='crack'){top.state='crack';top.tc=S.t}}
+function endStack(S){const top=S.layers[S.layers.length-1];if(!top||top.state==='crack')return;const L=S.layers.length;S.layers.pop();
+ if(ENDS==='sink'){top.state='unform';top.tu=S.t;top.L=L;S.leaving.push(top)}else breakOff(S,L,false)}
+// plates come off as rigid pixel pieces that use the approved chunk physics
+function breakOff(S,L,hard){const st=stoneOf(ANIM,S.row,curFrame(S));let n=0,sy=0;
+ for(const[p,e]of st.by){if(e.L!==L)continue;const pts=e.list.map(s=>[s.dx-e.cx,s.dy-e.cy,s.c]);let md=0;for(const q of pts)md=Math.max(md,hyp(q[0],q[1]));
+  const side=Math.abs(e.cx)<1?(rnd()<0.5?-1:1):Math.sign(e.cx),sp=(hard?0.55:0.18)*P.bspeed*(0.6+0.8*rnd()),dpt=(rnd()-0.5)*sp*0.8,h=side*sp,d=(rnd()-0.5)*1.5;
+  S.pieces.push({x:HX+e.cx/2+d,y:HY-e.cx/2+d,z:-e.cy,vx:h/2+dpt,vy:-h/2+dpt,vz:hard?(0.5+rnd()*0.9)*P.bspeed:0.1+rnd()*0.35,a:0,va:(rnd()-0.5)*(hard?0.35:0.15),pts,md,r:Math.max(1,Math.sqrt(pts.length/3.14)),k:1,rest:0,rt:0,l:0});n++;sy+=e.cy}
+ if(n)puff(S,HX,HY,-sy/n,hard?3.5:2,0.25)}
+function puff(S,x,y,z,R,sp){if(P.damt<=0)return;const n=R>3?3:2;for(let k=0;k<n;k++){const a=rnd()*6.283;S.pf.push({x:x+Math.cos(a)*1.5,y:y+Math.sin(a)*1.5,z,r:R*0.35*P.damt,R:R*P.damt,l:0,L:(28+R*5)*P.dlife,vx:Math.cos(a)*sp*0.3,vy:Math.sin(a)*sp*0.3,vz:0.06*P.rise})}}
+function pebble(S,x,y,z,n){let m=n*P.shed;n=Math.floor(m)+(rnd()<m-Math.floor(m)?1:0);for(let k=0;k<n&&S.grit.length<200;k++){const a=rnd()*6.283;S.grit.push({x,y,z:z+1,vx:Math.cos(a)*0.3,vy:Math.sin(a)*0.3,vz:0.5+rnd()*0.6,c:CP[1+((rnd()*2)|0)],l:0,L:24+rnd()*12})}}
+const vp=o=>o.rest?Math.max(0,(o.rt-o.vs)/(P.vtime*60)):0;
+function phys(S,o){if(o.rest){o.rt++;const p=vp(o),b=Math.floor(p*4);if(p>0&&b>(o.sb||0)){o.sb=b;pebble(S,o.x,o.y,0,1+((rnd()*2)|0))}return}o.x+=o.vx;o.y+=o.vy;o.z+=o.vz;o.vz-=0.14;o.a+=o.va;o.l++;
+ if(o.z<=0){o.z=0;if(o.vz<-0.9){const R=o.r*o.k*Math.min(1,0.55+0.25*(-o.vz))*P.land;if(R>=0.8)S.pf.push({x:o.x,y:o.y,z:0,r:R*0.35,R,l:0,L:(28+R*5)*P.dlife,vx:0,vy:0,vz:0.06*P.rise});o.k=Math.max(0.35,o.k-P.hitshr*Math.min(1,-o.vz/2));pebble(S,o.x,o.y,0,2)}
+  if(o.vz<-0.7){o.vz=-o.vz*0.3;o.vx*=0.6;o.vy*=0.6;o.va*=0.5}else{o.vz=0;o.vx*=0.7;o.vy*=0.7;o.va*=0.6;o.a*=0.5;if(hyp(o.vx,o.vy)<0.05){o.rest=1;o.vs=P.stay*60}}}}
+const scaleOf=o=>{const p=Math.min(1,vp(o));return(p>=1?0:Math.ceil(o.r*o.k*(1-p)-1e-6))/o.r};
+function glintOn(S,dx,dy){if(S.layers.length<3||S.layers.some(l=>l.state!=='on'))return false;const per=P.glint*60,ph=(S.t-S.glintT)%per;if(ph>30)return false;const d=dx-dy*0.6-(ph*1.6-20);return d>=0&&d<3}
+function composite(S){const f=curFrame(S),F=SH[ANIM][S.row][f],st=stoneOf(ANIM,S.row,f),out=new Map(F);
+ const fly=(l,L)=>{for(const[p,e]of st.by){if(e.L!==L)continue;const q=plateParam(l,p,e),g=plateG(S,l,q,0);if(g<=0||g>=1)continue;const ee=1-(1-g)*(1-g),ox=q.ox*(1-ee),oy=q.oy*(1-ee)-Math.sin(ee*Math.PI)*q.arc;for(const s of e.list)out.set(key(Math.round(s.dx+ox),Math.round(s.dy+oy)),s.c)}};
+ for(let L=1;L<=3;L++){const l=S.layers[L-1];if(!l)continue;const crack=l.state==='crack';
+  for(const[p,e]of st.by){if(e.L!==L)continue;let flash=false;if(l.state==='form'){const q=plateParam(l,p,e);if(plateG(S,l,q,0)<1)continue;flash=plateG(S,l,q,3)<1}
+   for(const s of e.list){let c=s.c;if(crack&&!s.rim&&hash(s.dx,s.dy,9+((S.t>>2)&1))<0.28)c=OUTL[1];if(flash)c=lerpC(c,[236,222,192],0.55);else if(glintOn(S,s.dx,s.dy))c=lerpC(c,[236,222,192],0.5);out.set(key(s.dx,s.dy),c)}}
+  if(l.state==='form')fly(l,L)}
+ for(const l of S.leaving)fly(l,l.L);
+ return out}
+function step(S){const t=S.t;
+ for(let i=S.layers.length-1;i>=0;i--){const l=S.layers[i];if(l.state==='form'&&formDone(S,l)){l.state='on';if(S.layers.length===3&&S.layers.every(q=>q.state==='on'))S.glintT=t}
+  if(l.state==='crack'&&t-l.tc>=P.ctime*60&&i===S.layers.length-1){S.layers.pop();breakOff(S,i+1,true)}}
+ for(let i=S.leaving.length-1;i>=0;i--){const l=S.leaving[i];if(t-l.tu>=Math.max(1,P.ftime*60)){S.leaving.splice(i,1);puff(S,HX,HY,0,2.5,0.4);pebble(S,HX,HY,0,2)}}
+ for(let q=S.pieces.length-1;q>=0;q--){const o=S.pieces[q];phys(S,o);if(vp(o)>=1)S.pieces.splice(q,1)}
+ for(let q=S.grit.length-1;q>=0;q--){const g=S.grit[q];g.l++;g.x+=g.vx;g.y+=g.vy;g.z+=g.vz;g.vz-=0.12;if(g.z<0){g.z=0;g.vz=-g.vz*0.3;g.vx*=0.6;g.vy*=0.6}if(g.l>=g.L)S.grit.splice(q,1)}
+ for(let q=S.pf.length-1;q>=0;q--){const o=S.pf[q];o.l++;o.x+=o.vx;o.y+=o.vy;o.vx*=0.965;o.vy*=0.965;o.z+=o.vz;const q2=o.l/o.L;o.r+=(o.R*(1+0.25*q2)*(q2>0.7?1-0.5*(q2-0.7)/0.3:1)-o.r)*0.12;if(o.l>=o.L)S.pf.splice(q,1)}
+ if(S.spark>0)S.spark--;if(S.shake>0)S.shake--;S.t++}
+function drawPiece(S,o){const s=scaleOf(o);if(s<=0.01)return;const cx=SX(o.x,o.y),cy=SY(o.x,o.y)-o.z+o.r*(1-s)*0.5,c=Math.cos(-o.a),sn=Math.sin(-o.a),R=Math.ceil(o.md*s)+1;
+ const m=o.map||(o.map=new Map(o.pts.map(q=>[key(Math.round(q[0]),Math.round(q[1])),q[2]])));let d=0;
+ for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const u=(i*c-j*sn)/s,v=(i*sn+j*c)/s,col=m.get(key(Math.round(u),Math.round(v)));if(col){px(S,Math.round(cx+i),Math.round(cy+j),cpk(col[0],col[1],col[2]));d++}}
+ if(!d)px(S,Math.round(cx),Math.round(cy),CP[2])}
+function drawPuff(S,o,al){const cx=SX(o.x,o.y),cy=SY(o.x,o.y)-o.z-o.r*0.5,r=o.r,ry=r*0.8,R=Math.ceil(r);if(r<0.5||al<=0)return;
+ for(let j=-Math.ceil(ry);j<=Math.ceil(ry);j++)for(let i=-R;i<=R;i++){const nx=i/r,ny=j/ry,nd=hyp(nx,ny);if(nd>1)continue;const X=Math.round(cx+i),Y=Math.round(cy+j),lt=(-nx-ny)*0.7,tn=lt>0.3?0:(ny>0.2&&lt<-0.05)?2:1,a=(nd>0.82?0.55:1)*al;if(a>=0.99)px(S,X,Y,cpk(DC[tn][0],DC[tn][1],DC[tn][2]));else blendPx(S,X,Y,DC[tn],a)}}
+function draw(S){S.b.set(BG);const bx=Math.round(SX(HX,HY))+(S.shake>0&&(S.shake&2)?1:0),by=Math.round(SY(HX,HY));
+ for(let i=-6;i<=6;i++){darken(S,bx+i,by,0.7);if(Math.abs(i)<5)darken(S,bx+i,by+1,0.8)}for(const o of S.pieces){if(scaleOf(o)>0.3)darken(S,Math.round(SX(o.x,o.y)),Math.round(SY(o.x,o.y)),0.75)}
+ const back=[],front=[];for(const o of S.pieces)(o.x+o.y<HX+HY?back:front).push(o);
+ back.forEach(o=>drawPiece(S,o));for(const[k,c]of composite(S)){const[dx,dy]=k.split(',').map(Number);px(S,bx+dx,by+dy,cpk(c[0],c[1],c[2]))}
+ front.forEach(o=>drawPiece(S,o));for(const g of S.grit)px(S,Math.round(SX(g.x,g.y)),Math.round(SY(g.x,g.y)-g.z),g.c);
+ for(const o of S.pf.slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y))){const a=Math.pow(Math.max(0,1-o.l/o.L),P.fcurve);drawPuff(S,o,Math.ceil(a*8)/8)}
+ if(S.spark>0){const sx=bx+3,sy=by-18,r=8-S.spark;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1]])px(S,sx+a*Math.min(3,r),sy+b*Math.min(3,r),SPK);px(S,sx,sy,SPK)}
+ S.cx.putImageData(S.im,-VX,-VY,VX,VY,VW,VH)}
+const $=id=>document.getElementById(id);
+const SC=VIEWS.map(v=>{const d=document.createElement('div');d.className='ep-side';const c=document.createElement('canvas'),p=document.createElement('p');p.textContent=v[1];d.append(c,p);$('eG').append(d);return Scene(c,ROWS.indexOf(v[0]))});
+function fmt(k,v){const s=SD[k];return v.toFixed(s[4])+s[5]}
+let G=0,paused=false,SEED=1;const log=[];const ACT={add:addStack,hit,end:endStack};
+function stepAll(){if(auto){const T=G%600;const ev=T===20||T===60||T===100||T===300?'add':T===220?'hit':T===400||T===450||T===500?'end':null;if(ev)for(const S of SC)ACT[ev](S)}
+ for(const e of log)if(e[0]===G)for(const S of SC)ACT[e[1]](S);for(const S of SC)step(S);G++}
+function replay(){SEED=(Math.random()*1e9)|0;_s=SEED;G=0;log.length=0;for(const S of SC)reset(S)}
+function goTo(n){_s=SEED;G=0;for(const S of SC)reset(S);while(G<n)stepAll()}
+function setPause(p){paused=p;$('eP').textContent=p?'Play':'Pause'}
+{const box=$('eSl');for(const k in SD){const s=SD[k],row=document.createElement('div');row.className='ep-row';const lb=document.createElement('label'),inp=document.createElement('input'),out=document.createElement('output');
+ lb.textContent=s[0];inp.type='range';inp.min=s[1];inp.max=s[2];inp.step=s[3];inp.value=P[k];out.textContent=fmt(k,P[k]);inp.addEventListener('input',()=>{P[k]=parseFloat(inp.value);out.textContent=fmt(k,P[k]);if(k==='plate')SCACHE.clear()});inp.addEventListener('change',()=>{if(paused)goTo(G);else if(auto)replay()});row.append(lb,inp,out);box.append(row)}}
+function manual(){if(auto){auto=false;$('eD').textContent='Auto demo: off';replay()}}
+$('eA').addEventListener('click',()=>{manual();log.push([G,'add'])});
+$('eE').addEventListener('click',()=>{manual();log.push([G,'end'])});
+$('eH').addEventListener('click',()=>{manual();log.push([G,'hit'])});
+$('eD').addEventListener('click',e=>{auto=!auto;e.currentTarget.textContent='Auto demo: '+(auto?'on':'off');replay()});
+$('eR').addEventListener('click',replay);
+for(const b of document.querySelectorAll('.lk'))b.addEventListener('click',()=>{LOOK=b.dataset.look;CP=LOOK==='grey'?CPS.grey:CPS.warm;for(const q of document.querySelectorAll('.lk'))q.setAttribute('aria-pressed',q===b?'true':'false');if(paused)goTo(G)});
+$('eOr').addEventListener('change',e=>{KEEPOR=e.target.checked;if(paused)goTo(G)});
+$('eAn').addEventListener('change',e=>{ANIM=e.target.value;if(paused)goTo(G)});
+const SPD=[1,0.5,0.25,0.1],SPL=['1×','½×','¼×','⅒×'];$('eW').addEventListener('click',e=>{const k=(SPD.indexOf(speed)+1)%4;speed=SPD[k];e.currentTarget.textContent='Speed: '+SPL[k]});
+$('eX').addEventListener('click',()=>{const s='Stone Skin plates (8 directions), look: '+document.querySelector('.lk[aria-pressed=true]').textContent+'. Settings: '+Object.keys(SD).map(k=>SD[k][0]+' '+fmt(k,P[k])).join('; ')+'.';const ta=$('eCopy');ta.value=s;ta.style.display='block';const done=()=>{$('eX').textContent='Copied, paste it in the chat'};try{navigator.clipboard.writeText(s).then(done,()=>{ta.select()})}catch(e){ta.select()}});
+$('eP').addEventListener('click',()=>setPause(!paused));
+$('eF').addEventListener('click',()=>{setPause(true);stepAll()});
+$('eB').addEventListener('click',()=>{setPause(true);if(G>0)goTo(G-1)});
+let last=performance.now(),acc=0;
+function frame(t){if(!paused){acc+=Math.min(80,t-last)/1000*60*speed;let n=0;while(acc>=1&&n<3){stepAll();acc-=1;n++}if(n===3)acc=0}else acc=0;last=t;for(const S of SC)draw(S);$('eFr').textContent='Frame '+G;requestAnimationFrame(frame)}
+function loadStone(src,cb){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=48;c.height=384;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,48,384).data;
+ for(let r=0;r<8;r++){const m=new Map();for(let y=0;y<48;y++)for(let x=0;x<48;x++){const i=((r*48+y)*48+x)*4;if(d[i+3]<=8)continue;const col=[d[i],d[i+1],d[i+2]],dy=y-39,dx=x-24;
+   if(dy>=-6&&col[0]<95&&col[0]>col[1]*1.6)continue;if(dy>=-3&&col[0]>col[1]*1.3&&lum(col)<110&&!isOrange(col))continue;m.set(key(dx,dy),col)}
+  const H0=SH.idle[r][0];let sb=-99,hb=-99,sx=0,hx=0;for(const k of m.keys()){const[a,b]=k.split(',').map(Number);sb=Math.max(sb,b);sx+=a}for(const k of H0.keys()){const[a,b]=k.split(',').map(Number);hb=Math.max(hb,b);hx+=a}
+  const ox=Math.round(hx/H0.size-sx/m.size),oy=hb-sb,s=new Map();const near=(a,b)=>{for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(H0.has(key(a+i,b+j)))return true;return false};for(const[k,col]of m){const[a,b]=k.split(',').map(Number),x=a+ox,y=b+oy;if(y>=-4&&!near(x,y))continue;s.set(key(x,y),col)}STN[r]=s}cb()};im.src=src}
+loadSheet('idle','',()=>loadSheet('run','',()=>loadStone('',()=>{replay();requestAnimationFrame(frame)})));
+}
+</script>
+
+</main></body></html>
