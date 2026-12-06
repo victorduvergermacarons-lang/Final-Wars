@@ -44,14 +44,14 @@ func test_zone_is_30_by_30_with_heights_and_enemies() -> void:
 	assert_eq(grid.width, 30)
 	assert_eq(grid.depth, 30)
 	assert_eq(grid.height_at(Vector2i(25, 5)), 2, "the east high ground")
-	assert_eq(zone.enemy_spawns.size(), 13) # 10 + the wolf pack of 3
+	assert_eq(zone.enemy_spawns.size(), 14) # 10 + the wolf pack of 3 + the boar for quest 1-01
 	var counts := {}
 	for s in zone.enemy_spawns:
 		counts[s.enemy.id] = counts.get(s.enemy.id, 0) + 1
 		assert_true(grid.is_walkable(s.tile))
 		var path := Pathfinder.find_path(grid, zone.hero_spawns[0], s.tile, 2, {}, -1, 100000)
 		assert_false(path.is_empty(), "%s at %s is reachable" % [s.enemy.id, s.tile])
-	assert_eq(counts, {&"wolf": 7, &"bandit_brute": 5, &"old_grizzlehide": 1})
+	assert_eq(counts, {&"wolf": 7, &"bandit_brute": 5, &"old_grizzlehide": 1, &"boar": 1})
 
 
 func test_the_high_ground_is_reachable_on_foot() -> void:
@@ -65,7 +65,7 @@ func test_the_high_ground_is_reachable_on_foot() -> void:
 func test_world_starts_from_shipped_content() -> void:
 	var world := WorldSim.new(db.zones[&"greenfields"], db.rules, 1)
 	var hero := world.add_hero(db.heroes[&"adventurer"])
-	assert_eq(world.enemies().size(), 13)
+	assert_eq(world.enemies().size(), 14)
 	assert_null(hero.equipped_in(EquipSlot.Id.MAIN_HAND), "heroes start without a weapon")
 	assert_eq(hero.learning_item.id, &"ember_fist_scroll", "starts learning Fire Punch")
 	assert_eq(hero.bag.count_of(db.items[&"menders_scroll"]), 1)
