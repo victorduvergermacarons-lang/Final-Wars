@@ -211,6 +211,11 @@ func air_areas() -> Array:
 	return mirror.air_areas
 
 
+## The host's wet and frozen ground (WetTiles.to_snap()).
+func wet_tiles() -> Dictionary:
+	return mirror.wet_snap
+
+
 func world_flags() -> Dictionary:
 	return mirror.world_flags
 

@@ -1,0 +1,2520 @@
+{
+ "bench": "water",
+ "exported": "2026-12-06T10:13:36.739Z",
+ "mastery": {
+  "formula": "shown = s0 + (limit - s0) * g, g = x / (180 + x)"
+ },
+ "units": {
+  "distance": "ground px (1 tile edge = 22.63 px; screen 32 x 16)",
+  "time": "frames at 60 per second unless the unit says s",
+  "height": "px, 8 per level"
+ },
+ "sprites": {
+  "block": {
+   "name": "",
+   "frames": 1,
+   "fps": 8,
+   "scale": 1,
+   "ox": 0,
+   "oy": 0,
+   "op": 1,
+   "tint": "#ffffff",
+   "blend": "normal",
+   "order": "split",
+   "use": "code",
+   "label": "Ice block (Frozen, Freeze, Ice Prison)"
+  },
+  "shatter": {
+   "name": "",
+   "frames": 1,
+   "fps": 8,
+   "scale": 1,
+   "ox": 0,
+   "oy": 0,
+   "op": 1,
+   "tint": "#ffffff",
+   "blend": "normal",
+   "order": "front",
+   "use": "code",
+   "label": "Shatter burst"
+  },
+  "pillar": {
+   "name": "",
+   "frames": 1,
+   "fps": 8,
+   "scale": 1,
+   "ox": 0,
+   "oy": 0,
+   "op": 1,
+   "tint": "#ffffff",
+   "blend": "normal",
+   "order": "auto",
+   "use": "code",
+   "label": "Frost Spikes pillar"
+  },
+  "spikes": {
+   "name": "",
+   "frames": 1,
+   "fps": 8,
+   "scale": 1,
+   "ox": 0,
+   "oy": 0,
+   "op": 1,
+   "tint": "#ffffff",
+   "blend": "normal",
+   "order": "front",
+   "use": "code",
+   "label": "Frost Spikes spikes"
+  },
+  "knuckles": {
+   "name": "",
+   "frames": 1,
+   "fps": 8,
+   "scale": 1,
+   "ox": 0,
+   "oy": 0,
+   "op": 1,
+   "tint": "#ffffff",
+   "blend": "normal",
+   "order": "front",
+   "use": "code",
+   "label": "Ice Punch knuckles"
+  }
+ },
+ "abilities": {
+  "STW": {
+   "name": "Water stance (the rope)",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "ORB": {
+     "label": "Orbit radius",
+     "unit": "px",
+     "s0": 24,
+     "limit": 24,
+     "guess": false
+    },
+    "ZW": {
+     "label": "Orbit height",
+     "unit": "px",
+     "s0": 16,
+     "limit": 16,
+     "guess": false
+    },
+    "ORBIT_LAP": {
+     "label": "Seconds per loop",
+     "unit": "s",
+     "s0": 3,
+     "limit": 3,
+     "guess": false
+    },
+    "WAVE_AMP": {
+     "label": "Ripple height",
+     "unit": "px",
+     "s0": 2,
+     "limit": 2,
+     "guess": false
+    },
+    "REFILL_EVERY": {
+     "label": "Refill: a point every",
+     "unit": "frames",
+     "s0": 26,
+     "limit": 26,
+     "guess": false
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {},
+   "gameplay_work": "-",
+   "idle_look": "rope",
+   "needs_water": null
+  },
+  "STI": {
+   "name": "Ice stance (the hoop)",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "HR": {
+     "label": "Hoop radius",
+     "unit": "px",
+     "s0": 22,
+     "limit": 22,
+     "guess": false
+    },
+    "HZ": {
+     "label": "Hoop height",
+     "unit": "px",
+     "s0": 20,
+     "limit": 20,
+     "guess": false
+    },
+    "LAP2": {
+     "label": "Seconds per lap",
+     "unit": "s",
+     "s0": 4,
+     "limit": 4,
+     "guess": false
+    },
+    "THICK": {
+     "label": "Thickness",
+     "unit": "\u00d7",
+     "s0": 1.5,
+     "limit": 1.5,
+     "guess": false
+    },
+    "BREATH": {
+     "label": "Breathing",
+     "unit": "px",
+     "s0": 2,
+     "limit": 2,
+     "guess": false
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {},
+   "gameplay_work": "-",
+   "idle_look": "hoop",
+   "needs_water": null
+  },
+  "SWITCH": {
+   "name": "Stance switch (rope \u2194 hoop)",
+   "group": "Shared",
+   "approved": true,
+   "settings": {
+    "ENTER_T": {
+     "label": "Entry / exit time",
+     "unit": "frames",
+     "s0": 48,
+     "limit": 48,
+     "guess": false
+    },
+    "HOOP_FOLLOW": {
+     "label": "Follow spring",
+     "unit": "",
+     "s0": 0.12,
+     "limit": 0.12,
+     "guess": false
+    },
+    "ADD_EVERY": {
+     "label": "Hoop: a point joins every",
+     "unit": "frames",
+     "s0": 4,
+     "limit": 4,
+     "guess": false
+    },
+    "DROP_EVERY": {
+     "label": "Leaving: a point sheds every",
+     "unit": "frames",
+     "s0": 4,
+     "limit": 4,
+     "guess": false
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {},
+   "gameplay_work": "-",
+   "idle_look": null,
+   "needs_water": null
+  },
+  "SCHEME": {
+   "name": "Moon / Blood looks on the rope and hoop",
+   "group": "Shared",
+   "approved": false,
+   "settings": {
+    "moonGlow": {
+     "label": "Moon: glow opacity",
+     "unit": "",
+     "s0": 0.35,
+     "limit": 0.5,
+     "guess": true
+    },
+    "moonW": {
+     "label": "Moon: glow width",
+     "unit": "px",
+     "s0": 2,
+     "limit": 2.8,
+     "guess": true
+    },
+    "moonMote": {
+     "label": "Moon: motes",
+     "unit": "per s",
+     "s0": 3,
+     "limit": 6,
+     "guess": true
+    },
+    "moonHi": {
+     "label": "Moon: highlight lift",
+     "unit": "",
+     "s0": 0.35,
+     "limit": 0.5,
+     "guess": true
+    },
+    "bloodTint": {
+     "label": "Blood: tint amount",
+     "unit": "",
+     "s0": 0.3,
+     "limit": 0.38,
+     "guess": true
+    },
+    "bloodPulse": {
+     "label": "Blood: pulse",
+     "unit": "",
+     "s0": 0.08,
+     "limit": 0.12,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {},
+   "gameplay_work": "Passive picks the scheme (see Mechanics).",
+   "idle_look": null,
+   "needs_water": null,
+   "colours": {
+    "moonC": "#E3F0FB",
+    "bOut": "#3E0A12",
+    "bBody": "#A3242F",
+    "bHi": "#E27A7E",
+    "bDrop": "#C2444E"
+   },
+   "guess_row": true
+  },
+  "SRC": {
+   "name": "Water sources (river, then stance, then pouch)",
+   "group": "States",
+   "approved": false,
+   "settings": {
+    "reach": {
+     "label": "River reach",
+     "unit": "tiles",
+     "s0": 4,
+     "limit": 4,
+     "guess": true
+    },
+    "rate": {
+     "label": "Gather speed",
+     "unit": "points per frame",
+     "s0": 2,
+     "limit": 2,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {},
+   "gameplay_work": "Find the nearest river tile within reach; otherwise use the pouch. Gathering is the stance refill run fast from that point.",
+   "idle_look": null,
+   "needs_water": null,
+   "guess_row": true
+  },
+  "WET": {
+   "name": "Wet (on a unit)",
+   "group": "States",
+   "approved": false,
+   "settings": {
+    "dur": {
+     "label": "Lasts",
+     "unit": "s",
+     "s0": 6,
+     "limit": 6,
+     "guess": true
+    },
+    "sheen": {
+     "label": "Darkening",
+     "unit": "",
+     "s0": 0.32,
+     "limit": 0.32,
+     "guess": true
+    },
+    "glint": {
+     "label": "Glints",
+     "unit": "",
+     "s0": 1,
+     "limit": 1,
+     "guess": true
+    },
+    "drip": {
+     "label": "A drip every",
+     "unit": "s",
+     "s0": 0.35,
+     "limit": 0.35,
+     "guess": true
+    },
+    "splash": {
+     "label": "Splash drops",
+     "unit": "",
+     "s0": 10,
+     "limit": 10,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "r": {
+     "label": "Unit hit radius",
+     "unit": "px",
+     "s0": 7,
+     "limit": 7,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "A wet debuff with an end time; wets flags on abilities.",
+   "idle_look": null,
+   "needs_water": null,
+   "guess_row": true
+  },
+  "WETT": {
+   "name": "Wet tiles",
+   "group": "States",
+   "approved": false,
+   "settings": {
+    "dur": {
+     "label": "Lasts",
+     "unit": "s",
+     "s0": 12,
+     "limit": 12,
+     "guess": true
+    },
+    "dark": {
+     "label": "Darkening",
+     "unit": "",
+     "s0": 0.3,
+     "limit": 0.3,
+     "guess": true
+    },
+    "shim": {
+     "label": "Shimmer",
+     "unit": "",
+     "s0": 0.35,
+     "limit": 0.35,
+     "guess": true
+    },
+    "fade": {
+     "label": "Dries out over the last",
+     "unit": "s",
+     "s0": 1.5,
+     "limit": 1.5,
+     "guess": true
+    },
+    "edge": {
+     "label": "Ragged edge",
+     "unit": "px",
+     "s0": 2,
+     "limit": 2,
+     "guess": true
+    },
+    "round": {
+     "label": "Water curve size (share of a tile)",
+     "unit": "",
+     "s0": 0.3,
+     "limit": 0.3,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "len": {
+     "label": "Line length",
+     "unit": "tiles",
+     "s0": 3,
+     "limit": 3,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Wet tiles on the host with an end time (WET tile mode exists).",
+   "idle_look": null,
+   "needs_water": null,
+   "guess_row": true
+  },
+  "FRZ": {
+   "name": "Frozen (ice block and its shatter)",
+   "group": "States",
+   "approved": true,
+   "settings": {
+    "dur": {
+     "label": "Frozen for",
+     "unit": "s",
+     "s0": 2,
+     "limit": 2,
+     "guess": false
+    },
+    "grow": {
+     "label": "Ice grows over",
+     "unit": "s",
+     "s0": 0.25,
+     "limit": 0.25,
+     "guess": true
+    },
+    "bw": {
+     "label": "Block half-width",
+     "unit": "px",
+     "s0": 10,
+     "limit": 14,
+     "guess": true
+    },
+    "top": {
+     "label": "Block top above the head",
+     "unit": "px",
+     "s0": 4,
+     "limit": 7,
+     "guess": true
+    },
+    "jag": {
+     "label": "Jagged top",
+     "unit": "px",
+     "s0": 2,
+     "limit": 3,
+     "guess": true
+    },
+    "front": {
+     "label": "Front faces opacity",
+     "unit": "",
+     "s0": 0.55,
+     "limit": 0.55,
+     "guess": true
+    },
+    "topOp": {
+     "label": "Top face opacity",
+     "unit": "",
+     "s0": 0.8,
+     "limit": 0.8,
+     "guess": true
+    },
+    "tint": {
+     "label": "Unit tint inside",
+     "unit": "",
+     "s0": 0.3,
+     "limit": 0.3,
+     "guess": true
+    },
+    "chunks": {
+     "label": "Shatter chunks",
+     "unit": "",
+     "s0": 16,
+     "limit": 24,
+     "guess": true
+    },
+    "speed": {
+     "label": "Chunk speed",
+     "unit": "px/f",
+     "s0": 1.2,
+     "limit": 1.2,
+     "guess": true
+    },
+    "flash": {
+     "label": "Shatter flash",
+     "unit": "frames",
+     "s0": 6,
+     "limit": 6,
+     "guess": true
+    },
+    "thaw": {
+     "label": "Thaw over",
+     "unit": "s",
+     "s0": 0.4,
+     "limit": 0.4,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "r": {
+     "label": "Unit hit radius",
+     "unit": "px",
+     "s0": 7,
+     "limit": 7,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "A frozen debuff (stun; the next hit shatters it); immunity timer.",
+   "idle_look": null,
+   "needs_water": null,
+   "sprite_slots": [
+    {
+     "slot": "block",
+     "use": "code"
+    },
+    {
+     "slot": "shatter",
+     "use": "code"
+    }
+   ]
+  },
+  "FRZT": {
+   "name": "Frozen tiles",
+   "group": "States",
+   "approved": false,
+   "settings": {
+    "spread": {
+     "label": "Frost spreads at",
+     "unit": "px/f",
+     "s0": 3,
+     "limit": 3,
+     "guess": true
+    },
+    "frost": {
+     "label": "Frost cover",
+     "unit": "",
+     "s0": 0.6,
+     "limit": 0.6,
+     "guess": true
+    },
+    "cracks": {
+     "label": "Cracks",
+     "unit": "",
+     "s0": 1,
+     "limit": 1,
+     "guess": true
+    },
+    "spark": {
+     "label": "Sparkles",
+     "unit": "per s",
+     "s0": 6,
+     "limit": 6,
+     "guess": true
+    },
+    "melt": {
+     "label": "Melts over the last",
+     "unit": "s",
+     "s0": 1.5,
+     "limit": 1.5,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "zone": {
+     "label": "Wet zone used by the demo",
+     "unit": "tiles",
+     "s0": 3,
+     "limit": 3,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Frozen tiles on the host with an end time; slow.",
+   "idle_look": null,
+   "needs_water": null,
+   "guess_row": true
+  },
+  "W02": {
+   "name": "Water Whip",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "MAX_SPEED": {
+     "label": "Max return speed",
+     "unit": "px/f",
+     "s0": 4,
+     "limit": 4,
+     "guess": false
+    },
+    "HALF_TRIP": {
+     "label": "Half-trip speed",
+     "unit": "share",
+     "s0": 0.4,
+     "limit": 0.4,
+     "guess": false
+    },
+    "RETURN_AT": {
+     "label": "Return delay",
+     "unit": "frames",
+     "s0": 0,
+     "limit": 0,
+     "guess": false
+    },
+    "brake": {
+     "label": "Orbit brake time",
+     "unit": "s",
+     "s0": 1.6,
+     "limit": 1.6,
+     "guess": false
+    },
+    "back": {
+     "label": "Water called back (press at 0.5 s)",
+     "unit": "share",
+     "s0": 1,
+     "limit": 1,
+     "guess": false
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "range": {
+     "label": "Range",
+     "unit": "tiles",
+     "s0": 5,
+     "limit": 5,
+     "guess": false,
+     "scales": false
+    },
+    "hitR": {
+     "label": "Hit radius at the target",
+     "unit": "px",
+     "s0": 8,
+     "limit": 8,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Kit: move to Square; apply Wet.",
+   "idle_look": "rope",
+   "needs_water": "rope"
+  },
+  "W20": {
+   "name": "Octopus Arms",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "base": {
+     "label": "Ground ring joining the arms",
+     "unit": "px",
+     "s0": 1.5,
+     "limit": 3.5,
+     "guess": true
+    },
+    "ring": {
+     "label": "Ring round you",
+     "unit": "px",
+     "s0": 13,
+     "limit": 16,
+     "guess": true
+    },
+    "H": {
+     "label": "Arm height",
+     "unit": "px",
+     "s0": 12,
+     "limit": 28,
+     "guess": true
+    },
+    "thick": {
+     "label": "Arm thickness at the base",
+     "unit": "px",
+     "s0": 2.2,
+     "limit": 4,
+     "guess": true
+    },
+    "sway": {
+     "label": "Sway",
+     "unit": "px",
+     "s0": 2.5,
+     "limit": 3,
+     "guess": true
+    },
+    "grow": {
+     "label": "Rise time",
+     "unit": "frames",
+     "s0": 24,
+     "limit": 26,
+     "guess": true
+    },
+    "strike": {
+     "label": "Strike time",
+     "unit": "frames",
+     "s0": 14,
+     "limit": 12,
+     "guess": true
+    },
+    "gap": {
+     "label": "Wait between strikes",
+     "unit": "s",
+     "s0": 0.5,
+     "limit": 0.5,
+     "guess": true
+    },
+    "lean": {
+     "label": "Outward lean",
+     "unit": "px",
+     "s0": 6,
+     "limit": 12,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "reach": {
+     "label": "Arm reach",
+     "unit": "tiles",
+     "s0": 3,
+     "limit": 3,
+     "guess": false,
+     "scales": false
+    },
+    "push": {
+     "label": "Push",
+     "unit": "tiles",
+     "s0": 1,
+     "limit": 1,
+     "guess": false,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Arm entities on the host (see Mechanics: Octopus arms).",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W06": {
+   "name": "Water Pulse",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "wEnd": {
+     "label": "Width at the end of its travel (look; narrows from a third of the way)",
+     "unit": "\u00d7",
+     "s0": 0.78,
+     "limit": 0.78,
+     "guess": true
+    },
+    "feedOut": {
+     "label": "Feed stream drains into the wave over",
+     "unit": "frames",
+     "s0": 14,
+     "limit": 14,
+     "guess": true
+    },
+    "wall": {
+     "label": "Splash against a tall block",
+     "unit": "drops",
+     "s0": 26,
+     "limit": 30,
+     "guess": true
+    },
+    "speed": {
+     "label": "Wave speed",
+     "unit": "px/f",
+     "s0": 2.8,
+     "limit": 4.1,
+     "guess": true
+    },
+    "crest": {
+     "label": "Crest height",
+     "unit": "px",
+     "s0": 12,
+     "limit": 20,
+     "guess": true
+    },
+    "back": {
+     "label": "Back slope length",
+     "unit": "px",
+     "s0": 14,
+     "limit": 21,
+     "guess": true
+    },
+    "face": {
+     "label": "Front face depth",
+     "unit": "px",
+     "s0": 4,
+     "limit": 4,
+     "guess": true
+    },
+    "lip": {
+     "label": "Curl lip",
+     "unit": "px",
+     "s0": 3,
+     "limit": 6,
+     "guess": true
+    },
+    "bow": {
+     "label": "Middle leads the edges by",
+     "unit": "px",
+     "s0": 4,
+     "limit": 7,
+     "guess": true
+    },
+    "trail": {
+     "label": "Wet sheet behind (most)",
+     "unit": "px",
+     "s0": 64,
+     "limit": 104,
+     "guess": true
+    },
+    "film": {
+     "label": "Sheet thickness",
+     "unit": "px",
+     "s0": 1.2,
+     "limit": 1.2,
+     "guess": true
+    },
+    "feedT": {
+     "label": "Feed water reaches the wave in",
+     "unit": "frames",
+     "s0": 14,
+     "limit": 14,
+     "guess": true
+    },
+    "rise": {
+     "label": "Rise time (after the water arrives)",
+     "unit": "frames",
+     "s0": 12,
+     "limit": 12,
+     "guess": true
+    },
+    "start": {
+     "label": "Rises this far ahead",
+     "unit": "px",
+     "s0": 8,
+     "limit": 8,
+     "guess": true
+    },
+    "feed": {
+     "label": "Feed stream thickness",
+     "unit": "px",
+     "s0": 1.4,
+     "limit": 2.1,
+     "guess": true
+    },
+    "spray": {
+     "label": "Spray",
+     "unit": "per frame",
+     "s0": 0.3,
+     "limit": 0.6,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "len": {
+     "label": "Line length",
+     "unit": "tiles",
+     "s0": 5,
+     "limit": 6.5,
+     "guess": false,
+     "scales": true
+    },
+    "w": {
+     "label": "Line width",
+     "unit": "tiles",
+     "s0": 1.2,
+     "limit": 1.2,
+     "guess": false,
+     "scales": false
+    },
+    "push": {
+     "label": "Push",
+     "unit": "tiles",
+     "s0": 1,
+     "limit": 1,
+     "guess": false,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Apply Wet; wet tiles.",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W11": {
+   "name": "Water Jet",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "srcFree": {
+     "label": "Water source this close costs no range",
+     "unit": "tiles",
+     "s0": 1.5,
+     "limit": 1.5,
+     "guess": true
+    },
+    "srcLoss": {
+     "label": "Range lost per extra tile to the source",
+     "unit": "share",
+     "s0": 1,
+     "limit": 0.5,
+     "guess": true
+    },
+    "srcMin": {
+     "label": "Shortest range (share of full)",
+     "unit": "",
+     "s0": 0.45,
+     "limit": 0.5,
+     "guess": true
+    },
+    "bend": {
+     "label": "Feed bend (how far it rises and curves in)",
+     "unit": "px",
+     "s0": 12,
+     "limit": 12,
+     "guess": true
+    },
+    "hold": {
+     "label": "Demo hold",
+     "unit": "s",
+     "s0": 2.5,
+     "limit": 2.5,
+     "guess": true
+    },
+    "r": {
+     "label": "Jet radius",
+     "unit": "px",
+     "s0": 1.3,
+     "limit": 2.6,
+     "guess": true
+    },
+    "flow": {
+     "label": "Jet speed",
+     "unit": "px/f",
+     "s0": 6,
+     "limit": 7,
+     "guess": true
+    },
+    "turn": {
+     "label": "Turn speed toward the mouse",
+     "unit": "rad/frame",
+     "s0": 0.12,
+     "limit": 0.14,
+     "guess": true
+    },
+    "out": {
+     "label": "Pouch: jet starts this far out",
+     "unit": "px",
+     "s0": 16,
+     "limit": 16,
+     "guess": true
+    },
+    "oz": {
+     "label": "River: start point height",
+     "unit": "px",
+     "s0": 14,
+     "limit": 14,
+     "guess": true
+    },
+    "follow": {
+     "label": "Start point follows (ease per frame)",
+     "unit": "",
+     "s0": 0.12,
+     "limit": 0.12,
+     "guess": true
+    },
+    "riseF": {
+     "label": "River stream rises in",
+     "unit": "frames",
+     "s0": 12,
+     "limit": 12,
+     "guess": true
+    },
+    "drop": {
+     "label": "Fall per frame",
+     "unit": "px/f\u00b2",
+     "s0": 0.03,
+     "limit": 0.03,
+     "guess": true
+    },
+    "feedR": {
+     "label": "Feed stream thickness",
+     "unit": "px",
+     "s0": 1.7,
+     "limit": 2,
+     "guess": true
+    },
+    "spray": {
+     "label": "Impact spray",
+     "unit": "per frame",
+     "s0": 1.5,
+     "limit": 4,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "len": {
+     "label": "Range",
+     "unit": "tiles",
+     "s0": 6,
+     "limit": 6,
+     "guess": true,
+     "scales": false
+    },
+    "w": {
+     "label": "Width",
+     "unit": "tiles",
+     "s0": 0.5,
+     "limit": 0.5,
+     "guess": true,
+     "scales": false
+    },
+    "push": {
+     "label": "Push per tick (0.25 s)",
+     "unit": "tiles",
+     "s0": 0.25,
+     "limit": 0.25,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Held channel that pushes each tick (Fire Stream + knockback).",
+   "idle_look": "rope",
+   "needs_water": null
+  },
+  "W27": {
+   "name": "Water Dash",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "dur": {
+     "label": "Dash time",
+     "unit": "s",
+     "s0": 0.35,
+     "limit": 0.27,
+     "guess": true
+    },
+    "pour": {
+     "label": "Feed water reaches your feet in",
+     "unit": "frames",
+     "s0": 12,
+     "limit": 12,
+     "guess": true
+    },
+    "grow": {
+     "label": "Wave widens from the feet over",
+     "unit": "frames",
+     "s0": 8,
+     "limit": 8,
+     "guess": true
+    },
+    "wall": {
+     "label": "Splash against a tall block",
+     "unit": "drops",
+     "s0": 22,
+     "limit": 26,
+     "guess": true
+    },
+    "ww": {
+     "label": "Wave width",
+     "unit": "px",
+     "s0": 18,
+     "limit": 20,
+     "guess": true
+    },
+    "wh": {
+     "label": "Wave height",
+     "unit": "px",
+     "s0": 11,
+     "limit": 15,
+     "guess": true
+    },
+    "back": {
+     "label": "Back slope length",
+     "unit": "px",
+     "s0": 12,
+     "limit": 13,
+     "guess": true
+    },
+    "lip": {
+     "label": "Curl lip",
+     "unit": "px",
+     "s0": 3,
+     "limit": 4,
+     "guess": true
+    },
+    "trail": {
+     "label": "Wet sheet behind (most)",
+     "unit": "px",
+     "s0": 30,
+     "limit": 34,
+     "guess": true
+    },
+    "ride": {
+     "label": "Extra ride height",
+     "unit": "px",
+     "s0": 0,
+     "limit": 0,
+     "guess": true
+    },
+    "spray": {
+     "label": "Spray",
+     "unit": "per frame",
+     "s0": 1.5,
+     "limit": 2,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "len": {
+     "label": "Dash length",
+     "unit": "tiles",
+     "s0": 3,
+     "limit": 3,
+     "guess": true,
+     "scales": false
+    },
+    "w": {
+     "label": "Width for crossing",
+     "unit": "tiles",
+     "s0": 0.6,
+     "limit": 0.6,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Dash exists (Ice Slide); wet the units crossed.",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W28": {
+   "name": "Water Blessing (Moon)",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "stagger": {
+     "label": "Each farther shield heads home this much later",
+     "unit": "frames",
+     "s0": 8,
+     "limit": 8,
+     "guess": true
+    },
+    "dur": {
+     "label": "Shield lasts",
+     "unit": "s",
+     "s0": 10,
+     "limit": 10,
+     "guess": true
+    },
+    "SH_R": {
+     "label": "Bubble radius (dummy-size)",
+     "unit": "px",
+     "s0": 15,
+     "limit": 15,
+     "guess": false
+    },
+    "VS": {
+     "label": "Spin speed",
+     "unit": "px/f",
+     "s0": 2,
+     "limit": 2,
+     "guess": false
+    },
+    "LEN_MULT": {
+     "label": "Length stretch",
+     "unit": "\u00d7",
+     "s0": 2,
+     "limit": 2,
+     "guess": false
+    },
+    "WIDTH_MULT": {
+     "label": "Width at full stretch",
+     "unit": "",
+     "s0": 0.67,
+     "limit": 0.67,
+     "guess": false
+    },
+    "hitEvery": {
+     "label": "Demo: a hit every",
+     "unit": "s",
+     "s0": 2,
+     "limit": 2,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "r": {
+     "label": "Circle",
+     "unit": "tiles",
+     "s0": 4,
+     "limit": 4,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Shield on every ally in the circle; water held while they last.",
+   "idle_look": "rope",
+   "needs_water": "rope"
+  },
+  "W19": {
+   "name": "Bloodbending (Blood)",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "dur": {
+     "label": "Seized for",
+     "unit": "s",
+     "s0": 3,
+     "limit": 3,
+     "guess": true
+    },
+    "threads": {
+     "label": "Threads",
+     "unit": "",
+     "s0": 4,
+     "limit": 4,
+     "guess": true
+    },
+    "sag": {
+     "label": "Thread sag",
+     "unit": "px",
+     "s0": 6,
+     "limit": 6,
+     "guess": true
+    },
+    "wave": {
+     "label": "Thread wave",
+     "unit": "px",
+     "s0": 1.2,
+     "limit": 1.5,
+     "guess": true
+    },
+    "tint": {
+     "label": "Red tint on the enemy",
+     "unit": "",
+     "s0": 0.45,
+     "limit": 0.55,
+     "guess": true
+    },
+    "twitch": {
+     "label": "Twitch",
+     "unit": "px",
+     "s0": 1,
+     "limit": 1,
+     "guess": true
+    },
+    "walk": {
+     "label": "Walk speed while seized",
+     "unit": "px/f",
+     "s0": 0.5,
+     "limit": 0.5,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "range": {
+     "label": "Range",
+     "unit": "tiles",
+     "s0": 6,
+     "limit": 6,
+     "guess": true,
+     "scales": false
+    },
+    "turn": {
+     "label": "Turns on enemies within",
+     "unit": "tiles",
+     "s0": 4,
+     "limit": 4,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Enemy AI taken over: flee or turn on its allies.",
+   "idle_look": "none",
+   "needs_water": null,
+   "colours": {
+    "thread": "#8E1B25",
+    "pulse": "#FF5A64"
+   }
+  },
+  "W01": {
+   "name": "Healing Touch",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "HEAL_T": {
+     "label": "Heal time",
+     "unit": "frames",
+     "s0": 72,
+     "limit": 72,
+     "guess": false
+    },
+    "LOOPS_SELF": {
+     "label": "Loops, self",
+     "unit": "",
+     "s0": 2,
+     "limit": 2,
+     "guess": false
+    },
+    "LOOPS_FAR": {
+     "label": "Loops, far",
+     "unit": "",
+     "s0": 1,
+     "limit": 1,
+     "guess": false
+    },
+    "WRAP_R": {
+     "label": "Wrap radius",
+     "unit": "px",
+     "s0": 10,
+     "limit": 10,
+     "guess": false
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "range": {
+     "label": "Range",
+     "unit": "tiles",
+     "s0": 4,
+     "limit": 4,
+     "guess": false,
+     "scales": false
+    }
+   },
+   "gameplay_work": "-",
+   "idle_look": "rope",
+   "needs_water": "rope"
+  },
+  "W17": {
+   "name": "Healing Rain",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "demo": {
+     "label": "Demo length",
+     "unit": "s",
+     "s0": 5,
+     "limit": 5,
+     "guess": true
+    },
+    "cz": {
+     "label": "Cloud height",
+     "unit": "px",
+     "s0": 46,
+     "limit": 46,
+     "guess": true
+    },
+    "water": {
+     "label": "Rope water (whip rope = 24)",
+     "unit": "points",
+     "s0": 24,
+     "limit": 24,
+     "guess": true
+    },
+    "turns": {
+     "label": "Spiral turns, front of the rope",
+     "unit": "",
+     "s0": 1.5,
+     "limit": 1.5,
+     "guess": true
+    },
+    "turnsBack": {
+     "label": "Spiral turns, back of the rope",
+     "unit": "",
+     "s0": 0.5,
+     "limit": 0.5,
+     "guess": true
+    },
+    "rIn": {
+     "label": "Inner end of the ring (share of the cloud spread)",
+     "unit": "",
+     "s0": 0.35,
+     "limit": 0.35,
+     "guess": true
+    },
+    "slowAt": {
+     "label": "Starts slowing at (share of the path)",
+     "unit": "",
+     "s0": 0.55,
+     "limit": 0.55,
+     "guess": true
+    },
+    "settle": {
+     "label": "Slow-to-stop stretch (share of the path)",
+     "unit": "",
+     "s0": 1.1,
+     "limit": 1.1,
+     "guess": true
+    },
+    "fzFrom": {
+     "label": "Starts swelling at (share of the slowdown)",
+     "unit": "",
+     "s0": 0.75,
+     "limit": 0.75,
+     "guess": true
+    },
+    "fizz": {
+     "label": "Swell once stopped, before the pop",
+     "unit": "frames",
+     "s0": 5,
+     "limit": 5,
+     "guess": true
+    },
+    "riseT": {
+     "label": "Rope travel time (gather to cloud)",
+     "unit": "s",
+     "s0": 2.4,
+     "limit": 2.4,
+     "guess": true
+    },
+    "fragFrom": {
+     "label": "Starts breaking up at (share of the climb)",
+     "unit": "",
+     "s0": 0,
+     "limit": 0,
+     "guess": true
+    },
+    "ptK": {
+     "label": "Single water point size",
+     "unit": "\u00d7",
+     "s0": 1.4,
+     "limit": 1.4,
+     "guess": true
+    },
+    "speckle": {
+     "label": "Speckled puff-to-cloud change over",
+     "unit": "frames",
+     "s0": 14,
+     "limit": 14,
+     "guess": true
+    },
+    "spread": {
+     "label": "Cloud spread (share of the zone)",
+     "unit": "",
+     "s0": 1,
+     "limit": 1,
+     "guess": true
+    },
+    "cop": {
+     "label": "Cloud opacity",
+     "unit": "",
+     "s0": 0.45,
+     "limit": 0.5,
+     "guess": true
+    },
+    "rain": {
+     "label": "Rain",
+     "unit": "drops per frame",
+     "s0": 2.5,
+     "limit": 3.5,
+     "guess": true
+    },
+    "fall": {
+     "label": "Fall speed",
+     "unit": "px/f",
+     "s0": 3.5,
+     "limit": 3.5,
+     "guess": true
+    },
+    "streak": {
+     "label": "Streak length",
+     "unit": "px",
+     "s0": 3,
+     "limit": 3,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "zone": {
+     "label": "Zone width (centred on you)",
+     "unit": "tiles",
+     "s0": 3,
+     "limit": 4,
+     "guess": false,
+     "scales": true
+    }
+   },
+   "gameplay_work": "A zone that follows its caster (as Hurricane does), heal ticks.",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W23": {
+   "name": "Tidal Resurgence (Moon ult)",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "wrapF": {
+     "label": "Wave flows round them in",
+     "unit": "frames",
+     "s0": 18,
+     "limit": 18,
+     "guess": true
+    },
+    "speed": {
+     "label": "Wave speed",
+     "unit": "px/f",
+     "s0": 2.8,
+     "limit": 4.1,
+     "guess": true
+    },
+    "rh": {
+     "label": "Crest height",
+     "unit": "px",
+     "s0": 12,
+     "limit": 20,
+     "guess": true
+    },
+    "ww": {
+     "label": "Wave width",
+     "unit": "px",
+     "s0": 27,
+     "limit": 27,
+     "guess": true
+    },
+    "wEnd": {
+     "label": "Width at the end of its run (narrows from a third of the way)",
+     "unit": "\u00d7",
+     "s0": 0.78,
+     "limit": 0.78,
+     "guess": true
+    },
+    "back": {
+     "label": "Back slope length",
+     "unit": "px",
+     "s0": 14,
+     "limit": 21,
+     "guess": true
+    },
+    "face": {
+     "label": "Front face depth",
+     "unit": "px",
+     "s0": 4,
+     "limit": 4,
+     "guess": true
+    },
+    "lip": {
+     "label": "Curl lip",
+     "unit": "px",
+     "s0": 3,
+     "limit": 6,
+     "guess": true
+    },
+    "bow": {
+     "label": "Middle leads the edges by",
+     "unit": "px",
+     "s0": 4,
+     "limit": 7,
+     "guess": true
+    },
+    "trail": {
+     "label": "Wet sheet behind (most)",
+     "unit": "px",
+     "s0": 64,
+     "limit": 104,
+     "guess": true
+    },
+    "film": {
+     "label": "Sheet thickness",
+     "unit": "px",
+     "s0": 1.2,
+     "limit": 1.2,
+     "guess": true
+    },
+    "feedT": {
+     "label": "Feed water reaches your feet in",
+     "unit": "frames",
+     "s0": 14,
+     "limit": 14,
+     "guess": true
+    },
+    "rise": {
+     "label": "Rise time (after the water arrives)",
+     "unit": "frames",
+     "s0": 12,
+     "limit": 12,
+     "guess": true
+    },
+    "start": {
+     "label": "Rises this far ahead",
+     "unit": "px",
+     "s0": 8,
+     "limit": 8,
+     "guess": true
+    },
+    "feedOut": {
+     "label": "Feed stream drains into the waves over",
+     "unit": "frames",
+     "s0": 14,
+     "limit": 14,
+     "guess": true
+    },
+    "feed": {
+     "label": "Feed stream thickness",
+     "unit": "px",
+     "s0": 1.4,
+     "limit": 2.1,
+     "guess": true
+    },
+    "spray": {
+     "label": "Spray",
+     "unit": "per frame",
+     "s0": 0.3,
+     "limit": 0.6,
+     "guess": true
+    },
+    "wrapR": {
+     "label": "Water ball radius",
+     "unit": "px",
+     "s0": 10,
+     "limit": 10,
+     "guess": true
+    },
+    "swirl": {
+     "label": "Ball swirl speed",
+     "unit": "",
+     "s0": 0.07,
+     "limit": 0.07,
+     "guess": true
+    },
+    "col": {
+     "label": "Revive column height",
+     "unit": "px",
+     "s0": 40,
+     "limit": 46,
+     "guess": true
+    },
+    "colT": {
+     "label": "Column time",
+     "unit": "s",
+     "s0": 0.8,
+     "limit": 0.8,
+     "guess": true
+    },
+    "glow": {
+     "label": "Glow",
+     "unit": "",
+     "s0": 0.5,
+     "limit": 0.6,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "r": {
+     "label": "Circle",
+     "unit": "tiles",
+     "s0": 12,
+     "limit": 12,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Range 4 \u2192 about 12 tiles.",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W29": {
+   "name": "Life Extraction (Blood ult)",
+   "group": "Water stance (rope)",
+   "approved": true,
+   "settings": {
+    "dur": {
+     "label": "Drain time",
+     "unit": "s",
+     "s0": 3,
+     "limit": 3,
+     "guess": true
+    },
+    "desat": {
+     "label": "Ground colour lost",
+     "unit": "",
+     "s0": 0.85,
+     "limit": 0.9,
+     "guess": true
+    },
+    "dark": {
+     "label": "Ground darkened",
+     "unit": "",
+     "s0": 0.15,
+     "limit": 0.2,
+     "guess": true
+    },
+    "r": {
+     "label": "Stream radius",
+     "unit": "px",
+     "s0": 0.55,
+     "limit": 0.7,
+     "guess": true
+    },
+    "flow": {
+     "label": "Flow speed",
+     "unit": "px/f",
+     "s0": 2,
+     "limit": 2.4,
+     "guess": true
+    },
+    "bow": {
+     "label": "Stream bow",
+     "unit": "",
+     "s0": 0.25,
+     "limit": 0.25,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "r": {
+     "label": "Circle",
+     "unit": "tiles",
+     "s0": 4,
+     "limit": 5,
+     "guess": true,
+     "scales": true
+    }
+   },
+   "gameplay_work": "Drain over time in an area (no heal for now), pouch refill, ground tint.",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W30": {
+   "name": "Ice Punch",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "form": {
+     "label": "Knuckles form",
+     "unit": "frames",
+     "s0": 8,
+     "limit": 6,
+     "guess": true
+    },
+    "punch": {
+     "label": "Punch time",
+     "unit": "frames",
+     "s0": 6,
+     "limit": 6,
+     "guess": true
+    },
+    "out": {
+     "label": "Knuckles form this far out from you",
+     "unit": "px",
+     "s0": 10,
+     "limit": 10,
+     "guess": true
+    },
+    "reach": {
+     "label": "Fist reach",
+     "unit": "px",
+     "s0": 40,
+     "limit": 25,
+     "guess": true
+    },
+    "chips": {
+     "label": "Ice chips",
+     "unit": "",
+     "s0": 8,
+     "limit": 16,
+     "guess": true
+    },
+    "frost": {
+     "label": "Frost puff",
+     "unit": "",
+     "s0": 0.6,
+     "limit": 1.5,
+     "guess": true
+    },
+    "size": {
+     "label": "Knuckle size",
+     "unit": "px",
+     "s0": 4,
+     "limit": 8,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "len": {
+     "label": "Cone length",
+     "unit": "tiles",
+     "s0": 1.4,
+     "limit": 1.4,
+     "guess": false,
+     "scales": false
+    },
+    "arc": {
+     "label": "Cone angle",
+     "unit": "\u00b0",
+     "s0": 90,
+     "limit": 90,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Melee cone (as Fire Punch); a single punch.",
+   "idle_look": "none",
+   "needs_water": null,
+   "sprite_slots": [
+    {
+     "slot": "knuckles",
+     "use": "code"
+    }
+   ]
+  },
+  "W31": {
+   "name": "Freeze",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "wetRun": {
+     "label": "Thin water reaches the enemy in",
+     "unit": "frames",
+     "s0": 18,
+     "limit": 18,
+     "guess": true
+    },
+    "thin": {
+     "label": "Thin water radius",
+     "unit": "px",
+     "s0": 0.5,
+     "limit": 0.9,
+     "guess": true
+    },
+    "reach": {
+     "label": "Stream reach time",
+     "unit": "frames",
+     "s0": 12,
+     "limit": 10,
+     "guess": true
+    },
+    "r": {
+     "label": "Stream radius",
+     "unit": "px",
+     "s0": 1.1,
+     "limit": 1.1,
+     "guess": true
+    },
+    "slowTint": {
+     "label": "Slowed tint (dry)",
+     "unit": "",
+     "s0": 0.3,
+     "limit": 0.5,
+     "guess": true
+    },
+    "frostFeet": {
+     "label": "Frost at the feet (dry)",
+     "unit": "px",
+     "s0": 6,
+     "limit": 12,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "range": {
+     "label": "Range",
+     "unit": "tiles",
+     "s0": 5,
+     "limit": 5,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Frozen state (see Mechanics: Freeze).",
+   "idle_look": "none",
+   "needs_water": null,
+   "sprite_slots": [
+    {
+     "slot": "block",
+     "use": "code"
+    },
+    {
+     "slot": "shatter",
+     "use": "code"
+    }
+   ]
+  },
+  "W04": {
+   "name": "Frost Shard",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "gather": {
+     "label": "Water gathers in",
+     "unit": "frames",
+     "s0": 12,
+     "limit": 12,
+     "guess": true
+    },
+    "WIND_T": {
+     "label": "Wind-up",
+     "unit": "frames",
+     "s0": 9,
+     "limit": 9,
+     "guess": false
+    },
+    "PIECE": {
+     "label": "Piece size",
+     "unit": "points",
+     "s0": 4,
+     "limit": 4,
+     "guess": false
+    },
+    "FREEZE_T": {
+     "label": "Freeze time",
+     "unit": "frames",
+     "s0": 9,
+     "limit": 9,
+     "guess": false
+    },
+    "SHARD_V": {
+     "label": "Shard speed",
+     "unit": "px/f",
+     "s0": 5,
+     "limit": 5,
+     "guess": false
+    },
+    "SHARD_LEN": {
+     "label": "Shard length",
+     "unit": "px",
+     "s0": 9,
+     "limit": 9,
+     "guess": false
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "range": {
+     "label": "Range",
+     "unit": "tiles",
+     "s0": 6.5,
+     "limit": 6.5,
+     "guess": false,
+     "scales": false
+    },
+    "HIT_R": {
+     "label": "Hit radius",
+     "unit": "px",
+     "s0": 7,
+     "limit": 7,
+     "guess": false,
+     "scales": false
+    }
+   },
+   "gameplay_work": "-",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W32": {
+   "name": "Frost Breath",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "hold": {
+     "label": "Demo hold",
+     "unit": "s",
+     "s0": 2.5,
+     "limit": 2.5,
+     "guess": true
+    },
+    "rate": {
+     "label": "Mist",
+     "unit": "puffs per frame",
+     "s0": 2.4,
+     "limit": 5.5,
+     "guess": true
+    },
+    "speed": {
+     "label": "Mist speed",
+     "unit": "px/f",
+     "s0": 1.7,
+     "limit": 2.6,
+     "guess": true
+    },
+    "life": {
+     "label": "Mist life",
+     "unit": "frames",
+     "s0": 34,
+     "limit": 56,
+     "guess": true
+    },
+    "frost": {
+     "label": "Ground frost build-up",
+     "unit": "per s",
+     "s0": 1,
+     "limit": 2.2,
+     "guess": true
+    },
+    "decay": {
+     "label": "Ground frost melts over",
+     "unit": "s",
+     "s0": 1.5,
+     "limit": 1.5,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "len": {
+     "label": "Cone length",
+     "unit": "tiles",
+     "s0": 4,
+     "limit": 4,
+     "guess": true,
+     "scales": false
+    },
+    "arc": {
+     "label": "Cone angle",
+     "unit": "\u00b0",
+     "s0": 60,
+     "limit": 60,
+     "guess": false,
+     "scales": false
+    },
+    "inCone": {
+     "label": "Wet enemies freeze after",
+     "unit": "s",
+     "s0": 1,
+     "limit": 1,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Held cone channel exists; slow; freeze check.",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W25": {
+   "name": "Ice Slide",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "dur": {
+     "label": "Slide time",
+     "unit": "s",
+     "s0": 0.4,
+     "limit": 0.4,
+     "guess": true
+    },
+    "w": {
+     "label": "Strip width",
+     "unit": "px",
+     "s0": 5,
+     "limit": 6,
+     "guess": true
+    },
+    "life": {
+     "label": "Strip lasts",
+     "unit": "s",
+     "s0": 2,
+     "limit": 2,
+     "guess": true
+    },
+    "chips": {
+     "label": "Chips",
+     "unit": "per frame",
+     "s0": 1,
+     "limit": 1.5,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "len": {
+     "label": "Slide length",
+     "unit": "tiles",
+     "s0": 4,
+     "limit": 4,
+     "guess": false,
+     "scales": false
+    },
+    "w": {
+     "label": "Width for crossing",
+     "unit": "tiles",
+     "s0": 0.6,
+     "limit": 0.6,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Freeze the Wet units crossed.",
+   "idle_look": "none",
+   "needs_water": null
+  },
+  "W26": {
+   "name": "Frost Ring",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "out": {
+     "label": "Hoop blows out over",
+     "unit": "frames",
+     "s0": 8,
+     "limit": 8,
+     "guess": true
+    },
+    "spikes": {
+     "label": "Spikes in the ring",
+     "unit": "",
+     "s0": 24,
+     "limit": 40,
+     "guess": true
+    },
+    "sh": {
+     "label": "Spike height",
+     "unit": "px",
+     "s0": 6,
+     "limit": 12,
+     "guess": true
+    },
+    "disk": {
+     "label": "Frost disc",
+     "unit": "",
+     "s0": 0.5,
+     "limit": 0.6,
+     "guess": true
+    },
+    "hold": {
+     "label": "Ring stands for",
+     "unit": "s",
+     "s0": 0.5,
+     "limit": 0.5,
+     "guess": true
+    },
+    "rw0": {
+     "label": "Hoop thickness (like the stance rope)",
+     "unit": "\u00d7",
+     "s0": 0.55,
+     "limit": 0.8,
+     "guess": true
+    },
+    "rw": {
+     "label": "Thickness when it reaches the ring",
+     "unit": "\u00d7",
+     "s0": 0.28,
+     "limit": 0.4,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "r": {
+     "label": "Circle",
+     "unit": "tiles",
+     "s0": 2,
+     "limit": 2,
+     "guess": false,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Freeze check.",
+   "idle_look": "none",
+   "needs_water": "hoop"
+  },
+  "W09": {
+   "name": "Frost Spikes",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "sw": {
+     "label": "Spike thickness",
+     "unit": "\u00d7",
+     "s0": 1,
+     "limit": 1.5,
+     "guess": true
+    },
+    "disk": {
+     "label": "Frozen ground",
+     "unit": "",
+     "s0": 0.5,
+     "limit": 0.65,
+     "guess": true
+    },
+    "arc": {
+     "label": "Water arcs over",
+     "unit": "frames",
+     "s0": 14,
+     "limit": 14,
+     "guess": true
+    },
+    "per": {
+     "label": "Spikes per tile",
+     "unit": "",
+     "s0": 3,
+     "limit": 6,
+     "guess": true
+    },
+    "sh": {
+     "label": "Spike height",
+     "unit": "px",
+     "s0": 12,
+     "limit": 22,
+     "guess": true
+    },
+    "stay": {
+     "label": "Spikes stand for",
+     "unit": "s",
+     "s0": 1,
+     "limit": 1.6,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "zone": {
+     "label": "Area",
+     "unit": "tiles",
+     "s0": 3,
+     "limit": 3,
+     "guess": false,
+     "scales": false
+    },
+    "range": {
+     "label": "Range",
+     "unit": "tiles",
+     "s0": 6,
+     "limit": 6,
+     "guess": false,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Raised ice tile (Raise Pillar\u2019s terrain, ice look).",
+   "idle_look": "none",
+   "needs_water": null,
+   "sprite_slots": [
+    {
+     "slot": "spikes",
+     "use": "code"
+    }
+   ]
+  },
+  "W13": {
+   "name": "Ice Prison (ult)",
+   "group": "Ice stance (hoop)",
+   "approved": true,
+   "settings": {
+    "rw0": {
+     "label": "Hoop thickness",
+     "unit": "\u00d7",
+     "s0": 0.4,
+     "limit": 0.9,
+     "guess": true
+    },
+    "up": {
+     "label": "Hoop flares over",
+     "unit": "frames",
+     "s0": 10,
+     "limit": 10,
+     "guess": true
+    },
+    "disk": {
+     "label": "Frost disc",
+     "unit": "",
+     "s0": 0.55,
+     "limit": 0.6,
+     "guess": true
+    },
+    "ring": {
+     "label": "Frost ring thickness",
+     "unit": "px",
+     "s0": 4,
+     "limit": 5,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "r": {
+     "label": "Circle",
+     "unit": "tiles",
+     "s0": 3,
+     "limit": 3,
+     "guess": false,
+     "scales": false
+    },
+    "dur": {
+     "label": "Frozen for",
+     "unit": "s",
+     "s0": 3,
+     "limit": 3,
+     "guess": false,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Use the shared Frozen state.",
+   "idle_look": "none",
+   "needs_water": "hoop",
+   "sprite_slots": [
+    {
+     "slot": "block",
+     "use": "code"
+    },
+    {
+     "slot": "shatter",
+     "use": "code"
+    }
+   ]
+  },
+  "W33": {
+   "name": "Ice Skating",
+   "group": "Shared",
+   "approved": true,
+   "settings": {
+    "speed": {
+     "label": "Skate speed",
+     "unit": "px/f",
+     "s0": 1.1,
+     "limit": 1.2,
+     "guess": true
+    },
+    "acc": {
+     "label": "Push (share of top speed per frame)",
+     "unit": "",
+     "s0": 0.08,
+     "limit": 0.08,
+     "guess": true
+    },
+    "glide": {
+     "label": "Glide (speed kept per frame)",
+     "unit": "",
+     "s0": 0.985,
+     "limit": 0.985,
+     "guess": true
+    },
+    "marks": {
+     "label": "Blade marks last",
+     "unit": "s",
+     "s0": 1.5,
+     "limit": 1.5,
+     "guess": true
+    },
+    "strip": {
+     "label": "Frozen strip radius",
+     "unit": "px",
+     "s0": 9,
+     "limit": 10,
+     "guess": true
+    },
+    "sLife": {
+     "label": "Frozen strip lasts",
+     "unit": "s",
+     "s0": 2,
+     "limit": 2,
+     "guess": true
+    },
+    "sway": {
+     "label": "Sway",
+     "unit": "px",
+     "s0": 1,
+     "limit": 1,
+     "guess": true
+    }
+   },
+   "opacity": {
+    "s0": 1,
+    "limit": 1
+   },
+   "layer": "auto",
+   "hitboxes": {
+    "mult": {
+     "label": "Speed vs walking",
+     "unit": "\u00d7",
+     "s0": 1.2,
+     "limit": 1.2,
+     "guess": true,
+     "scales": false
+    }
+   },
+   "gameplay_work": "Toggle buff + crossing water, not obstacles (hover exists for Air Scooter).",
+   "idle_look": "none",
+   "needs_water": null
+  }
+ },
+ "guess_rows": [
+  "SCHEME",
+  "SRC",
+  "WET",
+  "WETT",
+  "FRZT"
+ ],
+ "note": "Approved values of the Water bench (docs/reference/water-bench-approved.json). guess_rows: still guesses, to tune in game. Read by WaterLook."
+}

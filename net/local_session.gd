@@ -135,6 +135,11 @@ func air_areas() -> Array:
 	return zone_sim().air.to_snap()
 
 
+## Wet and frozen ground (WetTiles.to_snap()).
+func wet_tiles() -> Dictionary:
+	return zone_sim().wet.to_snap()
+
+
 func world_flags() -> Dictionary:
 	return world.world_flags
 

@@ -82,6 +82,10 @@ var _projectiles: Array[Projectile] = []
 ## The Air abilities' areas that live on (air physics: Tornado, Hurricane, Storm Front,
 ## Pressure Lock) and the air's per-tick rules (Air Sphere, Air Scooter, Updraft).
 var air := AirEntities.new()
+## Wet and frozen ground (the Water bench port): the host's, sent in every snapshot.
+var wet := WetTiles.new()
+## Waves, Wet and Frozen units, shatters (WaterHostRules).
+var water := WaterHostRules.new()
 ## Telegraphed areas and lobbed shots waiting to land (CastResolver pending hits).
 var _pending_hits: Array = []
 ## Released abilities waiting for their strike (AbilityDef.release_delay_seconds):
@@ -457,6 +461,7 @@ func step() -> Array[Dictionary]:
 	_update_projectiles()
 	_update_pending_hits()
 	_update_terrain_and_zones()
+	water.tick(self)
 	_tick_heals_over_time()
 	_tick_periodic_buffs()
 	_land_chain_hops()
@@ -853,10 +858,14 @@ func emit(event: Dictionary) -> void:
 	if (et == "cast" and not _is_channel_tick(event) or et == "cast_start" and event.get("kind", "") == "channel") \
 			and not event.has("air"):
 		_add_air_look(event)
+	if (et == "cast" and not _is_channel_tick(event) or et == "cast_start" and event.get("kind", "") == "channel") \
+			and not event.has("water"):
+		_add_water_look(event)
 	_events.append(event)
 	_record(event)
 	if event.get("type", "") == "damage" and float(event.get("amount", 0.0)) > 0.0:
 		_apply_passive(event)
+		water.on_damage(self, event)
 	# Shoved or pulled: the hero drops its stance (crowd control, stance rework).
 	# Water Shield broken: all of its water is lost (water physics phase 4).
 	if event.get("type", "") == "shield_break":
@@ -1490,6 +1499,32 @@ func _add_air_look(e: Dictionary) -> void:
 		e["eye"] = caster is Hero and (caster as Hero).mastered.has(&"A21") # the Eye of the Storm's look
 	if not e.get("whiff", false): # a whiff only shows (nobody to hit)
 		AirHostRules.on_cast(self, caster, ability, to, mastery, target)
+
+
+## A Water ability went off (the Water bench port): the look's data for every player
+## (from, to, the caster's Water Mastery, its scheme, a seed and the host's time; each client
+## builds the water from these), and the host's water rules (WaterHostRules).
+func _add_water_look(e: Dictionary) -> void:
+	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
+	var caster: Actor = get_actor(int(e.get("source", -1)))
+	if ability == null or caster == null or ability.tree != "Water" or not WaterLook.has(ability.id):
+		return
+	var target: Actor = get_actor(int(e.get("target", -1)))
+	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
+	if _cast_aims.has(caster.id):
+		to = _cast_aims[caster.id]
+	if target != null and target != caster and not ability.uses_hitbox():
+		to = target.move.pos
+	e["water"] = true
+	e["from"] = caster.move.pos
+	e["to"] = to
+	e["at"] = now
+	e["h"] = float(caster.move.ground_h)
+	e["mastery"] = Mastery.total(caster, "Water", now) if caster is Hero else 0.0
+	e["scheme"] = String((caster as Hero).passive) if caster is Hero else ""
+	e["seed"] = int(tick_count * 7919 + caster.id * 104729) & 0x7fffffff
+	if not e.get("whiff", false):
+		WaterAbilities.on_cast(self, caster, ability, to, target, e)
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else

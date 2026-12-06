@@ -78,7 +78,7 @@ static func capture(world: WorldSim, viewer_id: int) -> Dictionary:
 	var projectiles: Array = world.projectiles().map(func(p): return p.to_dict())
 	return {"tick": world.tick_count, "now": world.now, "zone": world.zone.id, "actors": actors,
 			"projectiles": projectiles, "flags": world.world_flags.keys(), "telegraphs": world.pending_hits(),
-			"terrain": world.changed_terrain(), "zones": world.ground_zones(), "way_out": world.way_out(), "air": world.air.to_snap(),
+			"terrain": world.changed_terrain(), "zones": world.ground_zones(), "way_out": world.way_out(), "air": world.air.to_snap(), "wet": world.wet.to_snap(),
 			"rolls": world.rolls.to_array(), "duels": world.duels_view()}
 
 
