@@ -9,6 +9,9 @@ extends RefCounted
 const S := {
 	&"A01": {"s0": {"str": 3.0, "spd": 2.0, "range": 30.0, "arc": 34.0, "carry": 0.30, "eddy": 0.9},
 			"m1": {"str": 4.2, "spd": 2.6, "range": 42.0, "arc": 40.0, "carry": 0.45, "eddy": 1.4}},
+	# Wind Fists (A24, a kit move): a small Air Palm on each punch (2026-12-06, user).
+	&"A24": {"s0": {"str": 1.6, "spd": 2.4, "range": 22.0, "arc": 40.0, "carry": 0.2, "eddy": 0.6},
+			"m1": {"str": 2.2, "spd": 2.8, "range": 30.0, "arc": 44.0, "carry": 0.3, "eddy": 0.9}},
 	&"A02": {"s0": {"spd": 1.8, "cone": 24.0, "range": 44.0, "size": 3.0, "rate": 0.5, "curl": 0.15},
 			"m1": {"spd": 2.6, "cone": 30.0, "range": 68.0, "size": 3.8, "rate": 0.7, "curl": 0.25}},
 	# Airflow (A25, a kit move): Gust's look, its air flowing while held (2026-12-06, user: it

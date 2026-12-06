@@ -385,7 +385,7 @@ func test_the_gale_ultimate_opens_the_suffocation_state() -> void:
 	assert_almost_eq(ContentDB.buffs[&"suffocating"].duration_seconds, 45.0, 0.01)
 	assert_eq(input.kit_entry(X).tap.id, &"A12", "Square: Suffocate")
 	assert_eq(input.kit_entry(Y).tap.id, &"A18", "Triangle: Pressure Lock")
-	assert_eq(input.kit_entry(B).tap.id, &"A07", "Circle: Stolen Breath")
+	assert_eq(input.kit_entry(B).tap.id, &"A13", "Circle: still Cyclone Spin (Stolen Breath off, 2026-12-06)")
 	assert_eq(input.kit_entry(A).tap.id, &"A14", "Cross: still Wind Walk")
 	assert_false(ContentDB.abilities[&"A12"].ultimate, "Suffocate is an ordinary ability now")
 
@@ -727,7 +727,7 @@ func test_air_buttons_round_3() -> void:
 	_element(&"air")
 	assert_eq(input.kit_entry(X).get("tap"), ContentDB.abilities[&"A24"], "Wind Fists on Air's Square")
 	assert_false(input.kit_entry(X).weapon)
-	assert_eq(input.kit_entry(X).get("hold").id, &"A17", "Square held: Storm Front")
+	assert_eq(input.kit_entry(X).get("hold").id, &"A06", "Square held: Vortex (2026-12-06)")
 	assert_eq(input.kit_entry(Y).get("held").id, &"A25", "Triangle held: Airflow (Gust off the buttons)")
 	assert_eq(input.kit_entry(B).get("tap").id, &"A01", "Circle's tap: Air Palm")
 	assert_eq(input.kit_entry(B).get("hold").id, &"A16", "Circle's hold: Updraft")
@@ -738,9 +738,10 @@ func test_air_buttons_round_3() -> void:
 	assert_eq(input.kit_entry(Y).get("tap").id, &"A22", "Gale's Triangle: Air Blade")
 	assert_eq(input.kit_entry(Y).get("hold").id, &"A04", "held: Wind Snare")
 	assert_eq(input.kit_entry(A).get("tap").id, &"A14", "Gale's Cross: Wind Walk")
-	assert_false(input.kit_entry(A).has("hold"), "Weightless moved to Air's Cross (2026-12-06)")
+	assert_eq(input.kit_entry(A).get("hold").id, &"A17", "Cross held: Storm Front (2026-12-06)")
 	client.kit_mode = 0
 	assert_eq(input.kit_entry(A).get("hold").id, &"A20", "Air's Cross held: Weightless")
+	assert_almost_eq(float(input.kit_entry(A).seconds), 4.0, 0.01, "held 4 s")
 	client.kit_mode = 1
 	assert_eq(input.kit_entry(B).get("hold").id, &"A10", "Gale's Circle held: Tornado")
 
@@ -753,6 +754,7 @@ func test_weightless_shows_its_whole_circle_while_held() -> void:
 	assert_true(client.aim.get("hold", false), "a red area while held")
 	assert_eq(client.aim.ability.id, &"A20")
 	assert_almost_eq(client.aim.ability.hitbox.radius, 4.0, 0.01, "the whole 4 tiles, not growing")
+	assert_eq(client.aim.color, PlayerInput.HOLD_HELP_COLOR, "blue: it only helps (2026-12-06)")
 	input.release_button(A)
 
 
@@ -931,3 +933,11 @@ func test_the_breath_stays_on_its_enemy() -> void:
 	await wait_physics_frames(3)
 	assert_lt((host.casting.aim - hero.move.pos).normalized().distance_to(way), 0.05, "no enemy, not walking: its way kept")
 	input.release_button(Y)
+
+
+func test_held_areas_are_blue_only_for_abilities_that_help() -> void:
+	assert_true(PlayerInput.helps_allies(ContentDB.abilities[&"A20"]), "Weightless")
+	assert_true(PlayerInput.helps_allies(ContentDB.abilities[&"F21"]), "Solar Zenith (a self buff)")
+	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"A06"]), "Vortex")
+	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"A17"]), "Storm Front hurts enemies")
+	assert_false(PlayerInput.helps_allies(ContentDB.abilities[&"F16"]), "Inferno")

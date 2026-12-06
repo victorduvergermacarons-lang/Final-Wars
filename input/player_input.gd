@@ -1282,12 +1282,33 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		view.fire.hold_inferno(hero.id, point, hero.move.ground_h, ability.block_circle,
 				Mastery.total(hero, "Fire", session.now()))
 	client.aim = {"ability": ability, "tiles": pv.tiles, "point": point, "valid": true, "hold": true,
-			"color": HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array())}
+			"color": HOLD_HELP_COLOR if helps_allies(ability) else HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array())}
 	return true
 
 
 ## The growing area of a held ability.
 const HOLD_AIM_COLOR := Color(1.0, 0.15, 0.1, 0.45)
+## The area of a held ability that only helps (2026-12-06, user: Weightless showed red).
+const HOLD_HELP_COLOR := Color(0.2, 0.55, 1.0, 0.45)
+## Abilities run by the Air rules that only help (no effects to read): Air Step's glide,
+## Sky Dancer, Weightless.
+const RULES_HELPERS := [&"A03", &"A19", &"A20"]
+
+
+## True for an ability that only buffs, heals or shields (itself or allies): its held
+## area is drawn blue, not red.
+static func helps_allies(ability: AbilityDef) -> bool:
+	if ability.id in RULES_HELPERS:
+		return true
+	if ability.gameplay_by_rules or ability.target == AbilityDef.TargetType.ENEMY or ability.effects.is_empty():
+		return false
+	for e in ability.effects:
+		if not e.kind in [AbilityEffect.Kind.HEAL, AbilityEffect.Kind.BUFF, AbilityEffect.Kind.RESTORE_MANA,
+				AbilityEffect.Kind.HEAL_OVER_TIME, AbilityEffect.Kind.SHIELD, AbilityEffect.Kind.RESURRECT]:
+			return false
+		if e.kind == AbilityEffect.Kind.BUFF and e.buff != null and e.buff.is_debuff:
+			return false
+	return true
 
 
 func _clear_hold_aim() -> void:
