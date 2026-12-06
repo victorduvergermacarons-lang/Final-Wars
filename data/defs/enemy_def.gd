@@ -32,7 +32,7 @@ enum Behavior {
 @export var ap_reward: int = 0
 ## Personal loot each participant rolls.
 @export var loot: LootTable
-@export var respawn_seconds: float = 30.0
+@export var respawn_seconds: float = 120.0
 ## Elites are shown bigger with a gold outline and "Elite" on their name.
 @export var elite: bool = false
 ## A training dummy (practice target): never moves, turns or attacks, can't be

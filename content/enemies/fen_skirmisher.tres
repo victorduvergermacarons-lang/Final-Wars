@@ -29,6 +29,6 @@ reaction_seconds = 0.3
 xp_reward = 100
 ap_reward = 3
 loot = ExtResource("3_7td6n")
-respawn_seconds = 40.0
+respawn_seconds = 120.0
 weight = 0
 leash_radius = 18

@@ -69,6 +69,39 @@ func test_timers_run_out_while_asleep_and_resolve_on_waking() -> void:
 	assert_true(wolf.alive, "respawned on the first tick awake")
 
 
+func test_an_empty_zone_brings_every_dead_enemy_back() -> void:
+	# User rule (2026-12-06): enemies come back after 2 min, but at once when no
+	# hero is in their zone.
+	assert_eq(_wolf(&"greenfields").respawn_delay(), 120.0)
+	world.move_hero(hero.id, &"greenfields", Vector2i(15, 15))
+	world.step()
+	var wolf := _wolf(&"greenfields")
+	wolf.alive = false
+	wolf.hp = 0.0
+	wolf.state = Enemy.State.DEAD
+	wolf.respawn_at = world.zone(&"greenfields").now + 120.0
+	world.advance(5.0)
+	assert_false(wolf.alive, "a hero is here: the 2 min timer runs")
+	world.move_hero(hero.id, &"town", Vector2i(9, 9))
+	world.advance(0.2)
+	assert_true(wolf.alive, "nobody left in the zone: back at once")
+
+
+func test_an_enemy_comes_back_after_two_minutes_with_heroes_around() -> void:
+	world.move_hero(hero.id, &"greenfields", Vector2i(2, 2))
+	world.step()
+	var sim := world.zone(&"greenfields")
+	var wolf := _wolf(&"greenfields")
+	wolf.alive = false
+	wolf.hp = 0.0
+	wolf.state = Enemy.State.DEAD
+	wolf.respawn_at = sim.now + wolf.respawn_delay()
+	world.advance(119.0)
+	assert_false(wolf.alive)
+	world.advance(1.5)
+	assert_true(wolf.alive)
+
+
 func test_a_zone_left_behind_settles_before_sleeping() -> void:
 	world.move_hero(hero.id, &"greenfields", Vector2i(15, 15))
 	world.advance(1.0)

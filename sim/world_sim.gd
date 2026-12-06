@@ -436,6 +436,7 @@ func step() -> Array[Dictionary]:
 
 	var intents := _intents
 	_intents = []
+	_respawn_when_empty()
 	for entry in intents:
 		_handle_intent(entry[0], entry[1])
 	_move_heroes()
@@ -744,6 +745,19 @@ func skip_tick() -> void:
 	tick_count += 1
 	now = tick_count * rules.tick_seconds
 	ctx.now = now
+	_respawn_when_empty()
+
+
+## With no hero in the zone, every dead enemy is due back at once (user rule,
+## 2026-12-06): an area left and come back to is full again. Not in dungeons
+## (their copies have their own rules) and not for temporary enemies (debug
+## spawns, summoned adds), which never come back.
+func _respawn_when_empty() -> void:
+	if zone.dungeon or not heroes().is_empty():
+		return
+	for enemy in enemies():
+		if enemy.state == Enemy.State.DEAD and not enemy.temporary:
+			enemy.respawn_at = minf(enemy.respawn_at, now)
 
 
 ## Where `actor` stood `delay` seconds ago (its current tile if no older record).
