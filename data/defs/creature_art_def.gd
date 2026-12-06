@@ -156,7 +156,8 @@ func anim_fps(anim: String) -> float:
 func ability_anim(ability_id: StringName) -> Dictionary:
 	var e = ability_anims.get(ability_id)
 	if e is Array and e.size() == 2:
-		return {"anim": str(e[0]), "weapon": str(e[1]), "strike": 0, "windup": "", "loop": "", "from_start": false}
+		return {"anim": str(e[0]), "weapon": str(e[1]), "strike": 0, "windup": "", "loop": "", "from_start": false,
+				"holds": [], "contact": -1, "contact_at": -1.0}
 	if e is Dictionary:
 		return {"anim": str(e.get("anim", "")), "weapon": str(e.get("weapon", "")), "strike": int(e.get("strike", 0)),
 				"windup": str(e.get("windup", "")), "loop": str(e.get("loop", "")),
