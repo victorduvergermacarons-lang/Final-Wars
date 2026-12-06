@@ -269,7 +269,8 @@ func hand_behind(ability_id: StringName, dir: String) -> bool:
 
 
 ## What `tree`'s stance `n` shows (see `stance_looks`): an effect id, "look:<name>",
-## or "" (the faint ring).
+## "none" (nothing: Earth's stance look is the Stone Skin shell, earth bench), or ""
+## (the faint ring).
 func stance_look(tree: String, n: int) -> String:
 	return str(stance_looks.get("%s:%d" % [tree, n], ""))
 

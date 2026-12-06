@@ -229,6 +229,11 @@ hand_points = {
 "fire_kick": {"e": Vector2(13, 14), "n": Vector2(-1, 16), "ne": Vector2(12, 19), "nw": Vector2(-14, 13), "s": Vector2(0, 16), "se": Vector2(12, 16), "sw": Vector2(-12, 16), "w": Vector2(-11, 14)}
 }
 stance_looks = {
+"Earth:1": "none",
+"Earth:2": "none",
+"Earth:3": "none",
+"Earth:4": "none",
+"Earth:5": "none",
 "Air:3": "stance_air_ball",
 "Air:5": "stance_air_column",
 "Water:2": "stance_water_hoop",

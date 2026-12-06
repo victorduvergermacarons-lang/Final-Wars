@@ -159,6 +159,8 @@ func test_every_stance_has_a_look_or_a_ring() -> void:
 			var key := art.stance_look(tree, n)
 			if key == "":
 				unapproved.append("%s:%d" % [tree, n])
+			elif key == "none":
+				continue # nothing drawn (Earth: the Stone Skin shell is its look)
 			elif key.begins_with("look:"):
 				assert_true(art.looks.has(StringName(key.trim_prefix("look:"))), key)
 			else:
@@ -167,18 +169,17 @@ func test_every_stance_has_a_look_or_a_ring() -> void:
 				if fx != null:
 					assert_not_null(fx.sheet, key)
 	# The ones still waiting for approved art (a faint ring meanwhile).
-	assert_eq(unapproved, ["Earth:5", "Water:1", "Water:4", "Air:1", "Air:2", "Air:4"])
+	assert_eq(unapproved, ["Water:1", "Water:4", "Air:1", "Air:2", "Air:4"])
 
 
-func test_earth_stances_turn_more_of_the_body_to_stone() -> void:
+## Earth bench (2026-12-06): Earth's stances draw nothing of their own; the hero's stance
+## look is the Stone Skin shell its stacks build (StoneSkin).
+func test_earth_stances_draw_nothing_of_their_own() -> void:
 	var art := _art()
-	var last := 0.0
-	for n in range(1, 5):
-		var look := StringName(art.stance_look("Earth", n).trim_prefix("look:"))
-		var cov := float(art.looks[look].get("coverage", 1.0))
-		assert_gt(cov, last, "stance %d covers more than %d" % [n, n - 1])
-		last = cov
-	assert_eq(last, 1.0, "stance 4: all stone")
+	for n in range(1, 6):
+		assert_eq(art.stance_look("Earth", n), "none", "Earth stance %d" % n)
+	for look in [&"stone_25", &"stone_50", &"stone_75", &"stone"]:
+		assert_false(art.looks.has(look), "the old recolour %s is gone" % look)
 
 
 func test_held_stance_gives_its_items_and_a_ring_when_unapproved() -> void:
@@ -189,7 +190,7 @@ func test_held_stance_gives_its_items_and_a_ring_when_unapproved() -> void:
 	assert_true(items.size() == 2 and items[0].has("ring"), "a faint ring until the art is approved")
 	assert_true(items[0].behind and not items[1].behind, "split around the hero: its front half in front")
 	sim.set_stance(hero, "Earth", 2)
-	assert_eq(painter.stance_items(1.0, [hero], ContentDB.effects, art_for).size(), 0, "stone is a body look")
+	assert_eq(painter.stance_items(1.0, [hero], ContentDB.effects, art_for).size(), 0, "Earth: nothing (the Stone Skin shell)")
 	sim.set_stance(hero, "", 0)
 	assert_eq(painter.stance_items(1.0, [hero], ContentDB.effects, art_for).size(), 0, "no stance, nothing")
 

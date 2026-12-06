@@ -3085,7 +3085,7 @@ system. Checklist: `docs/playtest-checklist-earth-bench.md`; screenshots beside 
   show it. A taunt event now says how long it lasts; an Earth taunt (Seismic Stomp) puts a red "!" over the enemy
   for that long (`EarthEffects.taunted`).
 - **Removed:** the sprite effects these abilities used (the rock sprite and rock_impact on Rock Throw, taunt_area on
-  Seismic Stomp, sinkhole_sand, quake_cracks), Stone Skin's stone_shatter end animation and the stone recolours.
+  Seismic Stomp, stomp_ring on Earth Leap's landing, sinkhole_sand, quake_cracks), Stone Skin's stone_shatter end animation and the stone recolours.
 - **Provisional** (still being tuned on the bench, shown as they stand): Stone Fist, Stone Fist into a pillar, Rock Throw
   (`EarthLookDef.provisional`).
 - **Benches:** `tests/visual/earth_bench.tscn` casts for real (timing bars off, the world stepped by hand) with
@@ -4009,7 +4009,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 | 2026-12-06 | `hold` intents for Earth abilities only | Other elements' holds have their own looks already; sending them would change nothing on screen. |
 | 2026-12-06 | A hit on Stone Skin cracks and bursts the top band, which forms again while the stack lasts | Look only: the stack count is the host's and doesn't drop on a hit. |
 | 2026-12-06 | Mirrored facings mirror the plates; plates are found with `Image.get_used_rect` (native) | Rows drawn mirrored (`mirror_rows`) must keep the same plates as their source; the per-plate bounds are the only per-pixel step on the CPU, done in native code. |
-| 2026-12-06 | The old sprite effects of Rock Throw, Seismic Stomp, Sinkhole, Earthquake and Seismic Blast removed, and Stone Skin's stone_shatter end | Two rocks were drawn for Rock Throw, red areas blinked under the stomp; the Earth looks replace them. |
+| 2026-12-06 | The old sprite effects of Rock Throw, Seismic Stomp, Earth Leap, Sinkhole, Earthquake and Seismic Blast removed, and Stone Skin's stone_shatter end | Two rocks were drawn for Rock Throw, red areas blinked under the stomp; the Earth looks replace them. |
 | 2026-12-06 | Seismic Stomp's area is a square (5 x 5, 7 x 7 at 1000) | The doc says "2 tiles around the hero (the 5 x 5)"; a circle of 2 missed the corners. |
 | 2026-12-06 | Unbreakable forms faster than Stone Skin (0.2 s, stagger 0.3) with its glint at frame 12; a hit throws a rock back at the attacker | Its 3 s would otherwise be half spent forming; the thrown rock shows the reflected damage. |
 | 2026-12-06 | Sinkhole hits at 0.47 s and Seismic Blast at 1.0 s, without red telegraphs (`quiet_telegraph`); Earthquake hits each enemy as its wave reaches it | So the damage lands when the ground moves; the rumble and cracks are the warning. Stepping out of Earthquake's cone before the wave arrives dodges it. |
