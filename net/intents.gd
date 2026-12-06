@@ -95,6 +95,13 @@ static func sanitize(raw: Variant) -> Dictionary:
 			if (typeof(pid) != TYPE_STRING and typeof(pid) != TYPE_STRING_NAME) or String(pid).length() > 16:
 				return {}
 			out.ability = StringName(pid)
+		"hold":
+			# A hold or charge button pressed (`on`) or let go (earth bench, 2026-12-05).
+			var hid = raw.get("ability", "")
+			if (typeof(hid) != TYPE_STRING and typeof(hid) != TYPE_STRING_NAME) or String(hid).length() > 16:
+				return {}
+			out.ability = StringName(hid)
+			out.on = bool(raw.get("on", false))
 		"pose":
 			# The stance button switched the element kit's mode (its name): the host plays
 			# its pose for everyone (2026-11-29).

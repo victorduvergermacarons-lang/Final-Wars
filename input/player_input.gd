@@ -1152,6 +1152,9 @@ func release_button(slot: int) -> void:
 	var p: Dictionary = _pressed.get(slot, {})
 	_pressed.erase(slot)
 	_clear_hold_aim()
+	if p.has("hold_sent"):
+		# After whatever the release casts: the host ends the hold (a cast already has).
+		_end_hold.call_deferred(p.hold_sent)
 	if p.has("channel"):
 		_end_channel(p.channel)
 		return
@@ -1234,10 +1237,34 @@ func _update_holds() -> void:
 			_clear_hold_aim()
 			kit_fire(full, aimed(p.entry, "hold_aim", full))
 			continue
+		_send_hold(p)
 		if not shown:
 			shown = _show_hold_aim(p)
 	if not shown:
 		_clear_hold_aim()
+
+
+## Earth holds and charges tell the host when they begin (earth bench, 2026-12-05),
+## so every player sees them held: the windup, Earthquake's fan of cracks, Rock
+## Throw's rock rising.
+func _send_hold(p: Dictionary) -> void:
+	if p.has("hold_sent") or session == null:
+		return
+	var ability: AbilityDef = p.entry.get("charge")
+	if ability == null:
+		var g := _growing(p)
+		if g.is_empty():
+			return
+		ability = g.ability
+	if ability == null or ability.tree != "Earth":
+		return
+	p.hold_sent = ability.id
+	session.send_intent({"type": "hold", "ability": ability.id, "on": true})
+
+
+func _end_hold(id: StringName) -> void:
+	if session != null:
+		session.send_intent({"type": "hold", "ability": id, "on": false})
 
 
 ## Red area of a held button: the shape it would cover if let go now.
