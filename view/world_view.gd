@@ -1580,6 +1580,8 @@ func _draw_cast_bar(a: Actor, feet: Vector2, now: float) -> void:
 func _draw_outlines(grid: GridModel) -> void:
 	var now: float = session.now()
 	for h in session.telegraphs():
+		if _quiet(h):
+			continue
 		var poly: PackedVector2Array = h.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
 			var left := clampf(float(h.at) - now, 0.0, 1.5)
@@ -1591,6 +1593,12 @@ func _draw_outlines(grid: GridModel) -> void:
 		var poly: PackedVector2Array = client.aim.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
 			_draw_ground_poly(grid, poly, client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR))
+
+
+## A telegraph whose ability shows its own wait (AbilityDef.quiet_telegraph).
+static func _quiet(h: Dictionary) -> bool:
+	var a: AbilityDef = ContentDB.abilities.get(StringName(str(h.get("ability", ""))))
+	return a != null and a.quiet_telegraph
 
 
 ## A grid-space polygon drawn flat on the ground, at the height under its centre
@@ -1896,6 +1904,8 @@ func _tile_marks() -> Dictionary:
 			for t in a.tiles():
 				_mark(marks, t, BODY_COLOR)
 	for h in session.telegraphs():
+		if _quiet(h):
+			continue
 		var left := clampf(float(h.at) - now, 0.0, 1.5)
 		var c := Color(TELEGRAPH_COLOR, 0.65 - 0.3 * left / 1.5 + 0.1 * sin(_pulse_ms() / 80.0))
 		for t in h.tiles:

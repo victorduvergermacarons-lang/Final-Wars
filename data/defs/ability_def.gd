@@ -145,6 +145,9 @@ var mastery_levels: Array = []
 @export var flame_effect: bool = false
 ## GROUND: seconds the area is shown before it goes off (0 = at once).
 @export var telegraph_seconds: float = 0.0
+## The telegraph isn't drawn in red: the ability's own look shows the wait (the
+## earth bench's Sinkhole rumble and Seismic Blast cracks).
+@export var quiet_telegraph: bool = false
 ## Free movement: what it hits in continuous space (HitboxDef). Null = the old
 ## tile shapes above; a TILES hitbox still resolves on the tile grid.
 @export var hitbox: HitboxDef

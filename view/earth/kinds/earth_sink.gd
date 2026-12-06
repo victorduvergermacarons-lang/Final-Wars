@@ -4,7 +4,7 @@ extends EarthKind
 ## 1 level (8 px) at Earth Mastery 0 to 2 levels (16 px) at the limit, with a ring
 ## of dust and a shake. Its cracks stay open until the ground comes back up (the
 ## host's 2 s), then it rises over 20 frames. Depth is look only: the map's own
-## change is 1 level.
+## change is 1 level (none on ground at level 0, where the hole is look only too).
 
 const RUMBLE := 10
 const SINK := 28
@@ -13,6 +13,8 @@ var tile := Vector2i.ZERO
 var _h0 := 0.0
 var _set: EarthCracks
 var _back := -1
+var _dropped := false # the map's height went down (it can't below level 0)
+const HOLD := 120 # frames: the host's 2 s, for ground already at level 0
 
 
 func step() -> void:
@@ -45,8 +47,11 @@ func step() -> void:
 						p.puff_life * EarthSim.P.dlife, 0, 0, 0.12 * EarthSim.P.rise)
 			for k in roundi(p.land_pebbles):
 				pebble_at(c + Vector2(-6.0 + r.randf() * 12.0, -6.0 + r.randf() * 12.0), _h0 + want + 2.0, 3.0)
-		# The ground comes back up once the host's change ends (its height returns).
-		if _back < 0 and T > dd and level_px(c) >= _h0 - 0.1:
+		# The ground comes back up once the host's change ends (its height returns);
+		# on ground at level 0 the map never drops, so after the host's 2 s.
+		if level_px(c) < _h0 - 0.1:
+			_dropped = true
+		if _back < 0 and T > dd and (level_px(c) >= _h0 - 0.1 if _dropped else T >= HOLD):
 			_back = t
 			_set.stay = 0.0
 			_set.open(t)

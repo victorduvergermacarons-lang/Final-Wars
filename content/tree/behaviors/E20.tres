@@ -31,5 +31,7 @@ mana_cost = 25
 targeting = 3
 area_radius = 1
 requires_line_of_sight = false
+telegraph_seconds = 1.0
+quiet_telegraph = true
 ultimate = true
 effects = Array[ExtResource("1_eff")]([SubResource("eff_0"), SubResource("eff_1"), SubResource("eff_2")])

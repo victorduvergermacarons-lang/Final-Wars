@@ -229,6 +229,9 @@ func test_seismic_blast_heaves_the_tiles_in_front_and_stuns() -> void:
 	foe.move.place(Vector2i(7, 5))
 	world.rules.timing_bars_enabled = false
 	world.cast(hero, _a("E20"), null, Vector2i(7, 5))
+	assert_eq(world.grid.height_at(Vector2i(7, 5)), 0, "the cracks rumble first (earth bench: 1 s)")
+	assert_false(foe.buffs.is_stunned(world.now))
+	world.advance(1.05)
 	assert_eq(world.grid.height_at(Vector2i(7, 5)), 1, "the ground heaves up")
 	assert_true(foe.buffs.is_stunned(world.now), "stunned")
 	assert_gt(_lost(foe), 0.0)
@@ -239,6 +242,8 @@ func test_seismic_blast_heaves_the_tiles_in_front_and_stuns() -> void:
 func test_the_sinkhole_holds_enemies_in_place() -> void:
 	foe.move.place(Vector2i(7, 5))
 	world.cast(hero, _a("E06"), null, Vector2(7, 5))
+	assert_false(foe.buffs.is_rooted(world.now), "the tile rumbles first (earth bench: 0.47 s)")
+	world.advance(0.5)
 	assert_true(foe.buffs.is_rooted(world.now), "stuck")
 	world.advance(2.1)
 	assert_false(foe.buffs.is_rooted(world.now), "for 2 s")
