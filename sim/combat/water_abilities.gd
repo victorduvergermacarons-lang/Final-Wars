@@ -14,10 +14,10 @@ const ALL_LOOKS := [&"W01", &"W02", &"W04", &"W06", &"W09", &"W11", &"W13", &"W1
 
 ## Abilities whose look the port draws so far: their old sprite and code-drawn effects
 ## (FX-16-25/29, FX-13-8/9/20, the RAIN and WET tile modes...) are retired.
-const PORTED := [&"W06", &"W20", &"W11", &"W27", &"W28", &"W19", &"W17"]
+const PORTED := [&"W06", &"W20", &"W11", &"W27", &"W28", &"W19", &"W17", &"W30", &"W31", &"W32", &"W25", &"W26", &"W09"]
 
 ## Abilities whose gameplay the water rules run.
-const BY_RULES := [&"W06", &"W20", &"W17", &"W19", &"W28", &"W29", &"W31", &"W27"]
+const BY_RULES := [&"W06", &"W20", &"W17", &"W19", &"W28", &"W29", &"W31", &"W27", &"W30", &"W25", &"W26", &"W09"]
 
 static var _hits := {} ## id -> AbilityDef (the hit copy)
 
@@ -41,6 +41,7 @@ static func prepare(abilities: Dictionary) -> void:
 			_hits[id] = hit
 		ab.effects = []
 		ab.gameplay_by_rules = true
+		ab.telegraph_seconds = 0.0 # the rules time their own hits (the bench's frames)
 
 
 static func hit_of(id: StringName) -> AbilityDef:
@@ -65,6 +66,18 @@ static func on_cast(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vecto
 			_bloodbend(sim, caster, target, e)
 		&"W17":
 			_rain(sim, caster, e)
+		&"W30":
+			_ice_punch(sim, caster, to, e)
+		&"W31":
+			_freeze(sim, caster, target, to, e)
+		&"W32":
+			_frost_breath(sim, caster, e)
+		&"W25":
+			_ice_slide(sim, caster, to, e)
+		&"W26":
+			_frost_ring(sim, caster, e)
+		&"W09":
+			_frost_spikes(sim, caster, to, e)
 
 
 static func _dir(caster: Actor, to: Vector2) -> Vector2:
@@ -110,6 +123,11 @@ static func _bench_hitboxes(abilities: Dictionary) -> void:
 	set_hb.call(&"W17", HitboxDef.Shape.SELF_CIRCLE, {"radius": WaterLook.hit(&"W17", "zone") * 0.5})
 	set_hb.call(&"W28", HitboxDef.Shape.SELF_CIRCLE, {"radius": WaterLook.hit(&"W28", "r")})
 	set_hb.call(&"W29", HitboxDef.Shape.SELF_CIRCLE, {"radius": WaterLook.hit(&"W29", "r")})
+	set_hb.call(&"W30", HitboxDef.Shape.CONE, {"reach": WaterLook.hit(&"W30", "len"), "angle": WaterLook.hit(&"W30", "arc")})
+	set_hb.call(&"W32", HitboxDef.Shape.CONE, {"reach": WaterLook.hit(&"W32", "len"), "angle": WaterLook.hit(&"W32", "arc")})
+	set_hb.call(&"W31", HitboxDef.Shape.TARGETED, {"reach": WaterLook.hit(&"W31", "range")})
+	set_hb.call(&"W25", HitboxDef.Shape.DASH, {"reach": WaterLook.hit(&"W25", "len"), "width": WaterLook.hit(&"W25", "w")})
+	set_hb.call(&"W26", HitboxDef.Shape.SELF_CIRCLE, {"radius": WaterLook.hit(&"W26", "r")})
 	set_hb.call(&"W19", HitboxDef.Shape.TARGETED, {"reach": WaterLook.hit(&"W19", "range")})
 
 
@@ -393,3 +411,213 @@ static func _rain(sim: WorldSim, caster: Actor, e: Dictionary) -> void:
 				for dx in range(-r, r + 1):
 					for dy in range(-r, r + 1):
 						s.wet.wet_tile(s.grid, s.zone, ct + Vector2i(dx, dy), s.now + WaterHostRules.wet_seconds())})
+
+
+# --- Ice ----------------------------------------------------------------------
+# Ice abilities freeze Wet enemies (the shared Frozen state) and slow dry ones; their water
+# comes from the nearest wet tile on the line to where they act (it dries), else the pouch
+# (e.src_ice: the look starts there).
+
+const CHILL_SECONDS := {&"W30": 0.5, &"W31": 2.0, &"W25": 1.0, &"W26": 2.0, &"W09": 3.0}
+
+
+static func _chill(sim: WorldSim, caster: Actor, u: Actor, seconds: float) -> void:
+	if u == null or not u.alive or WaterHostRules.is_frozen(sim, u):
+		return
+	var dur := seconds * (WaterHostRules.MOON_FREEZE if caster is Hero and (caster as Hero).passive == &"W21" else 1.0)
+	if u.buffs.remaining(&"water_frost_slow", sim.now) < dur:
+		u.buffs.apply(WaterHostRules.buff("water_frost_slow"), sim.now, 0.0, caster.id, {"duration": dur})
+
+
+## Freezes `u` if it is Wet, else slows it.
+static func _ice_hit(sim: WorldSim, caster: Actor, u: Actor, id: StringName) -> void:
+	if WaterHostRules.is_wet(sim, u):
+		sim.water.freeze_unit(sim, caster, u)
+	else:
+		_chill(sim, caster, u, float(CHILL_SECONDS.get(id, 1.0)))
+
+
+static func _ice_src(sim: WorldSim, caster: Actor, to: Vector2, e: Dictionary) -> void:
+	var src := WaterHostRules.take_ice_source(sim, caster.move.pos, to)
+	e["src_ice"] = src.kind
+	if src.has("tile"):
+		e["src_tile"] = src.tile
+
+
+static func _in_cone(caster: Actor, u: Actor, dir: Vector2, reach: float, angle_deg: float) -> bool:
+	var d := u.move.pos - caster.move.pos
+	if d.length() > reach + u.move.radius:
+		return false
+	return d.length() < 0.05 or absf(wrapf(d.angle() - dir.angle(), -PI, PI)) <= deg_to_rad(angle_deg) * 0.5 + 0.05
+
+
+## Ice Punch: the ice forms on the fist (`form` frames), the punch lands `punch` frames later
+## on the enemies in the cone; a frozen one shatters (any hit does), the others are chilled.
+static func _ice_punch(sim: WorldSim, caster: Actor, to: Vector2, e: Dictionary) -> void:
+	var m := _m(e)
+	var dir := _dir(caster, to)
+	_ice_src(sim, caster, caster.move.pos + dir * WaterHostRules.px(WaterLook.v(&"W30", "reach", m)), e)
+	var at := sim.now + WaterHostRules.frames(roundf(WaterLook.v(&"W30", "form", m)) + roundf(WaterLook.v(&"W30", "punch", m)))
+	sim.water.later(at, func(s: WorldSim) -> void:
+		if not caster.alive:
+			return
+		for u in _enemies(s, caster):
+			if _in_cone(caster, u, dir, WaterLook.hit(&"W30", "len"), WaterLook.hit(&"W30", "arc")):
+				var was_frozen := WaterHostRules.is_frozen(s, u)
+				WaterHostRules.apply_hit(s, caster, hit_of(&"W30"), u, dir)
+				if not was_frozen:
+					_chill(s, caster, u, CHILL_SECONDS[&"W30"]))
+
+
+## Freeze: a Wet enemy freezes 2 frames after the cast. A dry one is first wetted by a thin
+## run of water from the ice source (`wetRun` frames, the bench's wetFirst), then frozen.
+static func _freeze(sim: WorldSim, caster: Actor, target: Actor, to: Vector2, e: Dictionary) -> void:
+	if target == null or not target.alive:
+		return
+	var m := _m(e)
+	var wet := WaterHostRules.is_wet(sim, target)
+	e["wet_first"] = not wet and not WaterHostRules.is_frozen(sim, target)
+	var delay := WaterHostRules.frames(2.0)
+	if e.wet_first:
+		_ice_src(sim, caster, target.move.pos, e)
+		delay += WaterHostRules.frames(roundf(WaterLook.v(&"W31", "wetRun", m)))
+	sim.water.later(sim.now + delay, func(s: WorldSim) -> void:
+		if not target.alive:
+			return
+		if e.wet_first:
+			s.water.wet_unit(s, target)
+		_ice_hit(s, caster, target, &"W31"))
+
+
+## Frost Breath: the held channel's ticks do the damage (and chill); an enemy kept Wet in the
+## cone for `inCone` s freezes; when the channel ends, the tiles it frosted turn wet.
+static func _frost_breath(sim: WorldSim, caster: Actor, e: Dictionary) -> void:
+	sim.water.entities.append({"kind": "breath", "caster": caster.id, "t0": sim.now, "in": {}, "done": false, "aim": e.get("to", caster.move.pos),
+			"tick": func(s: WorldSim, x: Dictionary) -> void:
+				var c: Actor = s.get_actor(int(x.caster))
+				var on: bool = c != null and c.alive and not c.casting.is_empty() and c.casting.ability.id == &"W32"
+				if on and c.casting.get("aim") is Vector2:
+					x.aim = c.casting.aim
+				var dir: Vector2 = ((x.aim as Vector2) - c.move.pos).normalized() if c != null and ((x.aim as Vector2) - c.move.pos).length() > 0.01 else Vector2.RIGHT
+				if not on:
+					x.done = true
+					if c != null:
+						# The frosted ground: the tiles of the cone turn wet.
+						var L := WaterLook.hit(&"W32", "len")
+						var d := 0.5
+						while d <= L:
+							var half := tan(deg_to_rad(WaterLook.hit(&"W32", "arc")) * 0.5) * d
+							var l := -half
+							while l <= half:
+								s.wet.wet_tile(s.grid, s.zone, MoveState.tile_of(c.move.pos + dir * d + dir.orthogonal() * l), s.now + WaterHostRules.wet_seconds())
+								l += 0.5
+							d += 0.5
+					return
+				var need := WaterLook.hit(&"W32", "inCone")
+				for u in _enemies(s, c):
+					if _in_cone(c, u, dir, WaterLook.hit(&"W32", "len"), WaterLook.hit(&"W32", "arc")):
+						_chill(s, c, u, 0.7)
+						x.in[u.id] = float(x.in.get(u.id, 0.0)) + s.rules.tick_seconds
+						if float(x.in[u.id]) >= need and WaterHostRules.is_wet(s, u):
+							s.water.freeze_unit(s, c, u)
+					else:
+						x.in.erase(u.id)})
+
+
+## Ice Slide: skates `len` tiles along the aim over `dur` s (easing out), through units,
+## leaving an ice trail; Wet enemies crossed freeze, dry ones are chilled.
+static func _ice_slide(sim: WorldSim, caster: Actor, to: Vector2, e: Dictionary) -> void:
+	var m := _m(e)
+	var dir := _dir(caster, to)
+	sim.water.entities.append({"kind": "slide", "caster": caster.id, "t0": sim.now, "dur": maxf(0.05, WaterLook.v(&"W25", "dur", m)),
+			"len": WaterLook.hit(&"W25", "len", m), "dir": dir, "gone": 0.0, "done": false, "hits": {},
+			"tick": func(s: WorldSim, x: Dictionary) -> void:
+				var c: Actor = s.get_actor(int(x.caster))
+				if c == null or not c.alive:
+					x.done = true
+					return
+				var t := minf(1.0, (s.now - float(x.t0)) / float(x.dur))
+				var want := (1.0 - pow(1.0 - t, 2.0)) * float(x.len)
+				var stepd := want - float(x.gone)
+				if stepd > 0.0:
+					var r := Hitbox.slide(s.ctx, c, x.dir, stepd, 0.0, true)
+					x.gone = float(x.gone) + stepd
+					if (r.end as Vector2).distance_to(r.from) < stepd - 0.02:
+						x.gone = float(x.len)
+				for u in _enemies(s, c):
+					if not x.hits.has(u.id) and u.move.pos.distance_to(c.move.pos) < WaterLook.hit(&"W25", "w") * 0.5 + WaterHostRules.px(6.0) + u.move.radius:
+						x.hits[u.id] = true
+						_ice_hit(s, c, u, &"W25")
+				if t >= 1.0 or float(x.gone) >= float(x.len):
+					x.done = true})
+
+
+## Frost Ring: the hoop spreads out to r tiles (`out` frames), then frost bursts: damage and
+## chill to the enemies inside, Wet ones freeze, wet tiles inside freeze; as the frost fades
+## the ground inside turns wet.
+static func _frost_ring(sim: WorldSim, caster: Actor, e: Dictionary) -> void:
+	var m := _m(e)
+	var r := WaterLook.hit(&"W26", "r", m)
+	var t1 := sim.now + WaterHostRules.frames(roundf(WaterLook.v(&"W26", "out", m)) + 2.0)
+	var hold := WaterLook.v(&"W26", "hold", m)
+	sim.water.later(t1, func(s: WorldSim) -> void:
+		if not caster.alive:
+			return
+		var c := caster.move.pos
+		for u in _enemies(s, caster):
+			if u.move.pos.distance_to(c) <= r + u.move.radius:
+				var was_frozen := WaterHostRules.is_frozen(s, u)
+				WaterHostRules.apply_hit(s, caster, hit_of(&"W26"), u, (u.move.pos - c).normalized())
+				if not was_frozen:
+					_ice_hit(s, caster, u, &"W26")
+		_tiles_in_circle(s, c, r + WaterHostRules.px(10.0), func(t: Vector2i) -> void: s.wet.freeze_wet(t, s.now, c))
+		var wet_at := s.now + (hold + 0.5) * 0.65
+		s.water.later(wet_at, func(s2: WorldSim) -> void:
+			_tiles_in_circle(s2, c, r + WaterHostRules.px(4.0), func(t: Vector2i) -> void:
+				if not s2.wet.is_frozen(t):
+					s2.wet.wet_tile(s2.grid, s2.zone, t, s2.now + WaterHostRules.wet_seconds()))))
+
+
+static func _tiles_in_circle(sim: WorldSim, c: Vector2, r: float, fn: Callable) -> void:
+	var ct := MoveState.tile_of(c)
+	var n := ceili(r) + 1
+	for dx in range(-n, n + 1):
+		for dy in range(-n, n + 1):
+			var t := ct + Vector2i(dx, dy)
+			if sim.grid.in_bounds(t) and Vector2(t).distance_to(c) <= r:
+				fn.call(t)
+
+
+## Frost Spikes: a blob of water arcs to the 3 x 3 tiles at the aim (`arc` frames), then
+## spikes erupt: damage and chill, Wet enemies freeze, wet tiles freeze; the spikes stay
+## `stay` s; the ground turns wet as the frost fades. No pillar (the bench's choice).
+static func _frost_spikes(sim: WorldSim, caster: Actor, to: Vector2, e: Dictionary) -> void:
+	var m := _m(e)
+	var rng := WaterLook.hit(&"W09", "range", m)
+	var d := to - caster.move.pos
+	var aim := caster.move.pos + (d.limit_length(rng))
+	var ct := MoveState.tile_of(aim)
+	var hh := roundi(WaterLook.hit(&"W09", "zone", m)) >> 1
+	var tiles: Array[Vector2i] = []
+	for i in range(-hh, hh + 1):
+		for j in range(-hh, hh + 1):
+			var t := ct + Vector2i(i, j)
+			if sim.grid.in_bounds(t) and sim.grid.has_tile(t):
+				tiles.append(t)
+	e["center"] = ct
+	_ice_src(sim, caster, Vector2(ct), e)
+	var t1 := sim.now + WaterHostRules.frames(roundf(WaterLook.v(&"W09", "arc", m)))
+	var stay := WaterLook.v(&"W09", "stay", m)
+	sim.water.later(t1, func(s: WorldSim) -> void:
+		for u in _enemies(s, caster):
+			if tiles.has(MoveState.tile_of(u.move.pos)):
+				var was_frozen := WaterHostRules.is_frozen(s, u)
+				WaterHostRules.apply_hit(s, caster, hit_of(&"W09"), u, Vector2.ZERO)
+				if not was_frozen:
+					_ice_hit(s, caster, u, &"W09")
+		for t in tiles:
+			s.wet.freeze_wet(t, s.now, Vector2(ct))
+		s.water.later(s.now + (stay + 1.5) * 0.65, func(s2: WorldSim) -> void:
+			for t in tiles:
+				if not s2.wet.is_frozen(t) and not s2.grid.is_water(t):
+					s2.wet.wet_tile(s2.grid, s2.zone, t, s2.now + WaterHostRules.wet_seconds())))

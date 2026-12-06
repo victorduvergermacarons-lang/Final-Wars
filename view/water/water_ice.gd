@@ -165,3 +165,61 @@ static func shatter(parts: WaterParts, X: float, Y: float, z: float, unit_h: flo
 				"sz": 3 if parts.rnd() < 0.35 else 2, "hi": k % 3 == 0, "gnd": false})
 	parts.sparkle(X, Y, z, 5, 20.0, H)
 	parts.add({"k": "ring", "X": X, "Y": Y, "z": z, "l": 0.0, "L": maxf(4.0, roundf(WaterLook.v(&"FRZ", "flash", mastery)) + 4.0)})
+
+
+## A frost spike (the bench's drawSpike): `hh` art px tall, `w` wide at its foot, leaning.
+static func spike(wp: WaterPaint, sx: float, sy: float, hh: float, w: float, lean: float) -> void:
+	if hh < 1.0:
+		return
+	for y in int(ceilf(hh)):
+		var t := float(y) / hh
+		var ww := w * (1.0 - t)
+		var x0 := sx + lean * t
+		for x in range(-ceili(ww), ceili(ww) + 1):
+			if absf(x) > ww + 0.3:
+				continue
+			var edge := absf(x) > ww - 0.7
+			wp.px(x0 + x, sy - y, WaterPal.I_OUT if edge else (WaterPal.I_HI if x < 0 else (WaterPal.I_BODY if x == 0 else WaterPal.I_SH)))
+	wp.px(sx + lean, sy - hh, WaterPal.I_OUT)
+
+
+## A cheap per-pixel noise (0..1) at art pixel (x, y), at three scales (the bench's NZ,
+## NZ3, NZ5 tables).
+static func nz(x: int, y: int) -> float:
+	var h := (x * 374761393 + y * 668265263) & 0x7fffffff
+	h = ((h ^ (h >> 13)) * 1274126177) & 0x7fffffff
+	return float(h % 10007) / 10007.0
+
+
+static func nzs(x: int, y: int, cell: float) -> float:
+	var qx := float(x) / cell
+	var qy := float(y) / cell
+	var ix := floori(qx)
+	var iy := floori(qy)
+	var fx_ := qx - ix
+	var fy := qy - iy
+	var ux := fx_ * fx_ * (3.0 - 2.0 * fx_)
+	var uy := fy * fy * (3.0 - 2.0 * fy)
+	return lerpf(lerpf(nz(ix, iy), nz(ix + 1, iy), ux), lerpf(nz(ix, iy + 1), nz(ix + 1, iy + 1), ux), uy)
+
+
+## Ground frost over the pixels of a shape: `inside(X, Y)` (ground px) -> 0 (outside) or a
+## coverage 0..1; drawn as ice body / shade with noise, behind what stands there.
+static func frost_floor(wp: WaterPaint, grid_z: Callable, box: Rect2, inside: Callable, hi_edge: Callable = Callable()) -> void:
+	var x0 := floori(box.position.x)
+	var y0 := floori(box.position.y)
+	for y in range(y0, ceili(box.end.y)):
+		for x in range(x0, ceili(box.end.x)):
+			var X := float(x)
+			var Y := float(y) * 2.0
+			var a: float = inside.call(X, Y)
+			if a <= 0.0:
+				continue
+			if nzs(x, y, 3.0) > a * 1.3:
+				continue
+			var z: float = grid_z.call(X, Y)
+			var c := WaterPal.I_BODY if nzs(x, y, 5.0) > 0.55 else WaterPal.I_SH
+			if hi_edge.is_valid() and bool(hi_edge.call(X, Y)):
+				c = WaterPal.I_HI
+			wp.at(X, Y)
+			wp.bl(x, float(y) - z, c, 0.65)

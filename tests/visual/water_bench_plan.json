@@ -183,5 +183,108 @@
    26,
    40
   ]
+ },
+ {
+  "name": "p3_W30_punch",
+  "ab": "W30",
+  "m": 0,
+  "stance": 2,
+  "aim": "d1",
+  "frames": [
+   4,
+   10,
+   14,
+   20,
+   30
+  ],
+  "settle": 150
+ },
+ {
+  "name": "p3_W31_freeze",
+  "ab": "W31",
+  "m": 0,
+  "stance": 2,
+  "aim": "d1",
+  "frames": [
+   10,
+   24,
+   40,
+   80,
+   140
+  ],
+  "settle": 150
+ },
+ {
+  "name": "p3_W32_breath",
+  "ab": "W32",
+  "m": 0,
+  "stance": 2,
+  "aim": "d1",
+  "frames": [
+   20,
+   60,
+   120,
+   160,
+   240
+  ],
+  "settle": 150
+ },
+ {
+  "name": "p3_W25_slide",
+  "ab": "W25",
+  "m": 0,
+  "stance": 2,
+  "aim": "d4",
+  "frames": [
+   6,
+   14,
+   24,
+   40,
+   90
+  ],
+  "settle": 150
+ },
+ {
+  "name": "p3_W26_ring",
+  "ab": "W26",
+  "m": 0,
+  "stance": 2,
+  "aim": "d1",
+  "frames": [
+   4,
+   10,
+   20,
+   40,
+   70
+  ],
+  "settle": 150
+ },
+ {
+  "name": "p3_W09_spikes",
+  "ab": "W09",
+  "m": 0,
+  "stance": 2,
+  "aim": "d1",
+  "frames": [
+   6,
+   14,
+   24,
+   60,
+   100,
+   150
+  ],
+  "settle": 150
+ },
+ {
+  "name": "p3_W09_m1000",
+  "ab": "W09",
+  "m": 1000,
+  "stance": 2,
+  "aim": "d1",
+  "frames": [
+   24,
+   60
+  ],
+  "settle": 150
  }
 ]

@@ -36,6 +36,12 @@ var kinds := {
 	&"W27": WaterDashLook,
 	&"W19": WaterBloodLook,
 	&"W17": WaterRainLook,
+	&"W30": IcePunchLook,
+	&"W31": FreezeLook,
+	&"W32": FrostBreathLook,
+	&"W25": IceSlideLook,
+	&"W26": FrostRingLook,
+	&"W09": FrostSpikesLook,
 }
 
 

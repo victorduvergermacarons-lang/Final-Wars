@@ -85,6 +85,16 @@ func source() -> Dictionary:
 	return {"k": "pouch", "X": h.x + POUCH.x, "Y": h.y + POUCH.y, "z": h.z + POUCH.z}
 
 
+## Where an Ice ability's water came from (the host's e.src_ice): a wet tile (which dried:
+## a little splash there) or the pouch. {k, X, Y, z} (absolute).
+func ice_source() -> Dictionary:
+	var h := hero()
+	if String(e.get("src_ice", "pouch")) == "wet" and e.has("src_tile"):
+		var g := WaterPaint.ground_of(Vector2(e.src_tile))
+		return {"k": "wet", "X": g.x, "Y": g.y, "z": fx.ground_z(g.x, g.y)}
+	return {"k": "pouch", "X": h.x + POUCH.x, "Y": h.y + POUCH.y, "z": h.z + POUCH.z}
+
+
 ## Called once at the start.
 func begin() -> void:
 	pass
