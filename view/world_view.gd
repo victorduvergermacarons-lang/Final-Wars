@@ -1306,6 +1306,17 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 		# Pressure Lock: squashed flat about its feet while the air holds it down.
 		draw_set_transform(feet, 0.0, Vector2(1.0, squash))
 		feet = Vector2.ZERO
+	var turned := false
+	if up >= 1.0 and tip <= 0.0 and not flip and squash >= 1.0:
+		# Really in the air (2026-12-06, user): turned a quarter round about the body's
+		# middle, head up and back to the camera's side, so it reads apart from a unit
+		# only pushed along the ground. Eased in over the first levels of the rise.
+		var head_right: bool = not (str(pick.dir) in ["sw", "nw", "w"])
+		var ang := (-PI * 0.5 if head_right else PI * 0.5) * clampf(up / (12.0 * s), 0.0, 1.0)
+		var mid := Vector2(0.0, (art.feet.y - art.frame_size.y * 0.5) * s)
+		draw_set_transform(feet - mid, ang, Vector2.ONE)
+		feet = mid
+		turned = true
 	if tip > 0.0 or flip:
 		# Death fallback (no death art): tips over onto its side about its feet.
 		# Mirrored rows (CreatureArtDef.mirror_rows): flipped left to right about the feet.
@@ -1320,7 +1331,7 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 		var plain: SpriteFrames = _frames_cache[art][1]
 		var body := plain.get_frame_texture(name, mini(pick.frame, plain.get_frame_count(name) - 1)) if plain != null else tex
 		draw_texture_rect(body, rect, false, Color(FLASH_STRENGTH, FLASH_STRENGTH, FLASH_STRENGTH, color.a))
-	if tip > 0.0 or flip or squash < 1.0:
+	if tip > 0.0 or flip or squash < 1.0 or turned:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if bool(pose.stars):
 		# Staggered by its own turned flame: stars circling over its head.
@@ -1341,6 +1352,11 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 ## comes down fast; "squash": its height scale (pinned by Pressure Lock); "stars":
 ## staggered. Heights are the bench's px x 1.55, as the fire's.
 var _air_up := {}
+## How high Updraft lifts a unit as drawn (bench px, x 1.55 = 19 art px, about 2 levels;
+## the bench's `up_z` is 78, which threw them off the top of the screen).
+const UPDRAFT_UP := 12.0
+
+
 func _air_pose(e: Actor) -> Dictionary:
 	var now: float = session.now()
 	var t: float = session.render_time()
@@ -1349,7 +1365,7 @@ func _air_pose(e: Actor) -> Dictionary:
 	var want := 0.0
 	if e.alive:
 		if b.has(&"air_lifted", now):
-			want = r.up_z
+			want = UPDRAFT_UP # a few levels up, not the bench's height (2026-12-06, user)
 		elif b.has(&"air_caught", now):
 			want = 14.0 + sin(t * 5.0 + float(e.id)) * 3.0
 		elif b.has(&"air_snared", now):

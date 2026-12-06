@@ -738,13 +738,15 @@ func test_air_buttons_round_3() -> void:
 	assert_eq(input.kit_entry(Y).get("tap").id, &"A22", "Gale's Triangle: Air Blade")
 	assert_eq(input.kit_entry(Y).get("hold").id, &"A04", "held: Wind Snare")
 	assert_eq(input.kit_entry(A).get("tap").id, &"A14", "Gale's Cross: Wind Walk")
-	assert_eq(input.kit_entry(A).get("hold").id, &"A20", "held: Weightless")
+	assert_false(input.kit_entry(A).has("hold"), "Weightless moved to Air's Cross (2026-12-06)")
+	client.kit_mode = 0
+	assert_eq(input.kit_entry(A).get("hold").id, &"A20", "Air's Cross held: Weightless")
+	client.kit_mode = 1
 	assert_eq(input.kit_entry(B).get("hold").id, &"A10", "Gale's Circle held: Tornado")
 
 
 func test_weightless_shows_its_whole_circle_while_held() -> void:
 	_element(&"air")
-	client.kit_mode = 1
 	hero.mana = 999.0
 	input.press_button(A)
 	await wait_seconds(0.5)
@@ -752,6 +754,36 @@ func test_weightless_shows_its_whole_circle_while_held() -> void:
 	assert_eq(client.aim.ability.id, &"A20")
 	assert_almost_eq(client.aim.ability.hitbox.radius, 4.0, 0.01, "the whole 4 tiles, not growing")
 	input.release_button(A)
+
+
+func test_holding_cross_for_a_recharging_weightless_never_dashes() -> void:
+	# 2026-12-06 (user): holding Cross must not set off Air Step's dash.
+	_element(&"air")
+	hero.mana = 999.0
+	hero.cooldowns.trigger(ContentDB.abilities[&"A20"], session.now(), 0.0)
+	var at := hero.move.pos
+	input.press_button(A)
+	await wait_seconds(0.5)
+	input.release_button(A)
+	await wait_seconds(0.4)
+	assert_lt(hero.move.pos.distance_to(at), 0.3, "no dash")
+	assert_eq(hero.cooldowns.charges_left(ContentDB.abilities[&"A03"].cooldown_key(), 3, session.now()), 3, "Air Step unused")
+
+
+func test_tornado_shows_its_path_while_held() -> void:
+	# 2026-12-06 (user): the line it travels, not a small area round the hero.
+	_element(&"air")
+	client.kit_mode = 1
+	hero.mana = 999.0
+	input.press_button(B)
+	await wait_seconds(0.5)
+	assert_eq(client.aim.ability.id, &"A10")
+	assert_eq(client.aim.ability.hitbox.shape, HitboxDef.Shape.RECT)
+	assert_almost_eq(client.aim.ability.hitbox.reach, 13.5, 0.01)
+	assert_gt(PackedVector2Array(client.aim.outline).size(), 2, "drawn")
+	var real: HitboxDef = ContentDB.abilities[&"A10"].hitbox
+	assert_true(real == null or real.shape != HitboxDef.Shape.RECT, "the real Tornado unchanged")
+	input.release_button(B)
 
 
 func test_air_step_is_a_dash_with_three_charges_back_in_three_seconds() -> void:

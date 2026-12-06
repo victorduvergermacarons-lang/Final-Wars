@@ -19,16 +19,16 @@ const KNOWN_GAPS := [
 	&"boulder_crush_scroll", &"bedrock_codex", &"wind_blade_scroll", &"gentle_wind_codex", &"glacier_wall_scroll",
 	# The scrolls of the 8 element kit moves (2026-11-22 to 2026-11-28, merged 2026-11-29).
 	&"stone_fist_scroll", &"earth_leap_scroll", &"unbreakable_defense_scroll", &"ice_slide_scroll",
-	&"frost_ring_scroll", &"wind_fists_scroll", &"airflow_scroll", &"suffocating_grip_scroll",
+	&"frost_ring_scroll", &"wind_fists_scroll", &"airflow_scroll", &"suffocation_scroll",
 	# The scrolls of the Water redesign's new abilities (2026-12-02).
 	&"water_dash_scroll", &"water_blessing_scroll", &"life_extraction_codex", &"ice_knuckles_scroll",
 	&"freeze_scroll", &"frost_breath_scroll", &"ice_skates_scroll", &"blood_moon_codex",
 ]
 ## Abilities the stance rework added (2026-11-23), not in the icon set yet: the
 ## placeholder. The icons of the four it merged away (F13, E10, E12, A08) stay unused.
-const NEW_ABILITY_GAPS := [&"F22", &"F23", &"E21", &"E22", &"E23", &"E24", &"A22", &"A23", &"W24",
+const NEW_ABILITY_GAPS := [&"F22", &"F23", &"E21", &"E22", &"E23", &"E24", &"A23", &"W24",
 	# the element kit moves (merged 2026-11-29)
-	&"E25", &"E26", &"E27", &"W25", &"W26", &"A24", &"A25", &"A26",
+	&"E25", &"E26", &"E27", &"W25", &"W26", &"A25", &"A26",
 	# the Water redesign (2026-12-02, design/Water_Stance_Plan.xlsx)
 	&"W27", &"W28", &"W29", &"W30", &"W31", &"W32", &"W33", &"W34"]
 const ELEMENTS := ["Fire", "Earth", "Water", "Air"]
@@ -106,7 +106,7 @@ func test_missing_icons_fall_back_to_the_placeholder() -> void:
 
 func test_icons_import_as_pixel_art() -> void:
 	var files := _pngs("res://assets/icons/abilities/") + _pngs("res://assets/icons/items/") + [Icons.PLACEHOLDER_PATH]
-	assert_eq(files.size(), 85 + 172 + 1)
+	assert_eq(files.size(), 85 + 2 + 172 + 1, "85 from the sheets, Air Blade and Wind Fists recoloured (2026-12-06)")
 	for path in files:
 		var cfg := ConfigFile.new()
 		assert_eq(cfg.load(path + ".import"), OK, "%s has its import settings" % path)

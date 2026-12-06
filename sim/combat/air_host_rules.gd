@@ -26,7 +26,7 @@ const CELLS := 16.0
 
 ## Each ability's verbs (air-physics-abilities.md, "Per ability"); the first is its group.
 const VERBS := {
-	&"A01": ["Push"], &"A02": ["Push"], &"A03": ["Push"], &"A22": ["Cut"], &"A04": ["Spin", "Lift"],
+	&"A01": ["Push"], &"A02": ["Push"], &"A25": ["Push"], &"A03": ["Push"], &"A22": ["Cut"], &"A04": ["Spin", "Lift"],
 	&"A07": ["Starve"], &"A09": ["Spin", "Push"], &"A17": ["Push"], &"A05": ["Push"], &"A11": ["Spin"],
 	&"A14": ["Push"], &"A06": ["Spin"], &"A16": ["Lift"], &"A12": ["Starve"], &"A19": ["Lift", "Push"],
 	&"A10": ["Spin", "Lift"], &"A13": ["Spin", "Push"], &"A18": ["Starve"], &"A20": ["Push"], &"A15": ["Spin"],
@@ -50,7 +50,7 @@ static func area(id: StringName, mastery: float, from: Vector2, to: Vector2) -> 
 	match id:
 		&"A01":
 			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.arc}
-		&"A02":
+		&"A02", &"A25":
 			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.cone + 10.0}
 		&"A05":
 			return {"kind": "cone", "origin": from, "dir": dir, "reach": P.range / CELLS, "angle": P.arc}

@@ -69,6 +69,9 @@ extends Resource
 ## Limits cooldown_multiplier to one ability tree's cooldowns, and leaves the GCD alone
 ## (Solar Zenith: Fire cooldowns halved). "" = every cooldown and the GCD.
 @export var cooldown_tree: String = ""
+## These abilities have no cooldown while the buff lasts (2026-12-06: Suffocate in the
+## Suffocation state, chained press after press).
+@export var free_abilities: Array[StringName] = []
 ## Damage the owner deals × this (only abilities of `affects_tree`, if set).
 @export var damage_dealt_multiplier: float = 1.0
 ## Damage the owner takes × this.

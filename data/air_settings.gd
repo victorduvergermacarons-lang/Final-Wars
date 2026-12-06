@@ -11,6 +11,10 @@ const S := {
 			"m1": {"str": 4.2, "spd": 2.6, "range": 42.0, "arc": 40.0, "carry": 0.45, "eddy": 1.4}},
 	&"A02": {"s0": {"spd": 1.8, "cone": 24.0, "range": 44.0, "size": 3.0, "rate": 0.5, "curl": 0.15},
 			"m1": {"spd": 2.6, "cone": 30.0, "range": 68.0, "size": 3.8, "rate": 0.7, "curl": 0.25}},
+	# Airflow (A25, a kit move): Gust's look, its air flowing while held (2026-12-06, user: it
+	# showed nothing).
+	&"A25": {"s0": {"spd": 1.8, "cone": 24.0, "range": 52.0, "size": 3.0, "rate": 0.6, "curl": 0.15},
+			"m1": {"spd": 2.6, "cone": 30.0, "range": 68.0, "size": 3.8, "rate": 0.8, "curl": 0.25}},
 	&"A03": {"s0": {"dur": 10.0, "top": 0.6, "acc": 0.05, "fric": 0.09, "start": 2.0, "burst": 1.2, "puff": 1.6, "puffR": 6.0, "chain": 0.45, "regain": 0.02},
 			"m1": {"dur": 10.0, "top": 0.8, "acc": 0.07, "fric": 0.07, "start": 2.4, "burst": 1.5, "puff": 2.4, "puffR": 9.0, "chain": 0.5, "regain": 0.025}},
 	&"A22": {"s0": {"str": 2.4, "spd": 3.0, "width": 24.0, "range": 100.0, "cut": 0.8, "gap": 0.4},

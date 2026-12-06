@@ -227,3 +227,25 @@ func test_wind_walk_aimed_at_an_enemy_lands_short_of_it() -> void:
 	_run(0.1)
 	assert_gt(hero.move.pos.distance_to(start), 2.5, "it blinked")
 	assert_lt(hero.move.pos.distance_to(foe.move.pos), 2.0, "up to the enemy")
+
+
+func test_suffocate_has_no_cooldown_in_the_suffocation_state() -> void:
+	# 2026-12-06 (user): in the state Suffocate is always ready, pressed again and again.
+	ContentDB.rules.action_combat = true # a new press takes over from a channel (instant hero combat)
+	var foe := _foe(Vector2(3, 0))
+	var other := _foe(Vector2(0, 3))
+	var grip: AbilityDef = ContentDB.abilities[&"A12"]
+	assert_eq(_cast(&"A26", hero.move.pos), AbilityResolver.Result.OK, "Suffocation")
+	assert_eq(ContentDB.abilities[&"A26"].display_name, "Suffocation", "renamed")
+	assert_true(hero.buffs.has(&"suffocating", sim.now))
+	TreeRules.master(hero, grip)
+	hero.mana = 9999.0
+	hero.cooldowns = Cooldowns.new()
+	assert_eq(sim.cast(hero, grip, foe, foe.move.pos), AbilityResolver.Result.OK)
+	assert_true(hero.cooldowns.ability_remaining(grip.cooldown_key(), sim.now) <= 0.0, "no cooldown in the state")
+	# Pressed again at once (instant hero combat: it goes off on the press), then on another.
+	hero.cooldowns.trigger_gcd(sim.now, 0.0)
+	assert_eq(sim.cast(hero, grip, foe, foe.move.pos), AbilityResolver.Result.OK, "again, no wait")
+	hero.cooldowns.trigger_gcd(sim.now, 0.0)
+	assert_eq(sim.cast(hero, grip, other, other.move.pos), AbilityResolver.Result.OK, "chained onto another")
+	ContentDB.rules.action_combat = false

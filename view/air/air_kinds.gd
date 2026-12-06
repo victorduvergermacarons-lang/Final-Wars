@@ -31,7 +31,7 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 	# Push abilities turn enemy flame back (in their first frames, or while held: air physics phase 2).
 	if id in [&"A01", &"A05"]:
 		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0})
-	elif id == &"A02":
+	elif id == &"A02" or id == &"A25":
 		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0, "held": held, "aim": aim})
 	match id:
 		&"A01":
@@ -41,7 +41,7 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 			for sg in [-1.0, 1.0]:
 				air.add_el({"k": "vort", "x": hand.x - sin(a) * 2.5 * sg, "y": hand.y + cos(a) * 2.5 * sg, "gam": -sg * P.eddy, "rc": 2.0,
 						"dx": cos(a) * P.spd * 0.6, "dy": sin(a) * P.spd * 0.6, "life": life, "fin": 4, "fout": 18, "side": side})
-		&"A02":
+		&"A02", &"A25":
 			air.runners.append(func(_f: int) -> bool:
 				if not held.is_valid() or not bool(held.call()):
 					return false
@@ -266,7 +266,9 @@ static func _more(air: AirField, id: StringName, P: Dictionary, c: Dictionary, f
 						e.y = lerpf(float(e.y), p.y, 0.3)})
 		&"A13": # Cyclone Spin: rings of spinning air thrown out all round
 			var n := roundi(float(P.rings))
-			var g := _secs(P.gap)
+			# Every ring thrown as the spin starts (2026-12-06, user: a second round of
+			# rings came after the spin): a few frames apart, not P.gap.
+			var g := 3
 			for k in n:
 				air.add_front({"ox": from.x, "oy": from.y, "a": 0.0, "c": P.spd, "th": 4.0, "s0": P.str, "range": P.range,
 						"spin": P.spin, "wake": 0.15, "carry": P.carry, "delay": k * g, "side": side})

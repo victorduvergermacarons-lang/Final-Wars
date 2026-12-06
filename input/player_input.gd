@@ -1165,6 +1165,11 @@ func release_button(slot: int) -> void:
 	# A hold still recharging when let go: the button's tap goes instead, so the press
 	# does something (2026-12-04); with no tap, the host says why.
 	var hold_waits: bool = not g.is_empty() and not _ready_soon(g.ability) 			and (p.entry.has("tap") or p.entry.has("combo"))
+	# A hold that must never become its tap (2026-12-06, user: holding for Weightless
+	# set off Air Step's dash): held past a tap and still recharging, it only says so.
+	if hold_waits and p.entry.get("hold_only", false):
+		_say_not_ready(g.ability)
+		return
 	if not g.is_empty() and not hold_waits:
 		kit_fire(g.ability, aimed(p.entry, "hold_aim", g.ability), 0.0, g.size)
 	elif p.entry.has("tap"):
@@ -1261,6 +1266,15 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		point = forward_point(hero, ability)
 	else:
 		point = _in_front_tile(hero, _front_distance(p.entry)) if p.entry.get("in_front", false) else point_for(ability)
+	if p.entry.has("path"):
+		# Shown as the line it travels (2026-12-06, user: Tornado showed a small area round
+		# the hero): a copy with a line hitbox, for the preview only.
+		var hb := HitboxDef.new()
+		hb.shape = HitboxDef.Shape.RECT
+		hb.reach = float(p.entry.path.get("range", 10.0))
+		hb.width = float(p.entry.path.get("width", 1.0))
+		ability = ability.duplicate()
+		ability.hitbox = hb
 	var pv := AimPreview.preview(session.grid(), session.rules(), session.actors(), hero, ability, point,
 			null, session.now())
 	if ability.id == &"F16" and view != null:

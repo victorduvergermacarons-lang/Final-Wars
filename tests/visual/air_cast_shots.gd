@@ -48,6 +48,22 @@ func _run() -> void:
 	dd.stats = StatBlock.make({Stat.Id.HP: 100000})
 	dd.aggro_radius = 0
 	var foe := sim.add_enemy(dd, t + Vector2i(3, 0))
+	# AIR_LIFT=1 (2026-12-06): a boar thrown up by Updraft, a few levels up and turned a
+	# quarter round (head up), against one only pushed along the ground.
+	if OS.get_environment("AIR_LIFT") == "1":
+		var boar := sim.add_enemy(ContentDB.enemies[&"boar"], t + Vector2i(0, -3))
+		boar.def.aggro_radius = 0
+		sim.remove_enemy(foe.id)
+		TreeRules.master(hero, ContentDB.abilities[&"A16"])
+		await _frames(30)
+		get_viewport().get_texture().get_image().save_png(out_dir + "lift_00.png")
+		hero.mana = hero.current_stats(sim.now).mana
+		game.session.send_intent({"type": "cast", "ability": &"A16", "target": boar.id, "aim": boar.move.pos})
+		for at in [10, 30, 60, 100]:
+			await _frames(10 if at == 10 else (20 if at == 30 else (30 if at == 60 else 40)))
+			get_viewport().get_texture().get_image().save_png(out_dir + "lift_%03d.png" % at)
+		get_tree().quit()
+		return
 	for id in [&"A01", &"A02", &"A05"]:
 		TreeRules.master(hero, ContentDB.abilities[id])
 	await _frames(30)
