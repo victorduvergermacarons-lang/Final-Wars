@@ -59,7 +59,6 @@ func _run() -> void:
 	world = game.session.world
 	hero = world.heroes()[0]
 	world.rules.game_speed = 0.000001 # the harness ticks the host itself
-	world.rules.timing_bars_enabled = false # ultimates go off on the press, as in the bench
 	world.move_hero(hero.id, z.id, Vector2i(3, 4))
 	await _frames(4)
 	sim = world.zone_of(hero.id)
@@ -153,6 +152,8 @@ func _play(shot: Dictionary) -> void:
 			sim.water.freeze_unit(sim, hero, q, false)
 		"cast":
 			var ab := StringName(shot.ab)
+			# Ultimates go off on the press, as in the bench (their timing bar off).
+			world.rules.timing_bars_enabled = not ContentDB.abilities[ab].ultimate
 			var target: Actor = units.get(shot.get("aim", "")) if shot.get("aim") is String else null
 			world.submit(hero.id, {"type": "cast", "ability": ab, "target": target.id if target != null else -1, "aim": aim})
 	_tick()
@@ -160,6 +161,8 @@ func _play(shot: Dictionary) -> void:
 	var last := int(frames.max())
 	var w: WaterEffects = view().water
 	w.manual = true
+	# One physics frame so the (rebuilt) view hands the looks its actors (manual: no stepping).
+	await get_tree().physics_frame
 	for k in last + 1:
 		if frames.has(float(k)) or frames.has(k):
 			await _shot("%s_f%d_game" % [shot.name, k])

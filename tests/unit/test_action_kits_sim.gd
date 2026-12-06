@@ -161,8 +161,9 @@ func test_ice_mode_abilities_work() -> void:
 	_water(2)
 	var hp := wolf.hp
 	_cast(&"W26", hero.move.pos)
+	world.advance(0.4) # the ring lands on the bench's frames (out + 2) since the Water bench port
 	assert_lt(wolf.hp, hp, "Frost Ring hits around you")
-	assert_true(wolf.buffs.has(&"frost_ring_chill", world.now), "and chills")
+	assert_true(wolf.buffs.has(&"water_frost_slow", world.now), "and chills")
 	var from := hero.move.pos
 	world.advance(0.5)
 	_cast(&"W25", from + Vector2(0, 4))

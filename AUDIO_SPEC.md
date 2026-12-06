@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-327 keys, 13 with a file, 314 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+337 keys, 13 with a file, 324 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -275,22 +275,33 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 | Key | Plays when | File |
 |-----|-----------|------|
+| `water_blessing_cast` | Water Blessing is used | **missing** |
+| `water_blood_stance_cast` | Blood Stance is used | **missing** |
+| `water_bloodbending_cast` | Bloodbending is used | **missing** |
+| `water_dash_cast` | Water Dash is used | **missing** |
 | `water_flow_state_cast` | Flow State is used | **missing** |
+| `water_freeze_cast` | Freeze is used | **missing** |
+| `water_frost_breath_cast` | Frost Breath is used | **missing** |
+| `water_frost_breath_hit` | Frost Breath lands on someone | **missing** |
 | `water_frost_ring_cast` | Frost Ring is used | **missing** |
-| `water_frost_ring_hit` | Frost Ring lands on someone | **missing** |
 | `water_frost_shard_cast` | Frost Shard is used | **missing** |
 | `water_frost_shard_hit` | Frost Shard lands on someone | **missing** |
+| `water_healing_rain_cast` | Healing Rain is used | **missing** |
 | `water_healing_touch_cast` | Healing Touch is used | **missing** |
 | `water_healing_touch_hit` | Healing Touch lands on someone | yes |
 | `water_ice_prison_cast` | Ice Prison is used | **missing** |
-| `water_ice_prison_hit` | Ice Prison lands on someone | **missing** |
+| `water_ice_punch_cast` | Ice Punch is used | **missing** |
+| `water_ice_skating_cast` | Ice Skating is used | **missing** |
 | `water_ice_slide_cast` | Ice Slide is used | **missing** |
 | `water_ice_spikes_cast` | Ice Spikes is used | **missing** |
-| `water_ice_spikes_hit` | Ice Spikes lands on someone | **missing** |
+| `water_jet_cast` | Water Jet is used | **missing** |
+| `water_jet_hit` | Water Jet lands on someone | **missing** |
 | `water_leeching_tide_cast` | Leeching Tide is used | **missing** |
 | `water_leeching_tide_hit` | Leeching Tide lands on someone | **missing** |
+| `water_life_extraction_cast` | Life Extraction is used | **missing** |
+| `water_moon_stance_cast` | Moon Stance is used | **missing** |
+| `water_octopus_arms_cast` | Octopus Arms is used | **missing** |
 | `water_pulse_cast` | Water Pulse is used | **missing** |
-| `water_pulse_hit` | Water Pulse lands on someone | **missing** |
 | `water_shield_cast` | Water Shield is used | **missing** |
 | `water_shield_hit` | Water Shield lands on someone | **missing** |
 | `water_soothing_mist_cast` | Soothing Mist is used | **missing** |
@@ -360,7 +371,6 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `air_suffocate_cast` | Suffocate is used | **missing** |
 | `air_suffocate_hit` | Suffocate lands on someone | **missing** |
 | `air_suffocating_grip_cast` | Suffocating Grip is used | **missing** |
-| `air_suffocating_grip_hit` | Suffocating Grip lands on someone | **missing** |
 | `air_tornado_cast` | Tornado is used | **missing** |
 | `air_tornado_hit` | Tornado lands on someone | **missing** |
 | `air_updraft_cast` | Updraft is used | **missing** |

@@ -96,7 +96,8 @@ func test_cross_on_a_bag_item_does_what_a_right_click_does() -> void:
 	accept.button_index = JOY_BUTTON_A
 	accept.pressed = true
 	slot._gui_input(accept)
-	await wait_process_frames(3)
+	# The equip lands on the next host tick (20 a second), not within a set number of frames.
+	await wait_seconds(0.15)
 	assert_eq(hero.equipped_in(EquipSlot.Id.HEAD), helm, "Cross put it on")
 
 

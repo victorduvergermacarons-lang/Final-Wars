@@ -16,6 +16,8 @@ const FIRST := ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "
 		"A04", "A06", "A07", "A11", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A22"]
 ## Built later for tanking (2026-11-17, tests/unit/test_earth_tanking.gd).
 const EARTH_TANKING := ["E07", "E08", "E14", "E15", "W12"] # E02 Stone Skin is in FIRST; W12 built 2026-11-25
+## Built by the Water bench port (2026-12-06; their shapes: tests/unit/test_water_bench.gd).
+const WATER_BENCH := ["W11", "W17", "W19", "W20", "W21", "W27", "W28", "W29", "W30", "W31", "W32", "W33", "W34"]
 
 var db
 var world: WorldSim
@@ -75,7 +77,7 @@ func _lost(actor: Actor) -> float:
 
 
 func test_the_first_abilities_are_implemented_and_the_rest_are_not() -> void:
-	var built: Array = FIRST + EARTH_TANKING
+	var built: Array = FIRST + EARTH_TANKING + WATER_BENCH
 	for id in built:
 		assert_true(_a(id).implemented, id)
 	var others: Array = db.tree.ids().filter(func(id): return not String(id) in built)
@@ -363,6 +365,13 @@ func test_frost_shard_and_ice_spikes_slow() -> void:
 
 func test_water_pulse_pushes_along_the_wave() -> void:
 	world.cast(hero, _a("W06"), null, Vector2(8, 5))
+	# The wave rolls there on the bench's frames since the Water bench port: wait for the hit,
+	# then for the push to slide (the wolf walks back afterwards).
+	for i in 60:
+		world.step()
+		if _lost(foe) > 0.0:
+			break
+	world.advance(0.3)
 	assert_eq(foe.tile(), Vector2i(7, 5))
 	assert_gt(_lost(foe), 0.0)
 

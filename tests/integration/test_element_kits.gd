@@ -424,7 +424,7 @@ func test_water_whip_picks_the_nearest_enemy_itself() -> void:
 	var hp := wolf.hp
 	input.mouse_override = Iso.to_screen(hero.move.pos + Vector2(0, -4), session.grid().height_at(hero.tile()))
 	client.target_id = -1
-	await _tap(Y)
+	await _tap(X) # Water Whip is on Square since the Water bench port (2026-12-06)
 	await wait_seconds(0.8)
 	assert_lt(wolf.hp, hp, "the rope found the wolf behind the hero")
 

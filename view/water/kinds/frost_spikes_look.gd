@@ -61,23 +61,27 @@ func step() -> bool:
 	return ct < A_ + stay + 5 or disk > 0.0
 
 
+var frost: WaterFrostTex
+
+
 func paint(wp: WaterPaint) -> void:
 	if blob.n() > 0:
 		WaterChain.paint(wp, blob.pieces(0.0, 0.0, 0.0), pal(), op(), fx.f)
 	if disk > 0.0:
-		var a := v("disk") * disk * op()
-		var tl := {}
-		for t in tiles:
-			tl[t] = true
-		var cs := WaterPaint.scr(cg.x, cg.y, 0.0)
-		var R := tile_px() * 2.4
-		wp.force_layer = "behind"
-		WaterIce.frost_floor(wp, fx.ground_z, Rect2(cs.x - R * 1.5, cs.y - R * 0.8, R * 3.0, R * 1.6),
-				func(X: float, Y: float) -> float:
-					var tp := WaterPaint.tiles_of(Vector2(X, Y))
-					return a * 1.6 if tl.has(Vector2i(roundi(tp.x), roundi(tp.y))) else 0.0,
-				func(X: float, Y: float) -> bool: return WaterIce.nzs(int(X), int(Y), 5.0) > 0.6)
-		wp.force_layer = ""
+		if frost == null:
+			frost = WaterFrostTex.new()
+			var tl := {}
+			for t in tiles:
+				tl[t] = true
+			var cs := WaterPaint.scr(cg.x, cg.y, 0.0)
+			var R := tile_px() * 2.4
+			frost.set_static(fx.ground_z, Rect2(cs.x - R * 1.5, cs.y - R * 0.8, R * 3.0, R * 1.6),
+					func(X: float, Y: float) -> float:
+						var tp := WaterPaint.tiles_of(Vector2(X, Y))
+						return 1.6 if tl.has(Vector2i(roundi(tp.x), roundi(tp.y))) else 0.0,
+					func(X: float, Y: float) -> bool: return WaterIce.nzs(int(X), int(Y), 5.0) > 0.6)
+		frost.update(v("disk") * disk * op())
+		frost.paint(wp)
 	for s in spk:
 		var sp := WaterPaint.scr(s.x, s.y, fx.ground_z(s.x, s.y))
 		wp.at(s.x, s.y)

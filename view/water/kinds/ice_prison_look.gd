@@ -51,19 +51,24 @@ func step() -> bool:
 	return ct < Up + 160
 
 
+var frost: WaterFrostTex
+
+
 func paint(wp: WaterPaint) -> void:
 	var h := hero()
 	if ring.n() > 0:
 		WaterChain.paint(wp, ring.pieces(h.x, h.y, h.z), WaterPal.icy(scheme, mastery, fx.f, WaterRopeMath.ramp(ct, roundf(v("up")))), op(), fx.f)
 	var R2 := hv("r") * tile_px()
 	if disk > 0.0:
-		var a := v("disk") * disk * op()
-		var cs := WaterPaint.scr(c0.x, c0.y, 0.0)
-		wp.force_layer = "behind"
-		WaterIce.frost_floor(wp, fx.ground_z, Rect2(cs.x - R2 - 6.0, cs.y - R2 * 0.5 - 4.0, R2 * 2.0 + 12.0, R2 + 8.0),
-				func(X: float, Y: float) -> float:
-					return a * 1.6 if Vector2(X - c0.x, Y - c0.y).length() <= R2 + WaterIce.nzs(int(X), int(Y * 0.5), 5.0) * 5.0 else 0.0)
-		wp.force_layer = ""
+		if frost == null:
+			frost = WaterFrostTex.new()
+			var cs := WaterPaint.scr(c0.x, c0.y, 0.0)
+			var c := c0
+			frost.set_static(fx.ground_z, Rect2(cs.x - R2 - 6.0, cs.y - R2 * 0.5 - 4.0, R2 * 2.0 + 12.0, R2 + 8.0),
+					func(X: float, Y: float) -> float:
+						return 1.6 if Vector2(X - c.x, Y - c.y).length() <= R2 + WaterIce.nzs(int(X), int(Y * 0.5), 5.0) * 5.0 else 0.0)
+		frost.update(v("disk") * disk * op())
+		frost.paint(wp)
 	if wave >= 0.0:
 		var th := roundi(v("ring"))
 		wp.force_layer = "behind"

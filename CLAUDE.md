@@ -48,7 +48,9 @@ new maps; change their shape (maps need not be rectangles, 2026-11-17); see **Ma
 `feature/critters-boss-fixes`, 2026-11-19): see that section. **Loot, boss rolls, binding, trading,
 duels**, the Wilds and boss targets removed (branch `feature/loot-trade-duel`, 2026-11-19): see those sections. **Controller support and Hades-style controls** (branch `feature/controller`, 2026-11-22): a 4-slot ability wheel, the same layout on keyboard and controller; see **Controller and Hades-style controls**. **Two stances per element and their ultimates** (branch `feature/stances-ultimates`, 2026-11-28), menus with a controller, Exit Game; see **Two stances per element, ultimates, menus with a controller**. **The fire and water physics merged in** (2026-11-29, from `fire-optimization`, which holds `main`: the stance rework, icons, threat, water and fire physics): see **Merge with the fire and water physics**. **Air physics** (branch `feature/air-physics`,
 2026-11-30, all 5 phases): the air on the GPU beside the fire, its rules on fire and water, all 21 Air
-abilities from the approved bench; see **Air physics** and `docs/playtest-checklist-air-physics.md`. Tile steps, step
+abilities from the approved bench; see **Air physics** and `docs/playtest-checklist-air-physics.md`. **Water bench
+port** (branch `feature/water-bench`, 2026-12-06, all 5 phases): the approved Water bench's looks, Wet and
+Frozen, every Water and Ice kit ability; see **Water bench port** and `docs/playtest-checklist-water-bench.md`. Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -3030,7 +3032,7 @@ User requests and answers. Replaces round 1's table:
 - Sheet: `tools/once/air_kit_round3_sheet.ps1`. Tests in `test_element_kits.gd`,
   `test_stance_ultimates.gd`, `test_air_abilities.gd`.
 
-## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; not built yet)
+## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; built 2026-12-06, see **Water bench port**)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
 damage, some control), with every button planned in **`design/Water_Stance_Plan.xlsx`** (the
@@ -3063,6 +3065,72 @@ Build order. Orange cells / `*` are my proposals.
   Octopus Arms, W21 Moon Stance (was Full Moon). Built abilities (W09, the wet / freeze
   additions) keep their text until built. 166 abilities.
 - Still open on the Questions tab: the freeze lockout (Q3) and the Bloodbending rule (Q7).
+
+## Water bench port (branch `feature/water-bench`, 2026-12-06)
+
+User brief: port the approved Water bench (`docs/reference/water-ability-reference-code.html`,
+its notes `water-physics-abilities-bench.md` and values `water-bench-approved.json`) into the
+game, in five phases; the bench is the source of truth for looks, `design/Water_Stance_Plan.xlsx`
+for gameplay numbers, the bench's values where they disagree (listed in the PR). Builds the
+**Water redesign plan** above. Checklist: `docs/playtest-checklist-water-bench.md`; screenshots
+beside the bench: `docs/water-bench/`.
+- **Values** (`data/water_look.gd`, `WaterLook`; `content/effects/water/water_bench.json`): every
+  bench row (VAL, HIT, opacity, idle look) at Mastery 0 and at the limit; at Mastery m a value is
+  s0 + (limit − s0) × g, g = m / (180 + m). Five rows were guessed for the bench and kept as
+  guesses: SCHEME (Moon / Blood looks), SRC (water source reach 4 tiles), WET (Wet 6 s), WETT
+  (wet tiles 12 s), FRZT (frozen tiles). Default variants only: CRASH_V 4, JET_V 2, CLOUD_V 2,
+  TIDE_V 15; not ported: waterBall, waterDome, envStep, envItems, W23's wrap arcs and swirl.
+- **Units:** our tile is the bench's (32 × 16 art px; a tile edge is 22.6 ground px); a bench
+  ground px = an art px; screen = (X, Y / 2 − z); 8 art px a level; 60 look frames a second of
+  game time. Positions: game tile point = bench u − 0.5.
+- **Host** (`sim/combat/water_host_rules.gd`, `WaterHostRules`; `water_abilities.gd`,
+  `WaterAbilities`; `sim/world/wet_tiles.gd`, `WetTiles`): water is look only, the host owns
+  gameplay. Waves (Water Pulse, Tidal Resurgence) move on the host and wet the tiles behind the
+  crest; a tall block (2+ levels up, a sight blocker, a hole or the map's edge) stops them.
+  **Wet** (`water_wet`): enemies only, 6 s, also while standing on a wet tile (wet tiles last
+  12 s); fire on a Wet enemy dries it and loses its burn. **Frozen** (`water_frozen`, shared by
+  every ice): Wet needed (not for Ice Prison), 2 s (×1.2 with Moon), stunned; the next hit
+  shatters it for 40 + 1.0 × Magic Attack; a 4 s lockout; a thaw leaves it Wet and its tile wet;
+  bosses freeze like the rest. Frozen tiles slow (×1.5) and melt into wet tiles. Water comes
+  from a river within 4 tiles, else the stance water, else the pouch; ice from the nearest wet
+  tile on its line (which dries), else the pouch. Abilities run by these rules keep their hits
+  in a copy (`<id>_hit`) the rules apply on the bench's frames (`AbilityDef.gameplay_by_rules`).
+- **Looks** (`view/water/`): `WaterEffects` (made by WorldView) starts a `WaterKind` per cast
+  event (`kinds/`, one per ability) and steps them 60 times a second; they paint art pixels
+  into `WaterPaint` buckets filed per tile in the back-to-front pass. **On the GPU:** the waves
+  (`WaterWaves`, `shaders/water_wave.gdshader`: crest, face, lip, trail sheet) and the wet and
+  frozen ground (`WaterGround`, `shaders/water_ground.gdshader`). **On the CPU:** water chains
+  (ropes, streams, arms), particles, frozen blocks and ice trails (a few thousand art pixels
+  while one plays); frost floors are worked out per pixel on the CPU but baked into textures,
+  one per tile diagonal, rebuilt only when the frost changes (`WaterFrostTex`). The stance rope gives way while a look whose bench idle look is
+  "none" plays (`WaterEffects.hides_rope`).
+- **Kits** (`content/kits/element_kits.json`, `while_passive` alternates):
+
+  | | Square (X) | Triangle (Y) | Cross (A) | Circle (B) | Ultimate |
+  |---|---|---|---|---|---|
+  | Water | Water Whip · hold Octopus Arms | Water Pulse · held Water Jet | Water Dash · hold Water Blessing (Blood: Bloodbending) | Healing Touch · hold Healing Rain | Tidal Resurgence (Blood: Life Extraction) |
+  | Ice | Ice Punch · hold Freeze | Frost Shard · held Frost Breath | Ice Slide | Frost Ring · hold Frost Spikes | Ice Prison |
+
+  Flight: Ice Skating (W33). Passives: Moon Stance (W21, the default: healing, shields and freeze
+  time up) and Blood Stance (W34: damage up), chosen out of combat only.
+- **Draft numbers** (to tune): Ice Punch 1.0, Water Jet 0.2 a tick, Frost Breath 0.15 a tick,
+  Octopus Arms 0.8 a strike (3 water an arm, up to 8, 2 min), Bloodbending 0.3 a second (elites
+  only slowed), Life Extraction 30% of max health over 3 s (+25% Wet, elites 5%), Healing Rain
+  0.25 a second for 10 s, Moon +20% healing / shields, Blood +20% damage; Water Blessing takes
+  the whole rope; Tidal Resurgence revives at 30% about 1.5 s after its wave arrives.
+- **Retired** for these abilities: the effects FX-16-25 / 29, FX-13-8 / 9 / 20 and the RAIN and WET
+  tile modes.
+- **Performance** (`tools/perf/water_bench_profile.tscn`, four waterbenders casting on
+  Greenfields, this container's software renderer, so the GPU passes run on the CPU too):
+  paced (each hero casts every 3 s, up to 7 looks) WaterEffects' CPU time 37 ms a frame on
+  average, 91 ms at the 95th percentile; frames 68 → 173 ms. Flat out (every 1.2 s, up to 11
+  looks) 61 / 117 ms. The frost floors are baked into textures per tile diagonal
+  (`WaterFrostTex`, rebuilt when the frost changes); what is left is mostly the water chains
+  (Octopus Arms' arms, Healing Rain's puffs), painted per art pixel on the CPU as the stance
+  rope always was: the next thing to move to the GPU.
+- Tests: `tests/unit/test_water_bench.gd`; screenshots beside the bench:
+  `tests/visual/water_bench_shots.tscn` with `tests/visual/water_bench_plan.json`,
+  `tools/bench/water_bench_capture.js` and `tools/bench/side_by_side.py`.
 
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
@@ -3932,6 +4000,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-06 | Water bench port: the approved bench's looks and the Water / Ice kits built (`feature/water-bench`) | User brief, plan and 13 decisions approved ("Go ahead"): tall block = 2+ levels, a sight blocker or a hole; Tidal Resurgence revives at the bench's moment; water from a river within 4 tiles, then the stance, then the pouch; ice from the nearest wet tile on its line, else the pouch; one shared Frozen (next hit shatters for 40 + 1.0 × MagAtk, 4 s lockout, a thaw leaves Wet and a wet tile, bosses too); Wet enemies only (on a wet tile plus 6 s), fire dries it and loses its burn; frozen tiles slow ×1.5; the kit layout; the draft numbers; the retired effects; the bench's values over the sheet's (Pulse 6.5, Jet 6 × 0.5, wet tiles 12 s, Healing Rain 4/5 following the hero, Life Extraction 5, Octopus reach 3, no pillar on Frost Spikes). Mine (listed in the PR): the decisions noted in **Water bench port** (map edge stops waves, foam from the wave's ground, the rope giving way, Water heroes start on Moon, Freeze wets a dry target first, Ice Prison uses the shared Frozen, a simplified Tidal whirl, a blended Life Extraction tint, ground frost on the CPU). |
 | 2026-12-06 | Air kit round 3: Storm Front on Air's Square hold, Airflow replaces Gust on Air's Triangle held; Gale: Wind Fists / hold Vortex, Air Blade / hold Wind Snare, Wind Walk / hold Weightless (its circle shown while held) on Cross; the Gale ultimate opens a 45 s Suffocation state (Suffocate, Pressure Lock, Stolen Breath on Square, Triangle, Circle); Wind Walk lands short of a blocked spot | User requests and answers (45 s; that button layout; Cross keeps Wind Walk). Mine: Suffocating Grip (A26) becomes the ultimate that opens the state (60 s cooldown, the old ultimate's bar); Suffocate a 12 s ordinary ability; the circle shown whole, not growing; a blocked blink stops at the nearest free spot on its line. See **Air kit round 3**. |
 | 2026-12-06 | A boar in Greenfields at (6, 27), by the Millbrook gate, so quest 1-01's 2 boars can be found; Millbrook keeps its 1 wolf and 1 boar | User request (none added in Millbrook). Mine: the tile, 7 tiles from the nearest wolves. Kill objectives count in any zone. |
 | 2026-12-06 | Enemies come back 2 min after dying (was 30-60 s), and every dead enemy comes back at once when no hero is in its zone | User request. Mine: the 2 min is the `EnemyDef` default and replaces the shorter timers (Brute, Skirmisher, Husk, Hound, Stag); longer ones stay (Grizzlehide 5 min, the drake 15 min); not in dungeons (their copies keep their rules) nor for debug spawns and summoned adds; a sleeping zone makes them due and they appear on its first tick awake (`WorldSim._respawn_when_empty`). Tests in `test_zone_sleep.gd`. |

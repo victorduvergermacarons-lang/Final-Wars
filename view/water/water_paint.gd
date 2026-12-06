@@ -74,6 +74,18 @@ func _op(x: float, y: float, w: float, h: float, c: Color, a: float) -> void:
 	_cur.hi = Vector2(maxf(_cur.hi.x, x + w), maxf(_cur.hi.y, y + h))
 
 
+## A texture (art px, top-left at `pos`) drawn in this bucket (WaterFrostTex's strips).
+func tex(t: Texture2D, pos: Vector2, mod := Color.WHITE) -> void:
+	if _cur.is_empty():
+		return
+	if not _cur.has("texs"):
+		_cur.texs = []
+	_cur.texs.append([t, pos, mod])
+	var sz := Vector2(t.get_size())
+	_cur.lo = Vector2(minf(_cur.lo.x, pos.x), minf(_cur.lo.y, pos.y))
+	_cur.hi = Vector2(maxf(_cur.hi.x, pos.x + sz.x), maxf(_cur.hi.y, pos.y + sz.y))
+
+
 func px(x: float, y: float, c: Color) -> void:
 	_op(roundf(x), roundf(y), 1, 1, c, 1.0)
 
@@ -125,6 +137,8 @@ func shade(x: float, y: float, m: float) -> void:
 ## Draws a bucket on `canvas` (WorldView).
 static func draw(canvas: CanvasItem, b: Dictionary) -> void:
 	var S := PixelCamera.ART_SCALE
+	for t in b.get("texs", []):
+		canvas.draw_texture_rect(t[0], Rect2(t[1] * S, Vector2(t[0].get_size()) * S), false, t[2])
 	var o: PackedFloat32Array = b.ops
 	var i := 0
 	var n := o.size()

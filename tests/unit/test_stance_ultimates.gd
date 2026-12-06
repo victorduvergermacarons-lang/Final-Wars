@@ -212,6 +212,10 @@ func test_tidal_resurgence_revives_fallen_allies_around_you() -> void:
 	world.rules.timing_bars_enabled = false
 	_water(1)
 	world.cast(hero, _a("W23"), hero)
+	# Since the Water bench port (2026-12-06) a wave rolls to them first and the ally stands
+	# up as the water lets go (about 1.5 s after it arrives).
+	assert_false(friend.alive, "not at once")
+	world.advance(4.0)
 	assert_true(friend.alive, "back on their feet")
 	assert_gt(friend.hp, 0.0)
 
@@ -221,6 +225,7 @@ func test_ice_prison_freezes_enemies_around_you() -> void:
 	world.rules.timing_bars_enabled = false
 	_water(2)
 	world.cast(hero, _a("W13"), hero)
+	world.advance(0.3) # the hoop flares first (the bench's 10 frames + 4)
 	assert_true(foe.buffs.is_stunned(world.now), "frozen")
 	assert_false(far.buffs.is_stunned(world.now), "out of reach")
 

@@ -28,6 +28,8 @@ var _now := 0.0
 var _wet_snap := {}
 var _viewer := -1
 var manual := false        ## tests step _frame() themselves
+var prof_us := 0           ## CPU time spent in advance() and items(), summed (profiling)
+var prof_by := {}          ## look id or part -> CPU usec, summed (profiling)
 ## Looks a cast event starts (ability id -> script). Filled by the phases.
 var kinds := {
 	&"W06": WaterPulseLook,
@@ -176,6 +178,12 @@ func _unit_h(a: Actor) -> float:
 
 ## Steps every look 60 times a second of game time.
 func advance(dt: float, now: float, actors: Array, grid: GridModel, wet_snap: Dictionary, viewer_id: int) -> void:
+	var t0 := Time.get_ticks_usec()
+	_advance(dt, now, actors, grid, wet_snap, viewer_id)
+	prof_us += Time.get_ticks_usec() - t0
+
+
+func _advance(dt: float, now: float, actors: Array, grid: GridModel, wet_snap: Dictionary, viewer_id: int) -> void:
 	_grid = grid
 	_now = now
 	_wet_snap = wet_snap
@@ -195,13 +203,21 @@ func advance(dt: float, now: float, actors: Array, grid: GridModel, wet_snap: Di
 		_acc = 0.0
 
 
+func _prof(key: String, t0: int) -> void:
+	prof_by[key] = int(prof_by.get(key, 0)) + Time.get_ticks_usec() - t0
+
+
 func _frame() -> void:
 	f += 1.0
+	var tp := Time.get_ticks_usec()
 	parts.step()
+	_prof("parts step", tp)
 	var keep := []
 	for look: WaterKind in looks:
+		var t0 := Time.get_ticks_usec()
 		if look.step():
 			keep.append(look)
+		_prof(String(look.id) + " step", t0)
 	looks = keep
 	# Frozen blocks: grow, then thaw (from the buffs too, for players who arrived late).
 	for a: Actor in _actors.values():
@@ -244,14 +260,23 @@ func _frame() -> void:
 
 ## Everything to draw this frame, for WorldView's back-to-front pass.
 func items(grid: GridModel) -> Array:
+	var t0 := Time.get_ticks_usec()
+	var out := _items(grid)
+	prof_us += Time.get_ticks_usec() - t0
+	return out
+
+
+func _items(grid: GridModel) -> Array:
 	paint.clear()
 	var out := []
 	if ground != null:
+		var tg := Time.get_ticks_usec()
 		ground.update(_wet_snap, _now, f, grid)
 		out.append_array(ground.items())
 		paint.force_layer = "behind"
 		ground.paint_frost(paint, parts, grid)
 		paint.force_layer = ""
+		_prof("ground", tg)
 	# Waves on the GPU.
 	var used := 0
 	for look: WaterKind in looks:
@@ -269,8 +294,11 @@ func items(grid: GridModel) -> Array:
 				waves.release(i)
 		out.append_array(waves.items(grid))
 	for look: WaterKind in looks:
+		var t1 := Time.get_ticks_usec()
 		look.paint(paint)
+		_prof(String(look.id) + " paint", t1)
 	# Frozen blocks: the back faint behind the unit, the front over it.
+	var tb := Time.get_ticks_usec()
 	for id in blocks:
 		var a: Actor = _actors.get(id)
 		if a == null:
@@ -284,13 +312,23 @@ func items(grid: GridModel) -> Array:
 		paint.at(q.x, q.y)
 		WaterIce.paint_block(paint, blocks[id], sp.x, sp.y, "front", float(blocks[id].mastery))
 		paint.force_layer = ""
+	_prof("blocks", tb)
+	var tpp := Time.get_ticks_usec()
 	parts.paint(paint, WaterPal.water("", 0.0, f), 3.0)
+	_prof("parts paint", tpp)
 	for b in paint.buckets.values():
 		out.append({"wpaint": b, "pos": b.pos, "behind": b.behind})
 	return out
 
 
 func draw(canvas: CanvasItem, item: Dictionary) -> void:
+	var t0 := Time.get_ticks_usec()
+	_draw_item(canvas, item)
+	_prof("draw", t0)
+	prof_us += Time.get_ticks_usec() - t0
+
+
+func _draw_item(canvas: CanvasItem, item: Dictionary) -> void:
 	if item.has("wpaint"):
 		WaterPaint.draw(canvas, item.wpaint)
 	elif item.has("wwave"):

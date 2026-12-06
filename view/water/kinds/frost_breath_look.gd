@@ -4,7 +4,9 @@ extends WaterKind
 ## cone while the host's channel lasts, and frost builds on the ground under it, fading after.
 
 var mist: Array = []
-var frost := {}   ## art pixel Vector2i -> 0..1
+var frost := {}   ## 2 x 2 art pixel block (its top-left) -> 0..1
+var frost_z := {} ## block -> [ground height, [pixel, noise, colour, glint] x 4], worked out once
+var tex := WaterFrostTex.new()
 var flowing := true
 var aim_g := Vector2.ZERO
 
@@ -42,24 +44,34 @@ func step() -> bool:
 		var build := v("frost") / WaterLook.FPS * 3.0
 		var hs := WaterPaint.scr(h.x, h.y, 0.0)
 		var R := ceili(reach + 8.0) if reach >= 0.0 else -1
-		for y in range(-ceili(R * 0.5), ceili(R * 0.5) + 1, 1):
-			for x in range(-R, R + 1, 1):
+		# In 2 x 2 blocks, the cheap tests first (performance: the loop is per art pixel).
+		for y in range(-ceili(R * 0.5), ceili(R * 0.5) + 1, 2):
+			for x in range(-R, R + 1, 2):
 				var X := hs.x + x
 				var Y := (hs.y + y) * 2.0
 				var dx := X - h.x
 				var dy := Y - h.y
 				var d := sqrt(dx * dx + dy * dy)
-				var px_ := Vector2i(roundi(hs.x + x), roundi(hs.y + y))
-				if d > reach + WaterIce.nzs(px_.x, px_.y, 5.0) * 8.0 or d < 4.0:
+				if d > reach + 8.0 or d < 4.0:
 					continue
-				if WaterRopeMath.ang_d(atan2(dy, dx), a0) > half * (0.85 + WaterIce.nzs(px_.x, px_.y, 3.0) * 0.3):
+				var ad := WaterRopeMath.ang_d(atan2(dy, dx), a0)
+				if ad > half * 1.15:
+					continue
+				var px_ := Vector2i(roundi(hs.x + x), roundi(hs.y + y))
+				if d > reach + WaterIce.nzs(px_.x, px_.y, 5.0) * 8.0:
+					continue
+				if ad > half * (0.85 + WaterIce.nzs(px_.x, px_.y, 3.0) * 0.3):
 					continue
 				frost[px_] = minf(1.0, float(frost.get(px_, 0.0)) + build * (1.0 - d / (Lc + 10.0)) * 1.4)
-	var dec := 1.0 / maxf(1.0, v("decay") * WaterLook.FPS) * (0.15 if flowing else 1.0)
-	for k in frost.keys():
-		frost[k] = float(frost[k]) - dec
-		if frost[k] <= 0.0:
-			frost.erase(k)
+	# Decay and redraw every third frame (three frames' worth): the frost is per art pixel.
+	if ct % 3 == 0:
+		var dec := 3.0 / maxf(1.0, v("decay") * WaterLook.FPS) * (0.15 if flowing else 1.0)
+		for k in frost.keys():
+			frost[k] = float(frost[k]) - dec
+			if frost[k] <= 0.0:
+				frost.erase(k)
+				frost_z.erase(k)
+		_bake()
 	for m in mist:
 		m.l += 1.0
 		m.p += m.v
@@ -71,21 +83,32 @@ func step() -> bool:
 	return flowing or not mist.is_empty() or not frost.is_empty()
 
 
-func paint(wp: WaterPaint) -> void:
-	wp.force_layer = "behind"
+func _bake() -> void:
+	tex.begin()
+	var o := op()
+	var hi := (int(fx.f) >> 3) & 1
 	for k: Vector2i in frost:
-		var vv: float = frost[k]
-		var a := minf(1.0, vv) * op()
-		if WaterIce.nzs(k.x, k.y, 3.0) > a * 1.3:
-			continue
-		var X := float(k.x)
-		var Y := float(k.y) * 2.0
-		var c := WaterPal.I_BODY if WaterIce.nzs(k.x, k.y, 5.0) > 0.55 else WaterPal.I_SH
-		if WaterIce.nz(k.x, k.y) > 0.97 and (int(fx.f) >> 3) & 1:
-			c = WaterPal.I_HI
-		wp.at(X, Y)
-		wp.bl(k.x, float(k.y) - fx.ground_z(X, Y), c, 0.65)
-	wp.force_layer = ""
+		var a := minf(1.0, float(frost[k])) * o * 1.3
+		var inf: Array = frost_z.get(k, [])
+		if inf.is_empty():
+			# Per block, once: its ground height and each pixel's noise and colour.
+			inf = [fx.ground_z(float(k.x), float(k.y) * 2.0)]
+			for q: Vector2i in [k, k + Vector2i(1, 0), k + Vector2i(0, 1), k + Vector2i(1, 1)]:
+				var c := WaterPal.I_BODY if WaterIce.nzs(q.x, q.y, 5.0) > 0.55 else WaterPal.I_SH
+				inf.append([q, WaterIce.nzs(q.x, q.y, 3.0), c, WaterIce.nz(q.x, q.y) > 0.97])
+			frost_z[k] = inf
+		var z: float = inf[0]
+		for n in range(1, 5):
+			var e_: Array = inf[n]
+			if float(e_[1]) > a:
+				continue
+			var q: Vector2i = e_[0]
+			tex.add(q.x, roundf(float(q.y) - z), q.x, float(q.y) * 2.0, WaterPal.I_HI if hi and e_[3] else e_[2], 0.65)
+	tex.commit()
+
+
+func paint(wp: WaterPaint) -> void:
+	tex.paint(wp)
 	for m in mist:
 		var q: float = m.l / m.L
 		var s := WaterPaint.scr(m.p.x, m.p.y, m.p.z)

@@ -25,6 +25,11 @@ static var _hits := {} ## id -> AbilityDef (the hit copy)
 ## At load (ContentDB): the hit copies, and the casts emptied.
 static func prepare(abilities: Dictionary) -> void:
 	_bench_hitboxes(abilities)
+	# Moon / Blood Stance (W21, W34): passives with no effects of their own; what they do is
+	# AbilityPower.scheme_multiplier and the freeze time (WaterHostRules.MOON_FREEZE).
+	for id in [&"W21", &"W34"]:
+		if abilities.has(id):
+			(abilities[id] as AbilityDef).gameplay_by_rules = true
 	for id in PORTED:
 		var a: AbilityDef = abilities.get(id)
 		if a != null:

@@ -34,6 +34,8 @@ func test_every_listed_effect_exists_and_is_linked() -> void:
 			continue
 		var a: AbilityDef = ContentDB.abilities.get(StringName(id))
 		assert_not_null(a, id)
+		if WaterAbilities.PORTED.has(StringName(id)):
+			continue # drawn by the Water bench port (view/water/), not by effect sprites
 		for role in table[id]:
 			var fx: FxDef = ContentDB.effects.get(StringName(table[id][role]))
 			assert_not_null(fx, "%s %s" % [id, role])
@@ -96,17 +98,23 @@ func test_painter_draws_buffs_projectiles_and_zones() -> void:
 			"no flame sprites under the fire physics")
 
 
-func test_ice_spikes_land_with_their_tiles() -> void:
+func test_frost_spikes_are_drawn_by_the_water_bench_port() -> void:
+	# Since the Water bench port (2026-12-06) the spikes are its look (FrostSpikesLook) and the
+	# rules time the hit: no ice_spikes sprite, a water look on the cast.
 	hero.mastered[&"W09"] = ContentDB.abilities[&"W09"]
 	hero.mana = 999
-	sim.cast(hero, ContentDB.abilities[&"W09"], null, hero.move.pos + Vector2(3, 0))
-	var found := false
+	hero.water = 200
+	hero.stance_tree = "Water"
+	hero.stance = 2
+	hero.stance_water = WaterBending.full(2)
+	world.submit(hero.id, {"type": "cast", "ability": &"W09", "target": -1, "aim": hero.move.pos + Vector2(3, 0)})
+	var look := false
 	for i in 40:
 		for e in world.step():
-			if e.get("type", "") == "fx" and e.get("fx", &"") == &"ice_spikes":
-				found = true
-				assert_eq(e.tiles.size(), 9, "one spike per tile of the 3x3")
-	assert_true(found, "the spikes come up where it lands")
+			assert_false(e.get("type", "") == "fx" and e.get("fx", &"") == &"ice_spikes", "no sprite")
+			if e.get("type", "") == "cast" and e.get("water", false) and e.get("ability", &"") == &"W09":
+				look = true
+	assert_true(look, "the cast carries the water look")
 
 
 func _debug(line: String, aim: Vector2) -> Array[Dictionary]:
