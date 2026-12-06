@@ -333,6 +333,13 @@ var release_delay_seconds: float = 0.0
 ## A line's reach grows with Fire Mastery like the flame's look (Fire Stream): from x at
 ## none to y at the limit, by Mastery / (180 + Mastery). (0, 0): the hitbox's range.
 @export var reach_by_mastery := Vector2.ZERO
+## A self circle that is a square of tiles instead (Seismic Stomp, earth bench
+## 2026-12-05: the 5 x 5 round the hero): units whose middle is within the hitbox's
+## radius + half a tile along both grid axes.
+@export var square_area: bool = false
+## The self area's radius grows a tile from this much total Mastery in its tree
+## (Seismic Stomp: 2 tiles, 3 at 1000). 0: never.
+@export var radius_step_mastery: float = 0.0
 ## A projectile that bursts at the aimed point if it hits nothing first (Fireball).
 @export var stops_at_aim: bool = false
 ## The spreadsheet row (see AbilityTreeData): prerequisites, Mastery values, texts.

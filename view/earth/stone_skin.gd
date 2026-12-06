@@ -19,6 +19,8 @@ const LOOK_FULL := &"stone_plates_full"
 ## The bench's starting values.
 const P := {"ftime": 0.35, "stag": 0.45, "plate": 5, "ctime": 0.15, "bspeed": 1.0, "glint": 1.5, "tint": 0.85,
 		"damt": 1.0, "dlife": 1.0, "rise": 0.5}
+## Unbreakable's plates form faster (the bench's unbreak: addStack(S, 0.2, 0.3)).
+const FULL := {"ftime": 0.2, "stag": 0.3}
 const FEET_Y := 39 # the bench's rows: dy = y - 39
 
 var sim: EarthSim
@@ -59,7 +61,7 @@ func track(e: Actor, art: CreatureArtDef, pick: Dictionary, feet: Vector2, pos: 
 	if st.is_empty():
 		if int(w[0]) == 0:
 			return
-		st = {"bands": [], "glint": -1, "want": 0, "full": false}
+		st = {"bands": [], "glint": -1, "want": 0, "full": false, "seen": 0}
 		heroes[e.id] = st
 	st.want = int(w[0])
 	st.full = bool(w[1])
@@ -77,7 +79,7 @@ func track(e: Actor, art: CreatureArtDef, pick: Dictionary, feet: Vector2, pos: 
 	st.x = c.x
 	st.y = c.y
 	st.z = (c.x + c.y) * 0.5 - 8.0 - feet.y
-	st.seen = true
+	st.seen = Engine.get_process_frames()
 
 
 ## A hit on hero `id`: its top band cracks, then bursts off.
@@ -93,14 +95,13 @@ func hit(id: int) -> void:
 ## One frame (60 a second of game time).
 func step() -> void:
 	var t := sim.frame
-	var span := maxf(1.0, P.ftime * 60.0)
 	for id in heroes.keys():
 		var st: Dictionary = heroes[id]
-		if not st.get("seen", false) or not st.has("tex"):
+		if not st.has("tex") or Engine.get_process_frames() - int(st.get("seen", 0)) > 2:
 			# Not drawn any more (left, off screen): forgotten without a show.
 			heroes.erase(id)
 			continue
-		st.seen = false
+		var span := _span(st)
 		var bands: Array = st.bands
 		# A cracked top band bursts off.
 		if not bands.is_empty() and int(bands[-1].get("crack", -1)) >= 0 and t - int(bands[-1].crack) >= P.ctime * 60.0:
@@ -117,8 +118,8 @@ func step() -> void:
 			sim.pebble(r, {"x": st.x + (r.randf() - 0.5) * 4.0, "y": st.y + (r.randf() - 0.5) * 4.0, "z": st.z}, 2)
 			if not st.full:
 				break # one stack a frame
-		if bands.size() == 3 and int(st.glint) < 0 and bands.all(func(b): return t - int(b.t0) >= span):
-			st.glint = t
+		if bands.size() == 3 and int(st.glint) < 0 and (st.full or bands.all(func(b): return t - int(b.t0) >= span)):
+			st.glint = t + 12 if st.full else t # Unbreakable: the glint at frame 12, as the bench
 		if bands.is_empty():
 			heroes.erase(id)
 
@@ -132,12 +133,12 @@ func shows(id: int) -> bool:
 ## `add_cell(cell, o, at)`: hands an atlas cell to the drawing at art px `at`.
 func prepare(atlas: EarthAtlas, add_cell: Callable) -> void:
 	var t := sim.frame
-	var span := maxf(1.0, P.ftime * 60.0)
 	for id in heroes:
 		var st: Dictionary = heroes[id]
 		var bands: Array = st.bands
 		if bands.is_empty():
 			continue
+		var span := _span(st)
 		var bt := Vector3(-1, -1, -1)
 		var bs := Vector3.ZERO
 		var crack_band := 0
@@ -152,7 +153,7 @@ func prepare(atlas: EarthAtlas, add_cell: Callable) -> void:
 		if int(st.glint) >= 0:
 			gl = fmod(float(t - int(st.glint)), P.glint * 60.0)
 		var u := {"band_t": bt, "band_seed": bs, "crack_band": crack_band, "crack_t": crack_t, "glint_ph": gl,
-				"tint": P.tint, "stagger": P.stag, "form_span": span, "plate_w": P.plate, "feet_y": FEET_Y,
+				"tint": P.tint, "stagger": _stag(st), "form_span": span, "plate_w": P.plate, "feet_y": FEET_Y,
 				"feet_x": int(st.art.feet.x), "cell": int(st.art.frame_size.x)}
 		st.slot = atlas.hero_slot(st.tex, st.cell, u)
 		# Plates still flying on.
@@ -162,7 +163,7 @@ func prepare(atlas: EarthAtlas, add_cell: Callable) -> void:
 			if bt0 >= span:
 				continue
 			for pl in plates(st.tex, st.cell, i + 1):
-				var g := _arrive(int(pl.p), float(b.seed), bt0)
+				var g := _arrive(st, int(pl.p), float(b.seed), bt0)
 				if g <= 0.0 or g >= 1.0:
 					continue
 				var q := _param(pl, int(b.seed))
@@ -183,9 +184,17 @@ func slot_of(id: int) -> Rect2:
 	return heroes[id].get("slot", Rect2()) if heroes.has(id) else Rect2()
 
 
-func _arrive(p: int, seed: float, t: float) -> float:
-	var dl := bench_hash(p, int(seed), 1) * P.stag
-	var g := t / maxf(1.0, P.ftime * 60.0)
+func _span(st: Dictionary) -> float:
+	return maxf(1.0, (FULL.ftime if st.full else P.ftime) * 60.0)
+
+
+func _stag(st: Dictionary) -> float:
+	return FULL.stag if st.full else P.stag
+
+
+func _arrive(st: Dictionary, p: int, seed: float, t: float) -> float:
+	var dl := bench_hash(p, int(seed), 1) * _stag(st)
+	var g := t / _span(st)
 	return clampf((g - dl) / (1.0 - dl + 1e-6), 0.0, 1.0)
 
 

@@ -19,6 +19,7 @@ const KINDS := {
 	"leap": preload("res://view/earth/kinds/earth_leap.gd"),
 	"sink": preload("res://view/earth/kinds/earth_sink.gd"),
 	"blast": preload("res://view/earth/kinds/earth_blast.gd"),
+	"unbreak": preload("res://view/earth/kinds/earth_unbreak.gd"),
 }
 ## Host events the looks follow besides their own: a punched pillar sliding
 ## (pillar_slide, then terrain per tile, pushed when it crashes), pillars coming down.
@@ -74,8 +75,14 @@ func on_event(e: Dictionary) -> void:
 	var data: Dictionary = e.get("earth", {})
 	var type := str(e.get("type", ""))
 	if type == "damage":
-		if float(e.get("amount", 1.0)) > 0.0:
-			stone.hit(int(e.get("target", -1)))
+		var tgt := int(e.get("target", -1))
+		var unbroken := false
+		for k in kinds:
+			if k.look.kind == "unbreak" and k.caster_id == tgt and not k.done:
+				k.hit_back(actors.get(int(e.get("source", -1))))
+				unbroken = true
+		if not unbroken and float(e.get("amount", 1.0)) > 0.0:
+			stone.hit(tgt)
 		return
 	if type in ["pillar_slide", "terrain", "terrain_end", "pushed"]:
 		_follow(type, e)

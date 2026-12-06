@@ -309,6 +309,7 @@ func test_seismic_stomp_taunts_adjacent_enemies() -> void:
 	tank.move.place(Vector2i(7, 6))
 	foe.threat.add(hero.id, 100.0)
 	assert_eq(world.cast(tank, _a("E04"), null), AbilityResolver.Result.OK)
+	world.advance(_a("E04").release_delay_seconds + 0.05) # the stomp lands on bend_taunt's contact frame
 	assert_eq(foe.threat.target(), tank.id)
 
 

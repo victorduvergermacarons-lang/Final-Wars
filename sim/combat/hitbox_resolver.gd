@@ -141,10 +141,20 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 			else:
 				hit_circle(ctx, caster, ability, center, hb.radius, events)
 		HitboxDef.Shape.SELF_CIRCLE:
-			events.append({"type": "cast", "source": caster.id, "target": caster.id, "ability": ability.id,
-					"outline": Hitbox.outline("circle", origin, dir, hb.radius, 0.0, origin)})
-			AbilityResolver.apply_caster_effects(ctx, caster, ability, events)
-			hit_circle(ctx, caster, ability, origin, hb.radius, events, ability.target == AbilityDef.TargetType.ALLY)
+			var rad := self_radius(ctx, caster, ability)
+			if ability.square_area:
+				var h := rad + 0.5
+				var sq := PackedVector2Array([origin + Vector2(-h, -h), origin + Vector2(h, -h), origin + Vector2(h, h),
+						origin + Vector2(-h, h)])
+				events.append({"type": "cast", "source": caster.id, "target": caster.id, "ability": ability.id,
+						"outline": sq})
+				AbilityResolver.apply_caster_effects(ctx, caster, ability, events)
+				hit_square(ctx, caster, ability, origin, h, events)
+			else:
+				events.append({"type": "cast", "source": caster.id, "target": caster.id, "ability": ability.id,
+						"outline": Hitbox.outline("circle", origin, dir, rad, 0.0, origin)})
+				AbilityResolver.apply_caster_effects(ctx, caster, ability, events)
+				hit_circle(ctx, caster, ability, origin, rad, events, ability.target == AbilityDef.TargetType.ALLY)
 		HitboxDef.Shape.PROJECTILE:
 			AbilityResolver.apply_caster_effects(ctx, caster, ability, events)
 			var far := hb.reach
@@ -281,6 +291,27 @@ static func hit_circle_at(ctx: CombatContext, caster: Actor, ability: AbilityDef
 		victims.append(caster)
 	for a in _candidates(ctx, caster, ability):
 		if a != caster and Hitbox.in_circle(center, radius, a.move.pos, a.move.radius):
+			victims.append(a)
+	_apply_all(ctx, caster, ability, victims, events, MoveState.tile_of(center))
+
+
+## A self area's radius: the hitbox's, a tile more from radius_step_mastery total
+## Mastery in its tree (Seismic Stomp).
+static func self_radius(ctx: CombatContext, caster: Actor, ability: AbilityDef) -> float:
+	var rad := ability.hitbox.radius
+	if ability.radius_step_mastery > 0.0 and caster is Hero \
+			and Mastery.total(caster, ability.tree, ctx.now) >= ability.radius_step_mastery:
+		rad += 1.0
+	return rad
+
+
+## Every affected unit whose middle is within `half` of `center` along both axes.
+static func hit_square(ctx: CombatContext, caster: Actor, ability: AbilityDef, center: Vector2, half: float,
+		events: Array[Dictionary]) -> void:
+	var victims: Array[Actor] = []
+	for a in _candidates(ctx, caster, ability):
+		var d: Vector2 = (a.move.pos - center).abs()
+		if a != caster and d.x < half and d.y < half:
 			victims.append(a)
 	_apply_all(ctx, caster, ability, victims, events, MoveState.tile_of(center))
 

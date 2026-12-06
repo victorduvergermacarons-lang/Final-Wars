@@ -81,6 +81,8 @@ var _overlay: Array[Callable] = []
 ## Labels queued the same way: {pos, text, color, size, boxed}. Drawn after the
 ## overlay, nudged up so no two overlap.
 var _labels: Array = []
+## Screenshot benches: no names, bars, markers or labels over the world.
+var bare := false
 
 ## Off: redraw every tile every frame (the old way, kept to compare; the
 ## screenshot test compares both with SHOTS_COMPARE_CACHE=1).
@@ -665,6 +667,9 @@ func _draw() -> void:
 	_draw_duels(grid)
 	_draw_decor_labels(grid)
 	_draw_talk_prompt()
+	if bare:
+		_overlay.clear()
+		_labels.clear()
 	for f in _overlay:
 		f.call()
 	if debug_rope_points or debug_rope_path:
@@ -1773,6 +1778,8 @@ func _draw_ellipse(center: Vector2, rx: float, ry: float, color: Color, width: f
 ## Floating combat texts join the label pass so they don't cover names or
 ## other actors' texts.
 func _queue_float_texts() -> void:
+	if bare:
+		return
 	var t: float = session.render_time()
 	for f in _float_texts:
 		var actor: Actor = session.get_actor(f.actor)

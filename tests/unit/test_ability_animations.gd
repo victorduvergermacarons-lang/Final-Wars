@@ -73,7 +73,7 @@ func test_rock_throw_second_press_throws_on_the_strike_frame() -> void:
 	assert_almost_eq(flight[0].to.distance_to(wolf.move.pos), 0.0, 0.6, "toward the cursor")
 	events = world.advance(ContentDB.abilities[&"E01"].arc_seconds + 0.1)
 	assert_lt(wolf.hp, hp, "damage where it lands")
-	assert_eq(_of(events, "fx", &"E01").map(func(e): return e.fx), [&"rock_impact"], "and the impact")
+	assert_true(_of(events, "fx", &"E01").is_empty(), "the impact is the Earth look's (EarthThrow), no sprite")
 
 
 func test_rock_throw_throws_itself_when_the_bar_ends() -> void:

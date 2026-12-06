@@ -65,11 +65,12 @@ func _fly() -> void:
 	_rock = {}
 
 
-## A unit other than the caster whose feet are within `d` cells (the bench's dummy).
+## A unit other than the caster whose feet are within `d` cells (the bench's dummy,
+## a point: the rock reaches its middle, grown as on the bench).
 func _unit_near(c: Vector2, d: float) -> Actor:
 	for a in fx.actors.values():
 		if a.id == caster_id or not a.alive:
 			continue
-		if EarthSim.cells(a.move.pos).distance_to(c) < d + a.move.radius * 16.0:
+		if EarthSim.cells(a.move.pos).distance_to(c) < d:
 			return a
 	return null
