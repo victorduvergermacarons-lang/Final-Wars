@@ -20,6 +20,10 @@ extends RefCounted
 ##   is below the caster's Air Mastery loses his stance water the same way.
 
 const STAGGER_TILES := 3.5
+## A boss's flame breath met by a Push during its wind-up (2026-12-06, user): it still goes
+## off, but blown back: its cone this much shorter and narrower.
+const DEFLECT_REACH := 0.45
+const DEFLECT_ANGLE := 0.6
 const MIST_HEAL_SHARE := 0.25
 const SPIN_HEAL_TILES := 2.0
 const CELLS := 16.0
@@ -216,12 +220,35 @@ static func _movement(sim: WorldSim, caster: Actor, ability: AbilityDef, mastery
 
 ## Interrupted and staggered by his own turned flame (bosses: interrupted only).
 static func stagger(sim: WorldSim, e: Actor, by: Actor, rules: AirRulesDef) -> void:
-	sim.cancel_cast(e, "staggered")
 	var boss: bool = e is Enemy and ((e as Enemy).def.elite or (e as Enemy).def.dungeon_boss)
+	if boss and (bool(e.casting.get("deflected", false)) or deflect(sim, e, by)):
+		return
+	sim.cancel_cast(e, "staggered")
 	if not boss:
 		var b: BuffDef = load("res://content/buffs/air_staggered.tres")
 		e.buffs.apply(b, sim.now, 0.0, by.id, {"duration": rules.stagger})
 	sim.emit({"type": "air_stagger", "source": by.id, "target": e.id, "seconds": 0.0 if boss else rules.stagger})
+
+
+## A boss winding up a flame breath (a cone) is not interrupted by the push: the air blows
+## its fire back (2026-12-06, user), so the breath goes off with a cone DEFLECT_REACH as
+## long and DEFLECT_ANGLE as wide (and its burning ground with it). False when the cast
+## isn't such a breath (or was already blown back).
+static func deflect(sim: WorldSim, e: Actor, by: Actor) -> bool:
+	var c: Dictionary = e.casting
+	if c.is_empty() or c.get("kind", "") != "windup" or c.has("deflected"):
+		return false
+	var ab: AbilityDef = c.ability
+	if not ab.flame_effect or not ab.uses_hitbox() or ab.hitbox.shape != HitboxDef.Shape.CONE:
+		return false
+	var d: AbilityDef = ab.duplicate()
+	d.hitbox = ab.hitbox.duplicate()
+	d.hitbox.reach *= DEFLECT_REACH
+	d.hitbox.angle *= DEFLECT_ANGLE
+	c.ability = d
+	c.deflected = true
+	sim.emit({"type": "air_deflect", "source": by.id, "target": e.id, "ability": ab.id, "reach": d.hitbox.reach})
+	return true
 
 
 ## The other side's (or a pinned) waterbender loses the water in his stance: back to the

@@ -62,6 +62,45 @@ func test_no_stagger_from_far_or_without_a_push() -> void:
 	assert_false(near.buffs.has(&"air_staggered", sim.now), "spin never turns fire back")
 
 
+## A boss winding up its flame breath: a push blows the fire back (shorter, narrower
+## cone) instead of interrupting it (2026-12-06, user).
+func _breathing_drake(at: Vector2, aim: Vector2) -> Enemy:
+	var d: EnemyDef = ContentDB.enemies[&"sunscale_drake"].duplicate()
+	d.aggro_radius = 0
+	d.immobile = true
+	var e := sim.add_enemy(d, MoveState.tile_of(at))
+	e.move.pos = at
+	e.casting = {"ability": ContentDB.abilities[&"sunfire_breath"], "aim": aim, "kind": "windup",
+			"start": sim.now, "end": sim.now + 0.3, "target": -1, "bonus": 1.0}
+	return e
+
+
+func test_a_push_blows_a_boss_breath_back() -> void:
+	var drake := _breathing_drake(Vector2(13, 10), Vector2(8, 10))
+	var full: float = ContentDB.abilities[&"sunfire_breath"].hitbox.reach
+	AirHostRules.on_cast(sim, hero, ContentDB.abilities[&"A01"], Vector2(12, 10), 0.0)
+	assert_false(drake.casting.is_empty(), "the breath still comes")
+	assert_true(drake.casting.get("deflected", false), "blown back")
+	var ab: AbilityDef = drake.casting.ability
+	assert_almost_eq(ab.hitbox.reach, full * AirHostRules.DEFLECT_REACH, 0.001, "shorter")
+	assert_almost_eq(ContentDB.abilities[&"sunfire_breath"].hitbox.reach, full, 0.001, "the ability itself unchanged")
+	AirHostRules.on_cast(sim, hero, ContentDB.abilities[&"A01"], Vector2(12, 10), 0.0)
+	assert_almost_eq((drake.casting.ability as AbilityDef).hitbox.reach, full * AirHostRules.DEFLECT_REACH, 0.001, "only once")
+
+
+func test_a_blown_back_breath_misses_what_it_would_have_reached() -> void:
+	# The hero 4 tiles in front of the drake (inside 5.3, outside 5.3 x 0.45).
+	ally.move.pos = Vector2(10, 14)
+	var drake := _breathing_drake(Vector2(13, 10), Vector2(8, 10))
+	hero.move.pos = Vector2(9.6, 10)
+	var hp := hero.hp
+	AirHostRules.deflect(sim, drake, hero)
+	for i in 10:
+		world.step()
+	assert_true(drake.casting.is_empty(), "it went off")
+	assert_eq(hero.hp, hp, "out of the shortened cone")
+
+
 func test_a_push_on_ally_water_heals_the_caster_and_the_waterbender() -> void:
 	sim.set_stance(ally, "Water", 1)
 	ally.stance_water = 24

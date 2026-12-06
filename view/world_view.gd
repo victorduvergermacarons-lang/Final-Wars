@@ -1894,6 +1894,8 @@ func _on_events(events: Array) -> void:
 				var ability: AbilityDef = ContentDB.abilities.get(e.get("ability", &""))
 				if ability != null and ability.flame_effect and e.has("tiles"):
 					_flames.append({"tiles": e.tiles, "start": t})
+			"air_deflect":
+				_float(e.target, "Blown back!", Color(0.85, 0.95, 1.0), t)
 			"grounded":
 				_float(e.target, "Grounded!", Color(1, 0.9, 0.4), t)
 			"enrage":
