@@ -196,6 +196,7 @@ func _physics_process(_delta: float) -> void:
 	ropes.air_parts = fire.air_parts
 	ropes.air_rules = fire.air_rules
 	ropes.viewer_id = session.local_hero_id
+	ropes.hide = water.hides_rope
 	ropes.advance(dt, t, heroes, session.grid(), session.zone(), func(h): return seen.has_point(actor_screen_pos(h)),
 			session.rules().water_near_tiles)
 	water.advance(dt, session.now(), session.actors(), session.grid(),
@@ -1190,7 +1191,7 @@ func _draw_actor(a: Actor) -> void:
 				_draw_label(feet + Vector2(0, 22), "Grounded", Color(1, 0.9, 0.4), 11) # knocked out of the air
 			return
 		if edef.training_dummy:
-			_draw_dummy(feet, alpha)
+			_draw_dummy(feet, alpha, water.unit_modulate(a))
 			_draw_label(body + Vector2(0, -26), a.display_name, Color(1, 0.9, 0.75, alpha))
 			if a.alive:
 				_draw_bar(body + Vector2(-14, -20), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
@@ -1444,10 +1445,10 @@ func _draw_npc(npc: Npc, feet: Vector2, body: Vector2) -> void:
 
 
 ## A training dummy: a straw mannequin on a wooden post with a crossbar for arms.
-func _draw_dummy(feet: Vector2, alpha: float) -> void:
-	var wood := Color(0.45, 0.28, 0.14, alpha)
-	var straw := Color(0.86, 0.72, 0.42, alpha)
-	var dark := Color(0.2, 0.12, 0.06, alpha)
+func _draw_dummy(feet: Vector2, alpha: float, tint := Color.WHITE) -> void:
+	var wood := Color(0.45, 0.28, 0.14, alpha) * tint
+	var straw := Color(0.86, 0.72, 0.42, alpha) * tint
+	var dark := Color(0.2, 0.12, 0.06, alpha) * tint
 	draw_set_transform(feet + Vector2(0, 1), 0.0, Vector2(1.0, 0.5))
 	draw_circle(Vector2.ZERO, 9, Color(0, 0, 0, 0.3 * alpha)) # shadow
 	draw_set_transform(Vector2.ZERO)

@@ -28,6 +28,13 @@ var ropes := {}
 ## Water Shield ropes, by caster id: {"rope": WaterShieldRope, "ground", "off", "hero",
 ## "target": actor id} (the caster's own rope refills meanwhile).
 var shields := {}
+## Water Blessing (W28, the Water bench port): one bubble per ally, from the caster's rope,
+## "caster:ally" -> {"rope": WaterShieldRope, "ground", "hero" (the caster), "target", "off", "ended"}.
+var blessings := {}
+var _bless_pending: Array = []
+## Whether a hero's stance rope gives way to an ability's own water (the Water bench's
+## idle look "none": Octopus Arms, Water Pulse...): Callable(hero id) -> bool.
+var hide: Callable
 ## Frost Shard pieces in flight, freezing: {"hero", "p": projectile dict, "off":
 ## [Vector3] (each point from the piece's centre), "z0", "ground" (the caster's at
 ## launch), "age" (frames), "dir" (ground px)}.
@@ -106,6 +113,9 @@ func on_events(events: Array, effects: Dictionary) -> void:
 				if lr != null:
 					lr.end_leech()
 			continue
+		if e.get("type", "") == "cast" and e.get("ability", &"") == &"W28" and e.has("allies"):
+			_bless_pending.append(e)
+			continue
 		if e.get("type", "") == "projectile" and e.get("projectile", {}).get("ability", &"") == &"W04":
 			_new_shards.append(e.projectile) # Frost Shard: a piece of the rope breaks off
 			continue
@@ -151,7 +161,7 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 		by_id[h.id] = h
 	var water := WaterTiles.of(zone)
 	for h: Hero in heroes:
-		var wants := h.rope and h.alive
+		var wants: bool = h.rope and h.alive and not (hide.is_valid() and bool(hide.call(h.id)))
 		var e: Dictionary = ropes.get(h.id, {})
 		if wants and (e.is_empty() or e.rope.st == "drain"):
 			e = _new_entry(h)
@@ -182,6 +192,59 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 	for id in ropes.keys():
 		if not by_id.has(id):
 			ropes.erase(id) # left the zone
+	# Water Blessing: the whole rope goes, a bubble round each ally (the same points each).
+	for ev in _bless_pending:
+		var h: Hero = by_id.get(int(ev.get("source", -1)))
+		var e: Dictionary = ropes.get(h.id, {}) if h != null else {}
+		if e.is_empty():
+			continue
+		var r: WaterRope = e.rope
+		r.leave_hoop_now()
+		if r.M() < settings.MIN_KEEP:
+			r.fill_now(settings.MIN_KEEP)
+		var pts: Array[WaterRope.Pt] = r.R.duplicate()
+		var k := 0
+		for aid in ev.allies:
+			var a: Actor = by_id.get(int(aid))
+			if a == null:
+				continue
+			_seed += 1
+			var sh := WaterShieldRope.new(settings, hash([h.id, aid, _seed, "bless"]))
+			sh.source = r.source
+			var copy: Array[WaterRope.Pt] = []
+			for q: WaterRope.Pt in pts:
+				var c := WaterRope.Pt.new(q.p, q.id)
+				c.q = q.q
+				copy.append(c)
+			var self_cast := int(aid) == h.id
+			sh.cast_shield(copy, Vector2.ZERO if self_cast else ground_of(a.move.pos) - e.ground, self_cast, r.phase, r.w)
+			blessings["%d:%d" % [h.id, aid]] = {"rope": sh, "ground": e.ground, "off": false, "hero": h, "target": int(aid), "ended": false}
+			k += 1
+		if k > 0:
+			r.R.clear()
+			r.conn.clear()
+			r.strength = PackedFloat32Array()
+			r.st = "idle"
+			r.tt = 0
+	_bless_pending.clear()
+	for key in blessings.keys():
+		var b: Dictionary = blessings[key]
+		var c: Hero = by_id.get(b.hero.id)
+		var tgt: Actor = by_id.get(int(b.target))
+		if c == null:
+			blessings.erase(key)
+			continue
+		var g := ground_of(c.move.pos)
+		b.rope.move_hero(g - b.ground)
+		b.ground = g
+		b.off = not on_screen.call(c)
+		if tgt != null:
+			b.rope.follow_target(ground_of(tgt.move.pos) - g)
+		if not b.ended and (tgt == null or not tgt.alive or not tgt.buffs.has(&"water_blessing", now)):
+			b.ended = true
+			b.rope.unwind(1.0)
+		if b.ended and b.rope.st == "idle":
+			b.rope.drain()
 	# Throws whose moment has come.
 	var keep := []
 	for t in _pending:
@@ -274,6 +337,10 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 			sh.rope.step()
 			if sh.rope.done():
 				shields.erase(id)
+		for key in blessings.keys():
+			blessings[key].rope.step()
+			if blessings[key].rope.done():
+				blessings.erase(key)
 		_step_ice()
 
 
@@ -433,6 +500,33 @@ func _adopt_shield(h: Hero) -> void:
 	sh.drain()
 
 
+var _scheme_cache := {}
+
+
+## The rope's colours under Water's scheme (the bench's SCHEME row: Moon lifts the
+## highlights, Blood tints the water red), as a copy of the settings.
+func _scheme_settings(scheme: String) -> WaterRopeSettings:
+	if scheme == "":
+		return settings
+	if not _scheme_cache.has(scheme):
+		var c: WaterRopeSettings = settings.duplicate()
+		var p := WaterPal.water(scheme, 0.0, 0.0)
+		c.OUT = p.out
+		c.BODY = p.body
+		c.HI = p.hi
+		c.DROP = p.drop
+		_scheme_cache[scheme] = c
+	return _scheme_cache[scheme]
+
+
+func _tag_scheme(list: Array, h: Hero) -> Array:
+	var sc := WaterPal.scheme_of(h.passive) if h != null else ""
+	if sc != "":
+		for it in list:
+			it["scheme"] = sc
+	return list
+
+
 func _new_entry(h: Hero) -> Dictionary:
 	_seed += 1
 	var r := WaterRope.new(settings, hash([h.id, _seed]))
@@ -465,12 +559,16 @@ func items(feet: Callable) -> Array:
 		var e: Dictionary = ropes[id]
 		if e.off:
 			continue
-		out.append_array(_rope_items(e, feet.call(e.hero) / PixelCamera.ART_SCALE))
+		out.append_array(_tag_scheme(_rope_items(e, feet.call(e.hero) / PixelCamera.ART_SCALE), e.hero))
 	for id in shields:
 		var e: Dictionary = shields[id]
 		if e.off:
 			continue
 		out.append_array(_rope_items(e, feet.call(e.hero) / PixelCamera.ART_SCALE))
+	for key in blessings:
+		var b: Dictionary = blessings[key]
+		if not b.off:
+			out.append_array(_rope_items(b, feet.call(b.hero) / PixelCamera.ART_SCALE))
 	for sd in shards:
 		var e: Dictionary = ropes.get(int(sd.hero), {})
 		if e.is_empty() or e.off:
@@ -729,7 +827,7 @@ func _rope_items(e: Dictionary, origin: Vector2) -> Array:
 
 ## Draws one piece list on `canvas` (WorldView), in whole art pixels.
 func draw(canvas: CanvasItem, item: Dictionary) -> void:
-	var s := settings
+	var s := _scheme_settings(String(item.get("scheme", "")))
 	var o: Vector2 = item.origin
 	var S := PixelCamera.ART_SCALE
 	var px := func(x: float, y: float, col: Color, w := 1, h := 1) -> void:

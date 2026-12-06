@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="2_def"]
+[ext_resource type="Resource" path="res://content/buffs/ice_skating.tres" id="b0"]
+
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("1_eff")
+kind = 4
+applies = 1
+buff = ExtResource("b0")
+
+[resource]
+script = ExtResource("2_def")
+id = &"W33"
+targeting = 4
+mana_cost = 0.0
+toggle = true
+effects = Array[ExtResource("1_eff")]([SubResource("eff_0")])

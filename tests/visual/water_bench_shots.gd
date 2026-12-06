@@ -159,6 +159,11 @@ func _play(shot: Dictionary) -> void:
 		if frames.has(float(k)) or frames.has(k):
 			await _shot("%s_f%d_game" % [shot.name, k])
 		w._frame()
+		# The stance ropes too (WorldView steps them by game time, which barely moves here).
+		var v := view()
+		v.ropes.hide = w.hides_rope
+		v.ropes.advance(1.0 / 60.0, sim.now, sim.ctx.actors.values().filter(func(a): return a is Hero), sim.grid, sim.zone,
+				func(_h): return true, world.rules.water_near_tiles)
 		if k % 3 == 2:
 			_tick()
 		w._now = sim.now
@@ -183,4 +188,4 @@ func _shot(name: String) -> void:
 		for key in ["a_col", "a_dat", "b"]:
 			(wv._slots[0][key] as SubViewport).get_texture().get_image().save_png(out_dir + name + "_" + key + ".png")
 	var w: WaterEffects = view().water
-	print("shot ", name, " f=", w.f)
+	print("shot ", name, " f=", w.f, " hero=", hero.move.pos)

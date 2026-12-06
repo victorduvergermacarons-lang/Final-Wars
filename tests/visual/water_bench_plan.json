@@ -1,7 +1,187 @@
 [
- {"name": "p1_wet_tiles", "ab": "WETT", "cast": false, "game": "wet_tiles", "tiles": [[4,4],[5,4],[4,5],[5,5]],
-  "pre": "wetTile(4,4,720);wetTile(5,4,720);wetTile(4,5,720);wetTile(5,5,720)", "frames": [3, 300, 640, 680, 700, 722]},
- {"name": "p1_frozen_thaw", "ab": "FRZ", "aim": "d1", "game": "freeze", "frames": [3, 16, 90, 124, 134, 150]},
- {"name": "p1_pulse_line", "ab": "W06", "aim": "d1", "game": "cast", "frames": [10, 26, 40, 55, 70, 90]},
- {"name": "p1_foam_block", "ab": "W06", "aim": "d2", "game": "cast", "frames": [26, 34, 40, 50, 70, 95]}
+ {
+  "name": "p1_wet_tiles",
+  "ab": "WETT",
+  "cast": false,
+  "game": "wet_tiles",
+  "tiles": [
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    5
+   ]
+  ],
+  "pre": "wetTile(4,4,720);wetTile(5,4,720);wetTile(4,5,720);wetTile(5,5,720)",
+  "frames": [
+   3,
+   300,
+   640,
+   680,
+   700,
+   722
+  ]
+ },
+ {
+  "name": "p1_frozen_thaw",
+  "ab": "FRZ",
+  "aim": "d1",
+  "game": "freeze",
+  "frames": [
+   3,
+   16,
+   90,
+   124,
+   134,
+   150
+  ]
+ },
+ {
+  "name": "p1_pulse_line",
+  "ab": "W06",
+  "aim": "d1",
+  "game": "cast",
+  "frames": [
+   10,
+   26,
+   40,
+   55,
+   70,
+   90
+  ]
+ },
+ {
+  "name": "p1_foam_block",
+  "ab": "W06",
+  "aim": "d2",
+  "game": "cast",
+  "frames": [
+   26,
+   34,
+   40,
+   50,
+   70,
+   95
+  ]
+ },
+ {
+  "name": "p2_W20_arms",
+  "ab": "W20",
+  "m": 0,
+  "aim": "d1",
+  "frames": [
+   6,
+   20,
+   40,
+   60,
+   90,
+   140
+  ]
+ },
+ {
+  "name": "p2_W11_jet",
+  "ab": "W11",
+  "m": 0,
+  "aim": "d1",
+  "frames": [
+   6,
+   16,
+   30,
+   60,
+   120,
+   170
+  ]
+ },
+ {
+  "name": "p2_W27_dash",
+  "ab": "W27",
+  "m": 0,
+  "aim": "d3",
+  "frames": [
+   6,
+   12,
+   18,
+   26,
+   40,
+   60
+  ]
+ },
+ {
+  "name": "p2_W28_blessing",
+  "ab": "W28",
+  "m": 0,
+  "aim": "d1",
+  "frames": [
+   6,
+   20,
+   40,
+   80,
+   160,
+   300
+  ]
+ },
+ {
+  "name": "p2_W19_blood",
+  "ab": "W19",
+  "m": 0,
+  "aim": "d1",
+  "scheme": "blood",
+  "frames": [
+   6,
+   30,
+   60,
+   100,
+   150,
+   190
+  ]
+ },
+ {
+  "name": "p2_W17_rain",
+  "ab": "W17",
+  "m": 0,
+  "aim": "d1",
+  "frames": [
+   10,
+   40,
+   80,
+   140,
+   220,
+   320
+  ]
+ },
+ {
+  "name": "p2_W06_m1000",
+  "ab": "W06",
+  "m": 1000,
+  "aim": "d1",
+  "frames": [
+   10,
+   26,
+   40,
+   55,
+   70,
+   90
+  ]
+ },
+ {
+  "name": "p2_scheme_moon",
+  "ab": "W06",
+  "m": 0,
+  "aim": "d1",
+  "scheme": "moon",
+  "frames": [
+   26,
+   40
+  ]
+ }
 ]

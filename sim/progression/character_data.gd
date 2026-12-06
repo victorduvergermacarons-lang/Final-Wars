@@ -81,6 +81,9 @@ static func restore(id: int, data: Dictionary, content) -> Hero:
 	hero.level = clampi(_int(data.get("level"), 1), 1, MAX_LEVEL_SANITY)
 	hero.loot_bonus = maxi(int(data.get("loot_bonus", 0)), 0)
 	hero.passive = StringName(str(data.get("passive", "")))
+	if hero.passive == &"" and data.has("element"):
+		# Water starts on the Moon scheme (2026-12-06).
+		hero.passive = StringName(str(ElementKits.data().elements.get(str(data.element), {}).get("default_passive", "")))
 	hero.water = clampi(int(data.get("water", 0)), 0, 100000)
 	var elements = content.get("elements")
 	var element := StringName(str(data.get("element", "")))

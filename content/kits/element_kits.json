@@ -32,16 +32,22 @@
 		},
 		"water": {
 			"modes": ["Water", "Ice"],
+			"flight": "W33",
+			"passives": ["W21", "W34"],
+			"default_passive": "W21",
 			"Water": {
-				"Y": {"tap": "W02"},
-				"A": {"tap": "W06"},
-				"B": {"tap": "W01"},
-				"ultimate": "W23"
+				"X": {"tap": "W02", "hold": "W20", "hold_aim": "self"},
+				"Y": {"tap": "W06", "held": "W11", "held_aim": "enemy"},
+				"A": {"tap": "W27", "hold": "W28", "hold_aim": "self", "while_passive": {"W34": {"hold": "W19", "hold_aim": "enemy"}}},
+				"B": {"tap": "W01", "hold": "W17", "hold_aim": "self"},
+				"ultimate": "W23",
+				"ultimate_while_passive": {"W34": "W29"}
 			},
 			"Ice": {
-				"Y": {"tap": "W04"},
+				"X": {"tap": "W30", "hold": "W31", "hold_aim": "enemy"},
+				"Y": {"tap": "W04", "held": "W32", "held_aim": "enemy"},
 				"A": {"tap": "W25"},
-				"B": {"tap": "W26"},
+				"B": {"tap": "W26", "hold": "W09", "seconds": 0.5},
 				"ultimate": "W13"
 			}
 		},

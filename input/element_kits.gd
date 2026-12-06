@@ -164,6 +164,10 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 		if ids.has(StringName(buff_id)):
 			raw = raw.while_buff[buff_id]
 			break
+	# And with the chosen passive (Water's Blood scheme swaps the Cross hold: 2026-12-06).
+	var alt = raw.get("while_passive", {}).get(String(hero.passive))
+	if alt is Dictionary:
+		raw = raw.merged(alt, true)
 	if raw.is_empty():
 		# A button the stance leaves empty on purpose ({} in the kit: Gale's Cross,
 		# 2026-12-01) does nothing, rather than falling back to the wheel's own slot.
@@ -205,7 +209,9 @@ static func _mode(hero: Hero, mode: int) -> Dictionary:
 static func ultimate(hero: Hero, mode: int) -> AbilityDef:
 	if hero == null:
 		return null
-	return ContentDB.abilities.get(StringName(_mode(hero, mode).get("ultimate", "")))
+	var m := _mode(hero, mode)
+	var id = m.get("ultimate_while_passive", {}).get(String(hero.passive), m.get("ultimate", ""))
+	return ContentDB.abilities.get(StringName(id))
 
 
 ## How the ultimate of stance `mode` is aimed: {"in_front": n} (Seismic Blast: the
@@ -275,11 +281,16 @@ static func all_ability_ids(element: StringName) -> Array[StringName]:
 		var buttons: Dictionary = kit.get(mode, {})
 		if buttons.has("ultimate") and not out.has(StringName(buttons.ultimate)):
 			out.append(StringName(buttons.ultimate))
+		for u in buttons.get("ultimate_while_passive", {}).values():
+			if not out.has(StringName(u)):
+				out.append(StringName(u))
 		var entries: Array = []
 		for k in buttons:
 			if buttons[k] is Dictionary:
 				entries.append(buttons[k])
 				for alt in buttons[k].get("while_buff", {}).values():
+					entries.append(alt)
+				for alt in buttons[k].get("while_passive", {}).values():
 					entries.append(alt)
 		for b in entries:
 			for id in b.get("combo", []):

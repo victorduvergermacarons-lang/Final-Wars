@@ -2493,6 +2493,9 @@ func _intent_passive(hero: Hero, id: StringName) -> String:
 		return ""
 	if not ElementKits.passives(hero.element).has(id) or hero.find_ability(id) == null:
 		return "unknown_ability"
+	# Water's schemes (Moon, Blood) change only out of combat.
+	if hero.element == &"water" and hero.in_combat(now):
+		return "in_combat"
 	hero.passive = id
 	return ""
 

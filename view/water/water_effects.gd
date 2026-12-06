@@ -31,6 +31,11 @@ var manual := false        ## tests step _frame() themselves
 ## Looks a cast event starts (ability id -> script). Filled by the phases.
 var kinds := {
 	&"W06": WaterPulseLook,
+	&"W20": WaterArmsLook,
+	&"W11": WaterJetLook,
+	&"W27": WaterDashLook,
+	&"W19": WaterBloodLook,
+	&"W17": WaterRainLook,
 }
 
 
@@ -78,6 +83,12 @@ func on_events(events: Array) -> void:
 		var et := String(ev.get("type", ""))
 		if ev.get("water", false) and (et == "cast" or et == "cast_start"):
 			var k = kinds.get(StringName(ev.get("ability", "")))
+			# Octopus Arms: a second cast adds arms to the caster's look.
+			if k == WaterArmsLook:
+				var mine := _look_of(&"W20", int(ev.get("source", -1)))
+				if mine != null:
+					(mine as WaterArmsLook).add_cast(ev)
+					continue
 			if k != null:
 				var look: WaterKind = k.new()
 				look.setup(self, ev)
@@ -85,6 +96,35 @@ func on_events(events: Array) -> void:
 				looks.append(look)
 		elif et == "water_state":
 			_on_state(ev)
+		elif et == "water_arm":
+			var arms := _look_of(&"W20", int(ev.get("source", -1)))
+			if arms != null:
+				(arms as WaterArmsLook).on_arm(ev)
+		elif et == "water_arms_end":
+			var arms := _look_of(&"W20", int(ev.get("source", -1)))
+			if arms != null:
+				(arms as WaterArmsLook).end_all()
+		elif et == "heal" and String(ev.get("ability", "")).begins_with("W17"):
+			var a: Actor = _actors.get(int(ev.get("target", -1)))
+			if a != null:
+				var q := unit_ground(a.id, a.move.pos)
+				parts.pluses(q.x, q.y, q.z)
+
+
+## Whether `hero_id`'s stance rope gives way to one of its looks (the bench drains the rope
+## for the abilities whose idle look is "none").
+func hides_rope(hero_id: int) -> bool:
+	for l: WaterKind in looks:
+		if l.caster_id == hero_id and WaterLook.idle_look(l.id) == "none":
+			return true
+	return false
+
+
+func _look_of(ability: StringName, caster: int) -> WaterKind:
+	for l: WaterKind in looks:
+		if l.id == ability and l.caster_id == caster:
+			return l
+	return null
 
 
 func _on_state(ev: Dictionary) -> void:
@@ -255,6 +295,9 @@ func rect_of(item: Dictionary) -> Rect2:
 ## How a unit is tinted (the bench's unitColor, as a multiply): Wet darkens toward the
 ## water's deep blue by WET "sheen"; Frozen lightens is drawn as the block's front faces.
 func unit_modulate(a: Actor) -> Color:
+	if a != null and (a.buffs.has(&"water_bloodbent", _now) or a.buffs.has(&"water_blood_slow", _now)):
+		var tk := WaterLook.v(&"W19", "tint")
+		return Color.WHITE.lerp(Color(1.0, 0.35, 0.38), tk)
 	if a == null or not a.buffs.has(&"water_wet", _now):
 		return Color.WHITE
 	var k := minf(1.0, a.buffs.remaining(&"water_wet", _now) / 0.5) * WaterLook.v(&"WET", "sheen") * WaterLook.op(&"WET")

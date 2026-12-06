@@ -141,6 +141,11 @@ func on_damage(sim: WorldSim, e: Dictionary) -> void:
 		if sim.now - float(u.buffs.data_of(&"water_frozen").get("at", sim.now)) > 0.05:
 			shatter(sim, u)
 		return
+	if ab == &"W11":
+		var c: Actor = sim.get_actor(int(e.get("source", -1)))
+		if c != null:
+			wet_unit(sim, u)
+			push(sim, c, u, u.move.pos - c.move.pos, WaterLook.hit(&"W11", "push"), 0.25)
 	var def: AbilityDef = ContentDB.abilities.get(ab)
 	if def != null and def.tree == "Fire" and is_wet(sim, u):
 		_dry_now[u.id] = true
@@ -258,6 +263,18 @@ static func apply_hit(sim: WorldSim, caster: Actor, hit: AbilityDef, u: Actor, d
 	sim.ctx.cast_dir = keep[0]
 	sim.ctx.cast_vec = keep[1]
 	sim.ctx.continuous = keep[2]
+
+
+## Pushes `u` `tiles` along `dir` (continuous, stopping at walls and units); not training
+## dummies or large bodies. No impact damage (the bench's pushUnit).
+static func push(sim: WorldSim, caster: Actor, u: Actor, dir: Vector2, tiles: float, seconds_per_tile: float) -> void:
+	if u == null or not u.alive or u.is_large() or dir.length() < 0.001:
+		return
+	if u is Enemy and ((u as Enemy).def.training_dummy or (u as Enemy).def.immobile):
+		return
+	var r := Hitbox.slide(sim.ctx, u, dir.normalized(), tiles, seconds_per_tile)
+	sim.emit({"type": "pushed", "source": caster.id if caster != null else -1, "target": u.id,
+			"from": MoveState.tile_of(r.from), "to": MoveState.tile_of(r.end), "end": r.end, "stopped_by": r.stopped_by})
 
 
 # --- Timed acts ---------------------------------------------------------------

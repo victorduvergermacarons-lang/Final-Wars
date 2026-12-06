@@ -28,7 +28,22 @@ static func amount(caster: Actor, ability: AbilityDef, effect: AbilityEffect, no
 			if term != null:
 				value += term.coefficient * stats.get_stat(term.stat)
 	var water := WaterBending.power(caster as Hero, ability) if caster is Hero else 1.0
-	return maxf(value * effect.power * mastery_multiplier(caster, ability, now, rules) * water, 0.0)
+	return maxf(value * effect.power * mastery_multiplier(caster, ability, now, rules) * water * scheme_multiplier(caster, ability, effect), 0.0)
+
+
+## Water's schemes (2026-12-06, the Water bench port): Moon Stance (W21) +20% healing and
+## shields, Blood Stance (W34) +20% damage, on the hero's Water abilities.
+const SCHEME_BONUS := 0.2
+
+static func scheme_multiplier(caster: Actor, ability: AbilityDef, effect: AbilityEffect) -> float:
+	if not caster is Hero or ability.tree != "Water":
+		return 1.0
+	var p := (caster as Hero).passive
+	if p == &"W21" and effect.kind in [AbilityEffect.Kind.HEAL, AbilityEffect.Kind.HEAL_OVER_TIME, AbilityEffect.Kind.SHIELD]:
+		return 1.0 + SCHEME_BONUS
+	if p == &"W34" and effect.kind in [AbilityEffect.Kind.DAMAGE, AbilityEffect.Kind.DAMAGE_OVER_TIME]:
+		return 1.0 + SCHEME_BONUS
+	return 1.0
 
 
 ## 1 + Mastery × mastery_power_per_point (1 for non-tree abilities).
