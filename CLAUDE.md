@@ -3220,6 +3220,11 @@ User requests after round 7:
   (`AbilityResolver._past_units`, up to 1.5 tiles on).
 - Sheet: `tools/once/air_kit_round8_sheet.ps1`.
 
+- **Blowing a boss's breath back** (branch `feature/water-earth`, 2026-12-06, user request for the demo):
+  a Push that crosses a boss's flame breath during its wind-up (the stagger rule) no longer only
+  interrupts it: the breath still goes off, blown back, its cone 0.45 x as long and 0.6 x as wide
+  (`AirHostRules.deflect`, `DEFLECT_REACH` / `DEFLECT_ANGLE`; event `air_deflect`, "Blown back!"
+  over the boss). Other enemies are still staggered.
 ## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; built 2026-12-06, see **Water bench port**)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
@@ -4188,6 +4193,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-06 | A Push into a boss's flame breath wind-up blows it back (cone 0.45 x as long, 0.6 x as wide) instead of only interrupting it | User request (the demo: "launching gust at the incoming fire, pushing the fire back, and reducing its hitbox"). My numbers; bosses only, other enemies are still staggered. |
 | 2026-12-06 | Water bench port: the approved bench's looks and the Water / Ice kits built (`feature/water-bench`) | User brief, plan and 13 decisions approved ("Go ahead"): tall block = 2+ levels, a sight blocker or a hole; Tidal Resurgence revives at the bench's moment; water from a river within 4 tiles, then the stance, then the pouch; ice from the nearest wet tile on its line, else the pouch; one shared Frozen (next hit shatters for 40 + 1.0 × MagAtk, 4 s lockout, a thaw leaves Wet and a wet tile, bosses too); Wet enemies only (on a wet tile plus 6 s), fire dries it and loses its burn; frozen tiles slow ×1.5; the kit layout; the draft numbers; the retired effects; the bench's values over the sheet's (Pulse 6.5, Jet 6 × 0.5, wet tiles 12 s, Healing Rain 4/5 following the hero, Life Extraction 5, Octopus reach 3, no pillar on Frost Spikes). Mine (listed in the PR): the decisions noted in **Water bench port** (map edge stops waves, foam from the wave's ground, the rope giving way, Water heroes start on Moon, Freeze wets a dry target first, Ice Prison uses the shared Frozen, a simplified Tidal whirl, a blended Life Extraction tint, ground frost on the CPU). |
 | 2026-12-06 | Earth bench: the approved Earth physics on the ten Earth kit abilities, Stone Skin as one plate shader, animation holds and contact frames | User brief and plan approval ("run all five phases without stopping"). See **Earth bench**. My decisions are in the next rows. |
 | 2026-12-06 | Look settings grow with g = M / (180 + M), and the bench's "at the limit" / "from the middle" thresholds read g > 0 / g >= 0.5 | The brief's formula. At 180 the game shows half the difference (the bench showed 18%); at 1000 85%. The Sinkhole's depth is 8, 11, 14, 15 px at 0, 125, 500, 1000 (the doc's "a pixel every 125" would be 16 at 1000). |
