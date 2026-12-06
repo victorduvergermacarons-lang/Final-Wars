@@ -14,10 +14,10 @@ const ALL_LOOKS := [&"W01", &"W02", &"W04", &"W06", &"W09", &"W11", &"W13", &"W1
 
 ## Abilities whose look the port draws so far: their old sprite and code-drawn effects
 ## (FX-16-25/29, FX-13-8/9/20, the RAIN and WET tile modes...) are retired.
-const PORTED := [&"W06", &"W20", &"W11", &"W27", &"W28", &"W19", &"W17", &"W30", &"W31", &"W32", &"W25", &"W26", &"W09"]
+const PORTED := [&"W06", &"W20", &"W11", &"W27", &"W28", &"W19", &"W17", &"W30", &"W31", &"W32", &"W25", &"W26", &"W09", &"W23", &"W29", &"W13", &"W33"]
 
 ## Abilities whose gameplay the water rules run.
-const BY_RULES := [&"W06", &"W20", &"W17", &"W19", &"W28", &"W29", &"W31", &"W27", &"W30", &"W25", &"W26", &"W09"]
+const BY_RULES := [&"W06", &"W20", &"W17", &"W19", &"W28", &"W29", &"W31", &"W27", &"W30", &"W25", &"W26", &"W09", &"W23", &"W13"]
 
 static var _hits := {} ## id -> AbilityDef (the hit copy)
 
@@ -38,6 +38,9 @@ static func prepare(abilities: Dictionary) -> void:
 			var hit: AbilityDef = ab.duplicate(false)
 			hit.id = StringName(String(id) + "_hit")
 			hit.effects = ab.effects.duplicate()
+			if id == &"W13":
+				# The shared Frozen state replaces Ice Prison's own frozen buff.
+				hit.effects = hit.effects.filter(func(ef: AbilityEffect) -> bool: return ef.kind != AbilityEffect.Kind.BUFF)
 			_hits[id] = hit
 		ab.effects = []
 		ab.gameplay_by_rules = true
@@ -78,6 +81,14 @@ static func on_cast(sim: WorldSim, caster: Actor, ability: AbilityDef, to: Vecto
 			_frost_ring(sim, caster, e)
 		&"W09":
 			_frost_spikes(sim, caster, to, e)
+		&"W23":
+			_tidal(sim, caster, e)
+		&"W29":
+			_extraction(sim, caster, e)
+		&"W13":
+			_ice_prison(sim, caster, e)
+		&"W33":
+			_skating(sim, caster, e)
 
 
 static func _dir(caster: Actor, to: Vector2) -> Vector2:
@@ -128,6 +139,8 @@ static func _bench_hitboxes(abilities: Dictionary) -> void:
 	set_hb.call(&"W31", HitboxDef.Shape.TARGETED, {"reach": WaterLook.hit(&"W31", "range")})
 	set_hb.call(&"W25", HitboxDef.Shape.DASH, {"reach": WaterLook.hit(&"W25", "len"), "width": WaterLook.hit(&"W25", "w")})
 	set_hb.call(&"W26", HitboxDef.Shape.SELF_CIRCLE, {"radius": WaterLook.hit(&"W26", "r")})
+	set_hb.call(&"W23", HitboxDef.Shape.SELF_CIRCLE, {"radius": WaterLook.hit(&"W23", "r")})
+	set_hb.call(&"W13", HitboxDef.Shape.SELF_CIRCLE, {"radius": WaterLook.hit(&"W13", "r")})
 	set_hb.call(&"W19", HitboxDef.Shape.TARGETED, {"reach": WaterLook.hit(&"W19", "range")})
 
 
@@ -621,3 +634,149 @@ static func _frost_spikes(sim: WorldSim, caster: Actor, to: Vector2, e: Dictiona
 			for t in tiles:
 				if not s2.wet.is_frozen(t) and not s2.grid.is_water(t):
 					s2.wet.wet_tile(s2.grid, s2.zone, t, s2.now + WaterHostRules.wet_seconds())))
+
+
+# --- Tidal Resurgence (W23, Moon) -----------------------------------------------
+# A wave runs from the caster to each fallen ally within r tiles (Water Pulse's wave, the
+# bench's W23 values); one that a tall block stops bursts there and doesn't reach its ally.
+# A wave that arrives wraps the ally in a vortex of water that revives it at the bench's
+# moment (TIDE_V 15: 30 frames to close, the hold, then 45% of the 24-frame end).
+
+static func _tidal(sim: WorldSim, caster: Actor, e: Dictionary) -> void:
+	var m := _m(e)
+	var r := WaterLook.hit(&"W23", "r", m)
+	var got := []
+	var hold := maxf(roundf(WaterLook.v(&"W23", "colT", m) * WaterLook.FPS), 26.0)
+	var revive_after := WaterHostRules.frames(30.0 + hold + 0.45 * 24.0)
+	for a in sim.ctx.actors.values():
+		if not (a is Hero) or a.alive or a == caster or caster.is_hostile_to(a):
+			continue
+		var d: float = a.move.pos.distance_to(caster.move.pos)
+		if d > r or d < 0.05:
+			continue
+		var dir: Vector2 = (a.move.pos - caster.move.pos) / d
+		var ally: Actor = a
+		var wv := sim.water.add_wave(sim, caster, {
+			"ability": &"W23", "from": caster.move.pos, "dir": dir,
+			"speed": WaterLook.v(&"W23", "speed", m) * WaterLook.FPS / WaterLook.TILE_PX,
+			"len": maxf(0.1, d - WaterHostRules.px(6.0)), "w": WaterHostRules.px(WaterLook.v(&"W23", "ww", m)),
+			"start": WaterHostRules.px(WaterLook.v(&"W23", "start", m)),
+			"delay": WaterHostRules.frames(roundf(WaterLook.v(&"W23", "feedT", m)) + roundf(WaterLook.v(&"W23", "rise", m))),
+			"back": WaterHostRules.px(WaterLook.v(&"W23", "back", m) + 12.0),
+			"bow": WaterHostRules.px(WaterLook.v(&"W23", "bow", m)),
+			"hit": null, "wet_units": false,
+			"on_end": func(s: WorldSim, w: Dictionary) -> void:
+				if w.blocked:
+					return
+				s.emit({"type": "water_state", "state": "tide_wrap", "source": caster.id, "target": ally.id, "at": s.now})
+				s.water.later(s.now + revive_after, func(s2: WorldSim) -> void:
+					if not ally.alive and caster != null:
+						WaterHostRules.apply_hit(s2, caster, hit_of(&"W23"), ally, Vector2.ZERO)
+						for t in _tiles_round(s2, ally.move.pos, 1):
+							s2.wet.wet_tile(s2.grid, s2.zone, t, s2.now + WaterHostRules.wet_seconds())),
+		})
+		got.append([ally.id, wv.stop, wv.blocked])
+	e["allies"] = got
+
+
+static func _tiles_round(sim: WorldSim, p: Vector2, n: int) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var c := MoveState.tile_of(p)
+	for dx in range(-n, n + 1):
+		for dy in range(-n, n + 1):
+			if sim.grid.in_bounds(c + Vector2i(dx, dy)):
+				out.append(c + Vector2i(dx, dy))
+	return out
+
+
+# --- Life Extraction (W29, Blood) ------------------------------------------------
+# Every enemy within r tiles is drained over dur s (6 ticks): 30% of its max health in all,
+# 25% more when Wet; elites and dungeon bosses 5%. The caster's pouch fills up meanwhile. No
+# heal (the user's answer).
+
+const EXTRACT_SHARE := 0.3
+const EXTRACT_ELITE := 0.05
+const EXTRACT_WET := 1.25
+
+
+static func _extraction(sim: WorldSim, caster: Actor, e: Dictionary) -> void:
+	var m := _m(e)
+	var r := WaterLook.hit(&"W29", "r", m)
+	var dur := WaterLook.v(&"W29", "dur", m)
+	var ids := []
+	for u in _enemies(sim, caster):
+		if u.move.pos.distance_to(caster.move.pos) <= r + u.move.radius:
+			ids.append(u.id)
+	e["enemies"] = ids
+	caster.buffs.apply(WaterHostRules.buff("water_extraction"), sim.now, 0.0, caster.id, {"duration": dur})
+	var n := 6
+	for k in n:
+		sim.water.later(sim.now + dur * (k + 1) / n, func(s: WorldSim) -> void:
+			if caster == null or not caster.alive:
+				return
+			for id in ids:
+				var u: Actor = s.get_actor(int(id))
+				if u == null or not u.alive:
+					continue
+				var elite: bool = u is Enemy and ((u as Enemy).def.elite or (u as Enemy).def.dungeon_boss)
+				var share := (EXTRACT_ELITE if elite else EXTRACT_SHARE) * (EXTRACT_WET if WaterHostRules.is_wet(s, u) else 1.0)
+				var events: Array[Dictionary] = []
+				AbilityResolver.deal_damage(s.ctx, caster, u, &"W29", u.current_stats(s.now).hp * share / n, false, events)
+				s._emit_resolved(events)
+			if caster is Hero and (caster as Hero).has_water_pouch():
+				var h := caster as Hero
+				var cap: int = s.rules.water_pouch_capacity
+				h.water = mini(cap, h.water + int(ceil(float(cap) / n))))
+
+
+# --- Ice Prison (W13) ------------------------------------------------------------
+# The hoop rises and spreads (`up` frames), then every enemy within r tiles freezes for dur s,
+# Wet or not (a frozen one is frozen afresh); wet tiles inside freeze; as the frost fades the
+# ground turns wet. Its +25% damage taken is dropped (the shared Frozen state).
+
+static func _ice_prison(sim: WorldSim, caster: Actor, e: Dictionary) -> void:
+	var m := _m(e)
+	var r := WaterLook.hit(&"W13", "r", m)
+	var dur := WaterLook.hit(&"W13", "dur", m)
+	var t1 := sim.now + WaterHostRules.frames(roundf(WaterLook.v(&"W13", "up", m)) + 4.0)
+	sim.water.later(t1, func(s: WorldSim) -> void:
+		if not caster.alive:
+			return
+		var c := caster.move.pos
+		for u in _enemies(s, caster):
+			if u.move.pos.distance_to(c) <= r + u.move.radius:
+				WaterHostRules.apply_hit(s, caster, hit_of(&"W13"), u, Vector2.ZERO)
+				u.buffs.remove(&"water_frozen")
+				u.buffs.remove(&"water_freeze_lockout")
+				s.water.freeze_unit(s, caster, u, false, dur)
+		_tiles_in_circle(s, c, r + WaterHostRules.px(10.0), func(t: Vector2i) -> void: s.wet.freeze_wet(t, s.now, c))
+		s.water.later(s.now + 150.0 / WaterLook.FPS * 0.65, func(s2: WorldSim) -> void:
+			_tiles_in_circle(s2, c, r + WaterHostRules.px(4.0), func(t: Vector2i) -> void:
+				if not s2.wet.is_frozen(t) and not s2.grid.is_water(t):
+					s2.wet.wet_tile(s2.grid, s2.zone, t, s2.now + WaterHostRules.wet_seconds()))))
+
+
+# --- Ice Skating (W33) -----------------------------------------------------------
+# A toggle (its buff: 20% faster, gliding over water); while it lasts the pouch pays 1 water a
+# second; out of water it ends. The water it crosses is drawn frozen (look only).
+
+const SKATE_WATER_PER_SECOND := 1.0
+
+
+static func _skating(sim: WorldSim, caster: Actor, e: Dictionary) -> void:
+	if not caster.buffs.has(&"ice_skating", sim.now):
+		return
+	for x in sim.water.entities:
+		if x.kind == "skate" and int(x.caster) == caster.id and not x.done:
+			return
+	sim.water.entities.append({"kind": "skate", "caster": caster.id, "next": sim.now + 1.0, "done": false,
+			"tick": func(s: WorldSim, x: Dictionary) -> void:
+				var c: Actor = s.get_actor(int(x.caster))
+				if c == null or not c.alive or not c.buffs.has(&"ice_skating", s.now):
+					x.done = true
+					return
+				if s.now >= float(x.next):
+					x.next = float(x.next) + 1.0 / SKATE_WATER_PER_SECOND
+					if c is Hero and not take_water(s, c, 1):
+						c.buffs.remove(&"ice_skating")
+						x.done = true})

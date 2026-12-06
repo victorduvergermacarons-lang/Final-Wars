@@ -59,6 +59,7 @@ func _run() -> void:
 	world = game.session.world
 	hero = world.heroes()[0]
 	world.rules.game_speed = 0.000001 # the harness ticks the host itself
+	world.rules.timing_bars_enabled = false # ultimates go off on the press, as in the bench
 	world.move_hero(hero.id, z.id, Vector2i(3, 4))
 	await _frames(4)
 	sim = world.zone_of(hero.id)
@@ -135,6 +136,10 @@ func _play(shot: Dictionary) -> void:
 	if int(shot.get("stance", 1)) == 2:
 		hero.stance = 2
 		hero.stance_water = WaterBending.full(2)
+	for k in shot.get("down", []):
+		var q: Actor = units[k]
+		q.hp = 0.0
+		q.alive = false
 	var aim := _aim_of(shot)
 	hero.facing_angle = (aim - hero.move.pos).angle()
 	await _frames(2)

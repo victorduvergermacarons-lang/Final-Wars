@@ -42,6 +42,10 @@ var kinds := {
 	&"W25": IceSlideLook,
 	&"W26": FrostRingLook,
 	&"W09": FrostSpikesLook,
+	&"W23": TidalLook,
+	&"W29": ExtractionLook,
+	&"W13": IcePrisonLook,
+	&"W33": SkatingLook,
 }
 
 
@@ -95,6 +99,9 @@ func on_events(events: Array) -> void:
 				if mine != null:
 					(mine as WaterArmsLook).add_cast(ev)
 					continue
+			# Ice Skating is a toggle: one look per skater, which ends with the buff.
+			if k == SkatingLook and _look_of(&"W33", int(ev.get("source", -1))) != null:
+				continue
 			if k != null:
 				var look: WaterKind = k.new()
 				look.setup(self, ev)
