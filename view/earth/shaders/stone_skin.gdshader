@@ -40,12 +40,11 @@ void vertex() {
 	code = COLOR;
 }
 
-vec4 at(sampler2D tex, ivec2 base, int dx, int dy) {
-	int x = dx + feet_x;
-	int y = dy + feet_y;
-	if (x < 0 || y < 0 || x >= cell || y >= cell) return vec4(0.0);
-	return texelFetch(tex, base + ivec2(x, y), 0);
-}
+// Pixel (dx, dy) of the frame (feet at 0, 0), transparent outside its cell. A macro
+// read in fragment(): the built-in TEXTURE can't be passed to a function on every
+// renderer.
+#define AT(DX, DY) ((DX) + feet_x < 0 || (DY) + feet_y < 0 || (DX) + feet_x >= cell || (DY) + feet_y >= cell \
+		? vec4(0.0) : texelFetch(TEXTURE, base + ivec2((DX) + feet_x, (DY) + feet_y), 0))
 
 bool opaque(vec4 c) { return c.a > 8.0 / 255.0; }
 float lum(vec3 c) { return dot(c * 255.0, vec3(0.3, 0.59, 0.11)); }
@@ -64,44 +63,6 @@ vec3 ramp(float l) {
 	return mix(GR[i], GR[i + 1], x - float(i));
 }
 
-// The stone colour (0-255) of opaque pixel (dx, dy) of plate p.
-vec3 stone(sampler2D tex, ivec2 base, int dx, int dy, int p) {
-	vec4 c = at(tex, base, dx, dy);
-	vec3 rgb = c.rgb * 255.0;
-	float l = lum(c.rgb);
-	if (l < 12.0) return rgb;
-	int pv = plate_v();
-	int ry = brick_row(dy);
-	int y0 = ry * pv - 400;
-	int x0 = brick_col(dx, dy) * plate_w - 400 - (ry & 1) * (plate_w >> 1);
-	int b = band_of(dy);
-	float sum = 0.0;
-	float n = 0.0;
-	for (int j = 0; j < 8; j++) {
-		if (j >= pv) break;
-		int yy = y0 + j;
-		if (band_of(yy) != b) continue;
-		for (int i = 0; i < 8; i++) {
-			if (i >= plate_w) break;
-			vec4 q = at(tex, base, x0 + i, yy);
-			float lq = lum(q.rgb);
-			if (opaque(q) && lq >= 12.0) {
-				sum += lq;
-				n += 1.0;
-			}
-		}
-	}
-	float m = 0.4 * sum / max(n, 1.0) + 0.6 * l;
-	vec3 col = ramp(m) * (1.0 + (earth_hash(float(p), 7.0, 3.0) - 0.5) * 0.08);
-	bool sr = plate_id(dx + 1, dy) != p && opaque(at(tex, base, dx + 1, dy));
-	bool sd = plate_id(dx, dy + 1) != p && opaque(at(tex, base, dx, dy + 1));
-	bool su = plate_id(dx, dy - 1) != p && opaque(at(tex, base, dx, dy - 1));
-	bool sl = plate_id(dx - 1, dy) != p && opaque(at(tex, base, dx - 1, dy));
-	if (sr || sd) col *= 0.72;
-	else if (su || sl) col = min(col * 1.07, vec3(255.0));
-	return mix(rgb, col, tint);
-}
-
 // How far plate p of a band that began forming `t` frames ago has flown (0 to 1).
 float arrived(int p, float seed, float t) {
 	float dl = earth_hash(float(p), seed, 1.0) * stagger;
@@ -117,7 +78,7 @@ void fragment() {
 	ivec2 l = texel - base;
 	int dx = l.x - feet_x;
 	int dy = l.y - feet_y;
-	vec4 c = at(TEXTURE, base, dx, dy);
+	vec4 c = AT(dx, dy);
 	// The pixel's owner: itself if opaque, else the opaque neighbour whose rim it is.
 	int ox = dx;
 	int oy = dy;
@@ -125,21 +86,58 @@ void fragment() {
 	if (!opaque(c)) {
 		if (dy > 0) {
 			ox = 9999;
-		} else if (opaque(at(TEXTURE, base, dx - 1, dy))) {
+		} else if (opaque(AT(dx - 1, dy))) {
 			ox = dx - 1;
-		} else if (opaque(at(TEXTURE, base, dx + 1, dy))) {
+		} else if (opaque(AT(dx + 1, dy))) {
 			ox = dx + 1;
-		} else if (opaque(at(TEXTURE, base, dx, dy + 1))) {
+		} else if (opaque(AT(dx, dy + 1))) {
 			oy = dy + 1;
 		} else {
 			ox = 9999;
 		}
 		rim = ox != 9999;
 	}
+	// The stone colour (0-255) of an opaque pixel: 40% its plate's average brightness
+	// and 60% its own through the ramp, the plate's shade, seams and lit edges, tint.
+	vec3 st = c.rgb * 255.0;
+	float lc = lum(c.rgb);
+	if (opaque(c) && lc >= 12.0) {
+		int p0 = plate_id(dx, dy);
+		int pv = plate_v();
+		int ry = brick_row(dy);
+		int y0 = ry * pv - 400;
+		int x0 = brick_col(dx, dy) * plate_w - 400 - (ry & 1) * (plate_w >> 1);
+		int b0 = band_of(dy);
+		float sum = 0.0;
+		float n = 0.0;
+		for (int j = 0; j < 8; j++) {
+			if (j >= pv) break;
+			int yy = y0 + j;
+			if (band_of(yy) != b0) continue;
+			for (int i = 0; i < 8; i++) {
+				if (i >= plate_w) break;
+				vec4 q = AT(x0 + i, yy);
+				float lq = lum(q.rgb);
+				if (opaque(q) && lq >= 12.0) {
+					sum += lq;
+					n += 1.0;
+				}
+			}
+		}
+		float m = 0.4 * sum / max(n, 1.0) + 0.6 * lc;
+		vec3 col0 = ramp(m) * (1.0 + (earth_hash(float(p0), 7.0, 3.0) - 0.5) * 0.08);
+		bool sr = plate_id(dx + 1, dy) != p0 && opaque(AT(dx + 1, dy));
+		bool sd = plate_id(dx, dy + 1) != p0 && opaque(AT(dx, dy + 1));
+		bool su = plate_id(dx, dy - 1) != p0 && opaque(AT(dx, dy - 1));
+		bool sl = plate_id(dx - 1, dy) != p0 && opaque(AT(dx - 1, dy));
+		if (sr || sd) col0 *= 0.72;
+		else if (su || sl) col0 = min(col0 * 1.07, vec3(255.0));
+		st = mix(st, col0, tint);
+	}
 	if (mode == 1) {
 		int want = int(round(code.r * 255.0)) * 100000 + int(round(code.g * 255.0)) * 300 + int(round(code.b * 255.0));
 		if ((!opaque(c) && !rim) || plate_id(ox, oy) != want) discard;
-		COLOR = vec4((rim ? OUTL1 : stone(TEXTURE, base, dx, dy, want)) / 255.0, 1.0);
+		COLOR = vec4((rim ? OUTL1 : st) / 255.0, 1.0);
 	} else {
 		COLOR = c;
 		if (!opaque(c) && !rim) {
@@ -149,7 +147,7 @@ void fragment() {
 			float t = band_val(band_t, b);
 			int p = plate_id(ox, oy);
 			if (t >= 0.0 && arrived(p, band_val(band_seed, b), t) >= 1.0) {
-				vec3 col = rim ? OUTL1 : stone(TEXTURE, base, dx, dy, p);
+				vec3 col = rim ? OUTL1 : st;
 				if (!rim && crack_band == b && earth_hash(float(dx), float(dy), 9.0 + float((int(crack_t) >> 2) & 1)) < 0.28) {
 					col = OUTL1;
 				}
