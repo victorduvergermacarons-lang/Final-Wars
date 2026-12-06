@@ -3084,6 +3084,8 @@ system. Checklist: `docs/playtest-checklist-earth-bench.md`; screenshots beside 
   Sinkhole's and Seismic Blast's waits draw no red telegraph (`AbilityDef.quiet_telegraph`): their rumble and cracks
   show it. A taunt event now says how long it lasts; an Earth taunt (Seismic Stomp) puts a red "!" over the enemy
   for that long (`EarthEffects.taunted`).
+- **Stance looks:** Earth's five stances draw nothing of their own (`stance_looks` "none"): the stance look is the
+  Stone Skin shell.
 - **Removed:** the sprite effects these abilities used (the rock sprite and rock_impact on Rock Throw, taunt_area on
   Seismic Stomp, stomp_ring on Earth Leap's landing, sinkhole_sand, quake_cracks), Stone Skin's stone_shatter end animation and the stone recolours.
 - **Provisional** (still being tuned on the bench, shown as they stand): Stone Fist, Stone Fist into a pillar, Rock Throw
@@ -4014,6 +4016,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 | 2026-12-06 | Unbreakable forms faster than Stone Skin (0.2 s, stagger 0.3) with its glint at frame 12; a hit throws a rock back at the attacker | Its 3 s would otherwise be half spent forming; the thrown rock shows the reflected damage. |
 | 2026-12-06 | Sinkhole hits at 0.47 s and Seismic Blast at 1.0 s, without red telegraphs (`quiet_telegraph`); Earthquake hits each enemy as its wave reaches it | So the damage lands when the ground moves; the rumble and cracks are the warning. Stepping out of Earthquake's cone before the wave arrives dodges it. |
 | 2026-12-06 | On ground at level 0 the Sinkhole's hole stays open for the host's 2 s | The terrain system can't go below 0, so the map doesn't drop there; the hole is look only on such ground. |
+| 2026-12-06 | Earth's five stances draw nothing of their own (stance look "none") | The doc: no stance visuals for Earth or Quake; the stance look is the Stone Skin shell. Without the old recolours they had fallen back to the faint "not approved" ring. |
 | 2026-12-06 | A taunt event carries its seconds; an Earth taunt draws a red "!" over the enemy | Taunts aren't in snapshots; the event reaches every client, so the mark is built from it, as the doc keeps the "!" and drops the red area. |
 | 2026-12-06 | Air kit round 3: Storm Front on Air's Square hold, Airflow replaces Gust on Air's Triangle held; Gale: Wind Fists / hold Vortex, Air Blade / hold Wind Snare, Wind Walk / hold Weightless (its circle shown while held) on Cross; the Gale ultimate opens a 45 s Suffocation state (Suffocate, Pressure Lock, Stolen Breath on Square, Triangle, Circle); Wind Walk lands short of a blocked spot | User requests and answers (45 s; that button layout; Cross keeps Wind Walk). Mine: Suffocating Grip (A26) becomes the ultimate that opens the state (60 s cooldown, the old ultimate's bar); Suffocate a 12 s ordinary ability; the circle shown whole, not growing; a blocked blink stops at the nearest free spot on its line. See **Air kit round 3**. |
 | 2026-12-06 | A boar in Greenfields at (6, 27), by the Millbrook gate, so quest 1-01's 2 boars can be found; Millbrook keeps its 1 wolf and 1 boar | User request (none added in Millbrook). Mine: the tile, 7 tiles from the nearest wolves. Kill objectives count in any zone. |
