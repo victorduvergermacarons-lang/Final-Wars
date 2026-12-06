@@ -216,3 +216,14 @@ func test_a_channelled_air_ability_starts_its_air_once() -> void:
 	for i in 50:
 		starts += world.step().filter(func(e): return e.has("air")).size()
 	assert_eq(starts, 1)
+
+
+func test_wind_walk_aimed_at_an_enemy_lands_short_of_it() -> void:
+	# 2026-12-06 (user): Wind Walk sometimes went nowhere: a spot that wasn't free (a
+	# unit, a wall) made it whiff. It now lands as far along its line as it can.
+	var foe := _foe(Vector2(5, 0))
+	var start := hero.move.pos
+	assert_eq(_cast(&"A14", foe.move.pos), AbilityResolver.Result.OK)
+	_run(0.1)
+	assert_gt(hero.move.pos.distance_to(start), 2.5, "it blinked")
+	assert_lt(hero.move.pos.distance_to(foe.move.pos), 2.0, "up to the enemy")

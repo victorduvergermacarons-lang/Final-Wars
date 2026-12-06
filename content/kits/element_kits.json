@@ -66,18 +66,18 @@
 			"modes": ["Air", "Gale"],
 			"flight": "A09",
 			"Air": {
-				"X": {"tap": "A24"},
-				"Y": {"tap": "A05", "held": "A02", "held_aim": "enemy"},
+				"X": {"tap": "A24", "hold": "A17"},
+				"Y": {"tap": "A05", "held": "A25"},
 				"A": {"tap": "A03"},
 				"B": {"tap": "A01", "hold": "A16", "hold_aim": "enemy"},
 				"ultimate": "A15"
 			},
 			"Gale": {
-				"X": {"tap": "A14", "hold": "A20", "while_buff": {"suffocating": {"held": "A26"}}},
-				"Y": {"held": "A25"},
-				"A": {},
-				"B": {"tap": "A13", "hold": "A10"},
-				"ultimate": "A12"
+				"X": {"tap": "A24", "hold": "A06", "while_buff": {"suffocating": {"tap": "A12"}}},
+				"Y": {"tap": "A22", "hold": "A04", "while_buff": {"suffocating": {"tap": "A18"}}},
+				"A": {"tap": "A14", "hold": "A20", "hold_full": true},
+				"B": {"tap": "A13", "hold": "A10", "while_buff": {"suffocating": {"tap": "A07"}}},
+				"ultimate": "A26"
 			}
 		}
 	}

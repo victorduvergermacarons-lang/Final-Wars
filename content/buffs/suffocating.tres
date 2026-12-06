@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_buff")
 id = &"suffocating"
-display_name = "Suffocate"
-duration_seconds = 10
+display_name = "Suffocation"
+duration_seconds = 45

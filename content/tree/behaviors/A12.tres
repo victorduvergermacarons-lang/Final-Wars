@@ -27,7 +27,6 @@ script = ExtResource("d")
 id = &"A12"
 targeting = 1
 mana_cost = 15.0
-ultimate = true
 ranged = true
 channel_seconds = 3.0
 channel_tick_seconds = 1.0

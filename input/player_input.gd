@@ -1253,7 +1253,8 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		var g := _growing(p)
 		if g.is_empty():
 			return false
-		ability = (g.ability as AbilityDef).sized(g.size)
+		# A hold whose area doesn't grow shows it whole (Weightless, 2026-12-06).
+		ability = g.ability if p.entry.get("hold_full", false) else (g.ability as AbilityDef).sized(g.size)
 	if p.entry.get("hold_aim", "") != "":
 		point = aim_point_for(hero, ability, str(p.entry.hold_aim))
 	elif p.entry.get("forward", false):

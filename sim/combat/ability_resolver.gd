@@ -368,6 +368,8 @@ static func _apply_effect(ctx: CombatContext, caster: Actor, ability: AbilityDef
 				if effect.kind == AbilityEffect.Kind.LEAP and effect.base_amount > 0.0:
 					var d := spot - caster.move.pos
 					spot -= (d.normalized() if d.length() > 0.001 else Vector2.RIGHT) * effect.base_amount
+				if caster.alive and Hitbox.free_spot(ctx, caster, spot) != "":
+					spot = _nearest_free_on_line(ctx, caster, spot)
 				if not caster.alive or Hitbox.free_spot(ctx, caster, spot) != "":
 					events.append({"type": "whiff", "source": caster.id, "ability": ability.id, "tile": MoveState.tile_of(spot)})
 					return
@@ -850,3 +852,19 @@ static func _share_support_threat(ctx: CombatContext, caster: Actor, target: Act
 	var share := total_threat * defense_threat_multiplier(ctx, caster) / enemies.size()
 	for enemy in enemies:
 		enemy.threat.add(caster.id, share)
+
+
+## The free spot nearest `spot` on the line back to the caster (2026-12-06, user: Wind
+## Walk sometimes went nowhere when aimed at a wall, a prop or an enemy): a blink or
+## leap lands as far along its line as it can. `spot` itself if nothing on the line is free.
+static func _nearest_free_on_line(ctx: CombatContext, caster: Actor, spot: Vector2) -> Vector2:
+	var from := caster.move.pos
+	var length := from.distance_to(spot)
+	var step := 0.1
+	var d := length - step
+	while d > 0.3:
+		var p := from + (spot - from) * (d / length)
+		if Hitbox.free_spot(ctx, caster, p) == "":
+			return p
+		d -= step
+	return spot

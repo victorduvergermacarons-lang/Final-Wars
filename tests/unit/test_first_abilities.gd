@@ -419,10 +419,10 @@ func test_each_ability_has_the_planned_hitbox() -> void:
 		"F11": H.NONE, "F12": H.RECT, "F17": H.TARGETED, "F18": H.SELF_CIRCLE, "W13": H.SELF_CIRCLE,
 		"W23": H.SELF_CIRCLE, "E06": H.CIRCLE, "E27": H.NONE, "E11": H.CONE, "E20": H.TILES, "E26": H.LEAP,
 		"A09": H.NONE, "A10": H.SELF_CIRCLE, "A12": H.TARGETED, "A13": H.SELF_CIRCLE, "A24": H.CONE, "A25": H.RECT,
-		"A26": H.TARGETED,
+		"A26": H.NONE, # the Gale ultimate (2026-12-06)
 		# air physics (2026-11-30)
 		"A04": H.PROJECTILE, "A06": H.CIRCLE, "A07": H.TARGETED, "A11": H.CIRCLE, "A14": H.BLINK, "A15": H.SELF_CIRCLE,
-		"A16": H.TARGETED, "A17": H.CIRCLE, "A18": H.CIRCLE, "A19": H.NONE, "A20": H.NONE, "A22": H.PROJECTILE}
+		"A16": H.TARGETED, "A17": H.CIRCLE, "A18": H.CIRCLE, "A19": H.NONE, "A20": H.SELF_CIRCLE, "A22": H.PROJECTILE}
 	assert_eq(want.size(), FIRST.size())
 	for id in FIRST:
 		var hb: HitboxDef = _a(id).hitbox

@@ -3006,6 +3006,30 @@ air branch's Air Step glide and Air Scooter ride kept on 2026-12-01 morning.
 - Sheet: `tools/once/air_kit_round1_sheet.ps1`, `air_kit_round2_sheet.ps1`. Tests in `test_element_kits.gd`,
   `test_air_abilities.gd`.
 
+## Air kit round 3, the Suffocation state (branch `feature/stances-ultimates`, 2026-12-06)
+
+User requests and answers. Replaces round 1's table:
+
+| Air | Square | Triangle | Cross | Circle | Ultimate |
+|---|---|---|---|---|---|
+| Air | Wind Fists · hold Storm Front | Air Blast · held Airflow | Air Step | Air Palm · hold Updraft | Hurricane |
+| Gale | Wind Fists · hold Vortex | Air Blade · hold Wind Snare | Wind Walk · hold Weightless | Cyclone Spin · hold Tornado | Suffocating Grip (A26) |
+
+- **Gust (A02)** is off the buttons: Airflow (A25) took its place on Air's Triangle held.
+- **The Suffocation state:** the Gale ultimate (A26, renamed in effect only: a self cast,
+  60 s cooldown, the ultimate's timing bar) puts the `suffocating` buff on the hero for 45 s;
+  meanwhile Gale's Square is **Suffocate** (A12, now an ordinary 3 s choke, 12 s cooldown),
+  Triangle **Pressure Lock** (A18) and Circle **Stolen Breath** (A07); Cross keeps Wind Walk /
+  Weightless (kit `while_buff`). The old held drain (Suffocating Grip's) is off the buttons.
+- **Weightless** shows its whole 4-tile circle round the hero in red while Cross is held (kit
+  key `hold_full`; its hitbox is a 4-tile self circle for the preview; the party within 4
+  tiles glides, `AirHostRules.WEIGHTLESS_TILES`).
+- **Wind Walk fix:** a blink or leap aimed at a spot that isn't free (a unit, a wall, a prop)
+  used to whiff, paid; it now lands at the free spot nearest its aim on its line
+  (`AbilityResolver._nearest_free_on_line`).
+- Sheet: `tools/once/air_kit_round3_sheet.ps1`. Tests in `test_element_kits.gd`,
+  `test_stance_ultimates.gd`, `test_air_abilities.gd`.
+
 ## The Water redesign plan (branch `feature/stances-ultimates`, 2026-12-02; not built yet)
 
 User design: Water on two stances (Water: heals, damage and area control; Ice: quicker, more
@@ -3908,6 +3932,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-06 | Air kit round 3: Storm Front on Air's Square hold, Airflow replaces Gust on Air's Triangle held; Gale: Wind Fists / hold Vortex, Air Blade / hold Wind Snare, Wind Walk / hold Weightless (its circle shown while held) on Cross; the Gale ultimate opens a 45 s Suffocation state (Suffocate, Pressure Lock, Stolen Breath on Square, Triangle, Circle); Wind Walk lands short of a blocked spot | User requests and answers (45 s; that button layout; Cross keeps Wind Walk). Mine: Suffocating Grip (A26) becomes the ultimate that opens the state (60 s cooldown, the old ultimate's bar); Suffocate a 12 s ordinary ability; the circle shown whole, not growing; a blocked blink stops at the nearest free spot on its line. See **Air kit round 3**. |
 | 2026-12-06 | A boar in Greenfields at (6, 27), by the Millbrook gate, so quest 1-01's 2 boars can be found; Millbrook keeps its 1 wolf and 1 boar | User request (none added in Millbrook). Mine: the tile, 7 tiles from the nearest wolves. Kill objectives count in any zone. |
 | 2026-12-06 | Enemies come back 2 min after dying (was 30-60 s), and every dead enemy comes back at once when no hero is in its zone | User request. Mine: the 2 min is the `EnemyDef` default and replaces the shorter timers (Brute, Skirmisher, Husk, Hound, Stag); longer ones stay (Grizzlehide 5 min, the drake 15 min); not in dungeons (their copies keep their rules) nor for debug spawns and summoned adds; a sleeping zone makes them due and they appear on its first tick awake (`WorldSim._respawn_when_empty`). Tests in `test_zone_sleep.gd`. |
 | 2026-12-06 | One job per progression system: quest unlocks decide which abilities you have; ranks 1-5 (from fights) how good each is; tree Mastery is a stat from gear and item growth only; gear and growth the build; level the XP pacing that applies growth | User approval of my proposal. Removed for element abilities: scrolls, the learning slot, AP, Mastery Required, prerequisites, Mastery on Learn and per-use Mastery; weapons and their trees removed. Stats, potions, buffs, charges, passives, stance water and timing bars unchanged. See `docs/plan-playtest-2026-12-13.md`. |

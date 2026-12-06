@@ -84,7 +84,7 @@ func test_an_ultimate_keeps_its_timing_bar_while_combat_is_instant() -> void:
 
 
 func test_every_ultimate_has_a_bar_and_a_cooldown() -> void:
-	for id in ["F18", "F17", "W23", "W13", "E27", "E20", "A15", "A12"]:
+	for id in ["F18", "F17", "W23", "W13", "E27", "E20", "A15", "A26"]:
 		var a := _a(id)
 		assert_true(a.ultimate, id)
 		assert_not_null(a.timing_bar, "%s has a timing bar" % id)

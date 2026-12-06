@@ -173,6 +173,8 @@ static func entry(hero: Hero, slot: int, mode: int) -> Dictionary:
 		out.seconds = float(raw.seconds) # its own hold time (Earth Leap)
 	if raw.has("min"):
 		out.min = float(raw.min)
+	if raw.get("hold_full", false):
+		out.hold_full = true # its area shown whole while held, not growing (Weightless)
 	for key in ["tap_aim", "hold_aim", "held_aim"]:
 		if raw.has(key):
 			out[key] = str(raw[key]) # "enemy" or "self" (2026-11-30)
