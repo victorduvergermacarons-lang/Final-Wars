@@ -24,7 +24,8 @@ const KINDS := {
 ## Host events the looks follow besides their own: a punched pillar sliding
 ## (pillar_slide, then terrain per tile, pushed when it crashes), pillars coming down.
 ## Damage cracks a stone-skinned hero's top band (StoneSkin).
-const FOLLOWED := ["hold_end", "pillar_slide", "terrain", "terrain_end", "pushed", "damage"]
+## A taunt by an Earth ability (Seismic Stomp) puts a red "!" over the enemy.
+const FOLLOWED := ["hold_end", "pillar_slide", "terrain", "terrain_end", "pushed", "damage", "taunt"]
 
 var sim := EarthSim.new()
 ## Stone Skin and Unbreakable on the heroes.
@@ -37,6 +38,8 @@ var _items: Array = []
 var _looks := {}
 ## Actors by id this frame (kinds follow their caster or target).
 var actors := {}
+## Enemies an Earth taunt holds: id -> frames left (the red "!", WorldView).
+var taunted := {}
 ## Low graphics: no outer heave ring, no crest chunks.
 var low := false
 ## Stepped by hand (benches): the world view leaves the stepping to them.
@@ -74,6 +77,10 @@ static func has_look(id: StringName) -> bool:
 func on_event(e: Dictionary) -> void:
 	var data: Dictionary = e.get("earth", {})
 	var type := str(e.get("type", ""))
+	if type == "taunt":
+		if has_look(StringName(str(e.get("ability", "")))):
+			taunted[int(e.get("target", -1))] = roundi(float(e.get("seconds", 3.0)) * 60.0)
+		return
 	if type == "damage":
 		var tgt := int(e.get("target", -1))
 		var unbroken := false
@@ -198,13 +205,17 @@ func _step() -> void:
 		for tile in k.jit:
 			sim.jit[tile] = true
 	kinds = kinds.filter(func(k): return not k.done)
+	for id in taunted.keys():
+		taunted[id] -= 1
+		if taunted[id] <= 0 or not actors.has(id) or not actors[id].alive:
+			taunted.erase(id)
 	stone.step()
 	sim.step()
 
 
 ## Whether anything is playing or showing.
 func active() -> bool:
-	return not kinds.is_empty() or not sim.idle() or not stone.heroes.is_empty()
+	return not kinds.is_empty() or not sim.idle() or not stone.heroes.is_empty() or not taunted.is_empty()
 
 
 # --- Drawing ----------------------------------------------------------------------

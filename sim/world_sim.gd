@@ -3353,6 +3353,13 @@ func _land_chain_hops() -> void:
 			continue
 		var ability: AbilityDef = h.ability
 		var events: Array[Dictionary] = []
+		if h.has("wave"):
+			# Earthquake's wave reaches it: hit if it hasn't stepped out of the shape.
+			if HitboxResolver.in_wave(ability, h.wave, target):
+				AbilityResolver.apply_effects(ctx, caster, ability, target, events)
+				for e in events:
+					emit(e)
+			continue
 		events.append({"type": "chain", "source": caster.id, "from": int(h.from), "target": target.id, "ability": ability.id})
 		AbilityResolver.apply_effects(ctx, caster, ability, target, events)
 		for e in events:

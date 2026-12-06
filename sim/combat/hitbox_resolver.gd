@@ -209,6 +209,19 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 	ctx.continuous = false
 
 
+## Seconds after the cast a wave (AbilityDef.wave_speed) reaches a unit `d` tiles away.
+static func wave_delay(ability: AbilityDef, d: float) -> float:
+	return ability.wave_start + maxf(0.0, d - 1.0) / ability.wave_speed
+
+
+## Whether a unit is still inside a wave's shape (cast origin, direction, reach).
+static func in_wave(ability: AbilityDef, wave: Array, a: Actor) -> bool:
+	var hb := ability.hitbox
+	if hb.shape == HitboxDef.Shape.CONE:
+		return Hitbox.in_cone(wave[0], wave[1], wave[2], hb.angle, a.move.pos, a.move.radius)
+	return Hitbox.in_rect(wave[0], wave[1], wave[2], hb.width, a.move.pos, a.move.radius)
+
+
 ## A chained hit (Lightning Bolt): from `first`, jumps to the nearest affected unit
 ## not yet hit within chain_range, up to chain_count times (a "chain" event per jump).
 ## The time between two hops of a chained hit (Lightning Bolt's ricochet).
@@ -267,6 +280,16 @@ static func hit_shape(ctx: CombatContext, caster: Actor, ability: AbilityDef, or
 		if not victims.has(locked):
 			victims.append(locked)
 		nearest = locked
+	if ability.wave_speed > 0.0:
+		# A travelling wave (Earthquake): each victim when it reaches them
+		# (WorldSim._land_chain_hops checks they are still in the shape).
+		for v in victims:
+			var d := v.move.pos.distance_to(origin)
+			ctx.chain_hops.append({"caster": caster.id, "ability": ability, "from": -1, "target": v.id,
+					"at": ctx.now + wave_delay(ability, d), "wave": [origin, dir, reach]})
+		AbilityResolver.apply_area_effects(ctx, caster, ability,
+				Hitbox.tiles_in(ctx.grid, shape_outline(ctx, caster, ability, point)), events)
+		return
 	ctx.first_victim = nearest
 	_apply_all(ctx, caster, ability, victims, events, MoveState.tile_of(point))
 	ctx.first_victim = null

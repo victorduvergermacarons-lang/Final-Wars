@@ -81,6 +81,7 @@ var _overlay: Array[Callable] = []
 ## Labels queued the same way: {pos, text, color, size, boxed}. Drawn after the
 ## overlay, nudged up so no two overlap.
 var _labels: Array = []
+const TAUNT_MARK_COLOR := Color(1.0, 0.22, 0.18)
 ## Screenshot benches: no names, bars, markers or labels over the world.
 var bare := false
 
@@ -669,7 +670,7 @@ func _draw() -> void:
 	_draw_talk_prompt()
 	if bare:
 		_overlay.clear()
-		_labels.clear()
+		_labels = _labels.filter(func(l): return l.color == TAUNT_MARK_COLOR) # the look's "!" stays
 	for f in _overlay:
 		f.call()
 	if debug_rope_points or debug_rope_path:
@@ -1278,6 +1279,7 @@ func _draw_actor(a: Actor) -> void:
 				_draw_label(top + Vector2(0, -16), "Elite %s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.85, 0.3, alpha))
 			else:
 				_draw_label(top + Vector2(0, -16), "%s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.8, 0.8, alpha))
+			_draw_taunted(a, top + Vector2(0, -32))
 			_draw_bar(top + Vector2(-14, -10), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
 			_draw_cast_bar(a, feet, now)
 			if edef.flying and not (a as Enemy).airborne(now):
@@ -1286,6 +1288,7 @@ func _draw_actor(a: Actor) -> void:
 		if edef.training_dummy:
 			_draw_dummy(feet, alpha)
 			_draw_label(body + Vector2(0, -26), a.display_name, Color(1, 0.9, 0.75, alpha))
+			_draw_taunted(a, body + Vector2(0, -42))
 			if a.alive:
 				_draw_bar(body + Vector2(-14, -20), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
 			return
@@ -1307,6 +1310,7 @@ func _draw_actor(a: Actor) -> void:
 			_draw_label(body + Vector2(0, -32), "Elite %s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.85, 0.3, alpha))
 		else:
 			_draw_label(body + Vector2(0, -26), "%s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.8, 0.8, alpha))
+		_draw_taunted(a, body + Vector2(0, -42 if not edef.elite else -48))
 	if a.alive:
 		var max_hp := a.current_stats(now).hp
 		_draw_bar(body + Vector2(-14, -20), 28, a.hp / maxf(max_hp, 1.0), Color(0.2, 0.85, 0.3))
@@ -1593,6 +1597,13 @@ func _draw_outlines(grid: GridModel) -> void:
 		var poly: PackedVector2Array = client.aim.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
 			_draw_ground_poly(grid, poly, client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR))
+
+
+## A red "!" over an enemy an Earth taunt holds (Seismic Stomp; EarthEffects.taunted).
+## Drawn even in a bare bench view (it is part of the look).
+func _draw_taunted(a: Actor, pos: Vector2) -> void:
+	if earth.taunted.has(a.id):
+		_labels.append({"pos": pos, "text": "!", "color": TAUNT_MARK_COLOR, "size": 18, "boxed": false})
 
 
 ## A telegraph whose ability shows its own wait (AbilityDef.quiet_telegraph).

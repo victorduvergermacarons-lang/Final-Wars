@@ -221,6 +221,12 @@ var sheet_hitbox: HitboxDef
 ## tiles, up to chain_count more times (Lightning Bolt).
 @export var chain_count: int = 0
 @export var chain_range: float = 4.0
+## A cone or rectangle that travels as a wave (Earthquake, earth bench): each unit
+## it catches is hit wave_start seconds after the cast plus max(0, d - 1) /
+## wave_speed (d its distance in tiles), if it is still in the shape then.
+## wave_speed 0 = everyone at once.
+@export var wave_start: float = 0.0
+@export var wave_speed: float = 0.0
 
 
 ## Extra levels for holding its button seconds (0 if it isn't charged).
