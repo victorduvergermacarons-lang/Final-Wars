@@ -82,6 +82,10 @@ func _run() -> void:
 	print("earth bench: game started at ", spot)
 	await _frames(10)
 	print("earth bench: first frames drawn")
+	if OS.get_environment("EARTH_STRESS") == "1":
+		await _stress()
+		get_tree().quit()
+		return
 	view.earth.manual = true
 	var ability := StringName(OS.get_environment("EARTH_ABILITY") if OS.get_environment("EARTH_ABILITY") != "" else "bench_crush")
 	var frames := _env_list("EARTH_FRAMES", [10, 30, 60, 120])
@@ -209,6 +213,96 @@ func _real(name: String, m: int, frames: Array) -> void:
 			_tick()
 		view.earth.advance(1.0 / 60.0, game.session.actors(), spot)
 	hero.buffs.clear()
+
+
+## Four earthbenders at Earth Mastery 1000 casting Seismic Blast, then Earthquake
+## 1.2 s later, every 2.5 s, for EARTH_STRESS_SECONDS (12) at normal speed. Prints
+## the frame time (average, 95th percentile, worst) and the Earth looks' CPU time.
+func _stress() -> void:
+	world.rules.timing_bars_enabled = false
+	var benders: Array[Hero] = [hero]
+	for i in 3:
+		var data := TestCharacters.make(&"earth", ContentDB)
+		data["name"] = "Bender %d" % (i + 2)
+		benders.append(world.add_saved_hero(data, ContentDB, sim.zone.id))
+	var offs := [Vector2i(0, 0), Vector2i(0, 5), Vector2i(-5, 0), Vector2i(-5, 5)]
+	for i in benders.size():
+		var b := benders[i]
+		var at: Vector2i = spot + offs[i]
+		if not sim.grid.is_walkable(at):
+			at = sim.find_free_tile_near(at)
+		b.move.place(at)
+		b.move.ground_h = sim.grid.height_at(at)
+		b.facing_angle = DIR.angle()
+		world.submit(b.id, {"type": "debug", "line": "mastery earth 1000"})
+	await _frames(30)
+	var seconds := float(OS.get_environment("EARTH_STRESS_SECONDS")) if OS.get_environment("EARTH_STRESS_SECONDS") != "" else 12.0
+	# Nobody casting first (the same scene), then one cast cycle as a warm-up
+	# (shaders compile on first use), then the measured casting.
+	var idle: Dictionary = await _measure(benders, seconds * 0.5, false)
+	await _measure(benders, 2.6, true)
+	var busy: Dictionary = await _measure(benders, seconds, true)
+	print("EARTH STRESS (renderer %s): idle %s; casting %s" % [RenderingServer.get_video_adapter_name(), _fmt(idle), _fmt(busy)])
+	_shot("earth_stress")
+
+
+## Frame times while the benders cast (or not) for `seconds`: frame and Earth look
+## milliseconds, each as [average, median, 95th percentile, worst].
+func _measure(benders: Array[Hero], seconds: float, cast: bool) -> Dictionary:
+	var frame: Array[float] = []
+	var looks: Array[float] = []
+	var step_ms: Array[float] = []
+	var prep: Array[float] = []
+	var last := Time.get_ticks_usec()
+	var start := last
+	var cycle := -1
+	var quaked := false
+	while Time.get_ticks_usec() - start < int(seconds * 1e6):
+		var t := float(Time.get_ticks_usec() - start) / 1e6
+		var c := floori(t / 2.5)
+		if cast and c != cycle:
+			cycle = c
+			quaked = false
+			for b in benders:
+				world.submit(b.id, {"type": "debug", "line": "heal"}) # cooldowns too
+				world.submit(b.id, _cast(&"E20", b.move.pos + DIR * 2.0, 0.0))
+		if cast and not quaked and t - cycle * 2.5 > 1.2:
+			quaked = true
+			for b in benders:
+				world.submit(b.id, {"type": "debug", "line": "heal"})
+				world.submit(b.id, _cast(&"E11", b.move.pos + DIR * 4.0, 0.0))
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		frame.append(float(now - last) / 1000.0)
+		looks.append(float(view.earth.last_us) / 1000.0)
+		prep.append(float(view.earth.last_prep_us) / 1000.0)
+		if view.earth.last_steps > 0:
+			step_ms.append(float(view.earth.last_us - view.earth.last_prep_us) / 1000.0 / view.earth.last_steps)
+		last = now
+	if step_ms.is_empty():
+		step_ms.append(0.0)
+	return {"frames": frame.size(), "frame": _stats(frame), "looks": _stats(looks), "step": _stats(step_ms),
+			"prep": _stats(prep)}
+
+
+static func _stats(xs: Array[float]) -> Array:
+	var v := xs.duplicate()
+	v.sort()
+	var avg := 0.0
+	for x in v:
+		avg += x
+	var n := maxi(v.size(), 1)
+	return [avg / n, v[v.size() / 2], v[mini(floori(v.size() * 0.95), v.size() - 1)], v[-1]]
+
+
+static func _fmt(m: Dictionary) -> String:
+	var f: Array = m.frame
+	var l: Array = m.looks
+	var st: Array = m.step
+	var pr: Array = m.prep
+	return ("%d frames, frame avg %.1f / median %.1f / p95 %.1f / worst %.1f ms, Earth looks avg %.2f / p95 %.2f / worst %.2f ms" \
+			+ " a frame (one 60 Hz step avg %.2f / p95 %.2f ms, drawing prep avg %.2f / p95 %.2f ms)") % [
+			m.frames, f[0], f[1], f[2], f[3], l[0], l[2], l[3], st[0], st[2], pr[0], pr[2]]
 
 
 ## A cast intent; `held`: seconds the button was held (Raise Pillar's charge).

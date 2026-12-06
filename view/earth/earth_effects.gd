@@ -180,7 +180,17 @@ func lift_px(actor_id: int) -> float:
 
 ## Advances by `dt` seconds of game time (whole 60 Hz frames), then prepares this
 ## frame's pictures. `centre`: the tile the crack window stays round (the camera's).
+## CPU microseconds the last advance took (stepping and preparing; the earth bench's
+## stress run reads it).
+var last_us := 0
+## Of which: steps run (60 a second of game time) and the microseconds preparing the
+## drawing (once a frame).
+var last_steps := 0
+var last_prep_us := 0
+
+
 func advance(dt: float, p_actors: Array, centre: Vector2i) -> void:
+	var t0 := Time.get_ticks_usec()
 	actors.clear()
 	for a in p_actors:
 		actors[a.id] = a
@@ -192,7 +202,11 @@ func advance(dt: float, p_actors: Array, centre: Vector2i) -> void:
 		n += 1
 	if n == 8:
 		_acc = 0.0
+	var t1 := Time.get_ticks_usec()
 	_prepare(centre)
+	last_us = Time.get_ticks_usec() - t0
+	last_prep_us = Time.get_ticks_usec() - t1
+	last_steps = n
 
 
 func _step() -> void:
