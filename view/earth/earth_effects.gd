@@ -22,9 +22,12 @@ const KINDS := {
 }
 ## Host events the looks follow besides their own: a punched pillar sliding
 ## (pillar_slide, then terrain per tile, pushed when it crashes), pillars coming down.
-const FOLLOWED := ["hold_end", "pillar_slide", "terrain", "terrain_end", "pushed"]
+## Damage cracks a stone-skinned hero's top band (StoneSkin).
+const FOLLOWED := ["hold_end", "pillar_slide", "terrain", "terrain_end", "pushed", "damage"]
 
 var sim := EarthSim.new()
+## Stone Skin and Unbreakable on the heroes.
+var stone := StoneSkin.new(sim)
 var atlas: EarthAtlas
 var cracks_view: EarthCracksView
 var kinds: Array = [] # EarthKind
@@ -70,6 +73,10 @@ static func has_look(id: StringName) -> bool:
 func on_event(e: Dictionary) -> void:
 	var data: Dictionary = e.get("earth", {})
 	var type := str(e.get("type", ""))
+	if type == "damage":
+		if float(e.get("amount", 1.0)) > 0.0:
+			stone.hit(int(e.get("target", -1)))
+		return
 	if type in ["pillar_slide", "terrain", "terrain_end", "pushed"]:
 		_follow(type, e)
 		return
@@ -184,12 +191,13 @@ func _step() -> void:
 		for tile in k.jit:
 			sim.jit[tile] = true
 	kinds = kinds.filter(func(k): return not k.done)
+	stone.step()
 	sim.step()
 
 
 ## Whether anything is playing or showing.
 func active() -> bool:
-	return not kinds.is_empty() or not sim.idle()
+	return not kinds.is_empty() or not sim.idle() or not stone.heroes.is_empty()
 
 
 # --- Drawing ----------------------------------------------------------------------
@@ -224,7 +232,7 @@ func _prepare(centre: Vector2i) -> void:
 				_shadow(o.x, o.y, o.z, maxf(1.0, roundf(o.r * 0.8 * sc)))
 		elif o.has("tex"):
 			var at2 := _split(o.x, o.y, float(o.z) - float(o.r) * (1.0 - sc) * 0.5)
-			var cell2 := atlas.plate(o.tex, o.src, o.pivot, o.a, sc, at2[1])
+			var cell2 := atlas.plate(o.tex, o.src, o.pivot, o.a, sc, at2[1], o.code, o.flip)
 			_add_cell(cell2, o, at2[0], -1.0)
 	for k in kinds:
 		for rk in k.rocks:
@@ -254,6 +262,7 @@ func _prepare(centre: Vector2i) -> void:
 		var tile := EarthSim.tile_of(gr.x, gr.y)
 		_items.append({"earth": "grit", "pos": Vector2(tile), "c": gr.c,
 				"rect": Rect2(at5[0] * s, Vector2(s, s))})
+	stone.prepare(atlas, func(cell: int, o: Dictionary, at: Vector2): _add_cell(cell, o, at, -1.0))
 	atlas.finish()
 	cracks_view.update(sim.crack_sets, sim.frame, centre)
 	for tile in cracks_view.tiles:

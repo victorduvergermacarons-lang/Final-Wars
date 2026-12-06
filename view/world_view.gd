@@ -190,6 +190,7 @@ func _advance_earth(t: float, hero: Actor) -> void:
 		earth.attach(self)
 	earth.set_grid(session.grid())
 	var centre := MoveState.tile_of(Iso.from_screen(camera.position, 0.0))
+	_track_stone(session.render_time())
 	if not earth.manual:
 		earth.advance(clampf(t - _earth_t, 0.0, 0.25) if _earth_t >= 0.0 else 0.0, session.actors(), centre)
 	_earth_t = t
@@ -213,6 +214,23 @@ func _advance_earth(t: float, hero: Actor) -> void:
 		camera.offset = Vector2(roundf(randf_range(-k, k)), roundf(randf_range(-k, k) * 0.5)) * s
 	else:
 		camera.offset = Vector2.ZERO
+
+
+## Hands every stone-skinned hero's frame to Stone Skin (earth.stone) before it steps.
+func _track_stone(now: float) -> void:
+	for a in session.actors():
+		if not (a is Hero):
+			continue
+		if not earth.stone.heroes.has(a.id) and int(StoneSkin.wanted(a, now)[0]) == 0:
+			continue
+		var art := _hero_art(a)
+		if art == null:
+			continue
+		var pick := _animator.pick_hero(a, art, now)
+		if pick.is_empty() or not art.sheets.has(pick.anim):
+			continue
+		earth.stone.track(a, art, pick, (actor_screen_pos(a) / PixelCamera.ART_SCALE).round(),
+				a.move.position_at(now), now)
 
 
 ## Art px an actor rides up on the heaved tile under it.
@@ -1328,22 +1346,17 @@ func _hero_art(a: Actor) -> CreatureArtDef:
 	return def.art if def != null else null
 
 
-## Stone looks from least to most of the body (Earth stances 1-4, Stone Guard buffs).
-const STONE_LOOKS: Array[StringName] = [&"stone_25", &"stone_50", &"stone_75", &"stone"]
-
-
-## The look a creature's body wears: its buff's (Stone Skin), or its held stance's
-## ("look:<name>", Earth's stone); with both, the one that covers more stone.
+## The recolour look a creature's body wears (CreatureArtDef.looks): its buff's,
+## else its held stance's ("look:<name>"). Stone Skin's stone is the stone shader
+## instead (StoneSkin).
 func _body_look(e: Actor, art: CreatureArtDef) -> StringName:
 	if not e.alive:
 		return &""
 	var look: StringName = e.buffs.look(session.now())
-	if e is Hero and e.stance > 0:
+	if look == &"" and e is Hero and e.stance > 0:
 		var key := art.stance_look(e.stance_tree, e.stance)
 		if key.begins_with("look:"):
-			var held := StringName(key.trim_prefix("look:"))
-			if look == &"" or STONE_LOOKS.find(held) > STONE_LOOKS.find(look):
-				look = held
+			look = StringName(key.trim_prefix("look:"))
 	return look
 
 
@@ -1402,7 +1415,12 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 		draw_set_transform(feet, side * tip * PI * 0.45, Vector2(-1.0 if flip else 1.0, 1.0))
 		feet = Vector2.ZERO
 	var rect := Rect2(feet - art.feet * s, Vector2(art.frame_size) * s)
-	draw_texture_rect(tex, rect, false, color)
+	var slot := earth.stone.slot_of(e.id) if e is Hero else Rect2()
+	if slot.size.x > 0.0 and earth.stone.shows(e.id):
+		# Stone Skin: its frame through the stone shader (the Earth atlas).
+		draw_texture_rect_region(earth.atlas.texture(), rect, slot, color)
+	else:
+		draw_texture_rect(tex, rect, false, color)
 	if session.render_time() < float(_flash_until.get(e.id, -1.0)):
 		# Hit flash: no hit animation exists, so the body flashes white. The
 		# shadowless frame drawn with colours above 1 saturates to white.

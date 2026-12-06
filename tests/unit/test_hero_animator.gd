@@ -215,28 +215,35 @@ func test_rock_throw_roots_holds_then_punches_from_the_start() -> void:
 			"the rock flies on earth_punch's strike frame")
 
 
-func test_stone_skin_roots_then_shatters_when_it_ends() -> void:
+func test_stone_skin_roots_and_its_stone_is_the_plate_shader() -> void:
+	# Earth bench (2026-12-05): the stone is the plate shader (StoneSkin); the
+	# stone_shatter end animation and the stone_25 / 50 / 75 recolour looks are gone.
 	hero.anim.act = &"E02"
 	hero.anim.act_at = T
 	assert_eq(_pick(T + 0.01).anim, "earth_root")
-	hero.anim.act = &""
-	hero.anim.buff_end = T + 5.0
-	hero.anim.buff_end_anim = "stone_shatter"
-	assert_eq(_pick(T + 5.01).anim, "stone_shatter")
-	assert_eq(_pick(T + 5.0 + art.duration("stone_shatter") + 0.01).anim, "idle", "then the hero, without stone")
-	assert_true(art.looks.has(&"stone"), "the grey-stone look")
-	assert_eq(ContentDB.buffs[&"stone_skin"].look, &"stone_25", "a quarter, like Earth stance 1")
+	assert_false(art.looks.has(&"stone_25"), "the recolour looks are gone")
+	assert_eq(ContentDB.buffs[&"stone_skin"].look, StoneSkin.LOOK)
+	assert_eq(ContentDB.buffs[&"stone_skin"].end_anim, "", "the plates drop off instead")
+	assert_eq(ContentDB.buffs[&"unbreakable"].look, StoneSkin.LOOK_FULL)
 
 
-func test_the_host_records_when_stone_skin_ends() -> void:
-	var world := WorldSim.new(ContentDB.zones[&"town"], ContentDB.rules, 1)
-	var h := world.add_hero(ContentDB.heroes[&"adventurer"])
-	h.buffs.apply(ContentDB.buffs[&"stone_skin"], world.now, 0.0, h.id)
-	world.step()
-	assert_eq(float(h.anim.buff_end), Hero.NEVER)
-	world.advance(ContentDB.buffs[&"stone_skin"].duration_seconds + 0.1)
-	assert_gt(float(h.anim.buff_end), 0.0, "noted when it ended")
-	assert_eq(h.anim.buff_end_anim, "stone_shatter")
+func test_stone_skin_bands_follow_the_stacks() -> void:
+	var h := Hero.from_def(1, ContentDB.heroes[&"adventurer"])
+	var buff: BuffDef = ContentDB.buffs[&"stone_skin"]
+	assert_eq(StoneSkin.wanted(h, 0.0), [0, false])
+	for n in 3:
+		h.buffs.apply(buff, 0.0)
+		assert_eq(int(StoneSkin.wanted(h, 0.0)[0]), n + 1, "a band per stack")
+	h.buffs.clear()
+	h.buffs.apply(ContentDB.buffs[&"unbreakable"], 0.0)
+	assert_eq(StoneSkin.wanted(h, 0.0), [3, true], "Unbreakable: all three at once")
+
+
+func test_stone_skin_hash_is_the_benchs() -> void:
+	# JavaScript's ((x+4000)*73856093 ^ (y+4000)*19349663 ^ s*83492791) >>> 0, % 1000.
+	assert_almost_eq(StoneSkin.bench_hash(0, 0, 0), 0.048, 0.0001)
+	assert_almost_eq(StoneSkin.bench_hash(197379, 7, 3), 0.155, 0.0001, "values from node")
+	assert_almost_eq(StoneSkin.bench_hash(312, 55, 9), 0.662, 0.0001)
 
 
 func test_kit_moves_and_poses_have_their_animations() -> void:

@@ -11,7 +11,11 @@ extends Node
 const CELL := 32
 const COLS := 32
 const SIZE := CELL * COLS
-const CELLS := COLS * COLS
+## The last two rows of cells hold the stone heroes' frames instead (StoneSkin).
+const CELLS := COLS * (COLS - 2)
+const SLOT_Y := CELL * (COLS - 2)
+const SLOT_W := 48
+const SLOTS := SIZE / SLOT_W
 
 var _vp: SubViewport
 var _rocks: Node2D
@@ -27,7 +31,11 @@ var _pp := PackedVector2Array()
 var _pi := PackedInt32Array()
 var _pc := PackedColorArray()
 var _pu := PackedVector2Array()
-var _plate_list: Array = [] # {tex, src, pivot, centre, angle, scale}
+var _plate_list: Array = [] # {tex, src, pivot, centre, angle, scale, code, flip}
+## Stone heroes' frames: one node each (its own uniforms), in use this frame.
+var _slots: Array[Node2D] = []
+var _slot_used := 0
+var _stone: Shader
 ## Cells refused this frame (the atlas was full).
 var overflow := 0
 
@@ -43,7 +51,9 @@ func _ready() -> void:
 	add_child(_vp)
 	_rocks = _layer("Rocks", load("res://view/earth/shaders/earth_rock.gdshader"))
 	_puffs = _layer("Puffs", load("res://view/earth/shaders/earth_puff.gdshader"))
-	_plates = _layer("Plates", null)
+	_stone = load("res://view/earth/shaders/stone_skin.gdshader")
+	_plates = _layer("Plates", _stone)
+	(_plates.material as ShaderMaterial).set_shader_parameter("mode", 1)
 	_rocks.draw.connect(func(): _flush(_rocks, _rp, _ri, _rc, _ru))
 	_puffs.draw.connect(func(): _flush(_puffs, _pp, _pi, _pc, _pu))
 	_plates.draw.connect(_draw_plates)
@@ -78,16 +88,21 @@ func begin() -> void:
 	_pc.clear()
 	_pu.clear()
 	_plate_list.clear()
+	_slot_used = 0
 
 
 ## Draws everything added this frame (renders the atlas once, before the world).
 func finish() -> void:
-	var any := _next > 0
+	var any := _next > 0 or _slot_used > 0
 	_vp.render_target_update_mode = SubViewport.UPDATE_ONCE if any else SubViewport.UPDATE_DISABLED
 	if any:
 		_rocks.queue_redraw()
 		_puffs.queue_redraw()
 		_plates.queue_redraw()
+	for i in _slots.size():
+		_slots[i].visible = i < _slot_used
+		if i < _slot_used:
+			_slots[i].queue_redraw()
 
 
 static func cell_rect(i: int) -> Rect2:
@@ -156,23 +171,56 @@ func puff(r: float, alpha: float, frac: Vector2) -> int:
 	return i
 
 
-## A plate (a piece of a hero's frame): `src` of `tex`, turned `angle` about
-## `pivot` (in src pixels) and scaled `scale`.
-func plate(tex: Texture2D, src: Rect2, pivot: Vector2, angle: float, scale: float, frac: Vector2) -> int:
+## A Stone Skin plate (a piece of a hero's frame, stone_skin.gdshader mode 1):
+## `src` of `tex`, turned `angle` about `pivot` (in src pixels), scaled `scale`,
+## mirrored when `flip`; `code`: which plate (StoneSkin.plates).
+func plate(tex: Texture2D, src: Rect2, pivot: Vector2, angle: float, scale: float, frac: Vector2,
+		code: Color = Color.WHITE, flip := false) -> int:
 	var i := _cell()
 	if i < 0:
 		return -1
 	_plate_list.append({"tex": tex, "src": src, "pivot": pivot, "centre": _centre(i, frac), "angle": angle,
-			"scale": scale})
+			"scale": scale, "code": code, "flip": flip})
 	return i
 
 
 func _draw_plates() -> void:
 	for p in _plate_list:
-		_plates.draw_set_transform(p.centre, p.angle, Vector2(p.scale, p.scale))
+		_plates.draw_set_transform(p.centre, p.angle, Vector2(-p.scale if p.flip else p.scale, p.scale))
 		var src: Rect2 = p.src
-		_plates.draw_texture_rect_region(p.tex, Rect2(-p.pivot, src.size), src)
+		_plates.draw_texture_rect_region(p.tex, Rect2(-p.pivot, src.size), src, p.code)
 	_plates.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## A stone hero's frame (`cell` of `tex`) through stone_skin.gdshader (mode 0) with
+## uniforms `u`; returns the atlas rect it lands in (size 0: no slot free).
+func hero_slot(tex: Texture2D, cell: Rect2, u: Dictionary) -> Rect2:
+	if _slot_used >= SLOTS or cell.size.x > SLOT_W:
+		return Rect2()
+	if _slot_used >= _slots.size():
+		var node := Node2D.new()
+		node.name = "Hero%d" % _slots.size()
+		node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var m := ShaderMaterial.new()
+		m.shader = _stone
+		node.material = m
+		node.draw.connect(_draw_slot.bind(node))
+		_vp.add_child(node)
+		_slots.append(node)
+	var n := _slots[_slot_used]
+	var at := Rect2(_slot_used * SLOT_W, SLOT_Y, cell.size.x, cell.size.y)
+	_slot_used += 1
+	var m: ShaderMaterial = n.material
+	for k in u:
+		m.set_shader_parameter(k, u[k])
+	n.set_meta("job", [tex, cell, at])
+	return at
+
+
+func _draw_slot(node: Node2D) -> void:
+	var job: Array = node.get_meta("job", [])
+	if not job.is_empty():
+		node.draw_texture_rect_region(job[0], job[2], job[1])
 
 
 static func _poly(pts: PackedVector2Array, idx: PackedInt32Array, cols: PackedColorArray, uvs: PackedVector2Array,
