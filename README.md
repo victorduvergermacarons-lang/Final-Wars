@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-674 of 697 stills done. Newest first. These are drafts: copy the
+686 of 709 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -688,6 +688,78 @@ keepers into the game's `assets/` folder by hand.
 ![AN-10-13](art/AN-10/AN-10-13_2026-12-08_preview.gif)
 
 <sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: dying: flips over onto its back, legs twitching, then goes still and its glow fades (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### TR-07-1 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-1](art/TR-07/TR-07-1_2026-12-08.png)
+
+<sub>Pixel art clump of jungle ferns, several arching fronds spreading out from the centre. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-2 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-2](art/TR-07/TR-07-2_2026-12-08.png)
+
+<sub>Pixel art small jungle fern patch, low and wide, delicate fronds. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-3 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-3](art/TR-07/TR-07-3_2026-12-08.png)
+
+<sub>Pixel art tropical elephant-ear plant, four huge heart-shaped leaves on short stems. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-4 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-4](art/TR-07/TR-07-4_2026-12-08.png)
+
+<sub>Pixel art monstera bush, big split glossy leaves, dense and rounded. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-5 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-5](art/TR-07/TR-07-5_2026-12-08.png)
+
+<sub>Pixel art clump of tall reeds and cattails growing at a muddy river edge, thin green blades and brown heads. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-6 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-6](art/TR-07/TR-07-6_2026-12-08.png)
+
+<sub>Pixel art patch of swamp grass and short reeds, a few thin blades leaning. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-7 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-7](art/TR-07/TR-07-7_2026-12-08.png)
+
+<sub>Pixel art group of round green lily pads floating flat on water, one pink water lily flower, water not drawn. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-8 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-8](art/TR-07/TR-07-8_2026-12-08.png)
+
+<sub>Pixel art scatter of small round lily pads floating flat, water not drawn. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-9 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-9](art/TR-07/TR-07-9_2026-12-08.png)
+
+<sub>Pixel art fallen jungle log lying diagonally, brown bark covered in green moss and small ferns. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-10 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-10](art/TR-07/TR-07-10_2026-12-08.png)
+
+<sub>Pixel art tangle of exposed brown tree roots crawling over the ground, a little moss. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-11 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-11](art/TR-07/TR-07-11_2026-12-08.png)
+
+<sub>Pixel art small jungle understory bush, broad dark leaves, low and round. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
+
+### TR-07-12 · Jungle trees (canopy loop) (2026-12-08)
+
+![TR-07-12](art/TR-07/TR-07-12_2026-12-08.png)
+
+<sub>Pixel art mossy rock with tiny ferns growing on it. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
 
 ### PL-01-1+water-stance-2-both-hands-trace-a-large-@north · Hero base body (2026-12-06)
 

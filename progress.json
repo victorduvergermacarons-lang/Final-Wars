@@ -16964,6 +16964,126 @@
       "preview": [
         "art/AN-10/AN-10-13_2026-12-08_preview.gif"
       ]
+    },
+    "TR-07-1": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-1_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-2": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-2_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-3": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-3_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-4": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-4_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-5": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-5_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-6": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-6_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-7": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-7_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-8": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-8_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-9": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-9_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-10": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-10_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-11": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-11_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-07-12": {
+      "date": "2026-12-08",
+      "files": [
+        "art/TR-07/TR-07-12_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -17013,58 +17133,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "VA-02-1",
-        "VA-02-2",
-        "VA-02-3",
-        "VA-02-4",
-        "VA-02-5",
-        "VA-02-6",
-        "VA-03-1",
-        "VA-03-2",
-        "VA-03-3",
-        "TR-01-1",
-        "TR-01-2",
-        "TR-01-3",
-        "TR-01-4",
-        "TR-01-5",
-        "TR-01-6",
-        "TR-01-7",
-        "TR-01-8",
-        "TR-02-1",
-        "TR-02-2",
-        "TR-02-3",
-        "AS-01-1",
-        "AS-01-2",
-        "AS-01-3",
-        "AS-01-4",
-        "AS-01-5",
-        "AS-01-6",
-        "AS-01-7",
-        "AS-01-8",
-        "AS-01-9",
-        "AS-02-1",
-        "BE-01-1",
-        "BE-01-2",
-        "BE-01-3",
-        "BE-01-4",
-        "BE-01-5",
-        "BE-01-6",
-        "BE-01-7",
-        "BE-01-8",
-        "BE-01-9",
-        "BE-01-10",
-        "BE-02-1",
-        "BE-02-2",
-        "BE-02-3",
-        "BE-02-4",
-        "BE-02-5"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -18015,6 +18083,25 @@
         "AN-10-11",
         "AN-10-12",
         "AN-10-13"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-08",
+      "made": [
+        "TR-07-1",
+        "TR-07-2",
+        "TR-07-3",
+        "TR-07-4",
+        "TR-07-5",
+        "TR-07-6",
+        "TR-07-7",
+        "TR-07-8",
+        "TR-07-9",
+        "TR-07-10",
+        "TR-07-11",
+        "TR-07-12"
       ],
       "failed": [],
       "stopped": ""
