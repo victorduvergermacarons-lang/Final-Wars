@@ -16665,6 +16665,305 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "AN-10-1": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-1_2026-12-08_1.png",
+        "art/AN-10/AN-10-1_2026-12-08_2.png",
+        "art/AN-10/AN-10-1_2026-12-08_3.png",
+        "art/AN-10/AN-10-1_2026-12-08_4.png",
+        "art/AN-10/AN-10-1_2026-12-08_5.png",
+        "art/AN-10/AN-10-1_2026-12-08_6.png",
+        "art/AN-10/AN-10-1_2026-12-08_7.png",
+        "art/AN-10/AN-10-1_2026-12-08_8.png",
+        "art/AN-10/AN-10-1_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.016671629481845432
+      },
+      "preview": [
+        "art/AN-10/AN-10-1_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-2": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-2_2026-12-08_1.png",
+        "art/AN-10/AN-10-2_2026-12-08_2.png",
+        "art/AN-10/AN-10-2_2026-12-08_3.png",
+        "art/AN-10/AN-10-2_2026-12-08_4.png",
+        "art/AN-10/AN-10-2_2026-12-08_5.png",
+        "art/AN-10/AN-10-2_2026-12-08_6.png",
+        "art/AN-10/AN-10-2_2026-12-08_7.png",
+        "art/AN-10/AN-10-2_2026-12-08_8.png",
+        "art/AN-10/AN-10-2_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.016871280246310766
+      },
+      "preview": [
+        "art/AN-10/AN-10-2_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-3": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-3_2026-12-08_1.png",
+        "art/AN-10/AN-10-3_2026-12-08_2.png",
+        "art/AN-10/AN-10-3_2026-12-08_3.png",
+        "art/AN-10/AN-10-3_2026-12-08_4.png",
+        "art/AN-10/AN-10-3_2026-12-08_5.png",
+        "art/AN-10/AN-10-3_2026-12-08_6.png",
+        "art/AN-10/AN-10-3_2026-12-08_7.png",
+        "art/AN-10/AN-10-3_2026-12-08_8.png",
+        "art/AN-10/AN-10-3_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01645960564083523
+      },
+      "preview": [
+        "art/AN-10/AN-10-3_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-4": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-4_2026-12-08_1.png",
+        "art/AN-10/AN-10-4_2026-12-08_2.png",
+        "art/AN-10/AN-10-4_2026-12-08_3.png",
+        "art/AN-10/AN-10-4_2026-12-08_4.png",
+        "art/AN-10/AN-10-4_2026-12-08_5.png",
+        "art/AN-10/AN-10-4_2026-12-08_6.png",
+        "art/AN-10/AN-10-4_2026-12-08_7.png",
+        "art/AN-10/AN-10-4_2026-12-08_8.png",
+        "art/AN-10/AN-10-4_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02148960041999817
+      },
+      "preview": [
+        "art/AN-10/AN-10-4_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-5": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-5_2026-12-08_1.png",
+        "art/AN-10/AN-10-5_2026-12-08_2.png",
+        "art/AN-10/AN-10-5_2026-12-08_3.png",
+        "art/AN-10/AN-10-5_2026-12-08_4.png",
+        "art/AN-10/AN-10-5_2026-12-08_5.png",
+        "art/AN-10/AN-10-5_2026-12-08_6.png",
+        "art/AN-10/AN-10-5_2026-12-08_7.png",
+        "art/AN-10/AN-10-5_2026-12-08_8.png",
+        "art/AN-10/AN-10-5_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01758866129981147
+      },
+      "preview": [
+        "art/AN-10/AN-10-5_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-6": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-6_2026-12-08_1.png",
+        "art/AN-10/AN-10-6_2026-12-08_2.png",
+        "art/AN-10/AN-10-6_2026-12-08_3.png",
+        "art/AN-10/AN-10-6_2026-12-08_4.png",
+        "art/AN-10/AN-10-6_2026-12-08_5.png",
+        "art/AN-10/AN-10-6_2026-12-08_6.png",
+        "art/AN-10/AN-10-6_2026-12-08_7.png",
+        "art/AN-10/AN-10-6_2026-12-08_8.png",
+        "art/AN-10/AN-10-6_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01957008793618944
+      },
+      "preview": [
+        "art/AN-10/AN-10-6_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-7": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-7_2026-12-08_1.png",
+        "art/AN-10/AN-10-7_2026-12-08_2.png",
+        "art/AN-10/AN-10-7_2026-12-08_3.png",
+        "art/AN-10/AN-10-7_2026-12-08_4.png",
+        "art/AN-10/AN-10-7_2026-12-08_5.png",
+        "art/AN-10/AN-10-7_2026-12-08_6.png",
+        "art/AN-10/AN-10-7_2026-12-08_7.png",
+        "art/AN-10/AN-10-7_2026-12-08_8.png",
+        "art/AN-10/AN-10-7_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019085547241899703
+      },
+      "preview": [
+        "art/AN-10/AN-10-7_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-8": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-8_2026-12-08_1.png",
+        "art/AN-10/AN-10-8_2026-12-08_2.png",
+        "art/AN-10/AN-10-8_2026-12-08_3.png",
+        "art/AN-10/AN-10-8_2026-12-08_4.png",
+        "art/AN-10/AN-10-8_2026-12-08_5.png",
+        "art/AN-10/AN-10-8_2026-12-08_6.png",
+        "art/AN-10/AN-10-8_2026-12-08_7.png",
+        "art/AN-10/AN-10-8_2026-12-08_8.png",
+        "art/AN-10/AN-10-8_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02108770579099655
+      },
+      "preview": [
+        "art/AN-10/AN-10-8_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-9": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-9_2026-12-08_1.png",
+        "art/AN-10/AN-10-9_2026-12-08_2.png",
+        "art/AN-10/AN-10-9_2026-12-08_3.png",
+        "art/AN-10/AN-10-9_2026-12-08_4.png",
+        "art/AN-10/AN-10-9_2026-12-08_5.png",
+        "art/AN-10/AN-10-9_2026-12-08_6.png",
+        "art/AN-10/AN-10-9_2026-12-08_7.png",
+        "art/AN-10/AN-10-9_2026-12-08_8.png",
+        "art/AN-10/AN-10-9_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019973673005898793
+      },
+      "preview": [
+        "art/AN-10/AN-10-9_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-10": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-10_2026-12-08_1.png",
+        "art/AN-10/AN-10-10_2026-12-08_2.png",
+        "art/AN-10/AN-10-10_2026-12-08_3.png",
+        "art/AN-10/AN-10-10_2026-12-08_4.png",
+        "art/AN-10/AN-10-10_2026-12-08_5.png",
+        "art/AN-10/AN-10-10_2026-12-08_6.png",
+        "art/AN-10/AN-10-10_2026-12-08_7.png",
+        "art/AN-10/AN-10-10_2026-12-08_8.png",
+        "art/AN-10/AN-10-10_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019792741980817583
+      },
+      "preview": [
+        "art/AN-10/AN-10-10_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-11": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-11_2026-12-08_1.png",
+        "art/AN-10/AN-10-11_2026-12-08_2.png",
+        "art/AN-10/AN-10-11_2026-12-08_3.png",
+        "art/AN-10/AN-10-11_2026-12-08_4.png",
+        "art/AN-10/AN-10-11_2026-12-08_5.png",
+        "art/AN-10/AN-10-11_2026-12-08_6.png",
+        "art/AN-10/AN-10-11_2026-12-08_7.png",
+        "art/AN-10/AN-10-11_2026-12-08_8.png",
+        "art/AN-10/AN-10-11_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.019034059868918526
+      },
+      "preview": [
+        "art/AN-10/AN-10-11_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-12": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-12_2026-12-08_1.png",
+        "art/AN-10/AN-10-12_2026-12-08_2.png",
+        "art/AN-10/AN-10-12_2026-12-08_3.png",
+        "art/AN-10/AN-10-12_2026-12-08_4.png",
+        "art/AN-10/AN-10-12_2026-12-08_5.png",
+        "art/AN-10/AN-10-12_2026-12-08_6.png",
+        "art/AN-10/AN-10-12_2026-12-08_7.png",
+        "art/AN-10/AN-10-12_2026-12-08_8.png",
+        "art/AN-10/AN-10-12_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.020713679558700987
+      },
+      "preview": [
+        "art/AN-10/AN-10-12_2026-12-08_preview.gif"
+      ]
+    },
+    "AN-10-13": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-10/AN-10-13_2026-12-08_1.png",
+        "art/AN-10/AN-10-13_2026-12-08_2.png",
+        "art/AN-10/AN-10-13_2026-12-08_3.png",
+        "art/AN-10/AN-10-13_2026-12-08_4.png",
+        "art/AN-10/AN-10-13_2026-12-08_5.png",
+        "art/AN-10/AN-10-13_2026-12-08_6.png",
+        "art/AN-10/AN-10-13_2026-12-08_7.png",
+        "art/AN-10/AN-10-13_2026-12-08_8.png",
+        "art/AN-10/AN-10-13_2026-12-08_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018521440817250146
+      },
+      "preview": [
+        "art/AN-10/AN-10-13_2026-12-08_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -16714,14 +17013,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-28",
-      "made": [
-        "AN-01-6"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -17704,6 +17995,26 @@
         "AN-09-23",
         "AN-09-24",
         "AN-09-25"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-08",
+      "made": [
+        "AN-10-1",
+        "AN-10-2",
+        "AN-10-3",
+        "AN-10-4",
+        "AN-10-5",
+        "AN-10-6",
+        "AN-10-7",
+        "AN-10-8",
+        "AN-10-9",
+        "AN-10-10",
+        "AN-10-11",
+        "AN-10-12",
+        "AN-10-13"
       ],
       "failed": [],
       "stopped": ""

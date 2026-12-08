@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-661 of 672 stills done. Newest first. These are drafts: copy the
+674 of 697 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -610,6 +610,84 @@ keepers into the game's `assets/` folder by hand.
 ![AN-09-25](art/AN-09/AN-09-25_2026-12-08.png)
 
 <sub>Made from approved/ZONE-REF.png: Healer frog AN-03-3 turned to north-east</sub>
+
+### AN-10-1 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-1](art/AN-10/AN-10-1_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: idle, lying still, breathing slowly, tail tip twitching (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-2 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-2](art/AN-10/AN-10-2_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: walking forward: body and tail swing side to side in an S-curve, short legs stepping, the tail trailing behind (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the i</sub>
+
+### AN-10-3 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-3](art/AN-10/AN-10-3_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: biting: lunges its head forward and snaps its jaws shut (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-4 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-4](art/AN-10/AN-10-4_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: dying: thrashes, rolls over onto its back with its yellow belly up and legs in the air, then lies still (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometri</sub>
+
+### AN-10-5 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-5](art/AN-10/AN-10-5_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: dying: thrashes, rolls over onto its back with its yellow belly up and legs in the air, then lies still (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-6 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-6](art/AN-10/AN-10-6_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: idle, sitting, throat puffing in and out, blinking (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-7 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-7](art/AN-10/AN-10-7_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: hopping forward: crouches, then leaps up and forward into the air with its body stretched long and back legs fully extended, then lands and settles (south-east). It stays facing the same way the whole time, along the diagonal of the isometric gro</sub>
+
+### AN-10-8 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-8](art/AN-10/AN-10-8_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: croaking: its throat sac swells up big and glows, then shrinks (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-9 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-9](art/AN-10/AN-10-9_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: dying: flips over onto its back, legs twitching, then goes still and its glow fades (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-10 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-10](art/AN-10/AN-10-10_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: idle, sitting, throat puffing in and out, blinking (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-11 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-11](art/AN-10/AN-10-11_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: hopping forward: crouches, then leaps up and forward into the air with its body stretched long and back legs fully extended, then lands and settles (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of</sub>
+
+### AN-10-12 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-12](art/AN-10/AN-10-12_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: croaking: its throat sac swells up big and glows, then shrinks (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
+
+### AN-10-13 · Alligator north-east, healer frog redone (Dec 8) (2026-12-08)
+
+![AN-10-13](art/AN-10/AN-10-13_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The small teal healer frog with glowing yellow spots: dying: flips over onto its back, legs twitching, then goes still and its glow fades (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid.</sub>
 
 ### PL-01-1+water-stance-2-both-hands-trace-a-large-@north · Hero base body (2026-12-06)
 
