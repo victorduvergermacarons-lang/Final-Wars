@@ -1,5 +1,5 @@
 {
- "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail).",
+ "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07.",
  "kinds": {
   "plain": {
    "size": [
@@ -8971,6 +8971,173 @@
      },
      "init_file": "reference/zones/tr_t3.png",
      "color_file": "reference/inits/brown_river.png"
+    }
+   ]
+  },
+  {
+   "id": "AN-06",
+   "asset": "Tidereach creature animations, Dec 8 (bases)",
+   "act": "Act II",
+   "prompts": [
+    {
+     "subject": "Moon jaguar (approved EN-05-1) turned to face south-east, read as facing west",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "approved/EN-05-1.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "west",
+      "to_direction": "south-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "Moon jaguar (approved EN-05-1) turned to face south-east, read as facing south-west",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "approved/EN-05-1.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south-west",
+      "to_direction": "south-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "Moon jaguar (approved EN-05-1) turned to face north-east, read as facing west",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "approved/EN-05-1.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "west",
+      "to_direction": "north-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "Moon jaguar (approved EN-05-1) turned to face north-east, read as facing south-west",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "approved/EN-05-1.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south-west",
+      "to_direction": "north-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "A heavy, powerful moon jaguar, built like a real jaguar: big blocky head with strong jaws, thick neck, broad deep chest and heavy shoulders, thick muscular legs with big paws, a shorter thick tail. Glossy black fur covered all over in many silver crescent-moon rosettes, glowing pale blue eyes. Standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, side view, skinny, thin, house cat, kitten, long thin tail, plain black, no spots",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down",
+      "seed": 7
+     },
+     "color_file": "approved/EN-05-1.png"
+    },
+    {
+     "subject": "A heavy, powerful moon jaguar, built like a real jaguar: big blocky head with strong jaws, thick neck, broad deep chest and heavy shoulders, thick muscular legs with big paws, a shorter thick tail. Glossy black fur covered all over in many silver crescent-moon rosettes, glowing pale blue eyes. Standing on all fours. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its body points down-right along the diagonal of the ground grid (south-east), seen from slightly above. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, shadow, background, side view, skinny, thin, house cat, kitten, long thin tail, plain black, no spots",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "direction": "south-east",
+      "view": "low top-down",
+      "seed": 23
+     },
+     "color_file": "approved/EN-05-1.png"
+    },
+    {
+     "subject": "Moundmaker anteater turned to face north-east",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/anteater_se.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south-east",
+      "to_direction": "north-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "Riverwyrm turned to face north-east",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "art/BO-03/BO-03-1_2026-11-15.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south-east",
+      "to_direction": "north-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "Giant swamp hornet turned to face north-east",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/hornet_se.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south-east",
+      "to_direction": "north-east"
+     },
+     "animations": []
     }
    ]
   }
