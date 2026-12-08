@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@east · Hero base body (2026-12-08)
+
+![PL-01-1+water-stance-3-both-hands-gather-in-fron@east](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@east_2026-12-08_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
+
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@north-east · Hero base body (2026-12-08)
+
+![PL-01-1+water-stance-3-both-hands-gather-in-fron@north-east](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@north-east_2026-12-08_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
+
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@north · Hero base body (2026-12-08)
+
+![PL-01-1+water-stance-3-both-hands-gather-in-fron@north](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@north_2026-12-08_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
+
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west · Hero base body (2026-12-08)
+
+![PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west_2026-12-08_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
+
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@west · Hero base body (2026-12-08)
+
+![PL-01-1+water-stance-3-both-hands-gather-in-fron@west](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@west_2026-12-08_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
+
 ### PL-01-1+water-stance-2-both-hands-trace-a-large-@north · Hero base body (2026-12-06)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@north](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@north_2026-12-06_preview.gif)
