@@ -1,5 +1,5 @@
 {
- "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07.",
+ "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07. AN-07: jaguar from AN-06-6 mirrored (reference/creatures/jaguar_se.png); its and the anteater's north-east animations follow in AN-08 once AN-07-1/2 exist.",
  "kinds": {
   "plain": {
    "size": [
@@ -9137,6 +9137,439 @@
       "from_direction": "south-east",
       "to_direction": "north-east"
      },
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "AN-07",
+   "asset": "Tidereach creature animations, Dec 8",
+   "act": "Act II",
+   "prompts": [
+    {
+     "subject": "Heavier moon jaguar (mirrored AN-06-6) turned to face north-east",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/jaguar_se.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "south-east",
+      "to_direction": "north-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "Moundmaker anteater turned to face north-east, read as facing east",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "op": "turn",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/anteater_se.png",
+     "turn": {
+      "from_view": "low top-down",
+      "to_view": "low top-down",
+      "from_direction": "east",
+      "to_direction": "north-east"
+     },
+     "animations": []
+    },
+    {
+     "subject": "The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: idle, breathing slowly, tail swaying (south-east)",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/jaguar_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: running fast with long powerful strides (south-east)",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/jaguar_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: pouncing forward and swiping with a heavy front paw (south-east)",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/jaguar_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: collapsing to the ground and dying (south-east)",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/jaguar_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: idle, body swaying slowly, fins rippling, tongue flicking (south-east)",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/BO-03/BO-03-1_2026-11-15.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: rising up tall out of the river water, fins flaring (south-east)",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/BO-03/BO-03-1_2026-11-15.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: striking forward and biting hard, jaws snapping shut (south-east)",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/BO-03/BO-03-1_2026-11-15.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: coiling its body tightly, then lashing out with its tail (south-east)",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/BO-03/BO-03-1_2026-11-15.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: sinking down and submerging under the water (south-east)",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/BO-03/BO-03-1_2026-11-15.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: thrashing, then going limp and sinking, its fins folding (south-east)",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/BO-03/BO-03-1_2026-11-15.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: idle, body swaying slowly, fins rippling, tongue flicking (north-east, seen from behind)",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-8_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: rising up tall out of the river water, fins flaring (north-east, seen from behind)",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-8_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: striking forward and biting hard, jaws snapping shut (north-east, seen from behind)",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-8_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: coiling its body tightly, then lashing out with its tail (north-east, seen from behind)",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-8_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: sinking down and submerging under the water (north-east, seen from behind)",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-8_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The colossal green-and-gold river serpent: thrashing, then going limp and sinking, its fins folding (north-east, seen from behind)",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-8_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant yellow-and-black swamp hornet: hovering in place, wings buzzing fast, body bobbing (south-east)",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/hornet_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant yellow-and-black swamp hornet: diving forward and stabbing with its stinger (south-east)",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/hornet_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant yellow-and-black swamp hornet: dying: wings stop, it spins and drops to the ground (south-east)",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/hornet_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant yellow-and-black swamp hornet: hovering in place, wings buzzing fast, body bobbing (north-east)",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-9_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant yellow-and-black swamp hornet: diving forward and stabbing with its stinger (north-east)",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-9_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant yellow-and-black swamp hornet: dying: wings stop, it spins and drops to the ground (north-east)",
+     "kind": "plain",
+     "size": [
+      32,
+      32
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-06/AN-06-9_2026-12-08.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant moundmaker anteater with clay-caked claws: idle, sniffing the ground with its long snout, bushy tail swaying (south-east)",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/anteater_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant moundmaker anteater with clay-caked claws: walking slowly forward on its knuckles (south-east)",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/anteater_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant moundmaker anteater with clay-caked claws: digging hard into the ground with both front claws, then rearing up and slamming them down (south-east)",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/anteater_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant moundmaker anteater with clay-caked claws: swiping sideways with one big curved claw (south-east)",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/anteater_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The giant moundmaker anteater with clay-caked claws: collapsing onto its side and dying (south-east)",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "reference/creatures/anteater_se.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The grey papery hornet nest hanging from its mossy branch: idle, swaying gently while small hornets buzz around it",
+     "kind": "plain",
+     "size": [
+      48,
+      64
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-02/AN-02-1_2026-11-29.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The grey papery hornet nest hanging from its mossy branch: struck, shaking hard as a swarm of hornets pours out of the hole",
+     "kind": "plain",
+     "size": [
+      48,
+      64
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-02/AN-02-1_2026-11-29.png",
+     "frames": 8,
+     "animations": []
+    },
+    {
+     "subject": "The grey papery hornet nest hanging from its mossy branch: burning and crumbling apart, pieces falling away",
+     "kind": "plain",
+     "size": [
+      48,
+      64
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/AN-02/AN-02-1_2026-11-29.png",
+     "frames": 8,
      "animations": []
     }
    ]
