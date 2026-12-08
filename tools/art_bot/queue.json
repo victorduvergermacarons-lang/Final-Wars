@@ -10452,6 +10452,193 @@
      "animations": []
     }
    ]
+  },
+  {
+   "id": "TR-07",
+   "asset": "Jungle trees (canopy loop)",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Pixel art clump of jungle ferns, several arching fronds spreading out from the centre. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art small jungle fern patch, low and wide, delicate fronds. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art tropical elephant-ear plant, four huge heart-shaped leaves on short stems. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art monstera bush, big split glossy leaves, dense and rounded. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art clump of tall reeds and cattails growing at a muddy river edge, thin green blades and brown heads. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art patch of swamp grass and short reeds, a few thin blades leaning. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art group of round green lily pads floating flat on water, one pink water lily flower, water not drawn. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art scatter of small round lily pads floating flat, water not drawn. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art fallen jungle log lying diagonally, brown bark covered in green moss and small ferns. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art tangle of exposed brown tree roots crawling over the ground, a little moss. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art small jungle understory bush, broad dark leaves, low and round. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art mossy rock with tiny ferns growing on it. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, side view, ground, grass ellipse, ground circle, dirt patch, base, platform, floor, shadow, sky, background colour, scenery, text, frame, cropped, teal, cyan, purple",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    }
+   ]
   }
  ]
 }
