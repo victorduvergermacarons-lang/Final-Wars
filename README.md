@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-626 of 637 stills done. Newest first. These are drafts: copy the
+636 of 647 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -400,6 +400,66 @@ keepers into the game's `assets/` folder by hand.
 ![AN-07-32](art/AN-07/AN-07-32_2026-12-08_preview.gif)
 
 <sub>Made from approved/ZONE-REF.png: The grey papery hornet nest hanging from its mossy branch: burning and crumbling apart, pieces falling away</sub>
+
+### AN-08-1 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-1](art/AN-08/AN-08-1_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: idle, breathing slowly, chest rising and falling, tail swaying, head turning slightly (south-east)</sub>
+
+### AN-08-2 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-2](art/AN-08/AN-08-2_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: running fast: a powerful bounding gallop, legs stretching far forward and back, body rising and dipping (south-east)</sub>
+
+### AN-08-3 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-3](art/AN-08/AN-08-3_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: pouncing: crouches low, springs forward through the air with front paws out, lands and swipes with one front paw (south-east)</sub>
+
+### AN-08-4 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-4](art/AN-08/AN-08-4_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: dying: staggers, legs buckle, collapses onto its side and lies still (south-east)</sub>
+
+### AN-08-5 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-5](art/AN-08/AN-08-5_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: idle, breathing slowly, chest rising and falling, tail swaying, head turning slightly (north-east, walking away from the camera)</sub>
+
+### AN-08-6 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-6](art/AN-08/AN-08-6_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: running fast: a powerful bounding gallop, legs stretching far forward and back, body rising and dipping (north-east, walking away from the camera)</sub>
+
+### AN-08-7 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-7](art/AN-08/AN-08-7_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: pouncing: crouches low, springs forward through the air with front paws out, lands and swipes with one front paw (north-east, walking away from the camera)</sub>
+
+### AN-08-8 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-8](art/AN-08/AN-08-8_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The black moon jaguar with silver rosettes and glowing blue eyes, a strong muscular big cat: dying: staggers, legs buckle, collapses onto its side and lies still (north-east, walking away from the camera)</sub>
+
+### AN-08-9 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-9](art/AN-08/AN-08-9_2026-12-08.png)
+
+<sub>A moundmaker anteater: a giant anteater with a long low body, a very long thin tapered snout, a huge bushy fan tail, coarse grey-brown fur with a black and white shoulder stripe, big curved digging claws caked in red clay, walking on its knuckles. Pixel art creature for an isometric 2:1 game where g</sub>
+
+### AN-08-10 · Tidereach creature animations, Dec 8 (jaguar from the reference; anteater north-east) (2026-12-08)
+
+![AN-08-10](art/AN-08/AN-08-10_2026-12-08.png)
+
+<sub>A moundmaker anteater: a giant anteater with a long low body, a very long thin tapered snout, a huge bushy fan tail, coarse grey-brown fur with a black and white shoulder stripe, big curved digging claws caked in red clay, walking on its knuckles. Pixel art creature for an isometric 2:1 game where g</sub>
 
 ### PL-01-1+water-stance-2-both-hands-trace-a-large-@north · Hero base body (2026-12-06)
 
