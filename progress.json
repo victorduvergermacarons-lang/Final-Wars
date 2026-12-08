@@ -15203,6 +15203,96 @@
       "preview": [
         "art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@west_2026-12-08_preview.gif"
       ]
+    },
+    "AN-06-1": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-1_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-2": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-2_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-3": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-3_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-4": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-4_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-5": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-5_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-6": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-6_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-7": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-7_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-8": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-8_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "AN-06-9": {
+      "date": "2026-12-08",
+      "files": [
+        "art/AN-06/AN-06-9_2026-12-08.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -15252,21 +15342,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-28",
-      "made": [
-        "AN-01-1",
-        "AN-01-2",
-        "AN-01-3"
-      ],
-      "failed": [
-        "TS-01-1",
-        "TS-01-2",
-        "TS-01-3",
-        "TS-01-4"
-      ],
-      "stopped": ""
-    },
     {
       "date": "2026-11-28",
       "made": [
@@ -16182,6 +16257,22 @@
         "PL-01-1+water-stance-3-both-hands-gather-in-fron@north",
         "PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west",
         "PL-01-1+water-stance-3-both-hands-gather-in-fron@west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-08",
+      "made": [
+        "AN-06-1",
+        "AN-06-2",
+        "AN-06-3",
+        "AN-06-4",
+        "AN-06-5",
+        "AN-06-6",
+        "AN-06-7",
+        "AN-06-8",
+        "AN-06-9"
       ],
       "failed": [],
       "stopped": ""
