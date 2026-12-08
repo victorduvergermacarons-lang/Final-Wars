@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-636 of 647 stills done. Newest first. These are drafts: copy the
+661 of 672 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -460,6 +460,156 @@ keepers into the game's `assets/` folder by hand.
 ![AN-08-10](art/AN-08/AN-08-10_2026-12-08.png)
 
 <sub>A moundmaker anteater: a giant anteater with a long low body, a very long thin tapered snout, a huge bushy fan tail, coarse grey-brown fur with a black and white shoulder stripe, big curved digging claws caked in red clay, walking on its knuckles. Pixel art creature for an isometric 2:1 game where g</sub>
+
+### AN-09-1 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-1](art/AN-09/AN-09-1_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: idle, breathing slowly, leaves swaying, arms hanging heavy (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay planted on the same </sub>
+
+### AN-09-2 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-2](art/AN-09/AN-09-2_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: walking forward with slow heavy lumbering steps (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay planted on the same spot.</sub>
+
+### AN-09-3 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-3](art/AN-09/AN-09-3_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: smash: raises both arms high overhead, then slams both fists down hard onto the ground in front of it (south-east). It stays facing the same way the whole time, along the diagonal of the isometric grou</sub>
+
+### AN-09-4 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-4](art/AN-09/AN-09-4_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: tremor: lifts one huge foot and stamps it down, the whole body shuddering (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay plant</sub>
+
+### AN-09-5 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-5](art/AN-09/AN-09-5_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: summons roots: crouches and plunges both hands into the ground, then pulls upward (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet st</sub>
+
+### AN-09-6 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-6](art/AN-09/AN-09-6_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: dying: staggers, cracks, then topples forward and collapses into a heap of bark and leaves (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; it</sub>
+
+### AN-09-7 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-7](art/AN-09/AN-09-7_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: idle, breathing slowly, leaves swaying, arms hanging heavy (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay pl</sub>
+
+### AN-09-8 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-8](art/AN-09/AN-09-8_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: walking forward with slow heavy lumbering steps (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay planted on th</sub>
+
+### AN-09-9 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-9](art/AN-09/AN-09-9_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: smash: raises both arms high overhead, then slams both fists down hard onto the ground in front of it (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of </sub>
+
+### AN-09-10 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-10](art/AN-09/AN-09-10_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: tremor: lifts one huge foot and stamps it down, the whole body shuddering (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; i</sub>
+
+### AN-09-11 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-11](art/AN-09/AN-09-11_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: summons roots: crouches and plunges both hands into the ground, then pulls upward (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometric ground</sub>
+
+### AN-09-12 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-12](art/AN-09/AN-09-12_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The Ashbark Colossus, a huge walking tree giant with brown bark limbs and a crown of green leaves: dying: staggers, cracks, then topples forward and collapses into a heap of bark and leaves (north-east, seen from behind). It stays facing the same way the whole time, along the diagonal of the isometr</sub>
+
+### AN-09-13 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-13](art/AN-09/AN-09-13_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: idle, lying still, breathing slowly, tail tip twitching (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay planted on the same spot.</sub>
+
+### AN-09-14 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-14](art/AN-09/AN-09-14_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: walking forward: body and tail swing side to side in an S-curve, short legs stepping, the tail trailing behind (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground gr</sub>
+
+### AN-09-15 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-15](art/AN-09/AN-09-15_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: biting: lunges its head forward and snaps its jaws shut (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay planted on the same spot.</sub>
+
+### AN-09-16 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-16](art/AN-09/AN-09-16_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The dark green swamp alligator with a ridged back and long snout, low to the ground: dying: rolls onto its side and goes still (south-east). It stays facing the same way the whole time, along the diagonal of the isometric ground grid; its feet stay planted on the same spot.</sub>
+
+### AN-09-17 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-17](art/AN-09/AN-09-17_2026-12-08.png)
+
+<sub>Made from approved/ZONE-REF.png: Swamp alligator (grid-aligned south-east) turned to north-east</sub>
+
+### AN-09-18 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-18](art/AN-09/AN-09-18_2026-12-08.png)
+
+<sub>A swamp alligator lying low, long dark olive-green armoured body, ridged back, long snout, short legs, yellow belly edge, about 40 px long. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind, it faces up-right along the diagonal of the ground grid (n</sub>
+
+### AN-09-19 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-19](art/AN-09/AN-09-19_2026-12-08.png)
+
+<sub>A swamp alligator lying low, long dark olive-green armoured body, ridged back, long snout, short legs, yellow belly edge, about 40 px long. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind, it faces up-right along the diagonal of the ground grid (n</sub>
+
+### AN-09-20 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-20](art/AN-09/AN-09-20_2026-12-08.png)
+
+<sub>A small teal healer frog with glowing yellow spots, sitting on its haunches. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its head and body point down-right along the diagonal of the ground grid (south-east), toward the bottom-right a</sub>
+
+### AN-09-21 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-21](art/AN-09/AN-09-21_2026-12-08.png)
+
+<sub>A small teal healer frog with glowing yellow spots, sitting on its haunches. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. Its head and body point down-right along the diagonal of the ground grid (south-east), toward the bottom-right a</sub>
+
+### AN-09-22 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-22](art/AN-09/AN-09-22_2026-12-08.png)
+
+<sub>A small teal healer frog with glowing yellow spots, sitting on its haunches. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. It faces up-right along the diagonal of the ground grid (north-east), seen from behind and to the side, head tow</sub>
+
+### AN-09-23 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-23](art/AN-09/AN-09-23_2026-12-08.png)
+
+<sub>A small teal healer frog with glowing yellow spots, sitting on its haunches. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds and a person is 32 px tall. It faces up-right along the diagonal of the ground grid (north-east), seen from behind and to the side, head tow</sub>
+
+### AN-09-24 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-24](art/AN-09/AN-09-24_2026-12-08.png)
+
+<sub>Made from approved/ZONE-REF.png: Healer frog AN-03-3 turned to south-east</sub>
+
+### AN-09-25 · Ashbark Colossus animations; alligator and frog redone on the grid diagonal (Dec 8) (2026-12-08)
+
+![AN-09-25](art/AN-09/AN-09-25_2026-12-08.png)
+
+<sub>Made from approved/ZONE-REF.png: Healer frog AN-03-3 turned to north-east</sub>
 
 ### PL-01-1+water-stance-2-both-hands-trace-a-large-@north · Hero base body (2026-12-06)
 
