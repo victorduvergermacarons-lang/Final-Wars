@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-594 of 605 stills done. Newest first. These are drafts: copy the
+626 of 637 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -208,6 +208,198 @@ keepers into the game's `assets/` folder by hand.
 ![AN-06-9](art/AN-06/AN-06-9_2026-12-08.png)
 
 <sub>Made from approved/ZONE-REF.png: Giant swamp hornet turned to face north-east</sub>
+
+### AN-07-1 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-1](art/AN-07/AN-07-1_2026-12-08.png)
+
+<sub>Made from approved/ZONE-REF.png: Heavier moon jaguar (mirrored AN-06-6) turned to face north-east</sub>
+
+### AN-07-2 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-2](art/AN-07/AN-07-2_2026-12-08.png)
+
+<sub>Made from approved/ZONE-REF.png: Moundmaker anteater turned to face north-east, read as facing east</sub>
+
+### AN-07-3 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-3](art/AN-07/AN-07-3_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: idle, breathing slowly, tail swaying (south-east)</sub>
+
+### AN-07-4 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-4](art/AN-07/AN-07-4_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: running fast with long powerful strides (south-east)</sub>
+
+### AN-07-5 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-5](art/AN-07/AN-07-5_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: pouncing forward and swiping with a heavy front paw (south-east)</sub>
+
+### AN-07-6 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-6](art/AN-07/AN-07-6_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The heavy, powerful black moon jaguar with silver rosettes, keeping its thick neck, broad shoulders and heavy legs: collapsing to the ground and dying (south-east)</sub>
+
+### AN-07-7 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-7](art/AN-07/AN-07-7_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: idle, body swaying slowly, fins rippling, tongue flicking (south-east)</sub>
+
+### AN-07-8 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-8](art/AN-07/AN-07-8_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: rising up tall out of the river water, fins flaring (south-east)</sub>
+
+### AN-07-9 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-9](art/AN-07/AN-07-9_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: striking forward and biting hard, jaws snapping shut (south-east)</sub>
+
+### AN-07-10 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-10](art/AN-07/AN-07-10_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: coiling its body tightly, then lashing out with its tail (south-east)</sub>
+
+### AN-07-11 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-11](art/AN-07/AN-07-11_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: sinking down and submerging under the water (south-east)</sub>
+
+### AN-07-12 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-12](art/AN-07/AN-07-12_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: thrashing, then going limp and sinking, its fins folding (south-east)</sub>
+
+### AN-07-13 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-13](art/AN-07/AN-07-13_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: idle, body swaying slowly, fins rippling, tongue flicking (north-east, seen from behind)</sub>
+
+### AN-07-14 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-14](art/AN-07/AN-07-14_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: rising up tall out of the river water, fins flaring (north-east, seen from behind)</sub>
+
+### AN-07-15 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-15](art/AN-07/AN-07-15_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: striking forward and biting hard, jaws snapping shut (north-east, seen from behind)</sub>
+
+### AN-07-16 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-16](art/AN-07/AN-07-16_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: coiling its body tightly, then lashing out with its tail (north-east, seen from behind)</sub>
+
+### AN-07-17 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-17](art/AN-07/AN-07-17_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: sinking down and submerging under the water (north-east, seen from behind)</sub>
+
+### AN-07-18 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-18](art/AN-07/AN-07-18_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The colossal green-and-gold river serpent: thrashing, then going limp and sinking, its fins folding (north-east, seen from behind)</sub>
+
+### AN-07-19 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-19](art/AN-07/AN-07-19_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant yellow-and-black swamp hornet: hovering in place, wings buzzing fast, body bobbing (south-east)</sub>
+
+### AN-07-20 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-20](art/AN-07/AN-07-20_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant yellow-and-black swamp hornet: diving forward and stabbing with its stinger (south-east)</sub>
+
+### AN-07-21 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-21](art/AN-07/AN-07-21_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant yellow-and-black swamp hornet: dying: wings stop, it spins and drops to the ground (south-east)</sub>
+
+### AN-07-22 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-22](art/AN-07/AN-07-22_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant yellow-and-black swamp hornet: hovering in place, wings buzzing fast, body bobbing (north-east)</sub>
+
+### AN-07-23 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-23](art/AN-07/AN-07-23_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant yellow-and-black swamp hornet: diving forward and stabbing with its stinger (north-east)</sub>
+
+### AN-07-24 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-24](art/AN-07/AN-07-24_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant yellow-and-black swamp hornet: dying: wings stop, it spins and drops to the ground (north-east)</sub>
+
+### AN-07-25 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-25](art/AN-07/AN-07-25_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant moundmaker anteater with clay-caked claws: idle, sniffing the ground with its long snout, bushy tail swaying (south-east)</sub>
+
+### AN-07-26 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-26](art/AN-07/AN-07-26_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant moundmaker anteater with clay-caked claws: walking slowly forward on its knuckles (south-east)</sub>
+
+### AN-07-27 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-27](art/AN-07/AN-07-27_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant moundmaker anteater with clay-caked claws: digging hard into the ground with both front claws, then rearing up and slamming them down (south-east)</sub>
+
+### AN-07-28 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-28](art/AN-07/AN-07-28_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant moundmaker anteater with clay-caked claws: swiping sideways with one big curved claw (south-east)</sub>
+
+### AN-07-29 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-29](art/AN-07/AN-07-29_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The giant moundmaker anteater with clay-caked claws: collapsing onto its side and dying (south-east)</sub>
+
+### AN-07-30 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-30](art/AN-07/AN-07-30_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The grey papery hornet nest hanging from its mossy branch: idle, swaying gently while small hornets buzz around it</sub>
+
+### AN-07-31 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-31](art/AN-07/AN-07-31_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The grey papery hornet nest hanging from its mossy branch: struck, shaking hard as a swarm of hornets pours out of the hole</sub>
+
+### AN-07-32 · Tidereach creature animations, Dec 8 (2026-12-08)
+
+![AN-07-32](art/AN-07/AN-07-32_2026-12-08_preview.gif)
+
+<sub>Made from approved/ZONE-REF.png: The grey papery hornet nest hanging from its mossy branch: burning and crumbling apart, pieces falling away</sub>
 
 ### PL-01-1+water-stance-2-both-hands-trace-a-large-@north · Hero base body (2026-12-06)
 
