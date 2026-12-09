@@ -50,6 +50,7 @@ func _init() -> void:
 		# 4. Its jungle light.
 		var light := LIGHT_CAVE if zone.dungeon else (LIGHT_TOWN if zone.music_context == MusicTrackDef.Context.TOWN else LIGHT)
 		zone.jungle_light = load(light)
+		_drop_unused_props(zone)
 		zone.bake_walkability(ts)
 		var err := ResourceSaver.save(zone, path)
 		print("%s: %s (save %d)" % [zone.id, ", ".join(notes), err])
@@ -111,6 +112,18 @@ func _undergrowth(zone: ZoneDef, ts: TilesetData, density: float) -> int:
 		rows[y] = row
 	zone.prop_rows = rows
 	return added
+
+
+## Legend letters no prop row uses go (the map editor drops them on save, so a map would no
+## longer save back the same).
+func _drop_unused_props(zone: ZoneDef) -> void:
+	var used := {}
+	for row in zone.prop_rows:
+		for c in row:
+			used[c] = true
+	for k in zone.prop_legend.keys():
+		if not used.has(str(k)):
+			zone.prop_legend.erase(k)
 
 
 func _beside_water(zone: ZoneDef, ts: TilesetData, p: Vector2i) -> bool:
