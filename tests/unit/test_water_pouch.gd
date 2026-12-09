@@ -365,3 +365,23 @@ func test_a_whip_press_that_takes_the_stance_says_building_whip() -> void:
 	world.submit(hero.id, {"type": "stance", "tree": "Water", "stance": 1})
 	events = world.step()
 	assert_false(events.any(func(e): return e.type == "water_forming"))
+
+
+## PT-23 (2026-12-09 playtest): the rope and the pouch go with the hero to the next
+## zone, on the host and in what the hero's player is sent.
+func test_the_water_goes_with_the_hero_to_the_next_zone() -> void:
+	_go(_tile_from_water(8.0, 40.0))
+	_stance(1)
+	_fill_rope()
+	hero.water = 150
+	world.move_hero(hero.id, &"crossing", ContentDB.zones[&"crossing"].hero_spawns[0])
+	world.advance(0.5)
+	var there := world.zone_of(hero.id)
+	assert_eq(there.zone.id, &"crossing")
+	assert_eq(hero.stance, 1, "still in the stance")
+	assert_eq(hero.stance_water, 24, "the rope came along")
+	assert_true(hero.water >= 149 and hero.water <= 150, "the pouch too")
+	var snap := Snapshot.capture(there, hero.id)
+	var mine: Dictionary = snap.actors.filter(func(a): return int(a.id) == hero.id)[0]
+	assert_eq(int(mine.stance_water), 24, "sent to every player")
+	assert_eq(int(mine.private.water), hero.water, "the pouch sent to its player")

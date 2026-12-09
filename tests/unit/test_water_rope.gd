@@ -222,6 +222,30 @@ func test_off_screen_heroes_are_skipped() -> void:
 	assert_eq(r.M(), settings.NMAX, "back on its orbit when it comes back")
 
 
+## PT-23 (2026-12-09 playtest): after a zone change (a new view) the rope is already
+## whole round the hero, not formed again from the pouch.
+func test_a_new_view_shows_the_rope_whole_at_once() -> void:
+	var ropes := WaterRopes.new(settings)
+	var h := _hero_with_rope()
+	ropes.advance(1.0 / 60.0, 0.0, [h], null, null, func(_x): return true)
+	assert_eq(ropes.rope_of(h.id).M(), 24, "whole at once")
+
+
+## PT-23: a hero this view already saw still forms the rope point by point.
+func test_a_rope_entered_in_view_still_forms() -> void:
+	var ropes := WaterRopes.new(settings)
+	var h := _hero_with_rope()
+	h.stance_tree = ""
+	h.stance = 0
+	h.stance_water = 0
+	ropes.advance(1.0 / 60.0, 0.0, [h], null, null, func(_x): return true)
+	h.stance_tree = "Water"
+	h.stance = 1
+	h.stance_water = 24
+	ropes.advance(1.0 / 60.0, 0.1, [h], null, null, func(_x): return true)
+	assert_lt(ropes.rope_of(h.id).M(), 24, "forming")
+
+
 # --- Healing Touch (water physics phase 4) ------------------------------------------
 
 func test_heal_reaches_the_top_at_the_heal_time() -> void:

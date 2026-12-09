@@ -55,6 +55,9 @@ var _acc := 0.0
 ## ropes, a rope over its own drops) darken a pixel only once.
 var _shadow_seen := {}
 var _seed := 1
+## Heroes this view has seen (PT-23): one seen for the first time with stance water
+## already has its rope whole (a zone change makes a new view).
+var _seen := {}
 ## The air (air physics): the ropes are pushed, lifted and sprayed by it, and their mist and
 ## spray become its particles. Set by WorldView (FireEffects' air and particles).
 var air: AirField
@@ -161,6 +164,8 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 		by_id[h.id] = h
 	var water := WaterTiles.of(zone)
 	for h: Hero in heroes:
+		var first := not _seen.has(h.id) # (PT-23, below)
+		_seen[h.id] = true
 		var wants: bool = h.rope and h.alive and not (hide.is_valid() and bool(hide.call(h.id)))
 		var e: Dictionary = ropes.get(h.id, {})
 		if wants and (e.is_empty() or e.rope.st == "drain"):
@@ -174,6 +179,11 @@ func advance(dt: float, now: float, heroes: Array, grid: GridModel, zone: ZoneDe
 			e.rope.set_stance(h.stance)
 			if h.water_out.is_empty() and h.shield_out.is_empty() and not _shield_coming_home(h.id):
 				e.rope.set_count(h.stance_water) # (the shield holds the rope: no rebuild, 2026-11-28)
+				if first and e.rope.st != "drain":
+					# PT-23: first seen by this view (a new map after a zone change, or a
+					# hero walking in) with water already in the stance: it's already round
+					# them, on its orbit, not formed again from the pouch or a river.
+					e.rope.fill_now(mini(h.stance_water, settings.NMAX))
 		e.rope.move_hero(g - e.ground)
 		e.ground = g
 		e.hero = h
