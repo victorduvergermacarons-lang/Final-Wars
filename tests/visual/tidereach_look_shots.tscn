@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tests/visual/tidereach_look_shots.gd" id="1"]
+[node name="TidereachLookShots" type="Node"]
+script = ExtResource("1")

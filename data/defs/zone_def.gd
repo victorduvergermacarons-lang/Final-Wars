@@ -56,6 +56,9 @@ extends Resource
 ## How things in front of the local hero fade round it here; null = the defaults
 ## (content/rules/see_through.tres).
 @export var see_through: SeeThroughDef
+## The jungle light here (canopy shade, light shafts, mist, fireflies, the colour
+## grade; the Tidereach look draft); null = none. Look only.
+@export var jungle_light: JungleLightDef
 
 ## The region the zone is in (picks its explore music; see MusicTrackDef.regions).
 @export var region: Regions.Id = Regions.Id.HEARTLAND

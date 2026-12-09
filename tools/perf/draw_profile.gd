@@ -2,6 +2,7 @@ extends Node
 ## Frame time per map, redrawing every tile vs the terrain cache (WorldView).
 ## Runs the world solo with no window; prints the average and worst frame:
 ##   godot --headless --path . res://tools/perf/draw_profile.tscn
+## PROFILE_ZONES=river_lowlands,lunhaven picks the maps (default town, greenfields, wilds).
 ## Headless frames cost at least ~6.9 ms (the engine's own pacing), so read
 ## the numbers above that floor.
 var zones := [&"town", &"greenfields", &"river_lowlands"]
@@ -15,6 +16,10 @@ var session: LocalSession
 var view: WorldView
 
 func _ready() -> void:
+	var pick := OS.get_environment("PROFILE_ZONES")
+	if pick != "":
+		zones = Array(pick.split(",")).map(func(z): return StringName(z))
+	JungleLight.off = OS.get_environment("PROFILE_LIGHT") == "0" # Tidereach's jungle light off
 	_begin()
 
 func _begin() -> void:

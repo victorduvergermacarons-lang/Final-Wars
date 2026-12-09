@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="JungleLightDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/jungle_light_def.gd" id="1_jl"]
+
+[resource]
+script = ExtResource("1_jl")
+shaft_count = 12
+mist_count = 18
+firefly_count = 40
+grade = Color(0.85, 0.89, 0.82, 1)
+vignette = 0.45
