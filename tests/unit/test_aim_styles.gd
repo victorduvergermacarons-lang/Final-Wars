@@ -59,3 +59,9 @@ func test_kinds_and_colours() -> void:
 func test_every_style_has_a_name() -> void:
 	for style in AimStyles.Style.values():
 		assert_true(AimStyles.NAMES.has(style))
+
+
+func test_skillshot_is_the_default_style() -> void:
+	# The user's pick, 2026-12-09: every aimed area uses the Skillshot outline unless a
+	# player chooses another in the Gameplay test tab.
+	assert_eq(ClientState.new().aim_style, AimStyles.Style.SKILLSHOT)

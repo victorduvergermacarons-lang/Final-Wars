@@ -14,7 +14,7 @@ enum PadAim { AUTO_LOCK, TWIN_STICK }
 var pad_aim: PadAim = PadAim.AUTO_LOCK
 ## How the local player's own aim areas look (AimStyles.Style; a per-player setting
 ## in the Gameplay test tab). CURRENT until the player picks a draft.
-var aim_style: int = 0
+var aim_style: int = 1 # AimStyles.Style.SKILLSHOT, the user's pick (2026-12-09)
 ## The element kit's mode (an index in ElementKits.modes: Water 0, Ice 1), switched
 ## with RT / Space.
 var kit_mode := 0

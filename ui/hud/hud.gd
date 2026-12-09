@@ -130,8 +130,8 @@ func setup(p_session, p_client: ClientState, p_input: PlayerInput, p_settings_pa
 	SettingsStore.load_action_bar(client.action_bar, settings_path, hotbar_owner)
 	var aim := int(SettingsStore.load_ui("pad_aim", ClientState.PadAim.AUTO_LOCK, settings_path))
 	client.pad_aim = aim if aim in ClientState.PadAim.values() else ClientState.PadAim.AUTO_LOCK
-	var style := int(SettingsStore.load_ui("aim_style", AimStyles.Style.CURRENT, settings_path))
-	client.aim_style = style if style in AimStyles.Style.values() else AimStyles.Style.CURRENT
+	var style := int(SettingsStore.load_ui("aim_style", AimStyles.Style.SKILLSHOT, settings_path))
+	client.aim_style = style if style in AimStyles.Style.values() else AimStyles.Style.SKILLSHOT
 	client.action_bar.changed.connect(_on_bar_changed)
 	session.events_received.connect(_on_events)
 	_build()
