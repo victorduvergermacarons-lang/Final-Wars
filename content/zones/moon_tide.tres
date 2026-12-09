@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="ZoneDef" format=3]
 
-[ext_resource type="Script" path="res://data/defs/zone_exit.gd" id="s_exit"]
+[ext_resource type="Resource" path="res://content/rules/jungle_light_cave.tres" id="10_e5eab"]
 [ext_resource type="Texture2D" path="res://assets/props/tidereach/TR-04-1.png" id="art_TR-04-1"]
 [ext_resource type="Texture2D" path="res://assets/props/tidereach/TR-04-2.png" id="art_TR-04-2"]
-[ext_resource type="Script" path="res://data/defs/zone_def.gd" id="s_zone"]
-[ext_resource type="Script" path="res://data/defs/zone_edge.gd" id="s_edge"]
-[ext_resource type="Script" path="res://data/defs/npc_spawn.gd" id="s_npc_spawn"]
-[ext_resource type="Script" path="res://data/defs/enemy_spawn.gd" id="s_enemy_spawn"]
-[ext_resource type="Script" path="res://data/defs/zone_landmark.gd" id="s_landmark"]
-[ext_resource type="Script" path="res://data/defs/zone_decor.gd" id="s_decor"]
 [ext_resource type="Resource" path="res://content/enemies/jaguar_moonseer.tres" id="enemy_jaguar_moonseer"]
 [ext_resource type="Resource" path="res://content/enemies/jaguar_warrior.tres" id="enemy_jaguar_warrior"]
 [ext_resource type="Resource" path="res://content/enemies/moon_jaguar.tres" id="enemy_moon_jaguar"]
+[ext_resource type="Script" path="res://data/defs/zone_decor.gd" id="s_decor"]
+[ext_resource type="Script" path="res://data/defs/zone_edge.gd" id="s_edge"]
+[ext_resource type="Script" path="res://data/defs/enemy_spawn.gd" id="s_enemy_spawn"]
+[ext_resource type="Script" path="res://data/defs/zone_exit.gd" id="s_exit"]
+[ext_resource type="Script" path="res://data/defs/zone_landmark.gd" id="s_landmark"]
+[ext_resource type="Script" path="res://data/defs/npc_spawn.gd" id="s_npc_spawn"]
+[ext_resource type="Script" path="res://data/defs/zone_def.gd" id="s_zone"]
 
 [sub_resource type="Resource" id="sprite_0"]
 script = ExtResource("s_decor")
@@ -150,12 +151,6 @@ flip = true
 art_offset = Vector2(-27, 0)
 tall = true
 
-[sub_resource type="Resource" id="exit_0"]
-script = ExtResource("s_exit")
-tile = Vector2i(2, 20)
-to_zone = &"weaverfall"
-to_tile = Vector2i(6, 23)
-
 [sub_resource type="Resource" id="enemy_spawn_0"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("enemy_jaguar_warrior")
@@ -210,6 +205,12 @@ enemy = ExtResource("enemy_moon_jaguar")
 tile = Vector2i(44, 33)
 level = 36
 
+[sub_resource type="Resource" id="exit_0"]
+script = ExtResource("s_exit")
+tile = Vector2i(2, 20)
+to_zone = &"weaverfall"
+to_tile = Vector2i(6, 23)
+
 [sub_resource type="Resource" id="landmark_0"]
 script = ExtResource("s_landmark")
 name = "The Moon Tide"
@@ -224,10 +225,9 @@ walk_rows = PackedStringArray("################################################"
 graveyards = Array[Vector2i]([Vector2i(4, 20)])
 hero_spawns = Array[Vector2i]([Vector2i(4, 20), Vector2i(4, 21)])
 enemy_spawns = Array[ExtResource("s_enemy_spawn")]([SubResource("enemy_spawn_0"), SubResource("enemy_spawn_1"), SubResource("enemy_spawn_2"), SubResource("enemy_spawn_3"), SubResource("enemy_spawn_4"), SubResource("enemy_spawn_5"), SubResource("enemy_spawn_6"), SubResource("enemy_spawn_7"), SubResource("enemy_spawn_8")])
+exits = Array[ExtResource("s_exit")]([SubResource("exit_0")])
 landmarks = Array[ExtResource("s_landmark")]([SubResource("landmark_0")])
 decor = Array[ExtResource("s_decor")]([SubResource("sprite_0"), SubResource("sprite_1"), SubResource("sprite_2"), SubResource("sprite_3"), SubResource("sprite_4"), SubResource("sprite_5"), SubResource("sprite_6"), SubResource("sprite_7"), SubResource("sprite_8"), SubResource("sprite_9"), SubResource("sprite_10"), SubResource("sprite_11"), SubResource("sprite_12"), SubResource("sprite_13"), SubResource("sprite_14"), SubResource("sprite_15")])
-edges = Array[ExtResource("s_edge")]([])
-npcs = Array[ExtResource("s_npc_spawn")]([])
 tileset = &"iso_basic"
 terrain_rows = PackedStringArray("dddddddddddddddddddddddddddddddddddddddddddddddd", "dddddddddddddddddddddddddddddddddddddddddddddddd", "dddddddddddddddddddddddddddddddddddddddddddddddd", "dddddddddddddddddddddddddddddddddddddddddddddddd", "dddddddddddddddddddddddddddddddddddddddddddddddd", "ddddddddddddddddddddddddddddddddbbbddddddddddddd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccdddcccccccccccdd", "ddddddddddddddddddddddddcccccccdddddddddccccccdd", "ddddddddddddddddddddddddccccccdddddddddddcccccdd", "dddddbbbbddbbdddddddddddccccccdddddddddddcccccdd", "ddddbbbbbbbbbbddddddddddccccccdddddddddddcccccdd", "ddbbbbbbbbbbbbbdddddddddccccccddddddddddddccccdd", "dbbbbbbbbbbbbbaaaaaaaaaaccccccddddddddddddccccdd", "dbbbbbbbbbbbbbaaaaaaaaaacccccdddddddddddddccccdd", "dbbbbbbbbbbbbbaaaaaaaaaacccccdddddddddddddccccdd", "ddbbbbbbbbbbbbaaaaaaaaaacccccdddddddddddddccccdd", "ddbbbbbbbbbbbbbbddddddbbcccccdddddddddddddccccdd", "ddbbbbbbbbbbbbbdddddddddccccccdddddddddddcccccdd", "dddbbbbbbbbbbbddddddddddcccccccddddddddddcccccdd", "dddddbbbbbbbbdddddddddddcccccccdddddddddccccccdd", "ddddddddddddddddddddddddcccccccdddddddddccccccdd", "ddddddddddddddddddddddddccccccccddddddddccccccdd", "ddddddddddddddddddddddddcccccccccdddddccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "ddddddddddddddddddddddddccccccccccccccccccccccdd", "dddddddddddddddddddddddddddddddddddbbddddddddddd", "ddddddddddddddddddddddddddddddddddddbddddddddddd", "dddddddddddddddddddddddddddddddddddddddddddddddd", "dddddddddddddddddddddddddddddddddddddddddddddddd", "dddddddddddddddddddddddddddddddddddddddddddddddd")
 terrain_legend = {
@@ -236,14 +236,17 @@ terrain_legend = {
 "c": "swamp_moss",
 "d": "white_water"
 }
-prop_rows = PackedStringArray(".....................a..........................", "a......a.a.a................a............a.....a", "......................a.......................a.", ".a....a................................aa......a", "................a.................a.............", "..................a....a........................", "...............................................a", "..a....................a........................", "................................................", "..a.....a...a..........a........................", "........a............aa.........................", "...................a............................", "....a.....a.....................a...............", "...............a................................", "................................................", "...a.....a......................................", ".........b..............................a.......", "a.............................a...............aa", "...b...bb.......................................", ".............................a........aa.a......", "......bb..............................a.a.......", ".....b...b......................................", ".....................................a..........", "......b...........................a............a", "..........b.....................................", ".....b.b........................................", ".......a.......a................a.a.............", "..a.....a...........a...........................", ".a.....a............a................a..........", "........a............a..........................", "...........a.a.a.....a..........................", ".....................a..........................", "................................................", "..........a....a..a..a........................a.", "................................................", "a........a................................a.....", "a....a..........................................", "........aa.a...................................a", ".....a...a.....................a....a...........", "..a..a.......a................a.....a...........")
+prop_rows = PackedStringArray("................w..w.a.w.......w...............w", "a....wwa.a.a.........w.w....a......w.....a.....a", ".....................wa..w....................a.", ".a.w.wa........................w.......aa......a", "................a.................a.............", "..................a....a........v.v.............", "..w...............w.....v.vvvvv.uu..v..vv..v.v.a", ".wa.ww.................av.uuuu.uu.uuuuu...uuu...", "......w.w.................u.uuuuu..uu....u......", "..a....wa...a..........avuu..u......uu.......v..", "........a............aa......uu.uuu......u.u.v..", "...................aw........u.u..v....uuuuu.v..", ".w..a.....a.............v.......a...vv..uuu..v..", "..............wa...w....v..u............v.......", ".............ww.........v.uu.v...........v......", "...a...v.a..............v.u..v...........v......", ".....u...bv...............uuu...........av..u...", "a.v.uu...u..............v.uuuva.........w..u..aa", "...buu.bbuu...............uu........w.....vu...w", ".v......................uuuuva........aa.avuu..w", "......bb................uuuuv....w....a.a..uuv..", ".....b...b..............uuu......w..........u...", "..v..........uu.......vvuu..v........a.......v..", "..v...b......uv..........u.uu.....a.......u..v.a", "...v.uuu..b........w.......uu...w.........uu.v..", ".....bvbvv..v...w.........uu..v.w........uuuuv.w", ".......a.......a..w.....vu....v.a.a......uuuu...", "..a.....a...........a.......u..v...w......u.u...", ".aw.w..a............a................a..uuuuuv..", "w.......a.....w......a..v.............uuuuuuuv..", "w..........a.a.a.....a..v........uu..uuuuu.u....", "..........w......w...a..v........u......uuu.....", "..ww.....w............w.vu.............uuuuu....", "..........a.w..a..a..a..vu.....u........u.uu..a.", "............ww..........vvv...v.vvv..vvv..vvv...", "a.w....w.a................................a.....", "a....a..........................................", "........aa.a...w....w..w.......w...............a", ".....a...a.....................a....a......w....", "..a..a.......a........w....w..a.....a....w......")
 prop_legend = {
 "a": "lily_pads",
-"b": "reeds"
+"b": "reeds",
+"u": "undergrowth",
+"v": "bank_reeds",
+"w": "lilies"
 }
 sight_rows = PackedStringArray("................................................", "................................................", "................................................", "................................................", "................................................", "................................................", "................................................", "..............................#..#..............", ".........................#......................", "..............................##................", "...................................#....#.......", "................................................", ".......................................#........", "................................................", "................................................", "............................#...................", "................................................", "................................................", "............................................#...", "................................................", "................................................", "...........................#....................", "................................................", "................................................", "..............................#.................", "................................................", "............................#...................", ".........................................#.#....", "................................................", "................................................", "................................................", "................................................", "................................................", ".........................................#......", "................................................", "................................................", "................................................", "................................................", "................................................", "................................................")
+jungle_light = ExtResource("10_e5eab")
 region = 3
 music_context = 4
-exits = Array[ExtResource("s_exit")]([SubResource("exit_0")])
 dungeon = true
 requires_quest = &"act2_07_the_drowned_dig"
