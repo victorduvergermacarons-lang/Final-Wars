@@ -14,3 +14,5 @@ bot. Creatures face along the grid diagonals: draw SE and NE; SW and NW are mirr
 | Earth Golem rubble (asleep) | Silent Shaft, the Golem's Chamber | 152×112, SE / NE | the first frame of its spawn animation | BO-05-1 |
 | Earth Golem Patience (stone-still) | Silent Shaft | a still pose or overlay, SE / NE | the idle animation (it is stunned), "Patience" over it | BO-05-2 |
 | Earth Golem earth wall | Silent Shaft | tile pieces like Earth Wall | the raised tiles themselves | FX-17-2 |
+| Bedrun edge strips (red sandstone cliff, low / mid / high / carved ridges, road ends) | the north borders of the Road to Deepcut and Deepcut | 128×128 canvas, 4 tiles along the border, front-left (L) and front-right (R), relief 2–6 levels, like CL-05 and CL-06 | the Heartland rock pieces recoloured red (`assets/edges/bedrun/*_red.png`) | CL-08-1 to CL-08-10 |
+| Bedrun scree props (red stones) | the ends of Bedrun edge runs | 32×32, one tile | CL-05-10 recoloured red | CL-08-11 |

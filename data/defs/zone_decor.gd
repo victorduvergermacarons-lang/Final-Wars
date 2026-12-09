@@ -31,6 +31,9 @@ const BLOCKS_SIGHT := [Kind.GER, Kind.MINE]
 @export var flip: bool = false
 ## Nudges the sprite, in art pixels.
 @export var art_offset: Vector2 = Vector2.ZERO
+## Where the footprint's back corner (ground level) is in the art, in art pixels;
+## (-1, -1) = place the sprite by its opaque box instead. Edge strips use it.
+@export var anchor: Vector2 = Vector2(-1, -1)
 ## Blocks line of sight (buildings, trees) whatever its kind.
 @export var tall: bool = false
 ## Blocks walking; false for a decor drawn only for looks.
@@ -52,7 +55,7 @@ func front_tile() -> Vector2i:
 
 
 func blocks_walk() -> bool:
-	return kind != Kind.LABEL and solid
+	return solid and (kind != Kind.LABEL or art != null)
 
 
 func blocks_sight() -> bool:

@@ -174,6 +174,10 @@ static func art_texture(d: ZoneDecor) -> Texture2D:
 ## bottom on the footprint's front corner.
 static func art_rect(d: ZoneDecor, h: float) -> Rect2:
 	var s := PixelCamera.ART_SCALE
+	if d.anchor.x >= 0.0:
+		var corner := Iso.to_screen(Vector2(d.tile.x - 0.5, d.tile.y - 0.5), h)
+		var a := Vector2(d.art.get_width() - d.anchor.x, d.anchor.y) if d.flip else d.anchor
+		return Rect2((corner - a * s + d.art_offset * s).round(), Vector2(d.art.get_size()) * s)
 	var box := art_box(d)
 	var left := Iso.to_screen(Vector2(d.tile.x - 0.5, d.tile.y + d.size.y - 0.5), h).x
 	var bottom := Iso.to_screen(Vector2(d.tile.x + d.size.x - 0.5, d.tile.y + d.size.y - 0.5), h).y

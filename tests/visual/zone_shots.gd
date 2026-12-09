@@ -14,6 +14,8 @@ const VIEWS := {
 	&"deepcut": [Vector2i(32, 30), Vector2i(34, 13), Vector2i(12, 13), Vector2i(26, 11), Vector2i(50, 14), Vector2i(30, 47)],
 	&"windsteppe": [Vector2i(28, 22), Vector2i(16, 21), Vector2i(30, 17), Vector2i(38, 34)],
 	&"tidereach_shore": [Vector2i(9, 7)],
+	&"greenfields": [Vector2i(15, 15), Vector2i(8, 4)],
+	&"wilds": [Vector2i(20, 20), Vector2i(12, 5), Vector2i(4, 14)],
 	&"silent_shaft": [Vector2i(33, 15), Vector2i(12, 14), Vector2i(36, 12), Vector2i(38, 23), Vector2i(55, 15), Vector2i(35, 34), Vector2i(53, 40)],
 }
 

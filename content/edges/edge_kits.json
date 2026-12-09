@@ -1,0 +1,440 @@
+{
+ "_about": "Edge strips for the north borders (EdgeStrips, data/edge_strips.gd). A piece is 4 tiles along a border, 1 deep, on a 128x128 canvas; facing L = tiles along grid x on the north-east border (y = 0), its face toward the front-left; R = tiles along grid y on the north-west border (x = 0). bounds: the ridge height (levels) at the 5 tile edges, first at the low-coordinate end. anchor: the art pixel of the piece's back corner at ground level. Approved art from art-drafts approved/ (CL-04 to CL-07); Bedrun's are placeholders (the rock pieces recoloured).",
+ "anchor": {
+  "L": [
+   40,
+   84
+  ],
+  "R": [
+   88,
+   84
+  ]
+ },
+ "heartland": {
+  "pieces": [
+   {
+    "id": "CL-05-1",
+    "art": "res://assets/edges/heartland/CL-05-1.png",
+    "facing": "L",
+    "bounds": [
+     2,
+     3,
+     3,
+     2,
+     2
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-2",
+    "art": "res://assets/edges/heartland/CL-05-2.png",
+    "facing": "L",
+    "bounds": [
+     3,
+     4,
+     5,
+     4,
+     4
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-3",
+    "art": "res://assets/edges/heartland/CL-05-3.png",
+    "facing": "L",
+    "bounds": [
+     5,
+     6,
+     6,
+     5,
+     4
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-4",
+    "art": "res://assets/edges/heartland/CL-05-4.png",
+    "facing": "L",
+    "bounds": [
+     3,
+     4,
+     4,
+     4,
+     3
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-7",
+    "art": "res://assets/edges/heartland/CL-05-7.png",
+    "facing": "R",
+    "bounds": [
+     2,
+     2,
+     3,
+     3,
+     2
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-8",
+    "art": "res://assets/edges/heartland/CL-05-8.png",
+    "facing": "R",
+    "bounds": [
+     4,
+     4,
+     5,
+     4,
+     3
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-9",
+    "art": "res://assets/edges/heartland/CL-05-9.png",
+    "facing": "R",
+    "bounds": [
+     5,
+     6,
+     6,
+     6,
+     5
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-06-1",
+    "art": "res://assets/edges/heartland/CL-06-1.png",
+    "facing": "R",
+    "bounds": [
+     3,
+     4,
+     4,
+     4,
+     3
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-04-5",
+    "art": "res://assets/edges/heartland/CL-04-5.png",
+    "facing": "L",
+    "bounds": [
+     2,
+     2,
+     3,
+     3,
+     2
+    ],
+    "family": "hedgerow"
+   },
+   {
+    "id": "CL-07-1",
+    "art": "res://assets/edges/heartland/CL-07-1.png",
+    "facing": "R",
+    "bounds": [
+     2,
+     3,
+     3,
+     2,
+     2
+    ],
+    "family": "hedgerow"
+   },
+   {
+    "id": "CL-04-6",
+    "art": "res://assets/edges/heartland/CL-04-6.png",
+    "facing": "L",
+    "bounds": [
+     4,
+     5,
+     6,
+     5,
+     5
+    ],
+    "family": "canopy"
+   },
+   {
+    "id": "CL-07-2",
+    "art": "res://assets/edges/heartland/CL-07-2.png",
+    "facing": "R",
+    "bounds": [
+     5,
+     5,
+     6,
+     5,
+     4
+    ],
+    "family": "canopy"
+   },
+   {
+    "id": "CL-05-5",
+    "art": "res://assets/edges/heartland/CL-05-5.png",
+    "facing": "L",
+    "bounds": [
+     4,
+     5,
+     5,
+     4,
+     4
+    ],
+    "family": "ivy"
+   },
+   {
+    "id": "CL-06-4",
+    "art": "res://assets/edges/heartland/CL-06-4.png",
+    "facing": "R",
+    "bounds": [
+     4,
+     4,
+     5,
+     5,
+     4
+    ],
+    "family": "ivy"
+   },
+   {
+    "id": "CL-05-6",
+    "art": "res://assets/edges/heartland/CL-05-6.png",
+    "facing": "L",
+    "bounds": [
+     4,
+     5,
+     5,
+     5,
+     4
+    ],
+    "family": "waterfall"
+   },
+   {
+    "id": "CL-06-5",
+    "art": "res://assets/edges/heartland/CL-06-5.png",
+    "facing": "R",
+    "bounds": [
+     4,
+     5,
+     5,
+     5,
+     4
+    ],
+    "family": "waterfall"
+   },
+   {
+    "id": "CL-06-6",
+    "art": "res://assets/edges/heartland/CL-06-6.png",
+    "facing": "L",
+    "bounds": [
+     3,
+     4,
+     3,
+     3,
+     2
+    ],
+    "family": "mixed"
+   },
+   {
+    "id": "CL-07-3",
+    "art": "res://assets/edges/heartland/CL-07-3.png",
+    "facing": "R",
+    "bounds": [
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "family": "mixed"
+   },
+   {
+    "id": "CL-06-8",
+    "art": "res://assets/edges/heartland/CL-06-8.png",
+    "facing": "L",
+    "bounds": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "family": "road_end"
+   },
+   {
+    "id": "CL-06-9",
+    "art": "res://assets/edges/heartland/CL-06-9.png",
+    "facing": "R",
+    "bounds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "family": "road_end"
+   }
+  ],
+  "scree": [
+   "res://assets/edges/heartland/CL-05-10_stones.png",
+   "res://assets/edges/heartland/CL-05-10_pebbles.png",
+   "res://assets/edges/heartland/CL-05-10_half_buried.png",
+   "res://assets/edges/heartland/CL-05-11_fern.png",
+   "res://assets/edges/heartland/CL-05-11_fern_clover.png"
+  ],
+  "low": {
+   "L": "CL-05-1",
+   "R": "CL-05-7"
+  },
+  "road_end": {
+   "L": "CL-06-8",
+   "R": "CL-06-9"
+  }
+ },
+ "bedrun": {
+  "placeholder": true,
+  "pieces": [
+   {
+    "id": "CL-05-1",
+    "art": "res://assets/edges/bedrun/CL-05-1_red.png",
+    "facing": "L",
+    "bounds": [
+     2,
+     3,
+     3,
+     2,
+     2
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-2",
+    "art": "res://assets/edges/bedrun/CL-05-2_red.png",
+    "facing": "L",
+    "bounds": [
+     3,
+     4,
+     5,
+     4,
+     4
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-3",
+    "art": "res://assets/edges/bedrun/CL-05-3_red.png",
+    "facing": "L",
+    "bounds": [
+     5,
+     6,
+     6,
+     5,
+     4
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-4",
+    "art": "res://assets/edges/bedrun/CL-05-4_red.png",
+    "facing": "L",
+    "bounds": [
+     3,
+     4,
+     4,
+     4,
+     3
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-7",
+    "art": "res://assets/edges/bedrun/CL-05-7_red.png",
+    "facing": "R",
+    "bounds": [
+     2,
+     2,
+     3,
+     3,
+     2
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-8",
+    "art": "res://assets/edges/bedrun/CL-05-8_red.png",
+    "facing": "R",
+    "bounds": [
+     4,
+     4,
+     5,
+     4,
+     3
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-05-9",
+    "art": "res://assets/edges/bedrun/CL-05-9_red.png",
+    "facing": "R",
+    "bounds": [
+     5,
+     6,
+     6,
+     6,
+     5
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-06-1",
+    "art": "res://assets/edges/bedrun/CL-06-1_red.png",
+    "facing": "R",
+    "bounds": [
+     3,
+     4,
+     4,
+     4,
+     3
+    ],
+    "family": "rock"
+   },
+   {
+    "id": "CL-06-8",
+    "art": "res://assets/edges/bedrun/CL-06-8_red.png",
+    "facing": "L",
+    "bounds": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "family": "road_end"
+   },
+   {
+    "id": "CL-06-9",
+    "art": "res://assets/edges/bedrun/CL-06-9_red.png",
+    "facing": "R",
+    "bounds": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "family": "road_end"
+   }
+  ],
+  "scree": [
+   "res://assets/edges/bedrun/CL-05-10_stones_red.png",
+   "res://assets/edges/bedrun/CL-05-10_pebbles_red.png",
+   "res://assets/edges/bedrun/CL-05-10_half_buried_red.png"
+  ],
+  "low": {
+   "L": "CL-05-1",
+   "R": "CL-05-7"
+  },
+  "road_end": {
+   "L": "CL-06-8",
+   "R": "CL-06-9"
+  }
+ }
+}
