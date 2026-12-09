@@ -146,6 +146,37 @@ func test_the_zones_have_what_the_brief_asks_for() -> void:
 		assert_true(cliff and high, "%s uses height: cliffs %s, high ground %s" % [id, cliff, high])
 
 
+## Walking the Road to Deepcut never pulls an enemy (2026-12-08 playtest): every
+## spawn, and every patrol point, is farther from every road tile (path or ford)
+## than its aggro radius plus a margin of 2 tiles, and stands on walkable ground
+## reachable from the road.
+const ROAD_AGGRO_MARGIN := 2
+
+
+func test_enemies_on_the_road_to_deepcut_stay_out_of_aggro_range_of_the_road() -> void:
+	var z: ZoneDef = db.zones[&"deepcut_road"]
+	var grid := GridModel.from_zone(z)
+	var road: Array[Vector2i] = []
+	for y in z.terrain_rows.size():
+		for x in z.get_width():
+			if z.terrain_at(Vector2i(x, y)) in ["path", "ford"]:
+				road.append(Vector2i(x, y))
+	assert_gt(road.size(), 100, "the road")
+	assert_gt(z.enemy_spawns.size(), 0)
+	for s in z.enemy_spawns:
+		var points: Array[Vector2i] = [s.tile]
+		points.append_array(s.patrol)
+		for p in points:
+			var nearest := 1 << 30
+			for r in road:
+				nearest = mini(nearest, GridModel.distance(p, r))
+			assert_gt(nearest, s.enemy.aggro_radius + ROAD_AGGRO_MARGIN,
+					"%s at %s is %d tiles from the road (aggro %d)" % [s.enemy.id, p, nearest, s.enemy.aggro_radius])
+			assert_true(grid.is_walkable(p), "%s stands on walkable ground at %s" % [s.enemy.id, p])
+			var path := Pathfinder.find_path(grid, road[0], p, 2, {}, -1, 20000)
+			assert_false(path.is_empty(), "%s at %s can be reached from the road" % [s.enemy.id, p])
+
+
 func test_the_crossing_is_the_hub() -> void:
 	var links := func(id: StringName) -> Array:
 		return db.zones[id].edges.map(func(e): return e.to_zone)
