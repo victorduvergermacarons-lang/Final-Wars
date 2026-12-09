@@ -4044,6 +4044,16 @@ func _try_start_escort(hero: Hero, npc: Npc) -> void:
 		npc.set_escorting(true)
 		emit({"type": "escort_started", "source": npc.id, "target": hero.id, "quest": def.id})
 		return
+	# Playtest 2026-12-08 (PT-30): an escortee only sets off for a hero on its quest.
+	# Say which quest it waits for, so a hero who came without it knows why it stays.
+	for def in quests.values():
+		var i: int = def.escort_objective()
+		if i < 0:
+			continue
+		var o: QuestObjective = def.objectives[i]
+		if o.npc == npc.def.id and o.zone == zone.id and not QuestLog.status(hero, def) in [QuestLog.Status.ACTIVE, QuestLog.Status.READY, QuestLog.Status.DONE]:
+			emit({"type": "escort_needs_quest", "source": npc.id, "target": hero.id, "quest": def.id})
+			return
 
 
 func _update_escorts() -> void:

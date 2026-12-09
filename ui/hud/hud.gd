@@ -699,7 +699,7 @@ func _on_events(events: Array) -> void:
 				if talker is Npc and e.get("target", -1) != me:
 					client.bubble(talker.id, ContentDB.dialogue.text(
 							(talker as Npc).def.greeting_line(session.world_flags(), ContentDB.dialogue), "…"))
-			"escort_started", "escort_arrived", "escort_failed":
+			"escort_started", "escort_arrived", "escort_failed", "escort_needs_quest":
 				_on_escort_event(e)
 			"boss_defeated":
 				client.say("The Golem crumbles into the rock it came from. Footsteps on the stair: someone is coming down.")
@@ -955,6 +955,14 @@ func _on_escort_event(e: Dictionary) -> void:
 			client.say("%s made it safely." % npc.display_name)
 		"escort_failed":
 			client.error("%s was lost!" % npc.display_name)
+		"escort_needs_quest":
+			# Playtest 2026-12-08 (PT-30): say why it stays put (only to the hero who asked).
+			if e.get("target", -1) != session.local_hero_id:
+				return
+			var giver: NpcDef = ContentDB.npcs.get(def.giver)
+			var said := "%s won't set off without its escort." % npc.display_name
+			client.bubble(npc.id, said)
+			client.say("%s Take %s from %s first." % [said, def.title, giver.display_name if giver != null else "its giver"])
 
 
 ## Whether an open window overlaps the quest tracker (then the tracker hides,
