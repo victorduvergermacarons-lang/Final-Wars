@@ -7,5 +7,5 @@ script = ExtResource("1_music")
 id = &"explore_tidereach"
 display_name = "Final Wars (Water Idle)"
 file = "res://audio/music/music_explore_tidereach.ogg"
-contexts = Array[int]([2])
+contexts = Array[int]([1, 2, 4])
 regions = Array[int]([3])

@@ -26,9 +26,9 @@ const EXPECTED := {
 	&"moonwater_lagoon": [&"explore_tidereach", "keep", "keep"],
 	&"glowfen_ponds": [&"explore_tidereach", "keep", "keep"],
 	&"cleared_lands": [&"explore_tidereach", "keep", "keep"],
-	&"lunhaven": [&"idle_draft", "keep", "keep"],
-	&"weaverfall": [&"idle_draft", "keep", "keep"],
-	&"ark_landing": [&"idle_draft", "keep", "keep"],
+	&"lunhaven": [&"explore_tidereach", "keep", "keep"],
+	&"weaverfall": [&"explore_tidereach", "keep", "keep"],
+	&"ark_landing": [&"explore_tidereach", "keep", "keep"],
 	&"drowned_dig": [&"explore_tidereach", "keep", "keep"],
 	&"moon_tide": [&"explore_tidereach", "keep", "keep"],
 }
@@ -81,3 +81,23 @@ func test_the_golem_track_takes_over_once_its_file_exists() -> void:
 	audio.tracks.append(stand_in)
 	assert_eq(_play(C.BOSS, shaft), &"boss_golem", "the boss track wins in its fight")
 	assert_eq(_play(C.DUNGEON, shaft), &"dungeon_silentshaft", "the dungeon track otherwise")
+
+
+## Playtest 2026-12-08 (PT-51): the water song plays in every water zone (towns, wilds,
+## dungeons, the old test shore), so walking between them never restarts it.
+func test_the_water_song_carries_on_through_every_water_zone() -> void:
+	var water := [&"tidereach_shore"]
+	for id in ContentDB.zones:
+		if ContentDB.zones[id].region == Regions.Id.TIDEREACH:
+			water.append(id)
+	assert_gt(water.size(), 12)
+	for id in water:
+		var z: ZoneDef = ContentDB.zones[id]
+		assert_eq(_play(z.music_context, z), &"explore_tidereach", String(id))
+	audio.set_context(C.EXPLORE, 1.0, Regions.Id.TIDEREACH)
+	audio.step(2.0)
+	var player: int = audio._active
+	for id in water:
+		var z: ZoneDef = ContentDB.zones[id]
+		audio.set_context(z.music_context, 1.0, z.region, z.id)
+		assert_eq(audio._active, player, "%s: no restart" % id)

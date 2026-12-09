@@ -209,8 +209,11 @@ func test_each_region_plays_its_own_explore_track_or_the_draft() -> void:
 	for r in [Regions.Id.HEARTLAND, Regions.Id.BEDRUN, Regions.Id.ASHKARA]:
 		assert_eq(audio.pick_track(explore, 1.0, r).track, draft, "%s has no music yet: the draft" % Regions.display_name(r))
 	assert_eq(audio.pick_track(explore).track, draft, "no region (title screen): never a region's track")
-	assert_eq(audio.pick_track(MusicTrackDef.Context.TOWN, 1.0, Regions.Id.TIDEREACH).track, draft,
-			"a Tidereach town would use town music: the water track is explore only")
+	# Playtest 2026-12-08 (PT-51): the water song plays in every water zone, towns and dungeons too.
+	assert_eq(audio.pick_track(MusicTrackDef.Context.TOWN, 1.0, Regions.Id.TIDEREACH).track, water,
+			"a Tidereach town keeps the water song")
+	assert_eq(audio.pick_track(MusicTrackDef.Context.DUNGEON, 1.0, Regions.Id.TIDEREACH).track, water,
+			"a Tidereach dungeon keeps the water song")
 	assert_true(audio.pick_track(MusicTrackDef.Context.COMBAT, 1.0, Regions.Id.TIDEREACH).keep)
 
 
