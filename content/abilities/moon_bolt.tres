@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+
+[sub_resource type="Resource" id="sc_0"]
+script = ExtResource("sc")
+stat = 3
+coefficient = 1.0
+
+[sub_resource type="Resource" id="fx_0"]
+script = ExtResource("fx")
+base_amount = 12.0
+scaling = Array[ExtResource("sc")]([SubResource("sc_0")])
+damage_type = 1
+
+[sub_resource type="Resource" id="hitbox"]
+script = ExtResource("hb")
+shape = 5
+reach = 7.0
+speed = 8.0
+size = 0.3
+
+[resource]
+script = ExtResource("ab")
+id = &"moon_bolt"
+display_name = "Moon Bolt"
+description = "A bolt of pale water thrown from the moonseer's palm."
+shape = 1
+cooldown_seconds = 2.5
+max_height_difference = 3
+targeting = 2
+max_range = 7
+ranged = true
+projectile_speed = 8.0
+dodgeable = true
+effects = Array[ExtResource("fx")]([SubResource("fx_0")])
+hitbox = SubResource("hitbox")

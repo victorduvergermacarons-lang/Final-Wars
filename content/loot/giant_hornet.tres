@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://data/defs/loot_entry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://data/defs/loot_table.gd" id="2_table"]
+
+[resource]
+script = ExtResource("2_table")
+gold_min = 6
+gold_max = 14
+entries = Array[ExtResource("1_entry")]([])

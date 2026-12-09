@@ -43,6 +43,7 @@ const REASONS := {
 	"quest_active": "You're already on that quest",
 	"quest_done": "You've already done that quest",
 	"level_too_low": "You need a higher level for that quest",
+	"quest_excluded": "You chose the other path",
 	"prerequisite": "You need to finish an earlier quest first",
 	"quest_not_ready": "That quest isn't finished yet",
 	"choose_reward": "Choose a reward first",

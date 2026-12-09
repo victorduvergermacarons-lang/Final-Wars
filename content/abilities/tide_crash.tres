@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+
+[sub_resource type="Resource" id="sc_0"]
+script = ExtResource("sc")
+stat = 3
+coefficient = 1.1
+
+[sub_resource type="Resource" id="fx_0"]
+script = ExtResource("fx")
+base_amount = 20.0
+scaling = Array[ExtResource("sc")]([SubResource("sc_0")])
+damage_type = 1
+
+[sub_resource type="Resource" id="hitbox"]
+script = ExtResource("hb")
+shape = 4
+reach = 6.0
+radius = 1.4
+
+[resource]
+script = ExtResource("ab")
+id = &"tide_crash"
+display_name = "Tide Crash"
+description = "A wave brought down on a marked circle."
+shape = 1
+cooldown_seconds = 9.0
+max_height_difference = 3
+targeting = 3
+dodgeable = true
+max_range = 6
+requires_line_of_sight = false
+area_radius = 1
+telegraph_seconds = 0.9
+effects = Array[ExtResource("fx")]([SubResource("fx_0")])
+hitbox = SubResource("hitbox")

@@ -20,6 +20,11 @@ enum Category {
 @export var turn_in: StringName = &""
 ## Quests that must be done first (for chains).
 @export var prerequisites: Array[StringName] = []
+## At least one of these must be done (a quest after a choice of paths).
+@export var prerequisites_any: Array[StringName] = []
+## Quests this one shuts out: it can't be taken while one of them is active or
+## done (the two sides of a choice, e.g. 2-06).
+@export var excludes: Array[StringName] = []
 @export var min_level: int = 1
 @export var objectives: Array[QuestObjective] = []
 ## Handed to you when you accept (e.g. the letter a DELIVER objective asks you to

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/mire_slime-idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/no_shadow/mire_slime-idle.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/mire_slime-run.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/no_shadow/mire_slime-run.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/mire_slime-lash.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/no_shadow/mire_slime-lash.png" id="f2"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1"),
+"lash": ExtResource("t2")
+}
+flash_sheets = {
+"idle": ExtResource("f0"),
+"run": ExtResource("f1"),
+"lash": ExtResource("f2")
+}
+frame_size = Vector2i(64, 64)
+feet = Vector2(32, 49)
+head_y = 30
+fps = {
+"idle": 8.0,
+"run": 10.0,
+"lash": 10.0
+}
+run_frames_per_tile = 4
+looping = PackedStringArray("idle", "run")
+timed_abilities = {
+&"slime_slam": ["lash", 3]
+}
+recovery_frames = {
+"lash": 1
+}
+rows = PackedStringArray("sw", "se", "nw", "ne")

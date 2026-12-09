@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+
+[sub_resource type="Resource" id="sc_0"]
+script = ExtResource("sc")
+stat = 2
+coefficient = 1.0
+
+[sub_resource type="Resource" id="fx_0"]
+script = ExtResource("fx")
+base_amount = 12.0
+scaling = Array[ExtResource("sc")]([SubResource("sc_0")])
+
+[sub_resource type="Resource" id="hitbox"]
+script = ExtResource("hb")
+shape = 2
+reach = 1.5
+angle = 100.0
+
+[resource]
+script = ExtResource("ab")
+id = &"jaguar_rake"
+display_name = "Moon Rake"
+description = "A swipe of silver-tipped claws at whatever stands before the jaguar."
+shape = 1
+cooldown_seconds = 2.4
+max_height_difference = 3
+targeting = 1
+windup_seconds = 0.4
+effects = Array[ExtResource("fx")]([SubResource("fx_0")])
+hitbox = SubResource("hitbox")

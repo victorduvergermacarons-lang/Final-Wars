@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Resource" path="res://content/buffs/mire_mired.tres" id="b_mire_mired"]
+
+[sub_resource type="Resource" id="sc_0"]
+script = ExtResource("sc")
+stat = 2
+coefficient = 1.0
+
+[sub_resource type="Resource" id="fx_0"]
+script = ExtResource("fx")
+base_amount = 12.0
+scaling = Array[ExtResource("sc")]([SubResource("sc_0")])
+
+[sub_resource type="Resource" id="fx_1"]
+script = ExtResource("fx")
+kind = 4
+buff = ExtResource("b_mire_mired")
+
+[sub_resource type="Resource" id="hitbox"]
+script = ExtResource("hb")
+shape = 3
+reach = 4.0
+width = 0.8
+
+[resource]
+script = ExtResource("ab")
+id = &"mire_lash"
+display_name = "Mire Lash"
+description = "A whip of mud lashed out in a straight line up to 4 tiles."
+shape = 1
+cooldown_seconds = 6.0
+max_height_difference = 3
+targeting = 2
+windup_seconds = 0.64
+dodgeable = true
+max_range = 4
+effects = Array[ExtResource("fx")]([SubResource("fx_0"), SubResource("fx_1")])
+hitbox = SubResource("hitbox")

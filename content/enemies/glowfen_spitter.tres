@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/glowfen_spitter.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/crystal_spit.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/creatures/glowfen_spitter_art.tres" id="art"]
+[ext_resource type="Resource" path="res://content/abilities/spitter_emerge.tres" id="r_emerge_ability"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 1250.0
+phys_atk = 48.0
+mag_atk = 53.0
+phys_def = 33.0
+mag_def = 42.0
+accuracy = 4.0
+evasion = 0.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"glowfen_spitter"
+display_name = "Glowfen Spitter"
+level = 30
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0")])
+reaction_seconds = 0.3
+xp_reward = 370
+ap_reward = 6
+loot = ExtResource("loot")
+art = ExtResource("art")
+emerge_ability = ExtResource("r_emerge_ability")
+behavior = 1
+keep_away_distance = 3
+aggro_radius = 7
+leash_radius = 20
+collider_radius = 0.4
+move_speed = 1.6
+burrow_cooldown = 9.0
+tunnel_speed = 3.5

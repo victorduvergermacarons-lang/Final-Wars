@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/riverwyrm/riverwyrm-idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/riverwyrm/riverwyrm-idle.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/riverwyrm/riverwyrm-idle.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/riverwyrm/riverwyrm-idle.png" id="t3"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1"),
+"burrow": ExtResource("t2"),
+"emerge": ExtResource("t3")
+}
+flash_sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1"),
+"burrow": ExtResource("t2"),
+"emerge": ExtResource("t3")
+}
+frame_size = Vector2i(96, 96)
+feet = Vector2(48, 82)
+head_y = 8
+fps = {
+"idle": 1.0,
+"run": 1.0,
+"burrow": 4.0,
+"emerge": 4.0
+}
+run_frames_per_tile = 4
+looping = PackedStringArray("idle", "run")
+timed_abilities = {
+
+}
+recovery_frames = {
+
+}
+rows = PackedStringArray("sw", "se", "nw", "ne")

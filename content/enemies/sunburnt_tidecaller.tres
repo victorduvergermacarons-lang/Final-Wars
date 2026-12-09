@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/sunburnt_tidecaller.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/tide_bolt.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/abilities/tide_crash.tres" id="a1"]
+[ext_resource type="Resource" path="res://content/creatures/tidecaller_art.tres" id="art"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 1300.0
+phys_atk = 50.0
+mag_atk = 60.0
+phys_def = 34.0
+mag_def = 31.0
+accuracy = 4.0
+evasion = 0.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"sunburnt_tidecaller"
+display_name = "Sunburnt Tidecaller"
+level = 31
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0"), ExtResource("a1")])
+reaction_seconds = 0.3
+xp_reward = 400
+ap_reward = 7
+loot = ExtResource("loot")
+art = ExtResource("art")
+behavior = 1
+keep_away_distance = 3
+aggro_radius = 7
+leash_radius = 20
+collider_radius = 0.3
+move_speed = 2.9

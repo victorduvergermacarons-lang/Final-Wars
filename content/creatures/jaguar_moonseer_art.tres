@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/run.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/death.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/sword_slash.png" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/heroes/pl01/cast.png" id="t4"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1"),
+"death": ExtResource("t2"),
+"sword_slash": ExtResource("t3"),
+"cast": ExtResource("t4")
+}
+flash_sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1"),
+"death": ExtResource("t2"),
+"sword_slash": ExtResource("t3"),
+"cast": ExtResource("t4")
+}
+frame_size = Vector2i(48, 48)
+feet = Vector2(24, 38)
+head_y = 8
+fps = {
+"idle": 6.0,
+"run": 12.0,
+"death": 12.0,
+"sword_slash": 20.0,
+"cast": 18.0
+}
+run_frames_per_tile = 4
+looping = PackedStringArray("idle", "run")
+timed_abilities = {
+&"moon_bolt": ["cast", 6]
+}
+recovery_frames = {
+
+}
+rows = PackedStringArray("sw", "se", "nw", "ne", "s", "e", "n", "w")
+run_frames_per_tile = 8
+recolor = true
+recolor_dark = Color(0.04, 0.06, 0.12, 1)
+recolor_mid = Color(0.2, 0.3, 0.45, 1)
+recolor_light = Color(0.8, 0.9, 1, 1)

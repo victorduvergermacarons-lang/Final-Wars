@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/moon_jaguar.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/jaguar_rake.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/abilities/moon_pounce.tres" id="a1"]
+[ext_resource type="Resource" path="res://content/creatures/moon_jaguar_art.tres" id="art"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 1300.0
+phys_atk = 42.0
+mag_atk = 42.0
+phys_def = 29.0
+mag_def = 26.0
+accuracy = 4.0
+evasion = 10.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"moon_jaguar"
+display_name = "Moon Jaguar"
+level = 26
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0"), ExtResource("a1")])
+reaction_seconds = 0.3
+xp_reward = 330
+ap_reward = 6
+loot = ExtResource("loot")
+art = ExtResource("art")
+aggro_radius = 6
+leash_radius = 22
+collider_radius = 0.4
+move_speed = 3.4
+weight = 1

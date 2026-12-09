@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/healer_frog/healer_frog-idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/healer_frog/healer_frog-run.png" id="t1"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1")
+}
+flash_sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1")
+}
+frame_size = Vector2i(32, 32)
+feet = Vector2(15, 22)
+head_y = 6
+fps = {
+"idle": 8.0,
+"run": 12.0
+}
+run_frames_per_tile = 4
+looping = PackedStringArray("idle", "run")
+timed_abilities = {
+
+}
+recovery_frames = {
+
+}
+rows = PackedStringArray("sw", "se", "nw", "ne")

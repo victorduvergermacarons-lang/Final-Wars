@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Resource" path="res://content/buffs/hornet_venom.tres" id="b_hornet_venom"]
+
+[sub_resource type="Resource" id="sc_0"]
+script = ExtResource("sc")
+stat = 2
+coefficient = 0.8
+
+[sub_resource type="Resource" id="fx_0"]
+script = ExtResource("fx")
+base_amount = 8.0
+scaling = Array[ExtResource("sc")]([SubResource("sc_0")])
+
+[sub_resource type="Resource" id="sc_1"]
+script = ExtResource("sc")
+stat = 2
+coefficient = 0.3
+
+[sub_resource type="Resource" id="fx_1"]
+script = ExtResource("fx")
+kind = 8
+base_amount = 6.0
+scaling = Array[ExtResource("sc")]([SubResource("sc_1")])
+buff = ExtResource("b_hornet_venom")
+
+[sub_resource type="Resource" id="hitbox"]
+script = ExtResource("hb")
+shape = 2
+reach = 1.2
+angle = 80.0
+
+[resource]
+script = ExtResource("ab")
+id = &"hornet_sting"
+display_name = "Sting"
+description = "A quick jab of the hornet's sting."
+shape = 1
+cooldown_seconds = 1.6
+max_height_difference = 3
+targeting = 1
+windup_seconds = 0.24
+effects = Array[ExtResource("fx")]([SubResource("fx_0"), SubResource("fx_1")])
+hitbox = SubResource("hitbox")

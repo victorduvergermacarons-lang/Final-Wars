@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/swamp_alligator/swamp_alligator-idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/swamp_alligator/swamp_alligator-run.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/swamp_alligator/swamp_alligator-lunge.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/swamp_alligator/swamp_alligator-death.png" id="t3"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1"),
+"lunge": ExtResource("t2"),
+"death": ExtResource("t3")
+}
+flash_sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t1"),
+"lunge": ExtResource("t2"),
+"death": ExtResource("t3")
+}
+frame_size = Vector2i(48, 48)
+feet = Vector2(24, 36)
+head_y = 14
+fps = {
+"idle": 6.0,
+"run": 10.0,
+"lunge": 12.5,
+"death": 10.0
+}
+run_frames_per_tile = 4
+looping = PackedStringArray("idle", "run")
+timed_abilities = {
+&"gator_snap": ["lunge", 5]
+}
+recovery_frames = {
+"lunge": 2
+}
+rows = PackedStringArray("sw", "se", "nw", "ne")

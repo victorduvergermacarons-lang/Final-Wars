@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+
+[sub_resource type="Resource" id="sc_0"]
+script = ExtResource("sc")
+stat = 2
+coefficient = 1.2
+
+[sub_resource type="Resource" id="fx_0"]
+script = ExtResource("fx")
+base_amount = 16.0
+scaling = Array[ExtResource("sc")]([SubResource("sc_0")])
+
+[sub_resource type="Resource" id="hitbox"]
+script = ExtResource("hb")
+shape = 2
+reach = 1.6
+angle = 80.0
+
+[resource]
+script = ExtResource("ab")
+id = &"gator_snap"
+display_name = "Snap"
+description = "The alligator lunges a step and snaps its jaws shut."
+shape = 1
+cooldown_seconds = 2.8
+max_height_difference = 3
+targeting = 1
+windup_seconds = 0.4
+effects = Array[ExtResource("fx")]([SubResource("fx_0")])
+hitbox = SubResource("hitbox")

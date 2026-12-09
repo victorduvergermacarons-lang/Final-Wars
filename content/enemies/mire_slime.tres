@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/mire_slime.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/slime_slam.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/abilities/mire_lash.tres" id="a1"]
+[ext_resource type="Resource" path="res://content/abilities/bog_puddle.tres" id="a2"]
+[ext_resource type="Resource" path="res://content/creatures/mire_slime_art.tres" id="art"]
+[ext_resource type="Resource" path="res://content/enemies/mire_slimelet.tres" id="r_split_into"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 1250.0
+phys_atk = 35.0
+mag_atk = 37.0
+phys_def = 25.0
+mag_def = 23.0
+accuracy = 4.0
+evasion = 0.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"mire_slime"
+display_name = "Mire Slime"
+level = 23
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0"), ExtResource("a1"), ExtResource("a2")])
+reaction_seconds = 0.3
+xp_reward = 300
+ap_reward = 5
+loot = ExtResource("loot")
+art = ExtResource("art")
+split_into = ExtResource("r_split_into")
+aggro_radius = 5
+leash_radius = 18
+collider_radius = 0.45
+move_speed = 1.9
+weight = 2
+split_count = 2

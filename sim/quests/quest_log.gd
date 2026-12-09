@@ -57,6 +57,12 @@ static func can_accept(hero: Hero, def: QuestDef) -> String:
 	for pre in def.prerequisites:
 		if not is_done(hero, pre):
 			return "prerequisite"
+	if not def.prerequisites_any.is_empty() \
+			and not def.prerequisites_any.any(func(p): return is_done(hero, p)):
+		return "prerequisite"
+	for other in def.excludes:
+		if is_active(hero, other) or is_done(hero, other):
+			return "quest_excluded"
 	if hero.level < def.min_level:
 		return "level_too_low"
 	return ""

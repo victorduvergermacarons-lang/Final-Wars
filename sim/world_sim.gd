@@ -475,6 +475,7 @@ func step() -> Array[Dictionary]:
 	for id in _remove_after_tick:
 		remove_enemy(id)
 	_remove_after_tick.clear()
+	_spawn_splits()
 	_regen()
 	if encounter != null:
 		encounter.update(self) # after regen: a reset boss never heals past its phase
@@ -3330,6 +3331,32 @@ func _intent_unequip(hero: Hero, slot: int) -> String:
 
 # --- Rules applied every tick -----------------------------------------------
 
+## Enemies that split when they die (EnemyDef.split_into: the Mire Slime), waiting
+## for the end of the tick: [def, count, tile, level, threat ids].
+var _splits: Array = []
+
+
+func _spawn_splits() -> void:
+	var waiting := _splits
+	_splits = []
+	for s in waiting:
+		var def: EnemyDef = DebugCommands.at_level(s[0], int(s[3]))
+		var called: Array[int] = []
+		for i in int(s[1]):
+			var tile := find_free_tile_near(s[2] + Vector2i(1 - 2 * (i % 2), i / 2))
+			var add := add_enemy(def, tile)
+			add.temporary = true
+			add.level = def.level
+			add.set_party_size(heroes().size(), rules)
+			add.home_tile = tile
+			add.state = Enemy.State.COMBAT
+			for id in s[4]:
+				if get_actor(id) != null and get_actor(id).alive:
+					add.threat.add(id, 0.0)
+			called.append(add.id)
+		emit({"type": "summon", "source": -1, "adds": called, "split": true})
+
+
 func _on_death(actor: Actor) -> void:
 	if actor is Npc:
 		_escort_died(actor as Npc)
@@ -3345,6 +3372,9 @@ func _on_death(actor: Actor) -> void:
 				add.die()
 				add.respawn_at = now
 		enemy.summoned.clear()
+		if enemy.def.split_into != null and enemy.def.split_count > 0:
+			_splits.append([enemy.def.split_into, enemy.def.split_count, enemy.tile(), enemy.level,
+					enemy.threat.ids()])
 		var earners: Array[Hero] = []
 		for id in enemy.threat.ids():
 			var h: Hero = _heroes.get(id)

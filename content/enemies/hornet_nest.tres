@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/hornet_nest.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/nest_swarm.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/enemies/giant_hornet.tres" id="r_summon_enemy"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 1800.0
+phys_atk = 45.0
+mag_atk = 45.0
+phys_def = 46.0
+mag_def = 28.0
+accuracy = 4.0
+evasion = 0.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"hornet_nest"
+display_name = "Giant Hornet Nest"
+level = 28
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0")])
+reaction_seconds = 0.3
+xp_reward = 420
+ap_reward = 7
+loot = ExtResource("loot")
+summon_enemy = ExtResource("r_summon_enemy")
+aggro_radius = 7
+leash_radius = 8
+collider_radius = 0.6
+rooted = true
+weight = 2
+summon_every = 10.0
+summon_count = 2
+summon_max = 4
+look = 1

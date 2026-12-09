@@ -42,6 +42,9 @@ enum Behavior {
 @export var training_dummy: bool = false
 ## Never moves, turns or attacks by itself (a boss's heart: its encounter drives it).
 @export var immobile: bool = false
+## Never moves but fights on its own (a hornet nest): it aggroes, strikes what comes
+## within reach and calls its summons. (`immobile` ones wait for their encounter.)
+@export var rooted: bool = false
 ## A dungeon boss: scales with the party like any enemy, although elite.
 @export var dungeon_boss: bool = false
 ## Extra max HP per hero beyond the first, for this enemy only (a boss built for
@@ -126,3 +129,7 @@ enum Look { DIAMOND, CRYSTAL }
 @export var summon_every: float = 12.0
 @export var summon_count: int = 2
 @export var summon_max: int = 4
+## Splits into `split_count` of these when it dies (the Mire Slime); they never
+## come back and start in the fight against whoever fought it.
+@export var split_into: EnemyDef
+@export var split_count: int = 0

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/giant_hornet.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/hornet_sting.tres" id="a0"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 520.0
+phys_atk = 35.0
+mag_atk = 43.0
+phys_def = 30.0
+mag_def = 27.0
+accuracy = 4.0
+evasion = 14.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"giant_hornet"
+display_name = "Giant Hornet"
+level = 27
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0")])
+reaction_seconds = 0.3
+xp_reward = 120
+ap_reward = 2
+loot = ExtResource("loot")
+aggro_radius = 7
+leash_radius = 20
+collider_radius = 0.3
+move_speed = 3.6
+weight = 0
+flying = true

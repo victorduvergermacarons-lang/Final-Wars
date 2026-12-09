@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/riverwyrm.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/riverwyrm_bite.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/abilities/tidal_surge.tres" id="a1"]
+[ext_resource type="Resource" path="res://content/creatures/riverwyrm_art.tres" id="art"]
+[ext_resource type="Resource" path="res://content/abilities/riverwyrm_emerge.tres" id="r_emerge_ability"]
+[ext_resource type="Resource" path="res://content/buffs/riverwyrm_fury.tres" id="r_enrage_buff"]
+[ext_resource type="Resource" path="res://content/enemies/mire_slimelet.tres" id="r_summon_enemy"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 9500.0
+phys_atk = 63.0
+mag_atk = 63.0
+phys_def = 48.0
+mag_def = 43.0
+accuracy = 8.0
+evasion = 0.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"riverwyrm"
+display_name = "The Riverwyrm"
+level = 36
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0"), ExtResource("a1")])
+reaction_seconds = 0.3
+xp_reward = 4200
+ap_reward = 30
+loot = ExtResource("loot")
+art = ExtResource("art")
+emerge_ability = ExtResource("r_emerge_ability")
+enrage_buff = ExtResource("r_enrage_buff")
+summon_enemy = ExtResource("r_summon_enemy")
+aggro_radius = 6
+leash_radius = 26
+collider_radius = 0.9
+move_speed = 2.2
+weight = 2
+elite = true
+dungeon_boss = true
+party_hp_per_hero = 0.45
+respawn_seconds = 1e+09
+enrage_below = 0.25
+burrow_cooldown = 14.0
+burrow_min_distance = 4.0
+tunnel_speed = 5.0
+summon_every = 15.0
+summon_count = 2
+summon_max = 4

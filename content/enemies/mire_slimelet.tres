@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="ab"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
+[ext_resource type="Resource" path="res://content/loot/mire_slimelet.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/abilities/slime_slam.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/creatures/mire_slimelet_art.tres" id="art"]
+
+[sub_resource type="Resource" id="stats"]
+script = ExtResource("st")
+hp = 420.0
+phys_atk = 28.0
+mag_atk = 35.0
+phys_def = 24.0
+mag_def = 22.0
+accuracy = 4.0
+evasion = 0.0
+jump = 2.0
+
+[resource]
+script = ExtResource("en")
+id = &"mire_slimelet"
+display_name = "Mire Slimelet"
+level = 22
+stats = SubResource("stats")
+abilities = Array[ExtResource("ab")]([ExtResource("a0")])
+reaction_seconds = 0.3
+xp_reward = 60
+ap_reward = 1
+loot = ExtResource("loot")
+art = ExtResource("art")
+aggro_radius = 6
+leash_radius = 18
+collider_radius = 0.3
+move_speed = 2.6
+weight = 0

@@ -128,6 +128,9 @@ static func _fight(world: WorldSim, enemy: Enemy) -> void:
 	# Animated creatures also finish their attack's recovery frames.
 	if not enemy.casting.is_empty() or world.now < enemy.busy_until:
 		return
+	if enemy.def.rooted: # a nest: it never moves, only strikes what comes close
+		_try_attack(world, enemy, target, seen)
+		return
 	match enemy.def.behavior:
 		EnemyDef.Behavior.KITER:
 			_fight_kiter(world, enemy, target, seen)
