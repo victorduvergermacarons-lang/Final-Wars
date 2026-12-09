@@ -40,7 +40,6 @@
 	"W09": {"tiles": "ice_spikes"},
 	"W20": {"held": "stance_octopus"},
 	"A22": {"projectile": "air_blade"},
-	"A03": {"held": "air_step_puff"},
 	"A07": {"cast": "stolen_breath"},
 	"A09": {"held": "air_scooter_ball"},
 	"A11": {"held": "air_sphere"},

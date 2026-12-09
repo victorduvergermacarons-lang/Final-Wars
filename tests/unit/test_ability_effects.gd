@@ -65,6 +65,10 @@ func test_projectiles_are_pre_rotated_from_their_drawn_direction() -> void:
 func test_held_effects_ride_on_the_abilities_buffs() -> void:
 	# Air Step is a dash again (2026-12-01); its glide buff carries no held effect.
 	assert_false(ContentDB.abilities[&"A03"].gameplay_by_rules)
+	# PT-6 (2026-12-08 playtest): the faint puff stayed round the hero the glide
+	# buff's whole 10 s after each Air Step.
+	assert_eq(ContentDB.abilities[&"A03"].fx_held, &"", "Air Step holds no effect")
+	assert_eq(ContentDB.buffs[&"air_glide"].fx, &"", "nor does its glide buff")
 	var scorched: BuffDef = ContentDB.buffs[&"scorched"]
 	assert_eq(scorched.code_fx, "flames", "Scorch: flames in code until its art is approved")
 	assert_not_null(scorched.icon, "and a debuff icon")

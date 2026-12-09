@@ -394,7 +394,10 @@ func _front_points(q: Dictionary, out: Array) -> void:
 	var a1 := a + span if span < PI else TAU
 	var n := ceili((a1 - a0) * maxf(1.0, r) / 0.8)
 	var fade := minf(1.0, (float(q.range) + float(q.th) - r) / (2.0 * float(q.th))) if float(q.c) > 0.0 else 1.0
-	var al := (0.85 if bool(q.blade) else 0.45) * fade
+	# `bold`: drawn that much more opaque, no dot skipped (Wind Fists, 2026-12-09 playtest:
+	# its punches of air were too faint to see).
+	var bold := float(q.get("bold", 1.0))
+	var al := (0.85 if bool(q.blade) else 0.45) * fade * bold
 	var thin := bool(q.get("thin", false)) # every other dot dropped (Cyclone Spin, 2026-12-06)
 	for k in n + 1:
 		if thin and k % 2 == 1:
@@ -414,7 +417,7 @@ func _front_points(q: Dictionary, out: Array) -> void:
 			if thin:
 				Z = [5] # one layer (Cyclone Spin: a quarter of the dots in all, 2026-12-06)
 			for m in Z.size():
-				if (k + m * 3) % 7 == 0:
+				if (k + m * 3) % 7 == 0 and bold <= 1.0:
 					continue
 				var z := float(Z[m]) + roundf(sin(t * 5.0 + m * 2.0 + r * 0.3))
 				out.append([x, y, z, C_AIR if m == 1 or thin else C_AIR2, al * edge * (1.1 if m == 1 or thin else 0.8)])

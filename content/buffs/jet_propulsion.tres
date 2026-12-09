@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/defs/buff_def.gd" id="b"]
 [ext_resource type="Resource" path="res://content/abilities/jet_landing.tres" id="x"]
+[ext_resource type="Resource" path="res://content/abilities/jet_scorch.tres" id="s"]
 
 [resource]
 script = ExtResource("b")
@@ -13,3 +14,5 @@ mana_regen_percent = -3.0
 flies = true
 end_ability = ExtResource("x")
 end_radius = 1.5
+aura_ability = ExtResource("s")
+aura_tick_seconds = 1.0

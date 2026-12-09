@@ -113,6 +113,9 @@ func test_air_step_dashes_and_fills_a_wind_charge() -> void:
 	_cast(&"A03", hero.move.pos + Vector2(5, 0))
 	world.advance(0.5)
 	assert_gt(hero.move.pos.x - start.x, 1.0, "dashed")
+	# PT-46 (2026-12-08 playtest): a little further, 2.2 tiles (1.7).
+	assert_almost_eq(hero.move.pos.x - start.x, 2.2, 0.05, "2.2 tiles")
+	assert_almost_eq(ContentDB.abilities[&"A03"].hitbox.reach, 2.2, 0.001, "aimed at its full 2.2 tiles")
 	assert_true(hero.air_move.is_empty(), "no glide movement")
 	assert_eq(hero.element_points, 1)
 
@@ -154,6 +157,47 @@ func test_stone_fist_slides_your_pillar_five_tiles() -> void:
 		if sim.grid.in_bounds(s) and sim.changed_terrain().any(func(c): return c[0] == s):
 			moved = true
 	assert_true(moved, "it stands further along now")
+
+
+func test_stone_fist_lands_where_it_is_aimed_all_eight_ways() -> void:
+	# PT-15 (2026-12-08 playtest: "always goes left"): the hit, the look's flight and
+	# the hero's turn all follow the aim, in each of the eight directions.
+	var start := hero.tile()
+	for d in [Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1),
+			Vector2i(-1, 0), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1)]:
+		world.advance(1.0)
+		hero.move.place(start)
+		var dir := Vector2(d).normalized()
+		var foe := sim.add_enemy(ContentDB.enemies[&"wolf"], start + d)
+		foe.move.pos = hero.move.pos + dir * 1.0
+		var other := sim.add_enemy(ContentDB.enemies[&"wolf"], start - d)
+		other.move.pos = hero.move.pos - dir * 1.0
+		var hp := foe.hp
+		var hp_other := other.hp
+		var events := _cast(&"E25", hero.move.pos + dir * 1.4)
+		assert_lt(foe.hp, hp, "the wolf aimed at %s is hit" % d)
+		assert_eq(other.hp, hp_other, "not the one behind (%s)" % d)
+		var casts := _of(events, "cast").filter(func(e): return e.has("earth"))
+		assert_eq(casts.size(), 1, "the cast carries its look")
+		if casts.size() == 1:
+			var look: Dictionary = casts[0].earth
+			var flies: Vector2 = (look.to - look.from).normalized()
+			assert_almost_eq(flies.angle_to(dir), 0.0, 0.05, "the rock flies %s" % d)
+		assert_almost_eq(angle_difference(hero.facing_angle, dir.angle()), 0.0, 0.05, "the hero turns %s" % d)
+		sim.remove_enemy(foe.id)
+		sim.remove_enemy(other.id)
+
+
+func test_the_earth_punch_art_punches_toward_the_facing() -> void:
+	# PT-15: the earth_punch sheet's south-east, east and north-west rows punched to
+	# the screen's left; they show the south-west, west and north-east rows mirrored.
+	var art: CreatureArtDef = load("res://content/heroes/pl01_art.tres")
+	for pair in [["se", "sw"], ["e", "w"], ["nw", "ne"]]:
+		var pick := art.mirrored({"anim": "earth_punch", "dir": pair[0], "frame": 3})
+		assert_eq(pick.dir, pair[1], "%s drawn from %s" % pair)
+		assert_true(pick.get("flip", false), "%s mirrored" % pair[0])
+	for dir in ["sw", "w", "ne", "s", "n"]:
+		assert_false(art.mirrored({"anim": "earth_punch", "dir": dir, "frame": 3}).get("flip", false), dir)
 
 
 func test_ice_mode_abilities_work() -> void:

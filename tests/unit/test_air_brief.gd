@@ -94,3 +94,23 @@ func test_the_sphere_flings_on_its_casters_next_cast() -> void:
 	fx.on_events([{"type": "cast", "source": 7, "ability": &"F03"}], {})
 	assert_eq(int(sphere.fling), 45, "its caster's: flung out all round")
 	assert_eq(AirField.flags_of(sphere) & 32, 32)
+
+
+func test_wind_fists_are_drawn_bolder_than_air_palm() -> void:
+	# 2026-12-09 playtest: Wind Fists too faint. Its front is drawn x2 and each punch
+	# throws wisps off the fist; Air Palm keeps its look.
+	var palm := AirField.new()
+	var pp := AirParticles.new()
+	AirKinds.start(palm, &"A01", Vector2(10, 10), Vector2(40, 10), 0.0, 1.0, Callable(), -1, Callable(), {"parts": pp})
+	assert_eq(float(palm.fronts[0].get("bold", 1.0)), 1.0, "Air Palm: unchanged")
+	assert_eq(pp.parts.size(), 0)
+	var fists := AirField.new()
+	var fp := AirParticles.new()
+	AirKinds.start(fists, &"A24", Vector2(10, 10), Vector2(40, 10), 0.0, 1.0, Callable(), -1, Callable(), {"parts": fp})
+	assert_eq(float(fists.fronts[0].bold), AirKinds.WIND_FISTS_BOLD)
+	assert_eq(fp.parts.size(), AirKinds.WIND_FISTS_WISPS)
+	for w in fp.parts:
+		assert_eq(str(w.k), "wisp")
+		assert_gt(float(w.vx), 0.0, "the wisps fly along the aim")
+	assert_eq(float(AirSettings.settings(&"A24", 0.0).str), 2.0, "stronger wind (was 1.6)")
+	assert_eq(float(AirSettings.settings(&"A24", 0.0).range), 28.0, "reaches further (was 22)")
