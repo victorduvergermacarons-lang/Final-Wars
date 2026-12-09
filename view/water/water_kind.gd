@@ -25,7 +25,7 @@ var waves: Array = []     ## WaterWaves slots this look holds
 func setup(p_fx: WaterEffects, ev: Dictionary) -> void:
 	fx = p_fx
 	e = ev
-	id = StringName(ev.get("ability", ""))
+	id = StringName(ev.get("look", ev.get("ability", ""))) # an enemy's borrowed look: its look's numbers
 	caster_id = int(ev.get("source", -1))
 	target_id = int(ev.get("target", -1))
 	from = ev.get("from", Vector2.ZERO)

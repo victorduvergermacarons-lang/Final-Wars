@@ -1575,6 +1575,9 @@ func _add_air_look(e: Dictionary) -> void:
 func _add_water_look(e: Dictionary) -> void:
 	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
 	var caster: Actor = get_actor(int(e.get("source", -1)))
+	if ability != null and caster != null and ability.water_look != &"" and WaterLook.has(ability.water_look):
+		_add_borrowed_water_look(e, ability, caster)
+		return
 	if ability == null or caster == null or ability.tree != "Water" or not WaterLook.has(ability.id):
 		return
 	var target: Actor = get_actor(int(e.get("target", -1)))
@@ -1593,6 +1596,33 @@ func _add_water_look(e: Dictionary) -> void:
 	e["seed"] = int(tick_count * 7919 + caster.id * 104729) & 0x7fffffff
 	if not e.get("whiff", false):
 		WaterAbilities.on_cast(self, caster, ability, to, target, e)
+
+
+## An enemy's water attack drawn with a hero Water ability's look (AbilityDef.water_look):
+## the look's data only (no Water host rules: the ability's own effects already hit).
+func _add_borrowed_water_look(e: Dictionary, ability: AbilityDef, caster: Actor) -> void:
+	var target: Actor = get_actor(int(e.get("target", -1)))
+	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
+	if _cast_aims.has(caster.id):
+		to = _cast_aims[caster.id]
+	if target != null and target != caster:
+		to = target.move.pos
+	e["water"] = true
+	e["look"] = ability.water_look
+	e["from"] = caster.move.pos
+	e["to"] = to
+	e["at"] = now
+	e["h"] = float(caster.move.ground_h)
+	e["mastery"] = 0.0
+	e["scheme"] = ""
+	e["seed"] = int(tick_count * 7919 + caster.id * 104729) & 0x7fffffff
+	if ability.water_look_seconds > 0.0:
+		e["look_seconds"] = ability.water_look_seconds
+		e["until"] = now + ability.water_look_seconds
+	# A wave stops where the attack ends: its reach, or the aimed spot if nearer.
+	var reach := ability.hitbox.reach if ability.hitbox != null and ability.hitbox.reach > 0.0 else float(ability.max_range)
+	if reach > 0.0:
+		e["stop"] = minf(reach, caster.move.pos.distance_to(to) + 0.5)
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else

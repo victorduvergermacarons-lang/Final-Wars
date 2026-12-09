@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
 [ext_resource type="Resource" path="res://content/loot/jaguar_moonseer.tres" id="loot"]
 [ext_resource type="Resource" path="res://content/abilities/moon_bolt.tres" id="a0"]
+[ext_resource type="Resource" path="res://content/abilities/moon_rain.tres" id="a1"]
 [ext_resource type="Resource" path="res://content/creatures/jaguar_moonseer_art.tres" id="art"]
 
 [sub_resource type="Resource" id="stats"]
@@ -24,7 +25,7 @@ id = &"jaguar_moonseer"
 display_name = "Jaguar Order Moonseer"
 level = 25
 stats = SubResource("stats")
-abilities = Array[ExtResource("ab")]([ExtResource("a0")])
+abilities = Array[ExtResource("ab")]([ExtResource("a0"), ExtResource("a1")])
 reaction_seconds = 0.3
 xp_reward = 300
 ap_reward = 6
