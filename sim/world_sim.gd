@@ -204,11 +204,8 @@ func transfer_in(hero: Hero, tile: Vector2i, ack: int = 0) -> void:
 
 
 ## The edge of this zone that stepping in direction `dir` off the map leads through, or null.
-func edge_for(dir: Vector2i) -> ZoneEdge:
-	for e in zone.edges:
-		if e != null and e.side == dir:
-			return e
-	return null
+func edge_for(dir: Vector2i, tile: Vector2i = Vector2i(-1, -1)) -> ZoneEdge:
+	return zone.edge_toward(dir, tile)
 
 
 ## Edge requests made since the last call (World handles them after each tick).
@@ -660,7 +657,7 @@ func _check_edge(hero: Hero, wish: Vector2) -> void:
 	for dir in sides:
 		if not sides[dir]:
 			continue
-		var edge := edge_for(dir)
+		var edge := edge_for(dir, hero.tile())
 		if edge == null or hero.in_combat(now) or hero.buffs.is_rooted(now) or m.falling():
 			continue
 		if not _edge_requests.any(func(q): return q[0] == hero.id):
@@ -2430,7 +2427,7 @@ func _intent_step(hero: Hero, to: Vector2i) -> String:
 
 ## Stepping off the map toward `to` leaves through that edge (if it leads somewhere).
 func _leave_toward(hero: Hero, to: Vector2i) -> String:
-	var edge := edge_for(to - hero.tile())
+	var edge := edge_for(to - hero.tile(), hero.tile())
 	if edge == null:
 		return "blocked"
 	if hero.in_combat(now):

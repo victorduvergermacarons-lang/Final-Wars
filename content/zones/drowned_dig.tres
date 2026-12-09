@@ -30,8 +30,8 @@ art = ExtResource("art_TR-08-11")
 [sub_resource type="Resource" id="exit_0"]
 script = ExtResource("s_exit")
 tile = Vector2i(2, 22)
-to_zone = &"moonwave_estuary"
-to_tile = Vector2i(41, 41)
+to_zone = &"river_lowlands"
+to_tile = Vector2i(75, 21)
 
 [sub_resource type="Resource" id="enemy_spawn_0"]
 script = ExtResource("s_enemy_spawn")

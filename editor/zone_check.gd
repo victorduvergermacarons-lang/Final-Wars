@@ -120,6 +120,8 @@ static func link_problems(z: ZoneDef, zones: Dictionary = {}) -> PackedStringArr
 		var landing := 0
 		var gate := 0
 		for p in edge_gate(mine, edge.side):
+			if z.edge_toward(edge.side, p) != edge:
+				continue
 			gate += 1
 			var t := edge.arrival(p, Vector2i(g.width, g.depth))
 			if g.in_bounds(t) and g.is_walkable(t):
