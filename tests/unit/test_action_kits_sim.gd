@@ -113,6 +113,9 @@ func test_air_step_dashes_and_fills_a_wind_charge() -> void:
 	_cast(&"A03", hero.move.pos + Vector2(5, 0))
 	world.advance(0.5)
 	assert_gt(hero.move.pos.x - start.x, 1.0, "dashed")
+	# PT-46 (2026-12-08 playtest): a little further, 2.2 tiles (1.7).
+	assert_almost_eq(hero.move.pos.x - start.x, 2.2, 0.05, "2.2 tiles")
+	assert_almost_eq(ContentDB.abilities[&"A03"].hitbox.reach, 2.2, 0.001, "aimed at its full 2.2 tiles")
 	assert_true(hero.air_move.is_empty(), "no glide movement")
 	assert_eq(hero.element_points, 1)
 

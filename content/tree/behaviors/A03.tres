@@ -8,7 +8,7 @@
 script = ExtResource("1_eff")
 kind = 13
 applies = 1
-base_amount = 1.7
+base_amount = 2.2
 
 [sub_resource type="Resource" id="Resource_glide"]
 script = ExtResource("1_eff")
