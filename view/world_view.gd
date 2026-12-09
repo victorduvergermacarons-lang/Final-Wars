@@ -1287,7 +1287,8 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 				_art.draw_texture(canvas, _art.animated_texture(anim, p), at, mod, clip)
 			else:
 				_art.draw(canvas, block[0], at, mod, clip)
-		if top_id >= 0:
+		if top_id >= 0 and light.active():
+			light.draw_fringe(canvas, p, h, lift, clip, mod, top_id)
 			light.draw_shade(canvas, p, h, lift, clip, block_see == 1, top_id)
 	if _art.data.is_water_terrain(terrain) and _art.data.terrains.get(terrain, {}).get("sparkle", true):
 		if live:

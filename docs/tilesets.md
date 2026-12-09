@@ -59,6 +59,9 @@ tileset needs only that folder, no code: the game finds every folder with a
 - `animation` makes the top block cycle through that animation's frames
   instead of picking a variant. Each tile starts at its own point in the loop.
   The river (`water`) ripples this way.
+- `sparkle: false` keeps the twinkles off a water terrain whose own frames
+  glint (Tidereach's black, white and channel water from the look draft:
+  each variant is four frames, glints on and off, `tools/once/tidereach_draft_tiles.py`).
 - All variants of a terrain must agree on walkability.
 
 **Props** are groups of prop tiles a map can scatter. The variant is picked by

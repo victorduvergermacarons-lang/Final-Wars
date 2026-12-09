@@ -78,7 +78,7 @@ func _run() -> void:
 	var only := OS.get_environment("SHOTS_ONLY")
 	var shots := {
 		# Under a big jungle tree's canopy (the hero darker, the shade round it).
-		"look_canopy_shade": [&"river_lowlands", _beside(&"river_lowlands", ["JT-13-1"], Vector2i(-1, 0))],
+		"look_canopy_shade": [&"river_lowlands", _beside(&"river_lowlands", ["JT-13-1"], Vector2i(-3, -2))],
 		# In a gap of the canopy: a pool of light and its shaft.
 		"look_shaft": [&"canopy_walk", Vector2i(-1, -1)],
 		# Fireflies and mist round the glowing trees.

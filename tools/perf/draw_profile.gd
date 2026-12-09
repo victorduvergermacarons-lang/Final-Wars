@@ -19,6 +19,7 @@ func _ready() -> void:
 	var pick := OS.get_environment("PROFILE_ZONES")
 	if pick != "":
 		zones = Array(pick.split(",")).map(func(z): return StringName(z))
+	JungleLight.off = OS.get_environment("PROFILE_LIGHT") == "0" # Tidereach's jungle light off
 	_begin()
 
 func _begin() -> void:

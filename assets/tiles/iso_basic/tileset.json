@@ -346,7 +346,7 @@
   "drift_log": {"tiles": [192]},
   "lantern": {"tiles": [193]},
   "planks": {"tiles": [194]},
-  "undergrowth": {"tiles": [247, 248, 253, [249, 0.5], [251, 0.5], [254, 0.15]]},
+  "undergrowth": {"tiles": [[247, 4], [248, 4], [253, 4], [249, 2], [251, 2], [254, 1]]},
   "bank_reeds": {"tiles": [250]},
   "lilies": {"tiles": [252, 255]}
  }

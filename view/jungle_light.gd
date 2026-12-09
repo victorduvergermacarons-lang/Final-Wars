@@ -28,6 +28,11 @@ var _origin := Vector2.ZERO # world position of the picture's top-left
 var _size := Vector2.ONE # the picture's size in world px
 var _shaded := {} # tile -> true: some shade on its top face
 var _art: TileArt
+var _zone: ZoneDef
+var _fringes := {} # [neighbour tile id, side] -> ImageTexture
+## The draft's soft edges: moss (0) and mud (1) spill over each other's edges.
+const EDGE_CLASS := {"moss": 0, "swamp_grass": 0, "swamp_moss": 0, "mud": 1}
+const SIDES := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 var _face := {} # tile id -> its top face's outline in its cell (art px); empty: not solid
 ## Canopy boxes (world px, ground plane) for "under a canopy".
 var canopies: Array[Rect2] = []
@@ -53,6 +58,7 @@ func setup(zone: ZoneDef, grid: GridModel, water_at: Callable, art: TileArt = nu
 	def = zone.jungle_light
 	_grid = grid
 	_art = art
+	_zone = zone
 	if off or def == null or not def.enabled:
 		def = null
 		return
@@ -107,6 +113,7 @@ func setup(zone: ZoneDef, grid: GridModel, water_at: Callable, art: TileArt = nu
 	_tex = ImageTexture.create_from_image(_image)
 	if def.shafts:
 		_find_gaps(rng, area)
+		_cut_shafts()
 	if def.mist:
 		_place_mist(rng, area, trees, water_at)
 	if def.fireflies:
@@ -154,6 +161,8 @@ func draw_shade(canvas: CanvasItem, p: Vector2i, h: float, lift: Vector2, clip: 
 	if clip.has_area():
 		polys = Geometry2D.intersect_polygons(poly, PackedVector2Array([clip.position,
 				Vector2(clip.end.x, clip.position.y), clip.end, Vector2(clip.position.x, clip.end.y)]))
+		polys = polys.map(func(q): return _simplified(q)).filter(
+				func(q): return q.size() >= 3 and not Geometry2D.triangulate_polygon(q).is_empty())
 	var to_ground := Vector2(0, h * Iso.LEVEL_H) - lift
 	# A negative alpha marks the see-through shader's "may fade" (WorldView.FADES).
 	var col := Color(1, 1, 1, -def.shade_alpha - 2.0 if fades else def.shade_alpha)
@@ -166,6 +175,72 @@ func draw_shade(canvas: CanvasItem, p: Vector2i, h: float, lift: Vector2, clip: 
 			uv.append((v + to_ground - _origin) / _size)
 			cols.append(col)
 		canvas.draw_polygon(q, cols, uv, _tex)
+
+
+## The draft's soft edges: where moss meets mud, pixels of the neighbour's ground spill
+## over the shared edge onto tile `p`'s top face in a dithered fringe (its top block
+## being `top_id`). Opaque pixels only, inside the face, so a redraw puts back the same.
+func draw_fringe(canvas: CanvasItem, p: Vector2i, h: int, lift: Vector2, clip: Rect2, mod: Color, top_id: int) -> void:
+	if not active() or not def.soft_edges or _art == null or _face_outline(top_id).is_empty():
+		return
+	var mine: int = EDGE_CLASS.get(_zone.terrain_at(p), -1)
+	if mine < 0:
+		return
+	for i in 4:
+		var q: Vector2i = p + SIDES[i]
+		var theirs: int = EDGE_CLASS.get(_zone.terrain_at(q), -1)
+		if theirs < 0 or theirs == mine or not _grid.in_bounds(q) or _grid.height_at(q) != h:
+			continue
+		var tex := _fringe(_art.data.pick(_zone.terrain_at(q), q), i)
+		if tex != null:
+			_art.draw_texture(canvas, tex, Iso.to_screen(Vector2(p), h) + lift, mod, clip)
+
+
+## The fringe the neighbour tile `nid` on side `side` spills onto a face: the draft's
+## rule (within 0.26 of a tile of the edge, (1 - d / 0.26) x 0.85 above a Bayer
+## threshold, the pixel mirrored across the edge in the neighbour's picture).
+func _fringe(nid: int, side: int) -> ImageTexture:
+	var key := Vector2i(nid, side)
+	if _fringes.has(key):
+		return _fringes[key]
+	var path := _art.data.tile_path(nid)
+	var tex: Texture2D = load(path) if ResourceLoader.exists(path) else null
+	var src: Image = tex.get_image().duplicate() if tex != null else null
+	var out: ImageTexture = null
+	if src != null:
+		src.decompress()
+		var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+		var top := _top_y()
+		var d: Vector2i = SIDES[side]
+		# The neighbour's cell sits (16, 8) art px away per grid step.
+		var shift := Vector2((d.x - d.y) * 16.0, (d.x + d.y) * 8.0)
+		var any := false
+		for y in 16:
+			for x in 32:
+				var ax := (x + 0.5 - 16.0) / 16.0
+				var ay := (y + 0.5 - 8.0) / 8.0
+				var fx := (ax + ay) / 2.0
+				var fy := (ay - ax) / 2.0
+				if absf(fx) > 0.5 or absf(fy) > 0.5:
+					continue
+				var dist := 0.5 - (fx * d.x if d.x != 0 else fy * d.y)
+				const W := 0.26
+				if dist >= W or (1.0 - dist / W) * 0.85 < _bayer(x * 3 + 1, (y + top) * 3 + 2) + 0.06 * (TidereachLook.hh(x >> 1, y >> 1, 77) - 0.5):
+					continue
+				# Mirrored across the edge into the neighbour, in its own cell.
+				var sx := roundi(x + shift.x * dist * 2.2 - shift.x)
+				var sy := roundi(y + top + shift.y * dist * 2.2 - shift.y)
+				if sx < 0 or sy < 0 or sx >= 32 or sy >= 32:
+					continue
+				var c: Color = src.get_pixel(sx, sy)
+				if c.a < 0.5:
+					continue
+				img.set_pixel(x, y + top, Color(c.r, c.g, c.b, 1.0))
+				any = true
+		if any:
+			out = ImageTexture.create_from_image(img)
+	_fringes[key] = out
+	return out
 
 
 func _top_y() -> int:
@@ -221,7 +296,31 @@ func _face_outline(tile_id: int) -> PackedVector2Array:
 	out.append_array(left)
 	right.reverse()
 	out.append_array(right)
+	out = _simplified(out)
 	_face[tile_id] = out
+	return out
+
+
+## `poly` without repeated points and points on a straight line between their
+## neighbours (the renderer's triangulation fails on those).
+static func _simplified(poly: PackedVector2Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for v in poly:
+		if out.is_empty() or not out[out.size() - 1].is_equal_approx(v):
+			out.append(v)
+	if out.size() > 1 and out[0].is_equal_approx(out[out.size() - 1]):
+		out.remove_at(out.size() - 1)
+	var changed := true
+	while changed and out.size() > 3:
+		changed = false
+		for i in out.size():
+			var a := out[(i - 1 + out.size()) % out.size()]
+			var b := out[i]
+			var c := out[(i + 1) % out.size()]
+			if absf((b - a).cross(c - b)) < 0.0001:
+				out.remove_at(i)
+				changed = true
+				break
 	return out
 
 
@@ -370,6 +469,63 @@ func _find_gaps(rng: RandomNumberGenerator, area: float) -> void:
 			gaps.append({"x": float(c.x), "y": float(c.y), "w": 16.0 + c.r * 18.0, "ph": c.r * TAU})
 
 
+## Each shaft as polygons with the crowns cut out (the draft draws its shafts under
+## the canopy layer, so leaves hide them): the shaft's three gradient bands, minus an
+## ellipse in each tree crown's box. Kept per gap ("pieces": [points, t per point],
+## world px; t 0 at the top, 1 where it lands).
+func _cut_shafts() -> void:
+	var reach := def.shaft_reach
+	var crowns := []
+	for r in canopies:
+		var box := Rect2(r.position, r.size - Vector2(0, 10.0 * S))
+		var ell := PackedVector2Array()
+		for i in 18:
+			var a := TAU * i / 18.0
+			ell.append(box.get_center() + Vector2(cos(a), sin(a)) * box.size * 0.5)
+		crowns.append([box, ell])
+	for g in gaps:
+		var base := _px(g.x, g.y)
+		var w: float = g.w
+		var bands := []
+		for k in 3:
+			var t0: float = [0.0, 0.35, 0.75][k]
+			var t1: float = [0.35, 0.75, 1.0][k]
+			var quad := PackedVector2Array()
+			for side in [[t0, -1.0], [t1, -1.0], [t1, 1.0], [t0, 1.0]]:
+				var tt: float = side[0]
+				var half := lerpf(w * 0.7, w * 0.35, tt)
+				quad.append(base + Vector2(lerpf(reach.x, 0.0, tt) + half * float(side[1]), lerpf(reach.y, 2.0, tt)) * S)
+			bands.append(quad)
+		var box := Rect2(base + Vector2(reach.x - w, reach.y) * S, Vector2(-reach.x + 2.0 * w, -reach.y + 4.0) * S)
+		var near := crowns.filter(func(c): return (c[0] as Rect2).intersects(box))
+		var pieces := []
+		for quad in bands:
+			var parts: Array = [quad]
+			for c in near:
+				var next := []
+				for part in parts:
+					for q: PackedVector2Array in Geometry2D.clip_polygons(part, c[1]):
+						if not Geometry2D.is_polygon_clockwise(q):
+							next.append(q)
+				parts = next
+			for part: PackedVector2Array in parts:
+				# Kept as triangles: a clipped piece can be too thin for the renderer to
+				# triangulate itself.
+				var tri := Geometry2D.triangulate_polygon(part)
+				for k in range(0, tri.size(), 3):
+					var pts := PackedVector2Array([part[tri[k]], part[tri[k + 1]], part[tri[k + 2]]])
+					if absf((pts[1] - pts[0]).cross(pts[2] - pts[0])) < 2.0: # slivers
+						continue
+					var ts := PackedFloat32Array()
+					for v in pts:
+						ts.append(clampf(((v.y - base.y) / S - reach.y) / (2.0 - reach.y), 0.0, 1.0))
+					pieces.append([pts, ts])
+		g["pieces"] = pieces
+		g["crowns"] = near.map(func(c): return c[1])
+		# A pool under a crown is hidden by its leaves too.
+		g["pool"] = not near.any(func(c): return Geometry2D.is_point_in_polygon(base, c[1]))
+
+
 ## The draft's mist: 18 of every 28 puffs over water, the rest round the trees.
 func _place_mist(rng: RandomNumberGenerator, area: float, trees: Array, water_at: Callable) -> void:
 	var wt := []
@@ -478,7 +634,7 @@ func _draw_pools(node: Node2D) -> void:
 	var t := _time()
 	var seen := _seen(40.0)
 	for g in gaps:
-		if not seen.has_point(Vector2(g.x, g.y)):
+		if not seen.has_point(Vector2(g.x, g.y)) or not g.get("pool", true):
 			continue
 		var p := 0.75 + 0.25 * sin(t * 0.6 + g.ph)
 		var c := Color(def.pool_color, minf(0.5, 0.12 * p * def.shaft_strength))
@@ -499,32 +655,36 @@ func _draw_shafts(node: Node2D) -> void:
 			continue
 		var p := 0.75 + 0.25 * sin(t * 0.6 + g.ph)
 		var a1 := minf(0.5, 0.11 * p * def.shaft_strength)
+		for piece in g.get("pieces", []):
+			var cols := PackedColorArray()
+			for tt: float in piece[1]:
+				# The draft's stops: 0 at the top, 0.7 a1 at 0.35, a1 at 0.75, 0 where it lands.
+				var a := 0.0
+				if tt < 0.35:
+					a = lerpf(0.0, a1 * 0.7, tt / 0.35)
+				elif tt < 0.75:
+					a = lerpf(a1 * 0.7, a1, (tt - 0.35) / 0.4)
+				else:
+					a = lerpf(a1, 0.0, (tt - 0.75) / 0.25)
+				cols.append(Color(def.shaft_color, a))
+			node.draw_polygon(piece[0], cols)
+		# Motes drifting down the shaft (not over the leaves).
 		var w: float = g.w
 		var base := _px(g.x, g.y)
-		# From the top (t 0) to where it lands (t 1): stops 0, 0.35, 0.75, 1.
-		var stops := [[0.0, 0.0], [0.35, a1 * 0.7], [0.75, a1], [1.0, 0.0]]
-		for k in 3:
-			var s0: Array = stops[k]
-			var s1: Array = stops[k + 1]
-			var pts := PackedVector2Array()
-			var cols := PackedColorArray()
-			for side in [[s0, -1.0], [s1, -1.0], [s1, 1.0], [s0, 1.0]]:
-				var tt: float = side[0][0]
-				var half := lerpf(w * 0.7, w * 0.35, tt)
-				var x := lerpf(reach.x, 0.0, tt) + half * float(side[1])
-				var y := lerpf(reach.y, 2.0, tt)
-				pts.append(base + Vector2(x, y) * S)
-				cols.append(Color(def.shaft_color, float(side[0][1])))
-			node.draw_polygon(pts, cols)
-		# Motes drifting down the shaft.
 		for m in 7:
 			var f := fmod(t * 0.04 * (1.0 + (m % 3) * 0.3) + m / 7.0, 1.0)
 			var al := 1.0 - f
-			var mx := reach.x * al + sin(t + m) * w * 0.3
-			var my := reach.y * al
+			var at := base + Vector2(roundf(reach.x * al + sin(t + m) * w * 0.3), roundf(reach.y * al)) * S
 			var b := minf(1.0, 0.5 * def.shaft_strength * maxf(0.0, sin(t * 2.0 + m * 1.7)))
-			if b > 0.01:
-				node.draw_rect(Rect2(base + Vector2(roundf(mx), roundf(my)) * S, Vector2(S, S)), Color(def.mote_color, b))
+			if b <= 0.01:
+				continue
+			var hidden := false
+			for ell in g.get("crowns", []):
+				if Geometry2D.is_point_in_polygon(at, ell):
+					hidden = true
+					break
+			if not hidden:
+				node.draw_rect(Rect2(at, Vector2(S, S)), Color(def.mote_color, b))
 
 
 func _draw_mist(node: Node2D) -> void:

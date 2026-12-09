@@ -19,6 +19,9 @@ extends Resource
 @export_range(0.0, 1.0) var shade_alpha := 0.62
 ## Land beside water darkens toward the water's edge (the draft's wet strip).
 @export var wet_edge := true
+## Where moss meets mud, each spills over the edge in a dithered fringe (the draft's
+## soft edges).
+@export var soft_edges := true
 ## A unit under a canopy is drawn darker: brightness 1 - this (the draft's 0.38).
 @export_range(0.0, 1.0) var under_canopy_dark := 0.38
 ## How fast that eases in and out (the draft's k = dt * 6).

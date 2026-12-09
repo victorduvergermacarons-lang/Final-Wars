@@ -124,8 +124,8 @@ for k, (x, y, w, h) in PL.items():
     else:
         cell.alpha_composite(piece, ((32 - w) // 2, 28 - h))
     pid[k] = add(cell, NAMES[k] + " (Tidereach draft)", "prop", "prop", True)
-P["undergrowth"] = {"tiles": [pid["fern1"], pid["fern2"], pid["fern3"], [pid["leafy1"], 0.5], [pid["leafy2"], 0.5],
-                              [pid["brom"], 0.15]]}
+P["undergrowth"] = {"tiles": [[pid["fern1"], 4], [pid["fern2"], 4], [pid["fern3"], 4], [pid["leafy1"], 2],
+                              [pid["leafy2"], 2], [pid["brom"], 1]]}
 P["bank_reeds"] = {"tiles": [pid["reed"]]}
 P["lilies"] = {"tiles": [pid["lily1"], pid["lily2"]]}
 
