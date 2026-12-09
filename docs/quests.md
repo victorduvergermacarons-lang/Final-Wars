@@ -19,9 +19,9 @@ this file by hand). What people say is in `content/dialogue/act1.json`.
 | [Word to Hilda](#word-to-hilda) | Side | 1 | Millbrook | Old Ottilie (Millbrook) → Hilda the Trader (Millbrook) | 40 | 5 |
 | [Goblin Fetishes](#goblin-fetishes) | Side | 2 | Greenfields | Old Ottilie (Millbrook) | 180 | 25 |
 | [The Bandit Camp](#the-bandit-camp) | Side | 2 | Greenfields | Captain Rowan (Millbrook) | 220 | 30 |
-| [The Beast of Greenfields](#the-beast-of-greenfields) | Side | 3 | Greenfields | Captain Rowan (Millbrook) | 500 | 60 |
 | [The White Death](#the-white-death) | Side | 12 | Windsteppe | Saran (Windsteppe) | 500 | 30 |
 | [Shift Bell](#shift-bell) | Side | 13 | Deepcut | Mine Board (Deepcut) → Miner Ostrik (Deepcut) | 550 | 45 |
+| [The Beast of Greenfields](#the-beast-of-greenfields) | Side | 14 | Greenfields | Captain Rowan (Millbrook) | 500 | 60 |
 | [Pins on the Map](#pins-on-the-map) | Side | 15 | The Crossing | Guild Board (The Crossing) → Maren Voss (The Crossing) | 900 | 40 |
 
 ## 1-01 Arrival
@@ -191,20 +191,6 @@ this file by hand). What people say is in `content/dialogue/act1.json`.
 
 > Those wolves were fleeing something. Scouts saw bandits camped at the southern end of Greenfields, across the river. Find their camp (look for the red banner) and break their two brutes.
 
-## The Beast of Greenfields
-
-- **Id:** `beast_of_greenfields` (`content/quests/beast_of_greenfields.tres`)
-- **Side quest**, level 3, Greenfields
-- **Giver:** Captain Rowan (Millbrook); **hand in:** Captain Rowan (Millbrook)
-- **Needs first:** The Bandit Camp
-- **Objectives:**
-  - Kill: 1 × Old Grizzlehide ("Old Grizzlehide slain")
-- **Rewards:** 500 XP, 60 gold
-  - Choice of one: Scorch Scroll, Frost Shard Scroll, Pillar Scroll, Featherstep Scroll
-- **Sets world flag:** `grizzlehide_slain`
-
-> Old Grizzlehide. He roams the fields between the river crossings and nothing alone survives him. Gather friends — at least four — and end him.
-
 ## The White Death
 
 - **Id:** `act1_side_the_white_death` (`content/quests/act1_side_the_white_death.tres`)
@@ -232,6 +218,20 @@ this file by hand). What people say is in `content/dialogue/act1.json`.
 - **Rewards:** 550 XP, 45 gold, 2 × Minor Health Potion
 
 > SHIFT BELL: Shaft Seven has rung its bell. Men trapped below. Volunteers wanted to clear the rubble. Something has been tunnelling near the old workings: go armed. (Steward Brann)
+
+## The Beast of Greenfields
+
+- **Id:** `beast_of_greenfields` (`content/quests/beast_of_greenfields.tres`)
+- **Side quest**, level 14, Greenfields
+- **Giver:** Captain Rowan (Millbrook); **hand in:** Captain Rowan (Millbrook)
+- **Needs first:** The Bandit Camp
+- **Objectives:**
+  - Kill: 1 × Old Grizzlehide ("Old Grizzlehide slain")
+- **Rewards:** 500 XP, 60 gold
+  - Choice of one: Scorch Scroll, Frost Shard Scroll, Pillar Scroll, Featherstep Scroll
+- **Sets world flag:** `grizzlehide_slain`
+
+> Old Grizzlehide. He roams the fields between the river crossings and nothing alone survives him. Gather friends — at least four — and end him.
 
 ## Pins on the Map
 

@@ -182,7 +182,7 @@ terrain_legend = {
 "b": "cobble",
 "c": "dense_grass",
 "d": "grass",
-"e": "grey_water",
+"e": "water",
 "g": "meadow",
 "h": "path",
 "i": "rocky_ground",

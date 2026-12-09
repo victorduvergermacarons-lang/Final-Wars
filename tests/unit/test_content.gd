@@ -101,8 +101,9 @@ func test_enemy_types_levels_and_behaviors() -> void:
 func test_old_grizzlehide_is_a_patrolling_elite() -> void:
 	var def: EnemyDef = db.enemies[&"old_grizzlehide"]
 	assert_true(def.elite)
-	assert_eq(def.level, 5)
-	assert_eq(def.stats.hp, 2000.0, "raised from ~6x Wolf HP in the Milestone 3 balance pass")
+	assert_eq(def.level, 15, "an Act I elite since the Act I rework (2026-12-09)")
+	assert_eq(def.stats.hp, 5000.0, "2000 at level 5, +15% a level")
+	assert_not_null(def.art, "the v2 bear")
 	assert_eq(def.respawn_seconds, 300.0)
 	assert_eq(def.abilities.map(func(a): return a.id), [&"grizzly_cleave", &"charge"])
 	var drops: Array = def.loot.entries.map(func(e): return e.item.id)

@@ -85,6 +85,7 @@ func test_rowans_chain_end_to_end() -> void:
 	assert_eq(QuestLog.status(hero, db.quests[&"bandit_camp"]), QuestLog.Status.READY)
 	_talk_to(&"rowan", {"type": "turn_in_quest", "quest": &"bandit_camp"})
 
+	hero.level = 14 # Grizzlehide is an Act I elite (level 15) since 2026-12-09
 	_talk_to(&"rowan", {"type": "accept_quest", "quest": &"beast_of_greenfields"})
 	_kill(&"old_grizzlehide", 1)
 	assert_eq(_rejected(_talk_to(&"rowan", {"type": "turn_in_quest", "quest": &"beast_of_greenfields"})),

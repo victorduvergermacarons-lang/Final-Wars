@@ -171,7 +171,7 @@ terrain_legend = {
 "a": "bush",
 "b": "cobble",
 "c": "grass",
-"d": "grey_water",
+"d": "water",
 "e": "meadow",
 "f": "path",
 "g": "rocky_ground",
