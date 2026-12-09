@@ -135,3 +135,54 @@ func test_dirt_takes_the_colour_of_the_ground() -> void:
 	assert_gt(r.r, r.g, "dirt on red earth is red")
 	assert_ne(g, r)
 	assert_eq(DirtColor.for_tile(null, Vector2i.ZERO, ContentDB.tilesets), DirtColor.PLACEHOLDER)
+
+
+## Playtest 2026-12-08: once it has surfaced it never walks; it only moves by
+## tunnelling (its art lives in its mound).
+func test_a_surfaced_wyrm_never_walks() -> void:
+	assert_true(def.moves_only_underground)
+	hero.move.place(Vector2i(16, 20)) # 2 tiles off: out of its bite
+	wyrm.burrow_ready_at = 1000.0 # burrowing on cooldown: it can't dive
+	_pull()
+	var start := wyrm.move.pos
+	for i in roundi(4.0 / world.rules.tick_seconds):
+		world.step()
+		assert_eq(wyrm.burrow_phase, &"", "it stays up")
+		assert_false(wyrm.move.is_moving(world.now), "and never walks on the surface")
+	assert_eq(wyrm.move.pos, start, "it stands where it came up")
+
+
+func test_after_emerging_it_stays_put_until_it_dives_again() -> void:
+	_pull()
+	_run(def.dive_seconds + 0.1)
+	for i in 160:
+		world.step()
+		if wyrm.burrow_phase == &"":
+			break
+	assert_eq(wyrm.burrow_phase, &"", "it came up")
+	wyrm.burrow_ready_at = 1000.0
+	hero.move.place(Vector2i(2, 2)) # the hero runs off
+	var up := wyrm.move.pos
+	_run(3.0)
+	assert_eq(wyrm.move.pos, up, "it doesn't chase on the surface")
+
+
+func test_it_tunnels_home_when_it_evades() -> void:
+	wyrm.home_tile = Vector2i(30, 20)
+	wyrm.state = Enemy.State.COMBAT
+	var events := _run(0.2) # no threat: it evades
+	assert_eq(wyrm.state, Enemy.State.EVADING)
+	events.append_array(_run(9.0))
+	var types := events.map(func(e): return e.type)
+	assert_true(types.has("burrow"), "it digs down to go home")
+	assert_true(types.has("tunnel"), "leaving a trail")
+	assert_lt(wyrm.move.pos.distance_to(Vector2(30, 20)), 0.6, "it reached home")
+	assert_eq(wyrm.burrow_phase, &"", "and came up there")
+	assert_eq(wyrm.state, Enemy.State.IDLE)
+
+
+func test_other_burrowers_still_walk() -> void:
+	assert_false(ContentDB.enemies[&"glowfen_spitter"].moves_only_underground)
+	assert_false(ContentDB.enemies[&"riverwyrm"].moves_only_underground)
+	for id in [&"hollowed_wyrm", &"hollowed_wyrmling", &"hollow_broodmother"]:
+		assert_true(ContentDB.enemies[id].moves_only_underground, id)

@@ -128,7 +128,9 @@ static func _fight(world: WorldSim, enemy: Enemy) -> void:
 	# Animated creatures also finish their attack's recovery frames.
 	if not enemy.casting.is_empty() or world.now < enemy.busy_until:
 		return
-	if enemy.def.rooted: # a nest: it never moves, only strikes what comes close
+	if enemy.def.rooted or enemy.def.moves_only_underground:
+		# A nest never moves; a burrowing wyrm only moves underground (playtest
+		# 2026-12-08): on the surface both only strike what comes close.
 		_try_attack(world, enemy, target, seen)
 		return
 	match enemy.def.behavior:
@@ -543,6 +545,31 @@ static func _start_evade(world: WorldSim, enemy: Enemy) -> void:
 	world.emit({"type": "evade", "target": enemy.id})
 
 
+## A burrowing wyrm going home after a fight: it never walks on the surface, so it
+## tunnels there (the mound and its trail) and comes up at home.
+static func _tunnel_home(world: WorldSim, enemy: Enemy) -> void:
+	var home := Vector2(enemy.home_tile)
+	if enemy.move.pos.distance_to(home) <= Navigator.REACHED + 0.05:
+		Navigator.stop(enemy)
+		if enemy.burrow_phase == &"under":
+			enemy.burrow_phase = &""
+			world.emit({"type": "emerge", "source": enemy.id, "at": world.now, "show": world.now,
+					"tile": enemy.home_tile})
+		enemy.state = Enemy.State.IDLE
+		enemy.called_by_pack = false
+		enemy.evading = false
+		return
+	if enemy.burrow_phase != &"under":
+		enemy.burrow_phase = &"under"
+		enemy.burrow_at = world.now
+		enemy.tunnel_last = Vector2i(-9999, -9999)
+		world.emit({"type": "burrow", "source": enemy.id, "at": world.now})
+	_tunnel_mark(world, enemy)
+	if not Navigator.go(world, enemy, enemy.home_tile, enemy.def.tunnel_speed / maxf(enemy.def.move_speed, 0.1)) \
+			and not world.body_blocked(enemy, enemy.home_tile):
+		enemy.move.place(enemy.home_tile) # stuck: dig straight home
+
+
 ## Idle with a patrol route: walk to the next waypoint at the patrol pace.
 static func _patrol(world: WorldSim, enemy: Enemy) -> void:
 	if enemy.patrol.is_empty() or enemy.move.gliding:
@@ -600,6 +627,9 @@ static func patrol_pace(enemy: Enemy) -> float:
 
 static func _walk_home(world: WorldSim, enemy: Enemy) -> void:
 	if enemy.move.gliding:
+		return
+	if enemy.def.moves_only_underground and enemy.def.emerge_ability != null:
+		_tunnel_home(world, enemy)
 		return
 	if enemy.move.pos.distance_to(Vector2(enemy.home_tile)) <= Navigator.REACHED + 0.05:
 		enemy.state = Enemy.State.IDLE

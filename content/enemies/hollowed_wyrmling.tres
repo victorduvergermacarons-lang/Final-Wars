@@ -34,3 +34,5 @@ art = ExtResource("8_art")
 emerge_ability = ExtResource("4_emerge")
 burrow_cooldown = 9.0
 tunnel_speed = 5.0
+moves_only_underground = true
+burrow_min_distance = 2.0
