@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb_script"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_ab"]
+
+[sub_resource type="Resource" id="Resource_scale"]
+script = ExtResource("2_sc")
+
+[sub_resource type="Resource" id="Resource_dmg"]
+script = ExtResource("1_fx")
+base_amount = 10.0
+scaling = Array[ExtResource("2_sc")]([SubResource("Resource_scale")])
+
+[sub_resource type="Resource" id="Resource_hitbox"]
+script = ExtResource("hb_script")
+shape = 2
+reach = 1.6
+angle = 90.0
+
+[resource]
+script = ExtResource("3_ab")
+id = &"wyrm_bite"
+display_name = "Bite"
+description = "The wyrm rears out of its hole and snaps at whatever stands in front of it."
+shape = 1
+cooldown_seconds = 2.5
+max_height_difference = 3
+effects = Array[ExtResource("1_fx")]([SubResource("Resource_dmg")])
+targeting = 1
+windup_seconds = 0.6
+hitbox = SubResource("Resource_hitbox")

@@ -97,3 +97,23 @@ enum Look { DIAMOND, CRYSTAL }
 @export var graze_seconds_max: float = 10.0
 ## Seconds per tile while walking a patrol route (see EnemySpawn.patrol).
 @export var patrol_step_seconds: float = 1.0
+
+@export_group("Burrowing (wyrms)")
+## Set = it burrows (Burrowing Wyrm): when its target is farther than
+## burrow_min_distance and burrowing is off cooldown, it dives (dive_seconds,
+## its burrow animation), tunnels toward the target underground (untargetable, at
+## tunnel_speed tiles/s, for at most tunnel_max_seconds), then casts this under it
+## (a telegraphed circle) and comes up there. Its tile is thrown up emerge_levels
+## for emerge_raise_seconds as it bursts out.
+@export var emerge_ability: AbilityDef
+@export var burrow_cooldown: float = 8.0
+@export var burrow_min_distance: float = 2.5
+@export var dive_seconds: float = 1.0
+@export var tunnel_speed: float = 4.0
+@export var tunnel_max_seconds: float = 4.0
+## The emerge animation: it starts emerge_lead seconds before the hit lands (the
+## frame it breaks the surface) and lasts emerge_seconds.
+@export var emerge_lead: float = 0.4
+@export var emerge_seconds: float = 1.4
+@export var emerge_levels: int = 1
+@export var emerge_raise_seconds: float = 15.0

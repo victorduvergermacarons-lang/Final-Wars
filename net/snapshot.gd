@@ -68,6 +68,8 @@ static func capture(world: WorldSim, viewer_id: int) -> Dictionary:
 		d.died_at = enemy.died_at
 		if enemy.invulnerable:
 			d.invulnerable = true
+		if enemy.burrow_phase != &"":
+			d.burrow = [String(enemy.burrow_phase), enemy.burrow_at, enemy.emerge_show_at]
 		d.spawn = enemy.spawn_tile
 		actors.append(d)
 	for npc in world.npcs():

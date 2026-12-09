@@ -46,6 +46,16 @@ var min_hp := 0.0
 ## damage and its kill XP grow with it.
 var party_size := 1
 var damage_scale := 1.0
+## Burrowing (EnemyDef.emerge_ability): &"" on the surface, &"dive" going down,
+## &"under" tunnelling (untargetable), &"emerge" coming up. burrow_at: when the
+## phase began; emerge_show_at: when its emerge animation starts (host times, in
+## snapshots). burrow_ready_at: when it may dive again. tunnel_last: the last tile
+## it dug under (a "tunnel" event each new tile).
+var burrow_phase: StringName = &""
+var burrow_at := 0.0
+var emerge_show_at := 0.0
+var burrow_ready_at := 0.0
+var tunnel_last := Vector2i(-9999, -9999)
 
 
 ## Flying and not knocked down (EnemyDef.grounded_buff).
@@ -105,6 +115,7 @@ func die() -> void:
 	super()
 	state = State.DEAD
 	evading = false
+	burrow_phase = &""
 
 
 ## Back to full strength at the spawn point.
@@ -114,6 +125,8 @@ func reset_at_spawn() -> void:
 	mana = stats.mana
 	state = State.IDLE
 	evading = false
+	burrow_phase = &""
+	burrow_ready_at = 0.0
 	called_by_pack = false
 	threat.clear()
 	buffs.clear()

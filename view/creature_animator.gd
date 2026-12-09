@@ -211,6 +211,8 @@ func _pick(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
 	if not actor.alive:
 		_attacks.erase(actor.id)
 		return _death_frame(actor as Enemy, art, t, dir) if actor is Enemy else {}
+	if actor is Enemy and (actor as Enemy).burrow_phase != &"":
+		return _burrow_frame(actor as Enemy, art, t, dir)
 	var attack := _attack_frame(actor as Enemy, art, t) if actor is Enemy else {}
 	if not attack.is_empty():
 		attack.dir = dir
@@ -235,6 +237,20 @@ func _pick(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
 	# Each creature idles on its own beat, the same on every machine.
 	var phase := float(actor.id % 7) / 7.0 * idle_n
 	return {"anim": "idle", "dir": dir, "frame": int(t * art.anim_fps("idle") + phase) % idle_n}
+
+
+## A burrowing wyrm: its burrow animation going down (held on the last frame),
+## nothing while underground (the view draws the moving mound), its emerge
+## animation from the host's emerge_show_at.
+static func _burrow_frame(actor: Enemy, art: CreatureArtDef, t: float, dir: String) -> Dictionary:
+	match actor.burrow_phase:
+		&"dive":
+			return _once(art, "burrow", dir, t - actor.burrow_at, true)
+		&"emerge":
+			if t < actor.emerge_show_at:
+				return {}
+			return _once(art, "emerge", dir, t - actor.emerge_show_at, true)
+	return {}
 
 
 static func _fighting(actor: Actor) -> bool:

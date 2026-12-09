@@ -118,6 +118,8 @@ static func _fight(world: WorldSim, enemy: Enemy) -> void:
 		return
 
 	var seen := world.perceived_tile(target, enemy.def.reaction_seconds)
+	if enemy.def.emerge_ability != null and _burrower(world, enemy, target, seen):
+		return
 	# Mid-attack (cast bar showing) an enemy stands still: moving would cancel it.
 	# Animated creatures also finish their attack's recovery frames.
 	if not enemy.casting.is_empty() or world.now < enemy.busy_until:
@@ -129,6 +131,82 @@ static func _fight(world: WorldSim, enemy: Enemy) -> void:
 			_fight_flanker(world, enemy, target, seen)
 		_:
 			_fight_melee(world, enemy, target, seen)
+
+
+## BURROWING (EnemyDef.emerge_ability): runs its dive, tunnel and emerge, and
+## starts a dive when its target is far and burrowing is ready. True = it
+## handled this tick (underground or coming up: nothing else to do).
+static func _burrower(world: WorldSim, enemy: Enemy, target: Actor, seen: Vector2i) -> bool:
+	var def := enemy.def
+	match enemy.burrow_phase:
+		&"dive":
+			if world.now >= enemy.burrow_at + def.dive_seconds:
+				enemy.burrow_phase = &"under"
+				enemy.burrow_at = world.now
+				enemy.evading = true # underground: nothing can target or hit it
+				enemy.tunnel_last = Vector2i(-9999, -9999)
+			return true
+		&"under":
+			_tunnel_mark(world, enemy)
+			var seen_pos := world.perceived_pos(target, def.reaction_seconds)
+			if enemy.move.pos.distance_to(seen_pos) <= 1.0 \
+					or world.now >= enemy.burrow_at + def.tunnel_max_seconds:
+				_emerge(world, enemy, seen_pos)
+				return true
+			Navigator.go(world, enemy, seen, def.tunnel_speed / maxf(def.move_speed, 0.1), 0.0,
+					Callable(), CHASE_SEARCH)
+			return true
+		&"emerge":
+			if enemy.evading and world.now >= enemy.emerge_show_at + def.emerge_lead:
+				# It broke the surface: targetable again, its tile thrown up.
+				enemy.evading = false
+				world.raise_terrain(enemy.id, [enemy.tile()], def.emerge_levels,
+						world.now + def.emerge_raise_seconds, def.emerge_ability.id)
+			if world.now >= enemy.emerge_show_at + def.emerge_seconds:
+				enemy.burrow_phase = &""
+				enemy.busy_until = world.now
+				return false
+			return true
+	# On the surface: bite if it can; otherwise dive toward a far target.
+	if not enemy.casting.is_empty() or world.now < enemy.busy_until or enemy.move.gliding:
+		return false
+	var dist := enemy.move.pos.distance_to(world.perceived_pos(target, def.reaction_seconds))
+	if world.now >= enemy.burrow_ready_at and dist > def.burrow_min_distance \
+			and not enemy.buffs.is_stunned(world.now) and not enemy.buffs.is_rooted(world.now):
+		Navigator.stop(enemy)
+		enemy.burrow_phase = &"dive"
+		enemy.burrow_at = world.now
+		enemy.burrow_ready_at = world.now + def.burrow_cooldown
+		world.emit({"type": "burrow", "source": enemy.id, "at": world.now})
+		return true
+	return false
+
+
+## A "tunnel" event for each new tile it digs under (the view leaves a dirt trail).
+static func _tunnel_mark(world: WorldSim, enemy: Enemy) -> void:
+	var t := enemy.tile()
+	if t != enemy.tunnel_last:
+		enemy.tunnel_last = t
+		world.emit({"type": "tunnel", "source": enemy.id, "tile": t, "at": world.now})
+
+
+## Comes up under `point`: the emerge circle is cast there (its telegraph is the
+## bulging ground), and the wyrm moves under it, still hidden until it breaks out.
+static func _emerge(world: WorldSim, enemy: Enemy, point: Vector2) -> void:
+	var def := enemy.def
+	Navigator.stop(enemy)
+	var tile := MoveState.tile_of(point)
+	if world.grid.has_tile(tile) and world.grid.is_walkable(tile) and not world.body_blocked(enemy, tile):
+		enemy.move.pos = point
+		enemy.move.vel = Vector2.ZERO
+	var delay := def.emerge_ability.telegraph_seconds
+	world.cast(enemy, def.emerge_ability, null, point)
+	enemy.burrow_phase = &"emerge"
+	enemy.burrow_at = world.now
+	enemy.emerge_show_at = world.now + delay - def.emerge_lead
+	enemy.last_attack_at = world.now
+	world.emit({"type": "emerge", "source": enemy.id, "at": world.now, "show": enemy.emerge_show_at,
+			"tile": MoveState.tile_of(enemy.move.pos)})
 
 
 ## MELEE: chase the target, attack whenever an ability would reach it.
@@ -416,6 +494,9 @@ static func _stand_as_dummy(world: WorldSim, enemy: Enemy) -> void:
 
 
 static func _start_evade(world: WorldSim, enemy: Enemy) -> void:
+	if enemy.burrow_phase != &"":
+		enemy.burrow_phase = &""
+		world.emit({"type": "emerge", "source": enemy.id, "at": world.now, "show": world.now})
 	enemy.state = Enemy.State.EVADING
 	enemy.evading = true
 	enemy.threat.clear()

@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-337 keys, 13 with a file, 324 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+354 keys, 13 with a file, 341 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -371,7 +371,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `air_storm_front_hit` | Storm Front lands on someone | **missing** |
 | `air_suffocate_cast` | Suffocate is used | **missing** |
 | `air_suffocate_hit` | Suffocate lands on someone | **missing** |
-| `air_suffocating_grip_cast` | Suffocating Grip is used | **missing** |
+| `air_suffocation_cast` | Suffocation is used | **missing** |
 | `air_tornado_cast` | Tornado is used | **missing** |
 | `air_tornado_hit` | Tornado lands on someone | **missing** |
 | `air_updraft_cast` | Updraft is used | **missing** |
@@ -405,6 +405,14 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_boar_step` | Boar moves one tile (paws, wings...) | **missing** |
 | `creature_boar_tusk_charge` | Tusk Charge is used | **missing** |
 | `creature_boar_tusk_charge_hit` | Tusk Charge lands on someone | **missing** |
+| `creature_burrowing_wyrm_aggro` | Burrowing Wyrm starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_burrowing_wyrm_bite` | Bite is used | **missing** |
+| `creature_burrowing_wyrm_bite_hit` | Bite lands on someone | **missing** |
+| `creature_burrowing_wyrm_death` | Burrowing Wyrm dies | **missing** |
+| `creature_burrowing_wyrm_gravel_spit` | Gravel Spit is used | **missing** |
+| `creature_burrowing_wyrm_gravel_spit_hit` | Gravel Spit lands on someone | **missing** |
+| `creature_burrowing_wyrm_hurt` | Burrowing Wyrm takes damage | **missing** |
+| `creature_burrowing_wyrm_step` | Burrowing Wyrm moves one tile (paws, wings...) | **missing** |
 | `creature_fen_skirmisher_aggro` | Fen Skirmisher starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_fen_skirmisher_death` | Fen Skirmisher dies | **missing** |
 | `creature_fen_skirmisher_hurt` | Fen Skirmisher takes damage | **missing** |
@@ -449,6 +457,14 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_grey_overseer_overseer_s_crush` | Overseer's Crush is used | **missing** |
 | `creature_grey_overseer_overseer_s_crush_hit` | Overseer's Crush lands on someone | **missing** |
 | `creature_grey_overseer_step` | Grey Overseer moves one tile (paws, wings...) | **missing** |
+| `creature_hollowed_wyrm_aggro` | Hollowed Wyrm starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_hollowed_wyrm_bite` | Bite is used | **missing** |
+| `creature_hollowed_wyrm_bite_hit` | Bite lands on someone | **missing** |
+| `creature_hollowed_wyrm_death` | Hollowed Wyrm dies | **missing** |
+| `creature_hollowed_wyrm_gravel_spit` | Gravel Spit is used | **missing** |
+| `creature_hollowed_wyrm_gravel_spit_hit` | Gravel Spit lands on someone | **missing** |
+| `creature_hollowed_wyrm_hurt` | Hollowed Wyrm takes damage | **missing** |
+| `creature_hollowed_wyrm_step` | Hollowed Wyrm moves one tile (paws, wings...) | **missing** |
 | `creature_human_husk_aggro` | Human Husk starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_human_husk_death` | Human Husk dies | **missing** |
 | `creature_human_husk_hollow_rake` | Hollow Rake is used | **missing** |

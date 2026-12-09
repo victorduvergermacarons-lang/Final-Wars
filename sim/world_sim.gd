@@ -1823,6 +1823,12 @@ func _handle_requests() -> void:
 					_finish_cast(owner, r.ability, attacker, null, CastResolver.Pay.FREE)
 
 
+## Raises `tiles` by `levels` until `until` (a wyrm's emerge throwing its tile up).
+func raise_terrain(source: int, tiles: Array, levels: int, until: float, ability: StringName) -> void:
+	_raise_terrain({"source": source, "tiles": tiles, "levels": levels, "blocks": false,
+			"until": until, "ability": ability})
+
+
 ## Temporary terrain: raises (or lowers) tiles, optionally making them walls.
 ## Units on raised tiles ride up with them. Restored when it expires.
 func _raise_terrain(r: Dictionary) -> void:

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="1_ab"]
+[ext_resource type="Resource" path="res://content/abilities/wyrm_bite.tres" id="2_bite"]
+[ext_resource type="Resource" path="res://content/abilities/gravel_spit.tres" id="3_spit"]
+[ext_resource type="Resource" path="res://content/abilities/wyrm_emerge.tres" id="4_emerge"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="5_enemy"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="6_stats"]
+[ext_resource type="Resource" path="res://content/loot/hollowed_wyrm.tres" id="7_loot"]
+[ext_resource type="Resource" path="res://content/creatures/hollowed_wyrm_art.tres" id="8_art"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("6_stats")
+hp = 900.0
+phys_atk = 30.0
+phys_def = 24.0
+mag_def = 18.0
+accuracy = 4.0
+jump = 3.0
+
+[resource]
+script = ExtResource("5_enemy")
+id = &"hollowed_wyrm"
+display_name = "Hollowed Wyrm"
+level = 17
+stats = SubResource("Resource_stats")
+abilities = Array[ExtResource("1_ab")]([ExtResource("2_bite"), ExtResource("3_spit")])
+aggro_radius = 5
+leash_radius = 22
+reaction_seconds = 0.3
+xp_reward = 260
+ap_reward = 6
+loot = ExtResource("7_loot")
+weight = 2
+collider_radius = 0.5
+move_speed = 1.8
+art = ExtResource("8_art")
+emerge_ability = ExtResource("4_emerge")
+burrow_cooldown = 7.0
+tunnel_speed = 4.5

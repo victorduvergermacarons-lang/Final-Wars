@@ -70,6 +70,8 @@ var fire := FireEffects.new()
 var _fire_t := -1.0
 ## The Earth abilities' looks: rocks, chunks, dust, cracks and tile heave (earth bench).
 var earth := EarthEffects.new()
+## Burrowing wyrms' mounds and tunnel trails.
+var dirt := WyrmDirt.new()
 var _earth_t := -1.0
 var _heave_seen := {} # tile -> art px drawn in the terrain cache (sunk tiles)
 var _rope_t := -1.0
@@ -108,6 +110,7 @@ func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
 	client = p_client
 	_font = ThemeDB.fallback_font
 	_zone = zone
+	dirt.zone = zone
 	_art = TileArt.for_tileset(ContentDB.tilesets.get(zone.tileset)) if zone.has_terrain() else null
 	TexturePacker.prepare(ContentDB.effects, ContentDB.items) # effect sheets and item icons on shared pages
 	var grid: GridModel = session.grid()
@@ -645,6 +648,13 @@ func _draw() -> void:
 		if not fx_by_tile.has(ft):
 			fx_by_tile[ft] = []
 		fx_by_tile[ft].append(item)
+	for item in dirt.items(session.actors(), t_now):
+		var ft := MoveState.tile_of(item.pos)
+		if not grid.in_bounds(ft):
+			continue
+		if not fx_by_tile.has(ft):
+			fx_by_tile[ft] = []
+		fx_by_tile[ft].append(item)
 	for item in earth.items():
 		var ft := Vector2i(item.pos)
 		if not grid.in_bounds(ft):
@@ -775,6 +785,8 @@ func _fx_rect(grid: GridModel, item: Dictionary) -> Rect2:
 	if item.has("airparts"): # 2026-12-01: was a point, so walls in front never covered the air
 		return item.airparts.rect_of(item, float(grid.height_at(Vector2i(item.pos))))
 	var r := RING_RADIUS.x if item.has("ring") else 0.0
+	if item.has("dirt"):
+		r = 26.0 * PixelCamera.ART_SCALE
 	if item.has("quad") or item.has("tilefx"):
 		r = 160.0 # a strip piece or a shaded tile (and a sandstorm over its area)
 	if item.has("fx"):
@@ -961,6 +973,9 @@ func _draw_fx(grid: GridModel, item: Dictionary) -> void:
 		return
 	if item.has("earth"):
 		earth.draw(self, item, _tile_top)
+		return
+	if item.has("dirt"):
+		WyrmDirt.draw(self, item, _fx_anchor(grid, item))
 		return
 	if item.has("rope"):
 		ropes.draw(self, item)
@@ -1291,6 +1306,8 @@ func _draw_actor(a: Actor) -> void:
 			if edef.art != null:
 				_draw_creature(a as Enemy, feet, alpha) # dying, then the corpse fades
 			return
+		if WyrmDirt.hidden(a as Enemy, session.render_time()):
+			return # underground: only its mound shows (WyrmDirt)
 		var c := Color(ENEMY_COLOR, alpha)
 		if edef.art != null and _draw_creature(a as Enemy, feet, alpha):
 			var top := feet - Vector2(0, (edef.art.feet.y - edef.art.head_y) * PixelCamera.ART_SCALE)
@@ -1854,6 +1871,7 @@ func _on_events(events: Array) -> void:
 		if e.has("earth") or e.get("type", "") in EarthEffects.FOLLOWED:
 			earth.on_event(e)
 	ropes.on_events(events, ContentDB.effects)
+	dirt.on_events(events)
 	water.on_events(events)
 	fire.on_events(events, ContentDB.abilities, session.grid())
 	var t: float = session.render_time()
