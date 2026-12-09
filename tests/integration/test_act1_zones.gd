@@ -291,7 +291,9 @@ func test_quest_progress_needs_the_party_in_the_same_zone() -> void:
 func test_released_heroes_respawn_at_the_crossing_shrine() -> void:
 	var crossing := world.zone(&"crossing")
 	var shrine: Vector2i = crossing.zone.graveyards[0]
-	for zid in [&"deepcut_road", &"deepcut", &"windsteppe", &"crossing"]:
+	# (The Windsteppe, off Millbrook's side since the world grid, sends you to Millbrook:
+	# test_a_released_hero_leaves_the_fight_behind.)
+	for zid in [&"deepcut_road", &"deepcut", &"crossing"]:
 		var h := _hero("Fallen")
 		var sim := world.zone(zid)
 		world.move_hero(h.id, zid, sim.zone.hero_spawns[0])

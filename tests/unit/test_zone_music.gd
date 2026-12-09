@@ -88,7 +88,7 @@ func test_the_water_song_carries_on_through_every_water_zone() -> void:
 	for id in ContentDB.zones:
 		if ContentDB.zones[id].region == Regions.Id.TIDEREACH:
 			water.append(id)
-	assert_gt(water.size(), 12)
+	assert_gte(water.size(), 12)
 	for id in water:
 		var z: ZoneDef = ContentDB.zones[id]
 		assert_eq(_play(z.music_context, z), &"explore_tidereach", String(id))

@@ -171,7 +171,7 @@ func _cut_deepcut() -> void:
 ## The Windsteppe off Millbrook's north-east side: its gate on the south-west border at
 ## x 42-43 (Millbrook's 15-16 + 27), a road from there up to the old east road, whose
 ## stub on to the old Crossing gate goes back to dry steppe. Released heroes go to
-## Millbrook.
+## Millbrook. The rest of that border is a bush hedge, like Millbrook's across it.
 func _windsteppe() -> void:
 	var w := _open("windsteppe")
 	var stub := []
@@ -181,6 +181,10 @@ func _windsteppe() -> void:
 				stub.append(Vector2i(x, y))
 	w.paint_terrain(stub, "steppe_dry")
 	_paint(w, Vector2i(42, 23), Vector2i(43, 43), "path")
+	var hedge := _tiles(Vector2i(0, 43), Vector2i(41, 43)) + _tiles(Vector2i(44, 43), Vector2i(55, 43))
+	_warn_things(w, hedge)
+	w.paint_terrain(hedge, "bush")
+	w.paint_prop(hedge, "")
 	w.zone.respawn_zone = &"town"
 	_set_edges(w, "windsteppe")
 	_save("windsteppe", w)
