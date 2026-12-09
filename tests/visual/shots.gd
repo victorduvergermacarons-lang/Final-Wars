@@ -318,17 +318,17 @@ func _run() -> void:
 	await _snap_camera(hero)
 	await _shot("21_pack_closing_in")
 	view4.camera.step_zoom(-1)
-	# 18. Millbrook's gate to the Wilds (north-east hedge; the testing grounds' old gate).
+	# 18. Millbrook's gate to the Windsteppe (north-east hedge; the testing grounds' old gate).
 	hero.hp = hero.current_stats(session.now()).hp
 	session.world.move_hero(hero.id, &"town", Vector2i(16, 2))
 	await get_tree().process_frame
 	await _snap_camera(hero)
 	await _shot("22_millbrook_gate")
-	# 19. The Wilds, from its gate (streams, puddles, thickets; empty for now).
-	session.world.move_hero(hero.id, &"wilds", Vector2i(4, 60))
+	# 19. The Windsteppe, from its gate on Millbrook's side (the Wilds were retired).
+	session.world.move_hero(hero.id, &"windsteppe", Vector2i(42, 41))
 	await get_tree().process_frame
 	await _snap_camera(hero)
-	await _shot("23_wilds_gate")
+	await _shot("23_windsteppe_gate")
 	# The staged creature shots below happen on Greenfields' fields (the testing
 	# grounds, where they used to stand, are retired).
 	session.world.move_hero(hero.id, &"greenfields", Vector2i(14, 13))

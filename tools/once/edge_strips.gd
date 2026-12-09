@@ -10,7 +10,7 @@ const ZONES := {
 	"town": ["heartland", "hedgerow", "canopy"],
 	"crossing": ["heartland", "mixed", "canopy"],
 	"greenfields": ["heartland", "ivy", "rock"],
-	"wilds": ["heartland", "canopy", "hedgerow"],
+	# "wilds" (retired 2026-12-09 with the map): ["heartland", "canopy", "hedgerow"],
 	"deepcut_road": ["bedrun", "rock", "rock"],
 	"deepcut": ["bedrun", "rock", "rock"],
 	# Act II, Tidereach: the Heartland pieces stand in (no Tidereach strips drawn yet;

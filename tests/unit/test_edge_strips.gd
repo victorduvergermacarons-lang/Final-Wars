@@ -84,7 +84,7 @@ func test_the_north_west_border_faces_front_right() -> void:
 
 
 func test_heartland_and_bedrun_maps_have_strips_and_their_gates_stay_open() -> void:
-	for id in [&"town", &"crossing", &"wilds", &"deepcut_road", &"deepcut"]:
+	for id in [&"town", &"crossing", &"deepcut_road", &"deepcut"]:
 		var z: ZoneDef = ContentDB.zones[id]
 		var strips: Array = z.decor.filter(func(d): return d.art != null and d.art.resource_path.begins_with("res://assets/edges/") and d.size != Vector2i.ONE)
 		assert_gt(strips.size(), 4, "%s has edge strips" % id)
@@ -92,7 +92,7 @@ func test_heartland_and_bedrun_maps_have_strips_and_their_gates_stay_open() -> v
 			for t in d.footprint():
 				assert_true(t.x == 0 or t.y == 0, "%s: strips stand on the north borders" % id)
 				assert_eq(z.walk_rows[t.y][t.x], "#", "%s: a strip blocks walking" % id)
-	# The road out of Millbrook to the Wilds still opens.
+	# The road out of Millbrook to the Windsteppe still opens.
 	var town: ZoneDef = ContentDB.zones[&"town"]
 	assert_eq(town.walk_rows[0][15], ".")
 	assert_eq(town.walk_rows[0][16], ".")

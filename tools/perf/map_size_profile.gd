@@ -1,5 +1,5 @@
 extends Node
-## How big a map can be (2026-11-29): the Wilds (64 x 64) tiled 1-4 times each way,
+## How big a map can be (2026-11-29): the Wilds (64 x 64; River Lowlands, 80 x 64, since the Wilds were retired) tiled 1-4 times each way,
 ## with a wolf per 300 walkable tiles, played solo with the whole game (view, HUD, sound).
 ## Per size: load (session + view), the first frames (the cached ground drawn), a steady
 ## frame, the sim's tick, path searches across the map, and memory.
@@ -16,7 +16,7 @@ func _frames(n: int) -> void:
 
 
 func _big(k: int) -> ZoneDef:
-	var src: ZoneDef = ContentDB.zones[&"wilds"]
+	var src: ZoneDef = ContentDB.zones[&"river_lowlands"]
 	var z: ZoneDef = src.duplicate()
 	z.id = StringName("big_%d" % k)
 	z.display_name = "Big %d" % k

@@ -163,7 +163,7 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
   - Reach: within 3 tiles of (31, 8) in Lunhaven ("Lunhaven reached")
 - **Rewards:** 2300 XP, 120 gold, 2 × Minor Health Potion, 2 × Minor Mana Potion
 
-> You've earned my trust in the dark, so I'll spend it in the light. The Guild is sending a fleet down into Tidereach: steamboats, pumps, clean wells, enough to raise the floor for every river village from here to the sea. Beasts have been at the boats. Go with them, see them safe to Lunhaven, and put yourselves at Factor Pell's service. The way down is past Deepcut, south, where the canyon spills into the swamp.
+> You've earned my trust in the dark, so I'll spend it in the light. The Guild is sending a fleet down into Tidereach: steamboats, pumps, clean wells, enough to raise the floor for every river village from here to the sea. Beasts have been at the boats. Go with them, see them safe to Lunhaven, and put yourselves at Factor Pell's service. The way in is north-west, through Ark Landing to Lunhaven. The boats wait at the top of Black-water Run, north-east of Lunhaven.
 
 ## 2-02 A House Divided
 

@@ -449,21 +449,21 @@ flip = true
 anchor = Vector2(16, 16)
 solid = false
 
-[sub_resource type="Resource" id="edge_0"]
+[sub_resource type="Resource" id="Resource_nw81j"]
 script = ExtResource("s_edge")
 side = Vector2i(0, -1)
 to_zone = &"town"
 
-[sub_resource type="Resource" id="edge_1"]
+[sub_resource type="Resource" id="Resource_wq3s5"]
 script = ExtResource("s_edge")
 to_zone = &"deepcut_road"
 offset = -9
 
-[sub_resource type="Resource" id="edge_2"]
+[sub_resource type="Resource" id="Resource_3ot6o"]
 script = ExtResource("s_edge")
 side = Vector2i(-1, 0)
-to_zone = &"windsteppe"
-offset = 2
+to_zone = &"ark_landing"
+offset = -12
 
 [sub_resource type="Resource" id="npc_spawn_0"]
 script = ExtResource("s_npc_spawn")
@@ -525,7 +525,7 @@ walk_rows = PackedStringArray("########....############################", "#....
 graveyards = Array[Vector2i]([Vector2i(32, 33)])
 hero_spawns = Array[Vector2i]([Vector2i(16, 19), Vector2i(18, 19), Vector2i(16, 20), Vector2i(18, 20)])
 decor = Array[ExtResource("s_decor")]([SubResource("Resource_wgbf7"), SubResource("Resource_ddl8c"), SubResource("Resource_h6xmf"), SubResource("Resource_pe3be"), SubResource("Resource_o30sx"), SubResource("Resource_oo7hu"), SubResource("Resource_bct2n"), SubResource("Resource_1yql8"), SubResource("Resource_xmemp"), SubResource("Resource_1kaor"), SubResource("Resource_gdqx1"), SubResource("Resource_kmaha"), SubResource("Resource_e0e1g"), SubResource("Resource_sgpho"), SubResource("Resource_qcjml"), SubResource("Resource_gqfbo"), SubResource("Resource_4rqil"), SubResource("Resource_ihxqm"), SubResource("Resource_mw0gg"), SubResource("Resource_y1gnd"), SubResource("Resource_gt554"), SubResource("Resource_l3ks5"), SubResource("Resource_v6quk"), SubResource("Resource_qbeer"), SubResource("Resource_8tmht"), SubResource("Resource_pybki"), SubResource("Resource_io4fw"), SubResource("Resource_1117g"), SubResource("Resource_3bpx3"), SubResource("Resource_xnm6q"), SubResource("Resource_ss8at"), SubResource("Resource_phift"), SubResource("Resource_5lsfs"), SubResource("Resource_2drip"), SubResource("Resource_eixy2"), SubResource("Resource_p12qr"), SubResource("Resource_4q8fl"), SubResource("Resource_s1gph"), SubResource("Resource_cd4fq"), SubResource("Resource_qswxh"), SubResource("Resource_pavv1"), SubResource("Resource_fq541"), SubResource("Resource_cblis"), SubResource("Resource_arc6a"), SubResource("Resource_tbyct"), SubResource("Resource_1huxp"), SubResource("Resource_55e1p"), SubResource("Resource_c16em"), SubResource("Resource_umsmc"), SubResource("Resource_0xkr1")])
-edges = Array[ExtResource("s_edge")]([SubResource("edge_0"), SubResource("edge_1"), SubResource("edge_2")])
+edges = Array[ExtResource("s_edge")]([SubResource("Resource_nw81j"), SubResource("Resource_wq3s5"), SubResource("Resource_3ot6o")])
 npcs = Array[ExtResource("s_npc_spawn")]([SubResource("npc_spawn_0"), SubResource("npc_spawn_1"), SubResource("npc_spawn_3"), SubResource("npc_spawn_4"), SubResource("npc_spawn_5"), SubResource("npc_spawn_6"), SubResource("npc_spawn_7"), SubResource("npc_spawn_8"), SubResource("npc_spawn_9")])
 tileset = &"iso_basic"
 terrain_rows = PackedStringArray("aaaaceeeffffccccccccaaacddcccccccceeeeea", "acccceeeffffccccccccccccddcccccccceeeeea", "ccccceeeffffccccccccccccddccggggggggggea", "bbbbbbbbbfffccccccccccccddccggggggggggca", "bbbbbbbbbffcccccccecccccddccggggggggggca", "bbbbbbbbcffccccccceeccccddccggggggggggca", "bbbbbbbbcffcccccceeeccccddccggggggggggca", "bbbbbbbbcffccccccceeccccddccggggggggggca", "bbbbbbbbcffccccccceeccccddccggggggggggca", "bbbbbbbbcffcccccccccccccddccggggggggggca", "bbbbbbbbcffcccccccccceeeddccggggggggggca", "bbbbbbbbbffcccccccccceeeddccggggggggggca", "bbbbbbbbbffcccccccccceeeddccggggggggggca", "cccccccccffcccccccccceeeddccggggggccccca", "cccccccccffcbbbbbbbbbbbcddccggggggccccca", "cccccccccffcbbbbbbbbbbbcddccggggggccccca", "ccccceeccffcbbbbbbbbbbbcddccccccccccccca", "ccceeeeecffcbbbbbbbbbbbcddccccccccccccca", "fcceeeeeeffcbbbbbbbbbbbcjjcccccccccccccf", "ffffffffffffbbbbbbbbbbbfjjffffffffffffff", "ffffffffffffbbbbbbbbbbbfjjffffffffffffff", "feeeeeeeecccbbbbbbbbbbbcjjcccccccccccccf", "eeeeeeeeecccbbbbbbbbbbbcddccccecccccccca", "eeeeeeeebbbcbbbbbbbbbbbcddcccceeecccccea", "eebbbbbbbbbcbbbbbbbbbbbcddccceeeeeecceea", "eebbbbbbbbbcbbbbbbbbbbbcddcccceeeeeeeeea", "eebbbbbbbbbccccccccccccfdddddddddddddddd", "eebbbbbbbbbccccccccccccfdddddddddddddddd", "eebbbbbbbbbccccccccccccfcccccccccceeeeea", "ccbbbbbbbbbccccccccccccfccccccccccccccea", "ccbbbbbbbbbccccccccccccffffffeeeeeeeecea", "cccceeeebbbcccccccccccccccccceeeeeeeecea", "ccccccccccccccccccccccccccccceeeeeeeecea", "ccccccccccccecccccccccccccccceeeeeeeecea", "cccccccccceeeeeeccccccccccccceeeeeeeecca", "gggggggggggggggggggggggggggcceeeeeeeecca", "gggggggggggggggggggggggggggcceeeeeeeecca", "gggggggggggggggggggggggggggcccccccccccca", "aggggggggggggggggggggggggggcceeeccccccca", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")

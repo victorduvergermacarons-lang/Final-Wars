@@ -64,8 +64,8 @@ const TIDEREACH_ZONES := [&"blackwater_run", &"lunhaven", &"river_lowlands", &"w
 
 func test_every_zone_has_its_region_and_music() -> void:
 	var expect := {&"town": Regions.Id.HEARTLAND, &"crossing": Regions.Id.HEARTLAND, &"greenfields": Regions.Id.HEARTLAND,
-			&"wilds": Regions.Id.HEARTLAND, &"deepcut_road": Regions.Id.BEDRUN, &"deepcut": Regions.Id.BEDRUN,
-			&"windsteppe": Regions.Id.VAEL, &"tidereach_shore": Regions.Id.TIDEREACH,
+			&"deepcut_road": Regions.Id.BEDRUN, &"deepcut": Regions.Id.BEDRUN,
+			&"windsteppe": Regions.Id.VAEL,
 			&"silent_shaft": Regions.Id.BEDRUN}
 	for id in TIDEREACH_ZONES:
 		expect[id] = Regions.Id.TIDEREACH
@@ -74,12 +74,12 @@ func test_every_zone_has_its_region_and_music() -> void:
 		assert_eq(db.zones[id].region, expect[id], "%s is in %s" % [id, Regions.display_name(expect[id])])
 	for id in [&"town", &"crossing", &"deepcut"]:
 		assert_eq(db.zones[id].music_context, MusicTrackDef.Context.TOWN, "%s is a town" % id)
-	for id in [&"deepcut_road", &"windsteppe", &"tidereach_shore"]:
+	for id in [&"deepcut_road", &"windsteppe"]:
 		assert_eq(db.zones[id].music_context, MusicTrackDef.Context.EXPLORE, "%s is the open road" % id)
 	assert_eq(db.zones[&"silent_shaft"].music_context, MusicTrackDef.Context.DUNGEON, "the Silent Shaft is a dungeon")
 	var keys := SoundCatalog.new(db).keys()
 	for k in [&"ambience_town", &"ambience_crossing", &"ambience_deepcut", &"ambience_deepcut_road",
-			&"ambience_windsteppe", &"ambience_tidereach_shore"]:
+			&"ambience_windsteppe", &"ambience_ark_landing"]:
 		assert_true(keys.has(k), "%s is a sound key" % k)
 
 
@@ -192,12 +192,12 @@ func test_the_crossing_is_the_hub() -> void:
 	var links := func(id: StringName) -> Array:
 		return db.zones[id].edges.map(func(e): return e.to_zone)
 	assert_eq(links.call(&"crossing").size(), 3)
-	for id in [&"town", &"deepcut_road", &"windsteppe"]:
+	for id in [&"town", &"deepcut_road", &"ark_landing"]:
 		assert_true(links.call(&"crossing").has(id), "the Crossing leads to %s" % id)
 	assert_eq(links.call(&"deepcut_road"), [&"crossing", &"deepcut"])
-	assert_eq(links.call(&"deepcut"), [&"deepcut_road", &"blackwater_run"])
-	assert_eq(links.call(&"windsteppe"), [&"crossing"])
-	for id in [&"greenfields", &"wilds", &"crossing"]:
+	assert_eq(links.call(&"deepcut"), [&"deepcut_road"])
+	assert_eq(links.call(&"windsteppe"), [&"town"])
+	for id in [&"greenfields", &"windsteppe", &"crossing"]:
 		assert_true(links.call(&"town").has(id), "Millbrook still leads to %s" % id)
 
 
@@ -250,8 +250,8 @@ func test_players_can_be_in_different_zones() -> void:
 	world.submit(ann.id, {"type": "face", "dir": Vector2i.DOWN})
 	events = world.advance(0.2)
 	for e in events:
-		assert_has([&"crossing", &"greenfields", &"town", &"windsteppe", &"deepcut", &"deepcut_road",
-				&"wilds", &"tidereach_shore"] + TIDEREACH_ZONES, e.zone)
+		assert_has([&"crossing", &"greenfields", &"town", &"windsteppe", &"deepcut", &"deepcut_road"]
+				+ TIDEREACH_ZONES, e.zone)
 	# Ann carries on east to Deepcut while Bob comes back: zones fill and empty.
 	world.move_hero(ann.id, &"crossing", Vector2i(37, 19))
 	assert_true(_walk(ann, Vector2i(39, 19)))
@@ -291,7 +291,9 @@ func test_quest_progress_needs_the_party_in_the_same_zone() -> void:
 func test_released_heroes_respawn_at_the_crossing_shrine() -> void:
 	var crossing := world.zone(&"crossing")
 	var shrine: Vector2i = crossing.zone.graveyards[0]
-	for zid in [&"deepcut_road", &"deepcut", &"windsteppe", &"crossing"]:
+	# (The Windsteppe, off Millbrook's side since the world grid, sends you to Millbrook:
+	# test_a_released_hero_leaves_the_fight_behind.)
+	for zid in [&"deepcut_road", &"deepcut", &"crossing"]:
 		var h := _hero("Fallen")
 		var sim := world.zone(zid)
 		world.move_hero(h.id, zid, sim.zone.hero_spawns[0])
@@ -347,7 +349,7 @@ func test_a_released_hero_leaves_the_fight_behind() -> void:
 	ann.die()
 	world.submit(ann.id, {"type": "release"})
 	world.step()
-	assert_eq(_zone_id(ann), &"crossing")
+	assert_eq(_zone_id(ann), &"town", "the Windsteppe sends you to Millbrook, its neighbour")
 	assert_false(wolf.threat.ids().has(ann.id), "the wolf forgets Ann")
 	assert_true(wolf.threat.ids().has(bob.id), "Bob is still in the fight on the Windsteppe")
 	assert_eq(_zone_id(bob), &"windsteppe")
@@ -357,13 +359,13 @@ func test_a_released_hero_leaves_the_fight_behind() -> void:
 
 func test_goto_takes_you_to_any_zone() -> void:
 	var h := _hero("Tester")
-	world.submit(h.id, {"type": "debug", "line": "goto tidereach_shore"})
+	world.submit(h.id, {"type": "debug", "line": "goto ark_landing"})
 	world.step()
-	assert_eq(_zone_id(h), &"tidereach_shore")
-	assert_eq(h.tile(), db.zones[&"tidereach_shore"].hero_spawns[0])
+	assert_eq(_zone_id(h), &"ark_landing")
+	assert_eq(h.tile(), db.zones[&"ark_landing"].hero_spawns[0])
 	world.submit(h.id, {"type": "debug", "line": "goto nowhere"})
 	var events := world.step()
-	assert_eq(_zone_id(h), &"tidereach_shore")
+	assert_eq(_zone_id(h), &"ark_landing")
 	assert_true(events.any(func(e): return e.type == "debug" and not e.ok), "an unknown zone is refused")
 
 
@@ -378,31 +380,31 @@ func test_music_switches_by_region_when_walking_between_regions() -> void:
 	await wait_process_frames(3)
 	# Millbrook: its own track, or the Crossing's song the world plays there once (item 36).
 	assert_has([&"town_millbrook", &"town_crossing"], Audio.current_track.id, "Millbrook's music")
-	# The Tidereach shore (debug goto) plays the water track.
-	session.send_intent({"type": "debug", "line": "goto tidereach_shore"})
+	# Ark Landing (debug goto), Tidereach's way in, plays the water track.
+	session.send_intent({"type": "debug", "line": "goto ark_landing"})
 	await wait_physics_frames(4)
 	await wait_seconds(0.4)
-	assert_eq(session.zone().id, &"tidereach_shore")
+	assert_eq(session.zone().id, &"ark_landing")
 	assert_eq(Audio.region, Regions.Id.TIDEREACH)
 	assert_eq(Audio.current_track.id, &"explore_tidereach", "Tidereach: its own explore music")
 	await wait_seconds(1.8)
 	assert_almost_eq(Audio.music_fade(), 1.0, 0.01, "faded in")
-	# Walk east off the shore into the Heartland (the Wilds).
+	# Walk south-east out of Ark Landing into the Heartland (the Crossing).
 	var hero := session.local_hero()
-	var edge := Vector2i(session.grid().width - 1, 6)
+	var edge := Vector2i(session.grid().width - 1, 7)
 	hero.move.place(edge)
 	await wait_physics_frames(2)
 	var water_player: int = Audio._active
 	session.send_intent({"type": "step", "to": edge + Vector2i.RIGHT})
 	await wait_physics_frames(8)
 	await wait_seconds(0.4)
-	assert_eq(session.zone().id, &"wilds", "walked into the Heartland")
-	assert_eq(Audio.current_track.id, &"idle_draft", "no Heartland explore track yet: the draft")
+	assert_eq(session.zone().id, &"crossing", "walked into the Heartland")
+	assert_eq(Audio.current_track.id, &"town_crossing", "the Crossing's own song")
 	assert_ne(Audio._active, water_player, "crossfading on the other player")
 	assert_gt(Audio._fade[water_player], 0.0, "the water track is still fading out...")
 	assert_lt(Audio._fade[water_player], 1.0)
 	await wait_seconds(1.8)
 	assert_almost_eq(Audio._fade[water_player], 0.0, 0.01, "...and gone")
-	assert_almost_eq(Audio.music_fade(), 1.0, 0.01, "the draft is in")
+	assert_almost_eq(Audio.music_fade(), 1.0, 0.01, "the Crossing's song is in")
 	game.free()
 	await wait_process_frames(1)

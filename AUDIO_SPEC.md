@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-461 keys, 13 with a file, 448 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+458 keys, 13 with a file, 445 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -215,7 +215,6 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `footstep_swamp_grass` | a hero steps on swamp grass | **missing** |
 | `footstep_swamp_moss` | a hero steps on swamp moss | **missing** |
 | `footstep_tall_grass` | a hero steps on tall grass | **missing** |
-| `footstep_thicket` | a hero steps on thicket | **missing** |
 | `footstep_tilled` | a hero steps on tilled | **missing** |
 | `footstep_torn_earth` | a hero steps on torn earth | **missing** |
 
@@ -641,11 +640,9 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `ambience_moonwave_estuary` | background loop in Moonwave Estuary (Ambience bus, OGG) | **missing** |
 | `ambience_river_lowlands` | background loop in River Lowlands (Ambience bus, OGG) | **missing** |
 | `ambience_silent_shaft` | background loop in The Silent Shaft (Ambience bus, OGG) | **missing** |
-| `ambience_tidereach_shore` | background loop in Tidereach Shore (test) (Ambience bus, OGG) | **missing** |
 | `ambience_town` | background loop in Millbrook (Ambience bus, OGG) | **missing** |
 | `ambience_water` | water nearby: loops beside rivers, ponds and lakes close to you, a few at once (Ambience bus, OGG, mono; see AudioConfig water_…) | yes |
 | `ambience_weaverfall` | background loop in Weaverfall (Ambience bus, OGG) | **missing** |
-| `ambience_wilds` | background loop in The Wilds (Ambience bus, OGG) | **missing** |
 | `ambience_windsteppe` | background loop in Windsteppe (Ambience bus, OGG) | **missing** |
 
 <!-- sound keys end -->

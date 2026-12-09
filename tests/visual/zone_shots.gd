@@ -2,6 +2,8 @@ extends Node
 ## Renders the Act I zones to PNGs for a visual check (needs a display or xvfb):
 ##   SHOTS_DIR=/tmp/shots godot --path . res://tests/visual/zone_shots.tscn
 ## For each zone: an overview from the middle, zoomed out, then close-ups.
+## GATE_SHOTS=1: instead, a close-up of each gate the world grid moved (2026-12-09),
+## named gate_<zone>_<which>.
 
 var out_dir := OS.get_environment("SHOTS_DIR").path_join("") if OS.get_environment("SHOTS_DIR") != "" else ProjectSettings.globalize_path("user://shots/")
 var game: Game
@@ -13,9 +15,7 @@ const VIEWS := {
 	&"deepcut_road": [Vector2i(30, 21), Vector2i(8, 10), Vector2i(30, 8), Vector2i(50, 10), Vector2i(13, 19), Vector2i(30, 30)],
 	&"deepcut": [Vector2i(32, 30), Vector2i(34, 13), Vector2i(12, 13), Vector2i(26, 11), Vector2i(50, 14), Vector2i(30, 47), Vector2i(4, 30)],
 	&"windsteppe": [Vector2i(28, 22), Vector2i(16, 21), Vector2i(30, 17), Vector2i(38, 34)],
-	&"tidereach_shore": [Vector2i(9, 7)],
 	&"greenfields": [Vector2i(15, 15), Vector2i(8, 4)],
-	&"wilds": [Vector2i(20, 20), Vector2i(12, 5), Vector2i(4, 14)],
 	&"blackwater_run": [Vector2i(35, 6), Vector2i(44, 24), Vector2i(66, 9)],
 	&"lunhaven": [Vector2i(31, 30), Vector2i(12, 12), Vector2i(31, 6), Vector2i(30, 31), Vector2i(31, 29)],
 	&"river_lowlands": [Vector2i(38, 28), Vector2i(74, 21)],
@@ -29,6 +29,21 @@ const VIEWS := {
 	&"drowned_dig": [Vector2i(32, 22), Vector2i(48, 20)],
 	&"moon_tide": [Vector2i(32, 20)],
 	&"silent_shaft": [Vector2i(33, 15), Vector2i(12, 14), Vector2i(36, 12), Vector2i(38, 23), Vector2i(55, 15), Vector2i(35, 34), Vector2i(53, 40)],
+}
+
+
+## The gates the world grid (2026-12-09) added, moved or closed: zone -> {which: tile}.
+const GATES := {
+	&"town": {"ne_to_windsteppe": Vector2i(15, 2)},
+	&"windsteppe": {"sw_from_millbrook": Vector2i(42, 40), "old_east_road": Vector2i(50, 21)},
+	&"crossing": {"nw_to_ark": Vector2i(2, 19)},
+	&"deepcut": {"nw_river_exit": Vector2i(3, 30)},
+	&"blackwater_run": {"se_old_deepcut_road": Vector2i(68, 9)},
+	&"ark_landing": {"se_to_crossing": Vector2i(29, 7), "nw_to_lunhaven": Vector2i(2, 19), "sw_to_cleared": Vector2i(19, 24), "ne_old_gate": Vector2i(15, 2)},
+	&"cleared_lands": {"ne_from_ark": Vector2i(19, 3), "nw_old_gate": Vector2i(2, 31), "sw_old_gate": Vector2i(36, 60)},
+	&"lunhaven": {"sw_boardwalk": Vector2i(31, 60)},
+	&"weaverfall": {"ne_new_cut": Vector2i(5, 9), "ne_old_cut": Vector2i(41, 9), "se_to_lunhaven": Vector2i(45, 25)},
+	&"moonwave_estuary": {"sw_to_lagoon": Vector2i(44, 53)},
 }
 
 
@@ -64,6 +79,16 @@ func _run() -> void:
 	var session: LocalSession = game.session
 	var hero := session.local_hero()
 	var only := OS.get_environment("SHOTS_ONLY") # e.g. "silent_shaft": just that zone
+	if OS.get_environment("GATE_SHOTS") != "":
+		for zone_id in GATES:
+			for which in GATES[zone_id]:
+				session.world.move_hero(hero.id, zone_id, GATES[zone_id][which])
+				var view: WorldView = await _view()
+				await get_tree().process_frame
+				view.camera.follow(view.actor_screen_pos(hero), 0.0, true)
+				await _shot("gate_%s_%s" % [zone_id, which])
+		get_tree().quit()
+		return
 	for zone_id in VIEWS:
 		if only != "" and not (String(zone_id) in only.split(",")):
 			continue
