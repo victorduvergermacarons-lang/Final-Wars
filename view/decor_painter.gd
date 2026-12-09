@@ -42,11 +42,12 @@ static func top(d: ZoneDecor) -> float:
 	return 26.0
 
 
-static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2()) -> void:
+static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2(), fade := false) -> void:
 	if d.art != null:
 		return
 	var c := color_of(d)
 	var p := _Pen.new(canvas, at, clip)
+	p.fade = fade
 	match d.kind:
 		ZoneDecor.Kind.WELL, ZoneDecor.Kind.DRY_WELL:
 			var dry := d.kind == ZoneDecor.Kind.DRY_WELL
@@ -126,10 +127,10 @@ static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2())
 # --- Sprites (decor with `art`) ---------------------------------------------
 #
 # A sprite covering several tiles is cut into columns, one per tile diagonal
-# (half a tile wide, the diagonal's centre in the middle), and each column is
-# drawn with the front-most footprint tile on that diagonal. A unit standing in
-# front of a wall is on a deeper row than that tile, so it is drawn after the
-# wall; one behind the building is drawn before it.
+# (half a tile wide, see art_part), and each column is drawn with the front-most
+# footprint tile on that diagonal. A unit standing in front of a wall is on a
+# deeper row than that tile, so it is drawn after the wall; one behind the
+# building is drawn before it.
 
 static var _boxes := {}
 static var _flipped := {}
@@ -195,6 +196,15 @@ static func column_owner(d: ZoneDecor, diag: int) -> Vector2i:
 
 
 ## The part of the sprite tile `p` draws (an empty rect when it draws none).
+##
+## The column a tile owns is half a tile wide, but not centred on its diagonal: it
+## reaches toward the neighbouring diagonal whose front tile is drawn earlier (the
+## left half-tile on the house's left face, the right half-tile on its right face,
+## both at the front corner). A screen strip a quarter tile wide is overlapped by
+## the ground of exactly two diagonals; drawn with the deeper of their front tiles,
+## no footprint ground is drawn over the wall after it. (Centred columns let the
+## ground of the next tile on the face cut a sawtooth into the bottom of the wall:
+## playtest 2026-12-08, the houses by Seer Ilyth and Maren Voss.)
 static func art_part(d: ZoneDecor, p: Vector2i, h: float) -> Rect2:
 	var diag := p.x - p.y
 	if column_owner(d, diag) != p:
@@ -202,16 +212,27 @@ static func art_part(d: ZoneDecor, p: Vector2i, h: float) -> Rect2:
 	var whole := art_rect(d, h)
 	var lo := d.tile.x - (d.tile.y + d.size.y - 1)
 	var hi := d.tile.x + d.size.x - 1 - d.tile.y
-	var half := Iso.TILE_W * 0.25
-	var x0 := whole.position.x if diag == lo else diag * Iso.TILE_W * 0.5 - half
-	var x1 := whole.end.x if diag == hi else diag * Iso.TILE_W * 0.5 + half
+	var half := Iso.TILE_W * 0.5
+	var depth := Iso.depth(p)
+	var x0 := diag * half
+	var x1 := x0
+	if diag == lo:
+		x0 = whole.position.x
+	elif Iso.depth(column_owner(d, diag - 1)) < depth:
+		x0 -= half
+	if diag == hi:
+		x1 = whole.end.x
+	elif Iso.depth(column_owner(d, diag + 1)) < depth:
+		x1 += half
+	if x1 <= x0:
+		return Rect2()
 	return Rect2(x0, whole.position.y, x1 - x0, whole.size.y).intersection(whole)
 
 
 ## Draws the part of the sprite tile `p` owns (`h`: ground height at the front
 ## tile; `lift`: a heave of the ground), cut to `clip` when it has an area.
 static func draw_art(canvas: CanvasItem, d: ZoneDecor, p: Vector2i, h: float, lift := Vector2.ZERO,
-		clip := Rect2()) -> void:
+		clip := Rect2(), modulate := Color.WHITE) -> void:
 	var part := art_part(d, p, h)
 	if not part.has_area():
 		return
@@ -223,7 +244,8 @@ static func draw_art(canvas: CanvasItem, d: ZoneDecor, p: Vector2i, h: float, li
 		if not part.has_area():
 			return
 	var s := PixelCamera.ART_SCALE
-	canvas.draw_texture_rect_region(art_texture(d), part, Rect2((part.position - whole.position) / s, part.size / s))
+	canvas.draw_texture_rect_region(art_texture(d), part, Rect2((part.position - whole.position) / s, part.size / s),
+			modulate)
 
 
 ## Draws polygons offset to a tile, cut to `clip` when it has an area.
@@ -232,6 +254,7 @@ class _Pen:
 	var at: Vector2
 	var clip: Rect2
 	var clip_poly: PackedVector2Array
+	var fade := false # drawn to fade round the hero (alpha a sent as -2 - a, WorldView.FADES)
 
 	func _init(p_canvas: CanvasItem, p_at: Vector2, p_clip: Rect2) -> void:
 		canvas = p_canvas
@@ -242,6 +265,8 @@ class _Pen:
 					Vector2(clip.position.x, clip.end.y)])
 
 	func poly(points: Array, color: Color) -> void:
+		if fade:
+			color.a = -2.0 - color.a
 		var pts := PackedVector2Array()
 		for q in points:
 			pts.append(at + q)

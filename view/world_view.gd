@@ -94,6 +94,27 @@ var bare := false
 ## Off: redraw every tile every frame (the old way, kept to compare; the
 ## screenshot test compares both with SHOTS_COMPARE_CACHE=1).
 static var use_terrain_cache := true
+## Screenshot checks (tests/visual/draw_order_shots.gd): with the terrain cache, skip
+## the pass over it, or draw it without the actors (their boxes are still redrawn),
+## so a picture can be compared with the bare cached ground.
+static var debug_no_overlay := false
+static var debug_hide_actors := false
+
+# --- See-through round the local hero (playtest 2026-12-08, item 43) ---------
+## Drawn with this modulate, a sprite fades inside the circle round the local hero
+## (view/shaders/see_through.gdshader: alpha a is sent as -2 - a).
+const FADES := Color(1, 1, 1, -3.0)
+const SEE_THROUGH_DEFAULT := "res://content/rules/see_through.tres"
+## The settings in use (the zone's, else the defaults); a copy, so tools may change it.
+var see_through: SeeThroughDef
+var _see_k := 0.0 # how far faded in, 0..1
+var _see_hidden := false # something in front covered the hero last frame
+var _see_id := -1 # the local hero while its circle shows, else -1
+var _see_anchor := Vector2i.ZERO # the tile the hero is drawn with
+var _see_h := 0.0 # its feet's height (levels)
+var _see_centre := Vector2.ZERO
+var _fading := false # drawing after the hero: what may fade is marked
+var _see_base := false # drawing the ground under the circle: what may fade is left out
 ## Glows (telegraphs, quest areas) pulse on the real clock; screenshot tests stop it.
 static var freeze_pulses := false
 ## Depth rows per terrain chunk.
@@ -105,6 +126,9 @@ var _grid: GridModel # the map this view was built for
 var _row_index := {} # tile -> its position in its depth row's drawing order
 var _heights_seen := PackedInt32Array()
 var _max_height := 0
+## How far (world px) a sprite object rises above the centre of the ground under its
+## front tile, at most: tiles that deep in front of a box can still draw into it.
+var _decor_reach := 0.0
 
 
 func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
@@ -133,6 +157,16 @@ func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
 	_build_sense_overlay()
 	session.events_received.connect(_on_events)
 	_grid = grid
+	var see: SeeThroughDef = zone.see_through if zone.see_through != null else load(SEE_THROUGH_DEFAULT)
+	see_through = see.duplicate() if see != null else SeeThroughDef.new()
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://view/shaders/see_through.gdshader")
+	material = mat
+	for d in zone.decor:
+		if d != null and d.art != null:
+			var front := d.front_tile()
+			var h := grid.height_at(front) if grid.in_bounds(front) else 0
+			_decor_reach = maxf(_decor_reach, Iso.to_screen(Vector2(front), 0.0).y - DecorPainter.art_rect(d, h).position.y)
 	if use_terrain_cache and _art != null: # placeholder maps are tiny; drawn in full
 		_build_terrain_cache(grid)
 
@@ -191,6 +225,10 @@ func _process(delta: float) -> void:
 	_advance_earth(t, hero)
 	_update_terrain_cache()
 	_update_sense(t)
+	var want := 1.0 if _see_hidden and see_through.enabled else 0.0
+	_see_k = lerpf(_see_k, want, minf(delta * see_through.ease_rate, 1.0))
+	if _see_k < 0.01 and want == 0.0:
+		_see_k = 0.0
 	queue_redraw()
 
 
@@ -453,34 +491,50 @@ static func _snap_rect(r: Rect2) -> Rect2:
 ## what the cluster draws, so the box ends up as the full redraw would paint it.
 func _collect_cover(grid: GridModel, cluster: Dictionary, members: Dictionary) -> void:
 	var rect: Rect2 = cluster.rect
+	for p in _tiles_in(grid, rect, cluster.depth):
+		if _covers(grid, p, float(cluster.h)):
+			cluster.cover[p] = true
+			_add_member(members, p)
+	# A tile drawn again shows its lower faces (and a sprite's foot hanging over the
+	# tiles in front), which the cached picture has hidden under the bare ground in
+	# front of it. That ground isn't drawn again on its own (it would cut feet and
+	# effects at its level), so it is put back right after the tile it hides, before
+	# anything standing in front is drawn (2026-11-28: the wall showing through around
+	# a hero whose rope reached behind a house). Every such tile in front, not only
+	# the next ones: put back, a tile shows its own lower faces in turn (2026-12-09:
+	# the dirt side of a tile under a house showing as a dark mark by Seer Ilyth).
+	for p: Vector2i in cluster.cover:
+		var hide := rect.intersection(_tile_bounds(grid, p))
+		var under := []
+		for q in _tiles_in(grid, hide, Iso.depth(p) + 1):
+			if grid.has_tile(q) and not cluster.cover.has(q):
+				under.append(q)
+		if not under.is_empty():
+			cluster.patch[p] = under
+
+
+## The tiles from depth row `first` on whose drawing overlaps `rect`, in drawing
+## order (row by row).
+func _tiles_in(grid: GridModel, rect: Rect2, first: int) -> Array:
+	var out := []
 	var half_w := Iso.TILE_W * 0.5
 	var half_h := Iso.TILE_H * 0.5
 	var u_min := floori((rect.position.x - half_w) / half_w)
 	var u_max := ceili((rect.end.x + half_w) / half_w)
-	var s_min := maxi(cluster.depth, floori((rect.position.y - half_w) / half_h))
-	var s_max := mini(_max_depth, ceili((rect.end.y + half_w + (_max_height + 1) * Iso.LEVEL_H) / half_h))
+	var s_min := maxi(first, floori((rect.position.y - half_w) / half_h))
+	# A house's front column is drawn by a tile far below its roof (2026-12-09: the
+	# search stopped a few levels down, so the front of a house wasn't drawn again over
+	# a hero behind it, and ground put back in front of the tiles that were showed on it).
+	var reach := maxf((_max_height + 1) * Iso.LEVEL_H, _decor_reach)
+	var s_max := mini(_max_depth, ceili((rect.end.y + half_w + reach) / half_h))
 	for s in range(s_min, s_max + 1):
 		for u in range(u_min, u_max + 1):
 			if (s + u) & 1:
 				continue
 			var p := Vector2i((s + u) / 2, (s - u) / 2)
-			if grid.in_bounds(p) and _tile_bounds(grid, p).intersects(rect) and _covers(grid, p, float(cluster.h)):
-				cluster.cover[p] = true
-				_add_member(members, p)
-	# A tile drawn again shows its lower faces, which the cached picture has hidden
-	# under the bare ground in front of it. That ground isn't drawn again on its own
-	# (it would cut feet and effects at its level), so it is put back right after the
-	# tile it hides, before anything standing in front is drawn (2026-11-28: the
-	# wall showing through around a hero whose rope reached behind a house).
-	for p: Vector2i in cluster.cover:
-		var under := []
-		for d in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
-			var q: Vector2i = p + d
-			if grid.in_bounds(q) and grid.has_tile(q) and not cluster.cover.has(q) \
-					and _tile_bounds(grid, q).intersects(rect):
-				under.append(q)
-		if not under.is_empty():
-			cluster.patch[p] = under
+			if grid.in_bounds(p) and _tile_bounds(grid, p).intersects(rect):
+				out.append(p)
+	return out
 
 
 ## Whether tile `p` can hide something standing at ground height `h`: it rises above
@@ -506,8 +560,10 @@ static func _add_member(members: Dictionary, p: Vector2i) -> void:
 func _actor_rect(a: Actor) -> Rect2:
 	var feet := actor_screen_pos(a)
 	var r := Rect2(feet - Vector2(34, 46), Vector2(68, 62))
-	if a is Enemy and (a as Enemy).def.art != null:
-		var art := (a as Enemy).def.art
+	# The whole sprite frame (heroes too: a hero's head rose above the 46 px box, so
+	# the roof in front wasn't drawn again over it; playtest 2026-12-08).
+	var art := _actor_art(a)
+	if art != null:
 		var s := PixelCamera.ART_SCALE
 		r = r.merge(Rect2(feet - art.feet * s, Vector2(art.frame_size) * s))
 	if a.is_large():
@@ -680,6 +736,7 @@ func _draw() -> void:
 		fx_by_tile[ft].append(item)
 	_overlay.clear()
 	_labels.clear()
+	_update_see_through(grid, actors_by_tile)
 	if not _cached():
 		for d in range(_max_depth + 1):
 			# Tiles in one depth row never overlap each other, so each tile can be drawn
@@ -689,9 +746,12 @@ func _draw() -> void:
 				_draw_fx_items(grid, fx_by_tile.get(p, []), true)
 				for a in actors_by_tile.get(p, []):
 					_draw_actor(a)
+					if a.id == _see_id:
+						_fading = true
 				_draw_fx_items(grid, fx_by_tile.get(p, []), false)
-	else:
+	elif not debug_no_overlay:
 		_draw_over_cache(grid, actors_by_tile, after, quest_areas, marks, fx_by_tile)
+	_fading = false
 	_draw_outlines(grid)
 	_draw_projectiles(grid)
 	_draw_flames(grid)
@@ -740,9 +800,20 @@ func _draw_over_cache(grid: GridModel, actors_by_tile: Dictionary, after: Dictio
 			_add_member(members, p)
 			items.append({"rect": _tile_bounds(grid, p), "depth": Iso.depth(p),
 					"h": grid.height_at(p) + earth.sim.heave[p] / 8.0})
+	# See-through: what stands in front of the hero round its circle is drawn again,
+	# faded, over the ground drawn afresh without it (the cache still holds it whole).
+	var see_box := Rect2()
+	if _see_id >= 0:
+		see_box = _snap_rect(Rect2(_see_centre - Vector2.ONE * see_through.radius, Vector2.ONE * see_through.radius * 2.0))
+		items.append({"rect": see_box, "depth": Iso.depth(_see_anchor), "h": _see_h})
 	var clusters := _clusters(items)
 	for c in clusters:
 		_collect_cover(grid, c, members)
+	if see_box.has_area():
+		_see_base = true
+		for q in _tiles_in(grid, see_box, 0):
+			_draw_tile(self, grid, q, see_box)
+		_see_base = false
 	var rows := members.keys()
 	rows.sort()
 	for d in rows:
@@ -763,7 +834,10 @@ func _draw_over_cache(grid: GridModel, actors_by_tile: Dictionary, after: Dictio
 				_draw_tile_mark(grid, p, color)
 			_draw_fx_items(grid, fx_by_tile.get(p, []), true)
 			for a in actors_by_tile.get(p, []):
-				_draw_actor(a)
+				if not debug_hide_actors:
+					_draw_actor(a)
+				if a.id == _see_id:
+					_fading = true
 			_draw_fx_items(grid, fx_by_tile.get(p, []), false)
 
 
@@ -1136,7 +1210,9 @@ func _free_anchor(a: Actor) -> Vector2i:
 	var r := a.move.radius
 	for off in [Vector2(r, 0), Vector2(0, r), Vector2(r, r) * 0.7071]:
 		var t := MoveState.tile_of(p + off)
-		if t != base and grid.in_bounds(t) and grid.height_at(t) <= feet and Iso.depth(t) > Iso.depth(best):
+		# Not a tile no one can stand on (an object's): what stands there still covers it.
+		if t != base and grid.in_bounds(t) and grid.is_walkable(t) and grid.height_at(t) <= feet \
+				and Iso.depth(t) > Iso.depth(best):
 			best = t
 	return best
 
@@ -1192,12 +1268,18 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	# With the terrain cache, water animates by itself (TileArt.animated_texture).
 	var live := _cached()
 	var anim: String = str(_art.data.terrains.get(terrain, {}).get("animation", "")) if live else ""
-	for block in _art.column(terrain, p, h, front, _land_sides(p), session.render_time()):
-		var at := Iso.to_screen(Vector2(p), block[1]) + lift
-		if anim != "" and block[1] == h:
-			_art.draw_texture(canvas, _art.animated_texture(anim, p), at, Color.WHITE, clip)
-		else:
-			_art.draw(canvas, block[0], at, Color.WHITE, clip)
+	# In front of the local hero, round its see-through circle: what may fade is drawn
+	# marked to fade (after the hero), or left out (the ground under the circle).
+	var see := 0 if canvas != self else (2 if _see_base and _after_see_anchor(p) else (1 if _fading else 0))
+	var block_see := see if see_through.fade_terrain and h > _see_h + 0.01 else 0
+	if block_see != 2:
+		var mod := FADES if block_see == 1 else Color.WHITE
+		for block in _art.column(terrain, p, h, front, _land_sides(p), session.render_time()):
+			var at := Iso.to_screen(Vector2(p), block[1]) + lift
+			if anim != "" and block[1] == h:
+				_art.draw_texture(canvas, _art.animated_texture(anim, p), at, mod, clip)
+			else:
+				_art.draw(canvas, block[0], at, mod, clip)
 	if _art.data.is_water_terrain(terrain):
 		if live:
 			_art.draw_texture(canvas, _art.sparkle_texture(p), Iso.to_screen(Vector2(p), h) + lift, Color.WHITE, clip)
@@ -1210,19 +1292,23 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	var group := _zone.prop_at(p)
 	if burnt and group in FireEffects.REGROW_PROPS:
 		group = ""
-	if group != "":
+	var prop_see := see if see_through.fade_props else 0
+	if group != "" and prop_see != 2:
+		var mod := FADES if prop_see == 1 else Color.WHITE
 		if lift != Vector2.ZERO:
 			canvas.draw_set_transform(lift)
-			_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, Rect2(clip.position - lift, clip.size) if clip.has_area() else clip)
+			_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, Rect2(clip.position - lift, clip.size) if clip.has_area() else clip, mod)
 			canvas.draw_set_transform(Vector2.ZERO)
 		else:
-			_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, clip)
+			_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, clip, mod)
 	var decor := _zone.decor_at(p)
-	if decor != null:
+	var decor_see := see if see_through.fade_objects else 0
+	if decor != null and decor_see != 2:
 		if decor.art != null:
-			DecorPainter.draw_art(canvas, decor, p, grid.height_at(decor.front_tile()), lift, clip)
+			DecorPainter.draw_art(canvas, decor, p, grid.height_at(decor.front_tile()), lift, clip,
+					FADES if decor_see == 1 else Color.WHITE)
 		else:
-			DecorPainter.draw(canvas, decor, Iso.to_screen(Vector2(p), h) + lift, clip)
+			DecorPainter.draw(canvas, decor, Iso.to_screen(Vector2(p), h) + lift, clip, decor_see == 1)
 	if _graveyards.has(p):
 		var c := Iso.to_screen(Vector2(p), h) + lift
 		# Drawn as thin boxes so a clip can cut them exactly.
@@ -1230,6 +1316,90 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 			var part: Rect2 = r if not clip.has_area() else r.intersection(clip)
 			if part.has_area():
 				canvas.draw_rect(part, Color.WHITE)
+
+
+## Whether tile `p` is drawn after the tile the local hero is drawn with.
+func _after_see_anchor(p: Vector2i) -> bool:
+	var d := Iso.depth(p)
+	var a := Iso.depth(_see_anchor)
+	return d > a or (d == a and p != _see_anchor and _row_index.get(p, 0) > _row_index.get(_see_anchor, 0))
+
+
+## Each frame: whether the local hero's circle shows (`_see_id`), where, and whether
+## something that may fade stands in front of its body now (eased in `_process`).
+func _update_see_through(grid: GridModel, actors_by_tile: Dictionary) -> void:
+	_fading = false
+	_see_id = -1
+	var hero: Actor = session.local_hero()
+	var on_screen := false
+	if hero != null:
+		for t in actors_by_tile:
+			if hero in actors_by_tile[t]:
+				on_screen = true
+	if hero == null or not on_screen or see_through == null or not see_through.enabled or _art == null:
+		_see_hidden = false
+		return
+	_see_anchor = _draw_anchor(hero)
+	_see_h = actor_draw_height(hero)
+	var feet := actor_screen_pos(hero)
+	_see_centre = feet - Vector2(0, see_through.lift)
+	_see_hidden = _hero_hidden(grid, hero, feet)
+	if _see_k <= 0.0:
+		return
+	_see_id = hero.id
+	var mat := material as ShaderMaterial
+	mat.set_shader_parameter("centre", _see_centre)
+	mat.set_shader_parameter("radius", see_through.radius)
+	mat.set_shader_parameter("cut", see_through.cut)
+	mat.set_shader_parameter("strength", _see_k)
+
+
+## Whether something that may fade is drawn over the hero's body (a narrow box from
+## its feet to its head).
+func _hero_hidden(grid: GridModel, hero: Actor, feet: Vector2) -> bool:
+	var art := _actor_art(hero)
+	var tall := (art.feet.y - art.head_y) * PixelCamera.ART_SCALE if art != null else 40.0
+	var body := Rect2(feet.x - 10.0, feet.y - tall, 20.0, tall)
+	for q in _tiles_in(grid, body, Iso.depth(_see_anchor)):
+		if _after_see_anchor(q) and _fade_rect(grid, q).intersects(body):
+			return true
+	return false
+
+
+## The screen box of what may fade on tile `q` (its opaque part; empty if none).
+func _fade_rect(grid: GridModel, q: Vector2i) -> Rect2:
+	var s := PixelCamera.ART_SCALE
+	var h := grid.height_at(q)
+	var out := Rect2()
+	var d := _zone.decor_at(q)
+	if d != null and see_through.fade_objects:
+		if d.art != null:
+			var hf := grid.height_at(d.front_tile())
+			var whole := DecorPainter.art_rect(d, hf)
+			var box := DecorPainter.art_box(d)
+			out = DecorPainter.art_part(d, q, hf).intersection(Rect2(whole.position + box.position * s, box.size * s))
+		else:
+			var c := Iso.to_screen(Vector2(q), h)
+			var top := DecorPainter.top(d)
+			out = Rect2(c.x - 20.0, c.y - top, 40.0, top)
+	var group := _zone.prop_at(q)
+	if group != "" and see_through.fade_props and not (fire.burnt.has(q) and group in FireEffects.REGROW_PROPS):
+		var id := _art.data.pick_prop(group, q)
+		var img := _art.image_rect(Iso.to_screen(Vector2(q), h + 1))
+		var used := DecorPainter.used_box(_art.texture(id))
+		out = _merge(out, Rect2(img.position + used.position * s, used.size * s))
+	if see_through.fade_terrain and h > _see_h + 0.01:
+		var c := Iso.to_screen(Vector2(q), h)
+		out = _merge(out, Rect2(c.x - Iso.TILE_W * 0.5, c.y - Iso.TILE_H * 0.5, Iso.TILE_W, h * Iso.LEVEL_H + Iso.TILE_H))
+	return out
+
+
+static func _merge(a: Rect2, b: Rect2) -> Rect2:
+	if not a.has_area():
+		return b
+	if not b.has_area():
+		return a
+	return a.merge(b)
 
 
 ## Sides of a water tile that touch land (for shoreline foam); map edges count
@@ -1401,6 +1571,17 @@ func _hero_art(a: Actor) -> CreatureArtDef:
 		return null
 	var def: HeroDef = ContentDB.heroes.get((a as Hero).def_id)
 	return def.art if def != null else null
+
+
+## The sprite art an actor is drawn with (hero, enemy or NPC), or null.
+func _actor_art(a: Actor) -> CreatureArtDef:
+	if a is Hero:
+		return _hero_art(a)
+	if a is Enemy:
+		return (a as Enemy).def.art
+	if a is Npc:
+		return (a as Npc).def.art
+	return null
 
 
 ## The recolour look a creature's body wears (CreatureArtDef.looks): its buff's,

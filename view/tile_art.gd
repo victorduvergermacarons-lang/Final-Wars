@@ -207,8 +207,9 @@ func _looping(anim_name: String, frames: Array, blanks: int, phase: int) -> Anim
 
 
 ## Props stand on the block below: drawn where a block one level up would be.
-func draw_prop(canvas: CanvasItem, tile_id: int, cell: Vector2i, height: int, clip := Rect2()) -> void:
-	draw(canvas, tile_id, Iso.to_screen(Vector2(cell), height + 1), Color.WHITE, clip)
+func draw_prop(canvas: CanvasItem, tile_id: int, cell: Vector2i, height: int, clip := Rect2(),
+		modulate := Color.WHITE) -> void:
+	draw(canvas, tile_id, Iso.to_screen(Vector2(cell), height + 1), modulate, clip)
 
 
 ## `clip` (when it has an area): draw only the part inside it, in world units on

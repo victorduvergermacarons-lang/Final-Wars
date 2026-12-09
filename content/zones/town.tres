@@ -49,8 +49,9 @@ script = ExtResource("s_decor")
 kind = 11
 tile = Vector2i(8, 3)
 art = ExtResource("3_1b5r5")
-size = Vector2i(3, 3)
+size = Vector2i(4, 3)
 flip = true
+anchor = Vector2(66, 77)
 tall = true
 
 [sub_resource type="Resource" id="Resource_kgy42"]
@@ -67,7 +68,8 @@ script = ExtResource("s_decor")
 kind = 11
 tile = Vector2i(3, 9)
 art = ExtResource("3_1b5r5")
-size = Vector2i(3, 3)
+size = Vector2i(3, 4)
+anchor = Vector2(66, 77)
 tall = true
 
 [sub_resource type="Resource" id="Resource_0gaxd"]
@@ -83,8 +85,9 @@ script = ExtResource("s_decor")
 kind = 11
 tile = Vector2i(4, 15)
 art = ExtResource("3_1b5r5")
-size = Vector2i(3, 3)
+size = Vector2i(4, 3)
 flip = true
+anchor = Vector2(66, 77)
 tall = true
 
 [sub_resource type="Resource" id="Resource_8qmaj"]
@@ -101,7 +104,8 @@ script = ExtResource("s_decor")
 kind = 11
 tile = Vector2i(18, 24)
 art = ExtResource("3_1b5r5")
-size = Vector2i(3, 3)
+size = Vector2i(3, 4)
+anchor = Vector2(66, 77)
 tall = true
 
 [sub_resource type="Resource" id="Resource_5fw5n"]
