@@ -157,16 +157,19 @@ static func art_box(d: ZoneDecor) -> Rect2:
 
 ## The texture as drawn (mirrored once and kept when `flip`).
 static func art_texture(d: ZoneDecor) -> Texture2D:
-	if not d.flip:
-		return d.art
-	if not _flipped.has(d.art):
-		var img := d.art.get_image()
+	return mirrored(d.art) if d.flip else d.art
+
+
+## `tex` mirrored left to right (made once and kept).
+static func mirrored(tex: Texture2D) -> Texture2D:
+	if not _flipped.has(tex):
+		var img := tex.get_image()
 		if img == null:
-			return d.art
+			return tex
 		img = img.duplicate()
 		img.flip_x()
-		_flipped[d.art] = ImageTexture.create_from_image(img)
-	return _flipped[d.art]
+		_flipped[tex] = ImageTexture.create_from_image(img)
+	return _flipped[tex]
 
 
 ## Where the whole sprite goes, in world pixels, for ground height `h` at its
