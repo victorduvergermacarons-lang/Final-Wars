@@ -372,20 +372,20 @@ func test_a_resize_moves_quests_doors_and_edges_in_other_files() -> void:
 
 func test_linking_an_edge_writes_the_other_side_too() -> void:
 	var side := Vector2i.LEFT
-	edit.set_edge(side, &"windsteppe", 3)
-	assert_eq(edit.edge_on(side).to_zone, &"windsteppe")
+	edit.set_edge(side, &"glowfen_ponds", 3)
+	assert_eq(edit.edge_on(side).to_zone, &"glowfen_ponds")
 	assert_eq(_saver().save(edit, source.resource_path), OK)
-	var steppe: ZoneDef = _saved(_backup.zones[&"windsteppe"].resource_path)
+	var other: ZoneDef = _saved(_backup.zones[&"glowfen_ponds"].resource_path)
 	var found := false
-	for e in steppe.edges:
+	for e in other.edges:
 		if e.to_zone == &"town":
 			found = e.side == Vector2i.RIGHT and e.offset == -3
-	assert_true(found, "the Windsteppe's east side leads back with the opposite offset")
+	assert_true(found, "Glowfen Ponds south-east side leads back with the opposite offset")
 	edit.set_edge(side, &"", 0)
 	assert_null(edit.edge_on(side))
 	assert_eq(_saver().save(edit, source.resource_path), OK)
-	steppe = _saved(_backup.zones[&"windsteppe"].resource_path)
-	for e in steppe.edges:
+	other = _saved(_backup.zones[&"glowfen_ponds"].resource_path)
+	for e in other.edges:
 		assert_ne(e.to_zone, &"town", "unlinked on both sides")
 
 
