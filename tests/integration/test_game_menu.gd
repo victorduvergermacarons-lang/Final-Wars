@@ -156,3 +156,19 @@ func test_folding_the_tracker_before_moving_it_shrinks_it_too() -> void:
 	hud._fold_tracker(false)
 	await wait_process_frames(2)
 	assert_almost_eq(hud._tracker_panel.size.y, open_size.y, 2.0)
+
+
+## PT-9 (2026-12-09): the tracker on the right edge never runs into the ability wheel.
+func test_the_quest_tracker_stays_above_the_ability_wheel() -> void:
+	await _tracker_with_quests()
+	await wait_process_frames(2)
+	var tracker := hud._tracker_panel.get_global_rect()
+	var wheel := hud.ability_wheel().get_global_rect()
+	assert_true(hud.ability_wheel().is_visible_in_tree(), "the wheel shows")
+	assert_lt(tracker.end.y, wheel.position.y, "the tracker ends above the wheel")
+
+
+func test_tracker_top_rises_above_what_is_below_it() -> void:
+	assert_eq(Hud.tracker_top(720.0, 100.0, INF), 310.0, "centred with nothing below")
+	assert_eq(Hud.tracker_top(720.0, 100.0, 300.0), 300.0 - Hud.TRACKER_GAP - 100.0)
+	assert_eq(Hud.tracker_top(720.0, 400.0, 300.0), Hud.TRACKER_TOP, "never off the top")

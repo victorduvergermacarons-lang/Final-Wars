@@ -13,6 +13,10 @@ const ERROR_SECONDS := 2.0
 ## The quest tracker on the right: its width and text size.
 const TRACKER_WIDTH := 260.0
 const TRACKER_FONT_SIZE := 15
+## Space kept between the quest tracker and the ability wheel under it, and the
+## highest the tracker goes (below the top of the screen).
+const TRACKER_GAP := 12.0
+const TRACKER_TOP := 10.0
 const REASONS := {
 	"debug_disabled": "The host doesn't allow test settings (debug builds only)",
 	"out_of_range": "Out of range",
@@ -430,6 +434,8 @@ func _process(_delta: float) -> void:
 		_tracker.text = tracker_text
 		_shrink_tracker.call_deferred()
 	_tracker_panel.visible = _tracker.text != "" and not _tracker_covered()
+	if _tracker_panel.visible:
+		_keep_tracker_above_wheel()
 	var age := Time.get_ticks_msec() / 1000.0 - client.error_at
 	_error.text = client.error_text if age < ERROR_SECONDS else ""
 	_error.modulate.a = clampf((ERROR_SECONDS - age) / 0.5, 0.0, 1.0)
@@ -967,6 +973,35 @@ func _tracker_covered() -> bool:
 		if w.visible and w.get_global_rect().intersects(area):
 			return true
 	return false
+
+
+## The tracker on the right edge sits above the ability wheel (and the test stance's
+## grid) when its centred place would run into them (PT-9, 2026-12-09). A tracker the
+## player dragged stays where they put it.
+func _keep_tracker_above_wheel() -> void:
+	if _tracker_panel.anchor_left == 0.0 or _tracker_dragging:
+		return
+	var area := _tracker_panel.get_global_rect()
+	var below := INF
+	for w in [_action_bar, test_grid]:
+		if w != null and w.is_visible_in_tree():
+			var r: Rect2 = w.get_global_rect()
+			if r.position.x < area.end.x and r.end.x > area.position.x:
+				below = minf(below, r.position.y)
+	var screen_h := _root.get_global_rect().size.y
+	var y := tracker_top(screen_h, area.size.y, below)
+	if absf(y - area.position.y) > 0.5:
+		_tracker_panel.global_position.y = y
+
+
+## Where the tracker's top goes on the right edge: centred on the screen, raised so
+## its bottom stays TRACKER_GAP above `below` (the top of the wheel), never above
+## TRACKER_TOP.
+static func tracker_top(screen_h: float, height: float, below: float) -> float:
+	var y := roundf((screen_h - height) / 2.0)
+	if below < INF:
+		y = minf(y, below - TRACKER_GAP - height)
+	return maxf(y, TRACKER_TOP)
 
 
 ## "!" / "?" over quest givers, for the local hero.
