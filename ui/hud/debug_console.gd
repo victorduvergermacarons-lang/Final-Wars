@@ -4,6 +4,9 @@ extends PanelContainer
 ## hero (debug builds only). "help" lists the commands. Up/Down recall earlier lines.
 ## The log keeps its last MAX_LINES lines and scrolls (PT-12, 2026-12-09): the mouse
 ## wheel, Page Up / Page Down, or the right stick; it follows new lines.
+## Tab completes the word being typed (PT-52): a command, then its first argument
+## (zones for goto, trees, enemies, ability ids); with several matches it fills in
+## what they share and lists them.
 
 const MAX_LINES := 300
 ## The log's height: about this many lines show at once.
@@ -74,6 +77,27 @@ func show_result(e: Dictionary) -> void:
 		print_line("[color=%s]%s[/color]" % [color, line.replace("[", "[lb]")])
 
 
+## Tab: completes the last word of the line from DebugCommands.completions. One
+## match: filled in, then a space. Several: filled in as far as they agree, and
+## listed in the log. None: says so.
+func complete() -> void:
+	var line := input.text.left(input.caret_column) if input.caret_column > 0 else input.text
+	var options := DebugCommands.completions(line, ContentDB)
+	var last_space := line.rfind(" ")
+	var head := line.left(last_space + 1)
+	var typed := line.substr(last_space + 1)
+	if options.is_empty():
+		print_line("[color=#a8a8b0]No match for '%s'.[/color]" % typed.replace("[", "[lb]"))
+		return
+	var fill := options[0] + " " if options.size() == 1 else DebugCommands.common_start(options)
+	if fill.length() < typed.length():
+		fill = typed
+	input.text = head + fill
+	input.caret_column = input.text.length()
+	if options.size() > 1:
+		print_line("[color=#a8a8b0]%s[/color]" % "  ".join(options))
+
+
 func _submit(text: String) -> void:
 	var line := text.strip_edges()
 	input.clear()
@@ -92,6 +116,9 @@ func _on_input_key(event: InputEvent) -> void:
 	match event.physical_keycode:
 		KEY_QUOTELEFT, KEY_ESCAPE:
 			close()
+			input.accept_event()
+		KEY_TAB:
+			complete()
 			input.accept_event()
 		KEY_PAGEUP, KEY_PAGEDOWN:
 			scroll_pages(-1.0 if event.physical_keycode == KEY_PAGEUP else 1.0)

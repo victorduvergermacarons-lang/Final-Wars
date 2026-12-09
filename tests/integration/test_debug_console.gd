@@ -62,3 +62,38 @@ func test_the_log_keeps_everything_and_scrolls() -> void:
 	hud.console.scroll_pages(-1.0)
 	assert_lt(bar.value, at, "Page Up scrolls up")
 	assert_true(PadNavigation.scroll_text(hud.console._log, 50.0), "and back down")
+
+
+## PT-52 (2026-12-09): Tab completes commands, then their first argument.
+func test_tab_completes_commands_and_arguments() -> void:
+	hud.console.open()
+	_type("got")
+	hud.console.complete()
+	assert_eq(hud.console.input.text, "goto ", "one match: filled in")
+	hud.console.complete()
+	assert_eq(hud.console.input.text, "goto ", "many zones: nothing shared yet")
+	assert_string_contains(hud.console._log.text, "crossing", "the zones are listed")
+	_type("goto cro")
+	hud.console.complete()
+	assert_eq(hud.console.input.text, "goto crossing ")
+	_type("zz")
+	hud.console.complete()
+	assert_string_contains(hud.console._log.text, "No match")
+
+
+func test_the_tab_key_completes_in_the_console() -> void:
+	hud.console.open()
+	await wait_process_frames(2)
+	var tab := InputEventKey.new()
+	tab.physical_keycode = KEY_TAB
+	tab.keycode = KEY_TAB
+	tab.pressed = true
+	_type("he")
+	hud.console._on_input_key(tab)
+	assert_eq(hud.console.input.text, "he", "help and heal share only 'he'")
+	assert_string_contains(hud.console._log.text, "help  heal")
+
+
+func _type(text: String) -> void:
+	hud.console.input.text = text
+	hud.console.input.caret_column = text.length()
