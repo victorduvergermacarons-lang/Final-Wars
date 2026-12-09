@@ -51,4 +51,17 @@ func _run() -> void:
 	await _shot("pt11_shop_beside_book")
 	hud.vendor_window.close()
 	hud.close_menus()
+	hud.dialogue.visible = false
+	# PT-44: the pickup prompt over the drop in reach, with the keyboard then a controller.
+	hero.move.place(hilda.tile() + Vector2i(2, 4))
+	var sim: WorldSim = game.session.zone_sim()
+	sim.drops.add(hero.id, ContentDB.items[&"minor_health_potion"], 2, hero.move.pos + Vector2(0.6, 0.3),
+			sim.now + 120.0, &"wolf")
+	sim.drops.add(hero.id, ContentDB.items[&"iron_helm"], 1, hero.move.pos + Vector2(4, 0),
+			sim.now + 120.0, &"wolf")
+	await _frames(20)
+	await _shot("pt44_pickup_prompt_keyboard")
+	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
+	await _shot("pt44_pickup_prompt_controller")
+	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
 	get_tree().quit()

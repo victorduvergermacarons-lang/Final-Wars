@@ -15,6 +15,8 @@ extends Node2D
 
 const FLOAT_TEXT_SECONDS := 1.2
 const PICK_RADIUS := 26.0
+## How far either side of a drop's beam the mouse counts as pointing at it.
+const DROP_HOVER_W := 18.0
 
 const COLOR_WATER := Color(0.22, 0.42, 0.78)
 const COLOR_ROCK := Color(0.35, 0.35, 0.38)
@@ -2114,6 +2116,11 @@ func _draw_drops(grid: GridModel) -> void:
 	var hero: Actor = session.local_hero()
 	var tag: Color = HERO_COLORS[(hero.id - 1) % HERO_COLORS.size()] if hero != null else Color.WHITE
 	var pulse := 0.5 + 0.5 * sin(_pulse_ms() * 0.003)
+	# Which button picks a drop up, in the device's glyph (PT-44): over the drop E
+	# would take now, and over one the mouse points at that is still out of reach.
+	var reach := PlayerInput.drop_in_reach(session)
+	var key := "[%s]" % InputActions.hint(&"interact")
+	var mouse := get_global_mouse_position() if is_inside_tree() and not InputDevice.using_pad() else Vector2.INF
 	for d in mine:
 		var item: ItemDef = ContentDB.items.get(StringName(d.item))
 		if item == null:
@@ -2141,6 +2148,20 @@ func _draw_drops(grid: GridModel) -> void:
 			label_at = Vector2(top.x, at.y + icon_size.y * 0.12)
 		var label := item.display_name + (" x%d" % d.count if d.count > 1 else "")
 		_draw_label(label_at, label, tag, 12)
+		var prompt := drop_prompt(d, reach, key, mouse, base, top)
+		if prompt != "":
+			_draw_label(label_at + Vector2(0, -18), prompt, Color(1, 0.95, 0.6), 13, true)
+
+
+## The pickup prompt over a drop: "[E] Pick up" on the one in reach, "Get closer,
+## then [E]" on another the mouse points at (near its beam), else "".
+static func drop_prompt(d: Dictionary, reach: Dictionary, key: String, mouse: Vector2,
+		base: Vector2, top: Vector2) -> String:
+	if not reach.is_empty() and reach.id == d.id:
+		return key + " Pick up"
+	if mouse.is_finite() and Rect2(top - Vector2(DROP_HOVER_W, 24), Vector2(DROP_HOVER_W * 2, base.y - top.y + 34)).has_point(mouse):
+		return "Get closer, then " + key
+	return ""
 
 
 ## The way out of a cleared dungeon: a pulsing golden ring of light on its tile
@@ -2198,6 +2219,8 @@ func _draw_talk_prompt() -> void:
 			if speaker != null:
 				_draw_label(actor_screen_pos(speaker) + Vector2(0, -86), "\u201c%s\u201d" % bubbles[id].text,
 						Color(1, 1, 0.92), 12, true)
+	if not PlayerInput.drop_in_reach(session).is_empty():
+		return # E picks the drop up first; its prompt is over it (_draw_drops)
 	var what := PlayerInput.interaction(session)
 	if what.is_empty():
 		return
