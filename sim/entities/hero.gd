@@ -46,6 +46,9 @@ var was_hovering := false
 var water := 0
 ## Water in the stance (the Water stance 1 rope, the stance 2 hoop; WaterBending).
 var stance_water := 0
+## How much of the stance water (and of what is out) was drawn from a river (PT-22): it
+## goes back to the river, never into the pouch. Host only, not saved or sent.
+var stance_river := 0
 ## Air movement (air physics: Air Step, Weightless, Air Scooter, Sky Dancer): {"kind" (glide,
 ## scooter, sky), "P" (its settings at the caster's Air Mastery), "at", "until" (host time)};
 ## {} when none. Public: every player's prediction and look use it.

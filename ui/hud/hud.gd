@@ -734,7 +734,7 @@ func _on_events(events: Array) -> void:
 			"rejected":
 				if e.reason == "dungeon_party_too_small":
 					client.error(REASONS[e.reason] % int(e.get("need", 3)))
-				elif e.reason != "not_ready":
+				elif e.reason != "not_ready" and e.reason != "water_forming": # (said over the hero, PT-19)
 					client.error(REASONS.get(e.reason, String(e.reason).capitalize()))
 			"pouch_filled":
 				if int(e.get("target", -1)) == session.local_hero_id:
@@ -746,7 +746,7 @@ func _on_events(events: Array) -> void:
 			"water_return":
 				if int(e.get("source", -1)) == session.local_hero_id and e.get("ability", &"") == &"W02":
 					var share := float(e.get("share", 0.0))
-					timing_bar.show_result("perfect" if share >= 0.95 else ("miss" if share <= 0.0 else "good"),
+					timing_bar.show_result("perfect" if share >= 1.0 else ("miss" if share <= 0.0 else "good"),
 							float(e.get("t", -1.0)) if share > 0.0 else -1.0, share)
 					client.say("%d of %d water came back." % [int(e.points), int(e.sent)])
 			"pouch_filling":

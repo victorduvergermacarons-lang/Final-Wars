@@ -2011,11 +2011,18 @@ func _on_events(events: Array) -> void:
 					_flames.append({"tiles": e.tiles, "start": t})
 			"air_deflect":
 				_float(e.target, "Blown back!", Color(0.85, 0.95, 1.0), t)
+			"water_forming":
+				_float(e.target, water_forming_text(e.get("ability", &"")), Color(0.6, 0.82, 1.0), t)
 			"grounded":
 				_float(e.target, "Grounded!", Color(1, 0.9, 0.4), t)
 			"enrage":
 				var buff: BuffDef = ContentDB.buffs.get(e.get("buff", &""))
 				_float(e.target, "%s!" % (buff.display_name if buff != null else "Enraged"), Color(1, 0.55, 0.15), t)
+
+
+## PT-19: what floats over a waterbender whose press only brings the water in.
+static func water_forming_text(ability_id: StringName) -> String:
+	return "Building whip…" if ability_id == &"W02" else "Gathering water…"
 
 
 ## A new text on an actor appears at the bottom of its stack and pushes the

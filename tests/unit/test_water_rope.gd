@@ -222,6 +222,30 @@ func test_off_screen_heroes_are_skipped() -> void:
 	assert_eq(r.M(), settings.NMAX, "back on its orbit when it comes back")
 
 
+## PT-23 (2026-12-09 playtest): after a zone change (a new view) the rope is already
+## whole round the hero, not formed again from the pouch.
+func test_a_new_view_shows_the_rope_whole_at_once() -> void:
+	var ropes := WaterRopes.new(settings)
+	var h := _hero_with_rope()
+	ropes.advance(1.0 / 60.0, 0.0, [h], null, null, func(_x): return true)
+	assert_eq(ropes.rope_of(h.id).M(), 24, "whole at once")
+
+
+## PT-23: a hero this view already saw still forms the rope point by point.
+func test_a_rope_entered_in_view_still_forms() -> void:
+	var ropes := WaterRopes.new(settings)
+	var h := _hero_with_rope()
+	h.stance_tree = ""
+	h.stance = 0
+	h.stance_water = 0
+	ropes.advance(1.0 / 60.0, 0.0, [h], null, null, func(_x): return true)
+	h.stance_tree = "Water"
+	h.stance = 1
+	h.stance_water = 24
+	ropes.advance(1.0 / 60.0, 0.1, [h], null, null, func(_x): return true)
+	assert_lt(ropes.rope_of(h.id).M(), 24, "forming")
+
+
 # --- Healing Touch (water physics phase 4) ------------------------------------------
 
 func test_heal_reaches_the_top_at_the_heal_time() -> void:
@@ -379,3 +403,58 @@ func test_the_code_drawn_shard_points_ahead() -> void:
 	var front := set.keys().filter(func(k): return k.x == xs.max()).size()
 	var back_mid := set.keys().filter(func(k): return k.x == -2).size()
 	assert_lt(front, back_mid, "narrow at the point, fuller behind")
+
+
+## PT-21 (2026-12-09): the stance rope's numbers are the bench's, one by one: the
+## approved rows of water_bench.json and every number of the bench code's settings (S).
+## Exceptions are listed with why.
+const BENCH_EXCEPTIONS := {
+	"REFILL_EVERY": "the host refills a point every 8.5 frames (user rule, 3.4 s for a rope); the bench idles at 26",
+	"SKIN_REFILL_EVERY": "the bench's refill from the pouch; the game forms new water on its spiral (FORM_*, user 2026-11-28)",
+	"REFILL_K": "same",
+	"SH_DUR": "the shield's duration is gameplay (the host's buff)",
+}
+const BENCH_RENAMED := {"ADD_EVERY": "HOOP_ADD_EVERY", "WIND_T": "SHARD_WINDUP", "PIECE": "SHARD_PIECE",
+	"FREEZE_T": "SHARD_FREEZE", "BULGE": "SHARD_BULGE", "PULL": "SHARD_LEAN"}
+
+
+func test_the_rope_settings_match_the_bench_code() -> void:
+	var text := FileAccess.get_file_as_string("res://docs/reference/water-ability-reference-code.html")
+	var i := text.find("const S={")
+	assert_gt(i, 0, "the bench's settings")
+	var block := text.substr(i + 9, text.find("};", i) - i - 9)
+	var re := RegEx.create_from_string("([A-Z][A-Z_0-9]*):(-?[0-9.]+)[,\\s]")
+	var checked := 0
+	for m in re.search_all(block):
+		var key := m.get_string(1)
+		if BENCH_EXCEPTIONS.has(key):
+			continue
+		var ours: String = BENCH_RENAMED.get(key, key)
+		if not ours in settings:
+			continue # Frost Shard's own flight numbers live in its look, not the rope
+		assert_almost_eq(float(settings.get(ours)), m.get_string(2).to_float(), 0.001, key)
+		checked += 1
+	assert_gt(checked, 150, "most of the bench's numbers are checked")
+	assert_almost_eq(settings.WRAP_EASE, WaterRopeSettings.brake_ease(1.6), 0.0005, "orbit brake 1.6 s")
+
+
+func test_the_rope_settings_match_the_approved_rows() -> void:
+	var rows := {"STW": ["ORB", "ZW", "ORBIT_LAP", "WAVE_AMP"], "STI": ["HR", "HZ", "LAP2", "THICK", "BREATH"],
+		"SWITCH": ["ENTER_T", "HOOP_FOLLOW", "DROP_EVERY"], "W02": ["MAX_SPEED", "HALF_TRIP", "RETURN_AT"]}
+	for id in rows:
+		for key in rows[id]:
+			assert_almost_eq(float(settings.get(key)), WaterLook.v(StringName(id), key), 0.001, "%s.%s" % [id, key])
+	assert_eq(settings.HOOP_ADD_EVERY, int(WaterLook.v(&"SWITCH", "ADD_EVERY")), "SWITCH.ADD_EVERY")
+	assert_almost_eq(settings.WRAP_EASE, WaterRopeSettings.brake_ease(WaterLook.v(&"W02", "brake")), 0.0005, "W02.brake")
+
+
+func test_spent_water_falls_off_a_point_every_four_frames_as_one_drop() -> void:
+	var r := _rope()
+	for f in 10:
+		r.step()
+	r.drops.clear()
+	r.set_count(20)
+	for f in 16:
+		r.step()
+	assert_eq(r.M(), 20, "4 points off in 16 frames")
+	assert_lte(r.drops.size(), 5, "one drop each (plus the odd idle drip)")

@@ -67,7 +67,7 @@ static func _whip_bar() -> TimingBarDef:
 	var b := TimingBarDef.new()
 	b.seconds = WaterBending.WHIP_WINDOW
 	b.zones = [Vector2(0.0, 1.0)] # half the water or more
-	b.crit_zones = [Vector2(WaterBending.WHIP_PERFECT - 0.05, 0.1)] # all of it
+	b.crit_zones = [Vector2(WaterBending.WHIP_PERFECT - WaterBending.WHIP_PERFECT_HALF, 2.0 * WaterBending.WHIP_PERFECT_HALF)] # all of it
 	return b
 
 

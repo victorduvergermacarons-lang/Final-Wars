@@ -224,6 +224,9 @@ extends Resource
 @export var CLOSE_AT: float = 0.95
 ## How hard each point follows its place on the hoop (the reference's FOLLOW_K).
 @export var HOOP_FOLLOW: float = 0.12
+## Leaving (or spending water): a point of the tail falls off every this many frames
+## (the reference's DROP_EVERY).
+@export var DROP_EVERY: int = 4
 @export_group("Healing Touch (healing_touch_demo.html)")
 ## Frames from the cast to the heal (the lead reaches the top of the helix).
 @export var HEAL_T: int = 72

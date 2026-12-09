@@ -168,8 +168,17 @@ func test_water_switches_to_ice_with_rt() -> void:
 	assert_true(_cooling(&"W04"), "Ice Y: Frost Shard")
 
 
+## An ally in the party, beside the hero (so a heal asks whom to heal).
+func _add_ally() -> Hero:
+	var w: World = session.world
+	var ally: Hero = w.add_saved_hero(CharacterData.new_character("Brook", ContentDB.heroes[&"adventurer"], ContentDB.elements[&"water"]), ContentDB, &"crossing")
+	ally.move.place(hero.tile() + Vector2i(1, 0))
+	return ally
+
+
 func test_healing_touch_takes_two_presses_and_the_hero_stands_still() -> void:
 	_element(&"water")
+	_add_ally()
 	hero.hp -= 40.0
 	await _tap(B)
 	assert_false(client.ally_select.is_empty(), "first press: choose an ally")
@@ -179,6 +188,52 @@ func test_healing_touch_takes_two_presses_and_the_hero_stands_still() -> void:
 	assert_true(client.ally_select.is_empty())
 	await wait_seconds(1.3) # the water winds round and heals 1.2 s after the cast (water physics)
 	assert_true(_cooling(&"W01"), "second press: healed")
+
+
+## PT-18 (2026-12-09 playtest, a PS4 pad): Circle froze the Water hero and never healed.
+## Alone, Circle heals yourself at once, through the controller's own button events.
+func test_circle_heals_yourself_at_once_when_alone_with_a_controller() -> void:
+	_element(&"water")
+	hero.hp -= 40.0
+	var before := hero.hp
+	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
+	for down in [true, false]:
+		var ev := InputEventJoypadButton.new()
+		ev.button_index = JOY_BUTTON_B
+		ev.pressed = down
+		Input.parse_input_event(ev)
+		await wait_physics_frames(2)
+	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
+	assert_true(client.ally_select.is_empty(), "nobody to choose: no frozen choice")
+	await wait_seconds(1.4)
+	assert_true(_cooling(&"W01"), "healed")
+	assert_gt(hero.hp, before + 5.0, "the heal landed")
+
+
+## PT-18: a heal that can't go says why and never holds the hero still.
+func test_a_heal_that_cant_go_says_why_and_never_freezes() -> void:
+	_element(&"water")
+	_add_ally()
+	hero.stance_water = 0 # the rope is out (a whip): no water for the heal
+	await _tap(B)
+	assert_true(client.ally_select.is_empty(), "no choice started")
+	assert_eq(client.error_text, "Not enough water")
+	hero.stance_water = WaterBending.full(1)
+	_cooldown(&"W01", 2.0)
+	await _tap(B)
+	assert_true(client.ally_select.is_empty(), "still recharging: no choice started")
+	assert_string_contains(client.error_text, "ready in")
+
+
+## PT-18: an ally choice left alone ends by itself, so the hero can walk again.
+func test_an_ally_choice_left_alone_ends_by_itself() -> void:
+	_element(&"water")
+	_add_ally()
+	await _tap(B)
+	assert_false(client.ally_select.is_empty())
+	client.ally_select.at -= PlayerInput.ALLY_SELECT_SECONDS + 0.1
+	await wait_physics_frames(2)
+	assert_true(client.ally_select.is_empty(), "the choice timed out")
 
 
 func test_earth_pillar_grows_with_the_hold_in_front_of_you() -> void:

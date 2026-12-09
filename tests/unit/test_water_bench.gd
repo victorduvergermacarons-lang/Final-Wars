@@ -172,3 +172,19 @@ func test_ice_takes_the_nearest_wet_tile_on_its_line_and_dries_it() -> void:
 	assert_eq(src.tile, t)
 	assert_false(sim.wet.is_wet(t), "it dried")
 	assert_eq(WaterHostRules.take_ice_source(sim, Vector2(3.0, 4.0), Vector2(7.0, 4.0)).kind, "pouch", "none left: the pouch")
+
+
+## PT-20 (2026-12-09 playtest): switching stance never sets off Octopus Arms. The sheet
+## makes it stance 5's entry cast; as a kit move (Square hold, the rope) it isn't one.
+func test_switching_stance_never_casts_octopus_arms() -> void:
+	TreeRules.master(hero, ContentDB.abilities[&"W20"])
+	TreeRules.master(hero, ContentDB.abilities[&"W25"])
+	assert_false(ContentDB.abilities[&"W20"].entry_cast, "a kit move is no entry cast")
+	var events := []
+	for n in [2, 1, 2, 1]:
+		world.submit(hero.id, {"type": "stance", "tree": "Water", "stance": n})
+		events.append_array(world.step())
+		events.append_array(world.advance(0.3))
+	assert_eq(hero.stance, 1)
+	assert_false(events.any(func(e): return e.get("ability", &"") == &"W20"), "no arms")
+	assert_eq(hero.cooldowns.ability_remaining(ContentDB.abilities[&"W20"].cooldown_key(), sim.now), 0.0)

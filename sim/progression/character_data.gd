@@ -48,7 +48,7 @@ static func capture(hero: Hero) -> Dictionary:
 		"records": hero.records.duplicate(true),
 		"loot_bonus": hero.loot_bonus,
 		"passive": String(hero.passive),
-		"water": hero.water + hero.stance_water, # the stance water goes back to the pouch
+		"water": hero.water + hero.stance_water - mini(hero.stance_water, hero.stance_river), # the stance water from the pouch goes back to it (PT-22)
 	}
 
 

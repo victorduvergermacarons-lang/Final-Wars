@@ -76,6 +76,9 @@ func reload() -> void:
 	for id in kit_stances:
 		if abilities.has(id):
 			abilities[id].stance = kit_stances[id]
+			# A kit move is cast from its button, never as its stance's entry cast (PT-20:
+			# Octopus Arms, the sheet's stance 5 entry, went off on every switch to the rope).
+			abilities[id].entry_cast = false
 	_link_tree_items()
 	_link_ability_effects()
 	_time_releases()

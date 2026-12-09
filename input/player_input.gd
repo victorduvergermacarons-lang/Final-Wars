@@ -75,6 +75,9 @@ func _physics_process(_delta: float) -> void:
 	var typing := get_viewport().gui_get_focus_owner() is LineEdit if is_inside_tree() else false
 	_held = Vector2i.ZERO if typing else held_direction()
 	_stick = Vector2.ZERO if typing or _held != Vector2i.ZERO or client.pad_menu else InputDevice.left_stick()
+	if not client.ally_select.is_empty() \
+			and session.render_time() - float(client.ally_select.get("at", session.render_time())) > ALLY_SELECT_SECONDS:
+		end_ally_select()
 	if not client.ally_select.is_empty():
 		_steer_ally_select(_held, _stick)
 		_held = Vector2i.ZERO # the hero stands still while choosing
@@ -381,7 +384,7 @@ func use_slot(i: int, key: StringName = &"") -> void:
 	# instead of casting; the next press casts (2026-11-28). A press during the
 	# ability's own timing bar still plays the bar.
 	if needs_stance(hero, ability) and not _bar_running_for(hero, ability) and not casts_from_hoop(hero, ability):
-		enter_stance(ability.tree, ability.stance)
+		enter_stance(ability.tree, ability.stance, ability.id)
 		return
 	use_ability(ability, key)
 
@@ -425,14 +428,19 @@ func _bar_running_for(hero: Hero, ability: AbilityDef) -> bool:
 
 ## Enters (or switches to) a bending stance; its entry cast, if any, goes at the
 ## current target and the cursor.
-func enter_stance(tree: String, n: int) -> void:
+## `for_ability`: the ability whose press took the stance (PT-19: the host says
+## "Building whip…" while the rope forms).
+func enter_stance(tree: String, n: int, for_ability: StringName = &"") -> void:
 	var hero: Hero = session.local_hero()
 	if hero == null:
 		return
 	if hero.stance_tree == tree and hero.stance == n:
 		return
-	session.send_intent({"type": "stance", "tree": tree, "stance": n, "target": client.target_id,
-			"aim": mouse_point(null)})
+	var intent := {"type": "stance", "tree": tree, "stance": n, "target": client.target_id,
+			"aim": mouse_point(null)}
+	if for_ability != &"":
+		intent["for"] = for_ability
+	session.send_intent(intent)
 
 
 ## Uses one of the named consumable from the bag.
@@ -1435,7 +1443,7 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 	# stance first, as on the action bar: the next press casts (casts_from_hoop: the
 	# host switches between rope and hoop itself and casts a moment later).
 	if needs_stance(hero, ability) and not casts_from_hoop(hero, ability):
-		enter_stance(ability.tree, ability.stance)
+		enter_stance(ability.tree, ability.stance, ability.id)
 		return
 	# Input buffering for the kits too (2026-11-29: the Fire combo's kick, pressed
 	# during the punch's global cooldown, was refused): pressed up to BUFFER_SECONDS
@@ -1448,6 +1456,16 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 			return
 	if ability.target in [AbilityDef.TargetType.ALLY, AbilityDef.TargetType.DEAD_ALLY] \
 			and ability.targeting == AbilityDef.TargetingMode.TARGETED:
+		# PT-18 (2026-12-09 playtest: Healing Touch froze the hero and never healed): a
+		# heal that can't go says why instead of holding the hero still; alone, it goes
+		# on yourself at once (there is nobody else to choose).
+		var why := _ally_refusal(hero, ability)
+		if why != "":
+			client.error(why)
+			return
+		if ability.target == AbilityDef.TargetType.ALLY and ally_candidates().size() <= 1:
+			session.send_intent({"type": "cast", "ability": ability.id, "target": hero.id})
+			return
 		_start_ally_select(ability, e)
 		return
 	var intent := {"type": "cast", "ability": ability.id, "target": -1}
@@ -1784,14 +1802,36 @@ func _start_ally_select(ability: AbilityDef, e: Dictionary) -> void:
 		var k := kit_entry(i)
 		if k.get("tap") == ability or k.get("hold") == ability:
 			slot = i
-	client.ally_select = {"slot": slot, "ability": ability}
+	client.ally_select = {"slot": slot, "ability": ability, "at": session.render_time()}
 	client.target_id = hero.id # starts on yourself
 	_ally_steer = Vector2.ONE * 9.0 # a stick already pushed doesn't move it at once
 	client.say("%s: choose an ally, then press again" % ability.display_name)
+	# Over the hero too: the message log is off the screen (PT-18).
+	client.bubble(hero.id, "Choose an ally, press again")
 
 
 func end_ally_select() -> void:
 	client.ally_select = {}
+
+
+## Choosing an ally holds the hero still; after this long without the second press
+## the choice is dropped, so the hero can never stay stuck (PT-18).
+const ALLY_SELECT_SECONDS := 5.0
+
+
+## Why a heal or buff on an ally can't go now ("" if it can): still recharging past
+## the input buffer, too little mana, or no water in its Water stance (PT-18: the
+## choice froze the hero, then the host refused the cast).
+func _ally_refusal(hero: Hero, ability: AbilityDef) -> String:
+	var wait := ready_in(hero, ability)
+	if wait > BUFFER_SECONDS:
+		return "%s: ready in %.1f s" % [ability.display_name, wait]
+	if hero.mana + Cooldowns.EPSILON < ability.mana_cost:
+		return "Not enough mana"
+	if WaterBending.uses_stance_water(ability) and WaterBending.in_water_stance(hero) \
+			and not WaterBending.has_enough(hero, ability):
+		return "Not enough water"
+	return ""
 
 
 func _cast_on_ally() -> void:

@@ -61,6 +61,12 @@ func charges_left(key: StringName, max_charges: int, now: float) -> int:
 	return maxi(max_charges - recharging, 0)
 
 
+## Ends the cooldown of `key` (and any charges recharging): ready at once.
+func clear(key: StringName) -> void:
+	_abilities.erase(key)
+	_charges.erase(key)
+
+
 func ability_remaining(id: StringName, now: float) -> float:
 	return _remaining(_abilities.get(id, Vector2.ZERO), now)
 
