@@ -88,3 +88,11 @@ the game; tick each line.
 
 - [ ] Four Air players casting Hurricane, Tornado, Storm Front and Cyclone Spin at once next
       to fire and water: the game stays playable. Note your frame rate if it drops.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] After Air Step, no faint puff stays around the hero.
+- [ ] Air Step goes about a third further on one press.
+- [ ] The Tornado holds an enemy for about a second and a half before throwing it.
+- [ ] Wind Fists shows clear white wind streaks from the fist on each punch.
+- [ ] Glide down a high ledge with Weightless a few times: the frame rate stays the same. If it drops, note the zone and the spot.

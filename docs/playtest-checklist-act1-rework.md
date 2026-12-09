@@ -122,3 +122,13 @@ Expect about 2–3 hours and level 20 at the end.
 
 - [ ] **Old Grizzlehide** is drawn as a bear (walks, runs, attacks), level 15.
 - [ ] The **Salamander Hound** dies with its new death animation (falls and fades).
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] Fight a Burrowing Wyrm. Above ground it only bites; it never walks. To come after you it sinks, a dirt mound moves under the ground, and it comes up next to you.
+- [ ] Pull a wyrm far away until it gives up. It goes back home underground, not on foot.
+- [ ] Old Grizzlehide has a dark outline. When it charges it plays a maul, and its feet don't slide when it walks or runs.
+- [ ] The Earth Golem and the wyrms have a dark outline.
+- [ ] On the Windsteppe, the tents at Tsaga's Camp and the south camp are white felt gers. You can't walk or see through them.
+- [ ] On the Road to Deepcut, the Guild Grain Wagon is a covered wagon with a horse. During 1-04 it faces the way it drives.
+- [ ] Breezecloth Wraps, every Earth ability (Metal Shards to Unbreakable Defense) and their scrolls show icons in the bag, the trees and the action bar.

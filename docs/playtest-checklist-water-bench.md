@@ -93,3 +93,13 @@ Tick each box when it works. Write down anything that looks wrong, with what you
 - Life Extraction greys the ground by blending over it (the bench recolours each pixel).
 - Ultimates and holds go off as the button's hold ends, so they start later than in the
   bench, which plays its hold and casts at once.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] Alone, Circle heals you at once. With an ally near, a bubble says "Choose an ally, press again"; it gives up after 5 s. A heal that can't go says why.
+- [ ] Square in another stance: "Building whip…" floats over you while the water comes in.
+- [ ] A call-back in the yellow zone brings all the water back, and the whip can be thrown again at once.
+- [ ] In Ice, press Cross, then quickly switch to Water: no Octopus Arms.
+- [ ] By a river, switch stances a few times: the Water Pouch doesn't fill.
+- [ ] Walk into the next zone in Water stance: the rope is still there, whole, and the pouch is unchanged.
+- [ ] Spend rope water: the tail drips off point by point, one drop each.

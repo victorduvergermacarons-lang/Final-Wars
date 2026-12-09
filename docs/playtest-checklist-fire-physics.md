@@ -92,3 +92,9 @@ For each: cast it at an enemy, look at it at Fire Mastery 0 and at 1000.
       game stays smooth. If it doesn't, note your graphics card.
 - [ ] Run the stress bench once (open `tests/visual/fire_bench.tscn`, set the FireBench node's
       **Ability** to `stress`, press F6) and send the three "STRESS" lines from the Output panel.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] Fire Punch's flame comes out of the fist, not above it.
+- [ ] Jet Propulsion: the hero flies standing up, facing any direction.
+- [ ] Hover over an enemy with Jet Propulsion: it takes a small hit every second.

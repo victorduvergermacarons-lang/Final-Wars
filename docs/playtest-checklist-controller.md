@@ -108,3 +108,12 @@ B = Circle, LB/RB = L1/R1, LT/RT = L2/R2, View = Share, Menu = Options.
       Escape menu L1 / R1 switch tabs. The hero doesn't move while a menu is open.
 - [ ] The title menu has Exit Game, and it closes the game.
 - [ ] Old Tester characters now know the new moves.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] Open Hilda's shop with a controller. Push the stick down past the last item you can see: the list scrolls so the item with focus stays in view.
+- [ ] Open the Escape menu, go to Controls or Log, and push the right stick down: the text scrolls.
+- [ ] Stand next to a drop with a controller: the prompt over it shows the controller's button, not E.
+- [ ] Stone Fist with the controller: push the right stick in each of the 8 directions and punch. It goes that way every time. Let go of the stick, walk and punch: it goes the way you face.
+- [ ] Debug console (`): type help, then scroll up with the mouse wheel or Page Up. Type got and press Tab: it becomes goto; Tab again lists the zones; cro + Tab becomes goto crossing.
+- [ ] Hold an aimed ability: the area has a bright edge; a line has arrows and a bar where it ends; a circle has a dot in the middle.

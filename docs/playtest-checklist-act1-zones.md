@@ -100,3 +100,13 @@ shapes with a small label that shows when you are near them.
 - [ ] Kills and other progress count only for party members in the same zone.
 - [ ] A player who dies on the Windsteppe and releases goes to the Crossing; the
       others keep fighting on the steppe.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] In the Wilds, walk through the leafy patches inside the forest. You can; only the hedges at the map edge stop you.
+- [ ] Walk the whole Road to Deepcut on the path. No enemy comes after you unless you leave the road.
+- [ ] Go east from Millbrook into Greenfields. The enemies there are level 12 or 13.
+- [ ] Die in Greenfields and release. You wake up in Millbrook, by the village well. Die in Millbrook and release: by the well too.
+- [ ] Deepcut's south-west side no longer leads anywhere; Tidereach is through its north-west side, beside the river (see the Tidereach checklist).
+- [ ] Accept two or three quests. The quest list on the right sits above the ability buttons, not over them.
+- [ ] Zoom in with the mouse wheel, then walk into another map. The zoom stays the same.

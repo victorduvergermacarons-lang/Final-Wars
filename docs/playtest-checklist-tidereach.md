@@ -95,3 +95,21 @@ Expect about 2–3 hours and level 36 at the end. Start from a party that finish
 - [ ] No map ever has more than 29 enemies at once (spawns, hornets and slimelets
       counted).
 - [ ] Note any fight that feels unfair at its level: these are first numbers.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] Walk out of Deepcut on its north-west side, below the road, beside the river. You arrive on Black-water Run's south-east side.
+- [ ] From Black-water Run, north-west leads to Canopy Walk and south-west to Lunhaven.
+- [ ] From Lunhaven: north-west is Weaverfall, south-east the Cleared Lands, south-west River Lowlands.
+- [ ] In Weaverfall, the cave at the west end of the road leads to the Moon Tide. In River Lowlands, the cave at the east end of the road leads to the Drowned Dig.
+- [ ] Black water looks like dark rippling water, with no orange specks. White water looks like pale foam.
+- [ ] The Moon Tide has no stone wall round it: tide water surrounds the caves, and you still can't walk off the map.
+- [ ] In Lunhaven, walk up the Council of Tides' steps to its door (next to the Tide Board).
+- [ ] The long Guild Station house is gone, from Lunhaven and from the Cleared Lands.
+- [ ] Talk to the Guild Fleet without quest 2-01: it says which quest it is waiting for. With 2-01 it sets off.
+- [ ] Mire Slimes, Tidecallers and Moonseers attack with water jets and waves. Moonseers heal themselves with a rain cloud.
+- [ ] Swamp Alligators notice you from about 6 tiles away.
+- [ ] The water song keeps playing through every Tidereach zone, towns and dungeons included, without restarting.
+- [ ] Big jungle trees stand in clumps in the wild zones.
+- [ ] Giant Hornets fly with beating wings and sting. Hornet Nests pulse when they call hornets.
+- [ ] Mire Slimes and Slimelets have a dark outline and face every direction.

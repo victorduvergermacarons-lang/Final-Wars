@@ -77,3 +77,16 @@ docs/playtest-checklist-act1-zones.md for the maps.)
       away doesn't get it.
 - [ ] Each player hands in for themselves and gets their own rewards.
 - [ ] Leave and rejoin: each player's quests (and examined spots) are as they left them.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] There is only one Maren Voss, in Millbrook (1-01 and 1-02). At the Crossing, Warden Dorne gives 1-03 and 1-06.
+- [ ] After handing in 1-04, read the Guild Board at the Crossing. 1-05 is offered there; hand it in to Maren Voss in Millbrook.
+- [ ] After finishing 1-03, Saran tells you to go back to the Guild Board. With no main quest active, the quest tracker shows "Next:" with the quest and where to start it.
+- [ ] Kill a wolf near Millbrook, wait a few minutes and come back: it doesn't return. Quit, reload the world: it is still gone.
+- [ ] Millbrook's wolves and boars walk longer rounds around the town.
+- [ ] Take 1-01 or 1-05: their beasts appear near Millbrook. Hand the quest in: they are gone.
+- [ ] In multiplayer, one player kills a Millbrook wolf. It is gone for everyone.
+- [ ] In a new world, after the opening fight, the Crossing's song plays once in Millbrook, then the Millbrook music returns. Leave and come back: it doesn't play again.
+- [ ] Kill something and walk up to its drop: "[E] Pick up" shows over it (your controller's button when you use one). Point the mouse at a drop further away: "Get closer, then [E]".
+- [ ] Open Hilda's shop ("Browse goods"). The shop sits on the left and the book opens to its right, so nothing covers the Equipment page.
