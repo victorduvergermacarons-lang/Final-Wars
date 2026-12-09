@@ -1,5 +1,5 @@
 {
- "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07. AN-07: jaguar from AN-06-6 mirrored (reference/creatures/jaguar_se.png); its and the anteater's north-east animations follow in AN-08 once AN-07-1/2 exist. AN-08: the heavy jaguar of AN-07 lost its rosettes and blue eyes, so the jaguar is animated from the EN-05-1 turns instead; AN-07-1/2 turns failed (two tails; anteater still facing east), so the anteater's north-east view is drawn fresh. AN-09 (Dec 8): Ashbark Colossus animated from the bark version's SE/NE frames; alligator re-animated from TR-03-11 mirrored and column-sheared to the 2:1 grid slope; new grid-aligned bases for its NE view and for the healer frog. AN-10: alligator NE from AN-09-18; frog from AN-09-25 (SE) and AN-09-22 (NE), padded to 48x48 for the hop. 2026-12-09: art for the Act I rework and Tidereach implementation prompt (Project doc claude/act1-tidereach-implementation-prompt.md): CL-08 Bedrun edges, CL-09 Tidereach edges, TR-08 buildings and machinery, TR-09 Drowned Dig kit, EN-09 human enemies, NP-12 Tidereach NPCs, OP-01 opening panels, wagon and campfire, FX-17 Sunstone burn; EN-06 (crown harpy) gets its animations once approved. 2026-12-09 (2): TR-08-1 to 6 drawn new instead of editing the Heartland house blocks (user: those edits weren't good enough); pose previews: an approved character still now gets one key-pose still per animation first, and each animation (and the 8 directions) waits for its pose to be approved (user request). TR-08-1 to 6 (user request): wood and reed, round, low and wide. 2026-12-09 (3): Sela (NP-08-1) and Warden Kesh (NP-07-1) get walk, bending attack, hit and death (user request), through pose previews.",
+ "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07. AN-07: jaguar from AN-06-6 mirrored (reference/creatures/jaguar_se.png); its and the anteater's north-east animations follow in AN-08 once AN-07-1/2 exist. AN-08: the heavy jaguar of AN-07 lost its rosettes and blue eyes, so the jaguar is animated from the EN-05-1 turns instead; AN-07-1/2 turns failed (two tails; anteater still facing east), so the anteater's north-east view is drawn fresh. AN-09 (Dec 8): Ashbark Colossus animated from the bark version's SE/NE frames; alligator re-animated from TR-03-11 mirrored and column-sheared to the 2:1 grid slope; new grid-aligned bases for its NE view and for the healer frog. AN-10: alligator NE from AN-09-18; frog from AN-09-25 (SE) and AN-09-22 (NE), padded to 48x48 for the hop. 2026-12-09: art for the Act I rework and Tidereach implementation prompt (Project doc claude/act1-tidereach-implementation-prompt.md): CL-08 Bedrun edges, CL-09 Tidereach edges, TR-08 buildings and machinery, TR-09 Drowned Dig kit, EN-09 human enemies, NP-12 Tidereach NPCs, OP-01 opening panels, wagon and campfire, FX-17 Sunstone burn; EN-06 (crown harpy) gets its animations once approved. 2026-12-09 (2): TR-08-1 to 6 drawn new instead of editing the Heartland house blocks (user: those edits weren't good enough); pose previews: an approved character still now gets one key-pose still per animation first, and each animation (and the 8 directions) waits for its pose to be approved (user request). TR-08-1 to 6 (user request): wood and reed, round, low and wide. 2026-12-09 (3): Sela (NP-08-1) and Warden Kesh (NP-07-1) get walk, bending attack, hit and death (user request), through pose previews. 2026-12-09 (4): user review of the drafts: redos OP-01-8 campfire, CL-08-16 (pine wall, CL-08-9 off the 2:1 grid), CL-09-16, TR-08-14 to 17, TR-09-6 to 9, NP-12-8 to 10; Sela without the orb (NP-08-4, all animations, water bright aqua-cyan as in her approved attack pose; NP-08-5 the attack pose without the orb); Warden Kesh's walk, attack, hit and death also facing north-east; FX-17 dropped (effects aren't animated).",
  "kinds": {
   "plain": {
    "size": [
@@ -819,7 +819,18 @@
       "firebending attack: sweeps the torch-staff forward and a burst of flame shoots out",
       "getting hit",
       "collapsing and dying"
-     ]
+     ],
+     "every_direction": [
+      "walking forward",
+      "firebending attack: sweeps the torch-staff forward and a burst of flame shoots out",
+      "getting hit",
+      "collapsing and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     },
     {
      "subject": "the same character redrawn at the game's hero scale: much smaller, about 32 px tall and 17 px wide, feet at bottom centre (24, 40) of the 48x48 canvas, same outfit and colours, chunky readable pixels with a dark outline like the hero, no ground shadow, facing south-east",
@@ -943,11 +954,7 @@
      "animations": [
       "idle",
       "talking",
-      "heal cast",
-      "walking forward",
-      "waterbending attack: swings the glowing water orb out into a lash of water",
-      "getting hit",
-      "collapsing and dying"
+      "heal cast"
      ]
     },
     {
@@ -968,6 +975,48 @@
      ],
      "base": "NP-08-1",
      "base_file": "reference/shrunk/NP-08-1_32px.png"
+    },
+    {
+     "subject": "Remove the glowing water orb from her hand: both hands are now empty and relaxed. Keep the same character, outfit, colours, size, pose and position exactly.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "base": "NP-08-1",
+     "rotate": true,
+     "animations": [
+      "idle",
+      "talking",
+      "heal cast: raises both open hands and a gentle stream of bright aqua-cyan water with white highlights flows from them toward an ally",
+      "walking forward",
+      "waterbending attack: swings one arm out and a lash of bright aqua-cyan water with white highlights whips forward from her open hand",
+      "getting hit",
+      "collapsing and dying"
+     ],
+     "every_direction": [
+      "walking forward",
+      "waterbending attack: swings one arm out and a lash of bright aqua-cyan water with white highlights whips forward from her open hand",
+      "getting hit",
+      "collapsing and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
+    },
+    {
+     "subject": "Remove the small glowing orb from her raised hand: the hand is empty and open. Keep the lash of water, its colour, and everything else exactly the same.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "base": "NP-08-1",
+     "base_file": "art/NP-08/NP-08-1+pose-waterbending-attack-swings-the-glowing-w_2026-12-09_1.png",
+     "rotate": false,
+     "animations": []
     }
    ]
   },
@@ -10843,6 +10892,18 @@
      "base_file": "reference/edges/heartland2/scree_base_a.png",
      "rotate": false,
      "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: a wall of dark green highland pine trees, overlapping conical crowns above, red-brown trunks and shady needle-covered undergrowth below. Keep the same size and silhouette. The trunks rise straight out of the bottom edge: no grass, dirt or ground block under them. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/canopy_L.png",
+     "rotate": false,
+     "animations": []
     }
    ]
   },
@@ -11028,6 +11089,18 @@
      ],
      "base": "ZONE-REF",
      "base_file": "reference/edges/heartland2/scree_base_b.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: a wall of tall rainforest trees, huge overlapping deep-green jungle crowns above, pale buttress trunks with hanging vines and dark humid undergrowth below, a few red flowers. Keep the same size and silhouette. The trunks rise straight out of the bottom edge: no grass, dirt or ground block under them. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/canopy_R.png",
      "rotate": false,
      "animations": []
     }
@@ -11226,6 +11299,66 @@
       "view": "high top-down",
       "isometric": true
      }
+    },
+    {
+     "subject": "Pixel art giant ark turtle swimming in a river, seen mostly from above: a huge mossy domed shell the size of a house carrying a small round village of three low reed huts with palm-thatch roofs, ferns and a tiny dock on its back; head and flippers just showing at the waterline. Only the turtle, no water around it. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art single giant lily pad floating flat, a broad round green leaf with a notch, a raised rim and leaf veins, one pink lotus flower at its edge, big enough for a person to stand on. Only the lily pad, no water, no grass, no tile. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art entrance to a sea cave: a dark arched mouth in a mound of wet black rock with barnacles and seaweed, silver moonlight glowing from inside, a few tide pools at its foot. Only the rock mound and cave mouth. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art wreck of a Floor Guild river station half sunk in the water: a tilted round wooden building with a broken palm-thatch roof painted with a blue Guild emblem, a bent brass chimney and a snapped pipe sticking up, vines creeping over it. Only the wreck, filling most of the canvas. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
     }
    ]
   },
@@ -11290,6 +11423,62 @@
      "negative": "dark outline, black outline, text, ground tile, side view",
      "rotate": false,
      "animations": []
+    },
+    {
+     "subject": "Pixel art wall block set for a flooded Floor Guild station: four isometric wall segments of dark wet wooden planks and round timber posts with brass rivets, faded blue paint, river weed and barnacles along the waterline. Same 2:1 angle as the game's walls. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Pixel art broken Sunstone pump engine on its own: a cracked brass boiler drum, a dead dark Sunstone furnace door, bent pistons and gauges, river weed tangled on it. Only the machine, nothing under it. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art pile of burst brass pipes and a large red valve wheel, dripping water, rust and weed. Only the pipes, nothing under them. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "Pixel art tall support post of a flooded wooden station: a thick round timber pillar bound with brass bands, barnacles and hanging river weed near its foot, a broken lantern bracket. Only the post, nothing under it. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      72
+     ],
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
     }
    ]
   },
@@ -11462,6 +11651,42 @@
       "talking"
      ],
      "rotate": true
+    },
+    {
+     "subject": "a speaker of the Council of Tides: a tall dignified older woman, layered silver and deep teal robes, a crescent moon headpiece, hands folded, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose, normal adult proportions like the other townsfolk (not chibi, not big-headed). pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "a Tidereach beast healer who cares for wounded and orphaned animals: a young man in earthy green and brown wraps, a satchel of herbs and bandages, a small bird perched on his shoulder, gentle face, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose, normal adult proportions like the other townsfolk (not chibi, not big-headed). pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "a Floor Guild engineer from Ashkara: a lean adult man in a blue Guild work coat over a red shirt, leather apron with tools, brass goggles pushed up on his forehead, a wrench in one hand, soot on his cheeks, from the Ashkara region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose, normal adult proportions like the other townsfolk (not chibi, not big-headed). pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
     }
    ]
   },
@@ -11563,24 +11788,23 @@
      "base_file": "art/ZR-02/ZR-02-7_2026-11-29.png",
      "frames": 8,
      "animations": []
-    }
-   ]
-  },
-  {
-   "id": "FX-17",
-   "asset": "Sunstone burn effect kit",
-   "act": "Act II",
-   "prompts": [
+    },
     {
-     "subject": "Effect pieces for a Sunstone burn, one per quarter: top-left a ring of golden-orange flame wisps seen from above at the isometric angle, top-right a burst of small gold sparks, bottom-left a rising column of thin gold heat shimmer, bottom-right a few glowing gold embers. Only the effect, nothing else. Pixel art, isometric 2:1 view, soft glow, limited palette, no dark outline, transparent background.",
+     "subject": "Pixel art small campfire: a ring of grey stones around crossed burning logs, bright orange and yellow flames, a few embers, standing on its own. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
      "kind": "plain",
      "size": [
       64,
       64
      ],
-     "negative": "person, character, ground, tile, floor, dark outline, text",
+     "negative": "dark outline, black outline, side view, ground tile, grass base, dirt block, platform, floor, text, frame, background colour",
      "rotate": false,
-     "animations": []
+     "animations": [
+      "the flames flicker and dance, embers rise and the stones glow warm"
+     ],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
     }
    ]
   }
