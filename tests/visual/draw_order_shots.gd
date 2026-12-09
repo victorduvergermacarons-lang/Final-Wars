@@ -39,6 +39,7 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	TileArt.freeze_water = true
 	WorldView.freeze_pulses = true
+	JungleLight.off = OS.get_environment("SHOTS_LIGHT") == "0" # the Tidereach jungle light
 	get_window().size = Vector2i(1920, 1080)
 	_run.call_deferred()
 
@@ -92,6 +93,12 @@ func _run() -> void:
 	if OS.get_environment("SHOTS_FADE") == "0":
 		view.see_through.enabled = false
 	if OS.get_environment("SHOTS_SEAM") != "":
+		if OS.get_environment("SHOTS_SEAM_ZONE") != "": # another map than the town (e.g. a Tidereach one)
+			var box := OS.get_environment("SHOTS_SEAM").split(",")
+			session.world.move_hero(hero.id, StringName(OS.get_environment("SHOTS_SEAM_ZONE")),
+					Vector2i(int(float(box[0])), int(float(box[1]))))
+			await _frames(5)
+			view = await _view()
 		await _seams(view, hero)
 		get_tree().quit()
 		return

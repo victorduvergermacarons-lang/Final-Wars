@@ -74,6 +74,8 @@ var _fire_t := -1.0
 var earth := EarthEffects.new()
 ## Burrowing wyrms' mounds and tunnel trails.
 var dirt := WyrmDirt.new()
+## The jungle light of Tidereach maps (ZoneDef.jungle_light): canopy shade, shafts, mist.
+var light := JungleLight.new()
 var _earth_t := -1.0
 var _heave_seen := {} # tile -> art px drawn in the terrain cache (sunk tiles)
 var _rope_t := -1.0
@@ -155,6 +157,9 @@ func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
 	camera = PixelCamera.new()
 	add_child(camera)
 	_build_sense_overlay()
+	add_child(light)
+	light.setup(zone, grid, func(p: Vector2i) -> bool:
+		return _art != null and _art.data.is_water_terrain(_zone.terrain_at(p)), _art)
 	session.events_received.connect(_on_events)
 	_grid = grid
 	var see: SeeThroughDef = zone.see_through if zone.see_through != null else load(SEE_THROUGH_DEFAULT)
@@ -1274,13 +1279,17 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	var block_see := see if see_through.fade_terrain and h > _see_h + 0.01 else 0
 	if block_see != 2:
 		var mod := FADES if block_see == 1 else Color.WHITE
+		var top_id := -1
 		for block in _art.column(terrain, p, h, front, _land_sides(p), session.render_time()):
+			top_id = int(block[0])
 			var at := Iso.to_screen(Vector2(p), block[1]) + lift
 			if anim != "" and block[1] == h:
 				_art.draw_texture(canvas, _art.animated_texture(anim, p), at, mod, clip)
 			else:
 				_art.draw(canvas, block[0], at, mod, clip)
-	if _art.data.is_water_terrain(terrain):
+		if top_id >= 0:
+			light.draw_shade(canvas, p, h, lift, clip, block_see == 1, top_id)
+	if _art.data.is_water_terrain(terrain) and _art.data.terrains.get(terrain, {}).get("sparkle", true):
 		if live:
 			_art.draw_texture(canvas, _art.sparkle_texture(p), Iso.to_screen(Vector2(p), h) + lift, Color.WHITE, clip)
 		else:
@@ -1623,6 +1632,8 @@ func _draw_creature(e: Actor, feet: Vector2, alpha: float, art: CreatureArtDef =
 	var tex := frames.get_frame_texture(name, mini(pick.frame, frames.get_frame_count(name) - 1))
 	var s := PixelCamera.ART_SCALE
 	var color := Color(1, 1, 1, alpha * float(pick.get("alpha", 1.0)))
+	if light.active():
+		color *= light.unit_modulate(e.id, feet, float(e.move.ground_h)) # darker under a canopy
 	var now: float = session.now()
 	if e is Enemy and e.alive and e.def.enrage_buff != null and e.buffs.has(e.def.enrage_buff.id, now):
 		color = Color(ENRAGE_TINT, color.a) # Molten Fury: glowing hotter
