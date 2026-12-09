@@ -126,10 +126,10 @@ static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2())
 # --- Sprites (decor with `art`) ---------------------------------------------
 #
 # A sprite covering several tiles is cut into columns, one per tile diagonal
-# (half a tile wide, the diagonal's centre in the middle), and each column is
-# drawn with the front-most footprint tile on that diagonal. A unit standing in
-# front of a wall is on a deeper row than that tile, so it is drawn after the
-# wall; one behind the building is drawn before it.
+# (half a tile wide, see art_part), and each column is drawn with the front-most
+# footprint tile on that diagonal. A unit standing in front of a wall is on a
+# deeper row than that tile, so it is drawn after the wall; one behind the
+# building is drawn before it.
 
 static var _boxes := {}
 static var _flipped := {}
@@ -192,6 +192,15 @@ static func column_owner(d: ZoneDecor, diag: int) -> Vector2i:
 
 
 ## The part of the sprite tile `p` draws (an empty rect when it draws none).
+##
+## The column a tile owns is half a tile wide, but not centred on its diagonal: it
+## reaches toward the neighbouring diagonal whose front tile is drawn earlier (the
+## left half-tile on the house's left face, the right half-tile on its right face,
+## both at the front corner). A screen strip a quarter tile wide is overlapped by
+## the ground of exactly two diagonals; drawn with the deeper of their front tiles,
+## no footprint ground is drawn over the wall after it. (Centred columns let the
+## ground of the next tile on the face cut a sawtooth into the bottom of the wall:
+## playtest 2026-12-08, the houses by Seer Ilyth and Maren Voss.)
 static func art_part(d: ZoneDecor, p: Vector2i, h: float) -> Rect2:
 	var diag := p.x - p.y
 	if column_owner(d, diag) != p:
@@ -199,9 +208,20 @@ static func art_part(d: ZoneDecor, p: Vector2i, h: float) -> Rect2:
 	var whole := art_rect(d, h)
 	var lo := d.tile.x - (d.tile.y + d.size.y - 1)
 	var hi := d.tile.x + d.size.x - 1 - d.tile.y
-	var half := Iso.TILE_W * 0.25
-	var x0 := whole.position.x if diag == lo else diag * Iso.TILE_W * 0.5 - half
-	var x1 := whole.end.x if diag == hi else diag * Iso.TILE_W * 0.5 + half
+	var half := Iso.TILE_W * 0.5
+	var depth := Iso.depth(p)
+	var x0 := diag * half
+	var x1 := x0
+	if diag == lo:
+		x0 = whole.position.x
+	elif Iso.depth(column_owner(d, diag - 1)) < depth:
+		x0 -= half
+	if diag == hi:
+		x1 = whole.end.x
+	elif Iso.depth(column_owner(d, diag + 1)) < depth:
+		x1 += half
+	if x1 <= x0:
+		return Rect2()
 	return Rect2(x0, whole.position.y, x1 - x0, whole.size.y).intersection(whole)
 
 

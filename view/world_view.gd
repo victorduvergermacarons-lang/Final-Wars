@@ -92,6 +92,11 @@ var bare := false
 ## Off: redraw every tile every frame (the old way, kept to compare; the
 ## screenshot test compares both with SHOTS_COMPARE_CACHE=1).
 static var use_terrain_cache := true
+## Screenshot checks (tests/visual/draw_order_shots.gd): with the terrain cache, skip
+## the pass over it, or draw it without the actors (their boxes are still redrawn),
+## so a picture can be compared with the bare cached ground.
+static var debug_no_overlay := false
+static var debug_hide_actors := false
 ## Glows (telegraphs, quest areas) pulse on the real clock; screenshot tests stop it.
 static var freeze_pulses := false
 ## Depth rows per terrain chunk.
@@ -103,6 +108,9 @@ var _grid: GridModel # the map this view was built for
 var _row_index := {} # tile -> its position in its depth row's drawing order
 var _heights_seen := PackedInt32Array()
 var _max_height := 0
+## How far (world px) a sprite object rises above the centre of the ground under its
+## front tile, at most: tiles that deep in front of a box can still draw into it.
+var _decor_reach := 0.0
 
 
 func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
@@ -131,6 +139,11 @@ func setup(p_session, p_client: ClientState, zone: ZoneDef) -> void:
 	_build_sense_overlay()
 	session.events_received.connect(_on_events)
 	_grid = grid
+	for d in zone.decor:
+		if d != null and d.art != null:
+			var front := d.front_tile()
+			var h := grid.height_at(front) if grid.in_bounds(front) else 0
+			_decor_reach = maxf(_decor_reach, Iso.to_screen(Vector2(front), 0.0).y - DecorPainter.art_rect(d, h).position.y)
 	if use_terrain_cache and _art != null: # placeholder maps are tiny; drawn in full
 		_build_terrain_cache(grid)
 
@@ -451,34 +464,50 @@ static func _snap_rect(r: Rect2) -> Rect2:
 ## what the cluster draws, so the box ends up as the full redraw would paint it.
 func _collect_cover(grid: GridModel, cluster: Dictionary, members: Dictionary) -> void:
 	var rect: Rect2 = cluster.rect
+	for p in _tiles_in(grid, rect, cluster.depth):
+		if _covers(grid, p, float(cluster.h)):
+			cluster.cover[p] = true
+			_add_member(members, p)
+	# A tile drawn again shows its lower faces (and a sprite's foot hanging over the
+	# tiles in front), which the cached picture has hidden under the bare ground in
+	# front of it. That ground isn't drawn again on its own (it would cut feet and
+	# effects at its level), so it is put back right after the tile it hides, before
+	# anything standing in front is drawn (2026-11-28: the wall showing through around
+	# a hero whose rope reached behind a house). Every such tile in front, not only
+	# the next ones: put back, a tile shows its own lower faces in turn (2026-12-09:
+	# the dirt side of a tile under a house showing as a dark mark by Seer Ilyth).
+	for p: Vector2i in cluster.cover:
+		var hide := rect.intersection(_tile_bounds(grid, p))
+		var under := []
+		for q in _tiles_in(grid, hide, Iso.depth(p) + 1):
+			if grid.has_tile(q) and not cluster.cover.has(q):
+				under.append(q)
+		if not under.is_empty():
+			cluster.patch[p] = under
+
+
+## The tiles from depth row `first` on whose drawing overlaps `rect`, in drawing
+## order (row by row).
+func _tiles_in(grid: GridModel, rect: Rect2, first: int) -> Array:
+	var out := []
 	var half_w := Iso.TILE_W * 0.5
 	var half_h := Iso.TILE_H * 0.5
 	var u_min := floori((rect.position.x - half_w) / half_w)
 	var u_max := ceili((rect.end.x + half_w) / half_w)
-	var s_min := maxi(cluster.depth, floori((rect.position.y - half_w) / half_h))
-	var s_max := mini(_max_depth, ceili((rect.end.y + half_w + (_max_height + 1) * Iso.LEVEL_H) / half_h))
+	var s_min := maxi(first, floori((rect.position.y - half_w) / half_h))
+	# A house's front column is drawn by a tile far below its roof (2026-12-09: the
+	# search stopped a few levels down, so the front of a house wasn't drawn again over
+	# a hero behind it, and ground put back in front of the tiles that were showed on it).
+	var reach := maxf((_max_height + 1) * Iso.LEVEL_H, _decor_reach)
+	var s_max := mini(_max_depth, ceili((rect.end.y + half_w + reach) / half_h))
 	for s in range(s_min, s_max + 1):
 		for u in range(u_min, u_max + 1):
 			if (s + u) & 1:
 				continue
 			var p := Vector2i((s + u) / 2, (s - u) / 2)
-			if grid.in_bounds(p) and _tile_bounds(grid, p).intersects(rect) and _covers(grid, p, float(cluster.h)):
-				cluster.cover[p] = true
-				_add_member(members, p)
-	# A tile drawn again shows its lower faces, which the cached picture has hidden
-	# under the bare ground in front of it. That ground isn't drawn again on its own
-	# (it would cut feet and effects at its level), so it is put back right after the
-	# tile it hides, before anything standing in front is drawn (2026-11-28: the
-	# wall showing through around a hero whose rope reached behind a house).
-	for p: Vector2i in cluster.cover:
-		var under := []
-		for d in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
-			var q: Vector2i = p + d
-			if grid.in_bounds(q) and grid.has_tile(q) and not cluster.cover.has(q) \
-					and _tile_bounds(grid, q).intersects(rect):
-				under.append(q)
-		if not under.is_empty():
-			cluster.patch[p] = under
+			if grid.in_bounds(p) and _tile_bounds(grid, p).intersects(rect):
+				out.append(p)
+	return out
 
 
 ## Whether tile `p` can hide something standing at ground height `h`: it rises above
@@ -504,8 +533,10 @@ static func _add_member(members: Dictionary, p: Vector2i) -> void:
 func _actor_rect(a: Actor) -> Rect2:
 	var feet := actor_screen_pos(a)
 	var r := Rect2(feet - Vector2(34, 46), Vector2(68, 62))
-	if a is Enemy and (a as Enemy).def.art != null:
-		var art := (a as Enemy).def.art
+	# The whole sprite frame (heroes too: a hero's head rose above the 46 px box, so
+	# the roof in front wasn't drawn again over it; playtest 2026-12-08).
+	var art := _actor_art(a)
+	if art != null:
 		var s := PixelCamera.ART_SCALE
 		r = r.merge(Rect2(feet - art.feet * s, Vector2(art.frame_size) * s))
 	if a.is_large():
@@ -688,7 +719,7 @@ func _draw() -> void:
 				for a in actors_by_tile.get(p, []):
 					_draw_actor(a)
 				_draw_fx_items(grid, fx_by_tile.get(p, []), false)
-	else:
+	elif not debug_no_overlay:
 		_draw_over_cache(grid, actors_by_tile, after, quest_areas, marks, fx_by_tile)
 	_draw_outlines(grid)
 	_draw_projectiles(grid)
@@ -761,7 +792,8 @@ func _draw_over_cache(grid: GridModel, actors_by_tile: Dictionary, after: Dictio
 				_draw_tile_mark(grid, p, color)
 			_draw_fx_items(grid, fx_by_tile.get(p, []), true)
 			for a in actors_by_tile.get(p, []):
-				_draw_actor(a)
+				if not debug_hide_actors:
+					_draw_actor(a)
 			_draw_fx_items(grid, fx_by_tile.get(p, []), false)
 
 
@@ -1134,7 +1166,9 @@ func _free_anchor(a: Actor) -> Vector2i:
 	var r := a.move.radius
 	for off in [Vector2(r, 0), Vector2(0, r), Vector2(r, r) * 0.7071]:
 		var t := MoveState.tile_of(p + off)
-		if t != base and grid.in_bounds(t) and grid.height_at(t) <= feet and Iso.depth(t) > Iso.depth(best):
+		# Not a tile no one can stand on (an object's): what stands there still covers it.
+		if t != base and grid.in_bounds(t) and grid.is_walkable(t) and grid.height_at(t) <= feet \
+				and Iso.depth(t) > Iso.depth(best):
 			best = t
 	return best
 
@@ -1399,6 +1433,17 @@ func _hero_art(a: Actor) -> CreatureArtDef:
 		return null
 	var def: HeroDef = ContentDB.heroes.get((a as Hero).def_id)
 	return def.art if def != null else null
+
+
+## The sprite art an actor is drawn with (hero, enemy or NPC), or null.
+func _actor_art(a: Actor) -> CreatureArtDef:
+	if a is Hero:
+		return _hero_art(a)
+	if a is Enemy:
+		return (a as Enemy).def.art
+	if a is Npc:
+		return (a as Npc).def.art
+	return null
 
 
 ## The recolour look a creature's body wears (CreatureArtDef.looks): its buff's,
