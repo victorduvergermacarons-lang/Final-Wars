@@ -1,5 +1,5 @@
 {
- "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07. AN-07: jaguar from AN-06-6 mirrored (reference/creatures/jaguar_se.png); its and the anteater's north-east animations follow in AN-08 once AN-07-1/2 exist. AN-08: the heavy jaguar of AN-07 lost its rosettes and blue eyes, so the jaguar is animated from the EN-05-1 turns instead; AN-07-1/2 turns failed (two tails; anteater still facing east), so the anteater's north-east view is drawn fresh. AN-09 (Dec 8): Ashbark Colossus animated from the bark version's SE/NE frames; alligator re-animated from TR-03-11 mirrored and column-sheared to the 2:1 grid slope; new grid-aligned bases for its NE view and for the healer frog. AN-10: alligator NE from AN-09-18; frog from AN-09-25 (SE) and AN-09-22 (NE), padded to 48x48 for the hop.",
+ "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07. AN-07: jaguar from AN-06-6 mirrored (reference/creatures/jaguar_se.png); its and the anteater's north-east animations follow in AN-08 once AN-07-1/2 exist. AN-08: the heavy jaguar of AN-07 lost its rosettes and blue eyes, so the jaguar is animated from the EN-05-1 turns instead; AN-07-1/2 turns failed (two tails; anteater still facing east), so the anteater's north-east view is drawn fresh. AN-09 (Dec 8): Ashbark Colossus animated from the bark version's SE/NE frames; alligator re-animated from TR-03-11 mirrored and column-sheared to the 2:1 grid slope; new grid-aligned bases for its NE view and for the healer frog. AN-10: alligator NE from AN-09-18; frog from AN-09-25 (SE) and AN-09-22 (NE), padded to 48x48 for the hop. 2026-12-09: art for the Act I rework and Tidereach implementation prompt (Project doc claude/act1-tidereach-implementation-prompt.md): CL-08 Bedrun edges, CL-09 Tidereach edges, TR-08 buildings and machinery, TR-09 Drowned Dig kit, EN-09 human enemies, NP-12 Tidereach NPCs, OP-01 opening panels, wagon and campfire, FX-17 Sunstone burn; EN-06 (crown harpy) gets its animations once approved.",
  "kinds": {
   "plain": {
    "size": [
@@ -1009,11 +1009,22 @@
       48,
       48
      ],
-     "animations": [
-      "fly",
-      "dive",
-      "death"
-     ]
+     "animations": [],
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "perched, ruffling feathers",
+      "flying, wings beating",
+      "diving down with talons out",
+      "beating wings to blast a gust of air forward",
+      "falling and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
     }
    ]
   },
@@ -10637,6 +10648,913 @@
       "view": "high top-down",
       "isometric": true
      }
+    }
+   ]
+  },
+  {
+   "id": "CL-08",
+   "asset": "Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: low ridge of warm red sandstone in layered strata, a dry highland-grass lip with a few pine roots on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/low_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: low ridge of warm red sandstone in layered strata, a dry highland-grass lip with a few pine roots on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/low_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: mid-height cliff of warm red sandstone in layered horizontal strata, cracked blocks, highland grass lip on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/mid_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: mid-height cliff of warm red sandstone in layered horizontal strata, cracked blocks, highland grass lip on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/mid_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: high canyon wall of warm red sandstone in tall layered strata, deep cracks and ledges, a few dark pines clinging to the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/high_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: high canyon wall of warm red sandstone in tall layered strata, deep cracks and ledges, a few dark pines clinging to the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/high_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: red sandstone canyon wall with a shallow wind-carved hollow under an overhanging lip, the dark band is that hollow in shadow, strata lines across the face. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/carved_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: red sandstone canyon wall with a shallow wind-carved hollow under an overhanging lip, the dark band is that hollow in shadow, strata lines across the face. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/carved_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: wall of dark green highland pine trees, overlapping conical crowns above, red-brown trunks and shady needle-covered undergrowth below. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/canopy_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: wall of dark green highland pine trees, overlapping conical crowns above, red-brown trunks and shady needle-covered undergrowth below. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/canopy_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: cold clear mountain stream falling down a red sandstone cliff in a thin white waterfall, wet dark rock beside it, pine roots on the lip. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/fall_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: cold clear mountain stream falling down a red sandstone cliff in a thin white waterfall, wet dark rock beside it, pine roots on the lip. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/fall_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: red sandstone ridge that steps down to nothing where a fitted grey stone clan road passes through, the rock ending in carved squared blocks beside the road. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/roadend_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Bedrun edge, four tiles long: red sandstone ridge that steps down to nothing where a fitted grey stone clan road passes through, the rock ending in carved squared blocks beside the road. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/roadend_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Scree props for red sandstone cliffs: top-left a pile of broken red sandstone blocks, top-right small red pebbles, bottom-left half-buried red rocks, bottom-right a dry tuft of highland grass with a pine cone. Keep each object in its quarter, on the same isometric 2:1 grid, same size, top-left light, soft shading. No dark outline, no ground tile.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/scree_base_a.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "CL-09",
+   "asset": "Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree",
+   "act": "Zones",
+   "prompts": [
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: dense wall of tangled mangrove roots arching out of dark wet mud, green moss on the roots, ferns in the gaps. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/bush_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: dense wall of tangled mangrove roots arching out of dark wet mud, green moss on the roots, ferns in the gaps. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/bush_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: wall of tall rainforest trees: huge overlapping deep-green jungle crowns above, pale buttress trunks with hanging vines and dark humid undergrowth below, a few red flowers. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland/canopy_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: wall of tall rainforest trees: huge overlapping deep-green jungle crowns above, pale buttress trunks with hanging vines and dark humid undergrowth below, a few red flowers. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/canopy_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: mossy dark rock face completely curtained by hanging jungle vines and broad leaves, a few small orchids. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/ivy_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: mossy dark rock face completely curtained by hanging jungle vines and broad leaves, a few small orchids. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/ivy_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: rainforest waterfall pouring white over a mossy black rock ledge into mist, ferns and dripping moss on both sides. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/fall_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: rainforest waterfall pouring white over a mossy black rock ledge into mist, ferns and dripping moss on both sides. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/fall_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: low muddy riverbank of dark wet earth with exposed roots, green moss and swamp grass along the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/low_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: low muddy riverbank of dark wet earth with exposed roots, green moss and swamp grass along the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/low_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: high cliff of dark mossy basalt, wet and glistening, thick green moss and ferns on every ledge, jungle growing over the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/high_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: high cliff of dark mossy basalt, wet and glistening, thick green moss and ferns on every ledge, jungle growing over the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/high_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: low muddy root bank that steps down to nothing where a plank walkway on stilts passes through, roots ending in a few posts beside the walkway. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/roadend_L.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into one continuous Tidereach edge, four tiles long: low muddy root bank that steps down to nothing where a plank walkway on stilts passes through, roots ending in a few posts beside the walkway. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland3/roadend_R.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Scree props for jungle edges: top-left a tangle of mossy roots, top-right a fern clump, bottom-left half-sunken mossy black stones, bottom-right a fallen palm frond with a small orchid. Keep each object in its quarter, on the same isometric 2:1 grid, same size, top-left light, soft shading. No dark outline, no ground tile.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/edges/heartland2/scree_base_b.png",
+     "rotate": false,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "TR-08",
+   "asset": "Tidereach buildings, Sunstone machinery and dungeon entrances",
+   "act": "Act II",
+   "prompts": [
+    {
+     "subject": "Turn this into a Tidereach river house on stilts: woven reed and dark wood walls raised on tall wooden stilts above shallow water, a steep palm-leaf thatched roof, a small porch with a ladder, a moon lantern. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      112,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/cottage_r.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a Tidereach family house on stilts: pale bamboo walls, a broad curved roof of layered palm leaves, carved wave patterns on the beams, fishing nets drying on the rail. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      112,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/cottage.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into the Healing Houses of Lunhaven: a long airy hall on thick stilts, white and teal painted wood, a layered green-tiled roof, open sides with hanging curtains, herb pots and water basins along the veranda. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      240,
+      232
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/inn_r.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into the hall of the Council of Tides: a grand round-cornered hall on stilts and giant lily pads, dark lacquered wood with silver moon and wave carvings, a tall layered roof of green tiles, wide steps down to the water. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      240,
+      240
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/guildhall_r.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a small canopy hut for Weaverfall: woven vine and bark walls, a round leaf roof, rope ties, as if built high among tree branches. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      80,
+      96
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/hut_r.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Turn this into a Floor Guild relief station on stilts: timber and riveted iron walls painted Guild blue, a squat brass boiler with a glowing gold Sunstone furnace door, a short smoking chimney, pipes running down into the water. Keep the exact footprint, wall corners, roof shape and size; the walls fill the whole block, no courtyard or floor. Same isometric 2:1 angle. Soft shading, light from top-left, no dark outline.",
+     "kind": "plain",
+     "size": [
+      112,
+      128
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/heartland/cottage_r.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A huge ark turtle the size of a house with a small village on its mossy shell: three tiny reed huts, ferns, a little dock, seen from high above at the game's angle, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      128,
+      128
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "A giant flat lily pad platform floating on dark water, big enough to stand on, a few planks laid across it and a pink lotus at its edge, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A Floor Guild Sunstone water pump: a brass hand-pump and pipe on a small riveted iron boiler with a glowing gold Sunstone window, a faint wisp of steam, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      40,
+      56
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A small Floor Guild river steamboat: flat wooden hull, a brass Sunstone boiler with a glowing gold furnace and a tall smoking funnel, a paddle wheel at the stern, a blue Guild pennant. Single vehicle sprite, facing south-east (front three-quarter isometric view), on a 96x96 canvas. pixel art, isometric 2:1 view, no dark outline, limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "negative": "dark outline, black outline, water, ground, text",
+     "animations": [],
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "chugging slowly forward, paddle wheel turning, smoke puffing from the funnel"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
+    },
+    {
+     "subject": "Floor Guild supply props: two wooden crates stamped with an open-hand emblem and a sack of glowing gold Sunstone chunks, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      40,
+      40
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "The mouth of a moonlit sea cave half-flooded by a tidal pool, pale silver light glowing from inside, wet black rocks and barnacles, seen from the game's top-down angle, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    },
+    {
+     "subject": "The top of a sunken Floor Guild station sticking out of a brown river: a broken blue roof, a tilted smoking chimney and a snapped pipe, water lapping around it, vines starting to cover it, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      96,
+      96
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": [],
+     "extra": {
+      "view": "high top-down",
+      "isometric": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TR-09",
+   "asset": "The Drowned Dig (sunken Guild station) interior kit",
+   "act": "Act II",
+   "prompts": [
+    {
+     "subject": "Change the ground into the floor of a flooded Floor Guild station: wet riveted iron plates and dark planks with shallow brown water pooling in the dips, river weed in the seams, four variants. Keep four separate isometric tiles, one per quarter, same shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_mine.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Change these walls into the walls of a flooded Floor Guild station: riveted iron panels painted faded Guild blue, rust streaks, river weed and barnacles along the waterline, a dark water stain. Keep the same blocks, shape, size, top-left light and soft shading. No dark outline.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "base": "ZONE-REF",
+     "base_file": "reference/zones2/bu_walls.png",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A broken Sunstone pump engine half under water: cracked brass boiler, dead dark Sunstone furnace, bent pistons, river weed tangled in it, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Burst brass pipes and a big valve wheel lying in shallow water, dripping, with rust and weed, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A riveted iron support pillar in a flooded hall, barnacles and hanging river weed, a broken lantern bracket, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      32,
+      72
+     ],
+     "negative": "dark outline, black outline, text, ground tile, side view",
+     "rotate": false,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "EN-09",
+   "asset": "Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress",
+   "act": "Act II",
+   "prompts": [
+    {
+     "subject": "a Tidereach river-village waterbender fighter who burns Sunstone: teal and white wraps, a brass Sunstone burner on the belt glowing gold, a coil of water floating around one arm, faint gold light in the eyes, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [],
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, water swirling around the arm",
+      "walking forward",
+      "whipping a lash of water forward",
+      "burning Sunstone: the belt burner flares gold and the water around them glows",
+      "getting hit",
+      "collapsing and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
+    },
+    {
+     "subject": "a warrior of the moon jaguar order, protector of the forest: black and silver leathers with jaguar rosette patterns, a jaguar-skull mask, a long curved blade, barefoot, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [],
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, crouched and ready",
+      "running fast and low",
+      "slashing twice with the curved blade",
+      "getting hit",
+      "collapsing and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
+    },
+    {
+     "subject": "a huntress of the moon jaguar order: dark green and silver wraps, a short spear and a blowpipe, face painted with silver moon marks, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [],
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "idle, spear ready",
+      "walking forward",
+      "thrusting the spear forward",
+      "blowing a dart from the blowpipe",
+      "getting hit",
+      "collapsing and dying"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
+    }
+   ]
+  },
+  {
+   "id": "NP-12",
+   "asset": "Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer",
+   "act": "Act II",
+   "prompts": [
+    {
+     "subject": "Keeper Amaru, an old Tidereach song-keeper: long white hair braided with shells, deep blue robes embroidered with moon phases, a carved staff hung with small bells, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "an old Tidereach village elder woman, small and bent, grey braids, faded teal wraps, a walking stick of river wood, kind but worried face, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "a speaker of the Council of Tides: tall, dignified, layered silver and deep teal robes, a crescent moon headpiece, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "a Tidereach beast healer who cares for wounded and orphaned animals: earthy green wraps, a satchel of herbs and bandages, a small bird on the shoulder, gentle face, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "a Tidereach river villager man: plain brown and teal wraps, rolled sleeves, a fishing net over one shoulder, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "a Tidereach river villager woman: simple patterned wraps, a basket of river fruit on the hip, beads in her hair, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    },
+    {
+     "subject": "a Floor Guild engineer from Ashkara: blue Guild work coat over a red shirt, leather apron, brass goggles on the forehead, a big wrench, soot on the cheeks, from the Ashkara region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48 canvas, idle standing pose. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      48,
+      48
+     ],
+     "animations": [
+      "talking"
+     ],
+     "rotate": true
+    }
+   ]
+  },
+  {
+   "id": "OP-01",
+   "asset": "Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation",
+   "act": "Act I",
+   "prompts": [
+    {
+     "subject": "Backstory of a hero from Ashkara: a young firebender at dusk on an obsidian terrace above a volcanic caldera city, red lanterns and smoking forges below, looking out toward the horizon. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, high-fantasy RPG style like Sea of Stars.",
+     "kind": "plain",
+     "size": [
+      320,
+      180
+     ],
+     "no_background": false,
+     "negative": "text, frame, border, outline",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Backstory of a hero from Tidereach: a young waterbender standing on a stilt village dock in a flooded rainforest at night, lanterns reflected in black water, mist and giant trees. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, high-fantasy RPG style like Sea of Stars.",
+     "kind": "plain",
+     "size": [
+      320,
+      180
+     ],
+     "no_background": false,
+     "negative": "text, frame, border, outline",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Backstory of a hero from Bedrun: a young earthbender on a red canyon terrace at dawn, terraced fields and a carved clan hall in the mountain behind, pines on the ridge. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, high-fantasy RPG style like Sea of Stars.",
+     "kind": "plain",
+     "size": [
+      320,
+      180
+     ],
+     "no_background": false,
+     "negative": "text, frame, border, outline",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "Backstory of a hero from Vael: a young airbender on a windswept cold steppe at sunrise, round felt tents and a herd of horses, snowy mountains and a monastery far away. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, high-fantasy RPG style like Sea of Stars.",
+     "kind": "plain",
+     "size": [
+      320,
+      180
+     ],
+     "no_background": false,
+     "negative": "text, frame, border, outline",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "The journey's end: a farm village by a blue river in green Heartland fields, thatched cottages, a stone ford, smoke rising from chimneys, seen from a hill road at golden hour. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, high-fantasy RPG style like Sea of Stars.",
+     "kind": "plain",
+     "size": [
+      320,
+      180
+     ],
+     "no_background": false,
+     "negative": "text, frame, border, outline",
+     "rotate": false,
+     "animations": []
+    },
+    {
+     "subject": "A covered travelling wagon with a canvas top, wooden wheels and a lantern, pulled by one brown horse. Single vehicle sprite, facing south-east (front three-quarter isometric view), on a 64x64 canvas. pixel art, isometric 2:1 view, no dark outline, limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "dark outline, black outline, ground, text",
+     "animations": [],
+     "rotate": true,
+     "facing": "south-east",
+     "view": "low top-down",
+     "every_direction": [
+      "rolling slowly forward along a road, the horse walking, wheels turning"
+     ],
+     "directions": [
+      "south-east",
+      "north-east"
+     ],
+     "frames": 8
+    },
+    {
+     "subject": "The campfire's flames flicker and dance, embers rising, the stones glowing warm.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "op": "animate",
+     "base": "ZONE-REF",
+     "base_file": "art/ZR-02/ZR-02-7_2026-11-29.png",
+     "frames": 8,
+     "animations": []
+    }
+   ]
+  },
+  {
+   "id": "FX-17",
+   "asset": "Sunstone burn effect kit",
+   "act": "Act II",
+   "prompts": [
+    {
+     "subject": "Effect pieces for a Sunstone burn, one per quarter: top-left a ring of golden-orange flame wisps seen from above at the isometric angle, top-right a burst of small gold sparks, bottom-left a rising column of thin gold heat shimmer, bottom-right a few glowing gold embers. Only the effect, nothing else. Pixel art, isometric 2:1 view, soft glow, limited palette, no dark outline, transparent background.",
+     "kind": "plain",
+     "size": [
+      64,
+      64
+     ],
+     "negative": "person, character, ground, tile, floor, dark outline, text",
+     "rotate": false,
+     "animations": []
     }
    ]
   }
