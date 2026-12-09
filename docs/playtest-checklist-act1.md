@@ -90,3 +90,4 @@ docs/playtest-checklist-act1-zones.md for the maps.)
 - [ ] In a new world, after the opening fight, the Crossing's song plays once in Millbrook, then the Millbrook music returns. Leave and come back: it doesn't play again.
 - [ ] Kill something and walk up to its drop: "[E] Pick up" shows over it (your controller's button when you use one). Point the mouse at a drop further away: "Get closer, then [E]".
 - [ ] Open Hilda's shop ("Browse goods"). The shop sits on the left and the book opens to its right, so nothing covers the Equipment page.
+- [ ] Rowan's and Maren's old quests (Word to Hilda, Wolves at the Gate, Goblin Fetishes, The Bandit Camp) need level 12 and give level-12 rewards; The Beast of Greenfields needs 14.

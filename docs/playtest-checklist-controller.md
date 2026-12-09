@@ -117,3 +117,5 @@ B = Circle, LB/RB = L1/R1, LT/RT = L2/R2, View = Share, Menu = Options.
 - [ ] Stone Fist with the controller: push the right stick in each of the 8 directions and punch. It goes that way every time. Let go of the stick, walk and punch: it goes the way you face.
 - [ ] Debug console (`): type help, then scroll up with the mouse wheel or Page Up. Type got and press Tab: it becomes goto; Tab again lists the zones; cro + Tab becomes goto crossing.
 - [ ] Hold an aimed ability: the area has a bright edge; a line has arrows and a bar where it ends; a circle has a dot in the middle.
+- [ ] Open the book (inventory): the ability wheel hides; close it: the wheel is back.
+- [ ] Escape → Gameplay test → "Aim outline style": try each style. Hold Circle as Air (Gale) for Tornado's path and as Fire for Inferno. Each style looks different, in the element's colour, never the old red box. Leave and come back: the choice is kept.

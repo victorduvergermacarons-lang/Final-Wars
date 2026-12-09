@@ -3582,6 +3582,18 @@ of each affected checklist. Items still waiting on the user are in the decisions
   112, cut curve 0.95 / 0.85 / 0.45 / 0.12 / 0 from the Tidereach draft, ease 8, lift 24, terrain
   off; a zone can override it with `ZoneDef.see_through`). Pictures:
   `tests/visual/draw_order_shots.tscn`.
+- **Follow-ups (user answers, 2026-12-09):** the ability wheel (and the Testers' grid) hides
+  while the menu book is open. Rowan's and Maren's old quests are level 12 with level-12 rewards
+  (Word to Hilda 250 XP / 15 g, Wolves at the Gate 450 / 25, Goblin Fetishes 550 / 30, The Bandit
+  Camp 600 / 35; The Beast of Greenfields level 14, 1,200 / 70). **Aim outline drafts**
+  (`AimStyles`, `view/aim_styles.gd`): the local aim can be drawn as Skillshot, Glow ring,
+  Brackets, Charging fill or Pixel double outline, in the element's colour (help areas blue,
+  can't-cast red); Escape → Gameplay test → Aim outline style (`ClientState.aim_style`, saved as
+  `aim_style`), Current by default until the user picks; a held aim also records `charge` and
+  `helps`; pictures `docs/aim-drafts/`, scene `tests/visual/aim_style_shots.tscn`. **World map
+  PDF:** `docs/world_map.pdf` (`tools/dump_zone_links.gd` then `tools/world_map_pdf.py`): a
+  diagram of every map and link, the maps at their real sizes placed by their edges' offsets,
+  and every link listed with the ones that disagree.
 
 
 ## Performance (branch `optimised-build-1`, 2026-10-21)
@@ -4452,6 +4464,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-09 | The ability wheel hides while the book is open; Rowan's and Maren's old quests level 12 with level-12 rewards; five aim outline drafts to choose from; a world map PDF; the rope refill kept as it is | User answers to the playtest report. My choices: quest XP and gold in line with Act I's level-12 quests (The Beast of Greenfields stays at level 14, its rewards raised); the drafts behind a Gameplay test setting, Current by default; the drafts use the element's colour. Still open: which aim style wins; the new-water look (bench or spiral). |
 | 2026-12-09 | Playtest fixes from the 8 Dec 2026 playtest (52 items, the startup error, the world-map links) | User brief ("don't guess; list what needs a decision"). See **Playtest fixes, 8 Dec 2026**. My decisions are in the next rows; open questions are in the rows marked "Open". |
 | 2026-12-09 | Links follow the world map (the artifact "Veyra World Map & Zone Design"): Tidereach leaves Deepcut by its north-west side; every Tidereach link re-sided | User report (Tidereach was south-west of Bedrun). My choices: two exits on Deepcut's north-west side told apart by `ZoneEdge.span` (river rows 26–37 to Black-water Run, the rest the road); cave doors on the side facing their dungeon (Moon Tide from Weaverfall, Drowned Dig from River Lowlands); Estuary treated as north-east of the Lagoon. Open: the Crossing → Windsteppe link is north-west in the game but north-east on the map (left, it would collide with Millbrook's side); links on the map the game doesn't have (Ark Landing ↔ Millbrook Fields, Black-water Run ↔ Windsteppe South, Glowfen ↔ Sulfur Flats, Ark Landing ↔ the Drowned Dig). |
 | 2026-12-09 | UI: tracker above the wheel; lists follow focus; the book moves right of the shop (shop 350 wide at x 6); console keeps 300 lines and scrolls; Tab completion; zoom kept between maps; pickup prompt; aim outlines with a bright edge, arrows and centre dots | Playtest items 9–13, 44, 45, 52. My readings: "ability menu" = the ability wheel; "help chat" = the debug console. Open: which ability showed the "red rectangle" (held abilities are red by design); whether the wheel should hide while the book is open (it covers the bag page's corner). |
