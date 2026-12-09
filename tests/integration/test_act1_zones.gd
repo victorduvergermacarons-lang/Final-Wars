@@ -310,18 +310,29 @@ func test_released_heroes_respawn_at_the_crossing_shrine() -> void:
 		world.remove_hero(h.id)
 
 
-func test_millbrook_and_greenfields_keep_their_own_graveyards() -> void:
+func test_millbrook_keeps_its_graveyard_and_greenfields_sends_you_there() -> void:
 	var h := _hero("Local")
 	h.die()
 	world.submit(h.id, {"type": "release"})
 	world.step()
 	assert_eq(_zone_id(h), &"town")
-	assert_eq(h.tile(), world.zone(&"town").zone.graveyards[0], "by the healer's hut")
+	var grave: Vector2i = world.zone(&"town").zone.graveyards[0]
+	assert_eq(h.tile(), grave)
+	# By the village well, not among the farm wolves (2026-12-08 playtest).
+	var well: ZoneDecor = null
+	for d in db.zones[&"town"].decor:
+		if d.label == "Village Well":
+			well = d
+	assert_not_null(well)
+	assert_lte(GridModel.distance(grave, well.tile), 2, "next to the village well")
+	for s in db.zones[&"town"].enemy_spawns:
+		assert_gt(GridModel.distance(grave, s.tile), s.enemy.aggro_radius + 4, "%s at %s is far from the graveyard" % [s.enemy.id, s.tile])
 	world.move_hero(h.id, &"greenfields", Vector2i(2, 25))
 	h.die()
 	world.submit(h.id, {"type": "release"})
 	world.step()
-	assert_eq(_zone_id(h), &"greenfields")
+	assert_eq(_zone_id(h), &"town", "Greenfields, south-east of Millbrook, sends you back to Millbrook")
+	assert_lte(GridModel.distance(h.tile(), grave), 1)
 
 
 func test_a_released_hero_leaves_the_fight_behind() -> void:

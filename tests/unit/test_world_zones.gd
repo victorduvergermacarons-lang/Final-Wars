@@ -119,16 +119,32 @@ func test_release_uses_a_graveyard_in_the_same_zone() -> void:
 	world.submit(hero.id, {"type": "release"})
 	world.step()
 	assert_eq(world.zone_of(hero.id).zone.id, &"town")
-	assert_eq(hero.tile(), Vector2i(3, 26), "Millbrook's graveyard")
+	assert_eq(hero.tile(), Vector2i(13, 11), "Millbrook's graveyard, by the village well")
 
 
 func test_a_zone_without_a_graveyard_releases_to_its_hero_spawn() -> void:
+	# Greenfields sends you to Millbrook since 2026-12-09; a copy of it that doesn't.
+	var z: ZoneDef = db.zones[&"greenfields"].duplicate()
+	z.id = &"bare_fields"
+	z.respawn_zone = &""
+	z.graveyards = []
+	var w := World.new([z], db.rules, 3, &"bare_fields")
+	var h := w.add_saved_hero(CharacterData.new_character("Bare", db.heroes[&"adventurer"]), db)
+	w.move_hero(h.id, &"bare_fields", Vector2i(20, 8))
+	h.die()
+	w.submit(h.id, {"type": "release"})
+	w.step()
+	assert_eq(w.zone_of(h.id).zone.id, &"bare_fields")
+	assert_lte(GridModel.distance(h.tile(), z.hero_spawns[0]), 1)
+
+
+func test_dying_in_greenfields_respawns_in_millbrook() -> void:
 	world.move_hero(hero.id, &"greenfields", Vector2i(20, 8))
 	hero.die()
 	world.submit(hero.id, {"type": "release"})
 	world.step()
-	assert_eq(world.zone_of(hero.id).zone.id, &"greenfields")
-	assert_lte(GridModel.distance(hero.tile(), ContentDB.zones[&"greenfields"].hero_spawns[0]), 1)
+	assert_eq(world.zone_of(hero.id).zone.id, &"town", "Greenfields sends you home to Millbrook")
+	assert_lte(GridModel.distance(hero.tile(), Vector2i(13, 11)), 1, "by the village well")
 
 
 func test_world_steps_all_zones_on_one_clock() -> void:
