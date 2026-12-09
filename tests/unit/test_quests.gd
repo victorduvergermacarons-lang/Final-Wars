@@ -265,4 +265,21 @@ func test_every_giver_and_hand_in_is_placed_once() -> void:
 			else:
 				assert_lte(placed.get(npc_id, 0), 1, "%s: %s stands in one place at most" % [qid, npc_id])
 	assert_false(db.npcs.has(&"maren_voss"), "one Maren Voss, in Millbrook")
+	assert_eq(db.quests[&"act1_05_beasts_on_the_farms"].turn_in_npc(), &"maren_voss_field",
+			"1-05 is handed in to Maren Voss by Millbrook's fields")
+
+
+## 1-05 shows on the Guild Board as soon as 1-04 is done (2026-12-08 playtest: its
+## level 14 hid it from a level-12 party).
+func test_beasts_on_the_farms_follows_grain_for_deepcut_on_the_guild_board() -> void:
+	var h := Hero.new()
+	h.level = 12
+	var q: QuestDef = db.quests[&"act1_05_beasts_on_the_farms"]
+	assert_eq(q.giver, &"guild_board")
+	for done in [&"act1_01_guild_comes_to_millbrook", &"act1_02_applicants_wanted"]:
+		h.quest_state[String(done)] = {"state": "done"}
+	assert_eq(QuestLog.can_accept(h, q), "prerequisite", "not before 1-04")
+	h.quest_state["act1_04_grain_for_deepcut"] = {"state": "done"}
+	assert_eq(QuestLog.can_accept(h, q), "", "right after 1-04, at the level 1-04 needs")
+	assert_eq(QuestLog.npc_marker(h, {q.id: q}, &"guild_board"), "!")
 	assert_eq(db.quests[&"act1_02_applicants_wanted"].giver, &"maren_voss_field", "1-02 from Maren in Millbrook")
