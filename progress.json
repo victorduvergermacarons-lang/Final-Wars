@@ -17199,6 +17199,679 @@
       "preview": [
         "art/PL-01/PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north_2026-12-09_preview.gif"
       ]
+    },
+    "CL-08-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-1_2026-12-09_1.png",
+        "art/CL-08/CL-08-1_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 29.882102489471436
+      }
+    },
+    "CL-08-2": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-2_2026-12-09_1.png",
+        "art/CL-08/CL-08-2_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 21.27294111251831
+      }
+    },
+    "CL-08-3": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-3_2026-12-09_1.png",
+        "art/CL-08/CL-08-3_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 32.244221925735474
+      }
+    },
+    "CL-08-4": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-4_2026-12-09_1.png",
+        "art/CL-08/CL-08-4_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 29.918747901916504
+      }
+    },
+    "CL-08-5": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-5_2026-12-09_1.png",
+        "art/CL-08/CL-08-5_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 25.593350172042847
+      }
+    },
+    "CL-08-6": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-6_2026-12-09_1.png",
+        "art/CL-08/CL-08-6_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 13.815532207489014
+      }
+    },
+    "CL-08-7": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-7_2026-12-09_1.png",
+        "art/CL-08/CL-08-7_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 27.86606502532959
+      }
+    },
+    "CL-08-8": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-8_2026-12-09_1.png",
+        "art/CL-08/CL-08-8_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 13.818357229232788
+      }
+    },
+    "CL-08-9": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-9_2026-12-09_1.png",
+        "art/CL-08/CL-08-9_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 27.373968839645386
+      }
+    },
+    "CL-08-10": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-10_2026-12-09_1.png",
+        "art/CL-08/CL-08-10_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 27.76166868209839
+      }
+    },
+    "CL-08-11": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-11_2026-12-09_1.png",
+        "art/CL-08/CL-08-11_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 15.118359804153442
+      }
+    },
+    "CL-08-12": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-12_2026-12-09_1.png",
+        "art/CL-08/CL-08-12_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 32.752466440200806
+      }
+    },
+    "CL-08-13": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-13_2026-12-09_1.png",
+        "art/CL-08/CL-08-13_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 21.38423442840576
+      }
+    },
+    "CL-08-14": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-14_2026-12-09_1.png",
+        "art/CL-08/CL-08-14_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 34.078903675079346
+      }
+    },
+    "CL-08-15": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-15_2026-12-09_1.png",
+        "art/CL-08/CL-08-15_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 31.129584312438965
+      }
+    },
+    "CL-09-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-1_2026-12-09_1.png",
+        "art/CL-09/CL-09-1_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 18.533467531204224
+      }
+    },
+    "CL-09-2": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-2_2026-12-09_1.png",
+        "art/CL-09/CL-09-2_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 32.71742057800293
+      }
+    },
+    "CL-09-3": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-3_2026-12-09_1.png",
+        "art/CL-09/CL-09-3_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 35.92580556869507
+      }
+    },
+    "CL-09-4": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-4_2026-12-09_1.png",
+        "art/CL-09/CL-09-4_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 19.676603317260742
+      }
+    },
+    "CL-09-5": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-5_2026-12-09_1.png",
+        "art/CL-09/CL-09-5_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 86.50459957122803
+      }
+    },
+    "CL-09-6": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-6_2026-12-09_1.png",
+        "art/CL-09/CL-09-6_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 19.850330591201782
+      }
+    },
+    "CL-09-7": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-7_2026-12-09_1.png",
+        "art/CL-09/CL-09-7_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 31.45971155166626
+      }
+    },
+    "CL-09-8": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-8_2026-12-09_1.png",
+        "art/CL-09/CL-09-8_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 19.20424485206604
+      }
+    },
+    "CL-09-9": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-9_2026-12-09_1.png",
+        "art/CL-09/CL-09-9_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 19.436665534973145
+      }
+    },
+    "CL-09-10": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-10_2026-12-09_1.png",
+        "art/CL-09/CL-09-10_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 19.149104595184326
+      }
+    },
+    "CL-09-11": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-11_2026-12-09_1.png",
+        "art/CL-09/CL-09-11_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 25.88030457496643
+      }
+    },
+    "CL-09-12": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-12_2026-12-09_1.png",
+        "art/CL-09/CL-09-12_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 38.66258454322815
+      }
+    },
+    "CL-09-13": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-13_2026-12-09_1.png",
+        "art/CL-09/CL-09-13_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 29.975189685821533
+      }
+    },
+    "CL-09-14": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-14_2026-12-09_1.png",
+        "art/CL-09/CL-09-14_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 33.633363008499146
+      }
+    },
+    "CL-09-15": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-15_2026-12-09_1.png",
+        "art/CL-09/CL-09-15_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 18.573110818862915
+      }
+    },
+    "TR-08-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-1_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-2": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-2_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-3": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-3_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-4": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-4_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-5": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-5_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-6": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-6_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-7": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-7_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-8": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-8_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-9": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-9_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-10": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-10_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-11": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-11_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-12": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-12_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-13": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-13_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-09-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-1_2026-12-09_1.png",
+        "art/TR-09/TR-09-1_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 23.46852159500122
+      }
+    },
+    "TR-09-2": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-2_2026-12-09_1.png",
+        "art/TR-09/TR-09-2_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 18.071940660476685
+      }
+    },
+    "TR-09-3": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-3_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-09-4": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-4_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-09-5": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-5_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "EN-09-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-1_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "EN-09-2": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-2_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "EN-09-3": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-3_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-1_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-2": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-2_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-3": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-3_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-4": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-4_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-5": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-5_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-6": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-6_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-7": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-7_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-1_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-2": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-2_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-3": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-3_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-4": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-4_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-5": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-5_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-6": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-6_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-7": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-7_2026-12-09_1.png",
+        "art/OP-01/OP-01-7_2026-12-09_2.png",
+        "art/OP-01/OP-01-7_2026-12-09_3.png",
+        "art/OP-01/OP-01-7_2026-12-09_4.png",
+        "art/OP-01/OP-01-7_2026-12-09_5.png",
+        "art/OP-01/OP-01-7_2026-12-09_6.png",
+        "art/OP-01/OP-01-7_2026-12-09_7.png",
+        "art/OP-01/OP-01-7_2026-12-09_8.png",
+        "art/OP-01/OP-01-7_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018750006490283543
+      },
+      "preview": [
+        "art/OP-01/OP-01-7_2026-12-09_preview.gif"
+      ]
+    },
+    "FX-17-1": {
+      "date": "2026-12-09",
+      "files": [
+        "art/FX-17/FX-17-1_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
     }
   },
   "failures": {
@@ -17248,42 +17921,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "TR-03-1",
-        "TR-03-2",
-        "TR-03-3",
-        "TR-03-4",
-        "TR-03-5",
-        "TR-03-6",
-        "TR-03-7",
-        "TR-03-8",
-        "TR-03-9",
-        "TR-03-10",
-        "TR-03-11",
-        "VA-04-1",
-        "VA-04-2",
-        "VA-04-3",
-        "VA-04-4",
-        "VA-04-5",
-        "AS-03-1",
-        "AS-03-2",
-        "AS-03-3",
-        "AS-03-4",
-        "AS-03-5",
-        "AS-03-6",
-        "BU-01-1",
-        "BU-01-2",
-        "BU-01-3",
-        "BU-01-4",
-        "BU-01-5",
-        "BU-01-6",
-        "BU-01-7"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -18216,6 +18853,79 @@
         "PL-01-1+water-stance-4-both-arms-swing-up-and-ou@east",
         "PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-east",
         "PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-09",
+      "made": [
+        "CL-08-1",
+        "CL-08-2",
+        "CL-08-3",
+        "CL-08-4",
+        "CL-08-5",
+        "CL-08-6",
+        "CL-08-7",
+        "CL-08-8",
+        "CL-08-9",
+        "CL-08-10",
+        "CL-08-11",
+        "CL-08-12",
+        "CL-08-13",
+        "CL-08-14",
+        "CL-08-15",
+        "CL-09-1",
+        "CL-09-2",
+        "CL-09-3",
+        "CL-09-4",
+        "CL-09-5",
+        "CL-09-6",
+        "CL-09-7",
+        "CL-09-8",
+        "CL-09-9",
+        "CL-09-10",
+        "CL-09-11",
+        "CL-09-12",
+        "CL-09-13",
+        "CL-09-14",
+        "CL-09-15",
+        "TR-08-1",
+        "TR-08-2",
+        "TR-08-3",
+        "TR-08-4",
+        "TR-08-5",
+        "TR-08-6",
+        "TR-08-7",
+        "TR-08-8",
+        "TR-08-9",
+        "TR-08-10",
+        "TR-08-11",
+        "TR-08-12",
+        "TR-08-13",
+        "TR-09-1",
+        "TR-09-2",
+        "TR-09-3",
+        "TR-09-4",
+        "TR-09-5",
+        "EN-09-1",
+        "EN-09-2",
+        "EN-09-3",
+        "NP-12-1",
+        "NP-12-2",
+        "NP-12-3",
+        "NP-12-4",
+        "NP-12-5",
+        "NP-12-6",
+        "NP-12-7",
+        "OP-01-1",
+        "OP-01-2",
+        "OP-01-3",
+        "OP-01-4",
+        "OP-01-5",
+        "OP-01-6",
+        "OP-01-7",
+        "FX-17-1"
       ],
       "failed": [],
       "stopped": ""
