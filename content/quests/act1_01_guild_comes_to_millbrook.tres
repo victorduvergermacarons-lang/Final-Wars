@@ -22,12 +22,13 @@ enemy = &"boar"
 [resource]
 script = ExtResource("2_quest")
 id = &"act1_01_guild_comes_to_millbrook"
-title = "1-01 The Guild Comes to Millbrook"
+title = "1-01 Arrival"
 category = 0
 area = "Millbrook"
 giver = &"maren_voss_field"
+min_level = 10
 objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0"), SubResource("Objective_1")])
-reward_xp = 120
+reward_xp = 350
 reward_gold = 15
 reward_items = Array[ExtResource("3_item")]([ExtResource("item_minor_health_potion"), ExtResource("item_minor_health_potion")])
 element_reward_ids = {

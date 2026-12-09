@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://content/enemies/hollowed_wyrm.tres" id="6_kt83r"]
 [ext_resource type="Resource" path="res://content/enemies/hollow_broodmother.tres" id="7_17kjy"]
 [ext_resource type="Resource" path="res://content/enemies/earth_golem.tres" id="8_b0oim"]
+[ext_resource type="Resource" path="res://content/npcs/brann_shaft.tres" id="11_kt83r"]
 [ext_resource type="Script" path="res://data/defs/zone_decor.gd" id="s_decor"]
 [ext_resource type="Script" path="res://data/defs/zone_edge.gd" id="s_edge"]
 [ext_resource type="Script" path="res://data/defs/enemy_spawn.gd" id="s_enemy_spawn"]
@@ -160,6 +161,11 @@ script = ExtResource("s_landmark")
 name = "The Grey Galleries"
 tile = Vector2i(52, 36)
 
+[sub_resource type="Resource" id="Resource_17kjy"]
+script = ExtResource("s_npc_spawn")
+npc = ExtResource("11_kt83r")
+tile = Vector2i(34, 22)
+
 [resource]
 script = ExtResource("s_zone")
 id = &"silent_shaft"
@@ -173,6 +179,7 @@ exits = Array[ExtResource("s_exit")]([SubResource("exit_0"), SubResource("exit_1
 landmarks = Array[ExtResource("s_landmark")]([SubResource("landmark_0"), SubResource("landmark_1"), SubResource("landmark_2"), SubResource("Resource_jy60o"), SubResource("Resource_fpujt")])
 decor = Array[ExtResource("s_decor")]([SubResource("decor_0"), SubResource("decor_1"), SubResource("decor_2"), SubResource("decor_3"), SubResource("decor_4")])
 cleared_exit = SubResource("exit_way_out")
+npcs = Array[ExtResource("s_npc_spawn")]([SubResource("Resource_17kjy")])
 tileset = &"iso_basic"
 terrain_rows = PackedStringArray("        hhhh                                                      ", "       cbbbb                                                      ", "       cbbbb                                   cfcecffecccffcfcccf", "       cbbbb                                   aaaaaaaaaaaaaaaaaaf", "       cbbbb                 ccececccfccfcfcc  aaaaaaaaaaaaaaaaaac", "       cbbbb cccccccc        cbbbbbbbbbbbbbb   aaaaaaaaaeaaaaaaaaf", "       cbbbb bbbbaaa         cbbbaaaaaabbbbb   aaaaaaaaaaaaaaaaaac", "       cgbbbbbbaaaaa         cbbbaaaaaabbbbb   aaaacaaaaaaaaaaaaac", "       cbbgbbbaaaaaa         ebcbaaaaaabbcbb   aaaaaaaaaaaaaaaaaae", "       cgbbbbbbaaaaa         cbbbaaaaaabbbbb   aaaaaaaaaaaaaaaaaac", "       cgbbbgbgbbbbb         cbbbaaaaaabbbbb   aaaaaaaaaaaaaaaaaac", "ccccccccgggbadbbbbbb        bbbbbbaabbbbbbbb   aaaaaaaaaaaaaaaaaaf", "cggggggbggbbbdbbbbbb        bbbbbbbbbbbbbbbb  bbaaaaaaaaaaaaaaaaac", "cggggggggggdddccbb          bbbgbbbbbbbbgbbbbbbbaaaaaaaaaaaaaaaaaf", "cgggggggggbbbbccbg          bbbgebbbebbbbbbbbbbbaaaaaaaaaaaaaaaaae", "cggggggggggbbbccbb          bibgbbbbbbbbbbbb  bbaaaaaaaaaaaaaaaaae", "cccccgggggggbbccba          bbbbbbbbbbbbbbbb   aaaaaaaaaaaaaaaaaaf", "     ccgbggggggggaaab   abbbbbggaaceb          aaaaaaaaaaaaaaaaaaf", "       cbbbggggggaadb   ggbbbbggaaecb          aaaaaaaaaaaaaaaaaaf", "        ccccccbbbaaab   bgbibbbgaaecb          aaaaaaaaaaaaaaaaaac", "             cbbbaaab   dbbibbggabbbbbbibb     aaaaaaaaaaaaaaaaaaf", "             cccccaab c bbbbbbgbabbbbbbibbb    aaaacaaaaaaaaaaaaaf", "                 cbbb   ggbgggbgggggbbbbbbb    aaaaaaaaaaaaaaaaaae", "                  ccc   ggggbgbggbbgbbbbbbb    aaaaaaaaacaaaaaaaae", "                        ebbebbeeebbbbbbbbbb    aaaaaaaaaaaaaaaaaac", "                        cccccccccbbbbbbbbbb    aaaaaaaaaaaaaaaaaac", "                               cccccbbbcccc    ceffeceeaaacccccece", "                         cccccccccccbbbccccc          caaac       ", "                         cbcbcbbbbccbbbbccbcc         caaac       ", "                         cbbiiibibbiibbbbbbbc         caaac       ", "                         cbibbbibibbibibbbibc         caaac       ", "                         ccbbaaaabiibbbbbiibc         caaac       ", "                         ccbbaaaabbibbbibbbbc         caaac       ", "                         cbbbaaaabiiibibbiiccccccccccccaaaccccccc ", "                         ccibaaaabbibbibbbibcaaaaacaaaacaacaaccac ", "                         cbbbbbbbbbbibbbbbibcaaaaaaaaaaaaaaaaaaac ", "                         cbibbbibbibibbbbbaaaaaaaaaaaaaaaaaaaaaac ", "                         ccbbbibbbbbbbbbbiaaaaaaaaaaaaaaaaaccaaac ", "                         cbibbbbbiibbbbbibaaaaaaaccaaaaaaaaaaaaac ", "                         ccbbbbbbibibibbbibccaaaaaaaaaaaaaaaaaaac ", "                         ccbbbbbbbbibbbbbbbccaaaaaaaaaaaaaaaaaaac ", "                         cbbbbccccccbcbbcbbcaaaaaaaaaaaaaaaaaaaac ", "                         cccccc    cccccccccaaaaaaaaaccaaaaaaaaac ", "                                           ccaaaaaaaaaaaaaaaaccac ", "                                           caaaaaaaaaaaaaaaaaaaac ", "                                           ccaaaaaaaaaaaaaaaaaaac ", "                                            caaaaaccccaaccaccaccc ", "                                            ccccccc  cccccccccc   ", "                                                                  ", "                                                                  ")
 terrain_legend = {

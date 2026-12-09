@@ -25,9 +25,9 @@ category = 0
 area = "The Crossing"
 giver = &"maren_voss"
 prerequisites = Array[StringName]([&"act1_01_guild_comes_to_millbrook"])
-min_level = 2
+min_level = 10
 objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0"), SubResource("Objective_1")])
-reward_xp = 150
+reward_xp = 300
 reward_gold = 20
 element_reward_ids = {
 "earth": [&"quarrymans_hood"],

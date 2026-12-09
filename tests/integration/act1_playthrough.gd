@@ -12,7 +12,7 @@ extends RefCounted
 ## Shaft, the dungeon, and the end of the act).
 const ORDER := [&"act1_01_guild_comes_to_millbrook", &"act1_02_applicants_wanted",
 		&"act1_03_wells_for_the_windsteppe", &"act1_side_the_white_death", &"act1_04_grain_for_deepcut",
-		&"act1_side_shift_bell", &"act1_05_fever_in_millbrook", &"act1_06_recognition",
+		&"act1_side_shift_bell", &"act1_05_beasts_on_the_farms", &"act1_06_recognition",
 		&"act1_side_pins_on_the_map", &"act1_07_the_silent_shaft"]
 const LOOP_LIMIT := 400
 
@@ -34,7 +34,9 @@ func _init(p_db, size: int, seed: int = 11) -> void:
 	# Dungeons need three; a smaller party plays with the testing setting.
 	world.rules.dungeon_testing = size < world.rules.dungeon_min_party
 	for i in size:
-		party.append(world.add_saved_hero(CharacterData.new_character("Hero%d" % (i + 1), db.heroes[&"adventurer"]), db))
+		# Multiplayer characters: Act I runs from level 10 to 20 (2026-12-09).
+		party.append(world.add_saved_hero(CharacterData.new_character("Hero%d" % (i + 1), db.heroes[&"adventurer"],
+				null, null, &"multiplayer", db.rules), db))
 
 
 func leader() -> Hero:
@@ -57,12 +59,19 @@ func npc(zone_id: StringName, npc_id: StringName) -> Npc:
 	return null
 
 
-## A zone where `enemy_id` is placed (the first one found, sorted by id).
+## The zone whose `enemy_id` spawns are nearest the party's level (Act I's wolves
+## in Millbrook's fields, not Greenfields' level-1 ones), the first by id on a tie.
 func zone_of_enemy(enemy_id: StringName) -> StringName:
+	var best := &""
+	var best_gap := 1 << 30
 	for zid in world.zone_ids():
-		if world.zone(zid).enemies().any(func(e): return e.def.id == enemy_id and not e.temporary):
-			return zid
-	return &""
+		for e in world.zone(zid).enemies():
+			if e.def.id == enemy_id and not e.temporary:
+				var gap := absi(e.level - leader().level)
+				if gap < best_gap:
+					best = zid
+					best_gap = gap
+	return best
 
 
 ## Puts hero `h` on (or next to) `near` in zone `zone_id` (a dungeon: the party's
@@ -234,10 +243,10 @@ func _kill_until(enemy_id: StringName, done: Callable) -> bool:
 		if done.call():
 			return true
 		var target: Enemy = null
-		for e in sim.enemies():
-			if e.def.id == enemy_id and e.alive and not e.evading:
+		for e in sim.enemies(): # the one nearest the party's level
+			if e.def.id == enemy_id and e.alive and not e.evading and (target == null
+					or absi(e.level - leader().level) < absi(target.level - leader().level)):
 				target = e
-				break
 		if target == null:
 			gather(zid, sim.zone.hero_spawns[0])
 			world.advance(5.0) # wait for a respawn

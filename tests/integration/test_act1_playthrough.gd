@@ -2,15 +2,16 @@ extends GutTest
 ## Act I from start to finish (milestones 3 and 4): every quest played in order,
 ## through the intents a client sends, by one hero (with the dungeon testing
 ## setting) and by a party of four (the others joining each quest through the
-## co-op prompt), from 1-01 to the Silent Shaft, the Foreman, the end-of-act screen
-## and the walk home to the Crossing. A party reaches about level 10 before the
-## Silent Shaft and about 12 after it; a solo hero levels the same way (enemies
-## scale with the party, and so does their XP).
+## co-op prompt), from 1-01 to the Silent Shaft, the Earth Golem, the end-of-act screen
+## and the walk home to the Crossing. Multiplayer characters start at level 10; a
+## party reaches about level 17 before the Silent Shaft and 20 after it (Act I rework,
+## 2026-12-09); a solo hero levels the same way (enemies scale with the party, and so
+## does their XP).
 
 const ContentDBScript := preload("res://autoload/content_db.gd")
-## Level the party reaches before the Silent Shaft (about 10) and after it (about 12).
-const BEFORE_SHAFT := [9, 11]
-const FINAL_LEVEL := [11, 13]
+## Level the party reaches before the Silent Shaft (about 17) and after it (20).
+const BEFORE_SHAFT := [16, 18]
+const FINAL_LEVEL := [20, 20]
 ## How many of Act1Playthrough.ORDER are played (all of them: the level checks
 ## apply once every quest is in).
 const PLAYED := 10
@@ -50,7 +51,7 @@ func _check_end_of_act(run: Act1Playthrough) -> void:
 		return
 	for entry in run.log:
 		if entry[0] == &"act1_06_recognition" or entry[0] == &"act1_side_pins_on_the_map":
-			assert_between(entry[3], BEFORE_SHAFT[0], BEFORE_SHAFT[1], "about level 10 before the Silent Shaft")
+			assert_between(entry[3], BEFORE_SHAFT[0], BEFORE_SHAFT[1], "about level 17 before the Silent Shaft")
 	assert_false(run.act_end.is_empty(), "the end-of-act screen opens")
 	assert_eq(run.act_end.get("act", 0), 1)
 	assert_eq(run.act_end.get("party", []).size(), run.party.size(), "it shows the whole party")
@@ -76,7 +77,7 @@ func test_solo_hero_completes_act1() -> void:
 		assert_true(QuestLog.is_done(hero, id), "%s done" % id)
 	gut.p("solo: level %d, %d XP in all" % [hero.level, run.total_xp(hero)])
 	if PLAYED == Act1Playthrough.ORDER.size():
-		assert_between(hero.level, FINAL_LEVEL[0], FINAL_LEVEL[1], "about level 12 at the end of Act I")
+		assert_between(hero.level, FINAL_LEVEL[0], FINAL_LEVEL[1], "level 20 at the end of Act I")
 
 
 func test_party_of_four_completes_act1() -> void:
@@ -85,7 +86,7 @@ func test_party_of_four_completes_act1() -> void:
 		for id in _quests():
 			assert_true(QuestLog.is_done(h, id), "%s: %s done" % [h.display_name, id])
 		if PLAYED == Act1Playthrough.ORDER.size():
-			assert_between(h.level, FINAL_LEVEL[0], FINAL_LEVEL[1], "%s: about level 12" % h.display_name)
+			assert_between(h.level, FINAL_LEVEL[0], FINAL_LEVEL[1], "%s: level 20" % h.display_name)
 	assert_eq(run.party.map(func(h): return h.level).max(), run.party.map(func(h): return h.level).min(),
 			"the whole party levels together")
 	gut.p("party: level %d, %d XP each" % [run.leader().level, run.total_xp(run.leader())])

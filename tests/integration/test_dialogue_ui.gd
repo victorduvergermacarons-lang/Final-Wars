@@ -82,7 +82,7 @@ func test_dialogue_shows_the_speaker_and_follows_choices() -> void:
 func _ready_for_trials(h: Hero) -> void:
 	for id in [&"act1_01_guild_comes_to_millbrook", &"act1_02_applicants_wanted"]:
 		h.quest_state[String(id)] = {"state": "done"}
-	h.level = 3
+	h.level = 15
 
 
 func test_a_quest_board_offers_quests_with_the_files_answers() -> void:
@@ -115,16 +115,15 @@ func test_coop_bubble_and_quest_prompt() -> void:
 	await wait_physics_frames(3)
 	assert_true(hud.client.live_bubbles().has(board.id), "I see a bubble over the board Bob reads")
 	assert_false(hud.dialogue.visible, "Bob's conversation isn't mine")
-	session.world.submit(bob.id, {"type": "accept_quest", "npc": board.id, "quest": &"act1_05_fever_in_millbrook"})
+	session.world.submit(bob.id, {"type": "accept_quest", "npc": board.id, "quest": &"act1_05_beasts_on_the_farms"})
 	await wait_physics_frames(3)
 	await wait_process_frames(2)
 	assert_true(hud.quest_prompt.visible, "the quest is offered to me too")
-	assert_eq(hud.quest_prompt.current_quest(), &"act1_05_fever_in_millbrook")
+	assert_eq(hud.quest_prompt.current_quest(), &"act1_05_beasts_on_the_farms")
 	assert_string_contains(hud.quest_prompt._text.text, "Bob")
 	me.move.place(Vector2i(30, 20)) # far from the board: Join works anyway
 	hud.quest_prompt._join()
 	await wait_physics_frames(3)
 	await wait_process_frames(2)
-	assert_true(QuestLog.is_active(me, &"act1_05_fever_in_millbrook"), "joined")
-	assert_eq(me.bag.count_of(ContentDB.items[&"fever_draught"]), 3, "with the draughts to deliver")
+	assert_true(QuestLog.is_active(me, &"act1_05_beasts_on_the_farms"), "joined")
 	assert_false(hud.quest_prompt.visible)
