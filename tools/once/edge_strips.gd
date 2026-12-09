@@ -13,6 +13,18 @@ const ZONES := {
 	"wilds": ["heartland", "canopy", "hedgerow"],
 	"deepcut_road": ["bedrun", "rock", "rock"],
 	"deepcut": ["bedrun", "rock", "rock"],
+	# Act II, Tidereach: the Heartland pieces stand in (no Tidereach strips drawn yet;
+	# docs/missing-art.md). Lunhaven's borders are open river and the dungeons'
+	# are cave walls: no strips there.
+	"blackwater_run": ["heartland", "canopy", "ivy", "moss"],
+	"river_lowlands": ["heartland", "canopy", "ivy", "moss"],
+	"weaverfall": ["heartland", "ivy", "canopy", "moss"],
+	"canopy_walk": ["heartland", "canopy", "canopy", "moss"],
+	"moonwave_estuary": ["heartland", "ivy", "canopy", "moss"],
+	"moonwater_lagoon": ["heartland", "canopy", "ivy", "moss"],
+	"ark_landing": ["heartland", "ivy", "canopy", "moss"],
+	"glowfen_ponds": ["heartland", "ivy", "ivy", "moss"],
+	"cleared_lands": ["heartland", "mixed", "rock", "torn_earth"],
 }
 
 var edit: ZoneEdit
@@ -78,7 +90,7 @@ func _zone(id: String, tilesets: Dictionary) -> void:
 				if not ts.is_water_terrain(z.terrain_at(t)):
 					var ground := z.terrain_at(f)
 					if ts.is_water_terrain(ground) or not ts.terrain_walkable(ground):
-						ground = "grass" if conf[0] == "heartland" else "red_earth"
+						ground = conf[3] if conf.size() > 3 else ("grass" if conf[0] == "heartland" else "red_earth")
 					edit.paint_terrain([t], ground)
 				edit.set_height([t], edit.height_at(f))
 				edit.paint_prop([t], "")

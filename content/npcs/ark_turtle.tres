@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/npc_def.gd" id="1_npc"]
+[ext_resource type="Resource" path="res://content/creatures/ark_turtle_art.tres" id="art"]
+
+[resource]
+script = ExtResource("1_npc")
+id = &"ark_turtle"
+display_name = "The Ark Turtle"
+faction = 5
+art = ExtResource("art")

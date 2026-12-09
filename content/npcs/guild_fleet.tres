@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/npc_def.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/props/tidereach/TR-08-10.png" id="spr"]
+
+[resource]
+script = ExtResource("1_npc")
+id = &"guild_fleet"
+display_name = "Guild Fleet"
+kind = 3
+faction = 1
+max_hp = 2600.0
+phys_def = 40.0
+mag_def = 30.0
+sprite = ExtResource("spr")

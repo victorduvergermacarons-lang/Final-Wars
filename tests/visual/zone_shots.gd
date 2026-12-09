@@ -16,6 +16,18 @@ const VIEWS := {
 	&"tidereach_shore": [Vector2i(9, 7)],
 	&"greenfields": [Vector2i(15, 15), Vector2i(8, 4)],
 	&"wilds": [Vector2i(20, 20), Vector2i(12, 5), Vector2i(4, 14)],
+	&"blackwater_run": [Vector2i(35, 6), Vector2i(44, 24)],
+	&"lunhaven": [Vector2i(31, 30), Vector2i(12, 12), Vector2i(31, 6)],
+	&"river_lowlands": [Vector2i(38, 28)],
+	&"weaverfall": [Vector2i(23, 20)],
+	&"canopy_walk": [Vector2i(31, 24)],
+	&"moonwave_estuary": [Vector2i(44, 30)],
+	&"moonwater_lagoon": [Vector2i(32, 32)],
+	&"ark_landing": [Vector2i(15, 15)],
+	&"glowfen_ponds": [Vector2i(24, 24)],
+	&"cleared_lands": [Vector2i(30, 28)],
+	&"drowned_dig": [Vector2i(32, 22), Vector2i(48, 20)],
+	&"moon_tide": [Vector2i(32, 20)],
 	&"silent_shaft": [Vector2i(33, 15), Vector2i(12, 14), Vector2i(36, 12), Vector2i(38, 23), Vector2i(55, 15), Vector2i(35, 34), Vector2i(53, 40)],
 }
 

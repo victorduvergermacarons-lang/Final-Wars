@@ -30,7 +30,7 @@ def quads(path):
 
 def sheet(path, names, category, kind, walk, extra=None):
     q = quads(path)
-    return [add(q[i], n + " (%s)" % path.split("/")[-1].split("_")[0], category, kind, walk, extra=extra)
+    return [add(q[i], n + " (%s)" % path.split("/")[-1].split("_")[0].replace(".png", ""), category, kind, walk, extra=extra)
             for i, n in enumerate(names) if n]
 
 T = cat["terrains"]; P = cat["props"]
@@ -42,6 +42,7 @@ T["swamp_moss"] = {"tiles": [g[0]], "fill": "mud"}
 T["marsh"] = {"tiles": g[1:], "fill": "mud"}
 w = sheet("art/TR-01/TR-01-3_2026-11-29_1.png", ["Black water 1", "Black water 2", "Black water 3", "Black water 4"], "water", "block", False, {"drop": 4})
 T["black_water"] = {"tiles": w}
+T["channel"] = {"tiles": w, "walkable": True}  # the shallow lane boats sail down (2-01)
 c = sheet("art/TR-01/TR-01-4_2026-11-29_1.png", ["Clay bank", "Clay bank, dark", "Boardwalk on stilts 1", "Boardwalk on stilts 2"], "ground", "block", True)
 T["clay"] = {"tiles": c[:2], "fill": "mud"}
 T["boardwalk"] = {"tiles": c[2:]}
@@ -76,7 +77,7 @@ for src in (86, 87, 88, 89):
             if al:
                 l = (r + gg + b) / 3
                 px[x, y] = (int(150 + l * 0.42), int(170 + l * 0.33), int(185 + l * 0.27), al)
-    ww.append(add(a, "White water (placeholder: recolour of tile %d)" % src, "water", "block", False, {"drop": 4}))
+    ww.append(add(a, "White water (placeholder: recolour of tile %d)" % src, "water", "block", False, extra={"drop": 4}))
 T["white_water"] = {"tiles": ww, "animation": "white_ripple"}
 cat["animations"]["white_ripple"] = {"frames": ww, "fps": 8}
 def dumps(d):

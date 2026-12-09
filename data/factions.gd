@@ -10,6 +10,7 @@ enum Id {
 	BEDRUN,
 	VAEL,
 	NONE, ## Objects, boards, shrines: no one's.
+	TIDEREACH, ## The river folk of Tidereach (Act II).
 }
 
 const NAMES := {
@@ -19,6 +20,7 @@ const NAMES := {
 	Id.BEDRUN: "Bedrun",
 	Id.VAEL: "Vael",
 	Id.NONE: "",
+	Id.TIDEREACH: "Tidereach",
 }
 
 const COLORS := {
@@ -28,6 +30,7 @@ const COLORS := {
 	Id.BEDRUN: Color(0.8, 0.6, 0.18), # ochre
 	Id.VAEL: Color(0.68, 0.85, 1.0), # pale blue
 	Id.NONE: Color(0.72, 0.6, 0.42), # wood
+	Id.TIDEREACH: Color(0.2, 0.72, 0.62), # sea green
 }
 
 

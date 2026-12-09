@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/npc_def.gd" id="1_npc"]
+[ext_resource type="Resource" path="res://content/creatures/healer_frog_art.tres" id="art"]
+
+[resource]
+script = ExtResource("1_npc")
+id = &"healer_frog"
+display_name = "Healer Frog"
+faction = 5
+art = ExtResource("art")
