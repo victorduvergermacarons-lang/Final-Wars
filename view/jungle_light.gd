@@ -40,6 +40,12 @@ var gaps: Array = [] # {x, y, w, ph}: art px, ground plane
 var mist_puffs: Array = [] # {x, y, r, vx, ph}
 var flies: Array = [] # {x, y, ph, sp}
 var _dark := {} # actor id -> eased 0..1 (how far under a canopy)
+## Spatial indexes (cell -> items), so a frame only looks at what is near the screen.
+const CELL := 128.0 # art px
+var _canopy_cells := {} # Vector2i -> Array of canopy indices (cells of CELL x S world px)
+var _gap_cells := {}
+var _mist_cells := {}
+var _fly_cells := {}
 var _last_ms := -1
 var _grade: Node2D
 var _vignette: Node2D
@@ -120,10 +126,50 @@ func setup(zone: ZoneDef, grid: GridModel, water_at: Callable, art: TileArt = nu
 		for i in int(round(def.firefly_count * area)):
 			if trees.is_empty():
 				break
-			var t: Vector2 = trees[rng.randi() % trees.size()] / S
+			var t: Vector2 = (trees[rng.randi() % trees.size()] - _origin) / S
 			flies.append({"x": t.x + (rng.randf() - 0.5) * 90.0, "y": t.y + (rng.randf() - 0.5) * 40.0 - 8.0,
 					"ph": rng.randf() * TAU, "sp": 0.5 + rng.randf() * 0.6})
+	_build_index()
 	_build_nodes()
+
+
+func _build_index() -> void:
+	for i in canopies.size():
+		var r: Rect2 = canopies[i]
+		var c0 := Vector2i((r.position / (CELL * S)).floor())
+		var c1 := Vector2i((r.end / (CELL * S)).floor())
+		for cy in range(c0.y, c1.y + 1):
+			for cx in range(c0.x, c1.x + 1):
+				var c := Vector2i(cx, cy)
+				if not _canopy_cells.has(c):
+					_canopy_cells[c] = []
+				_canopy_cells[c].append(i)
+	_gap_cells = _index(gaps)
+	_mist_cells = _index(mist_puffs)
+	_fly_cells = _index(flies)
+
+
+static func _index(items: Array) -> Dictionary:
+	var out := {}
+	for it in items:
+		var c := Vector2i(floori(it.x / CELL), floori(it.y / CELL))
+		if not out.has(c):
+			out[c] = []
+		out[c].append(it)
+	return out
+
+
+## The items of `index` in the cells touching `seen` (art px).
+static func _near(index: Dictionary, seen: Rect2) -> Array:
+	var out := []
+	var c0 := Vector2i(floori(seen.position.x / CELL), floori(seen.position.y / CELL))
+	var c1 := Vector2i(floori(seen.end.x / CELL), floori(seen.end.y / CELL))
+	for cy in range(c0.y, c1.y + 1):
+		for cx in range(c0.x, c1.x + 1):
+			var c := Vector2i(cx, cy)
+			if index.has(c):
+				out.append_array(index[c])
+	return out
 
 
 func active() -> bool:
@@ -332,7 +378,8 @@ func unit_modulate(id: int, feet: Vector2, ground_h: float) -> Color:
 	var k: float = _dark.get(id, 0.0)
 	var g := feet + Vector2(0, ground_h * Iso.LEVEL_H)
 	var under := 0.0
-	for r in canopies:
+	for i in _canopy_cells.get(Vector2i((g / (CELL * S)).floor()), []):
+		var r: Rect2 = canopies[i]
 		if g.x > r.position.x and g.x < r.end.x and g.y - 20.0 > r.position.y and g.y - 36.0 < r.end.y:
 			under = 1.0
 			break
@@ -633,7 +680,7 @@ func _px(x: float, y: float) -> Vector2:
 func _draw_pools(node: Node2D) -> void:
 	var t := _time()
 	var seen := _seen(40.0)
-	for g in gaps:
+	for g in _near(_gap_cells, seen):
 		if not seen.has_point(Vector2(g.x, g.y)) or not g.get("pool", true):
 			continue
 		var p := 0.75 + 0.25 * sin(t * 0.6 + g.ph)
@@ -649,8 +696,7 @@ func _draw_shafts(node: Node2D) -> void:
 	var t := _time()
 	var seen := _seen(340.0)
 	var reach := def.shaft_reach
-	for i in gaps.size():
-		var g: Dictionary = gaps[i]
+	for g: Dictionary in _near(_gap_cells, seen):
 		if not seen.has_point(Vector2(g.x, g.y)):
 			continue
 		var p := 0.75 + 0.25 * sin(t * 0.6 + g.ph)
@@ -692,7 +738,7 @@ func _draw_mist(node: Node2D) -> void:
 		return
 	var t := _time()
 	var seen := _seen(140.0)
-	for m in mist_puffs:
+	for m in _near(_mist_cells, seen):
 		var mx: float = m.x + sin(t * 0.05 * m.vx + m.ph) * 40.0
 		var my: float = m.y + sin(t * 0.07 + m.ph) * 4.0
 		if not seen.has_point(Vector2(mx, my)):
@@ -706,7 +752,7 @@ func _draw_mist(node: Node2D) -> void:
 func _draw_flies(node: Node2D) -> void:
 	var t := _time()
 	var seen := _seen(24.0)
-	for f in flies:
+	for f in _near(_fly_cells, seen):
 		if not seen.has_point(Vector2(f.x, f.y)):
 			continue
 		var fx: float = f.x + sin(t * 0.3 * f.sp + f.ph) * 16.0 + sin(t * 1.1 + f.ph) * 2.0
