@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="e"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="d"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="h"]
+
+[sub_resource type="Resource" id="hb"]
+script = ExtResource("h")
+shape = 7
+radius = 1.0
+
+[sub_resource type="Resource" id="a"]
+script = ExtResource("e")
+damage_type = 1
+base_amount = -1.0
+power = 0.2
+can_crit = false
+
+[resource]
+script = ExtResource("d")
+id = &"jet_scorch"
+display_name = "Jet Propulsion"
+description = "Flying on Jet Propulsion: the jets scorch enemies right below you."
+max_range = 0
+mana_cost = 0.0
+on_gcd = false
+requires_line_of_sight = false
+targeting = 4
+hitbox = SubResource("hb")
+effects = Array[ExtResource("e")]([SubResource("a")])
+tree = "Fire"
+tier = 3

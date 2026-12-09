@@ -122,6 +122,36 @@ func test_jet_propulsion_flies_then_lands_on_walkable_ground() -> void:
 	assert_true(world.grid.is_walkable(hero.tile()))
 
 
+func test_jet_propulsion_scorches_enemies_right_below() -> void:
+	# PT-17 (2026-12-08 playtest): the jets hurt enemies under the flying hero, a little
+	# each second (about Burning Ground's rate); enemies further off aren't touched.
+	foe.move.place(hero.tile() + Vector2i(1, 0))
+	var def := EnemyDef.new()
+	def.id = &"far_dummy"
+	def.stats = StatBlock.make({Stat.Id.HP: 5000})
+	def.aggro_radius = 0
+	def.immobile = true
+	var far := world.add_enemy(def, hero.tile() + Vector2i(4, 0))
+	assert_eq(_cast("F11"), AbilityResolver.Result.OK)
+	world.advance(2.1)
+	assert_true(hero.buffs.is_flying(world.now))
+	var lost := _lost(foe)
+	assert_gt(lost, 0.0, "the enemy below is scorched")
+	assert_lt(lost, 40.0, "a modest amount (two or three ticks)")
+	assert_eq(_lost(far), 0.0, "not one 4 tiles off")
+	var scorch: AbilityDef = ContentDB.buffs[&"jet_propulsion"].aura_ability
+	assert_almost_eq(ContentDB.buffs[&"jet_propulsion"].aura_tick_seconds, 1.0, 0.001, "every second")
+	assert_almost_eq(scorch.effects[0].power, 0.2, 0.001)
+
+
+func test_jet_propulsion_flies_standing_up_in_every_facing() -> void:
+	# PT-17: as on the fire branches, the hero stands (idle / run, 8 facings) lifted on
+	# the jets; the bend_flight sheet (lying flat, south-west and south-east only) is off.
+	var art: CreatureArtDef = load("res://content/heroes/pl01_art.tres")
+	assert_false(art.buff_anims.has("jet_propulsion"), "no flight loop while flying")
+	assert_true(art.ability_anim(&"F11").is_empty(), "no flight animation on the cast")
+
+
 func test_phoenix_kick_lands_a_tile_short_and_hits_around_when_it_lands() -> void:
 	foe.move.place(Vector2i(10, 5))
 	assert_eq(_cast("F15", foe), AbilityResolver.Result.OK)
