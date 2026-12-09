@@ -67,6 +67,7 @@ func _rejected(events: Array) -> Array:
 
 
 func test_rowans_chain_end_to_end() -> void:
+	hero.level = 12 # Rowan's and Maren's quests are level 12 since 2026-12-09 (playtest)
 	assert_eq(QuestLog.npc_marker(hero, db.quests, &"rowan"), "!")
 	assert_eq(_rejected(_talk_to(&"rowan", {"type": "accept_quest", "quest": &"bandit_camp"})), ["prerequisite"])
 
@@ -105,7 +106,7 @@ func test_goblin_fetishes_drop_only_on_the_quest() -> void:
 	_kill(&"goblin_shaman", 2)
 	assert_eq(hero.bag.count_of(fetish), 0, "no fetishes without the quest")
 	world.advance(31.0) # respawn
-	hero.level = 2
+	hero.level = 12
 	_talk_to(&"maren", {"type": "accept_quest", "quest": &"goblin_fetishes"})
 	assert_true(QuestLog.is_active(hero, &"goblin_fetishes"))
 	for i in 30:

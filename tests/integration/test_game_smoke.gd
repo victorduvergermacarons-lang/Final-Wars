@@ -134,7 +134,8 @@ func test_solo_game_runs_with_hud() -> void:
 	assert_false(hud.vendor_window.visible, "shop closes with the conversation")
 
 	# Captain Rowan offers a quest ("!"); accept it through the dialogue buttons.
-	await wait_process_frames(1)
+	hero.level = 12 # his quests are level 12 since 2026-12-09 (playtest)
+	await wait_process_frames(3)
 	assert_eq(game.client.npc_markers.get(&"rowan"), "!", "Rowan has a quest")
 	hero.move.place(Vector2i(10, 27))
 	hero.face(Vector2i.RIGHT)

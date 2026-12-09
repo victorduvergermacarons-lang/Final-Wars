@@ -23,13 +23,13 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 | [2-06 The Holdouts: Enforce the Deal](#2-06-the-holdouts-enforce-the-deal) | Main | 28 | Moonwater Lagoon | Guild Factor Pell (Lunhaven) | 4800 | 240 |
 | [2-06 The Holdouts: Stand Firm](#2-06-the-holdouts-stand-firm) | Main | 28 | The Cleared Lands | Grandmother Ysel (Ark Landing) | 4800 | 240 |
 | [2-07 The Drowned Dig](#2-07-the-drowned-dig) | Main | 31 | The Drowned Dig | Sela (Lunhaven) | 6000 | 400 |
-| [Wolves at the Gate](#wolves-at-the-gate) | Side | 1 | Greenfields | Captain Rowan (Millbrook) | 120 | 20 |
-| [Word to Hilda](#word-to-hilda) | Side | 1 | Millbrook | Old Ottilie (Millbrook) → Hilda the Trader (Millbrook) | 40 | 5 |
-| [Goblin Fetishes](#goblin-fetishes) | Side | 2 | Greenfields | Old Ottilie (Millbrook) | 180 | 25 |
-| [The Bandit Camp](#the-bandit-camp) | Side | 2 | Greenfields | Captain Rowan (Millbrook) | 220 | 30 |
+| [Goblin Fetishes](#goblin-fetishes) | Side | 12 | Greenfields | Old Ottilie (Millbrook) | 550 | 30 |
+| [The Bandit Camp](#the-bandit-camp) | Side | 12 | Greenfields | Captain Rowan (Millbrook) | 600 | 35 |
 | [The White Death](#the-white-death) | Side | 12 | Windsteppe | Saran (Windsteppe) | 500 | 30 |
+| [Wolves at the Gate](#wolves-at-the-gate) | Side | 12 | Greenfields | Captain Rowan (Millbrook) | 450 | 25 |
+| [Word to Hilda](#word-to-hilda) | Side | 12 | Millbrook | Old Ottilie (Millbrook) → Hilda the Trader (Millbrook) | 250 | 15 |
 | [Shift Bell](#shift-bell) | Side | 13 | Deepcut | Mine Board (Deepcut) → Miner Ostrik (Deepcut) | 550 | 45 |
-| [The Beast of Greenfields](#the-beast-of-greenfields) | Side | 14 | Greenfields | Captain Rowan (Millbrook) | 500 | 60 |
+| [The Beast of Greenfields](#the-beast-of-greenfields) | Side | 14 | Greenfields | Captain Rowan (Millbrook) | 1200 | 70 |
 | [Pins on the Map](#pins-on-the-map) | Side | 15 | The Crossing | Guild Board (The Crossing) → Warden Iska Dorne (The Crossing) | 900 | 40 |
 
 ## 1-01 Arrival
@@ -262,36 +262,14 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 
 > The Guild's river station at the mouth of the estuary is gone. Not burned: dragged under, the whole platform, crew and all, in one night. The fishers say the Riverwyrm rose. The River's Mother. She hasn't been seen in two hundred years. Pell has the station's divers' map. There's a way down through the wreck into what's left. I need you to go and finish it, before she takes Lunhaven's piers next. Take your strongest friends.
 
-## Wolves at the Gate
-
-- **Id:** `wolves_at_the_gate` (`content/quests/wolves_at_the_gate.tres`)
-- **Side quest**, level 1, Greenfields
-- **Giver:** Captain Rowan (Millbrook); **hand in:** Captain Rowan (Millbrook)
-- **Objectives:**
-  - Kill: 4 × Wolf ("Wolves slain")
-- **Rewards:** 120 XP, 20 gold
-
-> Wolves have been taking sheep right outside the east gate. Thin the pack: four should teach them.
-
-## Word to Hilda
-
-- **Id:** `word_to_hilda` (`content/quests/word_to_hilda.tres`)
-- **Side quest**, level 1, Millbrook
-- **Giver:** Old Ottilie (Millbrook); **hand in:** Hilda the Trader (Millbrook)
-- **Objectives:**
-  - Talk: Hilda the Trader (Millbrook) ("Tell Hilda about the herbs")
-- **Rewards:** 40 XP, 5 gold, 2 × Minor Health Potion
-
-> Hilda at the stall has been asking after my herbs. Tell her the frost got them this year, would you? My knees won't carry me there.
-
 ## Goblin Fetishes
 
 - **Id:** `goblin_fetishes` (`content/quests/goblin_fetishes.tres`)
-- **Side quest**, level 2, Greenfields
+- **Side quest**, level 12, Greenfields
 - **Giver:** Old Ottilie (Millbrook); **hand in:** Old Ottilie (Millbrook)
 - **Objectives:**
   - Collect: 5 × Goblin Fetish ("Goblin Fetishes")
-- **Rewards:** 180 XP, 25 gold
+- **Rewards:** 550 XP, 30 gold
   - Choice of one: Iron Helm, Swift Boots, Hunter's Shortbow
 
 > The goblin shamans on the western hill carve fetishes that sour the wells. Bring me five and I'll see them burned.
@@ -299,13 +277,13 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 ## The Bandit Camp
 
 - **Id:** `bandit_camp` (`content/quests/bandit_camp.tres`)
-- **Side quest**, level 2, Greenfields
+- **Side quest**, level 12, Greenfields
 - **Giver:** Captain Rowan (Millbrook); **hand in:** Captain Rowan (Millbrook)
 - **Needs first:** Wolves at the Gate
 - **Objectives:**
   - Reach: within 2 tiles of (22, 20) in Greenfields ("Find the bandit camp")
   - Kill: 2 × Bandit Brute ("Bandit Brutes broken")
-- **Rewards:** 220 XP, 30 gold
+- **Rewards:** 600 XP, 35 gold
 
 > Those wolves were fleeing something. Scouts saw bandits camped at the southern end of Greenfields, across the river. Find their camp (look for the red banner) and break their two brutes.
 
@@ -322,6 +300,28 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 - **Rewards:** 500 XP, 30 gold, 3 × Minor Health Potion
 
 > The cold is killing what's left of the herds, and the clan with them. Bring me iron wolf pelts to line the gers, four will do, and take these stores to Elder Tsaga. The Guild sent them; she'll want them from Guild hands.
+
+## Wolves at the Gate
+
+- **Id:** `wolves_at_the_gate` (`content/quests/wolves_at_the_gate.tres`)
+- **Side quest**, level 12, Greenfields
+- **Giver:** Captain Rowan (Millbrook); **hand in:** Captain Rowan (Millbrook)
+- **Objectives:**
+  - Kill: 4 × Wolf ("Wolves slain")
+- **Rewards:** 450 XP, 25 gold
+
+> Wolves have been taking sheep right outside the east gate. Thin the pack: four should teach them.
+
+## Word to Hilda
+
+- **Id:** `word_to_hilda` (`content/quests/word_to_hilda.tres`)
+- **Side quest**, level 12, Millbrook
+- **Giver:** Old Ottilie (Millbrook); **hand in:** Hilda the Trader (Millbrook)
+- **Objectives:**
+  - Talk: Hilda the Trader (Millbrook) ("Tell Hilda about the herbs")
+- **Rewards:** 250 XP, 15 gold, 2 × Minor Health Potion
+
+> Hilda at the stall has been asking after my herbs. Tell her the frost got them this year, would you? My knees won't carry me there.
 
 ## Shift Bell
 
@@ -345,7 +345,7 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 - **Needs first:** The Bandit Camp
 - **Objectives:**
   - Kill: 1 × Old Grizzlehide ("Old Grizzlehide slain")
-- **Rewards:** 500 XP, 60 gold
+- **Rewards:** 1200 XP, 70 gold
   - Choice of one: Scorch Scroll, Frost Shard Scroll, Pillar Scroll, Featherstep Scroll
 - **Sets world flag:** `grizzlehide_slain`
 

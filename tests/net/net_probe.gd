@@ -65,6 +65,8 @@ func _run_host(port: int, players: int) -> void:
 	# Co-op: the host takes Rowan's quest; the guests in town are offered it
 	# and join over the network (once the last one to join is listening).
 	await get_tree().create_timer(1.0).timeout
+	for h in world.heroes():
+		h.level = 12 # Rowan's quests are level 12 since 2026-12-09 (playtest)
 	game.session.send_intent({"type": "accept_quest", "npc": board.id, "quest": QUEST})
 	var joined_quest := {}
 	get_tree().process_frame.connect(func():
