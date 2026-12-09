@@ -34,6 +34,8 @@ var level: int = 1
 var temporary := false
 ## Seconds from death to respawn for this one (< 0 = its type's respawn_seconds).
 var respawn_seconds := -1.0
+## EnemySpawn.once: the world flag its death sets ("" = it respawns as usual).
+var once_flag := ""
 ## Wandering (EnemyDef.wander_radius): it grazes until this time, then walks to
 ## `wander_goal`; < 0 = not rolled yet.
 var wander_at := -1.0
