@@ -11,6 +11,10 @@ extends RefCounted
 
 const ZC := 13.0
 const PXC := 1.4
+## Fire Punch's (and Blazing Combo's punches') flame starts this far below the chest
+## (reference px): at the fist on the punch frames (hand ~17 art px up, the chest 20),
+## its rising flame no longer sitting over the shoulder (2026-12-08 playtest: "too high").
+const PUNCH_Z := -4.0
 
 
 static func sec_f(e: FireEffect, s: float) -> int:
@@ -91,7 +95,7 @@ static func step(e: FireEffect, sim: FireSim) -> void:
 			if ct < L:
 				var k := minf(1.0, float(ct) / float(L - 1))
 				var r := 3.0 + 3.5 * k
-				sim.emit(s, HX + ax * r, HY + ay * r, ax, ay, float(p.prad), float(p.temp), float(p.launch))
+				sim.emit(s, HX + ax * r, HY + ay * r, ax, ay, float(p.prad), float(p.temp), float(p.launch), 0.0, PUNCH_Z)
 		"kick":
 			var L := kick_len(p)
 			if ct < L:
@@ -108,7 +112,8 @@ static func step(e: FireEffect, sim: FireSim) -> void:
 					var k := minf(1.0, float(c) / float(L - 1))
 					var r := 3.0 + 3.5 * k
 					var sd := -1.2 if h == 1 else 1.2
-					sim.emit(s, HX + ax * r + pxv * sd, HY + ay * r + pyv * sd, ax, ay, float(pp.prad), float(pp.temp), float(pp.launch))
+					sim.emit(s, HX + ax * r + pxv * sd, HY + ay * r + pyv * sd, ax, ay, float(pp.prad), float(pp.temp), float(pp.launch),
+							0.0, PUNCH_Z)
 			var c2 := ct - 2 * gap_f(p)
 			if c2 >= 0 and c2 < LK:
 				_kick_emit(e, sim, e.p_kick, c2, ax, ay)

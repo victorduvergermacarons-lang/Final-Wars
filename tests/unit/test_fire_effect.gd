@@ -101,3 +101,16 @@ func test_a_new_cast_takes_the_window_of_a_look_that_is_only_fading() -> void:
 	assert_eq(e.slot, fading.slot, "the fading look's")
 	assert_false(fe.effects.has(fading))
 	assert_eq(FireEffects.evicted, evicted + 1)
+
+
+func test_fire_punch_flame_starts_at_the_fist() -> void:
+	# PT-16 (2026-12-08 playtest: the flame sat too high on the hero). The punch's flame
+	# starts below the chest, just under the fist on the punch frames, as drawn.
+	var art: CreatureArtDef = load("res://content/heroes/pl01_art.tres")
+	var hands: Dictionary = art.hand_points["fire_punch"]
+	var lowest := INF
+	for dir in hands:
+		lowest = minf(lowest, float(hands[dir].y))
+	var drawn := (FireKinds.ZC + FireKinds.PUNCH_Z) * 1.55 # art px above the feet
+	assert_lt(FireKinds.PUNCH_Z, 0.0, "below the chest")
+	assert_between(drawn, lowest - 4.0, lowest, "at or just under the lowest fist (%.1f art px)" % lowest)
