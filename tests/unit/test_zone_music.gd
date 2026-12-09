@@ -1,7 +1,7 @@
 extends GutTest
 ## What plays in every zone, for each context (2026-11-21): Millbrook and Greenfields
 ## have their own track, the Crossing its own, the Silent Shaft its dungeon track (the
-## Foreman's fight keeps it until his boss file exists), the Windsteppe and Tidereach
+## Golem's fight keeps it until its boss file exists), the Windsteppe and Tidereach
 ## their region's explore tracks; the draft plays on the title screen and where nothing
 ## else fits. "keep" = whatever already plays carries on.
 
@@ -61,11 +61,11 @@ func test_the_new_tracks_are_imported_and_loop() -> void:
 		assert_true(t.loop)
 
 
-func test_the_foreman_track_takes_over_once_its_file_exists() -> void:
+func test_the_golem_track_takes_over_once_its_file_exists() -> void:
 	var shaft: ZoneDef = ContentDB.zones[&"silent_shaft"]
-	var boss: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"boss_foreman")[0]
+	var boss: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"boss_golem")[0]
 	var stand_in := boss.duplicate()
 	stand_in.file = "res://audio/music/music_idle_draft.ogg" # stands in for the missing file
 	audio.tracks.append(stand_in)
-	assert_eq(_play(C.BOSS, shaft), &"boss_foreman", "the boss track wins in his fight")
+	assert_eq(_play(C.BOSS, shaft), &"boss_golem", "the boss track wins in its fight")
 	assert_eq(_play(C.DUNGEON, shaft), &"dungeon_silentshaft", "the dungeon track otherwise")

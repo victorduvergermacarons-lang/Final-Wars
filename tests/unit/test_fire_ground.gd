@@ -65,7 +65,7 @@ func test_the_same_zone_is_taken_once_and_a_second_one_inside_shares_the_window(
 
 
 func test_zones_that_dont_burn_are_ignored() -> void:
-	fe.sync_ground([_zone("grey_heart_pulse", [Vector2i(5, 5)], 10.0)], 4.0, null, zone)
+	fe.sync_ground([_zone("wyrm_emerge", [Vector2i(5, 5)], 10.0)], 4.0, null, zone)
 	assert_eq(fe.effects.size(), 0)
 
 

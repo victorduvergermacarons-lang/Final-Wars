@@ -256,6 +256,9 @@ func _apply_actor(a: Actor, d: Dictionary) -> void:
 		(a as Enemy).state = d.state as Enemy.State
 		(a as Enemy).died_at = d.get("died_at", -1.0)
 		(a as Enemy).invulnerable = d.get("invulnerable", false)
+		var wake: Array = d.get("wake", [false, -1.0])
+		(a as Enemy).dormant = bool(wake[0])
+		(a as Enemy).woke_at = float(wake[1])
 		var burrow: Array = d.get("burrow", [])
 		(a as Enemy).burrow_phase = StringName(burrow[0]) if burrow.size() == 3 else &""
 		if burrow.size() == 3:

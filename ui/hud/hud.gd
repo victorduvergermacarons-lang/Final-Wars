@@ -698,7 +698,7 @@ func _on_events(events: Array) -> void:
 			"escort_started", "escort_arrived", "escort_failed":
 				_on_escort_event(e)
 			"boss_defeated":
-				client.say("The Grey Heart shatters, and the Foreman falls with it. Footsteps on the stair: someone is coming down.")
+				client.say("The Golem crumbles into the rock it came from. Footsteps on the stair: someone is coming down.")
 				var npc_def: NpcDef = ContentDB.npcs.get(_victory_npc_id(e))
 				if npc_def != null:
 					client.bubble(int(e.get("npc", -1)), ContentDB.dialogue.text("npc.%s.greeting" % npc_def.id, "…"))

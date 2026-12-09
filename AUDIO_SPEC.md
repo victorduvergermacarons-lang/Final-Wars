@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-354 keys, 13 with a file, 341 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+345 keys, 13 with a file, 332 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -413,50 +413,41 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_burrowing_wyrm_gravel_spit_hit` | Gravel Spit lands on someone | **missing** |
 | `creature_burrowing_wyrm_hurt` | Burrowing Wyrm takes damage | **missing** |
 | `creature_burrowing_wyrm_step` | Burrowing Wyrm moves one tile (paws, wings...) | **missing** |
+| `creature_earth_golem_adds` | Earth Golem splits the floor: Hollowed Wyrmling climb out of the cracks | **missing** |
+| `creature_earth_golem_aggro` | Earth Golem starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_earth_golem_death` | Earth Golem dies | **missing** |
+| `creature_earth_golem_enrage` | Earth Golem enrages (Hollow Fury, phase 3) | **missing** |
+| `creature_earth_golem_hurl` | Hurl is used | **missing** |
+| `creature_earth_golem_hurl_hit` | Hurl lands on someone | **missing** |
+| `creature_earth_golem_hurt` | Earth Golem takes damage | **missing** |
+| `creature_earth_golem_patience` | Earth Golem turns to still stone (Patience) | **missing** |
+| `creature_earth_golem_phase` | Earth Golem enters a new phase of the fight (phases 2 and 3) | **missing** |
+| `creature_earth_golem_reset` | Earth Golem goes back to the start of its phase (after a party wipe) | **missing** |
+| `creature_earth_golem_step` | Earth Golem moves one tile (paws, wings...) | **missing** |
+| `creature_earth_golem_stone_fist` | Stone Fist is used | **missing** |
+| `creature_earth_golem_stone_fist_hit` | Stone Fist lands on someone | **missing** |
+| `creature_earth_golem_wake` | Earth Golem rises from its rubble (the fight begins) | **missing** |
+| `creature_earth_golem_wall` | Earth Golem raises a wall of earth against a hero far off | **missing** |
 | `creature_fen_skirmisher_aggro` | Fen Skirmisher starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_fen_skirmisher_death` | Fen Skirmisher dies | **missing** |
 | `creature_fen_skirmisher_hurt` | Fen Skirmisher takes damage | **missing** |
 | `creature_fen_skirmisher_quick_slash` | Quick Slash is used | **missing** |
 | `creature_fen_skirmisher_quick_slash_hit` | Quick Slash lands on someone | **missing** |
 | `creature_fen_skirmisher_step` | Fen Skirmisher moves one tile (paws, wings...) | **missing** |
-| `creature_foreman_aggro` | The Foreman starts a fight (spots a hero, or is attacked first) | **missing** |
-| `creature_foreman_death` | The Foreman dies | **missing** |
-| `creature_foreman_enrage` | The Foreman enrages (Grey Fury, phase 3) | **missing** |
-| `creature_foreman_ground_slam` | Ground Slam is used | **missing** |
-| `creature_foreman_ground_slam_hit` | Ground Slam lands on someone | **missing** |
-| `creature_foreman_hurled_sunstone` | Hurled Sunstone is used | **missing** |
-| `creature_foreman_hurled_sunstone_hit` | Hurled Sunstone lands on someone | **missing** |
-| `creature_foreman_hurt` | The Foreman takes damage | **missing** |
-| `creature_foreman_mine_cart_charge` | Mine-Cart Charge is used | **missing** |
-| `creature_foreman_mine_cart_charge_hit` | Mine-Cart Charge lands on someone | **missing** |
-| `creature_foreman_phase` | The Foreman enters a new phase of the fight (phases 2 and 3) | **missing** |
-| `creature_foreman_pick_hammer` | Pick-Hammer is used | **missing** |
-| `creature_foreman_pick_hammer_hit` | Pick-Hammer lands on someone | **missing** |
-| `creature_foreman_reset` | The Foreman goes back to the start of its phase (after a party wipe) | **missing** |
-| `creature_foreman_step` | The Foreman moves one tile (paws, wings...) | **missing** |
 | `creature_goblin_shaman_aggro` | Goblin Shaman starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_goblin_shaman_death` | Goblin Shaman dies | **missing** |
 | `creature_goblin_shaman_hurt` | Goblin Shaman takes damage | **missing** |
 | `creature_goblin_shaman_shadow_bolt` | Shadow Bolt is used | **missing** |
 | `creature_goblin_shaman_shadow_bolt_hit` | Shadow Bolt lands on someone | **missing** |
 | `creature_goblin_shaman_step` | Goblin Shaman moves one tile (paws, wings...) | **missing** |
-| `creature_grey_heart_aggro` | The Grey Heart starts a fight (spots a hero, or is attacked first) | **missing** |
-| `creature_grey_heart_break` | The Grey Heart breaks and the fight is won | **missing** |
-| `creature_grey_heart_death` | The Grey Heart dies | **missing** |
-| `creature_grey_heart_hurt` | The Grey Heart takes damage | **missing** |
-| `creature_grey_heart_pulse` | The Grey Heart pulses: adds climb out, the floor turns grey | **missing** |
-| `creature_grey_husk_aggro` | Grey Husk starts a fight (spots a hero, or is attacked first) | **missing** |
-| `creature_grey_husk_death` | Grey Husk dies | **missing** |
-| `creature_grey_husk_hollow_rake` | Hollow Rake is used | **missing** |
-| `creature_grey_husk_hollow_rake_hit` | Hollow Rake lands on someone | **missing** |
-| `creature_grey_husk_hurt` | Grey Husk takes damage | **missing** |
-| `creature_grey_husk_step` | Grey Husk moves one tile (paws, wings...) | **missing** |
-| `creature_grey_overseer_aggro` | Grey Overseer starts a fight (spots a hero, or is attacked first) | **missing** |
-| `creature_grey_overseer_death` | Grey Overseer dies | **missing** |
-| `creature_grey_overseer_hurt` | Grey Overseer takes damage | **missing** |
-| `creature_grey_overseer_overseer_s_crush` | Overseer's Crush is used | **missing** |
-| `creature_grey_overseer_overseer_s_crush_hit` | Overseer's Crush lands on someone | **missing** |
-| `creature_grey_overseer_step` | Grey Overseer moves one tile (paws, wings...) | **missing** |
+| `creature_hollow_broodmother_aggro` | Hollow Brood-Mother starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_hollow_broodmother_bite` | Bite is used | **missing** |
+| `creature_hollow_broodmother_bite_hit` | Bite lands on someone | **missing** |
+| `creature_hollow_broodmother_death` | Hollow Brood-Mother dies | **missing** |
+| `creature_hollow_broodmother_gravel_spit` | Gravel Spit is used | **missing** |
+| `creature_hollow_broodmother_gravel_spit_hit` | Gravel Spit lands on someone | **missing** |
+| `creature_hollow_broodmother_hurt` | Hollow Brood-Mother takes damage | **missing** |
+| `creature_hollow_broodmother_step` | Hollow Brood-Mother moves one tile (paws, wings...) | **missing** |
 | `creature_hollowed_wyrm_aggro` | Hollowed Wyrm starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_hollowed_wyrm_bite` | Bite is used | **missing** |
 | `creature_hollowed_wyrm_bite_hit` | Bite lands on someone | **missing** |
@@ -465,12 +456,12 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_hollowed_wyrm_gravel_spit_hit` | Gravel Spit lands on someone | **missing** |
 | `creature_hollowed_wyrm_hurt` | Hollowed Wyrm takes damage | **missing** |
 | `creature_hollowed_wyrm_step` | Hollowed Wyrm moves one tile (paws, wings...) | **missing** |
-| `creature_human_husk_aggro` | Human Husk starts a fight (spots a hero, or is attacked first) | **missing** |
-| `creature_human_husk_death` | Human Husk dies | **missing** |
-| `creature_human_husk_hollow_rake` | Hollow Rake is used | **missing** |
-| `creature_human_husk_hollow_rake_hit` | Hollow Rake lands on someone | **missing** |
-| `creature_human_husk_hurt` | Human Husk takes damage | **missing** |
-| `creature_human_husk_step` | Human Husk moves one tile (paws, wings...) | **missing** |
+| `creature_hollowed_wyrmling_aggro` | Hollowed Wyrmling starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_hollowed_wyrmling_bite` | Bite is used | **missing** |
+| `creature_hollowed_wyrmling_bite_hit` | Bite lands on someone | **missing** |
+| `creature_hollowed_wyrmling_death` | Hollowed Wyrmling dies | **missing** |
+| `creature_hollowed_wyrmling_hurt` | Hollowed Wyrmling takes damage | **missing** |
+| `creature_hollowed_wyrmling_step` | Hollowed Wyrmling moves one tile (paws, wings...) | **missing** |
 | `creature_iron_wolf_aggro` | Iron Wolf starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_iron_wolf_bite` | Bite is used | yes |
 | `creature_iron_wolf_bite_hit` | Bite lands on someone | **missing** |

@@ -117,3 +117,12 @@ enum Look { DIAMOND, CRYSTAL }
 @export var emerge_seconds: float = 1.4
 @export var emerge_levels: int = 1
 @export var emerge_raise_seconds: float = 15.0
+
+@export_group("Summons")
+## In a fight it calls summon_count of these every summon_every seconds (the
+## first after half that), at most summon_max alive at once. Summons are
+## temporary: they don't respawn, and die with it.
+@export var summon_enemy: EnemyDef
+@export var summon_every: float = 12.0
+@export var summon_count: int = 2
+@export var summon_max: int = 4

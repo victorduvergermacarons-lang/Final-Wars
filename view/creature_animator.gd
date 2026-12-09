@@ -211,6 +211,11 @@ func _pick(actor: Actor, art: CreatureArtDef, t: float) -> Dictionary:
 	if not actor.alive:
 		_attacks.erase(actor.id)
 		return _death_frame(actor as Enemy, art, t, dir) if actor is Enemy else {}
+	if actor is Enemy and (actor as Enemy).dormant and art.sheets.has("spawn"):
+		return {"anim": "spawn", "dir": dir, "frame": 0} # rubble, waiting
+	if actor is Enemy and (actor as Enemy).woke_at >= 0.0 and art.sheets.has("spawn") \
+			and t - (actor as Enemy).woke_at < art.frame_count("spawn") / art.anim_fps("spawn"):
+		return _once(art, "spawn", dir, t - (actor as Enemy).woke_at, true)
 	if actor is Enemy and (actor as Enemy).burrow_phase != &"":
 		return _burrow_frame(actor as Enemy, art, t, dir)
 	var attack := _attack_frame(actor as Enemy, art, t) if actor is Enemy else {}

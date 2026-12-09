@@ -199,14 +199,10 @@ func _on_events(events: Array) -> void:
 				var b = _actor(e.source)
 				if b is Enemy:
 					_play_on(SoundCatalog.creature_key(b.def.id, "reset"), b)
-			"heart_pulse":
-				var h = _actor(e.source)
-				if h is Enemy:
-					_play_on(SoundCatalog.creature_key(h.def.id, "pulse"), h)
-			"boss_defeated":
-				var h = _actor(e.get("heart", -1))
-				if h is Enemy:
-					_play_on(SoundCatalog.creature_key(h.def.id, "break"), h)
+			"boss_wake", "boss_patience", "boss_wall", "boss_adds":
+				var b = _actor(e.source)
+				if b is Enemy:
+					_play_on(SoundCatalog.creature_key(b.def.id, str(e.type).trim_prefix("boss_")), b)
 			"party_wipe":
 				Audio.play(&"world_party_wipe")
 			"wipe_respawn":

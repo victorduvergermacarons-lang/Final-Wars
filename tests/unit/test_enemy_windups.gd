@@ -18,8 +18,8 @@ func test_quick_bites_keep_a_short_warning() -> void:
 
 
 func test_boss_telegraphs_keep_their_warning() -> void:
-	assert_eq(ContentDB.abilities[&"foreman_slam"].telegraph_seconds, 1.0)
-	assert_eq(ContentDB.abilities[&"foreman_charge"].windup_seconds, 1.1)
+	assert_eq(ContentDB.abilities[&"golem_fist"].windup_seconds, 0.8)
+	assert_eq(ContentDB.abilities[&"wyrm_emerge"].telegraph_seconds, 1.0)
 	assert_eq(ContentDB.abilities[&"sunfire_breath"].windup_seconds, 0.8)
 	assert_eq(ContentDB.abilities[&"searing_dive"].windup_seconds, 1.0)
 

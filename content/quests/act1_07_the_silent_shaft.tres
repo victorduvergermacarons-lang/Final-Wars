@@ -25,8 +25,8 @@ radius = 2
 [sub_resource type="Resource" id="Objective_2"]
 script = ExtResource("1_obj")
 kind = 0
-text = "Break the Grey Heart"
-enemy = &"grey_heart"
+text = "Bring down the Earth Golem"
+enemy = &"earth_golem"
 
 [sub_resource type="Resource" id="Objective_3"]
 script = ExtResource("1_obj")

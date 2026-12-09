@@ -104,6 +104,8 @@ static func _find_aggro_target(world: WorldSim, enemy: Enemy) -> Actor:
 
 
 static func _fight(world: WorldSim, enemy: Enemy) -> void:
+	if enemy.dormant:
+		return # a boss still asleep: its encounter wakes it first
 	if enemy.def.training_dummy:
 		_stand_as_dummy(world, enemy)
 		return
@@ -118,6 +120,8 @@ static func _fight(world: WorldSim, enemy: Enemy) -> void:
 		return
 
 	var seen := world.perceived_tile(target, enemy.def.reaction_seconds)
+	if enemy.def.summon_enemy != null:
+		_summon(world, enemy, target)
 	if enemy.def.emerge_ability != null and _burrower(world, enemy, target, seen):
 		return
 	# Mid-attack (cast bar showing) an enemy stands still: moving would cancel it.
@@ -180,6 +184,33 @@ static func _burrower(world: WorldSim, enemy: Enemy, target: Actor, seen: Vector
 		world.emit({"type": "burrow", "source": enemy.id, "at": world.now})
 		return true
 	return false
+
+
+## Calls its brood (EnemyDef.summon_enemy) near itself, every summon_every seconds.
+static func _summon(world: WorldSim, enemy: Enemy, target: Actor) -> void:
+	var def := enemy.def
+	if enemy.summon_at < 0.0:
+		enemy.summon_at = world.now + def.summon_every * 0.5
+	enemy.summoned = enemy.summoned.filter(func(id): return world.get_actor(id) != null and world.get_actor(id).alive)
+	if world.now < enemy.summon_at:
+		return
+	enemy.summon_at = world.now + def.summon_every
+	var called: Array[int] = []
+	for i in def.summon_count:
+		if enemy.summoned.size() >= def.summon_max:
+			break
+		var tile := world.find_free_tile_near(enemy.tile() + Vector2i(1 - 2 * (i % 2), 1))
+		var add := world.add_enemy(def.summon_enemy, tile)
+		add.temporary = true
+		add.level = def.summon_enemy.level
+		add.set_party_size(world.heroes().size(), world.rules)
+		add.state = Enemy.State.COMBAT
+		add.home_tile = tile
+		add.threat.add(target.id, 0.0)
+		enemy.summoned.append(add.id)
+		called.append(add.id)
+	if not called.is_empty():
+		world.emit({"type": "summon", "source": enemy.id, "adds": called})
 
 
 ## A "tunnel" event for each new tile it digs under (the view leaves a dirt trail).

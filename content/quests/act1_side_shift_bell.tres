@@ -14,9 +14,9 @@ npc = &"collapsed_shaft"
 [sub_resource type="Resource" id="Objective_1"]
 script = ExtResource("1_obj")
 kind = 0
-text = "Husks put down"
+text = "Wyrms driven off"
 count = 3
-enemy = &"human_husk"
+enemy = &"burrowing_wyrm"
 
 [sub_resource type="Resource" id="Objective_2"]
 script = ExtResource("1_obj")

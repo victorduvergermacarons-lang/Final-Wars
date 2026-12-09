@@ -1823,9 +1823,11 @@ func _handle_requests() -> void:
 					_finish_cast(owner, r.ability, attacker, null, CastResolver.Pay.FREE)
 
 
-## Raises `tiles` by `levels` until `until` (a wyrm's emerge throwing its tile up).
-func raise_terrain(source: int, tiles: Array, levels: int, until: float, ability: StringName) -> void:
-	_raise_terrain({"source": source, "tiles": tiles, "levels": levels, "blocks": false,
+## Raises `tiles` by `levels` until `until` (a wyrm's emerge throwing its tile up,
+## the Golem's earth walls: `blocks` makes them walls).
+func raise_terrain(source: int, tiles: Array, levels: int, until: float, ability: StringName,
+		blocks := false) -> void:
+	_raise_terrain({"source": source, "tiles": tiles, "levels": levels, "blocks": blocks,
 			"until": until, "ability": ability})
 
 
@@ -3331,6 +3333,12 @@ func _on_death(actor: Actor) -> void:
 			enemy.threat.remove(actor.id)
 	elif actor is Enemy:
 		var enemy := actor as Enemy
+		for id in enemy.summoned: # its brood dies with it
+			var add := get_actor(id) as Enemy
+			if add != null and add.alive:
+				add.die()
+				add.respawn_at = now
+		enemy.summoned.clear()
 		var earners: Array[Hero] = []
 		for id in enemy.threat.ids():
 			var h: Hero = _heroes.get(id)

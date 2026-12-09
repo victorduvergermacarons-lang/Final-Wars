@@ -4,9 +4,8 @@
 
 [resource]
 script = ExtResource("1_buff")
-id = &"greyed"
-display_name = "Greyed"
-duration_seconds = 1.0
-step_cooldown_multiplier = 1.5
-mana_regen_percent = -3.0
-is_debuff = true
+id = &"golem_fury"
+display_name = "Hollow Fury"
+duration_seconds = 3600.0
+cooldown_multiplier = 0.85
+damage_dealt_multiplier = 1.3

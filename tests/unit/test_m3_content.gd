@@ -129,7 +129,7 @@ func test_loot_quests_and_vendor_point_at_tree_items() -> void:
 				drops[entry.item.id] = entry.item
 	assert_gt(drops.size(), 5, "scrolls drop across Act I")
 	# Stance rework (2026-11-23, user decision): only tier-1 scrolls drop or are given
-	# during Act I; the Foreman (beating the Silent Shaft) drops the first tier-2 ones.
+	# during Act I; the Earth Golem (beating the Silent Shaft) drops the first tier-2 ones.
 	for e in db.enemies.values():
 		if e.loot == null:
 			continue
@@ -138,7 +138,7 @@ func test_loot_quests_and_vendor_point_at_tree_items() -> void:
 			if item.tree == "":
 				continue
 			assert_true(item.tree_ability().implemented, "%s drops %s, which works" % [e.id, item.id])
-			assert_eq(item.tier, 2 if e.id == &"foreman" else 1, "%s drops %s (tier %d)" % [e.id, item.id, item.tier])
+			assert_eq(item.tier, 2 if e.id == &"earth_golem" else 1, "%s drops %s (tier %d)" % [e.id, item.id, item.tier])
 	for q in db.quests.values():
 		for item in q.reward_items + q.reward_choices:
 			assert_false(item.retired, "%s rewards nothing retired" % q.id)

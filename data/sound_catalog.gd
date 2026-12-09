@@ -241,13 +241,17 @@ func _collect_keys(content) -> void:
 	_keys[footstep_key("")] = "a hero steps on ground without a known surface"
 	for z in content.zones.values():
 		var enc: BossEncounterDef = z.encounter
-		if enc != null and enc.boss != null and enc.heart != null:
+		if enc != null and enc.boss != null:
 			_keys[creature_key(enc.boss.id, "phase")] = "%s enters a new phase of the fight (phases 2 and 3)" % enc.boss.display_name
 			if enc.enrage_buff != null:
 				_keys[creature_key(enc.boss.id, "enrage")] = "%s enrages (%s, phase 3)" % [enc.boss.display_name, enc.enrage_buff.display_name]
 			_keys[creature_key(enc.boss.id, "reset")] = "%s goes back to the start of its phase (after a party wipe)" % enc.boss.display_name
-			_keys[creature_key(enc.heart.id, "pulse")] = "%s pulses: adds climb out, the floor turns grey" % enc.heart.display_name
-			_keys[creature_key(enc.heart.id, "break")] = "%s breaks and the fight is won" % enc.heart.display_name
+			_keys[creature_key(enc.boss.id, "wake")] = "%s rises from its rubble (the fight begins)" % enc.boss.display_name
+			if enc.patience_buff != null:
+				_keys[creature_key(enc.boss.id, "patience")] = "%s turns to still stone (%s)" % [enc.boss.display_name, enc.patience_buff.display_name]
+			_keys[creature_key(enc.boss.id, "wall")] = "%s raises a wall of earth against a hero far off" % enc.boss.display_name
+			if enc.adds != null:
+				_keys[creature_key(enc.boss.id, "adds")] = "%s splits the floor: %s climb out of the cracks" % [enc.boss.display_name, enc.adds.display_name]
 	_keys[WATER_AMBIENCE] = "water nearby: loops beside rivers, ponds and lakes close to you, a few at once (Ambience bus, OGG, mono; see AudioConfig water_…)"
 	for z in content.zones.values():
 		_keys[ambience_key(z)] = "background loop in %s (Ambience bus, OGG)" % z.display_name

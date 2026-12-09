@@ -1,33 +1,46 @@
 class_name BossEncounterDef
 extends Resource
-## A dungeon boss fight in phases, as data (BossEncounter runs it). The boss and
-## its "heart" are ordinary enemy spawns of the zone, found by their type.
-## Phase 1 from full health; phase 2 below phase_at[0] of the boss's health,
-## phase 3 below phase_at[1]. From phase 2 the heart pulses every
-## pulse_seconds[phase - 1]: it calls `adds` and greys tiles around the heroes
-## (ground zones of grey_zone). In phase 3 the boss gains enrage_buff and the heart
-## can be hurt; the boss can't fall below boss_floor of its health while the heart
-## stands, and breaking the heart ends the fight. A party wipe sends the boss back
-## to the start of its current phase.
+## A dungeon boss fight in phases, as data (BossEncounter runs it). The boss is an
+## ordinary enemy spawn of the zone, found by its type (Act I rework, 2026-12-09:
+## the Earth Golem; the Foreman's heart and greyed ground are gone).
+## - dormant: it lies as rubble until a hero comes within its aggro radius or hits
+##   it, then rises (its spawn animation, wake_seconds) before it fights.
+## - Patience: every patience_every seconds of the fight it turns to still stone for
+##   patience_buff's duration (stunned, takes less damage, throws melee back).
+## - Phase 2 below phase_at[0] of its health: adds climb out of the floor cracks
+##   (crack_tiles) every add_every[phase - 1] seconds.
+## - Phase 3 below phase_at[1]: enrage_buff for the rest of the fight.
+## - Its own moves the encounter decides: stomp_ability when stomp_crowd or more
+##   heroes are within stomp_radius; an earth wall (wall_levels high, 3 wide, for
+##   wall_seconds) between it and a hero farther than wall_min_distance.
+## A party wipe sends it back to the start of its current phase. Killing it ends
+## the fight; victory_npc comes in at victory_tile.
 
 @export var boss: EnemyDef
-@export var heart: EnemyDef
+@export var dormant: bool = true
+@export var wake_seconds: float = 1.5
+@export var patience_buff: BuffDef
+@export var patience_every: float = 20.0
 ## Boss health fractions where phases 2 and 3 begin.
 @export var phase_at: Array[float] = [0.6, 0.25]
-## Seconds between heart pulses, per phase (0 = no pulse).
-@export var pulse_seconds: Array[float] = [0.0, 11.0, 7.0]
 @export var adds: EnemyDef
-## Adds called per pulse, per phase; at most max_adds alive at once.
-@export var adds_per_pulse: Array[int] = [0, 2, 1]
+## Seconds between adds, per phase (0 = none); adds per call, per phase; at most
+## max_adds alive at once.
+@export var add_every: Array[float] = [0.0, 12.0, 0.0]
+@export var adds_per_call: Array[int] = [0, 2, 0]
 @export var max_adds: int = 4
-## Tiles greyed per pulse, per phase (around the heroes).
-@export var grey_tiles_per_pulse: Array[int] = [0, 6, 8]
-## The ground-zone ability greyed tiles apply each tick (slows, drains mana).
-@export var grey_zone: AbilityDef
-@export var grey_seconds: float = 12.0
+## Floor cracks the adds climb out of.
+@export var crack_tiles: Array[Vector2i] = []
 @export var enrage_buff: BuffDef
-@export_range(0.0, 0.5) var boss_floor: float = 0.05
-## Who comes in once the heart is broken (an NPC placed at victory_tile).
+@export var stomp_ability: AbilityDef
+@export var stomp_radius: float = 2.2
+@export var stomp_crowd: int = 2
+@export var stomp_cooldown: float = 10.0
+@export var wall_min_distance: float = 4.0
+@export var wall_cooldown: float = 14.0
+@export var wall_levels: int = 2
+@export var wall_seconds: float = 8.0
+## Who comes in once it falls (an NPC placed at victory_tile).
 @export var victory_npc: NpcDef
 @export var victory_tile: Vector2i = Vector2i.ZERO
 

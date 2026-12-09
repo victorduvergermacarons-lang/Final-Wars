@@ -178,7 +178,7 @@ func _objective(def: QuestDef, i: int) -> bool:
 		QuestObjective.Kind.KILL:
 			var zid := zone_of_enemy(o.enemy)
 			if zid != &"" and world.zone(zid).encounter != null \
-					and world.zone(zid).encounter.def.heart.id == o.enemy:
+					and world.zone(zid).encounter.def.boss.id == o.enemy:
 				return _beat_boss(world.zone(zid))
 			return _kill_until(o.enemy, func(): return _all_have(def, i))
 		QuestObjective.Kind.COLLECT:
@@ -267,34 +267,33 @@ func _pick_up_drops(sim: WorldSim) -> void:
 
 
 ## A boss encounter, short-cut like the other fights but through its phases: the
-## party brings the boss down to each phase's threshold, then breaks the Heart
-## once it opens (phase 3). The party is on both tables, so the kill counts for all.
+## party wakes the Golem, brings it down to each phase's threshold, then fells it.
+## The party is on its table, so the kill counts for all.
 func _beat_boss(sim: WorldSim) -> bool:
 	var enc := sim.encounter
 	var boss := enc.boss(sim)
-	var heart := enc.heart(sim)
 	gather(sim.key, boss.tile() + Vector2i(-3, 0))
 	world.step()
 	for h in party:
 		boss.threat.add(h.id, 1.0)
 	boss.state = Enemy.State.COMBAT
 	world.step()
+	if boss.dormant:
+		return _fail("the Golem didn't wake")
 	for f in [enc.def.phase_at[0] - 0.01, enc.def.phase_at[1] - 0.01]:
 		var hits: Array[Dictionary] = []
 		AbilityResolver.deal_damage(sim.ctx, leader(), boss, &"S01", boss.hp - roundf(boss.stats.hp * f), false, hits)
 		sim._emit_resolved(hits)
 		world.step()
-	if enc.phase != 3 or heart.invulnerable:
+	if enc.phase != 3:
 		return _fail("the boss stayed in phase %d" % enc.phase)
-	for h in party:
-		heart.threat.add(h.id, 1.0)
 	var hits: Array[Dictionary] = []
-	AbilityResolver.deal_damage(sim.ctx, leader(), heart, &"S01", heart.hp + 1.0, false, hits)
+	AbilityResolver.deal_damage(sim.ctx, leader(), boss, &"S01", boss.hp + 1.0, false, hits)
 	sim._emit_resolved(hits)
-	kills += 2
+	kills += 1
 	world.step()
 	if not enc.defeated:
-		return _fail("the Heart didn't end the fight")
+		return _fail("felling the Golem didn't end the fight")
 	return true
 
 

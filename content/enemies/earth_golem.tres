@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="1_ability"]
+[ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="2_enemy"]
+[ext_resource type="Script" path="res://data/defs/stat_block.gd" id="3_stats"]
+[ext_resource type="Resource" path="res://content/loot/earth_golem.tres" id="4_loot"]
+[ext_resource type="Resource" path="res://content/abilities/golem_fist.tres" id="5_fist"]
+[ext_resource type="Resource" path="res://content/abilities/golem_hurl.tres" id="6_hurl"]
+[ext_resource type="Resource" path="res://content/creatures/earth_golem_art.tres" id="7_art"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("3_stats")
+hp = 2800.0
+phys_atk = 32.0
+phys_def = 34.0
+mag_def = 26.0
+accuracy = 8.0
+jump = 2.0
+
+[resource]
+script = ExtResource("2_enemy")
+move_speed = 1.6
+collider_radius = 0.6
+party_hp_per_hero = 0.45
+id = &"earth_golem"
+display_name = "Earth Golem"
+level = 20
+stats = SubResource("Resource_stats")
+abilities = Array[ExtResource("1_ability")]([ExtResource("5_fist"), ExtResource("6_hurl")])
+loot = ExtResource("4_loot")
+leash_radius = 29
+aggro_radius = 3
+reaction_seconds = 0.35
+xp_reward = 2000
+ap_reward = 16
+respawn_seconds = 1e+09
+elite = true
+dungeon_boss = true
+weight = 2
+art = ExtResource("7_art")

@@ -1,0 +1,16 @@
+# Missing art
+
+Placeholders in the game today, and the art that would replace them. Each row: what
+it is, where it is used, its size and facings, and a suggested art code for the art
+bot. Creatures face along the grid diagonals: draw SE and NE; SW and NW are mirrored.
+
+| What | Where it is used | Size and facings | Placeholder now | Suggested code |
+|------|------------------|------------------|-----------------|----------------|
+| Salamander Hound death, back views (NE, NW) | Deepcut, the Road (hound deaths) | 48×48, NE (NW mirrored), 9 frames like AN-05-1 | the SE / SW death | AN-05-4 |
+| Hollowed Wyrm look (grey, cracked hide) | Silent Shaft (Hollowed Wyrms, Brood-Mother, Wyrmlings) | 112×104 cells, the Gold Sandworm's animations (idle, bite, hit, death, burrow, emerge), 8 rows | the sandworm recoloured grey in the game (no cracks) | AN-11-1 |
+| Hollowed Wyrmling (a smaller wyrm) | Silent Shaft (the Brood-Mother's brood, the Golem's adds) | about 64×60 cells, same animations | the full-size Hollowed Wyrm | AN-11-2 |
+| Hollow Brood-Mother (a bigger, older wyrm) | Silent Shaft, the Brood Hollow | about 140×130 cells, same animations plus a summon | the Hollowed Wyrm | BO-04-1 |
+| Wyrm dirt mound and tunnel trail | wherever a wyrm burrows | 32×16 art px tile pieces, a few frames | drawn in code (`WyrmDirt`) in the ground's colour | FX-17-1 |
+| Earth Golem rubble (asleep) | Silent Shaft, the Golem's Chamber | 152×112, SE / NE | the first frame of its spawn animation | BO-05-1 |
+| Earth Golem Patience (stone-still) | Silent Shaft | a still pose or overlay, SE / NE | the idle animation (it is stunned), "Patience" over it | BO-05-2 |
+| Earth Golem earth wall | Silent Shaft | tile pieces like Earth Wall | the raised tiles themselves | FX-17-2 |

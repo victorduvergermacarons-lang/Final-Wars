@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BossEncounterDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/boss_encounter_def.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://content/enemies/earth_golem.tres" id="2_boss"]
+[ext_resource type="Resource" path="res://content/enemies/hollowed_wyrmling.tres" id="3_adds"]
+[ext_resource type="Resource" path="res://content/buffs/golem_patience.tres" id="4_patience"]
+[ext_resource type="Resource" path="res://content/buffs/golem_fury.tres" id="5_fury"]
+[ext_resource type="Resource" path="res://content/abilities/golem_stomp.tres" id="6_stomp"]
+[ext_resource type="Resource" path="res://content/npcs/caedan_shaft.tres" id="7_caedan"]
+
+[resource]
+script = ExtResource("1_enc")
+boss = ExtResource("2_boss")
+dormant = true
+wake_seconds = 1.5
+patience_buff = ExtResource("4_patience")
+patience_every = 20.0
+phase_at = Array[float]([0.6, 0.25])
+adds = ExtResource("3_adds")
+add_every = Array[float]([0.0, 12.0, 0.0])
+adds_per_call = Array[int]([0, 2, 0])
+max_adds = 4
+crack_tiles = Array[Vector2i]([Vector2i(50, 8), Vector2i(62, 8), Vector2i(50, 20), Vector2i(62, 20), Vector2i(56, 23)])
+enrage_buff = ExtResource("5_fury")
+stomp_ability = ExtResource("6_stomp")
+victory_npc = ExtResource("7_caedan")
+victory_tile = Vector2i(50, 14)

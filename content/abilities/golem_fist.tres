@@ -5,31 +5,31 @@
 [ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_sc"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_ab"]
 
-[sub_resource type="Resource" id="Resource_s0_0"]
+[sub_resource type="Resource" id="Resource_scale"]
 script = ExtResource("2_sc")
-coefficient = 1.5
+coefficient = 1.4
 
-[sub_resource type="Resource" id="Resource_fx0"]
+[sub_resource type="Resource" id="Resource_dmg"]
 script = ExtResource("1_fx")
-base_amount = 28.0
-scaling = Array[ExtResource("2_sc")]([SubResource("Resource_s0_0")])
+base_amount = 30.0
+scaling = Array[ExtResource("2_sc")]([SubResource("Resource_scale")])
 
 [sub_resource type="Resource" id="Resource_hitbox"]
 script = ExtResource("hb_script")
 shape = 2
-reach = 1.875
-angle = 80.0
+reach = 2.2
+angle = 100.0
 
 [resource]
 script = ExtResource("3_ab")
-id = &"foreman_pick"
-display_name = "Pick-Hammer"
-description = "A crushing swing of the Foreman's pick-hammer at whoever holds his eye."
+id = &"golem_fist"
+display_name = "Stone Fist"
+description = "The Golem draws back a fist of bedrock and brings it down on the ground in front of it."
 shape = 1
-cooldown_seconds = 2.4
-max_height_difference = 2
-targeting = 1
-windup_seconds = 0.64
-effects = Array[ExtResource("1_fx")]([SubResource("Resource_fx0")])
+cooldown_seconds = 3.0
+max_height_difference = 3
+targeting = 2
+windup_seconds = 0.8
+effects = Array[ExtResource("1_fx")]([SubResource("Resource_dmg")])
 hitbox = SubResource("Resource_hitbox")
 dodgeable = true

@@ -56,6 +56,13 @@ var burrow_at := 0.0
 var emerge_show_at := 0.0
 var burrow_ready_at := 0.0
 var tunnel_last := Vector2i(-9999, -9999)
+## EnemyDef.summon_enemy: when it calls its next ones, and those still out.
+var summon_at := -1.0
+var summoned: Array[int] = []
+## A boss waiting to be woken (BossEncounterDef.dormant): drawn as rubble until a
+## hero comes close or hits it; woke_at = when it rose (host time; -1 = never).
+var dormant := false
+var woke_at := -1.0
 
 
 ## Flying and not knocked down (EnemyDef.grounded_buff).
@@ -127,6 +134,7 @@ func reset_at_spawn() -> void:
 	evading = false
 	burrow_phase = &""
 	burrow_ready_at = 0.0
+	summon_at = -1.0
 	called_by_pack = false
 	threat.clear()
 	buffs.clear()

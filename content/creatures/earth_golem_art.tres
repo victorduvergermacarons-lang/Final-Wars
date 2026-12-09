@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/golem-idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/golem-walk.png" id="3_walk"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/golem-punch.png" id="4_punch"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/golem-hurl.png" id="5_hurl"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/golem-spawn.png" id="6_spawn"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/golem-hit.png" id="7_hit"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/golem-death.png" id="8_death"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/no_shadow/golem-idle.png" id="9_fidle"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/no_shadow/golem-walk.png" id="10_fwalk"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/no_shadow/golem-punch.png" id="11_fpunch"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/no_shadow/golem-hurl.png" id="12_fhurl"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/no_shadow/golem-spawn.png" id="13_fspawn"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/no_shadow/golem-hit.png" id="14_fhit"]
+[ext_resource type="Texture2D" path="res://assets/creatures/earth_golem/no_shadow/golem-death.png" id="15_fdeath"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("2_idle"),
+"walk": ExtResource("3_walk"),
+"punch": ExtResource("4_punch"),
+"hurl": ExtResource("5_hurl"),
+"spawn": ExtResource("6_spawn"),
+"hit": ExtResource("7_hit"),
+"death": ExtResource("8_death"),
+"run": ExtResource("3_walk")
+}
+flash_sheets = {
+"idle": ExtResource("9_fidle"),
+"walk": ExtResource("10_fwalk"),
+"punch": ExtResource("11_fpunch"),
+"hurl": ExtResource("12_fhurl"),
+"spawn": ExtResource("13_fspawn"),
+"hit": ExtResource("14_fhit"),
+"death": ExtResource("15_fdeath"),
+"run": ExtResource("10_fwalk")
+}
+frame_size = Vector2i(152, 112)
+rows = PackedStringArray("sw", "se", "nw", "ne", "s", "e", "n", "w")
+feet = Vector2(76, 84)
+head_y = 22.0
+fps = {
+"death": 8.0,
+"hit": 10.0,
+"hurl": 10.5,
+"idle": 5.76,
+"punch": 8.75,
+"run": 5.76,
+"spawn": 8.0,
+"walk": 5.76
+}
+run_frames_per_tile = 8
+looping = PackedStringArray("idle", "run", "walk")
+timed_abilities = {
+&"golem_fist": ["punch", 7],
+&"golem_hurl": ["hurl", 14]
+}
+recovery_frames = {
+"hurl": 4,
+"punch": 4
+}
+corpse_seconds = 6.0
+fade_seconds = 1.5
+flash_seconds = 0.1
+recolor = true
+recolor_dark = Color(0.13, 0.13, 0.15, 1)
+recolor_mid = Color(0.45, 0.45, 0.47, 1)
+recolor_light = Color(0.8, 0.78, 0.74, 1)
+recolor_strength = 0.8
+recolor_keep_saturation = 0.9
+recolor_center = 0.45
+recolor_contrast = 1.4

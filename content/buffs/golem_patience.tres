@@ -4,8 +4,10 @@
 
 [resource]
 script = ExtResource("1_buff")
-id = &"foreman_fury"
-display_name = "Grey Fury"
-duration_seconds = 3600.0
-cooldown_multiplier = 0.85
-damage_dealt_multiplier = 1.3
+id = &"golem_patience"
+display_name = "Patience"
+duration_seconds = 5.0
+stuns = true
+damage_taken_multiplier = 0.2
+reflect_fraction = 0.3
+melee_only = true

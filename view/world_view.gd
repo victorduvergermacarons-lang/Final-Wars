@@ -1898,8 +1898,14 @@ func _on_events(events: Array) -> void:
 				_float(e.target, "Immune", Color(0.8, 0.82, 0.9), t)
 			"boss_phase":
 				_float(e.source, "Phase %d!" % e.phase, Color(1, 0.6, 0.3), t)
-			"heart_pulse":
-				_float(e.source, "Pulse!", Color(0.75, 0.75, 0.8), t)
+			"boss_wake":
+				_float(e.source, "It wakes!", Color(1, 0.6, 0.3), t)
+			"boss_patience":
+				_float(e.source, "Patience", Color(0.8, 0.82, 0.9), t)
+			"boss_adds":
+				_float(e.source, "The floor splits!", Color(0.75, 0.75, 0.8), t)
+			"summon":
+				_float(e.source, "Brood!", Color(0.75, 0.75, 0.8), t)
 			"whiff":
 				_float(e.source, "Whiff", Color(0.75, 0.75, 0.75), t)
 			"level_up":

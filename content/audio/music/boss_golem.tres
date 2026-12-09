@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_music")
-id = &"boss_foreman"
-display_name = "The Foreman (boss)"
-file = "res://audio/music/music_boss_foreman.ogg"
+id = &"boss_golem"
+display_name = "The Earth Golem (boss)"
+file = "res://audio/music/music_boss_golem.ogg"
 contexts = Array[int]([5])
 zones = Array[StringName]([&"silent_shaft"])

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="hb_script"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_fx"]
+[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_sc"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_ab"]
+[ext_resource type="Resource" path="res://content/buffs/wyrm_emerge_stun.tres" id="4_stun"]
+
+[sub_resource type="Resource" id="Resource_scale"]
+script = ExtResource("2_sc")
+coefficient = 0.9
+
+[sub_resource type="Resource" id="Resource_dmg"]
+script = ExtResource("1_fx")
+base_amount = 18.0
+scaling = Array[ExtResource("2_sc")]([SubResource("Resource_scale")])
+
+[sub_resource type="Resource" id="Resource_stun"]
+script = ExtResource("1_fx")
+kind = 4
+buff = ExtResource("4_stun")
+
+[sub_resource type="Resource" id="Resource_hitbox"]
+script = ExtResource("hb_script")
+shape = 7
+radius = 2.4
+
+[resource]
+script = ExtResource("3_ab")
+id = &"golem_stomp"
+display_name = "Seismic Stomp"
+description = "When heroes crowd it, the Golem stamps: everyone close is thrown off their feet."
+shape = 1
+cooldown_seconds = 10.0
+requires_line_of_sight = false
+targeting = 4
+effects = Array[ExtResource("1_fx")]([SubResource("Resource_dmg"), SubResource("Resource_stun")])
+hitbox = SubResource("Resource_hitbox")

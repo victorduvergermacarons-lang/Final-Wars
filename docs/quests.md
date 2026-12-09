@@ -137,7 +137,7 @@ this file by hand). What people say is in `content/dialogue/act1.json`.
 - **Objectives:**
   - Reach: within 3 tiles of (26, 20) in The Silent Shaft ("Ride the lift down to the deep seams")
   - Reach: within 2 tiles of (49, 14) in The Silent Shaft ("Find where the silence comes from")
-  - Kill: 1 × The Grey Heart ("Break the Grey Heart")
+  - Kill: 1 × Earth Golem ("Bring down the Earth Golem")
   - Talk: Prince Caedan Ashvale ("Speak with Prince Caedan")
 - **Rewards:** 1200 XP, 120 gold, 3 × Minor Health Potion, 3 × Minor Mana Potion
   - Choice of one: Scorch Scroll, Frost Shard Scroll, Pillar Scroll, Featherstep Scroll
@@ -229,7 +229,7 @@ this file by hand). What people say is in `content/dialogue/act1.json`.
 - **Needs first:** 1-04 Grain for Deepcut
 - **Objectives:**
   - Use: Collapsed Shaft (Deepcut) ("Rubble cleared from the collapsed shaft")
-  - Kill: 3 × Human Husk ("Husks put down")
+  - Kill: 3 × Burrowing Wyrm ("Wyrms driven off")
   - Talk: Miner Ostrik (Deepcut) ("Bring Miner Ostrik out")
 - **Rewards:** 350 XP, 45 gold, 2 × Minor Health Potion
 

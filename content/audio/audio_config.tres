@@ -55,17 +55,17 @@ ducks_music = true
 
 [sub_resource type="Resource" id="duck_10"]
 script = ExtResource("2_sfx")
-key = &"creature_foreman_phase"
+key = &"creature_earth_golem_phase"
 ducks_music = true
 
 [sub_resource type="Resource" id="duck_11"]
 script = ExtResource("2_sfx")
-key = &"creature_foreman_enrage"
+key = &"creature_earth_golem_enrage"
 ducks_music = true
 
 [sub_resource type="Resource" id="duck_12"]
 script = ExtResource("2_sfx")
-key = &"creature_grey_heart_break"
+key = &"creature_earth_golem_wake"
 ducks_music = true
 
 [sub_resource type="Resource" id="duck_13"]
@@ -80,7 +80,7 @@ ducks_music = true
 
 [sub_resource type="Resource" id="duck_15"]
 script = ExtResource("2_sfx")
-key = &"creature_foreman_mine_cart_charge"
+key = &"creature_earth_golem_patience"
 ducks_music = true
 
 [resource]

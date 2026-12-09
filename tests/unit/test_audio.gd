@@ -248,11 +248,11 @@ func test_a_zones_own_track_wins_there_and_plays_nowhere_else() -> void:
 
 func test_a_track_without_its_file_falls_back() -> void:
 	var dungeon: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"dungeon_silentshaft")[0]
-	var boss: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"boss_foreman")[0]
+	var boss: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"boss_golem")[0]
 	assert_eq(dungeon.contexts, [MusicTrackDef.Context.DUNGEON] as Array[MusicTrackDef.Context])
 	assert_eq(boss.contexts, [MusicTrackDef.Context.BOSS] as Array[MusicTrackDef.Context])
 	assert_eq(dungeon.file, "res://audio/music/music_dungeon_silentshaft.ogg")
-	assert_eq(boss.file, "res://audio/music/music_boss_foreman.ogg")
+	assert_eq(boss.file, "res://audio/music/music_boss_golem.ogg")
 	if ResourceLoader.exists(dungeon.file):
 		pass_test("the Silent Shaft's track has arrived")
 		return
