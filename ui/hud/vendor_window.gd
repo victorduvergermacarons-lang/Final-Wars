@@ -63,6 +63,7 @@ func _init(p_hud: Hud) -> void:
 	_scroll = ScrollContainer.new()
 	_scroll.custom_minimum_size = Vector2(0, MAX_LIST_H)
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true # a controller moving down the goods scrolls them into view
 	box.add_child(_scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL

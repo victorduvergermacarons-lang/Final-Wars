@@ -58,6 +58,7 @@ func _init(p_hud: Hud) -> void:
 	bag_title.text = "Add from your bag:"
 	left.add_child(bag_title)
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true # controller focus scrolls into view (PT-10)
 	scroll.custom_minimum_size = Vector2(0, 160)
 	left.add_child(scroll)
 	_bag = VBoxContainer.new()
