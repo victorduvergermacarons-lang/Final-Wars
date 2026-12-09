@@ -50,3 +50,14 @@ func test_grizzlehide_mauls_on_its_charge_and_walks_by_stride() -> void:
 	move.screen_odometer = 3.54 * 2.0
 	assert_eq(art.run_frame(move, "se", "walk", 0.0), (f0 + 2) % art.frame_count("walk"), "two strides, two frames")
 	assert_eq(art.run_frame(move, "se", "walk", 5.0), (f0 + 2) % art.frame_count("walk"), "standing time doesn't move the feet")
+
+
+func test_hornets_have_their_art() -> void:
+	var hornet: EnemyDef = ContentDB.enemies[&"giant_hornet"]
+	var nest: EnemyDef = ContentDB.enemies[&"hornet_nest"]
+	assert_not_null(hornet.art, "the hornet is drawn (AN-07-19 to 24)")
+	assert_not_null(nest.art, "the nest is drawn (AN-07-30 to 32)")
+	assert_true(hornet.art.sheets.has("sting") and hornet.art.sheets.has("death"))
+	assert_true(nest.art.sheets.has("swarm") and nest.art.sheets.has("death"))
+	assert_almost_eq(hornet.art.windup_for(&"hornet_sting"), 0.25, 0.01, "the sting lands on its dive")
+	assert_almost_eq(nest.art.windup_for(&"nest_swarm"), 0.64, 0.01, "the swarm pours out as before")

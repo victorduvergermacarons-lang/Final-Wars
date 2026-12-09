@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
 [ext_resource type="Resource" path="res://content/loot/hornet_nest.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/creatures/hornet_nest_art.tres" id="art"]
 [ext_resource type="Resource" path="res://content/abilities/nest_swarm.tres" id="a0"]
 [ext_resource type="Resource" path="res://content/enemies/giant_hornet.tres" id="r_summon_enemy"]
 
@@ -39,3 +40,4 @@ summon_every = 10.0
 summon_count = 2
 summon_max = 4
 look = 1
+art = ExtResource("art")

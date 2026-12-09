@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://data/defs/enemy_def.gd" id="en"]
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="st"]
 [ext_resource type="Resource" path="res://content/loot/giant_hornet.tres" id="loot"]
+[ext_resource type="Resource" path="res://content/creatures/giant_hornet_art.tres" id="art"]
 [ext_resource type="Resource" path="res://content/abilities/hornet_sting.tres" id="a0"]
 
 [sub_resource type="Resource" id="stats"]
@@ -34,3 +35,4 @@ collider_radius = 0.3
 move_speed = 3.6
 weight = 0
 flying = true
+art = ExtResource("art")
