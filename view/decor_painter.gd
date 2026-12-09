@@ -42,11 +42,12 @@ static func top(d: ZoneDecor) -> float:
 	return 26.0
 
 
-static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2()) -> void:
+static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2(), fade := false) -> void:
 	if d.art != null:
 		return
 	var c := color_of(d)
 	var p := _Pen.new(canvas, at, clip)
+	p.fade = fade
 	match d.kind:
 		ZoneDecor.Kind.WELL, ZoneDecor.Kind.DRY_WELL:
 			var dry := d.kind == ZoneDecor.Kind.DRY_WELL
@@ -228,7 +229,7 @@ static func art_part(d: ZoneDecor, p: Vector2i, h: float) -> Rect2:
 ## Draws the part of the sprite tile `p` owns (`h`: ground height at the front
 ## tile; `lift`: a heave of the ground), cut to `clip` when it has an area.
 static func draw_art(canvas: CanvasItem, d: ZoneDecor, p: Vector2i, h: float, lift := Vector2.ZERO,
-		clip := Rect2()) -> void:
+		clip := Rect2(), modulate := Color.WHITE) -> void:
 	var part := art_part(d, p, h)
 	if not part.has_area():
 		return
@@ -240,7 +241,8 @@ static func draw_art(canvas: CanvasItem, d: ZoneDecor, p: Vector2i, h: float, li
 		if not part.has_area():
 			return
 	var s := PixelCamera.ART_SCALE
-	canvas.draw_texture_rect_region(art_texture(d), part, Rect2((part.position - whole.position) / s, part.size / s))
+	canvas.draw_texture_rect_region(art_texture(d), part, Rect2((part.position - whole.position) / s, part.size / s),
+			modulate)
 
 
 ## Draws polygons offset to a tile, cut to `clip` when it has an area.
@@ -249,6 +251,7 @@ class _Pen:
 	var at: Vector2
 	var clip: Rect2
 	var clip_poly: PackedVector2Array
+	var fade := false # drawn to fade round the hero (alpha a sent as -2 - a, WorldView.FADES)
 
 	func _init(p_canvas: CanvasItem, p_at: Vector2, p_clip: Rect2) -> void:
 		canvas = p_canvas
@@ -259,6 +262,8 @@ class _Pen:
 					Vector2(clip.position.x, clip.end.y)])
 
 	func poly(points: Array, color: Color) -> void:
+		if fade:
+			color.a = -2.0 - color.a
 		var pts := PackedVector2Array()
 		for q in points:
 			pts.append(at + q)
