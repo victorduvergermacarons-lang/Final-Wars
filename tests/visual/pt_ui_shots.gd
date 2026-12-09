@@ -1,0 +1,54 @@
+extends Node
+## The 8 Dec 2026 playtest's interface fixes (PT-9 to PT-52) at 1080p:
+##   SHOTS_DIR=<dir> godot --path . res://tests/visual/pt_ui_shots.tscn
+
+var out_dir := OS.get_environment("SHOTS_DIR").path_join("") if OS.get_environment("SHOTS_DIR") != "" else ProjectSettings.globalize_path("user://shots/")
+var game: Game
+
+
+func _ready() -> void:
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	get_window().size = Vector2i(1920, 1080)
+	TileArt.freeze_water = true
+	WorldView.freeze_pulses = true
+	_run.call_deferred()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _shot(name: String) -> void:
+	await _frames(6)
+	get_viewport().get_texture().get_image().save_png(out_dir + name + ".png")
+	print("shot ", name)
+
+
+func _run() -> void:
+	game = Game.new()
+	game.settings_path = "user://pt_ui_shots_settings.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(game.settings_path))
+	add_child(game)
+	game.start_solo(TestCharacters.make(&"water", ContentDB))
+	await _frames(10)
+	var hud: Hud = game.get_node("Hud")
+	var hero: Hero = game.session.local_hero()
+	# PT-9: the quest tracker above the ability wheel.
+	var n := 0
+	for id in ContentDB.quests:
+		if n < 3 and QuestLog.accept(hero, ContentDB.quests[id]).size() >= 0:
+			n += 1
+	await _shot("pt9_tracker_above_wheel")
+	# PT-11: Hilda's shop beside the book.
+	var hilda: Npc = null
+	for npc in game.session.zone_sim().npcs():
+		if npc.def.id == &"hilda":
+			hilda = npc
+	hero.move.place(hilda.tile() + Vector2i(0, 1))
+	hud.vendor_window.open(hilda)
+	hud.inventory_window.visible = true
+	await _shot("pt11_shop_beside_book")
+	hud.vendor_window.close()
+	hud.close_menus()
+	get_tree().quit()

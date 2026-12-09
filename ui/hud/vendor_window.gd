@@ -5,12 +5,12 @@ extends PanelContainer
 ## your bag to sell it (25% of its price). Drag the sheet by its title to move
 ## it. Closes when the conversation ends, or with its Close button.
 
-const WIDTH := 380.0
+const WIDTH := 350.0 # beside the book's left page (BookView.clear_left)
 ## Its writing: a little smaller than the menu book's.
 const FONT_SIZE := 17
 const TITLE_SIZE := 22
 ## Where it first opens, and how much of it stays on screen when dragged.
-const START := Vector2(16, 120)
+const START := Vector2(6, 120)
 const KEEP_VISIBLE := Vector2(120, 40)
 ## The goods list's height: at most this, less if the sheet would reach the
 ## action bar (BOTTOM_ROOM at the bottom of the screen) from where it opens.

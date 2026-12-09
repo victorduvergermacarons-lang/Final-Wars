@@ -434,6 +434,7 @@ func _process(_delta: float) -> void:
 		_tracker.text = tracker_text
 		_shrink_tracker.call_deferred()
 	_tracker_panel.visible = _tracker.text != "" and not _tracker_covered()
+	book.clear_left = _shop_edge()
 	if _tracker_panel.visible:
 		_keep_tracker_above_wheel()
 	var age := Time.get_ticks_msec() / 1000.0 - client.error_at
@@ -973,6 +974,15 @@ func _tracker_covered() -> bool:
 		if w.visible and w.get_global_rect().intersects(area):
 			return true
 	return false
+
+
+## Where the shop sheet ends on the left of the screen, so the book moves right to
+## clear it (PT-11); 0 when the shop is closed or was dragged to the right half.
+func _shop_edge() -> float:
+	if not vendor_window.visible:
+		return 0.0
+	var r := vendor_window.get_global_rect()
+	return r.end.x if r.get_center().x < _root.size.x * 0.5 else 0.0
 
 
 ## The tracker on the right edge sits above the ability wheel (and the test stance's

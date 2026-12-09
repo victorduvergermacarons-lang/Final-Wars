@@ -172,3 +172,24 @@ func test_tracker_top_rises_above_what_is_below_it() -> void:
 	assert_eq(Hud.tracker_top(720.0, 100.0, INF), 310.0, "centred with nothing below")
 	assert_eq(Hud.tracker_top(720.0, 100.0, 300.0), 300.0 - Hud.TRACKER_GAP - 100.0)
 	assert_eq(Hud.tracker_top(720.0, 400.0, 300.0), Hud.TRACKER_TOP, "never off the top")
+
+
+## PT-11 (2026-12-09): with Hilda's shop open, the book moves right so the shop
+## sheet doesn't cover its left page.
+func test_the_book_makes_room_for_the_shop() -> void:
+	var hilda: Npc = null
+	for n in game.session.zone_sim().npcs():
+		if n.def.id == &"hilda":
+			hilda = n
+	game.session.local_hero().move.place(hilda.tile() + Vector2i(0, 1))
+	hud.vendor_window.open(hilda)
+	hud.inventory_window.visible = true
+	await wait_process_frames(4)
+	var shop := hud.vendor_window.get_global_rect()
+	var left := hud.book.left_page.get_global_rect()
+	var right := hud.book.right_page.get_global_rect()
+	assert_lte(shop.end.x, left.position.x + 1.0, "the shop ends before the left page")
+	assert_lte(right.end.x, hud.book.size.x, "the right page stays on screen")
+	hud.vendor_window.close()
+	await wait_process_frames(2)
+	assert_lt(hud.book.left_page.get_global_rect().position.x, left.position.x, "back in the middle")
