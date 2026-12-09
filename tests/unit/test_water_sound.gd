@@ -97,6 +97,6 @@ func test_gain_by_distance() -> void:
 
 
 func test_the_shipped_maps_with_water_have_water() -> void:
-	for id in [&"town", &"greenfields", &"crossing", &"deepcut", &"deepcut_road", &"wilds", &"tidereach_shore"]:
+	for id in [&"town", &"greenfields", &"crossing", &"deepcut", &"deepcut_road", &"lunhaven"]:
 		var z: ZoneDef = ContentDB.zones[id]
 		assert_false(WaterSound.index(z, ContentDB.tilesets.get(z.tileset)).is_empty(), "%s has water" % id)

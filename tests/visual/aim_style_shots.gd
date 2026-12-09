@@ -36,16 +36,16 @@ func _run() -> void:
 	add_child(game)
 	game.start_solo(TestCharacters.make(&"earth", ContentDB))
 	await _frames(10)
-	# The Wilds: open ground and nobody about.
+	# Ark Landing: open ground and nobody about.
 	var hud: Hud = game.get_node("Hud")
 	hud.console.open()
-	hud.console._submit("goto wilds")
+	hud.console._submit("goto ark_landing")
 	hud.console.close()
 	hud.visible = false # the drafts only: no wheel or tracker in the crop
 	await _frames(30)
 	var hero: Hero = game.session.local_hero()
-	var spot := Vector2i(int(OS.get_environment("AIM_X")) if OS.get_environment("AIM_X") != "" else 9,
-			int(OS.get_environment("AIM_Y")) if OS.get_environment("AIM_Y") != "" else 52)
+	var spot := Vector2i(int(OS.get_environment("AIM_X")) if OS.get_environment("AIM_X") != "" else 24,
+			int(OS.get_environment("AIM_Y")) if OS.get_environment("AIM_Y") != "" else 12)
 	hero.move.place(spot)
 	await _frames(40)
 	print("hero at ", hero.move.pos, " zone ", game.session.zone_sim().zone.id)

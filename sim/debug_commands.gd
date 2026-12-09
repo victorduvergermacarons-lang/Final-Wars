@@ -12,7 +12,7 @@ const HELP := """Commands:
   master <ability>             master an ability (id like F07 or a name like "Fireball")
   spawn <enemy> [level] [n]    spawn n enemies (default 1) at a level (default theirs) next to you
   heal                         full HP and Mana, cooldowns reset
-  goto <zone>                  go to a zone's start (town, crossing, deepcut_road, deepcut, windsteppe, greenfields, wilds, tidereach_shore, silent_shaft)
+  goto <zone>                  go to a zone's start (town, crossing, deepcut_road, deepcut, windsteppe, greenfields, ark_landing, lunhaven, silent_shaft, ...)
   gold <n>                     set your gold
   fx <ability>                 play an ability's effects from you toward the cursor (no damage, no cooldown)
   fx <Tree>:<n>                hold a stance (its look) without its checks; Shift leaves it

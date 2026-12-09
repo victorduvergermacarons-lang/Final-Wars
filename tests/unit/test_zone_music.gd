@@ -17,8 +17,6 @@ const EXPECTED := {
 	&"deepcut_road": [&"idle_draft", "keep", "keep"],
 	&"silent_shaft": [&"dungeon_silentshaft", "keep", "keep"],
 	&"windsteppe": [&"explore_windsteppe", "keep", "keep"],
-	&"tidereach_shore": [&"explore_tidereach", "keep", "keep"],
-	&"wilds": [&"idle_draft", "keep", "keep"],
 	&"blackwater_run": [&"explore_tidereach", "keep", "keep"],
 	&"river_lowlands": [&"explore_tidereach", "keep", "keep"],
 	&"canopy_walk": [&"explore_tidereach", "keep", "keep"],
@@ -83,10 +81,10 @@ func test_the_golem_track_takes_over_once_its_file_exists() -> void:
 	assert_eq(_play(C.DUNGEON, shaft), &"dungeon_silentshaft", "the dungeon track otherwise")
 
 
-## Playtest 2026-12-08 (PT-51): the water song plays in every water zone (towns, wilds,
-## dungeons, the old test shore), so walking between them never restarts it.
+## Playtest 2026-12-08 (PT-51): the water song plays in every water zone (towns, wilds
+## and dungeons), so walking between them never restarts it.
 func test_the_water_song_carries_on_through_every_water_zone() -> void:
-	var water := [&"tidereach_shore"]
+	var water := []
 	for id in ContentDB.zones:
 		if ContentDB.zones[id].region == Regions.Id.TIDEREACH:
 			water.append(id)

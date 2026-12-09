@@ -55,24 +55,6 @@ func test_no_grass_blocks_walking() -> void:
 			assert_false(basic.blocks_sight(tid), "prop %s tile %d doesn't block sight" % [g, tid])
 
 
-func test_the_wilds_thickets_are_only_a_look() -> void:
-	# The Wilds' inner bushes read as tall grass, so they are walkable thicket; only
-	# the border hedge (and a pocket the gate can't reach) stays solid bush.
-	var z: ZoneDef = ContentDB.zones[&"wilds"]
-	var inner_bush := 0
-	var thicket := 0
-	for y in range(1, z.terrain_rows.size() - 1):
-		for x in range(1, z.get_width() - 1):
-			var t := z.terrain_at(Vector2i(x, y))
-			if t == "bush":
-				inner_bush += 1
-			elif t == "thicket":
-				thicket += 1
-				assert_eq(z.walk_rows[y][x] == "." or z.decor_at(Vector2i(x, y)) != null or z.prop_at(Vector2i(x, y)) != "", true,
-					"thicket at %s is walkable unless something stands on it" % Vector2i(x, y))
-	assert_gt(thicket, 400, "the inner thickets")
-	assert_lt(inner_bush, 3, "no solid bush inside the Wilds but unreachable pockets")
-
 
 func test_terrains_and_animations() -> void:
 	assert_eq(basic.terrains.grass.fill, "dirt", "grass sits on dirt")
