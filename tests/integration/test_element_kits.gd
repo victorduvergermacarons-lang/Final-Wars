@@ -758,6 +758,25 @@ func test_weightless_shows_its_whole_circle_while_held() -> void:
 	input.release_button(A)
 
 
+func test_weightless_leaves_nothing_behind_after_its_glide() -> void:
+	# 2026-12-09 playtest: the frame rate dropped after a Weightless descent.
+	_element(&"air")
+	hero.mana = 999.0
+	input.press_button(A)
+	await wait_seconds(4.3)
+	input.release_button(A)
+	await wait_seconds(0.3)
+	assert_eq(str(hero.air_move.get("ability", "")), "A20", "gliding")
+	assert_false(client.aim.get("hold", false), "the held circle is gone once it goes off")
+	await wait_seconds(10.5)
+	assert_true(hero.air_move.is_empty(), "the glide is over")
+	assert_false(client.aim.get("hold", false), "no held area left drawn")
+	var fx: FireEffects = input.view.fire
+	assert_eq(fx._glide_st.size(), 0, "no glide puffs left running")
+	assert_eq(fx.air.fronts.size(), 0, "no puffs of air left")
+	assert_eq(fx.effects.size(), 0, "no fire windows taken")
+
+
 func test_holding_cross_for_a_recharging_weightless_never_dashes() -> void:
 	# 2026-12-06 (user): holding Cross must not set off Air Step's dash.
 	_element(&"air")
