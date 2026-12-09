@@ -244,3 +244,25 @@ func test_intents_sanitize_quests() -> void:
 	assert_eq(Intents.sanitize({"type": "accept_quest", "quest": "hunt"}), {}, "needs the npc")
 	assert_eq(Intents.sanitize({"type": "abandon_quest", "quest": 5}), {})
 	assert_eq(Intents.sanitize({"type": "turn_in_quest", "quest": "hunt", "npc": 3, "choice": 1}).choice, 1)
+
+
+## Every shipped quest's giver and hand-in stand somewhere in the world, once
+## (2026-12-08 playtest: a second Maren Voss at the Crossing).
+func test_every_giver_and_hand_in_is_placed_once() -> void:
+	var placed := {}
+	for zid in db.zones:
+		for s in db.zones[zid].npcs:
+			placed[s.npc.id] = placed.get(s.npc.id, 0) + 1
+	for qid in db.quests:
+		var q: QuestDef = db.quests[qid]
+		for npc_id in [q.giver, q.turn_in_npc()]:
+			if db.npcs.has(npc_id) and db.npcs[npc_id].kind == NpcDef.Kind.BOARD:
+				assert_gt(placed.get(npc_id, 0), 0, "%s: board %s is placed" % [qid, npc_id])
+				continue
+			# Hand-ins may appear inside a dungeon instead (Caedan in the Silent Shaft).
+			if npc_id == q.giver:
+				assert_eq(placed.get(npc_id, 0), 1, "%s: giver %s stands in exactly one place" % [qid, npc_id])
+			else:
+				assert_lte(placed.get(npc_id, 0), 1, "%s: %s stands in one place at most" % [qid, npc_id])
+	assert_false(db.npcs.has(&"maren_voss"), "one Maren Voss, in Millbrook")
+	assert_eq(db.quests[&"act1_02_applicants_wanted"].giver, &"maren_voss_field", "1-02 from Maren in Millbrook")
