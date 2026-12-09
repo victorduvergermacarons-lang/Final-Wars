@@ -171,6 +171,7 @@ func step(sim: FireSim) -> void:
 		_step_ground(sim)
 	var params: Dictionary = p_now.duplicate()
 	params["aim"] = Vector2(cos(aim), sin(aim))
+	params["origin"] = hero # the contact explosion splashes back toward the caster (splash back)
 	params["ground"] = ground
 	params["bmul"] = bmul
 	params["owner"] = owner

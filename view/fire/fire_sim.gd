@@ -26,7 +26,7 @@ const MAX_AIR := 48
 ## Steps after the air last reached a window during which its air rules run (the wind
 ## coupling, the still air slowing down): the fire is as before where no air has been.
 const AIR_TAIL := 600
-const PRM_W := 20 ## 16..18: the air's push on the window (air physics); 19: the window's move (shift)
+const PRM_W := 20 ## 16..18: the air's push on the window (air physics); 19: the window's move (shift), the caster (splash back)
 const BAND_W := 260
 const BAND_H := 128
 const BANDS := 15
@@ -136,7 +136,6 @@ var _passes := {}          # name -> SubViewport
 var _slot_rects: Array = [] # per atlas pass: its rect for each window
 var _slot_kind: Array = []  # per atlas pass: "sol", "fluid", "ground", "band" or "floor"
 var _order: Array = []     # names in render order
-var _keep_flip := false
 var _sources := {}         # slot -> Array of PackedFloat32Array(16) for this step (the fluid's)
 var _gsources := {}        # slot -> the ground fire's sources this step (patches, water on the ground)
 var _params := {}          # slot -> Dictionary of P values
@@ -242,7 +241,8 @@ func set_rate(slot: int, rate: float) -> void:
 
 
 ## P values for the slot's steps (the reference's P: heat, hts, thrust, tts, cool,
-## widen, push, fade, brk, boom; plus "contact" 0/1/2, "bmul", "aim" and "wind").
+## widen, push, fade, brk, boom; plus "contact" 0/1/2, "bmul", "aim", "origin" (the caster,
+## local cells: the contact explosion splashes back toward it) and "wind").
 func set_params(slot: int, p: Dictionary) -> void:
 	_params[slot] = p
 
@@ -518,7 +518,8 @@ func run() -> void:
 		_prm.set_pixel(17, s, Color(pd.x, pd.y, pc.x, pc.y))
 		var near_air: bool = used and steps - int(_slots[s].air_last) <= 120
 		var shv: Vector2i = _shift.get(s, Vector2i.ZERO) if (_ran and used) else Vector2i.ZERO
-		_prm.set_pixel(19, s, Color(float(shv.x), float(shv.y), 0.0, 0.0))
+		var org: Vector2 = p.get("origin", Vector2(-1000, -1000))
+		_prm.set_pixel(19, s, Color(float(shv.x), float(shv.y), org.x, org.y))
 		_prm.set_pixel(18, s, Color(float(push.get("side", 1.0)), 1.0 if bool(push.get("staggered", false)) else 0.0,
 				1.0 if near_air else 0.0, 1.0 if bool(p.get("vortex", false)) else 0.0))
 		for i in airs.size():
@@ -535,17 +536,9 @@ func run() -> void:
 		_wall_dirty = false
 	(_passes.band.get_child(0).material as ShaderMaterial).set_shader_parameter("use_occ", 1 if optimize else 0)
 	(_passes.band.get_child(0).material as ShaderMaterial).set_shader_parameter("side_outlines", 1 if side_outlines else 0)
-	_keep_flip = not _keep_flip
-	var keep_now: String = "keep_a" if _keep_flip else "keep_b"
-	var keep_old: String = "keep_b" if _keep_flip else "keep_a"
-	for n in ["i_fa", "i_fb", "i_fc", "i_air", "i_fd"]:
-		(_passes[n].get_child(0).material as ShaderMaterial).set_shader_parameter("t_keep", _passes[keep_old].get_texture())
-	(_passes[keep_now].get_child(0).material as ShaderMaterial).set_shader_parameter("t_b", _passes[keep_old].get_texture())
 	for n in _order:
 		var vp: SubViewport = _passes[n]
-		if n == "keep_a" or n == "keep_b":
-			vp.render_target_update_mode = SubViewport.UPDATE_ONCE if (_ran and n == keep_now) else SubViewport.UPDATE_DISABLED
-		elif _skip.has(n):
+		if _skip.has(n):
 			vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		elif (n == "band" or n == "floor") and _wired_low and (frames_run % 2) == 1 and _clear_pending.is_empty():
 			vp.render_target_update_mode = SubViewport.UPDATE_DISABLED # Low: the flames redrawn every other frame
@@ -737,16 +730,27 @@ func _build() -> void:
 	_pass("f_ct2", 9, A, inj)
 	_pass("f_fc", 39, A, inj)
 	_pass("f_fd", 40, A, inj)
-	_pass("s_fa", 10, A, {"t_a": "f_fa", "t_b": "f_fb", "t_fd": "f_fd", "t_sol": "sol"})
+	# This step's contact sums (128 -> 32 -> 8 -> 2 -> 1 per slot, ct2 beside ct1 at every level),
+	# then its explosion, before the smoothing: the reference's order (fire-splashback, 2026-12).
+	_pass("r1", 27, Vector2i(COLS * 64, ROWS * 32), {"t_a": "f_ct1", "t_b": "f_ct2"}, {"lvl_in": 128})
+	_pass("r2", 27, Vector2i(COLS * 16, ROWS * 8), {"t_a": "r1"}, {"lvl_in": 32})
+	_pass("r3", 27, Vector2i(COLS * 4, ROWS * 2), {"t_a": "r2"}, {"lvl_in": 8})
+	_pass("r4", 27, Vector2i(COLS * 2, ROWS * 1), {"t_a": "r3"}, {"lvl_in": 2})
+	var bm := {"t_fa": "f_fa", "t_fb": "f_fb", "t_fc": "f_fc", "t_fd": "f_fd", "t_air": "f_air", "t_a": "r4", "t_sol": "sol"}
+	_pass("b_fa", 42, A, bm)
+	_pass("b_fb", 43, A, bm)
+	_pass("b_air", 44, A, bm)
+	_pass("b_fd", 45, A, bm)
+	_pass("s_fa", 10, A, {"t_a": "b_fa", "t_b": "b_fb", "t_fd": "b_fd", "t_sol": "sol"})
 	_pass("e0", 11, A, {"t_a": "s_fa", "t_sol": "sol"})
 	var last := "e0"
 	for i in extension_passes:
 		var n := "e%d" % (i + 1)
 		_pass(n, 12, A, {"t_a": last, "t_sol": "sol"})
 		last = n
-	_pass("ext", 13, A, {"t_a": last, "t_b": "f_air", "t_sol": "sol"})
-	_pass("a_curl", 14, A, {"t_a": "f_air", "t_sol": "sol"})
-	_pass("a_vort", 15, A, {"t_a": "a_curl", "t_b": "f_fb", "t_c": "s_fa", "t_sol": "sol"})
+	_pass("ext", 13, A, {"t_a": last, "t_b": "b_air", "t_sol": "sol"})
+	_pass("a_curl", 14, A, {"t_a": "b_air", "t_sol": "sol"})
+	_pass("a_vort", 15, A, {"t_a": "a_curl", "t_b": "b_fb", "t_c": "s_fa", "t_sol": "sol"})
 	_pass("a_adv", 16, A, {"t_a": "a_vort", "t_sol": "sol"})
 	_pass("a_div", 17, A, {"t_a": "a_adv", "t_sol": "sol"})
 	last = "a_div"
@@ -757,23 +761,16 @@ func _build() -> void:
 	_pass("air", 19, A, {"t_a": last, "t_sol": "sol"})
 	_pass("tr", 20, A, {"t_a": "ext", "t_sol": "sol"})
 	_pass("p1", 21, A, {"t_a": "s_fa", "t_b": "ext", "t_e": "tr", "t_sol": "sol"})
-	_pass("p2", 22, A, {"t_a": "s_fa", "t_c": "f_fb", "t_e": "tr", "t_sol": "sol"})
+	_pass("p2", 22, A, {"t_a": "s_fa", "t_c": "b_fb", "t_e": "tr", "t_sol": "sol"})
 	_pass("p3", 23, A, {"t_a": "s_fa", "t_d": "f_fc", "t_e": "tr", "t_g": "p1", "t_sol": "sol"})
-	var fin := {"t_a": "s_fa", "t_c": "p2", "t_d": "p1", "t_e": "tr", "t_g": "p3", "t_sol": "sol", "t_w2": "aw2", "t_fd": "f_fd"}
+	var fin := {"t_a": "s_fa", "t_c": "p2", "t_d": "p1", "t_e": "tr", "t_g": "p3", "t_sol": "sol", "t_w2": "aw2", "t_fd": "b_fd"}
 	var f4 := fin.duplicate(); f4["t_b"] = "i_fa"
 	var f5 := fin.duplicate(); f5["t_b"] = "i_fb"
 	var f6 := fin.duplicate(); f6["t_b"] = "i_fc"
 	_pass("fa", 24, A, f4)
 	_pass("fb", 25, A, f5)
 	_pass("fc", 26, A, f6)
-	_pass("fd", 41, A, {"t_a": "s_fa", "t_b": "f_fd", "t_d": "p1", "t_e": "tr", "t_sol": "sol", "t_fd": "f_fd"})
-	# Contact sums: 128 -> 32 -> 8 -> 2 -> 1 per slot, ct2 beside ct1 at every level.
-	_pass("r1", 27, Vector2i(COLS * 64, ROWS * 32), {"t_a": "f_ct1", "t_b": "f_ct2"}, {"lvl_in": 128})
-	_pass("r2", 27, Vector2i(COLS * 16, ROWS * 8), {"t_a": "r1"}, {"lvl_in": 32})
-	_pass("r3", 27, Vector2i(COLS * 4, ROWS * 2), {"t_a": "r2"}, {"lvl_in": 8})
-	_pass("r4", 27, Vector2i(COLS * 2, ROWS * 1), {"t_a": "r3"}, {"lvl_in": 2})
-	_pass("keep_a", 28, Vector2i(SLOTS * 2, 1), {"t_a": "r4"})
-	_pass("keep_b", 28, Vector2i(SLOTS * 2, 1), {"t_a": "r4"})
+	_pass("fd", 41, A, {"t_a": "s_fa", "t_b": "b_fd", "t_d": "p1", "t_e": "tr", "t_sol": "sol", "t_fd": "b_fd"})
 	# The ground fire (phase 2): inject, then step, after this frame's air.
 	var gprev := {"t_g1": "g1", "t_g2": "g2", "t_sol": "sol"}
 	_pass("gi1", 30, A, gprev)
@@ -797,7 +794,6 @@ func _build() -> void:
 		m.set_shader_parameter("t_gsrc", _gsrc_tex)
 		m.set_shader_parameter("t_wall", _wall_tex)
 		m.set_shader_parameter("t_tile", _tile_tex)
-		m.set_shader_parameter("t_keep", _passes.keep_a.get_texture())
 	_passes.band.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 	_passes.floor.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 

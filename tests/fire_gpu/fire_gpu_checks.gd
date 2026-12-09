@@ -9,6 +9,10 @@ extends Node
 ##    some back out (the spin's pulses), and its air reaches the window.
 ## 4. A window that moves (FireSim.shift) keeps its fire where it was in the world: the
 ##    flames and the ground fire move the other way across the window by exactly a tile.
+## 5. Burn-out and splash back (fire-splashback, 2026-12): a Fire Stream at Fire Mastery
+##    1000 on the dummy, stopped after 31 steps, burns out like the bench (about 110 steps
+##    after it stops), and its contact explosion sprays back and to the sides, never on
+##    past the dummy: from 40 steps after the stop the middle behind it is (nearly) empty.
 
 var fails := 0
 
@@ -130,6 +134,7 @@ func _run() -> void:
 	_check(still == 0, "nothing burns past the host's time: %d cells burning after it" % still)
 	await _check_vortex(sim)
 	await _check_shift(sim)
+	await _check_burnout(sim)
 	print("FIRE GPU CHECKS: %d failed" % fails)
 	get_tree().quit(1 if fails > 0 else 0)
 
@@ -247,4 +252,52 @@ func _check_shift(sim: FireSim) -> void:
 			"a moved window keeps its ground fire in the world: %d -> %d cells, moved %.1f cells (want -16)" % [b_g.x, a_g.x, dg])
 	_check(b_f.x > 30 and absf(df + 16.0) < 4.0,
 			"and its flames: %d -> %d cells, moved %.1f cells (want about -16)" % [b_f.x, a_f.x, df])
+	sim.release(s)
+
+
+## 5. Burn-out and splash back.
+func _check_burnout(sim: FireSim) -> void:
+	var look: FireLookDef = load("res://content/effects/fire/F12.tres")
+	var p := look.settings(1000.0)
+	var s := sim.alloc(1.0)
+	var aim := Vector2(1, -1).normalized()
+	var hero := Vector2(24, 104)
+	var dummy := hero + aim * (float(look.near) + 2.0)
+	sim.set_units(s, [Vector3(dummy.x, dummy.y, 2.6)])
+	var params := p.duplicate()
+	params["contact"] = 1
+	params["aim"] = aim
+	params["origin"] = hero
+	sim.set_params(s, params)
+	var behind := [0]
+	var front := [0]
+	await _steps(sim, s, 31, func(f):
+		var wob := 0.04 * sin(f * 0.21) + 0.03 * sin(f * 0.53 + 1.0)
+		var sp := hero + aim * 6.5
+		sim.emit(s, sp.x, sp.y, aim.x, aim.y, 1.25, float(p.temp), float(p.launch), wob))
+	var out_at := -1
+	for i in 260:
+		await _steps(sim, s, 1, func(_f): pass)
+		var fa := sim.read("fa")
+		var ox := (s % 4) * FireSim.SW
+		var oy := (s / 4) * FireSim.SW
+		var n := 0
+		for y in FireSim.SW:
+			for x in FireSim.SW:
+				if fa.get_pixel(ox + x, oy + y).r > 0.05:
+					n += 1
+					var rel := Vector2(x, y) - dummy
+					var al := rel.dot(aim)
+					var pp := absf(rel.dot(Vector2(-aim.y, aim.x)))
+					if al > 3.0 and i >= 40 and i < 60:
+						if pp < 2.5:
+							behind[0] += 1 # straight behind the dummy (its shadow's middle)
+						else:
+							front[0] += 1 # past it, off to the sides
+		if n == 0:
+			out_at = i + 1
+			break
+	_check(out_at > 0 and out_at <= 140, "a Fire Stream stopped after 31 steps burns out %d steps later (the bench: about 110)" % out_at)
+	var share := float(behind[0]) / maxf(1.0, float(behind[0] + front[0]))
+	_check(share < 0.04, "splash back: the middle behind the dummy is empty: %d%% of the fire past it (%d cells; %d to the sides), steps 40-60 after it stops" % [int(round(share * 100.0)), behind[0], front[0]])
 	sim.release(s)

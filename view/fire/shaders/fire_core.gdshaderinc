@@ -21,7 +21,6 @@ uniform sampler2D t_sol : filter_nearest;  // sol (0 open, 1 solid unit or wall,
 uniform sampler2D t_prm : filter_nearest;  // per-slot parameters, row = slot
 uniform sampler2D t_src : filter_nearest;  // per-slot fluid sources, row = slot, 4 texels each (count prm(0).w)
 uniform sampler2D t_gsrc : filter_nearest; // per-slot ground sources (patches, water on the ground; count prm(5).y)
-uniform sampler2D t_keep : filter_nearest; // last stepped contact sums, 2 texels per slot
 uniform sampler2D t_wall : filter_nearest; // walls per cell (red > 0.5)
 uniform sampler2D t_a : filter_nearest;    // generic inputs, named per pass
 uniform sampler2D t_b : filter_nearest;
@@ -218,7 +217,7 @@ void fragment() {
 #endif
 
 #if (PASS >= 1 && PASS <= 4) || PASS == 38
-// ---- INJECT: last step's contact explosion (boom), wind, then this step's sources ----
+// ---- INJECT: wind, then this step's sources ----
 Cell inject(Ctx X) {
 	// A window that moved (FireSim.shift, 2026-12-04): last step's state is read where it
 	// now lies; what comes in over the edge starts empty.
@@ -238,40 +237,7 @@ Cell inject(Ctx X) {
 	float fr = prm(0).z;
 	float ax = p4.x, ay = p4.y;
 	if (p4.z != 0.0) { k.u += (-p4.z - k.u) * 0.03; }
-	// boom (the reference's boom(), from the contact sums of the last step)
-	vec4 c1 = texelFetch(t_keep, ivec2(SLOT * 2, 0), 0), c2 = texelFetch(t_keep, ivec2(SLOT * 2 + 1, 0), 0);
-	// (not in a slot taken anew: the sums are its last occupant's)
-	if (c1.x > 0.0 && p3.y > 0.0 && !edge2 && prm(5).x < 0.5) {
-		float EE = c1.x;
-		vec2 c = vec2(c1.y, c1.z) / EE + vec2(64.0) - vec2(ax, ay) * 2.0 - vec2(sh);
-		float En = min(EE, 30.0), Tin = c1.w / EE, zz = c2.x / EE, bm = p3.y;
-		float amt = En * bm;
-		float r = round(2.0 + bm * 4.0 + min(4.0, En * 0.25));
-		// the reference rounds the centre plus each whole offset
-		vec2 xy = vec2(LC) - round(c);
-		float d = length(xy);
-		if (d <= r) {
-			float w = 1.0 - d / (r + 1.0);
-			vec2 n = d > 0.0 ? xy / d : vec2(0.0);
-			if (k.F < 0.05) {
-				k.Z0 = zz; k.AH = 0.0;
-				// the burst's side (the bench's boom): a burst of turned fire is enemy fire again
-				float own = c2.y / EE;
-				bool tn = abs(own) >= 1.15;
-				k.OW = tn ? -sign(own) : (own > 0.2 ? 1.0 : -1.0);
-				k.TS = 0.0;
-			}
-			k.F = max(k.F, min(Tin, Tin * w * 2.0));
-			k.B = max(k.B, min(1.0, w * 1.5));
-			float side = n.x * -ay + n.y * ax, sg = side < 0.0 ? -1.0 : 1.0;
-			vec2 ov = vec2(n.x * 0.6 - ay * sg * 0.5, n.y * 0.6 + ax * sg * 0.5);
-			k.fu += ov.x * 0.08 * amt * w; k.fv += ov.y * 0.08 * amt * w;
-			k.u += ov.x * 0.04 * amt * w; k.v += ov.y * 0.04 * amt * w;
-			float sp = length(vec2(k.fu, k.fv));
-			if (sp > 3.5) { k.fu *= 3.5 / sp; k.fv *= 3.5 / sp; }
-			k.D = min(1.0, k.D + 0.015 * amt * w);
-		}
-	}
+	// The contact explosion (boom) runs after this step's forces now: the BOOM passes (42-45).
 	int ns = int(prm(0).w);
 	vec2 P = vec2(LC);
 	for (int s = 0; s < 64; s++) {
@@ -1038,6 +1004,94 @@ void fragment() {
 }
 #endif
 
+#if PASS >= 42 && PASS <= 45
+// ---- BOOM: this step's contact explosion, after the forces and before the smoothing, in the
+// reference's order (it used to run at the next step's inject, where its fresh flames met the unit
+// at once and kept setting off new explosions, so the fire never burned out like the bench's).
+// Splash back (2026-12): the burst sprays back against the way its flames came and out to the
+// sides, never on past the unit, and puts no new heat in the unit's shadow.
+// t_a = the last contact sum level (r4: 2 texels per slot, slot % 4 * 2, slot / 4). ----
+Cell boomed(Ctx X) {
+	Cell k = load(X, t_fa, t_fb, t_fc, t_air, LC);
+	if (!STEPPING || is_sol(LC)) return k;
+	bool edge2 = LC.x < 2 || LC.y < 2 || LC.x > SW - 3 || LC.y > SW - 3;
+	vec4 p3 = prm(3), p4 = prm(4);
+	ivec2 src = ivec2((X.slot % 4) * 2, X.slot / 4);
+	vec4 c1 = texelFetch(t_a, src, 0), c2 = texelFetch(t_a, src + ivec2(1, 0), 0);
+	if (c1.x > 0.0 && p3.y > 0.0 && !edge2 && prm(5).x < 0.5) {
+		float EE = c1.x;
+		// the way the flames came in: from the caster (prm 19 .zw) to the middle of the unit
+		// they hit (the one nearest where they touched), so a spin or a ring splashes back from
+		// each enemy toward its caster; the cast's aim if there is no caster or unit
+		vec2 c0 = vec2(c1.y, c1.z) / EE + vec2(64.0);
+		vec2 org = prm(19).zw;
+		vec2 aimv = vec2(p4.x, p4.y);
+		int nu = int(p3.w);
+		float best = 1e9;
+		for (int u = 0; u < 8; u++) {
+			if (u >= nu || org.x < -500.0) break;
+			vec4 un = prm(8 + u);
+			float dd = length(un.xy - c0);
+			vec2 fo = un.xy - org;
+			if (dd < best && length(fo) > 0.5) { best = dd; aimv = normalize(fo); }
+		}
+		float ax = aimv.x, ay = aimv.y;
+		vec2 c = vec2(c1.y, c1.z) / EE + vec2(64.0) - aimv * 2.0;
+		float En = min(EE, 30.0), Tin = c1.w / EE, zz = c2.x / EE, bm = p3.y;
+		float amt = En * bm;
+		float r = round(2.0 + bm * 4.0 + min(4.0, En * 0.25));
+		// the unit (the hit point is the burst centre + 2 cells along the aim; a unit is about
+		// 2.6 cells across its radius) and how deep a cell lies in its shadow
+		vec2 dc = c + aimv * 5.1;
+		vec2 rd = vec2(LC) - dc;
+		float rl = length(rd);
+		vec2 rn = rl > 0.0 ? rd / rl : aimv;
+		float lee = smoothstep(0.3, 0.85, dot(rn, aimv)) * step(2.0, rl);
+		// the reference rounds the centre plus each whole offset
+		vec2 xy = vec2(LC) - round(c);
+		float d = length(xy);
+		if (d <= r) {
+			float w = 1.0 - d / (r + 1.0);
+			float wh = w * (1.0 - lee); // heat: none in the unit's shadow
+			vec2 n = d > 0.0 ? xy / d : vec2(0.0);
+			if (k.F < 0.05 && wh > 0.01) {
+				k.Z0 = zz; k.AH = 0.0;
+				// the burst's side (the bench's boom): a burst of turned fire is enemy fire again
+				float own = c2.y / EE;
+				bool tn = abs(own) >= 1.15;
+				k.OW = tn ? -sign(own) : (own > 0.2 ? 1.0 : -1.0);
+				k.TS = 0.0;
+			}
+			k.F = max(k.F, min(Tin, Tin * wh * 2.0));
+			k.B = max(k.B, min(1.0, wh * 1.5));
+			float side = n.x * -ay + n.y * ax, sg = side < 0.0 ? -1.0 : 1.0;
+			vec2 ov = vec2(n.x * 0.6 - ay * sg * 0.5, n.y * 0.6 + ax * sg * 0.5);
+			ov -= aimv * max(0.0, dot(ov, aimv)) * 1.4; // back and to the sides, never on past
+			k.fu += ov.x * 0.08 * amt * w; k.fv += ov.y * 0.08 * amt * w;
+			k.u += ov.x * 0.04 * amt * w; k.v += ov.y * 0.04 * amt * w;
+			float sp = length(vec2(k.fu, k.fv));
+			if (sp > 3.5) { k.fu *= 3.5 / sp; k.fv *= 3.5 / sp; }
+			k.D = min(1.0, k.D + 0.015 * amt * w);
+		}
+	}
+	return k;
+}
+void fragment() {
+	Ctx X = locate(FRAGCOORD.xy);
+	Cell k = boomed(X);
+#if PASS == 42
+	COLOR = vec4(k.F, k.fu, k.fv, k.AG);
+#elif PASS == 43
+	COLOR = vec4(k.D, k.B, k.Z0, k.AH);
+#elif PASS == 44
+	vec4 w = at(t_air, LC);
+	COLOR = vec4(k.u, k.v, w.z, w.w);
+#else
+	COLOR = vec4(k.OW, k.TS, k.SF, k.SH);
+#endif
+}
+#endif
+
 #if PASS == 27
 // ---- CONTACT SUMS, one level: each texel sums 4 x 4 of the level below ----
 // The level below is t_a; ct2 sums sit right of ct1 sums in every level (each level is twice as wide).
@@ -1063,17 +1117,6 @@ void fragment() {
 }
 #endif
 
-#if PASS == 28
-// ---- KEEP: the contact sums of the last step a slot took (t_a = last level, laid 2 x 1 per slot
-// in rows by slot row; t_b = the other KEEP, from the frame before) ----
-void fragment() {
-	ivec2 c = ivec2(floor(FRAGCOORD.xy));
-	int slot = c.x / 2, h = c.x - slot * 2;
-	bool st = texelFetch(t_prm, ivec2(0, slot), 0).x > 0.5;
-	ivec2 src = ivec2((slot % 4) * 2 + h, slot / 4);
-	COLOR = st ? texelFetch(t_a, src, 0) : texelFetch(t_b, c, 0);
-}
-#endif
 
 #if PASS == 29
 // ---- BANDS: the fire drawn as the reference draws it, one tile diagonal per band ----
