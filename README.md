@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-752 of 775 stills done. Newest first. These are drafts: copy the
+767 of 790 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -24,6 +24,7 @@ keepers into the game's `assets/` folder by hand.
 - `approved/EN-03-1.png` unlocks 8 directions, idle, run, bite, death
 - `approved/EN-04-1.png` unlocks 8 directions, fly, dive, death
 - `approved/BO-02-1.png` unlocks 8 directions, idle, slam, winding up a big attack, burn, death
+- `approved/NP-08-4.png` unlocks 8 directions, idle, talking, heal cast: raises both open hands and a gentle stream of bright aqua-cyan water with white highlights flows from them toward an ally, walking forward, waterbending attack: swings one arm out and a lash of bright aqua-cyan water with white highlights whips forward from her open hand, getting hit, collapsing and dying
 - `approved/EN-06-1.png` unlocks 8 directions
 - `approved/BO-03-1.png` unlocks 8 directions, rise, bite, coil, submerge, death
 - `approved/NP-09-1.png` unlocks 8 directions, idle, talking, earth cast, death
@@ -108,29 +109,39 @@ keepers into the game's `assets/` folder by hand.
 - `approved/FX-16-39.png` unlocks the corner flames flicker in a seamless loop
 - `approved/FX-16-40.png` unlocks the flame dragon head snaps its jaws and its flames flicker
 - `approved/FX-16-42.png` unlocks the flame tail flicks and flickers
-- `approved/TR-08-10.png` unlocks 8 directions
-- `approved/EN-09-1.png` unlocks 8 directions
-- `approved/EN-09-2.png` unlocks 8 directions
-- `approved/EN-09-3.png` unlocks 8 directions
-- `approved/NP-12-1.png` unlocks 8 directions, talking
-- `approved/NP-12-2.png` unlocks 8 directions, talking
 - `approved/NP-12-3.png` unlocks 8 directions, talking
 - `approved/NP-12-4.png` unlocks 8 directions, talking
-- `approved/NP-12-5.png` unlocks 8 directions, talking
-- `approved/NP-12-6.png` unlocks 8 directions, talking
 - `approved/NP-12-7.png` unlocks 8 directions, talking
-- `approved/OP-01-6.png` unlocks 8 directions
+- `approved/NP-12-8.png` unlocks 8 directions, talking
+- `approved/NP-12-9.png` unlocks 8 directions, talking
+- `approved/NP-12-10.png` unlocks 8 directions, talking
+- `approved/OP-01-8.png` unlocks the flames flicker and dance, embers rise and the stones glow warm
 
 ## Approve a pose to make its animation (and the 8 directions)
 
-- `approved/NP-07-1+pose-walking-forward.png`: walking forward
-- `approved/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf.png`: firebending attack: sweeps the torch-staff forward and a burst of flame shoots out
-- `approved/NP-07-1+pose-getting-hit.png`: getting hit
-- `approved/NP-07-1+pose-collapsing-and-dying.png`: collapsing and dying
-- `approved/NP-08-1+pose-walking-forward.png`: walking forward
-- `approved/NP-08-1+pose-waterbending-attack-swings-the-glowing-w.png`: waterbending attack: swings the glowing water orb out into a lash of water
-- `approved/NP-08-1+pose-getting-hit.png`: getting hit
-- `approved/NP-08-1+pose-collapsing-and-dying.png`: collapsing and dying
+- `approved/TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur.png`: chugging slowly forward, paddle wheel turning, smoke puffing from the funnel
+- `approved/EN-09-1+pose-idle-water-swirling-around-the-arm.png`: idle, water swirling around the arm
+- `approved/EN-09-1+pose-walking-forward.png`: walking forward
+- `approved/EN-09-1+pose-whipping-a-lash-of-water-forward.png`: whipping a lash of water forward
+- `approved/EN-09-1+pose-burning-sunstone-the-belt-burner-flares-.png`: burning Sunstone: the belt burner flares gold and the water around them glows
+- `approved/EN-09-1+pose-getting-hit.png`: getting hit
+- `approved/EN-09-1+pose-collapsing-and-dying.png`: collapsing and dying
+- `approved/EN-09-2+pose-idle-crouched-and-ready.png`: idle, crouched and ready
+- `approved/EN-09-2+pose-running-fast-and-low.png`: running fast and low
+- `approved/EN-09-2+pose-slashing-twice-with-the-curved-blade.png`: slashing twice with the curved blade
+- `approved/EN-09-2+pose-getting-hit.png`: getting hit
+- `approved/EN-09-2+pose-collapsing-and-dying.png`: collapsing and dying
+- `approved/EN-09-3+pose-idle-spear-ready.png`: idle, spear ready
+- `approved/EN-09-3+pose-walking-forward.png`: walking forward
+- `approved/EN-09-3+pose-thrusting-the-spear-forward.png`: thrusting the spear forward
+- `approved/EN-09-3+pose-blowing-a-dart-from-the-blowpipe.png`: blowing a dart from the blowpipe
+- `approved/EN-09-3+pose-getting-hit.png`: getting hit
+- `approved/EN-09-3+pose-collapsing-and-dying.png`: collapsing and dying
+- `approved/NP-12-1+pose-talking.png`: talking
+- `approved/NP-12-2+pose-talking.png`: talking
+- `approved/NP-12-5+pose-talking.png`: talking
+- `approved/NP-12-6+pose-talking.png`: talking
+- `approved/OP-01-6+pose-rolling-slowly-forward-along-a-road-the-.png`: rolling slowly forward along a road, the horse walking, wheels turning
 
 ## Failed (retried next run, skipped after 3 tries)
 
@@ -178,49 +189,49 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/PL-01-1.png: water stance 4: both arms swing up and outward, then hang heavy and curved at the sides as if wrapped in long arms of water</sub>
 
-### CL-08-1 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-1 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-1](art/CL-08/CL-08-1_2026-12-09_1.png) ![CL-08-1](art/CL-08/CL-08-1_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: low ridge of warm red sandstone in layered strata, a dry highland-grass lip with a few pine roots on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transpare</sub>
 
-### CL-08-2 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-2 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-2](art/CL-08/CL-08-2_2026-12-09_1.png) ![CL-08-2](art/CL-08/CL-08-2_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: low ridge of warm red sandstone in layered strata, a dry highland-grass lip with a few pine roots on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transpare</sub>
 
-### CL-08-3 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-3 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-3](art/CL-08/CL-08-3_2026-12-09_1.png) ![CL-08-3](art/CL-08/CL-08-3_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: mid-height cliff of warm red sandstone in layered horizontal strata, cracked blocks, highland grass lip on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, tra</sub>
 
-### CL-08-4 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-4 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-4](art/CL-08/CL-08-4_2026-12-09_1.png) ![CL-08-4](art/CL-08/CL-08-4_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: mid-height cliff of warm red sandstone in layered horizontal strata, cracked blocks, highland grass lip on top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, tra</sub>
 
-### CL-08-5 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-5 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-5](art/CL-08/CL-08-5_2026-12-09_1.png) ![CL-08-5](art/CL-08/CL-08-5_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: high canyon wall of warm red sandstone in tall layered strata, deep cracks and ledges, a few dark pines clinging to the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no a</sub>
 
-### CL-08-6 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-6 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-6](art/CL-08/CL-08-6_2026-12-09_1.png) ![CL-08-6](art/CL-08/CL-08-6_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: high canyon wall of warm red sandstone in tall layered strata, deep cracks and ledges, a few dark pines clinging to the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no a</sub>
 
-### CL-08-7 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-7 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-7](art/CL-08/CL-08-7_2026-12-09_1.png) ![CL-08-7](art/CL-08/CL-08-7_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: red sandstone canyon wall with a shallow wind-carved hollow under an overhanging lip, the dark band is that hollow in shadow, strata lines across the face. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dar</sub>
 
-### CL-08-8 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-8 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-8](art/CL-08/CL-08-8_2026-12-09_1.png) ![CL-08-8](art/CL-08/CL-08-8_2026-12-09_2.png)
 
@@ -232,55 +243,55 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: wall of dark green highland pine trees, overlapping conical crowns above, red-brown trunks and shady needle-covered undergrowth below. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground </sub>
 
-### CL-08-10 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-10 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-10](art/CL-08/CL-08-10_2026-12-09_1.png) ![CL-08-10](art/CL-08/CL-08-10_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: wall of dark green highland pine trees, overlapping conical crowns above, red-brown trunks and shady needle-covered undergrowth below. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground </sub>
 
-### CL-08-11 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-11 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-11](art/CL-08/CL-08-11_2026-12-09_1.png) ![CL-08-11](art/CL-08/CL-08-11_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: cold clear mountain stream falling down a red sandstone cliff in a thin white waterfall, wet dark rock beside it, pine roots on the lip. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no groun</sub>
 
-### CL-08-12 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-12 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-12](art/CL-08/CL-08-12_2026-12-09_1.png) ![CL-08-12](art/CL-08/CL-08-12_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: cold clear mountain stream falling down a red sandstone cliff in a thin white waterfall, wet dark rock beside it, pine roots on the lip. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no groun</sub>
 
-### CL-08-13 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-13 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-13](art/CL-08/CL-08-13_2026-12-09_1.png) ![CL-08-13](art/CL-08/CL-08-13_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: red sandstone ridge that steps down to nothing where a fitted grey stone clan road passes through, the rock ending in carved squared blocks beside the road. Keep the same size and silhouette. Top-left light, soft shading, few colours. No da</sub>
 
-### CL-08-14 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-14 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-14](art/CL-08/CL-08-14_2026-12-09_1.png) ![CL-08-14](art/CL-08/CL-08-14_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: red sandstone ridge that steps down to nothing where a fitted grey stone clan road passes through, the rock ending in carved squared blocks beside the road. Keep the same size and silhouette. Top-left light, soft shading, few colours. No da</sub>
 
-### CL-08-15 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+### CL-08-15 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-08-15](art/CL-08/CL-08-15_2026-12-09_1.png) ![CL-08-15](art/CL-08/CL-08-15_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Scree props for red sandstone cliffs: top-left a pile of broken red sandstone blocks, top-right small red pebbles, bottom-left half-buried red rocks, bottom-right a dry tuft of highland grass with a pine cone. Keep each object in its quarter, on the same isometric 2:1 grid, same size, top-left light</sub>
 
-### CL-09-1 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-1 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-1](art/CL-09/CL-09-1_2026-12-09_1.png) ![CL-09-1](art/CL-09/CL-09-1_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: dense wall of tangled mangrove roots arching out of dark wet mud, green moss on the roots, ferns in the gaps. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, tr</sub>
 
-### CL-09-2 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-2 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-2](art/CL-09/CL-09-2_2026-12-09_1.png) ![CL-09-2](art/CL-09/CL-09-2_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: dense wall of tangled mangrove roots arching out of dark wet mud, green moss on the roots, ferns in the gaps. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, tr</sub>
 
-### CL-09-3 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-3 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-3](art/CL-09/CL-09-3_2026-12-09_1.png) ![CL-09-3](art/CL-09/CL-09-3_2026-12-09_2.png)
 
@@ -292,103 +303,103 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: wall of tall rainforest trees: huge overlapping deep-green jungle crowns above, pale buttress trunks with hanging vines and dark humid undergrowth below, a few red flowers. Keep the same size and silhouette. Top-left light, soft shading,</sub>
 
-### CL-09-5 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-5 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-5](art/CL-09/CL-09-5_2026-12-09_1.png) ![CL-09-5](art/CL-09/CL-09-5_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: mossy dark rock face completely curtained by hanging jungle vines and broad leaves, a few small orchids. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transpa</sub>
 
-### CL-09-6 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-6 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-6](art/CL-09/CL-09-6_2026-12-09_1.png) ![CL-09-6](art/CL-09/CL-09-6_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: mossy dark rock face completely curtained by hanging jungle vines and broad leaves, a few small orchids. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transpa</sub>
 
-### CL-09-7 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-7 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-7](art/CL-09/CL-09-7_2026-12-09_1.png) ![CL-09-7](art/CL-09/CL-09-7_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: rainforest waterfall pouring white over a mossy black rock ledge into mist, ferns and dripping moss on both sides. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animatio</sub>
 
-### CL-09-8 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-8 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-8](art/CL-09/CL-09-8_2026-12-09_1.png) ![CL-09-8](art/CL-09/CL-09-8_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: rainforest waterfall pouring white over a mossy black rock ledge into mist, ferns and dripping moss on both sides. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animatio</sub>
 
-### CL-09-9 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-9 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-9](art/CL-09/CL-09-9_2026-12-09_1.png) ![CL-09-9](art/CL-09/CL-09-9_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: low muddy riverbank of dark wet earth with exposed roots, green moss and swamp grass along the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent </sub>
 
-### CL-09-10 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-10 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-10](art/CL-09/CL-09-10_2026-12-09_1.png) ![CL-09-10](art/CL-09/CL-09-10_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: low muddy riverbank of dark wet earth with exposed roots, green moss and swamp grass along the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, no animation, transparent </sub>
 
-### CL-09-11 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-11 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-11](art/CL-09/CL-09-11_2026-12-09_1.png) ![CL-09-11](art/CL-09/CL-09-11_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: high cliff of dark mossy basalt, wet and glistening, thick green moss and ferns on every ledge, jungle growing over the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, n</sub>
 
-### CL-09-12 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-12 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-12](art/CL-09/CL-09-12_2026-12-09_1.png) ![CL-09-12](art/CL-09/CL-09-12_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: high cliff of dark mossy basalt, wet and glistening, thick green moss and ferns on every ledge, jungle growing over the top. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline, no ground tile, n</sub>
 
-### CL-09-13 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-13 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-13](art/CL-09/CL-09-13_2026-12-09_1.png) ![CL-09-13](art/CL-09/CL-09-13_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: low muddy root bank that steps down to nothing where a plank walkway on stilts passes through, roots ending in a few posts beside the walkway. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline,</sub>
 
-### CL-09-14 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-14 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-14](art/CL-09/CL-09-14_2026-12-09_1.png) ![CL-09-14](art/CL-09/CL-09-14_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: low muddy root bank that steps down to nothing where a plank walkway on stilts passes through, roots ending in a few posts beside the walkway. Keep the same size and silhouette. Top-left light, soft shading, few colours. No dark outline,</sub>
 
-### CL-09-15 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+### CL-09-15 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09) ✓ approved
 
 ![CL-09-15](art/CL-09/CL-09-15_2026-12-09_1.png) ![CL-09-15](art/CL-09/CL-09-15_2026-12-09_2.png)
 
 <sub>Made from approved/ZONE-REF.png: Scree props for jungle edges: top-left a tangle of mossy roots, top-right a fern clump, bottom-left half-sunken mossy black stones, bottom-right a fallen palm frond with a small orchid. Keep each object in its quarter, on the same isometric 2:1 grid, same size, top-left light, soft shading. No dark </sub>
 
-### TR-08-1 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-1 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-1](art/TR-08/TR-08-1_2026-12-09.png)
 
 <sub>Pixel art Tidereach building: A Tidereach river house on tall wooden stilts above shallow water: woven reed and dark wood walls, a low palm-leaf thatched roof, a small porch with a ladder, a moon lantern. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low </sub>
 
-### TR-08-2 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-2 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-2](art/TR-08/TR-08-2_2026-12-09.png)
 
 <sub>Pixel art Tidereach building: A Tidereach family house on stilts: pale bamboo walls on short stilts, a broad curved roof of layered palm leaves, carved wave patterns on the beams, fishing nets drying on the rail. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved wal</sub>
 
-### TR-08-3 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-3 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-3](art/TR-08/TR-08-3_2026-12-09.png)
 
 <sub>Pixel art Tidereach building: The Healing Houses of Lunhaven: a wide round airy hall on thick stilts, white and teal painted wood, a broad layered thatched roof, open sides with hanging curtains, herb pots and water basins along the veranda. Built of wood, reed and woven palm leaf, no stone; a round</sub>
 
-### TR-08-4 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-4 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-4](art/TR-08/TR-08-4_2026-12-09.png)
 
 <sub>Pixel art Tidereach building: The hall of the Council of Tides: a grand round hall on stilts and giant lily pads, dark lacquered wood with silver moon and wave carvings, a broad low domed roof of layered palm thatch, wide steps down to the water. Built of wood, reed and woven palm leaf, no stone; a </sub>
 
-### TR-08-5 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-5 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-5](art/TR-08/TR-08-5_2026-12-09.png)
 
 <sub>Pixel art Tidereach building: A small canopy hut for Weaverfall: woven vine and bark walls, a round leaf roof, rope ties, built on a platform among tree branches. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low and wide rather than tall, under a broad d</sub>
 
-### TR-08-6 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-6 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-6](art/TR-08/TR-08-6_2026-12-09.png)
 
@@ -406,19 +417,19 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A giant flat lily pad platform floating on dark water, big enough to stand on, a few planks laid across it and a pink lotus at its edge, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limite</sub>
 
-### TR-08-9 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-9 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-9](art/TR-08/TR-08-9_2026-12-09.png)
 
 <sub>A Floor Guild Sunstone water pump: a brass hand-pump and pipe on a small riveted iron boiler with a glowing gold Sunstone window, a faint wisp of steam, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from </sub>
 
-### TR-08-10 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-10 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-10](art/TR-08/TR-08-10_2026-12-09.png)
 
 <sub>A small Floor Guild river steamboat: flat wooden hull, a brass Sunstone boiler with a glowing gold furnace and a tall smoking funnel, a paddle wheel at the stern, a blue Guild pennant. Single vehicle sprite, facing south-east (front three-quarter isometric view), on a 96x96 canvas. pixel art, isomet</sub>
 
-### TR-08-11 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+### TR-08-11 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09) ✓ approved
 
 ![TR-08-11](art/TR-08/TR-08-11_2026-12-09.png)
 
@@ -436,7 +447,7 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>The top of a sunken Floor Guild station sticking out of a brown river: a broken blue roof, a tilted smoking chimney and a snapped pipe, water lapping around it, vines starting to cover it, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 3</sub>
 
-### TR-09-1 · The Drowned Dig (sunken Guild station) interior kit (2026-12-09)
+### TR-09-1 · The Drowned Dig (sunken Guild station) interior kit (2026-12-09) ✓ approved
 
 ![TR-09-1](art/TR-09/TR-09-1_2026-12-09_1.png) ![TR-09-1](art/TR-09/TR-09-1_2026-12-09_2.png)
 
@@ -466,31 +477,31 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A riveted iron support pillar in a flooded hall, barnacles and hanging river weed, a broken lantern bracket, standing on its own. Isometric 2:1 pixel art for a game where ground tiles are 32x16 diamonds and a person is 32 px tall. Soft shading, light from top-left, limited palette, no dark outline, </sub>
 
-### EN-09-1 · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+### EN-09-1 · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09) ✓ approved
 
 ![EN-09-1](art/EN-09/EN-09-1_2026-12-09.png)
 
 <sub>a Tidereach river-village waterbender fighter who burns Sunstone: teal and white wraps, a brass Sunstone burner on the belt glowing gold, a coil of water floating around one arm, faint gold light in the eyes, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east</sub>
 
-### EN-09-2 · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+### EN-09-2 · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09) ✓ approved
 
 ![EN-09-2](art/EN-09/EN-09-2_2026-12-09.png)
 
 <sub>a warrior of the moon jaguar order, protector of the forest: black and silver leathers with jaguar rosette patterns, a jaguar-skull mask, a long curved blade, barefoot, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), f</sub>
 
-### EN-09-3 · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+### EN-09-3 · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09) ✓ approved
 
 ![EN-09-3](art/EN-09/EN-09-3_2026-12-09.png)
 
 <sub>a huntress of the moon jaguar order: dark green and silver wraps, a short spear and a blowpipe, face painted with silver moon marks, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px</sub>
 
-### NP-12-1 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+### NP-12-1 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09) ✓ approved
 
 ![NP-12-1](art/NP-12/NP-12-1_2026-12-09.png)
 
 <sub>Keeper Amaru, an old Tidereach song-keeper: long white hair braided with shells, deep blue robes embroidered with moon phases, a carved staff hung with small bells, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full </sub>
 
-### NP-12-2 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+### NP-12-2 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09) ✓ approved
 
 ![NP-12-2](art/NP-12/NP-12-2_2026-12-09.png)
 
@@ -508,13 +519,13 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a Tidereach beast healer who cares for wounded and orphaned animals: earthy green wraps, a satchel of herbs and bandages, a small bird on the shoulder, gentle face, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full </sub>
 
-### NP-12-5 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+### NP-12-5 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09) ✓ approved
 
 ![NP-12-5](art/NP-12/NP-12-5_2026-12-09.png)
 
 <sub>a Tidereach river villager man: plain brown and teal wraps, rolled sleeves, a fishing net over one shoulder, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom ce</sub>
 
-### NP-12-6 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+### NP-12-6 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09) ✓ approved
 
 ![NP-12-6](art/NP-12/NP-12-6_2026-12-09.png)
 
@@ -526,37 +537,37 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a Floor Guild engineer from Ashkara: blue Guild work coat over a red shirt, leather apron, brass goggles on the forehead, a big wrench, soot on the cheeks, from the Ashkara region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about</sub>
 
-### OP-01-1 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+### OP-01-1 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09) ✓ approved
 
 ![OP-01-1](art/OP-01/OP-01-1_2026-12-09.png)
 
 <sub>Backstory of a hero from Ashkara: a young firebender at dusk on an obsidian terrace above a volcanic caldera city, red lanterns and smoking forges below, looking out toward the horizon. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, n</sub>
 
-### OP-01-2 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+### OP-01-2 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09) ✓ approved
 
 ![OP-01-2](art/OP-01/OP-01-2_2026-12-09.png)
 
 <sub>Backstory of a hero from Tidereach: a young waterbender standing on a stilt village dock in a flooded rainforest at night, lanterns reflected in black water, mist and giant trees. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no bord</sub>
 
-### OP-01-3 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+### OP-01-3 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09) ✓ approved
 
 ![OP-01-3](art/OP-01/OP-01-3_2026-12-09.png)
 
 <sub>Backstory of a hero from Bedrun: a young earthbender on a red canyon terrace at dawn, terraced fields and a carved clan hall in the mountain behind, pines on the ridge. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, high-fa</sub>
 
-### OP-01-4 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+### OP-01-4 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09) ✓ approved
 
 ![OP-01-4](art/OP-01/OP-01-4_2026-12-09.png)
 
 <sub>Backstory of a hero from Vael: a young airbender on a windswept cold steppe at sunrise, round felt tents and a herd of horses, snowy mountains and a monastery far away. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, high-fa</sub>
 
-### OP-01-5 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+### OP-01-5 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09) ✓ approved
 
 ![OP-01-5](art/OP-01/OP-01-5_2026-12-09.png)
 
 <sub>The journey's end: a farm village by a blue river in green Heartland fields, thatched cottages, a stone ford, smoke rising from chimneys, seen from a hill road at golden hour. Pixel art cutscene illustration, wide 16:9 scene, painterly limited palette, soft warm light, no text, no frame, no border, </sub>
 
-### OP-01-6 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+### OP-01-6 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09) ✓ approved
 
 ![OP-01-6](art/OP-01/OP-01-6_2026-12-09.png)
 
@@ -568,59 +579,341 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/ZONE-REF.png: The campfire's flames flicker and dance, embers rising, the stones glowing warm.</sub>
 
-### FX-17-1 · Sunstone burn effect kit (2026-12-09)
+### FX-17-1 ·  (2026-12-09)
 
 ![FX-17-1](art/FX-17/FX-17-1_2026-12-09.png)
 
-<sub>Effect pieces for a Sunstone burn, one per quarter: top-left a ring of golden-orange flame wisps seen from above at the isometric angle, top-right a burst of small gold sparks, bottom-left a rising column of thin gold heat shimmer, bottom-right a few glowing gold embers. Only the effect, nothing els</sub>
+<sub></sub>
 
-### NP-07-1+pose-walking-forward · Warden Kesh and Surveyor Iven (2026-12-09)
+### NP-07-1+pose-walking-forward ·  (2026-12-09) ✓ approved
 
 ![NP-07-1+pose-walking-forward](art/NP-07/NP-07-1+pose-walking-forward_2026-12-09_1.png) ![NP-07-1+pose-walking-forward](art/NP-07/NP-07-1+pose-walking-forward_2026-12-09_2.png)
 
-<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: walking forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
 
-### NP-07-1+pose-firebending-attack-sweeps-the-torch-staf · Warden Kesh and Surveyor Iven (2026-12-09)
+### NP-07-1+pose-firebending-attack-sweeps-the-torch-staf ·  (2026-12-09) ✓ approved
 
 ![NP-07-1+pose-firebending-attack-sweeps-the-torch-staf](art/NP-07/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf_2026-12-09_1.png) ![NP-07-1+pose-firebending-attack-sweeps-the-torch-staf](art/NP-07/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf_2026-12-09_2.png)
 
-<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: firebending attack: sweeps the torch-staff forward and a burst of flame shoots out. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
 
-### NP-07-1+pose-getting-hit · Warden Kesh and Surveyor Iven (2026-12-09)
+### NP-07-1+pose-getting-hit ·  (2026-12-09) ✓ approved
 
 ![NP-07-1+pose-getting-hit](art/NP-07/NP-07-1+pose-getting-hit_2026-12-09_1.png) ![NP-07-1+pose-getting-hit](art/NP-07/NP-07-1+pose-getting-hit_2026-12-09_2.png)
 
-<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: getting hit. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
 
-### NP-07-1+pose-collapsing-and-dying · Warden Kesh and Surveyor Iven (2026-12-09)
+### NP-07-1+pose-collapsing-and-dying ·  (2026-12-09) ✓ approved
 
 ![NP-07-1+pose-collapsing-and-dying](art/NP-07/NP-07-1+pose-collapsing-and-dying_2026-12-09_1.png) ![NP-07-1+pose-collapsing-and-dying](art/NP-07/NP-07-1+pose-collapsing-and-dying_2026-12-09_2.png)
 
-<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: collapsing and dying. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
 
-### NP-08-1+pose-walking-forward · Sela and Keeper Amaru (2026-12-09)
+### NP-08-1+pose-walking-forward ·  (2026-12-09)
 
 ![NP-08-1+pose-walking-forward](art/NP-08/NP-08-1+pose-walking-forward_2026-12-09_1.png) ![NP-08-1+pose-walking-forward](art/NP-08/NP-08-1+pose-walking-forward_2026-12-09_2.png)
 
-<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: walking forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
 
-### NP-08-1+pose-waterbending-attack-swings-the-glowing-w · Sela and Keeper Amaru (2026-12-09)
+### NP-08-1+pose-waterbending-attack-swings-the-glowing-w ·  (2026-12-09)
 
 ![NP-08-1+pose-waterbending-attack-swings-the-glowing-w](art/NP-08/NP-08-1+pose-waterbending-attack-swings-the-glowing-w_2026-12-09_1.png) ![NP-08-1+pose-waterbending-attack-swings-the-glowing-w](art/NP-08/NP-08-1+pose-waterbending-attack-swings-the-glowing-w_2026-12-09_2.png)
 
-<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: waterbending attack: swings the glowing water orb out into a lash of water. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
 
-### NP-08-1+pose-getting-hit · Sela and Keeper Amaru (2026-12-09)
+### NP-08-1+pose-getting-hit ·  (2026-12-09)
 
 ![NP-08-1+pose-getting-hit](art/NP-08/NP-08-1+pose-getting-hit_2026-12-09_1.png) ![NP-08-1+pose-getting-hit](art/NP-08/NP-08-1+pose-getting-hit_2026-12-09_2.png)
 
-<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: getting hit. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
 
-### NP-08-1+pose-collapsing-and-dying · Sela and Keeper Amaru (2026-12-09)
+### NP-08-1+pose-collapsing-and-dying ·  (2026-12-09)
 
 ![NP-08-1+pose-collapsing-and-dying](art/NP-08/NP-08-1+pose-collapsing-and-dying_2026-12-09_1.png) ![NP-08-1+pose-collapsing-and-dying](art/NP-08/NP-08-1+pose-collapsing-and-dying_2026-12-09_2.png)
 
-<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: collapsing and dying. Feet stay on the same spot. No dark outline, transparent background.</sub>
+<sub></sub>
+
+### NP-08-4 · Sela and Keeper Amaru (2026-12-09)
+
+![NP-08-4](art/NP-08/NP-08-4_2026-12-09_1.png) ![NP-08-4](art/NP-08/NP-08-4_2026-12-09_2.png)
+
+<sub>Made from approved/NP-08-1.png: Remove the glowing water orb from her hand: both hands are now empty and relaxed. Keep the same character, outfit, colours, size, pose and position exactly.</sub>
+
+### NP-08-5 · Sela and Keeper Amaru (2026-12-09)
+
+![NP-08-5](art/NP-08/NP-08-5_2026-12-09_1.png) ![NP-08-5](art/NP-08/NP-08-5_2026-12-09_2.png)
+
+<sub>Made from approved/NP-08-1.png: Remove the small glowing orb from her raised hand: the hand is empty and open. Keep the lash of water, its colour, and everything else exactly the same.</sub>
+
+### CL-08-16 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
+
+![CL-08-16](art/CL-08/CL-08-16_2026-12-09_1.png) ![CL-08-16](art/CL-08/CL-08-16_2026-12-09_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous Bedrun edge, four tiles long: a wall of dark green highland pine trees, overlapping conical crowns above, red-brown trunks and shady needle-covered undergrowth below. Keep the same size and silhouette. The trunks rise straight out of the bottom edge: no grass, dirt or g</sub>
+
+### CL-09-16 · Tidereach edge kit: mangrove roots, jungle canopy wall, vine curtain, jungle waterfall, mud bank, mossy basalt cliff, walkway ends (L and R), scree (2026-12-09)
+
+![CL-09-16](art/CL-09/CL-09-16_2026-12-09_1.png) ![CL-09-16](art/CL-09/CL-09-16_2026-12-09_2.png)
+
+<sub>Made from approved/ZONE-REF.png: Turn this into one continuous Tidereach edge, four tiles long: a wall of tall rainforest trees, huge overlapping deep-green jungle crowns above, pale buttress trunks with hanging vines and dark humid undergrowth below, a few red flowers. Keep the same size and silhouette. The trunks rise straight ou</sub>
+
+### TR-08-14 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+
+![TR-08-14](art/TR-08/TR-08-14_2026-12-09.png)
+
+<sub>Pixel art giant ark turtle swimming in a river, seen mostly from above: a huge mossy domed shell the size of a house carrying a small round village of three low reed huts with palm-thatch roofs, ferns and a tiny dock on its back; head and flippers just showing at the waterline. Only the turtle, no w</sub>
+
+### TR-08-15 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+
+![TR-08-15](art/TR-08/TR-08-15_2026-12-09.png)
+
+<sub>Pixel art single giant lily pad floating flat, a broad round green leaf with a notch, a raised rim and leaf veins, one pink lotus flower at its edge, big enough for a person to stand on. Only the lily pad, no water, no grass, no tile. Seen from high above at the game's three-quarter isometric 2:1 an</sub>
+
+### TR-08-16 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+
+![TR-08-16](art/TR-08/TR-08-16_2026-12-09.png)
+
+<sub>Pixel art entrance to a sea cave: a dark arched mouth in a mound of wet black rock with barnacles and seaweed, silver moonlight glowing from inside, a few tide pools at its foot. Only the rock mound and cave mouth. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles ar</sub>
+
+### TR-08-17 · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+
+![TR-08-17](art/TR-08/TR-08-17_2026-12-09.png)
+
+<sub>Pixel art wreck of a Floor Guild river station half sunk in the water: a tilted round wooden building with a broken palm-thatch roof painted with a blue Guild emblem, a bent brass chimney and a snapped pipe sticking up, vines creeping over it. Only the wreck, filling most of the canvas. Seen from hi</sub>
+
+### TR-09-6 · The Drowned Dig (sunken Guild station) interior kit (2026-12-09)
+
+![TR-09-6](art/TR-09/TR-09-6_2026-12-09.png)
+
+<sub>Pixel art wall block set for a flooded Floor Guild station: four isometric wall segments of dark wet wooden planks and round timber posts with brass rivets, faded blue paint, river weed and barnacles along the waterline. Same 2:1 angle as the game's walls. Seen from high above at the game's three-qu</sub>
+
+### TR-09-7 · The Drowned Dig (sunken Guild station) interior kit (2026-12-09)
+
+![TR-09-7](art/TR-09/TR-09-7_2026-12-09.png)
+
+<sub>Pixel art broken Sunstone pump engine on its own: a cracked brass boiler drum, a dead dark Sunstone furnace door, bent pistons and gauges, river weed tangled on it. Only the machine, nothing under it. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamon</sub>
+
+### TR-09-8 · The Drowned Dig (sunken Guild station) interior kit (2026-12-09)
+
+![TR-09-8](art/TR-09/TR-09-8_2026-12-09.png)
+
+<sub>Pixel art pile of burst brass pipes and a large red valve wheel, dripping water, rust and weed. Only the pipes, nothing under them. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from top-left, limit</sub>
+
+### TR-09-9 · The Drowned Dig (sunken Guild station) interior kit (2026-12-09)
+
+![TR-09-9](art/TR-09/TR-09-9_2026-12-09.png)
+
+<sub>Pixel art tall support post of a flooded wooden station: a thick round timber pillar bound with brass bands, barnacles and hanging river weed near its foot, a broken lantern bracket. Only the post, nothing under it. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles a</sub>
+
+### NP-12-8 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+
+![NP-12-8](art/NP-12/NP-12-8_2026-12-09.png)
+
+<sub>a speaker of the Council of Tides: a tall dignified older woman, layered silver and deep teal robes, a crescent moon headpiece, hands folded, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall </sub>
+
+### NP-12-9 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+
+![NP-12-9](art/NP-12/NP-12-9_2026-12-09.png)
+
+<sub>a Tidereach beast healer who cares for wounded and orphaned animals: a young man in earthy green and brown wraps, a satchel of herbs and bandages, a small bird perched on his shoulder, gentle face, from the Tidereach region of the world of Veyra. Single character sprite, facing south-east (front thr</sub>
+
+### NP-12-10 · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+
+![NP-12-10](art/NP-12/NP-12-10_2026-12-09.png)
+
+<sub>a Floor Guild engineer from Ashkara: a lean adult man in a blue Guild work coat over a red shirt, leather apron with tools, brass goggles pushed up on his forehead, a wrench in one hand, soot on his cheeks, from the Ashkara region of the world of Veyra. Single character sprite, facing south-east (fr</sub>
+
+### OP-01-8 · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+
+![OP-01-8](art/OP-01/OP-01-8_2026-12-09.png)
+
+<sub>Pixel art small campfire: a ring of grey stones around crossed burning logs, bright orange and yellow flames, a few embers, standing on its own. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall). Soft shading, light from to</sub>
+
+### NP-07-1+walking-forward · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+walking-forward](art/NP-07/NP-07-1+walking-forward_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: walking forward</sub>
+
+### NP-07-1+firebending-attack-sweeps-the-torch-staf · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+firebending-attack-sweeps-the-torch-staf](art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: firebending attack: sweeps the torch-staff forward and a burst of flame shoots out</sub>
+
+### NP-07-1+getting-hit · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+getting-hit](art/NP-07/NP-07-1+getting-hit_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: getting hit</sub>
+
+### NP-07-1+collapsing-and-dying · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+collapsing-and-dying](art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: collapsing and dying</sub>
+
+### NP-07-1+walking-forward@north-east · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+walking-forward@north-east](art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: walking forward</sub>
+
+### NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east](art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: firebending attack: sweeps the torch-staff forward and a burst of flame shoots out</sub>
+
+### NP-07-1+getting-hit@north-east · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+getting-hit@north-east](art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: getting hit</sub>
+
+### NP-07-1+collapsing-and-dying@north-east · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+collapsing-and-dying@north-east](art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_preview.gif)
+
+<sub>Made from approved/NP-07-1.png: collapsing and dying</sub>
+
+### TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur · Tidereach buildings, Sunstone machinery and dungeon entrances (houses drawn new, not edits of the Heartland blocks: user request 2026-12-09) (2026-12-09)
+
+![TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur](art/TR-08/TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur_2026-12-09_1.png) ![TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur](art/TR-08/TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur_2026-12-09_2.png)
+
+<sub>Made from approved/TR-08-10.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: chugging slowly forward, paddle wheel turning, smoke puffing from the funnel. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-1+pose-idle-water-swirling-around-the-arm · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-1+pose-idle-water-swirling-around-the-arm](art/EN-09/EN-09-1+pose-idle-water-swirling-around-the-arm_2026-12-09_1.png) ![EN-09-1+pose-idle-water-swirling-around-the-arm](art/EN-09/EN-09-1+pose-idle-water-swirling-around-the-arm_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: idle, water swirling around the arm. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-1+pose-walking-forward · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-1+pose-walking-forward](art/EN-09/EN-09-1+pose-walking-forward_2026-12-09_1.png) ![EN-09-1+pose-walking-forward](art/EN-09/EN-09-1+pose-walking-forward_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: walking forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-1+pose-whipping-a-lash-of-water-forward · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-1+pose-whipping-a-lash-of-water-forward](art/EN-09/EN-09-1+pose-whipping-a-lash-of-water-forward_2026-12-09_1.png) ![EN-09-1+pose-whipping-a-lash-of-water-forward](art/EN-09/EN-09-1+pose-whipping-a-lash-of-water-forward_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: whipping a lash of water forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-1+pose-burning-sunstone-the-belt-burner-flares- · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-1+pose-burning-sunstone-the-belt-burner-flares-](art/EN-09/EN-09-1+pose-burning-sunstone-the-belt-burner-flares-_2026-12-09_1.png) ![EN-09-1+pose-burning-sunstone-the-belt-burner-flares-](art/EN-09/EN-09-1+pose-burning-sunstone-the-belt-burner-flares-_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: burning Sunstone: the belt burner flares gold and the water around them glows. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-1+pose-getting-hit · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-1+pose-getting-hit](art/EN-09/EN-09-1+pose-getting-hit_2026-12-09_1.png) ![EN-09-1+pose-getting-hit](art/EN-09/EN-09-1+pose-getting-hit_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: getting hit. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-1+pose-collapsing-and-dying · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-1+pose-collapsing-and-dying](art/EN-09/EN-09-1+pose-collapsing-and-dying_2026-12-09_1.png) ![EN-09-1+pose-collapsing-and-dying](art/EN-09/EN-09-1+pose-collapsing-and-dying_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: collapsing and dying. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-2+pose-idle-crouched-and-ready · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-2+pose-idle-crouched-and-ready](art/EN-09/EN-09-2+pose-idle-crouched-and-ready_2026-12-09_1.png) ![EN-09-2+pose-idle-crouched-and-ready](art/EN-09/EN-09-2+pose-idle-crouched-and-ready_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-2.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: idle, crouched and ready. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-2+pose-running-fast-and-low · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-2+pose-running-fast-and-low](art/EN-09/EN-09-2+pose-running-fast-and-low_2026-12-09_1.png) ![EN-09-2+pose-running-fast-and-low](art/EN-09/EN-09-2+pose-running-fast-and-low_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-2.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: running fast and low. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-2+pose-slashing-twice-with-the-curved-blade · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-2+pose-slashing-twice-with-the-curved-blade](art/EN-09/EN-09-2+pose-slashing-twice-with-the-curved-blade_2026-12-09_1.png) ![EN-09-2+pose-slashing-twice-with-the-curved-blade](art/EN-09/EN-09-2+pose-slashing-twice-with-the-curved-blade_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-2.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: slashing twice with the curved blade. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-2+pose-getting-hit · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-2+pose-getting-hit](art/EN-09/EN-09-2+pose-getting-hit_2026-12-09_1.png) ![EN-09-2+pose-getting-hit](art/EN-09/EN-09-2+pose-getting-hit_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-2.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: getting hit. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-2+pose-collapsing-and-dying · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-2+pose-collapsing-and-dying](art/EN-09/EN-09-2+pose-collapsing-and-dying_2026-12-09_1.png) ![EN-09-2+pose-collapsing-and-dying](art/EN-09/EN-09-2+pose-collapsing-and-dying_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-2.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: collapsing and dying. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-3+pose-idle-spear-ready · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-3+pose-idle-spear-ready](art/EN-09/EN-09-3+pose-idle-spear-ready_2026-12-09_1.png) ![EN-09-3+pose-idle-spear-ready](art/EN-09/EN-09-3+pose-idle-spear-ready_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-3.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: idle, spear ready. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-3+pose-walking-forward · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-3+pose-walking-forward](art/EN-09/EN-09-3+pose-walking-forward_2026-12-09_1.png) ![EN-09-3+pose-walking-forward](art/EN-09/EN-09-3+pose-walking-forward_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-3.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: walking forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-3+pose-thrusting-the-spear-forward · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-3+pose-thrusting-the-spear-forward](art/EN-09/EN-09-3+pose-thrusting-the-spear-forward_2026-12-09_1.png) ![EN-09-3+pose-thrusting-the-spear-forward](art/EN-09/EN-09-3+pose-thrusting-the-spear-forward_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-3.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: thrusting the spear forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-3+pose-blowing-a-dart-from-the-blowpipe · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-3+pose-blowing-a-dart-from-the-blowpipe](art/EN-09/EN-09-3+pose-blowing-a-dart-from-the-blowpipe_2026-12-09_1.png) ![EN-09-3+pose-blowing-a-dart-from-the-blowpipe](art/EN-09/EN-09-3+pose-blowing-a-dart-from-the-blowpipe_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-3.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: blowing a dart from the blowpipe. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-3+pose-getting-hit · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-3+pose-getting-hit](art/EN-09/EN-09-3+pose-getting-hit_2026-12-09_1.png) ![EN-09-3+pose-getting-hit](art/EN-09/EN-09-3+pose-getting-hit_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-3.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: getting hit. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### EN-09-3+pose-collapsing-and-dying · Tidereach human enemies: Sunstone-burning waterbender, moon jaguar order warrior and huntress (2026-12-09)
+
+![EN-09-3+pose-collapsing-and-dying](art/EN-09/EN-09-3+pose-collapsing-and-dying_2026-12-09_1.png) ![EN-09-3+pose-collapsing-and-dying](art/EN-09/EN-09-3+pose-collapsing-and-dying_2026-12-09_2.png)
+
+<sub>Made from approved/EN-09-3.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: collapsing and dying. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-12-1+pose-talking · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+
+![NP-12-1+pose-talking](art/NP-12/NP-12-1+pose-talking_2026-12-09_1.png) ![NP-12-1+pose-talking](art/NP-12/NP-12-1+pose-talking_2026-12-09_2.png)
+
+<sub>Made from approved/NP-12-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: talking. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-12-2+pose-talking · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+
+![NP-12-2+pose-talking](art/NP-12/NP-12-2+pose-talking_2026-12-09_1.png) ![NP-12-2+pose-talking](art/NP-12/NP-12-2+pose-talking_2026-12-09_2.png)
+
+<sub>Made from approved/NP-12-2.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: talking. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-12-5+pose-talking · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+
+![NP-12-5+pose-talking](art/NP-12/NP-12-5+pose-talking_2026-12-09_1.png) ![NP-12-5+pose-talking](art/NP-12/NP-12-5+pose-talking_2026-12-09_2.png)
+
+<sub>Made from approved/NP-12-5.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: talking. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-12-6+pose-talking · Tidereach NPCs: Keeper Amaru, village elder, Council speaker, beast healer, villagers, Guild engineer (2026-12-09)
+
+![NP-12-6+pose-talking](art/NP-12/NP-12-6+pose-talking_2026-12-09_1.png) ![NP-12-6+pose-talking](art/NP-12/NP-12-6+pose-talking_2026-12-09_2.png)
+
+<sub>Made from approved/NP-12-6.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: talking. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### OP-01-6+pose-rolling-slowly-forward-along-a-road-the- · Opening: four backstory panels, the arrival panel, travelling wagon, campfire animation (2026-12-09)
+
+![OP-01-6+pose-rolling-slowly-forward-along-a-road-the-](art/OP-01/OP-01-6+pose-rolling-slowly-forward-along-a-road-the-_2026-12-09_1.png) ![OP-01-6+pose-rolling-slowly-forward-along-a-road-the-](art/OP-01/OP-01-6+pose-rolling-slowly-forward-along-a-road-the-_2026-12-09_2.png)
+
+<sub>Made from approved/OP-01-6.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: rolling slowly forward along a road, the horse walking, wheels turning. Feet stay on the same spot. No dark outline, transparent background.</sub>
 
 ### PL-01-1+water-stance-3-both-hands-gather-in-fron@east · Hero base body (2026-12-08)
 

@@ -17952,6 +17952,580 @@
       "usage": {
         "seconds": 11.176029920578003
       }
+    },
+    "NP-08-4": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-08/NP-08-4_2026-12-09_1.png",
+        "art/NP-08/NP-08-4_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 19.33345055580139
+      }
+    },
+    "NP-08-5": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-08/NP-08-5_2026-12-09_1.png",
+        "art/NP-08/NP-08-5_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 14.919234037399292
+      }
+    },
+    "CL-08-16": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-08/CL-08-16_2026-12-09_1.png",
+        "art/CL-08/CL-08-16_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 15.6616952419281
+      }
+    },
+    "CL-09-16": {
+      "date": "2026-12-09",
+      "files": [
+        "art/CL-09/CL-09-16_2026-12-09_1.png",
+        "art/CL-09/CL-09-16_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 23.295204401016235
+      }
+    },
+    "TR-08-14": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-14_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-15": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-15_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-16": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-16_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-08-17": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-17_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-09-6": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-6_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-09-7": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-7_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-09-8": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-8_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "TR-09-9": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-09/TR-09-9_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-8": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-8_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-9": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-9_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-12-10": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-10_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "OP-01-8": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-8_2026-12-09.png"
+      ],
+      "usage": {
+        "type": "generations",
+        "generations": 1.0
+      }
+    },
+    "NP-07-1+walking-forward": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01895698464579052
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+walking-forward_2026-12-09_preview.gif"
+      ]
+    },
+    "NP-07-1+firebending-attack-sweeps-the-torch-staf": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.024024082660675048
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf_2026-12-09_preview.gif"
+      ]
+    },
+    "NP-07-1+getting-hit": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01873585628138648
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+getting-hit_2026-12-09_preview.gif"
+      ]
+    },
+    "NP-07-1+collapsing-and-dying": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023909859789742364
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+collapsing-and-dying_2026-12-09_preview.gif"
+      ]
+    },
+    "NP-07-1+walking-forward@north-east": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018868302477730643
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+walking-forward@north-east_2026-12-09_preview.gif"
+      ]
+    },
+    "NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01853750260008706
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east_2026-12-09_preview.gif"
+      ]
+    },
+    "NP-07-1+getting-hit@north-east": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018695626583364273
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+getting-hit@north-east_2026-12-09_preview.gif"
+      ]
+    },
+    "NP-07-1+collapsing-and-dying@north-east": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_2.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_3.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_4.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_5.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_6.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_7.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_8.png",
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01885579486687978
+      },
+      "preview": [
+        "art/NP-07/NP-07-1+collapsing-and-dying@north-east_2026-12-09_preview.gif"
+      ]
+    },
+    "TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur": {
+      "date": "2026-12-09",
+      "files": [
+        "art/TR-08/TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur_2026-12-09_1.png",
+        "art/TR-08/TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 18.25392985343933
+      }
+    },
+    "EN-09-1+pose-idle-water-swirling-around-the-arm": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-1+pose-idle-water-swirling-around-the-arm_2026-12-09_1.png",
+        "art/EN-09/EN-09-1+pose-idle-water-swirling-around-the-arm_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 11.192804098129272
+      }
+    },
+    "EN-09-1+pose-walking-forward": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-1+pose-walking-forward_2026-12-09_1.png",
+        "art/EN-09/EN-09-1+pose-walking-forward_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 32.942158222198486
+      }
+    },
+    "EN-09-1+pose-whipping-a-lash-of-water-forward": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-1+pose-whipping-a-lash-of-water-forward_2026-12-09_1.png",
+        "art/EN-09/EN-09-1+pose-whipping-a-lash-of-water-forward_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 28.592019081115723
+      }
+    },
+    "EN-09-1+pose-burning-sunstone-the-belt-burner-flares-": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-1+pose-burning-sunstone-the-belt-burner-flares-_2026-12-09_1.png",
+        "art/EN-09/EN-09-1+pose-burning-sunstone-the-belt-burner-flares-_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 17.915542125701904
+      }
+    },
+    "EN-09-1+pose-getting-hit": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-1+pose-getting-hit_2026-12-09_1.png",
+        "art/EN-09/EN-09-1+pose-getting-hit_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 16.278948307037354
+      }
+    },
+    "EN-09-1+pose-collapsing-and-dying": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-1+pose-collapsing-and-dying_2026-12-09_1.png",
+        "art/EN-09/EN-09-1+pose-collapsing-and-dying_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 15.057448387145996
+      }
+    },
+    "EN-09-2+pose-idle-crouched-and-ready": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-2+pose-idle-crouched-and-ready_2026-12-09_1.png",
+        "art/EN-09/EN-09-2+pose-idle-crouched-and-ready_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 32.50567579269409
+      }
+    },
+    "EN-09-2+pose-running-fast-and-low": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-2+pose-running-fast-and-low_2026-12-09_1.png",
+        "art/EN-09/EN-09-2+pose-running-fast-and-low_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 14.97009015083313
+      }
+    },
+    "EN-09-2+pose-slashing-twice-with-the-curved-blade": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-2+pose-slashing-twice-with-the-curved-blade_2026-12-09_1.png",
+        "art/EN-09/EN-09-2+pose-slashing-twice-with-the-curved-blade_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 17.16208839416504
+      }
+    },
+    "EN-09-2+pose-getting-hit": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-2+pose-getting-hit_2026-12-09_1.png",
+        "art/EN-09/EN-09-2+pose-getting-hit_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 15.308923244476318
+      }
+    },
+    "EN-09-2+pose-collapsing-and-dying": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-2+pose-collapsing-and-dying_2026-12-09_1.png",
+        "art/EN-09/EN-09-2+pose-collapsing-and-dying_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 14.325845718383789
+      }
+    },
+    "EN-09-3+pose-idle-spear-ready": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-3+pose-idle-spear-ready_2026-12-09_1.png",
+        "art/EN-09/EN-09-3+pose-idle-spear-ready_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 13.827637434005737
+      }
+    },
+    "EN-09-3+pose-walking-forward": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-3+pose-walking-forward_2026-12-09_1.png",
+        "art/EN-09/EN-09-3+pose-walking-forward_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 15.674971103668213
+      }
+    },
+    "EN-09-3+pose-thrusting-the-spear-forward": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-3+pose-thrusting-the-spear-forward_2026-12-09_1.png",
+        "art/EN-09/EN-09-3+pose-thrusting-the-spear-forward_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 25.050607442855835
+      }
+    },
+    "EN-09-3+pose-blowing-a-dart-from-the-blowpipe": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-3+pose-blowing-a-dart-from-the-blowpipe_2026-12-09_1.png",
+        "art/EN-09/EN-09-3+pose-blowing-a-dart-from-the-blowpipe_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 21.7491774559021
+      }
+    },
+    "EN-09-3+pose-getting-hit": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-3+pose-getting-hit_2026-12-09_1.png",
+        "art/EN-09/EN-09-3+pose-getting-hit_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 26.628838062286377
+      }
+    },
+    "EN-09-3+pose-collapsing-and-dying": {
+      "date": "2026-12-09",
+      "files": [
+        "art/EN-09/EN-09-3+pose-collapsing-and-dying_2026-12-09_1.png",
+        "art/EN-09/EN-09-3+pose-collapsing-and-dying_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 13.405733108520508
+      }
+    },
+    "NP-12-1+pose-talking": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-1+pose-talking_2026-12-09_1.png",
+        "art/NP-12/NP-12-1+pose-talking_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 10.788751363754272
+      }
+    },
+    "NP-12-2+pose-talking": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-2+pose-talking_2026-12-09_1.png",
+        "art/NP-12/NP-12-2+pose-talking_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 18.271323442459106
+      }
+    },
+    "NP-12-5+pose-talking": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-5+pose-talking_2026-12-09_1.png",
+        "art/NP-12/NP-12-5+pose-talking_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 23.01394748687744
+      }
+    },
+    "NP-12-6+pose-talking": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-12/NP-12-6+pose-talking_2026-12-09_1.png",
+        "art/NP-12/NP-12-6+pose-talking_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 15.327521562576294
+      }
+    },
+    "OP-01-6+pose-rolling-slowly-forward-along-a-road-the-": {
+      "date": "2026-12-09",
+      "files": [
+        "art/OP-01/OP-01-6+pose-rolling-slowly-forward-along-a-road-the-_2026-12-09_1.png",
+        "art/OP-01/OP-01-6+pose-rolling-slowly-forward-along-a-road-the-_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 35.48684358596802
+      }
     }
   },
   "failures": {
@@ -18001,18 +18575,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "ZR-03-1",
-        "ZR-03-2",
-        "ZR-03-3",
-        "ZR-03-4",
-        "ZR-03-5"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -19004,6 +19566,60 @@
         "NP-08-1+pose-waterbending-attack-swings-the-glowing-w",
         "NP-08-1+pose-getting-hit",
         "NP-08-1+pose-collapsing-and-dying"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-09",
+      "made": [
+        "NP-08-4",
+        "NP-08-5",
+        "CL-08-16",
+        "CL-09-16",
+        "TR-08-14",
+        "TR-08-15",
+        "TR-08-16",
+        "TR-08-17",
+        "TR-09-6",
+        "TR-09-7",
+        "TR-09-8",
+        "TR-09-9",
+        "NP-12-8",
+        "NP-12-9",
+        "NP-12-10",
+        "OP-01-8",
+        "NP-07-1+walking-forward",
+        "NP-07-1+firebending-attack-sweeps-the-torch-staf",
+        "NP-07-1+getting-hit",
+        "NP-07-1+collapsing-and-dying",
+        "NP-07-1+walking-forward@north-east",
+        "NP-07-1+firebending-attack-sweeps-the-torch-staf@north-east",
+        "NP-07-1+getting-hit@north-east",
+        "NP-07-1+collapsing-and-dying@north-east",
+        "TR-08-10+pose-chugging-slowly-forward-paddle-wheel-tur",
+        "EN-09-1+pose-idle-water-swirling-around-the-arm",
+        "EN-09-1+pose-walking-forward",
+        "EN-09-1+pose-whipping-a-lash-of-water-forward",
+        "EN-09-1+pose-burning-sunstone-the-belt-burner-flares-",
+        "EN-09-1+pose-getting-hit",
+        "EN-09-1+pose-collapsing-and-dying",
+        "EN-09-2+pose-idle-crouched-and-ready",
+        "EN-09-2+pose-running-fast-and-low",
+        "EN-09-2+pose-slashing-twice-with-the-curved-blade",
+        "EN-09-2+pose-getting-hit",
+        "EN-09-2+pose-collapsing-and-dying",
+        "EN-09-3+pose-idle-spear-ready",
+        "EN-09-3+pose-walking-forward",
+        "EN-09-3+pose-thrusting-the-spear-forward",
+        "EN-09-3+pose-blowing-a-dart-from-the-blowpipe",
+        "EN-09-3+pose-getting-hit",
+        "EN-09-3+pose-collapsing-and-dying",
+        "NP-12-1+pose-talking",
+        "NP-12-2+pose-talking",
+        "NP-12-5+pose-talking",
+        "NP-12-6+pose-talking",
+        "OP-01-6+pose-rolling-slowly-forward-along-a-road-the-"
       ],
       "failed": [],
       "stopped": ""
