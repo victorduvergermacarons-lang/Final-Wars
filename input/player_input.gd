@@ -1352,9 +1352,20 @@ func _show_hold_aim(p: Dictionary) -> bool:
 		# Inferno's rain falls while it is held (2026-12-01, user); it burns on release.
 		view.fire.hold_inferno(hero.id, point, hero.move.ground_h, ability.block_circle,
 				Mastery.total(hero, "Fire", session.now()))
+	var helps := helps_allies(ability)
 	client.aim = {"ability": ability, "tiles": pv.tiles, "point": point, "valid": true, "hold": true,
-			"color": HOLD_HELP_COLOR if helps_allies(ability) else HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array())}
+			"color": HOLD_HELP_COLOR if helps else HOLD_AIM_COLOR, "outline": pv.get("outline", PackedVector2Array()),
+			"helps": helps, "charge": _hold_charge(p)}
 	return true
+
+
+## How far a held button has charged, 0 to 1 (1: it goes off now). The aim's
+## "Charging fill" look (AimStyles) shows it.
+func _hold_charge(p: Dictionary) -> float:
+	var held: float = session.render_time() - float(p.start)
+	var full := float(p.entry.get("seconds", ElementKits.hold_seconds(p.entry.get("weapon", false))))
+	var from := float(p.entry.get("min_hold", 0.0))
+	return clampf((held - from) / maxf(full - from, 0.01), 0.0, 1.0)
 
 
 ## The growing area of a held ability.

@@ -1846,6 +1846,9 @@ func _draw_outlines(grid: GridModel) -> void:
 			var left := clampf(float(h.at) - now, 0.0, 1.5)
 			var a := 0.45 - 0.2 * left / 1.5 + 0.08 * sin(_pulse_ms() / 80.0)
 			_draw_ground_poly(grid, poly, Color(TELEGRAPH_COLOR, a))
+	if client != null and not client.aim.is_empty() and client.aim_style != AimStyles.Style.CURRENT:
+		_draw_styled_aim(grid)
+		return
 	if _fire_aim():
 		_draw_tiles_outline(grid, client.aim.tiles, FIRE_OUTLINE_COLOR if client.aim.valid else AIM_BAD_COLOR)
 	if client != null and not client.aim.is_empty():
@@ -1854,6 +1857,28 @@ func _draw_outlines(grid: GridModel) -> void:
 			var aim_color: Color = client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR)
 			_draw_ground_poly(grid, poly, aim_color)
 			_draw_aim_marks(grid, poly, aim_shape(client.aim.get("ability")), aim_color)
+
+
+## The local aim in one of the draft looks (AimStyles; the Gameplay test tab's
+## "Aim outline style"). A Fire ground ability with no outline (Inferno's block
+## circle) is shown as its circle; with neither, the tiles' outline as before.
+func _draw_styled_aim(grid: GridModel) -> void:
+	var aim: Dictionary = client.aim
+	var ability = aim.get("ability")
+	var poly: PackedVector2Array = aim.get("outline", PackedVector2Array())
+	var shape := aim_shape(ability)
+	if poly.size() < 3 and ability is AbilityDef and ability.block_circle > 0.0:
+		poly = Hitbox.outline("circle", Vector2.ZERO, Vector2.RIGHT, ability.block_circle, 0.0, Vector2(aim.point))
+		shape = HitboxDef.Shape.CIRCLE
+	var color := AimStyles.color_for(ability, aim.get("helps", false), aim.get("valid", true))
+	if poly.size() < 3:
+		if _fire_aim():
+			_draw_tiles_outline(grid, aim.tiles, color)
+		return
+	var hero: Hero = session.local_hero()
+	var origin: Vector2 = hero.move.pos if hero != null else AimStyles._centre(poly)
+	AimStyles.draw(self, client.aim_style, poly, shape, _poly_height(grid, poly), color, origin,
+			float(aim.get("charge", 1.0)), aim.get("hold", false), _pulse_ms() / 1000.0)
 
 
 ## A red "!" over an enemy an Earth taunt holds (Seismic Stomp; EarthEffects.taunted).
