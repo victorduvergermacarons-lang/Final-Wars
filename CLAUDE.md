@@ -3603,6 +3603,24 @@ of each affected checklist. Items still waiting on the user are in the decisions
   River Lowlands; Deepcut no longer leads to Black-water Run (a red wall); the Windsteppe lies off
   Millbrook's north-east side (its dead go to Millbrook) and the Crossing no longer leads there; the
   Wilds and Tidereach Shore are retired to `content/retired/`. `docs/world_map.pdf` also lists overlaps.
+- **Tidereach look (2026-12-09, user request):** from the approved Tidereach look draft (claude.ai
+  artifact LvcWy8kxxeLthJcRN8vNrq). **The light:** `JungleLightDef` (`content/rules/jungle_light.tres`,
+  `_town`, `_cave`; the draft's numbers: shade 0.62, 24 shafts a 676 tiles, 120 fireflies, grade
+  #c4d4bc, vignette 0.6), set per map by `ZoneDef.jungle_light`, drawn by `JungleLight`
+  (`view/jungle_light.gd`). Canopy shade stamps (`tools/once/tidereach_canopy_shade.py`,
+  `assets/props/tidereach/shade/`) and the wet strip along the water go into one picture per map,
+  laid on each solid tile top as rects of the atlas's white square (batches with the tiles, works
+  with the terrain cache); dotted moss/mud fringes the same way; units under a crown drawn darker.
+  Over the world: pools, shafts (hidden under crowns), mist and fireflies (always: no night yet),
+  then one grade and vignette pass under the HUD. **Tiles 207–255:** the draft's flat water
+  (black, olive channel, tan silt "white water"; 4 glint frames, `"sparkle": false`) and plants
+  (prop groups `undergrowth`, `bank_reeds`, `lilies`). `roots` (the bad moss tile) is gone from every
+  Tidereach map. **Map rules:** `TidereachLook` and `tools/once/tidereach_look_zones.gd` (re-runnable):
+  undergrowth at the draft's density (1.7 wild, 1.0 towns and dungeons) on moss, swamp grass, swamp
+  moss and marsh only; a big tree (JT-05-3, JT-13-1, TR-04-1…8) on or next to a house (TR-08-1…7, 9,
+  13, 14, 17), or drawn over one, is removed. Screenshots: `tests/visual/tidereach_look_shots.tscn`
+  (`LOOK_LIGHT=0` without the light). Cost: River Lowlands on the software renderer 121 → 154 ms a
+  frame (fill rate); headless unchanged.
 
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
@@ -4473,6 +4491,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 | Date | Decision | Notes |
 |------|----------|-------|
 | 2026-12-09 | The ability wheel hides while the book is open; Rowan's and Maren's old quests level 12 with level-12 rewards; five aim outline drafts to choose from; a world map PDF; the rope refill kept as it is | User answers to the playtest report. My choices: quest XP and gold in line with Act I's level-12 quests (The Beast of Greenfields stays at level 14, its rewards raised); the drafts behind a Gameplay test setting, Current by default; the drafts use the element's colour. Still open: which aim style wins; the new-water look (bench or spiral). |
+| 2026-12-09 | Tidereach look from the draft: canopy shade, light shafts, pools, mist, fireflies, grade and vignette; the draft's water and plant tiles; the bad moss tile (`roots`) replaced; no big tree over a house | User request. Mine: the light per zone (wilds, towns lighter, dungeons no shafts and darker); shade only on solid tile tops; white water as the draft's tan silt (it was pale foam: open, the user approved foam earlier); the black water's sparkle off; crown rows for the TR-04-1…4 shade set by eye; fireflies all day. Open: the Weaverfall waterfall sprite is still blue over the tan river; shafts still show over trunks and houses. |
 | 2026-12-09 | World map re-laid on one grid: Ark Landing off the Crossing's north-west side leads to Lunhaven; Deepcut ↔ Black-water Run cut; the Windsteppe off Millbrook's north-east side with a road; the Wilds and Tidereach Shore retired | User request. Mine: Windsteppe offset 27 (clear of the camp), a hedge on its south-west border, released heroes go to Millbrook; the Cleared Lands moved south-west of Ark Landing (the only spot that fit), losing its Lunhaven link; Lunhaven's south boardwalk 44 tiles longer to close the loops; Weaverfall's Canopy Walk cut moved to x 4-7; direction words in five dialogue lines. Open: 2-01's story still tells a voyage down the river from Deepcut. |
 | 2026-12-09 | Playtest fixes from the 8 Dec 2026 playtest (52 items, the startup error, the world-map links) | User brief ("don't guess; list what needs a decision"). See **Playtest fixes, 8 Dec 2026**. My decisions are in the next rows; open questions are in the rows marked "Open". |
 | 2026-12-09 | Links follow the world map (the artifact "Veyra World Map & Zone Design"): Tidereach leaves Deepcut by its north-west side; every Tidereach link re-sided | User report (Tidereach was south-west of Bedrun). My choices: two exits on Deepcut's north-west side told apart by `ZoneEdge.span` (river rows 26–37 to Black-water Run, the rest the road); cave doors on the side facing their dungeon (Moon Tide from Weaverfall, Drowned Dig from River Lowlands); Estuary treated as north-east of the Lagoon. Open: the Crossing → Windsteppe link is north-west in the game but north-east on the map (left, it would collide with Millbrook's side); links on the map the game doesn't have (Ark Landing ↔ Millbrook Fields, Black-water Run ↔ Windsteppe South, Glowfen ↔ Sulfur Flats, Ark Landing ↔ the Drowned Dig). |

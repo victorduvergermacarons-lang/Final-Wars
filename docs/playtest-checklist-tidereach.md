@@ -117,3 +117,13 @@ Expect about 2–3 hours and level 36 at the end. Start from a party that finish
 - [ ] In Ark Landing, cross the new boardwalk past the Ark turtle, going down-left. You arrive in the Cleared Lands.
 - [ ] From Lunhaven, take the long south boardwalk down-left to River Lowlands. Go up-right into Black-water Run, then out its top-left side to Canopy Walk. From Canopy Walk go down-left into Weaverfall: you come through a cut in the plateau at its west end. Leave Weaverfall bottom-right and you are back in Lunhaven.
 - [ ] From Weaverfall go down-left to the Estuary, down-left to the Lagoon, and down-right to River Lowlands.
+
+## Tidereach look (2026-12-09)
+- [ ] In River Lowlands, walk under a big tree's crown: your hero gets darker, then normal again when you step out.
+- [ ] The ground under trees has dark shade with ragged, dotted edges. Clearings have a soft pool of light with a faint sunbeam slanting up-left. No beam shows through tree crowns.
+- [ ] Mist drifts over the rivers and fireflies blink round the trees.
+- [ ] Black-water Run's river is near-black with small pale glints. The fleet's channel is olive. Rivers in River Lowlands and Lunhaven are tan and silty, with lily pads.
+- [ ] Moss is covered in ferns with a few red flowers. You see no brown root lattice and no white star tiles anywhere.
+- [ ] Where moss meets dark mud, the border is dotted, not a straight tile edge.
+- [ ] In Lunhaven and Weaverfall, no big tree grows over a house.
+- [ ] The health bars and the ability wheel are not darkened.
