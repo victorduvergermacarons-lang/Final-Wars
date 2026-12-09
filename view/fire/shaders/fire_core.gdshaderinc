@@ -48,6 +48,10 @@ uniform float r_spin_top = 12.0;
 uniform float r_spin_wrap = 0.25;
 uniform float r_spin_heat = 30.0;
 uniform int side_outlines = 1; // ally green, enemy red, turned gold (FireSim.side_outlines)
+// The fire's look (fire-splashback, 2026-12): 1 at High quality: no checker, smoothed colour,
+// the darker shading only on the outline, cooler fire see-through, the burst drawn like the
+// bench at first; 0 at Low: the dithered look as before (user choice).
+uniform int new_look = 1;
 // The verb rules (air physics phase 2; AirRulesDef, approved 2026-11-29).
 uniform float r_turn_at = 0.4;
 uniform float r_turn_speed = 2.6;
@@ -740,10 +744,16 @@ void fragment() {
 
 #if PASS == 12
 // ---- EXTEND, one ring: an empty cell next to masked cells takes their average (t_a = last ring) ----
+// The bench runs min(18, ceil(fastest flame) + 1) rings a step: a ring past that for this window
+// passes its input through (t_g = the window's fastest flame, from the FASTEST passes, 46).
+// With always 12, the flames' speed spread further into the air and the fire reached further.
+uniform int ring = 1;
 void fragment() {
 	Ctx X = locate(FRAGCOORD.xy);
 	vec4 a = at(t_a, LC);
-	if (a.z < 0.5 && !is_sol(LC)) {
+	float ms = texelFetch(t_g, ivec2(X.slot % 4, X.slot / 4), 0).x;
+	bool on = ring <= min(18, int(ceil(ms - 1e-4)) + 1);
+	if (on && a.z < 0.5 && !is_sol(LC)) {
 		vec2 su = vec2(0.0); float n = 0.0;
 		for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
 			if (dx == 0 && dy == 0) continue;
@@ -1092,6 +1102,26 @@ void fragment() {
 }
 #endif
 
+#if PASS == 46
+// ---- FASTEST FLAME, one level: each texel takes the max of 4 x 4 (2 x 2 at the last level) of
+// the level below; the first level reads the smoothed FA (t_a) and the solids ----
+uniform int lvl_in = 128;
+void fragment() {
+	ivec2 c = ivec2(floor(FRAGCOORD.xy));
+	int f = lvl_in == 2 ? 2 : 4;
+	float m = 0.0;
+	for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) {
+		if (i >= f || j >= f) continue;
+		ivec2 src = c * f + ivec2(i, j);
+		if (lvl_in == 128) {
+			vec4 a = texelFetch(t_a, src, 0);
+			if (a.x >= 0.02 && texelFetch(t_sol, src, 0).x < 0.5) m = max(m, max(abs(a.y), abs(a.z)));
+		} else m = max(m, texelFetch(t_a, src, 0).x);
+	}
+	COLOR = vec4(m, 0.0, 0.0, 0.0);
+}
+#endif
+
 #if PASS == 27
 // ---- CONTACT SUMS, one level: each texel sums 4 x 4 of the level below ----
 // The level below is t_a; ct2 sums sit right of ct1 sums in every level (each level is twice as wide).
@@ -1187,6 +1217,11 @@ void fragment() {
 			float q = float(kh) / float(h);
 			int xp = int(round(float(k) + lean * q * q));
 			if (!(xp == QX || (q < 0.5 && xp + 1 == QX))) continue;
+			if (new_look == 1) {
+				if (q > 0.85) continue; // tips trimmed, not dithered
+				col = vec4(ramp(q < 0.15 ? 1 : q < 0.4 ? 2 : q < 0.7 ? 3 : 4), q < 0.4 ? 1.0 : q < 0.7 ? 0.8 : 0.55);
+				continue;
+			}
 			if (q > 0.65 && BAY[((QX + 4096) & 3) | (((QY + 4096) & 3) << 2)] > (q > 0.85 ? 6 : 10)) continue;
 			col = vec4(ramp(q < 0.15 ? 1 : q < 0.4 ? 2 : q < 0.7 ? 3 : 4), 1.0);
 		}
@@ -1201,15 +1236,30 @@ void fragment() {
 			float t = a.x;
 			if (t <= 0.05) continue;
 			vec4 b = at(t_fb, lc);
+			// new look: the colour from a 3 x 3 blend of the heat (diagonals too, so thin diagonal
+			// streams keep their core), never below 85% of the cell's own
+			float ts = t;
+			if (new_look == 1) {
+				float g3 = 4.0 * t;
+				for (int oy = -1; oy <= 1; oy++) for (int ox = -1; ox <= 1; ox++) {
+					if (ox == 0 && oy == 0) continue;
+					g3 += ((ox == 0 || oy == 0) ? 2.0 : 1.0) * at(t_fa, lc + ivec2(ox, oy)).x;
+				}
+				ts = max(g3 / 16.0, 0.85 * t);
+			}
 			int bd = 5;
-			for (int q = 0; q < 6; q++) if (t >= TH[q]) { bd = q; break; }
+			for (int q = 0; q < 6; q++) if (ts >= TH[q]) { bd = q; break; }
 			float tt = min(1.0, t / 1.2);
 			int hh = 1 + int(round(b.y * tt * tt * 9.0 + b.x));
 			if (hh > 6 && ((s & 1) == 1) && (((gx >> 1) & 1) == 1)) continue;
 			float z = z_of(b.z, at(t_fc, lc).x, b.w, a.w);
 			if (z < -ZC + float(hh) * 0.6) z = -ZC + float(hh) * 0.6;
 			float y = float(s >> 1) + ((s & 1) == 1 ? 0.5 : 0.0);
-			int hs = max(1, int(round(float(hh) * height_scale)));
+			// new look: the burst (B high) for its first steps burning is drawn as the bench's mound,
+			// its columns not stretched by the height scale (only their place is), easing to the
+			// normal look over steps 20-40
+			float mw = (new_look == 1 && b.y > 0.3) ? 1.0 - smoothstep(20.0, 40.0, a.w) : 0.0;
+			int hs = max(1, int(round(float(hh) * mix(height_scale, 1.0, mw))));
 			int yc = int(round(y - (ZC + z + (b.y > 0.3 ? float(hh) * 0.3 : 0.0)) * height_scale));
 			int dz = QY - yc;
 			if (dz < -hs || dz >= hs) continue;
@@ -1226,6 +1276,22 @@ void fragment() {
 					col = vec4(ow >= 1.15 ? vec3(1.0, 0.827, 0.42) : ow > 0.2 ? vec3(0.561, 0.89, 0.604) : vec3(1.0, 0.42, 0.369), 1.0);
 					continue;
 				}
+			}
+			if (new_look == 1) {
+				// No Bayer holes. A column's darkest top or bottom only where no flame lies just
+				// above or below it on screen (the fire's outline): inside a flat area those edges
+				// lined up into a lattice of X's. Inside, one step darker from a height that differs
+				// per column and changes every 4 steps (0.3-0.65 of the way out), so the bands break
+				// into the bench's ragged streaks instead of lining up (and hot cores stay orange).
+				bool open_side = at(t_fa, lc + (dz < 0 ? ivec2(-2) : ivec2(2))).x <= 0.05;
+				float th = 0.3 + 0.35 * hash(lc, floor(prm(0).z / 4.0), 29.0);
+				int q = bd + (open_side ? (kq > 0.7 ? 2 : kq > 0.4 ? 1 : 0) : (kq > th ? 1 : 0));
+				// cooler fire is see-through (hot 1.0 down to 0.25, tips a little more); fresh
+				// flames (lit a few steps ago, a.w = steps burning) and the burst's mound are solid
+				float fresh = 1.0 - smoothstep(6.0, 24.0, a.w);
+				float al = max(mw, max(max(0.25, smoothstep(0.03, 0.32, ts)) * (kq > 0.7 ? 0.8 : 1.0), fresh));
+				col = vec4(ramp(q), al);
+				continue;
 			}
 			int bx = (QX + 4096) & 3, byy = (QY + 4096) & 3;
 			if (kq > 0.7 && BAY[bx | (byy << 2)] > 9) continue;
@@ -1377,10 +1443,11 @@ void fragment() {
 			if (g2.x > 0.0) {
 				col = vec4(0.0, 0.0, 0.0, 0.62 * g2.x);
 				float e = g2.y * (0.6 + 0.4 * vnoise(X, c, 3.0, floor(prm(0).z / 8.0)));
-				if (e > bay) col = vec4(e > 0.55 + bay * 0.3 ? E4 : E5, 1.0);
+				if (new_look == 1) { if (e > 0.25) col = vec4(e > 0.6 ? E4 : E5, 1.0); } // no checker
+				else if (e > bay) col = vec4(e > 0.55 + bay * 0.3 ? E4 : E5, 1.0);
 			}
 			if (g1.w > 0.5 && g1.w < 1.5) {
-				if (g1.z > bay * 0.9) col = vec4(g1.z > 0.7 ? R3 : R4, 1.0);
+				if (new_look == 1 ? g1.z > 0.2 : g1.z > bay * 0.9) col = vec4((new_look == 1 ? g1.z > 0.6 : g1.z > 0.7) ? R3 : R4, 1.0);
 				else col = vec4(0.08, 0.0, 0.0, max(col.a, 0.35));
 			}
 			if (g2.z > 0.02 && col.a < 1.0) col = vec4(0.1, 0.16, 0.26, max(col.a, 0.35 * g2.z));

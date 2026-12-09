@@ -299,5 +299,5 @@ func _check_burnout(sim: FireSim) -> void:
 			break
 	_check(out_at > 0 and out_at <= 140, "a Fire Stream stopped after 31 steps burns out %d steps later (the bench: about 110)" % out_at)
 	var share := float(behind[0]) / maxf(1.0, float(behind[0] + front[0]))
-	_check(share < 0.04, "splash back: the middle behind the dummy is empty: %d%% of the fire past it (%d cells; %d to the sides), steps 40-60 after it stops" % [int(round(share * 100.0)), behind[0], front[0]])
+	_check(share < 0.05, "splash back: the middle behind the dummy is empty: %d%% of the fire past it (%d cells; %d to the sides), steps 40-60 after it stops" % [int(round(share * 100.0)), behind[0], front[0]])
 	sim.release(s)

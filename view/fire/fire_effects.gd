@@ -1095,9 +1095,11 @@ func _draw_parts(canvas: CanvasItem, item: Dictionary) -> void:
 				var w := t + 1 if k < 2 else t
 				_px(canvas, top, p.x - d.x * k, p.y - d.y * k, _ramp(mini(4, int(float(k) / L * 4.0))), w, w)
 		else:
-			# the fireball: a dithered ball, white at its heart
+			# the fireball: a ball, white at its heart; its rim dithered only at Low quality (at
+			# High, as the fluid, no checker: the rim is trimmed round instead, 2026-12)
 			var r := float(hd.size) + (0.5 if (e.f & 2) != 0 else 0.0)
 			var n := int(ceil(r))
+			var dith := FireSim.low_quality()
 			for j in range(-n, n + 1):
 				for i in range(-n, n + 1):
 					var dd := Vector2(i, j).length() / r
@@ -1105,7 +1107,9 @@ func _draw_parts(canvas: CanvasItem, item: Dictionary) -> void:
 						continue
 					var X := roundi(p.x + i)
 					var Y := roundi(p.y + j)
-					if dd > 0.8 and BAY[(X & 3) | ((Y & 3) << 2)] > 10:
+					if dith and dd > 0.8 and BAY[(X & 3) | ((Y & 3) << 2)] > 10:
+						continue
+					if not dith and dd > 0.93:
 						continue
 					_px(canvas, top, X, Y, _ramp(0 if dd < 0.35 else 1 if dd < 0.6 else 2 if dd < 0.85 else 3))
 

@@ -463,6 +463,8 @@ func _apply_quality() -> void:
 			_passes["a_j%d" % (mini(jac, pressure_passes) - 1)].get_texture())
 	(_passes.ext.get_child(0).material as ShaderMaterial).set_shader_parameter("t_a",
 			_passes["e%d" % mini(ext, extension_passes)].get_texture())
+	for n in ["band", "floor"]:
+		(_passes[n].get_child(0).material as ShaderMaterial).set_shader_parameter("new_look", 0 if _wired_low else 1)
 
 
 func run() -> void:
@@ -742,11 +744,16 @@ func _build() -> void:
 	_pass("b_air", 44, A, bm)
 	_pass("b_fd", 45, A, bm)
 	_pass("s_fa", 10, A, {"t_a": "b_fa", "t_b": "b_fb", "t_fd": "b_fd", "t_sol": "sol"})
+	# The window's fastest flame (128 -> 32 -> 8 -> 2 -> 1 per slot): the rings it needs.
+	_pass("m1", 46, Vector2i(COLS * 32, ROWS * 32), {"t_a": "s_fa", "t_sol": "sol"}, {"lvl_in": 128})
+	_pass("m2", 46, Vector2i(COLS * 8, ROWS * 8), {"t_a": "m1"}, {"lvl_in": 32})
+	_pass("m3", 46, Vector2i(COLS * 2, ROWS * 2), {"t_a": "m2"}, {"lvl_in": 8})
+	_pass("m4", 46, Vector2i(COLS, ROWS), {"t_a": "m3"}, {"lvl_in": 2})
 	_pass("e0", 11, A, {"t_a": "s_fa", "t_sol": "sol"})
 	var last := "e0"
 	for i in extension_passes:
 		var n := "e%d" % (i + 1)
-		_pass(n, 12, A, {"t_a": last, "t_sol": "sol"})
+		_pass(n, 12, A, {"t_a": last, "t_sol": "sol", "t_g": "m4"}, {"ring": i + 1})
 		last = n
 	_pass("ext", 13, A, {"t_a": last, "t_b": "b_air", "t_sol": "sol"})
 	_pass("a_curl", 14, A, {"t_a": "b_air", "t_sol": "sol"})
