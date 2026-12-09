@@ -172,8 +172,8 @@ func test_the_check_finds_a_walled_in_graveyard() -> void:
 			ring.append(p)
 	edit.paint_terrain(ring, "water")
 	var problems := ZoneCheck.problems(edit.zone, edit.grid)
-	assert_eq(problems.size(), 1)
-	assert_string_contains(problems[0], "graveyard")
+	# The farm boars beside the graveyard are flooded too (2026-12-09).
+	assert_eq(Array(problems).filter(func(t): return "graveyard" in t).size(), 1, str(problems))
 
 
 # --- Saving -----------------------------------------------------------------------

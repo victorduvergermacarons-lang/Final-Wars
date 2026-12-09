@@ -406,7 +406,14 @@ func _tile_bounds(grid: GridModel, p: Vector2i) -> Rect2:
 	var c := Iso.to_screen(Vector2(p), 0.0)
 	var top := c.y - (grid.height_at(p) + 1) * Iso.LEVEL_H - Iso.TILE_W * 0.5 \
 			- maxi(earth.sim.heave_at(p), 0) * PixelCamera.ART_SCALE
-	return Rect2(c.x - Iso.TILE_W * 0.5, top, Iso.TILE_W, c.y + Iso.TILE_W * 0.5 - top)
+	var r := Rect2(c.x - Iso.TILE_W * 0.5, top, Iso.TILE_W, c.y + Iso.TILE_W * 0.5 - top)
+	if _zone != null:
+		var d := _zone.decor_at(p)
+		if d != null and d.art != null:
+			var part := DecorPainter.art_part(d, p, grid.height_at(d.front_tile()))
+			if part.has_area():
+				r = r.merge(part.grow(PixelCamera.ART_SCALE))
+	return r
 
 
 ## Boxes (screen rects) where something is drawn over the cached terrain, with
@@ -1210,7 +1217,10 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 			_art.draw_prop(canvas, _art.data.pick_prop(group, p), p, h, clip)
 	var decor := _zone.decor_at(p)
 	if decor != null:
-		DecorPainter.draw(canvas, decor, Iso.to_screen(Vector2(p), h) + lift, clip)
+		if decor.art != null:
+			DecorPainter.draw_art(canvas, decor, p, grid.height_at(decor.front_tile()), lift, clip)
+		else:
+			DecorPainter.draw(canvas, decor, Iso.to_screen(Vector2(p), h) + lift, clip)
 	if _graveyards.has(p):
 		var c := Iso.to_screen(Vector2(p), h) + lift
 		# Drawn as thin boxes so a clip can cut them exactly.
@@ -1545,6 +1555,12 @@ func _draw_npc(npc: Npc, feet: Vector2, body: Vector2) -> void:
 	var top := body + Vector2(0, -22)
 	if def.art != null and _draw_creature(npc, feet, 1.0, def.art):
 		top = feet - Vector2(0, (def.art.feet.y - def.art.head_y) * PixelCamera.ART_SCALE) + Vector2(0, -6)
+	elif def.sprite != null:
+		var s := PixelCamera.ART_SCALE
+		var box := DecorPainter.used_box(def.sprite)
+		var pos := (feet + Vector2(0, Iso.TILE_H * 0.5) - Vector2(box.get_center().x, box.end.y) * s).round()
+		draw_texture_rect(def.sprite, Rect2(pos, def.sprite.get_size() * s), false)
+		top = pos + Vector2(box.get_center().x * s, box.position.y * s - 6)
 	else:
 		match def.kind:
 			NpcDef.Kind.BOARD:
@@ -2161,6 +2177,13 @@ func _draw_decor_labels(grid: GridModel) -> void:
 		if d.label == "" or (hero != null and GridModel.distance(hero.tile(), d.tile) > DECOR_LABEL_TILES):
 			continue
 		var base := Iso.to_screen(Vector2(d.tile), grid.height_at(d.tile))
+		if d.art != null:
+			var r := DecorPainter.art_rect(d, grid.height_at(d.front_tile()))
+			var box := DecorPainter.art_box(d)
+			base = Vector2(r.position.x + (box.position.x + box.size.x * 0.5) * PixelCamera.ART_SCALE,
+					r.position.y + box.position.y * PixelCamera.ART_SCALE)
+			_draw_label(base + Vector2(0, -6), d.label, Color(0.95, 0.92, 0.82), 11)
+			continue
 		_draw_label(base + Vector2(0, -DecorPainter.top(d) - 6), d.label, Color(0.95, 0.92, 0.82), 11)
 
 

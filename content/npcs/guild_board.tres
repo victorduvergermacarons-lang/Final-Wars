@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="NpcDef" format=3]
 
 [ext_resource type="Script" path="res://data/defs/npc_def.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/props/heartland/HL-03-5.png" id="2_art"]
 
 [resource]
 script = ExtResource("1_npc")
@@ -8,3 +9,4 @@ id = &"guild_board"
 display_name = "Guild Board"
 kind = 1
 faction = 1
+sprite = ExtResource("2_art")

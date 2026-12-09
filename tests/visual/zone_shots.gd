@@ -51,7 +51,7 @@ func _run() -> void:
 	var hero := session.local_hero()
 	var only := OS.get_environment("SHOTS_ONLY") # e.g. "silent_shaft": just that zone
 	for zone_id in VIEWS:
-		if only != "" and String(zone_id) != only:
+		if only != "" and not (String(zone_id) in only.split(",")):
 			continue
 		var spots: Array = VIEWS[zone_id]
 		var key: StringName = zone_id

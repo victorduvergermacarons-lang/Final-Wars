@@ -136,8 +136,8 @@ func test_walling_in_the_graveyard_is_reported_before_saving() -> void:
 		if p != g:
 			editor._apply(p, MOUSE_BUTTON_LEFT)
 	var found := editor.problems()
-	assert_eq(found.size(), 1)
-	assert_string_contains(found[0], "graveyard")
+	# The farm boars beside the graveyard are flooded too (2026-12-09).
+	assert_eq(Array(found).filter(func(t): return "graveyard" in t).size(), 1, str(found))
 
 
 func test_switching_maps_with_unsaved_changes_asks_first() -> void:

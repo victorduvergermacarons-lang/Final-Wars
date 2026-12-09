@@ -23,6 +23,9 @@ enum Kind {
 ## colour, and its portrait is a frame with its initials.
 @export var portrait: Texture2D
 @export var art: CreatureArtDef
+## A still picture instead (a notice board, a cart): its opaque box stands
+## centred on the tile, its bottom on the tile's front corner.
+@export var sprite: Texture2D
 ## Health while being escorted (escort quests only; 0 = it can't be escorted).
 @export var max_hp: float = 0.0
 @export var phys_def: float = 0.0

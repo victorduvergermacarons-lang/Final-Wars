@@ -30,6 +30,8 @@ static func color_of(d: ZoneDecor) -> Color:
 
 ## Height of the drawing above the tile (where its label goes).
 static func top(d: ZoneDecor) -> float:
+	if d.art != null:
+		return (art_box(d).size.y - (d.size.x + d.size.y) * 8.0) * PixelCamera.ART_SCALE
 	match d.kind:
 		ZoneDecor.Kind.GER, ZoneDecor.Kind.SHRINE, ZoneDecor.Kind.MINE:
 			return 44.0
@@ -41,6 +43,8 @@ static func top(d: ZoneDecor) -> float:
 
 
 static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2()) -> void:
+	if d.art != null:
+		return
 	var c := color_of(d)
 	var p := _Pen.new(canvas, at, clip)
 	match d.kind:
@@ -117,6 +121,102 @@ static func draw(canvas: CanvasItem, d: ZoneDecor, at: Vector2, clip := Rect2())
 			p.poly([Vector2(-10, -13), Vector2(-10, -24), Vector2(4, -24), Vector2(4, -13)], c.lightened(0.08))
 			p.line(Vector2(-16, -6), Vector2(0, -6), 1.0, INK)
 			p.line(Vector2(-10, -18), Vector2(4, -18), 1.0, INK)
+
+
+# --- Sprites (decor with `art`) ---------------------------------------------
+#
+# A sprite covering several tiles is cut into columns, one per tile diagonal
+# (half a tile wide, the diagonal's centre in the middle), and each column is
+# drawn with the front-most footprint tile on that diagonal. A unit standing in
+# front of a wall is on a deeper row than that tile, so it is drawn after the
+# wall; one behind the building is drawn before it.
+
+static var _boxes := {}
+static var _flipped := {}
+static var _used := {}
+
+
+## A texture's opaque box in art pixels (measured once).
+static func used_box(tex: Texture2D) -> Rect2:
+	if not _used.has(tex):
+		var img := tex.get_image()
+		_used[tex] = Rect2(img.get_used_rect()) if img != null else Rect2(Vector2.ZERO, tex.get_size())
+	return _used[tex]
+
+
+## The sprite's opaque box, in art pixels (as drawn, mirrored when `flip`).
+static func art_box(d: ZoneDecor) -> Rect2:
+	var key := "%s|%s" % [d.art.resource_path if d.art.resource_path != "" else str(d.art.get_instance_id()), d.flip]
+	if not _boxes.has(key):
+		var used := used_box(d.art)
+		if d.flip:
+			used.position.x = d.art.get_width() - used.end.x
+		_boxes[key] = used
+	return _boxes[key]
+
+
+## The texture as drawn (mirrored once and kept when `flip`).
+static func art_texture(d: ZoneDecor) -> Texture2D:
+	if not d.flip:
+		return d.art
+	if not _flipped.has(d.art):
+		var img := d.art.get_image()
+		if img == null:
+			return d.art
+		img = img.duplicate()
+		img.flip_x()
+		_flipped[d.art] = ImageTexture.create_from_image(img)
+	return _flipped[d.art]
+
+
+## Where the whole sprite goes, in world pixels, for ground height `h` at its
+## front tile: its opaque box's left edge on the footprint's left corner, its
+## bottom on the footprint's front corner.
+static func art_rect(d: ZoneDecor, h: float) -> Rect2:
+	var s := PixelCamera.ART_SCALE
+	var box := art_box(d)
+	var left := Iso.to_screen(Vector2(d.tile.x - 0.5, d.tile.y + d.size.y - 0.5), h).x
+	var bottom := Iso.to_screen(Vector2(d.tile.x + d.size.x - 0.5, d.tile.y + d.size.y - 0.5), h).y
+	var pos := Vector2(left - box.position.x * s, bottom - box.end.y * s) + d.art_offset * s
+	return Rect2(pos.round(), Vector2(d.art.get_size()) * s)
+
+
+## The footprint tile drawing the column on diagonal `diag` (x - y).
+static func column_owner(d: ZoneDecor, diag: int) -> Vector2i:
+	var x := mini(d.tile.x + d.size.x - 1, d.tile.y + d.size.y - 1 + diag)
+	return Vector2i(x, x - diag)
+
+
+## The part of the sprite tile `p` draws (an empty rect when it draws none).
+static func art_part(d: ZoneDecor, p: Vector2i, h: float) -> Rect2:
+	var diag := p.x - p.y
+	if column_owner(d, diag) != p:
+		return Rect2()
+	var whole := art_rect(d, h)
+	var lo := d.tile.x - (d.tile.y + d.size.y - 1)
+	var hi := d.tile.x + d.size.x - 1 - d.tile.y
+	var half := Iso.TILE_W * 0.25
+	var x0 := whole.position.x if diag == lo else diag * Iso.TILE_W * 0.5 - half
+	var x1 := whole.end.x if diag == hi else diag * Iso.TILE_W * 0.5 + half
+	return Rect2(x0, whole.position.y, x1 - x0, whole.size.y).intersection(whole)
+
+
+## Draws the part of the sprite tile `p` owns (`h`: ground height at the front
+## tile; `lift`: a heave of the ground), cut to `clip` when it has an area.
+static func draw_art(canvas: CanvasItem, d: ZoneDecor, p: Vector2i, h: float, lift := Vector2.ZERO,
+		clip := Rect2()) -> void:
+	var part := art_part(d, p, h)
+	if not part.has_area():
+		return
+	var whole := art_rect(d, h)
+	part.position += lift
+	whole.position += lift
+	if clip.has_area():
+		part = part.intersection(clip)
+		if not part.has_area():
+			return
+	var s := PixelCamera.ART_SCALE
+	canvas.draw_texture_rect_region(art_texture(d), part, Rect2((part.position - whole.position) / s, part.size / s))
 
 
 ## Draws polygons offset to a tile, cut to `clip` when it has an area.

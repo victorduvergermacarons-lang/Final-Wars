@@ -89,11 +89,18 @@ func test_the_zones_have_what_the_brief_asks_for() -> void:
 				if z.terrain_legend.get(c, "") == name:
 					n += 1
 		return n
-	# Millbrook: a river (grey upstream), a well, houses, the healer's hut.
-	assert_gt(terrain.call(&"town", "grey_water"), 20, "Millbrook: the river runs grey upstream")
-	assert_gt(terrain.call(&"town", "water"), 10, "and clear below the mill pond")
+	# Millbrook: a blue river (since the Act I rework), a well, eight cottages
+	# (Heartland art), the healer's hut, apple trees in the orchard.
+	assert_eq(terrain.call(&"town", "grey_water"), 0, "Millbrook: the river runs blue")
+	assert_gt(terrain.call(&"town", "water"), 30, "the river")
 	assert_eq(decor.call(&"town", ZoneDecor.Kind.WELL), 1, "a well")
-	assert_gt(terrain.call(&"town", "roof_thatch"), 40, "houses")
+	var art := func(id: StringName, file: String) -> int:
+		return db.zones[id].decor.filter(func(d): return d.art != null and d.art.resource_path.ends_with(file)).size()
+	assert_eq(art.call(&"town", "HL-01-1.png") + art.call(&"town", "HL-01-2.png"), 8, "eight cottages")
+	assert_eq(art.call(&"town", "HL-01-3.png"), 1, "the healer's hut")
+	assert_gte(art.call(&"town", "HL-03-2.png"), 4, "apple trees")
+	assert_eq(art.call(&"crossing", "HL-02-1.png"), 1, "the Floor Guild Hall")
+	assert_eq(art.call(&"crossing", "HL-02-2.png"), 1, "the Crossed Keys Inn")
 	assert_true(npcs.call(&"town").has(&"healer_wenna"))
 	# The Crossing: guild hall and board, vendors, inn, the shrine.
 	for n in [&"guild_board", &"warden_dorne", &"trader_tamsin", &"apothecary_odo", &"innkeeper_bram"]:

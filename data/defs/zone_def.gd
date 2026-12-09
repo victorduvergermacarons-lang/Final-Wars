@@ -111,20 +111,24 @@ func prop_at(p: Vector2i) -> String:
 
 ## The decor object on tile `p`, or null.
 func decor_at(p: Vector2i) -> ZoneDecor:
-	if _decor_by_tile.size() != decor.size():
+	if _decor_count != decor.size():
+		_decor_count = decor.size()
 		_decor_by_tile.clear()
 		for d in decor:
 			if d != null:
-				_decor_by_tile[d.tile] = d
+				for t in d.footprint():
+					_decor_by_tile[t] = d
 	return _decor_by_tile.get(p)
 
 
 var _decor_by_tile := {}
+var _decor_count := -1
 
 
 ## Objects were moved (the map editor): look them up afresh.
 func forget_decor_cache() -> void:
 	_decor_by_tile.clear()
+	_decor_count = -1
 
 
 ## The terrain kind at `p` ("" outside the map or without a terrain layer).
@@ -262,10 +266,15 @@ func validate() -> PackedStringArray:
 			errors.append("%s: empty decor entry" % id)
 		elif d.tile.x < 0 or d.tile.y < 0 or d.tile.x >= w or d.tile.y >= height_rows.size():
 			errors.append("%s: decor %s out of bounds" % [id, d.tile])
-		elif decor_tiles.has(d.tile):
-			errors.append("%s: two decor objects on %s" % [id, d.tile])
 		else:
-			decor_tiles[d.tile] = true
+			for t in d.footprint():
+				if t.x >= w or t.y >= height_rows.size():
+					errors.append("%s: decor at %s runs off the map" % [id, d.tile])
+					break
+				if decor_tiles.has(t):
+					errors.append("%s: two decor objects on %s" % [id, t])
+					break
+				decor_tiles[t] = true
 	for n in npcs:
 		if n == null or n.npc == null:
 			errors.append("%s: NPC spawn without an NPC" % id)

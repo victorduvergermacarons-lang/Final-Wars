@@ -20,10 +20,40 @@ const BLOCKS_SIGHT := [Kind.GER, Kind.MINE]
 ## Main colour; fully transparent = the kind's own.
 @export var color: Color = Color(0, 0, 0, 0)
 
+@export_group("Art")
+## A sprite drawn instead of the shape (a building, a tree, a stall). With art,
+## `tile` is the back corner of its footprint (smallest x and y) and it covers
+## `size` tiles; the sprite's opaque box is set on the footprint (its left edge on
+## the footprint's left corner, its bottom on the front corner).
+@export var art: Texture2D
+@export var size: Vector2i = Vector2i.ONE
+## Drawn mirrored left to right (square footprints only).
+@export var flip: bool = false
+## Nudges the sprite, in art pixels.
+@export var art_offset: Vector2 = Vector2.ZERO
+## Blocks line of sight (buildings, trees) whatever its kind.
+@export var tall: bool = false
+## Blocks walking; false for a decor drawn only for looks.
+@export var solid: bool = true
+
+
+## The tiles it stands on.
+func footprint() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in size.y:
+		for x in size.x:
+			out.append(tile + Vector2i(x, y))
+	return out
+
+
+## The front corner tile of its footprint (drawn last of them).
+func front_tile() -> Vector2i:
+	return tile + size - Vector2i.ONE
+
 
 func blocks_walk() -> bool:
-	return kind != Kind.LABEL
+	return kind != Kind.LABEL and solid
 
 
 func blocks_sight() -> bool:
-	return BLOCKS_SIGHT.has(kind)
+	return tall or BLOCKS_SIGHT.has(kind)
