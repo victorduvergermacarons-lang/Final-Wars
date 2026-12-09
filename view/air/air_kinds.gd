@@ -14,6 +14,11 @@ extends RefCounted
 ##   "gliders": Callable() -> Array: cell points of the viewer's side gliding now (Weightless)
 ##   "target": the target's actor id (Air Sphere, Updraft, Suffocate, Stolen Breath)
 
+## Wind Fists (A24): its front's opacity multiplier and the wisps each punch throws.
+const WIND_FISTS_BOLD := 2.0
+const WIND_FISTS_WISPS := 3
+
+
 static func has(id: StringName) -> bool:
 	return AirSettings.has(id)
 
@@ -38,8 +43,18 @@ static func start(air: AirField, id: StringName, from: Vector2, to: Vector2, mas
 		air.add_push({"caster_id": caster_id, "from": from, "angle": a, "side": side, "mode": 1.0, "held": held, "aim": aim})
 	match id:
 		&"A01", &"A24":
-			air.add_front({"ox": hand.x, "oy": hand.y, "a": a, "c": P.spd, "th": 3.0, "s0": P.str, "range": P.range,
-					"span": P.arc * PI / 360.0, "carry": P.carry, "wake": 0.2, "side": side})
+			var front := {"ox": hand.x, "oy": hand.y, "a": a, "c": P.spd, "th": 3.0, "s0": P.str, "range": P.range,
+					"span": P.arc * PI / 360.0, "carry": P.carry, "wake": 0.2, "side": side}
+			if id == &"A24":
+				# Wind Fists drawn bolder, with wisps shot off the fist (2026-12-09 playtest:
+				# too faint). WIND_FISTS_BOLD: the front's opacity x that.
+				front.bold = WIND_FISTS_BOLD
+				var sp: float = P.spd * 0.9
+				for k in WIND_FISTS_WISPS:
+					var off := (float(k) - float(WIND_FISTS_WISPS - 1) * 0.5) * 1.5
+					_wisp(world, hand.x - sin(a) * off, hand.y + cos(a) * off, 9.0 + float(k % 2) * 3.0,
+							cos(a) * sp, sin(a) * sp, float(P.range) / sp)
+			air.add_front(front)
 			var life := maxi(1, roundi(P.range / (P.spd * 0.6)))
 			for sg in [-1.0, 1.0]:
 				air.add_el({"k": "vort", "x": hand.x - sin(a) * 2.5 * sg, "y": hand.y + cos(a) * 2.5 * sg, "gam": -sg * P.eddy, "rc": 2.0,
