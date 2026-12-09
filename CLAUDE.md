@@ -53,7 +53,10 @@ port** (branch `feature/water-bench`, 2026-12-06, all 5 phases): the approved Wa
 Frozen, every Water and Ice kit ability; see **Water bench port** and `docs/playtest-checklist-water-bench.md`. **Earth bench**
 (branch `feature/earth-bench`, 2026-12-06, all 5 phases): the approved Earth physics (chunks, dust, cracks, tile heave)
 on all ten Earth kit abilities, Stone Skin as one plate shader, animation holds and contact frames; see **Earth bench**
-and `docs/playtest-checklist-earth-bench.md`. Both merged in `feature/water-earth` (2026-12-06). Tile steps, step
+and `docs/playtest-checklist-earth-bench.md`. Both merged in `feature/water-earth` (2026-12-06). **Act I rework, Part 1** (branch
+`feature/act1-rework-tidereach`, 2026-12-09): Act I at levels 10–20, Solo / Multiplayer characters and the
+opening, Heartland art, edge strips, burrowing wyrms, the Earth Golem; see **Act I rework, Part 1** and
+`docs/playtest-checklist-act1-rework.md`. Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -3325,6 +3328,88 @@ beside the bench: `docs/water-bench/`.
   `tests/visual/water_bench_shots.tscn` with `tests/visual/water_bench_plan.json`,
   `tools/bench/water_bench_capture.js` and `tools/bench/side_by_side.py`.
 
+## Act I rework, Part 1 (branch `feature/act1-rework-tidereach`, 2026-12-09)
+
+User brief "Act I rework (Part 1) and Tidereach (Part 2)". Act I now runs from level 10
+to 20; the Hollow never touches humans; Brann survives; placeholders are fine for art;
+quest rewards kept, XP retuned. Checklist: `docs/playtest-checklist-act1-rework.md`;
+art still to come: `docs/missing-art.md`; art credits: `CREDITS.md`; screenshots: `docs/act1-rework/`.
+- **Solo / Multiplayer** (the element screen): Solo starts at level 1 as before;
+  Multiplayer at level 10 (`CharacterData.MP_START_LEVEL`) with the stats of a hero who
+  levelled 1 → 10 wearing its starting kit (no extra items, no AP, a fresh character's
+  Mastery). Saved as `mode`. **Known gap:** a Solo level-1 character can't handle Act I's
+  level-10 content yet; an Act Zero (levels 1–10) comes later.
+- **The opening** (Multiplayer characters, `Hero.opening`: 1 watching, 2 ready, 0 done,
+  saved and in snapshots; `OpeningScreen`): a backstory per element (4 still panels with
+  text on a background in the element's colours; placeholder pictures drawn in code), an
+  18 s journey montage (walking, campfire, walking, campfire, wagon; the hero's own
+  sprite), then `opening_ready`. Ready markers list the party; only the host
+  (`World.set_host`, the session's own hero) has **Start the fight** (`opening_start`):
+  everyone still in the opening (ready or not) stands in Millbrook's fields across the
+  river (`WorldSim.OPENING_TILE` (28, 19)) at full health, with 3 level-10 wolves on them.
+  Input is ignored while the screen is up. Shots: `tests/visual/opening_shots.tscn`.
+- **Levels:** spawns set per zone (`tools/once/act1_levels.gd`): Millbrook's fields 10, its
+  farms 14; the Windsteppe 12–13; the Road wolves 13, brutes 14, wyrms 14; Deepcut's
+  hounds and wyrms 15; the Shaft 16–20. Quest levels 10–16, XP retuned so the scripted
+  playthrough (`Act1Playthrough`, Multiplayer heroes from level 10) ends 1-07 at level 20,
+  solo and for four.
+- **Quests:** 1-01 **Arrival** (wolves and boars in Millbrook's fields); 1-05 **Beasts on
+  the Farms** replaces the fever (wolves, boars, tracks at two spots; the Fever Draught is
+  gone); 1-07: find **Steward Brann alive** in the deep seams (`brann_shaft`), bring down
+  the Earth Golem; Caedan "widely regarded as the greatest bending prodigy in a hundred
+  years, having mastered all four elements" recruits the party. Shift Bell kills 3
+  Burrowing Wyrms. `docs/quests.md` regenerated.
+- **Burrowing Wyrm** (`burrowing_wyrm`, level 10, HP 520; art "Gold Sandworm", 112×104,
+  8 rows) and **Hollowed Wyrm** (`hollowed_wyrm`, level 17, HP 900, grey recolour): Wyrm
+  Bite (cone 1.6, 0.6 s wind-up), Gravel Spit (lob 2.5–6), and a burrow every 8 s: dive,
+  tunnel under the ground at 4 tiles/s toward its target (untargetable; a moving mound and
+  a fading trail drawn in the tile's own colour, `WyrmDirt`, `DirtColor`), then Emerge: a
+  1 s telegraphed circle of 1.2 under the target, 16 + 1.2 × PhysAtk and a 1 s stun, the
+  tile raised a level for a while (`EnemyDef` "Burrowing", `EnemyBrain._burrower`,
+  snapshots `burrow`).
+- **Heartland art** (`tools/once/heartland_art.gd`; take 1 of each, both takes identical):
+  buildings, stalls, trees and props are `ZoneDecor` with `art` and a footprint (`size`);
+  a sprite is cut into half-tile columns, one per tile diagonal, each drawn with the
+  front-most footprint tile on it (`DecorPainter.draw_art`), so a unit in front of a wall
+  is drawn after it and one behind the building is hidden. Sprite decor blocks walking;
+  `tall` blocks sight. Millbrook: cottages HL-01-1 / HL-01-2 alternated and mirrored, the
+  healer's hut HL-01-3, well HL-01-6 with the fruit stall HL-01-7, crates HL-01-11, sign
+  HL-01-12, apple trees HL-03-2, birches HL-03-3. The Crossing: Guild Hall HL-02-1 (5×7,
+  on its level-1 plinth), the inn HL-02-2 (walls 5×6, the rest a cobbled yard), two plain
+  cottages HL-02-3, stalls HL-01-7/8/9, shrine HL-01-10, signposts, oaks HL-03-1, thorn
+  trees HL-03-4; the Guild Board's sprite HL-03-5 (`NpcDef.sprite`). Rivers run blue.
+- **Edge strips** (`EdgeStrips`, `content/edges/edge_kits.json`, `tools/once/edge_strips.gd`):
+  4-tile pieces on the north borders, front-left (L) on the north-east border, front-right
+  (R) on the north-west; heights 2–6 at the 5 tile edges, neighbours within one level
+  (cheapest chain, the family's pieces first, rock pieces to bridge); a road end (falling
+  to 0) or the low ridge beside each gate; a waterfall over each 2-tile river; scree props
+  (CL-05-10, CL-05-11 cut into single props) at a run's ends. Families: rock (CL-05-1…4,
+  7…9, CL-06-1), hedgerow (CL-04-5, CL-07-1), canopy (CL-04-6, CL-07-2), ivy (CL-05-5,
+  CL-06-4), waterfall (CL-05-6, CL-06-5), mixed (CL-06-6, CL-07-3), road ends CL-06-8 /
+  CL-06-9. Millbrook hedgerow / canopy, the Crossing mixed / canopy, Greenfields ivy, the
+  Wilds canopy / hedgerow; Bedrun (the Road, Deepcut) rock in red placeholders. A piece is
+  a decor sprite anchored by its back corner (`ZoneDecor.anchor`, art pixel (40, 84) L,
+  (88, 84) R); its tiles take the ground in front and block walking and sight.
+- **Bedrun widened** (`tools/once/widen_bedrun.gd`): the Road to Deepcut 60×44 (two fords,
+  scrub flats, mesas), Deepcut 66×60 (the Old Diggings, the lower canyon); outer cliffs
+  `red_wall`. The Salamander Hound dies with AN-05-1.
+- **The Silent Shaft** (66×50): no husks, Foreman, Grey Heart or Overseer. Hollowed Wyrms
+  in the tunnels and seams, **the Brood Hollow** (the **Hollow Brood-Mother**, level 19
+  elite, HP 1900, calls 2 wyrmlings every 12 s, at most 4; they die with her,
+  `EnemyDef.summon_enemy`) and **the Grey Galleries**. **The Earth Golem** (level 20 elite
+  and dungeon boss, HP 2800; "Drugdör" art 152×112): lies dormant (its spawn frame) until
+  a hero comes within 3 tiles, rises over 1.5 s; Golem Fist (cone 2.2, 100°, 0.8 s
+  wind-up), Golem Hurl (lob 3–8, 1.3 s); **Patience** every 20 s (5 s: stunned, damage
+  taken ×0.2, 30% of melee hits reflected); **stomp** (circle 2.4, stun) when 2+ heroes
+  are within 2.2 (10 s cooldown); an **earth wall** (2 levels, 3 wide, 8 s) toward a hero
+  farther than 4 tiles (14 s); below 60% 2 wyrmlings every 12 s from the floor's cracks
+  (at most 4); below 25% **Hollow Fury**. It dies normally; Caedan comes down to (50, 14).
+  `BossEncounterDef` / `BossEncounter` rewritten for it.
+- **Old Grizzlehide v2** (bear art from `creature-animations`): level 15 elite, HP 5000.
+- Tests: `test_character_mode.gd`, `test_opening.gd`, `test_burrowing_wyrm.gd`,
+  `test_earth_golem.gd`, `test_edge_strips.gd`, `test_act1_playthrough.gd`,
+  `test_act1_zones.gd`.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -4193,6 +4278,21 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-09 | Act I rework Part 1: Act I at levels 10-20; Solo / Multiplayer characters (Multiplayer at level 10 with the kit's growth); the Hollow never touches humans (the Silent Shaft has Hollowed Wyrms and the Earth Golem; 1-05's raiders are wolves and boars); Brann survives; quest rewards kept, XP retuned | User brief. See **Act I rework, Part 1**. My decisions are in the next rows. |
+| 2026-12-09 | Solo level-1 characters can't handle Act I's level-10 content yet | User brief: noted; an Act Zero (levels 1-10) later. |
+| 2026-12-09 | Multiplayer stats: a level-1 hero levelled to 10 wearing its starting kit (and its learning scroll), Mastery growth left out, no AP | Mine: "the kit's levelled stats". |
+| 2026-12-09 | Spawn levels by zone (fields 10, farms 14, Windsteppe 12-13, Road 13-14, Deepcut 15, Shaft 16-20) and quest XP tuned so the scripted playthrough ends at 20 | Mine; measured solo 19,310 XP, a party of four level 20. Quest minimum levels 10-16. |
+| 2026-12-09 | 1-05 Beasts on the Farms: wolves 4, boars 3, then tracks at two spots (an Investigate objective) | Mine: the brief's raiders, plus the tracks so every objective kind stays in use. |
+| 2026-12-09 | Brann waits alive in the deep seams (a talk objective of 1-07 before the Golem); the miners called the Golem "the Sentinel" | Mine, from "Brann survives". |
+| 2026-12-09 | Burrowing wyrm: dive 8 s cooldown, tunnel 4 tiles/s, emerge telegraphed 1 s, a 1 s stun, the tile raised a level; dirt coloured by averaging the tile's top face | Mine; the dirt colour per the brief ("tile-coloured dirt"). |
+| 2026-12-09 | Earth Golem: dormant until a hero is within 3 tiles; Patience every 20 s for 5 s (damage taken x0.2, 30% of melee reflected); stomp when 2+ heroes crowd it; earth walls against far heroes; wyrmling adds from the cracks below 60%; Hollow Fury below 25%; HP 2800 at level 20 | Mine (the brief names Patience and the phases). |
+| 2026-12-09 | The Hollow Brood-Mother (level 19 elite) in a new Brood Hollow, her brood dies with her; the Grey Galleries; the Shaft widened to 66x50 | Mine: the dungeon kept its length once the husks and the Overseer were gone. |
+| 2026-12-09 | Old Grizzlehide v2 at level 15 (HP 5000), The Beast of Greenfields at level 14 | Mine: "a level 10-20 elite". |
+| 2026-12-09 | Heartland art: take 1 of each piece (the two takes are identical); sprites set on footprints by their opaque box and cut into half-tile columns per tile diagonal for drawing order | Mine. The inn's walls stand on 5x6 (the brief's choice of a yard): its back row and column are a cobbled yard. |
+| 2026-12-09 | Two plain cottages (HL-02-3) added west of the inn, and oaks, thorn trees and birches where the artboard shows them | Mine: placed clear of the people at the inn door. |
+| 2026-12-09 | Edge strips: north-east border = front-left pieces, north-west = front-right; families per map (Millbrook hedgerow / canopy, the Crossing mixed / canopy, Greenfields ivy, the Wilds canopy / hedgerow, Bedrun rock); a gate is a walkable tile on a side that leads to another map (rim tops elsewhere get strips); leftover tiles (a run not a multiple of 4) keep their old ground with a scree prop | Mine. Greenfields' north-west side is its gate to Millbrook, so it has no strips there; a pack wolf moved from (6, 0) to (6, 1). |
+| 2026-12-09 | Bedrun placeholder strips: the rock pieces recoloured to red sandstone | User brief ("placeholder strips"); listed in missing-art. |
+| 2026-12-09 | The opening: 4 panels per element (8 s each or Next), an 18 s montage (5 shots of 3.6 s), the host starts everyone still in it, ready or not; the fight in Millbrook's fields across the river with 3 level-10 wolves (the level-14 farms are further south) | Mine: "15-20 s loops" read as the whole montage; placeholder pictures drawn in code. |
 | 2026-12-06 | A Push into a boss's flame breath wind-up blows it back (cone 0.45 x as long, 0.6 x as wide) instead of only interrupting it | User request (the demo: "launching gust at the incoming fire, pushing the fire back, and reducing its hitbox"). My numbers; bosses only, other enemies are still staggered. |
 | 2026-12-06 | Water bench port: the approved bench's looks and the Water / Ice kits built (`feature/water-bench`) | User brief, plan and 13 decisions approved ("Go ahead"): tall block = 2+ levels, a sight blocker or a hole; Tidal Resurgence revives at the bench's moment; water from a river within 4 tiles, then the stance, then the pouch; ice from the nearest wet tile on its line, else the pouch; one shared Frozen (next hit shatters for 40 + 1.0 × MagAtk, 4 s lockout, a thaw leaves Wet and a wet tile, bosses too); Wet enemies only (on a wet tile plus 6 s), fire dries it and loses its burn; frozen tiles slow ×1.5; the kit layout; the draft numbers; the retired effects; the bench's values over the sheet's (Pulse 6.5, Jet 6 × 0.5, wet tiles 12 s, Healing Rain 4/5 following the hero, Life Extraction 5, Octopus reach 3, no pillar on Frost Spikes). Mine (listed in the PR): the decisions noted in **Water bench port** (map edge stops waves, foam from the wave's ground, the rope giving way, Water heroes start on Moon, Freeze wets a dry target first, Ice Prison uses the shared Frozen, a simplified Tidal whirl, a blended Life Extraction tint, ground frost on the CPU). |
 | 2026-12-06 | Earth bench: the approved Earth physics on the ten Earth kit abilities, Stone Skin as one plate shader, animation holds and contact frames | User brief and plan approval ("run all five phases without stopping"). See **Earth bench**. My decisions are in the next rows. |
