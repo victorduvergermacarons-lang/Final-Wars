@@ -3596,6 +3596,14 @@ of each affected checklist. Items still waiting on the user are in the decisions
   and every link listed with the ones that disagree.
 
 
+- **World grid (2026-12-09, user request):** every map but the dungeons sits on one grid
+  (`tests/unit/test_world_grid.gd`; one-off tool `tools/once/world_grid.gd`). Tidereach is entered
+  from the Crossing's north-west side through Ark Landing, then Lunhaven; the Cleared Lands lie
+  south-west of Ark Landing across a boardwalk; Lunhaven is 64×108 with a long south boardwalk to
+  River Lowlands; Deepcut no longer leads to Black-water Run (a red wall); the Windsteppe lies off
+  Millbrook's north-east side (its dead go to Millbrook) and the Crossing no longer leads there; the
+  Wilds and Tidereach Shore are retired to `content/retired/`. `docs/world_map.pdf` also lists overlaps.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -4465,6 +4473,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 | Date | Decision | Notes |
 |------|----------|-------|
 | 2026-12-09 | The ability wheel hides while the book is open; Rowan's and Maren's old quests level 12 with level-12 rewards; five aim outline drafts to choose from; a world map PDF; the rope refill kept as it is | User answers to the playtest report. My choices: quest XP and gold in line with Act I's level-12 quests (The Beast of Greenfields stays at level 14, its rewards raised); the drafts behind a Gameplay test setting, Current by default; the drafts use the element's colour. Still open: which aim style wins; the new-water look (bench or spiral). |
+| 2026-12-09 | World map re-laid on one grid: Ark Landing off the Crossing's north-west side leads to Lunhaven; Deepcut ↔ Black-water Run cut; the Windsteppe off Millbrook's north-east side with a road; the Wilds and Tidereach Shore retired | User request. Mine: Windsteppe offset 27 (clear of the camp), a hedge on its south-west border, released heroes go to Millbrook; the Cleared Lands moved south-west of Ark Landing (the only spot that fit), losing its Lunhaven link; Lunhaven's south boardwalk 44 tiles longer to close the loops; Weaverfall's Canopy Walk cut moved to x 4-7; direction words in five dialogue lines. Open: 2-01's story still tells a voyage down the river from Deepcut. |
 | 2026-12-09 | Playtest fixes from the 8 Dec 2026 playtest (52 items, the startup error, the world-map links) | User brief ("don't guess; list what needs a decision"). See **Playtest fixes, 8 Dec 2026**. My decisions are in the next rows; open questions are in the rows marked "Open". |
 | 2026-12-09 | Links follow the world map (the artifact "Veyra World Map & Zone Design"): Tidereach leaves Deepcut by its north-west side; every Tidereach link re-sided | User report (Tidereach was south-west of Bedrun). My choices: two exits on Deepcut's north-west side told apart by `ZoneEdge.span` (river rows 26–37 to Black-water Run, the rest the road); cave doors on the side facing their dungeon (Moon Tide from Weaverfall, Drowned Dig from River Lowlands); Estuary treated as north-east of the Lagoon. Open: the Crossing → Windsteppe link is north-west in the game but north-east on the map (left, it would collide with Millbrook's side); links on the map the game doesn't have (Ark Landing ↔ Millbrook Fields, Black-water Run ↔ Windsteppe South, Glowfen ↔ Sulfur Flats, Ark Landing ↔ the Drowned Dig). |
 | 2026-12-09 | UI: tracker above the wheel; lists follow focus; the book moves right of the shop (shop 350 wide at x 6); console keeps 300 lines and scrolls; Tab completion; zoom kept between maps; pickup prompt; aim outlines with a bright edge, arrows and centre dots | Playtest items 9–13, 44, 45, 52. My readings: "ability menu" = the ability wheel; "help chat" = the debug console. Open: which ability showed the "red rectangle" (held abilities are red by design); whether the wheel should hide while the book is open (it covers the bag page's corner). |

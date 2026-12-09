@@ -107,6 +107,9 @@ shapes with a small label that shows when you are near them.
 - [ ] Walk the whole Road to Deepcut on the path. No enemy comes after you unless you leave the road.
 - [ ] Go east from Millbrook into Greenfields. The enemies there are level 12 or 13.
 - [ ] Die in Greenfields and release. You wake up in Millbrook, by the village well. Die in Millbrook and release: by the well too.
-- [ ] Deepcut's south-west side no longer leads anywhere; Tidereach is through its north-west side, beside the river (see the Tidereach checklist).
+- [ ] In Deepcut, the old river exit on its north-west side is a red wall; only the road leads out. Tidereach is reached from the Crossing (see the Tidereach checklist).
 - [ ] Accept two or three quests. The quest list on the right sits above the ability buttons, not over them.
 - [ ] Zoom in with the mouse wheel, then walk into another map. The zoom stays the same.
+- [ ] In Millbrook, walk through the north-east (top-right) hedge gate. You arrive on the Windsteppe on a dirt road through a hedge; the road leads to the well crew.
+- [ ] Die on the Windsteppe and release: you wake at Millbrook's graveyard.
+- [ ] The Crossing's top-left side leads to Ark Landing, not the Windsteppe. Nothing leads to the Wilds any more.

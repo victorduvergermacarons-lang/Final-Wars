@@ -113,3 +113,7 @@ Expect about 2–3 hours and level 36 at the end. Start from a party that finish
 - [ ] Big jungle trees stand in clumps in the wild zones.
 - [ ] Giant Hornets fly with beating wings and sting. Hornet Nests pulse when they call hornets.
 - [ ] Mire Slimes and Slimelets have a dark outline and face every direction.
+- [ ] From the Crossing, walk off its north-west (top-left) side by the road. You arrive in Ark Landing. Walk out its top-left gate (the clay patch by the blue hut) into Lunhaven's right-hand boardwalk. Walk back.
+- [ ] In Ark Landing, cross the new boardwalk past the Ark turtle, going down-left. You arrive in the Cleared Lands.
+- [ ] From Lunhaven, take the long south boardwalk down-left to River Lowlands. Go up-right into Black-water Run, then out its top-left side to Canopy Walk. From Canopy Walk go down-left into Weaverfall: you come through a cut in the plateau at its west end. Leave Weaverfall bottom-right and you are back in Lunhaven.
+- [ ] From Weaverfall go down-left to the Estuary, down-left to the Lagoon, and down-right to River Lowlands.
