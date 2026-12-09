@@ -48,8 +48,9 @@ func of_kind(kind: String) -> Array:
 const STRAIGHT_SPEED := 2.5
 ## Tornado: how often an enemy can be caught, how long each carry lasts, how far it is
 ## thrown, and the pause before it can be caught again (2026-12-06, user: 3 times).
+## Each carry 1.4 s (0.8 until the 2026-12-08 playtest: "they should stay in it longer").
 const TORNADO_CATCHES := 3
-const TORNADO_CARRY_SECONDS := 0.8
+const TORNADO_CARRY_SECONDS := 1.4
 const TORNADO_THROW_TILES := 1.5
 const TORNADO_REST_SECONDS := 0.4
 ## The whole path: from a tile ahead, 5 s at STRAIGHT_SPEED (13.5 tiles from the hero).

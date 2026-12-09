@@ -334,6 +334,25 @@ func test_the_tornado_catches_an_enemy_three_times_at_most() -> void:
 	assert_lt(held_for, AirEntities.TORNADO_CARRY_SECONDS * AirEntities.TORNADO_CATCHES + 0.3, "never carried the whole way")
 
 
+func test_the_tornado_holds_what_it_catches_longer() -> void:
+	# PT-47 (2026-12-08 playtest): caught enemies stay in the tornado 1.4 s a catch (0.8).
+	assert_eq(AirEntities.TORNADO_CARRY_SECONDS, 1.4)
+	var foe := _foe(Vector2(3, 0))
+	foe.def.immobile = false
+	assert_eq(_cast(&"A10", hero.move.pos + Vector2(3, 0)), AbilityResolver.Result.OK)
+	var tor: Dictionary = sim.air.of_kind("tornado")[0]
+	var first := -1.0
+	var start := sim.now
+	while sim.now - start < 4.0:
+		world.step()
+		if tor.caught.has(foe.id) and first < 0.0:
+			first = sim.now
+		elif first >= 0.0 and not tor.caught.has(foe.id):
+			break
+	assert_gt(first, 0.0, "caught")
+	assert_almost_eq(sim.now - first, AirEntities.TORNADO_CARRY_SECONDS, 0.11, "spun 1.4 s before it is thrown out")
+
+
 func test_weightless_hovers_over_rivers_and_holes_not_walls() -> void:
 	# 2026-12-06 (user): Weightless crosses rivers and gaps, not walls.
 	_cast(&"A20", hero.move.pos)
