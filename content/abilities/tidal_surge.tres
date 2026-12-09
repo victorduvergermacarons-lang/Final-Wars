@@ -41,3 +41,4 @@ dodgeable = true
 max_range = 7
 effects = Array[ExtResource("fx")]([SubResource("fx_0"), SubResource("fx_1")])
 hitbox = SubResource("hitbox")
+water_look = &"W06"

@@ -84,6 +84,21 @@ const HEIGHT_CHARS := "0123456789abcdefghijklmnopqrstuvwxyz"
 const NO_TILE := " "
 
 
+## The edge a hero on `tile` leaves by, stepping off toward `dir`: an edge whose
+## span holds the tile first, else one for the whole side (null if none).
+func edge_toward(dir: Vector2i, tile: Vector2i = Vector2i(-1, -1)) -> ZoneEdge:
+	var whole: ZoneEdge = null
+	for e in edges:
+		if e == null or e.side != dir:
+			continue
+		if e.span.x >= 0:
+			if tile.x >= 0 and e.covers(tile):
+				return e
+		elif whole == null:
+			whole = e
+	return whole
+
+
 func get_width() -> int:
 	return height_rows[0].length() if not height_rows.is_empty() else 0
 

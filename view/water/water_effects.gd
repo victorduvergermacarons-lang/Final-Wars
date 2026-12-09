@@ -94,7 +94,8 @@ func on_events(events: Array) -> void:
 	for ev in events:
 		var et := String(ev.get("type", ""))
 		if ev.get("water", false) and (et == "cast" or et == "cast_start"):
-			var k = kinds.get(StringName(ev.get("ability", "")))
+			# An enemy's water attack borrows a hero look (AbilityDef.water_look).
+			var k = kinds.get(StringName(ev.get("look", ev.get("ability", ""))))
 			# Octopus Arms: a second cast adds arms to the caster's look.
 			if k == WaterArmsLook:
 				var mine := _look_of(&"W20", int(ev.get("source", -1)))

@@ -417,7 +417,8 @@ solid = false
 [sub_resource type="Resource" id="edge_0"]
 script = ExtResource("s_edge")
 side = Vector2i(0, -1)
-to_zone = &"moonwater_lagoon"
+to_zone = &"cleared_lands"
+offset = 21
 
 [sub_resource type="Resource" id="landmark_0"]
 script = ExtResource("s_landmark")

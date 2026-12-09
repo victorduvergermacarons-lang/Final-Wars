@@ -204,11 +204,8 @@ func transfer_in(hero: Hero, tile: Vector2i, ack: int = 0) -> void:
 
 
 ## The edge of this zone that stepping in direction `dir` off the map leads through, or null.
-func edge_for(dir: Vector2i) -> ZoneEdge:
-	for e in zone.edges:
-		if e != null and e.side == dir:
-			return e
-	return null
+func edge_for(dir: Vector2i, tile: Vector2i = Vector2i(-1, -1)) -> ZoneEdge:
+	return zone.edge_toward(dir, tile)
 
 
 ## Edge requests made since the last call (World handles them after each tick).
@@ -660,7 +657,7 @@ func _check_edge(hero: Hero, wish: Vector2) -> void:
 	for dir in sides:
 		if not sides[dir]:
 			continue
-		var edge := edge_for(dir)
+		var edge := edge_for(dir, hero.tile())
 		if edge == null or hero.in_combat(now) or hero.buffs.is_rooted(now) or m.falling():
 			continue
 		if not _edge_requests.any(func(q): return q[0] == hero.id):
@@ -1575,6 +1572,9 @@ func _add_air_look(e: Dictionary) -> void:
 func _add_water_look(e: Dictionary) -> void:
 	var ability: AbilityDef = ContentDB.abilities.get(StringName(e.get("ability", "")))
 	var caster: Actor = get_actor(int(e.get("source", -1)))
+	if ability != null and caster != null and ability.water_look != &"" and WaterLook.has(ability.water_look):
+		_add_borrowed_water_look(e, ability, caster)
+		return
 	if ability == null or caster == null or ability.tree != "Water" or not WaterLook.has(ability.id):
 		return
 	var target: Actor = get_actor(int(e.get("target", -1)))
@@ -1593,6 +1593,33 @@ func _add_water_look(e: Dictionary) -> void:
 	e["seed"] = int(tick_count * 7919 + caster.id * 104729) & 0x7fffffff
 	if not e.get("whiff", false):
 		WaterAbilities.on_cast(self, caster, ability, to, target, e)
+
+
+## An enemy's water attack drawn with a hero Water ability's look (AbilityDef.water_look):
+## the look's data only (no Water host rules: the ability's own effects already hit).
+func _add_borrowed_water_look(e: Dictionary, ability: AbilityDef, caster: Actor) -> void:
+	var target: Actor = get_actor(int(e.get("target", -1)))
+	var to: Vector2 = caster.move.pos + caster.facing_vector() * 3.0
+	if _cast_aims.has(caster.id):
+		to = _cast_aims[caster.id]
+	if target != null and target != caster:
+		to = target.move.pos
+	e["water"] = true
+	e["look"] = ability.water_look
+	e["from"] = caster.move.pos
+	e["to"] = to
+	e["at"] = now
+	e["h"] = float(caster.move.ground_h)
+	e["mastery"] = 0.0
+	e["scheme"] = ""
+	e["seed"] = int(tick_count * 7919 + caster.id * 104729) & 0x7fffffff
+	if ability.water_look_seconds > 0.0:
+		e["look_seconds"] = ability.water_look_seconds
+		e["until"] = now + ability.water_look_seconds
+	# A wave stops where the attack ends: its reach, or the aimed spot if nearer.
+	var reach := ability.hitbox.reach if ability.hitbox != null and ability.hitbox.reach > 0.0 else float(ability.max_range)
+	if reach > 0.0:
+		e["stop"] = minf(reach, caster.move.pos.distance_to(to) + 0.5)
 
 
 ## An effect (FxDef id) for every player: from the caster toward its target (else
@@ -2400,7 +2427,7 @@ func _intent_step(hero: Hero, to: Vector2i) -> String:
 
 ## Stepping off the map toward `to` leaves through that edge (if it leads somewhere).
 func _leave_toward(hero: Hero, to: Vector2i) -> String:
-	var edge := edge_for(to - hero.tile())
+	var edge := edge_for(to - hero.tile(), hero.tile())
 	if edge == null:
 		return "blocked"
 	if hero.in_combat(now):
@@ -4089,6 +4116,16 @@ func _try_start_escort(hero: Hero, npc: Npc) -> void:
 		npc.set_escorting(true)
 		emit({"type": "escort_started", "source": npc.id, "target": hero.id, "quest": def.id})
 		return
+	# Playtest 2026-12-08 (PT-30): an escortee only sets off for a hero on its quest.
+	# Say which quest it waits for, so a hero who came without it knows why it stays.
+	for def in quests.values():
+		var i: int = def.escort_objective()
+		if i < 0:
+			continue
+		var o: QuestObjective = def.objectives[i]
+		if o.npc == npc.def.id and o.zone == zone.id and not QuestLog.status(hero, def) in [QuestLog.Status.ACTIVE, QuestLog.Status.READY, QuestLog.Status.DONE]:
+			emit({"type": "escort_needs_quest", "source": npc.id, "target": hero.id, "quest": def.id})
+			return
 
 
 func _update_escorts() -> void:

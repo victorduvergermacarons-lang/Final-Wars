@@ -163,7 +163,7 @@ func test_every_linked_edge_leads_there_and_back() -> void:
 	var h := _hero("Walker")
 	for z: ZoneDef in db.zones.values():
 		for edge in z.edges:
-			var tiles := _edge_tiles(z, edge.side)
+			var tiles := _edge_tiles(z, edge.side).filter(func(p): return z.edge_toward(edge.side, p) == edge)
 			assert_gte(tiles.size(), 2, "%s has a way to %s" % [z.id, edge.to_zone])
 			var from: Vector2i = tiles[tiles.size() / 2]
 			world.move_hero(h.id, z.id, from)

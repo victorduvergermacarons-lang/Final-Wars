@@ -292,6 +292,12 @@ const WHEEL_SLOTS := ["X", "Y", "A", "B"]
 @export var fx_cast: StringName = &""
 ## Effect played where it lands (a lob's landing; "" = none).
 @export var fx_land: StringName = &""
+## Playtest 2026-12-08 (PT-49/50): an enemy's water attack drawn with a hero Water ability's
+## look from the Water bench (W11 Water Jet, W06 Water Pulse, W17 Healing Rain; "" = none).
+## Only the look: the hits are still this ability's own.
+@export var water_look: StringName = &""
+## How long that look lasts (seconds): a jet's flow, a rain cloud; 0 = the look's own.
+@export var water_look_seconds: float = 0.0
 ## Sprite of what it throws while it flies (a lob: the rock), and while it waits
 ## beside the caster during its bar ("" = drawn as before).
 @export var fx_carried: StringName = &""

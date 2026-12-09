@@ -8,6 +8,19 @@ extends Resource
 @export var side: Vector2i = Vector2i.RIGHT
 @export var to_zone: StringName = &""
 @export var offset: int = 0
+## Playtest 2026-12-08 (PT-W): only this stretch of the side leads there (tiles along
+## the edge, first to last, inclusive), so one side can hold two ways out (Deepcut's
+## north-west: the road to the Crossing and, further down, Black-water Run).
+## (-1, -1) = the whole side, or what no other edge on that side claims.
+@export var span: Vector2i = Vector2i(-1, -1)
+
+
+## Whether a tile on this side is on this edge's stretch.
+func covers(tile: Vector2i) -> bool:
+	if span.x < 0:
+		return true
+	var i := tile.y if side.x != 0 else tile.x
+	return i >= span.x and i <= span.y
 
 
 ## Where a hero stepping off `from` (on a grid `src_size` big) lands in a zone of

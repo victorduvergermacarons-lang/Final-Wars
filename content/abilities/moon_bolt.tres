@@ -38,3 +38,5 @@ projectile_speed = 8.0
 dodgeable = true
 effects = Array[ExtResource("fx")]([SubResource("fx_0")])
 hitbox = SubResource("hitbox")
+water_look = &"W11"
+water_look_seconds = 0.25

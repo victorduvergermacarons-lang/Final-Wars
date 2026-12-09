@@ -204,13 +204,23 @@
   {"id": 195, "name": "White water (placeholder: recolour of tile 86)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
   {"id": 196, "name": "White water (placeholder: recolour of tile 87)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
   {"id": 197, "name": "White water (placeholder: recolour of tile 88)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
-  {"id": 198, "name": "White water (placeholder: recolour of tile 89)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4}
+  {"id": 198, "name": "White water (placeholder: recolour of tile 89)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
+  {"id": 199, "name": "Black water (placeholder: recolour of tile 86)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
+  {"id": 200, "name": "Black water (placeholder: recolour of tile 87)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
+  {"id": 201, "name": "Black water (placeholder: recolour of tile 88)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
+  {"id": 202, "name": "Black water (placeholder: recolour of tile 89)", "category": "water", "kind": "block", "walkable": false, "blocks_sight": false, "drop": 4},
+  {"id": 203, "name": "Shallow channel (placeholder: recolour of tile 86)", "category": "water", "kind": "block", "walkable": true, "blocks_sight": false, "drop": 4},
+  {"id": 204, "name": "Shallow channel (placeholder: recolour of tile 87)", "category": "water", "kind": "block", "walkable": true, "blocks_sight": false, "drop": 4},
+  {"id": 205, "name": "Shallow channel (placeholder: recolour of tile 88)", "category": "water", "kind": "block", "walkable": true, "blocks_sight": false, "drop": 4},
+  {"id": 206, "name": "Shallow channel (placeholder: recolour of tile 89)", "category": "water", "kind": "block", "walkable": true, "blocks_sight": false, "drop": 4}
  ],
  "animations": {
   "sparkle": {"frames": [82, 83, 84, 85], "fps": 6},
   "ripple": {"frames": [86, 87, 88, 89], "fps": 6},
   "grey_ripple": {"frames": [115, 116, 117, 118], "fps": 6},
-  "white_ripple": {"frames": [195, 196, 197, 198], "fps": 8}
+  "white_ripple": {"frames": [195, 196, 197, 198], "fps": 8},
+  "black_ripple": {"frames": [199, 200, 201, 202], "fps": 5},
+  "channel_ripple": {"frames": [203, 204, 205, 206], "fps": 5}
  },
  "terrains": {
   "dirt": {"tiles": [0, 1, 2, 4, 5, 6, 8, 9, 10, [7, 0.3], [3, 0.3]]},
@@ -256,8 +266,8 @@
   "mud": {"tiles": [148, 149, 150]},
   "swamp_moss": {"tiles": [151], "fill": "mud"},
   "marsh": {"tiles": [152, 153, 154], "fill": "mud"},
-  "black_water": {"tiles": [155, 156, 157, 158]},
-  "channel": {"tiles": [155, 156, 157, 158], "walkable": true},
+  "black_water": {"tiles": [199, 200, 201, 202], "animation": "black_ripple"},
+  "channel": {"tiles": [203, 204, 205, 206], "walkable": true, "animation": "channel_ripple"},
   "clay": {"tiles": [159, 160], "fill": "mud"},
   "boardwalk": {"tiles": [161, 162]},
   "moss": {"tiles": [164, 165, 166, [163, 0.2]], "fill": "mud"},

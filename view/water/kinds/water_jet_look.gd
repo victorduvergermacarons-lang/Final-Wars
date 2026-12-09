@@ -64,6 +64,9 @@ static func _spring(a: Vector3, b: Vector3, k: float) -> Vector3:
 func _follow_channel() -> void:
 	if not flowing:
 		return
+	if e.has("look_seconds"): # an enemy's jet: flows for its time, no channel
+		flowing = ct < roundi(float(e.look_seconds) * 60.0)
+		return
 	var a := fx.actor(caster_id)
 	if a == null or not a.alive:
 		flowing = false
