@@ -302,3 +302,66 @@ func test_a_press_before_the_hit_brings_its_share_home_after_it() -> void:
 	assert_gte(hero.stance_water, 17, "about 18 points home (and refilling)")
 	world.advance(2.0)
 	assert_eq(hero.stance_water, 24, "and none lost to a second throw")
+
+
+## PT-19 (2026-12-09 playtest): the yellow zone (0.45–0.55 s) brings all the water back.
+func test_the_whole_yellow_zone_brings_all_the_water_back() -> void:
+	assert_almost_eq(WaterBending.whip_share(0.45), 1.0, 0.001)
+	assert_almost_eq(WaterBending.whip_share(0.55), 1.0, 0.001)
+	assert_lt(WaterBending.whip_share(0.4), 1.0, "outside the yellow zone: less")
+
+
+## PT-19: called back in the yellow zone, the water is home and the whip is ready again.
+func test_a_perfect_call_back_makes_the_whip_ready_again_at_once() -> void:
+	_go(_tile_from_water(8.0, 40.0))
+	_stance(1)
+	_fill_rope()
+	var wolf := sim.add_enemy(ContentDB.enemies[&"wolf"], hero.tile() + Vector2i(2, 0))
+	wolf.hp = 5000.0
+	world.submit(hero.id, {"type": "cast", "ability": &"W02", "target": wolf.id})
+	world.step()
+	world.advance(0.5 - 0.1)
+	world.submit(hero.id, {"type": "water_return"})
+	world.advance(0.2)
+	assert_true(hero.water_out.is_empty(), "settled")
+	assert_eq(hero.stance_water, 24, "all of it back")
+	var key: StringName = ContentDB.abilities[&"W02"].cooldown_key()
+	assert_eq(hero.cooldowns.ability_remaining(key, sim.now), 0.0, "ready again")
+	# (The global cooldown, 1 s in these tests, 0.25 s in play, is long over by then in play.)
+	world.advance(hero.cooldowns.gcd_remaining(sim.now))
+	var events := _cast(wolf)
+	assert_true(events.any(func(e): return e.type == "release" and e.ability == &"W02"), "thrown again at once")
+
+
+## PT-19: a call-back outside the yellow zone keeps the whip's cooldown.
+func test_a_good_call_back_keeps_the_cooldown() -> void:
+	_go(_tile_from_water(8.0, 40.0))
+	_stance(1)
+	_fill_rope()
+	var wolf := sim.add_enemy(ContentDB.enemies[&"wolf"], hero.tile() + Vector2i(2, 0))
+	wolf.hp = 5000.0
+	_cast(wolf)
+	world.advance(1.0 - 0.05)
+	world.submit(hero.id, {"type": "water_return"})
+	world.step()
+	assert_gt(hero.cooldowns.ability_remaining(ContentDB.abilities[&"W02"].cooldown_key(), sim.now), 0.0)
+
+
+## PT-19: a whip press that only takes the stance says "Building whip" over the hero.
+func test_a_whip_press_that_takes_the_stance_says_building_whip() -> void:
+	_go(_tile_from_water(8.0, 40.0))
+	world.submit(hero.id, {"type": "stance", "tree": "Water", "stance": 1, "for": &"W02"})
+	var events := world.step()
+	assert_true(events.any(func(e): return e.type == "water_forming" and e.target == hero.id and e.ability == &"W02"))
+	assert_string_starts_with(WorldView.water_forming_text(&"W02"), "Building whip")
+	# Still forming: a press says so again, not an error.
+	world.advance(0.3)
+	var wolf := sim.add_enemy(ContentDB.enemies[&"wolf"], hero.tile() + Vector2i(2, 0))
+	events = _cast(wolf)
+	assert_true(events.any(func(e): return e.type == "water_forming"), "building")
+	assert_true(events.any(func(e): return e.type == "rejected" and e.get("reason", "") == "water_forming"))
+	# A plain stance switch (no press of an ability) says nothing.
+	_stance(0)
+	world.submit(hero.id, {"type": "stance", "tree": "Water", "stance": 1})
+	events = world.step()
+	assert_false(events.any(func(e): return e.type == "water_forming"))

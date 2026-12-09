@@ -2253,7 +2253,7 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			air.drag(hero.id, intent.point, bool(intent.get("restart", false)))
 		"stance":
 			reason = _intent_stance(hero, intent.get("tree", ""), intent.get("stance", 0), intent.get("target", -1),
-					intent.get("aim"))
+					intent.get("aim"), intent.get("for", &""))
 		"cancel_bar":
 			reason = _intent_cancel_bar(hero)
 		"talk":
@@ -2496,9 +2496,27 @@ func _intent_cast(hero: Hero, ability_id: StringName, target_id: int, aim: Varia
 	ctx.charge_levels = 0
 	if result != AbilityResolver.Result.OK:
 		hero.walk_target = walking
+	if result == AbilityResolver.Result.NO_WATER and _say_water_forming(hero, ability):
+		return "water_forming" # the rope is still forming: said over the hero, not an error
 	if result != AbilityResolver.Result.OK:
 		return AbilityResolver.Result.keys()[result].to_lower()
 	return ""
+
+
+## PT-19 (2026-12-09 playtest): a press of a Water stance 1 ability that only brings
+## the water in (the stance just taken, or the rope still forming) says so over the
+## hero: a "water_forming" event ("Building whip…" for Water Whip). True if said: the
+## rope is short of full and still growing (water near, or some in the pouch).
+func _say_water_forming(hero: Hero, ability: AbilityDef) -> bool:
+	if ability == null or not WaterBending.uses_stance_water(ability) or ability.stance != 1 \
+			or hero.stance_tree != "Water" or hero.stance != 1:
+		return false
+	if hero.stance_water >= WaterBending.full(1):
+		return false
+	if not hero.near_water and (not hero.has_water_pouch() or hero.water <= 0):
+		return false # nothing to build it from (the no_water message says so)
+	emit({"type": "water_forming", "target": hero.id, "ability": ability.id})
+	return true
 
 
 ## Why `ability` can't be cast now, before anything else is checked, or "": stunned,
@@ -2893,6 +2911,11 @@ func _settle_water_out(hero: Hero, share: float, t := -1.0) -> void:
 	if t >= 0.0:
 		out.t = t # when the second press came
 	_water_home(hero, out, share)
+	# PT-19 (2026-12-09 playtest): called back in the yellow zone, all the water is home
+	# and the whip is ready to throw again at once.
+	var a: AbilityDef = ContentDB.abilities.get(out.get("ability", &""))
+	if a != null and a.water_back == AbilityDef.WaterBack.SECOND_PRESS and t >= 0.0 and WaterBending.is_perfect_whip(t):
+		hero.cooldowns.clear(a.cooldown_key())
 
 
 func _water_home(hero: Hero, out: Dictionary, share: float) -> void:
@@ -2955,7 +2978,7 @@ func _update_pouch_fill(hero: Hero, dt: float) -> void:
 		emit({"type": "pouch_filled", "target": hero.id, "water": hero.water})
 
 
-func _intent_stance(hero: Hero, tree: String, n: int, target_id: int, aim: Variant) -> String:
+func _intent_stance(hero: Hero, tree: String, n: int, target_id: int, aim: Variant, for_id: StringName = &"") -> String:
 	if n <= 0:
 		set_stance(hero, "", 0, "left")
 		return ""
@@ -2968,6 +2991,7 @@ func _intent_stance(hero: Hero, tree: String, n: int, target_id: int, aim: Varia
 	set_stance(hero, tree, n, "entered")
 	if same:
 		return ""
+	_say_water_forming(hero, ContentDB.abilities.get(for_id))
 	var entry := _entry_cast(hero, tree, n)
 	if entry != null and hero.cooldowns.ability_remaining(entry.cooldown_key(), now) <= 0.0:
 		var target := get_actor(target_id)

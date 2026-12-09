@@ -384,7 +384,7 @@ func use_slot(i: int, key: StringName = &"") -> void:
 	# instead of casting; the next press casts (2026-11-28). A press during the
 	# ability's own timing bar still plays the bar.
 	if needs_stance(hero, ability) and not _bar_running_for(hero, ability) and not casts_from_hoop(hero, ability):
-		enter_stance(ability.tree, ability.stance)
+		enter_stance(ability.tree, ability.stance, ability.id)
 		return
 	use_ability(ability, key)
 
@@ -428,14 +428,19 @@ func _bar_running_for(hero: Hero, ability: AbilityDef) -> bool:
 
 ## Enters (or switches to) a bending stance; its entry cast, if any, goes at the
 ## current target and the cursor.
-func enter_stance(tree: String, n: int) -> void:
+## `for_ability`: the ability whose press took the stance (PT-19: the host says
+## "Building whip…" while the rope forms).
+func enter_stance(tree: String, n: int, for_ability: StringName = &"") -> void:
 	var hero: Hero = session.local_hero()
 	if hero == null:
 		return
 	if hero.stance_tree == tree and hero.stance == n:
 		return
-	session.send_intent({"type": "stance", "tree": tree, "stance": n, "target": client.target_id,
-			"aim": mouse_point(null)})
+	var intent := {"type": "stance", "tree": tree, "stance": n, "target": client.target_id,
+			"aim": mouse_point(null)}
+	if for_ability != &"":
+		intent["for"] = for_ability
+	session.send_intent(intent)
 
 
 ## Uses one of the named consumable from the bag.
@@ -1432,7 +1437,7 @@ func kit_fire(ability: AbilityDef, e: Dictionary = {}, charge := 0.0, size := 1.
 	# stance first, as on the action bar: the next press casts (casts_from_hoop: the
 	# host switches between rope and hoop itself and casts a moment later).
 	if needs_stance(hero, ability) and not casts_from_hoop(hero, ability):
-		enter_stance(ability.tree, ability.stance)
+		enter_stance(ability.tree, ability.stance, ability.id)
 		return
 	# Input buffering for the kits too (2026-11-29: the Fire combo's kick, pressed
 	# during the punch's global cooldown, was refused): pressed up to BUFFER_SECONDS

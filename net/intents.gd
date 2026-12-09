@@ -89,6 +89,11 @@ static func sanitize(raw: Variant) -> Dictionary:
 				if typeof(aim) != TYPE_VECTOR2 or not aim.is_finite() or absf(aim.x) > 10000.0 or absf(aim.y) > 10000.0:
 					return {}
 				out.aim = aim
+			# The ability whose press took the stance (PT-19: "Building whip…").
+			var fid = raw.get("for", "")
+			if (typeof(fid) == TYPE_STRING or typeof(fid) == TYPE_STRING_NAME) and String(fid) != "" \
+					and String(fid).length() <= 16:
+				out["for"] = StringName(fid)
 		"passive":
 			# The element passive to keep on (2026-11-30): an ability id, "" for none.
 			var pid = raw.get("ability", "")

@@ -15,14 +15,24 @@ const FULL := {1: 24, 2: 33}
 ## (no press: 0%).
 const WHIP_PERFECT := 0.5
 const WHIP_WINDOW := 1.5
+## The bar's yellow zone (WHIP_PERFECT ± this): all the water comes back (PT-19,
+## 2026-12-09 playtest: it gave 95% at its edges), and the whip is ready again at once.
+const WHIP_PERFECT_HALF := 0.05
 
 
 static func whip_share(t: float) -> float:
 	if t < 0.0 or t >= WHIP_WINDOW:
 		return 0.0
+	if is_perfect_whip(t):
+		return 1.0
 	if t <= WHIP_PERFECT:
 		return 0.5 + 0.5 * t / WHIP_PERFECT
 	return 1.0 - (t - WHIP_PERFECT) / (WHIP_WINDOW - WHIP_PERFECT)
+
+
+## Whether a call-back `t` seconds after the throw is in the yellow zone.
+static func is_perfect_whip(t: float) -> bool:
+	return absf(t - WHIP_PERFECT) <= WHIP_PERFECT_HALF + 0.0001
 
 
 ## Sends the whole stance water out for `ability` (AbilityDef.water_whole_rope): its
