@@ -594,7 +594,7 @@ tile = Vector2i(14, 26)
 
 [sub_resource type="Resource" id="landmark_1"]
 script = ExtResource("s_landmark")
-name = "The Wilds"
+name = "The Windsteppe"
 tile = Vector2i(17, 1)
 
 [sub_resource type="Resource" id="npc_spawn_0"]
