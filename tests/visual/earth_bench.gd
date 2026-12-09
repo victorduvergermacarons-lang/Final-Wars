@@ -14,8 +14,10 @@ var hero: Hero
 var view: WorldView
 var sim: WorldSim
 var spot := Vector2i.ZERO
-## The aim on screen: south-east, as the bench (grid +x).
-const DIR := Vector2(1, 0)
+## The aim on screen: south-east, as the bench (grid +x); EARTH_DIR="x,y" (grid) turns it.
+var DIR := Vector2(1, 0) if OS.get_environment("EARTH_DIR") == "" \
+		else Vector2(OS.get_environment("EARTH_DIR").get_slice(",", 0).to_float(),
+				OS.get_environment("EARTH_DIR").get_slice(",", 1).to_float()).normalized()
 
 
 func _ready() -> void:

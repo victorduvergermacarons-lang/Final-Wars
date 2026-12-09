@@ -933,8 +933,15 @@ const LOCK_RANGE := 9.0
 const LOCK_HALF_ANGLE := 75.0
 ## …and this close all around.
 const LOCK_CLOSE := 3.0
-## The right stick's last direction (grid angle), for Manual Aim and Twin-stick.
+## The right stick's last direction (grid angle), for Manual Aim and Twin-stick,
+## and when it was last pushed (render time).
 var _pad_aim_angle := NAN
+var _pad_aim_at := -INF
+## A Manual Aim ability pressed with the right stick back in the middle goes where it
+## last pointed only this soon after (the stick let go a moment before the button);
+## later, where the hero faces (2026-12-09 playtest: Stone Fist kept punching the way
+## the right stick had once pointed, whichever way the hero walked and faced).
+const MANUAL_AIM_KEEP := 0.5
 
 
 ## The angle to face with a controller: the right stick; else (Auto-lock) the
@@ -943,6 +950,7 @@ func pad_facing(hero: Hero, last: float) -> float:
 	var rs := InputDevice.right_stick()
 	if rs != Vector2.ZERO:
 		_pad_aim_angle = Mover.stick_to_grid(rs).angle()
+		_pad_aim_at = session.render_time()
 		return _pad_aim_angle
 	if client.pad_aim == ClientState.PadAim.AUTO_LOCK:
 		var foe := locked_enemy(hero, last)
@@ -1002,7 +1010,7 @@ func pad_point(ability: AbilityDef) -> Vector2:
 		var angle := facing
 		if rs != Vector2.ZERO:
 			angle = Mover.stick_to_grid(rs).angle()
-		elif ability.manual_aim and is_finite(_pad_aim_angle):
+		elif ability.manual_aim and is_finite(_pad_aim_angle) and t - _pad_aim_at <= MANUAL_AIM_KEEP:
 			angle = _pad_aim_angle
 		var dist := reach
 		if _lands_on_ground(ability):

@@ -303,9 +303,26 @@ func test_manual_aim_abilities_ignore_the_lock() -> void:
 	var fireball: AbilityDef = ContentDB.abilities[&"F07"]
 	assert_true(fireball.manual_aim, "Fireball is Manual Aim in the sheet")
 	input._pad_aim_angle = PI / 2.0 # the right stick last pointed grid-down
+	input._pad_aim_at = session.render_time() # just now
 	var p := input.pad_point(fireball)
 	assert_gt(p.y - hero.move.pos.y, 0.5, "goes where the stick pointed, not at the wolf")
 	assert_false(ContentDB.abilities[&"F03"].manual_aim)
+	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
+
+
+func test_manual_aim_forgets_an_old_stick_direction() -> void:
+	# PT-15 (2026-12-08 playtest): Stone Fist kept going the way the right stick once
+	# pointed; long after, it goes where the hero faces.
+	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
+	client.pad_aim = ClientState.PadAim.TWIN_STICK
+	var fist: AbilityDef = ContentDB.abilities[&"E25"]
+	assert_true(fist.manual_aim, "Stone Fist is Manual Aim in the sheet")
+	input._pad_aim_angle = PI # the right stick pointed grid-left, long ago
+	input._pad_aim_at = session.render_time() - 5.0
+	input._sent_angle = PI / 2.0 # the hero faces grid-down now
+	var p := input.pad_point(fist)
+	assert_gt(p.y - hero.move.pos.y, 0.5, "where the hero faces")
+	assert_almost_eq(p.x, hero.move.pos.x, 0.05, "not where the stick once pointed")
 	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
 
 
