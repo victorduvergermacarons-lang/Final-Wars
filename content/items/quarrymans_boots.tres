@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="1_stats"]
 [ext_resource type="Script" path="res://data/defs/item_def.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://xp4udhxvk2na" path="res://assets/icons/items/quarrymans_boots.png" id="icon_tex"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("1_stats")
@@ -18,6 +19,7 @@ phys_def = 1.0
 script = ExtResource("2_item")
 id = &"quarrymans_boots"
 display_name = "Quarryman's Boots"
+icon = ExtResource("icon_tex")
 description = "Road-worn boots, for a Earth adept."
 slot = 3
 price = 12

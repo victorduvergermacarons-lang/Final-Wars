@@ -3,34 +3,17 @@ extends GutTest
 ## icon file that exists, imported as pixel art; the known gaps are listed here.
 ## Drawing is always at a whole number of screen pixels per art pixel.
 
-## Items with no art yet. The five Legs items: the sheets have no trousers (they keep
-## showing their name). The 20 element set pieces (2026-11-20) were made after the
-## icon set (they show the placeholder).
+## Items with no art yet: the five Legs items (the sheets have no trousers; they keep
+## showing their name). Every other gap was filled on 2026-12-09 from the sheets' unused
+## icons (tools/once/fill_icon_gaps.py): the element set pieces, the Water Pouch and the
+## scrolls of every ability added since the icon set.
 const KNOWN_GAPS := [
 	&"acolytes_leggings", &"emberstitch_trousers", &"riverweave_breeches", &"quarrymans_trousers",
 	&"breezecloth_leggings",
-	&"quarrymans_gloves", &"quarrymans_hood", &"quarrymans_boots", &"granite_ring", &"bedrock_charm",
-	&"riverweave_gloves", &"riverweave_hood", &"riverweave_sandals", &"tidestone_ring", &"pearl_pendant",
-	&"emberstitch_gloves", &"emberstitch_cap", &"emberstitch_boots", &"cinder_ring", &"ashglass_pendant",
-	&"water_pouch", # 2026-11-26: no icon in the sheets yet
-	&"breezecloth_wraps", &"breezecloth_hood", &"breezecloth_shoes", &"gale_ring", &"feather_charm",
-	# The scrolls of the 9 abilities the stance rework added (2026-11-23).
-	&"scorch_scroll", &"kindling_heart_scroll", &"shrapnel_scroll", &"iron_cable_scroll",
-	&"boulder_crush_scroll", &"bedrock_codex", &"wind_blade_scroll", &"gentle_wind_codex", &"glacier_wall_scroll",
-	# The scrolls of the 8 element kit moves (2026-11-22 to 2026-11-28, merged 2026-11-29).
-	&"stone_fist_scroll", &"earth_leap_scroll", &"unbreakable_defense_scroll", &"ice_slide_scroll",
-	&"frost_ring_scroll", &"wind_fists_scroll", &"airflow_scroll", &"suffocation_scroll",
-	# The scrolls of the Water redesign's new abilities (2026-12-02).
-	&"water_dash_scroll", &"water_blessing_scroll", &"life_extraction_codex", &"ice_knuckles_scroll",
-	&"freeze_scroll", &"frost_breath_scroll", &"ice_skates_scroll", &"blood_moon_codex",
 ]
-## Abilities the stance rework added (2026-11-23), not in the icon set yet: the
-## placeholder. The icons of the four it merged away (F13, E10, E12, A08) stay unused.
-const NEW_ABILITY_GAPS := [&"F22", &"F23", &"E21", &"E22", &"E23", &"E24", &"A23", &"W24",
-	# the element kit moves (merged 2026-11-29)
-	&"E25", &"E26", &"E27", &"W25", &"W26", &"A25", &"A26",
-	# the Water redesign (2026-12-02, design/Water_Stance_Plan.xlsx)
-	&"W27", &"W28", &"W29", &"W30", &"W31", &"W32", &"W33", &"W34"]
+## Bending abilities without an icon (none since 2026-12-09). Add new ones here until
+## they get art; they show the placeholder.
+const NEW_ABILITY_GAPS := []
 const ELEMENTS := ["Fire", "Earth", "Water", "Air"]
 
 
@@ -86,7 +69,7 @@ func test_retired_items_and_every_scroll_have_their_own_icon() -> void:
 	for it in scrolls:
 		if it.icon != null:
 			paths[it.icon.resource_path] = true
-	assert_eq(paths.size(), 81, "each scroll its own icon (but the 17 new ones), not one shared scroll")
+	assert_eq(paths.size(), 106, "each scroll its own icon, not one shared scroll")
 
 
 func test_missing_icons_fall_back_to_the_placeholder() -> void:
@@ -95,7 +78,6 @@ func test_missing_icons_fall_back_to_the_placeholder() -> void:
 	it.id = &"no_such_item"
 	assert_eq(Icons.of_item(it), Icons.placeholder(), "an item without art: the placeholder")
 	assert_null(Icons.of_item(ContentDB.items[&"acolytes_leggings"]), "the Legs gaps keep their name")
-	assert_eq(Icons.of_item(ContentDB.items[&"cinder_ring"]), Icons.placeholder())
 	var a := AbilityDef.new()
 	a.tree = "Fire"
 	assert_eq(Icons.of_ability(a), Icons.placeholder(), "a bending ability without art: the placeholder")
@@ -106,7 +88,8 @@ func test_missing_icons_fall_back_to_the_placeholder() -> void:
 
 func test_icons_import_as_pixel_art() -> void:
 	var files := _pngs("res://assets/icons/abilities/") + _pngs("res://assets/icons/items/") + [Icons.PLACEHOLDER_PATH]
-	assert_eq(files.size(), 85 + 2 + 172 + 1, "85 from the sheets, Air Blade and Wind Fists recoloured (2026-12-06)")
+	assert_eq(files.size(), 85 + 2 + 23 + 172 + 46 + 1,
+			"85 from the sheets, Air Blade and Wind Fists recoloured (2026-12-06), 23 abilities and 46 items filled in (2026-12-09)")
 	for path in files:
 		var cfg := ConfigFile.new()
 		assert_eq(cfg.load(path + ".import"), OK, "%s has its import settings" % path)
@@ -147,3 +130,29 @@ static func _pngs(dir: String) -> Array:
 		if f.ends_with(".png"):
 			out.append(dir + f)
 	return out
+
+
+## The list of everything still without an icon (the content check the 2026-12-09
+## playtest asked for): exactly the known gaps. A new item or bending ability without
+## art fails here with its id, so it is either given an icon or listed above.
+func test_only_the_known_gaps_have_no_icon() -> void:
+	var expected: Array = []
+	for id in KNOWN_GAPS:
+		expected.append("item %s" % id)
+	for id in NEW_ABILITY_GAPS:
+		expected.append("ability %s" % id)
+	var gaps := Array(Icons.missing(ContentDB.items, ContentDB.abilities))
+	for g in gaps:
+		assert_has(expected, g, "%s has no icon: give it one or list it as a known gap" % g)
+	for e in expected:
+		assert_has(gaps, e, "%s is listed as a gap but has an icon now" % e)
+
+
+func test_playtest_gaps_are_filled() -> void:
+	# 2026-12-09 playtest: Breezecloth Wraps and the Earth abilities had no icon.
+	assert_not_null(ContentDB.items[&"breezecloth_wraps"].icon)
+	for id in [&"E21", &"E22", &"E23", &"E24", &"E25", &"E26", &"E27"]:
+		assert_not_null(ContentDB.abilities[id].icon, "%s has an icon" % id)
+	for id in [&"shrapnel_scroll", &"iron_cable_scroll", &"boulder_crush_scroll", &"bedrock_codex",
+			&"stone_fist_scroll", &"earth_leap_scroll", &"unbreakable_defense_scroll"]:
+		assert_not_null(ContentDB.items[id].icon, "%s has an icon" % id)
