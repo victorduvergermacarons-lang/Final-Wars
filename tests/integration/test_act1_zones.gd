@@ -177,6 +177,17 @@ func test_enemies_on_the_road_to_deepcut_stay_out_of_aggro_range_of_the_road() -
 			assert_false(path.is_empty(), "%s at %s can be reached from the road" % [s.enemy.id, p])
 
 
+## Greenfields, through Millbrook's east (screen south-east) side, sits between
+## Millbrook's fields (10) and farms (14): no level-1 wolves there any more.
+func test_greenfields_enemies_fit_their_place_beside_millbrook() -> void:
+	for s in db.zones[&"greenfields"].enemy_spawns:
+		var lv: int = s.level if s.level > 0 else s.enemy.level
+		if s.enemy.elite:
+			assert_gte(lv, 14, "%s, an elite" % s.enemy.id)
+			continue
+		assert_between(lv, 10, 14, "%s at %s is level %d" % [s.enemy.id, s.tile, lv])
+
+
 func test_the_crossing_is_the_hub() -> void:
 	var links := func(id: StringName) -> Array:
 		return db.zones[id].edges.map(func(e): return e.to_zone)
