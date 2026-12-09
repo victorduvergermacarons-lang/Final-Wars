@@ -42,7 +42,7 @@ func _go(zone: StringName, tile: Vector2i, zoom := 0) -> WorldView:
 	session.process_mode = Node.PROCESS_MODE_DISABLED
 	if OS.get_environment("LOOK_LIGHT") == "0":
 		view.light.def = null
-		view.light._tex = null
+		view.light._image = null
 		for c in view.light.get_children():
 			c.queue_free()
 		view.set_terrain_cache(false)

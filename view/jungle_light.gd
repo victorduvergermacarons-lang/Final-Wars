@@ -23,13 +23,14 @@ const MARGIN := 64 # art px round the map in the shade picture
 var def: JungleLightDef
 var _grid: GridModel
 var _image: Image
-var _tex: ImageTexture
 var _origin := Vector2.ZERO # world position of the picture's top-left
 var _size := Vector2.ONE # the picture's size in world px
 var _shaded := {} # tile -> true: some shade on its top face
 var _art: TileArt
 var _zone: ZoneDef
-var _fringes := {} # [neighbour tile id, side] -> ImageTexture
+var _fringes := {} # [neighbour tile id, side] -> runs of one colour
+var _runs := {} # [tile, top tile id] -> its shade runs
+var _spans := {} # tile id -> its face's rows [y, x0, x1]
 ## The draft's soft edges: moss (0) and mud (1) spill over each other's edges.
 const EDGE_CLASS := {"moss": 0, "swamp_grass": 0, "swamp_moss": 0, "mud": 1}
 const SIDES := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
@@ -47,7 +48,6 @@ var _gap_cells := {}
 var _mist_cells := {}
 var _fly_cells := {}
 var _last_ms := -1
-var _grade: Node2D
 var _vignette: Node2D
 var _white: ImageTexture
 var _mist_tex: ImageTexture
@@ -116,7 +116,6 @@ func setup(zone: ZoneDef, grid: GridModel, water_at: Callable, art: TileArt = nu
 			var r := Rect2i(int(c.x) - 16, int(c.y) - 8, 32, 16)
 			if not _image.get_region(r).is_invisible():
 				_shaded[p] = true
-	_tex = ImageTexture.create_from_image(_image)
 	if def.shafts:
 		_find_gaps(rng, area)
 		_cut_shafts()
@@ -191,36 +190,69 @@ func has_shade(p: Vector2i) -> bool:
 ## darkens twice (the terrain cache stays the full redraw's picture). Faces with gaps
 ## (the boardwalk's planks) stay unshaded.
 func draw_shade(canvas: CanvasItem, p: Vector2i, h: float, lift: Vector2, clip: Rect2, fades: bool, top_id := -1) -> void:
-	if _tex == null or not _shaded.has(p):
+	if _image == null or not _shaded.has(p):
 		return
-	var face := _face_outline(top_id)
-	if face.is_empty():
+	var runs := _shade_runs(p, top_id)
+	if runs.is_empty():
 		return
-	# The cell's top-left in the world (as TileArt places a block: its top corner at
-	# the tile's top-face centre minus half a tile, top_y art px down).
-	var c := Iso.to_screen(Vector2(p), h) + lift
-	var corner := c - Vector2(16.0, float(_top_y()) + 8.0) * S
-	var poly := PackedVector2Array()
-	for v in face:
-		poly.append(corner + v * S)
-	var polys: Array = [poly]
+	var corner := Iso.to_screen(Vector2(p), h) + lift - Vector2(16.0, float(_top_y()) + 8.0) * S
+	for run in runs:
+		var a: float = float(run[3]) * def.shade_alpha
+		# A negative alpha marks the see-through shader's "may fade" (WorldView.FADES).
+		_fill(canvas, corner, run, Color(0, 0, 0, -a - 2.0 if fades else a), clip)
+
+
+## One run of art pixels ([x0, x1, y, value, rows] in the cell) filled as a rect of the
+## tile atlas's white square (TileArt.solid), so it batches with the tiles: the shade
+## and the fringes add no draw calls between tiles.
+static func _fill(canvas: CanvasItem, corner: Vector2, run: Array, color: Color, clip: Rect2) -> void:
+	var r := Rect2(corner + Vector2(float(run[0]), float(run[2])) * S,
+			Vector2(float(run[1]) - float(run[0]), float(run[4])) * S)
 	if clip.has_area():
-		polys = Geometry2D.intersect_polygons(poly, PackedVector2Array([clip.position,
-				Vector2(clip.end.x, clip.position.y), clip.end, Vector2(clip.position.x, clip.end.y)]))
-		polys = polys.map(func(q): return _simplified(q)).filter(
-				func(q): return q.size() >= 3 and not Geometry2D.triangulate_polygon(q).is_empty())
-	var to_ground := Vector2(0, h * Iso.LEVEL_H) - lift
-	# A negative alpha marks the see-through shader's "may fade" (WorldView.FADES).
-	var col := Color(1, 1, 1, -def.shade_alpha - 2.0 if fades else def.shade_alpha)
-	for q: PackedVector2Array in polys:
-		if q.size() < 3:
-			continue
-		var uv := PackedVector2Array()
-		var cols := PackedColorArray()
-		for v in q:
-			uv.append((v + to_ground - _origin) / _size)
-			cols.append(col)
-		canvas.draw_polygon(q, cols, uv, _tex)
+		r = r.intersection(clip)
+		if not r.has_area():
+			return
+	if TileArt.solid != null and TileArt.use_atlas:
+		# A rect of the atlas's white square (slot 0, inside its 2 px gap).
+		canvas.draw_texture_rect_region(TileArt.solid, r, Rect2(4, 4, 24, 24), color)
+	else:
+		canvas.draw_rect(r, color)
+
+
+## Tile `p`'s shade as runs of its face's pixels (the face of top block `top_id`),
+## read from the shade picture: [x0, x1, y, darkness 0..1, rows], rows of the same
+## run merged. Empty when the face isn't solid (a redraw could darken it twice).
+func _shade_runs(p: Vector2i, top_id: int) -> Array:
+	var key := Vector3i(p.x, p.y, top_id)
+	if _runs.has(key):
+		return _runs[key]
+	var out := []
+	var spans := _face_spans(top_id)
+	if not spans.is_empty():
+		var at := Vector2i(((Iso.to_screen(Vector2(p), 0.0) - _origin) / S).round()) - Vector2i(16, _top_y() + 8)
+		var rows := {} # [x0, x1, value] of the row above -> its run
+		for sp in spans:
+			var y: int = sp[0]
+			var row := {}
+			var x := int(sp[1])
+			while x <= int(sp[2]):
+				var v := snappedf(_image.get_pixel(at.x + x, at.y + y).a, 1.0 / 16.0)
+				var x1 := x + 1
+				while x1 <= int(sp[2]) and snappedf(_image.get_pixel(at.x + x1, at.y + y).a, 1.0 / 16.0) == v:
+					x1 += 1
+				if v > 0.0:
+					var k := Vector3(x, x1, v)
+					if rows.has(k):
+						rows[k][4] += 1
+						row[k] = rows[k]
+					else:
+						var run := [x, x1, y, v, 1]
+						out.append(run)
+						row[k] = run
+				x = x1
+			rows = row
+	_runs[key] = out
+	return out
 
 
 ## The draft's soft edges: where moss meets mud, pixels of the neighbour's ground spill
@@ -232,59 +264,61 @@ func draw_fringe(canvas: CanvasItem, p: Vector2i, h: int, lift: Vector2, clip: R
 	var mine: int = EDGE_CLASS.get(_zone.terrain_at(p), -1)
 	if mine < 0:
 		return
+	var corner := Iso.to_screen(Vector2(p), h) + lift - Vector2(16.0, float(_top_y()) + 8.0) * S
 	for i in 4:
 		var q: Vector2i = p + SIDES[i]
 		var theirs: int = EDGE_CLASS.get(_zone.terrain_at(q), -1)
 		if theirs < 0 or theirs == mine or not _grid.in_bounds(q) or _grid.height_at(q) != h:
 			continue
-		var tex := _fringe(_art.data.pick(_zone.terrain_at(q), q), i)
-		if tex != null:
-			_art.draw_texture(canvas, tex, Iso.to_screen(Vector2(p), h) + lift, mod, clip)
+		for run in _fringe(_art.data.pick(_zone.terrain_at(q), q), i):
+			var c: Color = run[3]
+			_fill(canvas, corner, run, Color(c.r, c.g, c.b, mod.a), clip)
 
 
-## The fringe the neighbour tile `nid` on side `side` spills onto a face: the draft's
-## rule (within 0.26 of a tile of the edge, (1 - d / 0.26) x 0.85 above a Bayer
-## threshold, the pixel mirrored across the edge in the neighbour's picture).
-func _fringe(nid: int, side: int) -> ImageTexture:
+## The fringe the neighbour tile `nid` on side `side` spills onto a face, as runs of
+## one colour ([x0, x1, y, colour, 1]): the draft's rule (within 0.26 of a tile of the
+## edge, (1 - d / 0.26) x 0.85 above a Bayer threshold, the pixel mirrored across the
+## edge in the neighbour's picture).
+func _fringe(nid: int, side: int) -> Array:
 	var key := Vector2i(nid, side)
 	if _fringes.has(key):
 		return _fringes[key]
 	var path := _art.data.tile_path(nid)
 	var tex: Texture2D = load(path) if ResourceLoader.exists(path) else null
 	var src: Image = tex.get_image().duplicate() if tex != null else null
-	var out: ImageTexture = null
+	var out := []
 	if src != null:
 		src.decompress()
-		var img := Image.create(32, 32, false, Image.FORMAT_RGBA8)
 		var top := _top_y()
 		var d: Vector2i = SIDES[side]
 		# The neighbour's cell sits (16, 8) art px away per grid step.
 		var shift := Vector2((d.x - d.y) * 16.0, (d.x + d.y) * 8.0)
-		var any := false
 		for y in 16:
+			var last: Array = []
 			for x in 32:
 				var ax := (x + 0.5 - 16.0) / 16.0
 				var ay := (y + 0.5 - 8.0) / 8.0
 				var fx := (ax + ay) / 2.0
 				var fy := (ay - ax) / 2.0
-				if absf(fx) > 0.5 or absf(fy) > 0.5:
-					continue
-				var dist := 0.5 - (fx * d.x if d.x != 0 else fy * d.y)
-				const W := 0.26
-				if dist >= W or (1.0 - dist / W) * 0.85 < _bayer(x * 3 + 1, (y + top) * 3 + 2) + 0.06 * (TidereachLook.hh(x >> 1, y >> 1, 77) - 0.5):
-					continue
-				# Mirrored across the edge into the neighbour, in its own cell.
-				var sx := roundi(x + shift.x * dist * 2.2 - shift.x)
-				var sy := roundi(y + top + shift.y * dist * 2.2 - shift.y)
-				if sx < 0 or sy < 0 or sx >= 32 or sy >= 32:
-					continue
-				var c: Color = src.get_pixel(sx, sy)
+				var c := Color(0, 0, 0, 0)
+				if absf(fx) <= 0.5 and absf(fy) <= 0.5:
+					var dist := 0.5 - (fx * d.x if d.x != 0 else fy * d.y)
+					const W := 0.26
+					if dist < W and (1.0 - dist / W) * 0.85 >= _bayer(x * 3 + 1, (y + top) * 3 + 2) + 0.06 * (TidereachLook.hh(x >> 1, y >> 1, 77) - 0.5):
+						# Mirrored across the edge into the neighbour, in its own cell.
+						var sx := roundi(x + shift.x * dist * 2.2 - shift.x)
+						var sy := roundi(y + top + shift.y * dist * 2.2 - shift.y)
+						if sx >= 0 and sy >= 0 and sx < 32 and sy < 32:
+							c = src.get_pixel(sx, sy)
 				if c.a < 0.5:
+					last = []
 					continue
-				img.set_pixel(x, y + top, Color(c.r, c.g, c.b, 1.0))
-				any = true
-		if any:
-			out = ImageTexture.create_from_image(img)
+				c.a = 1.0
+				if not last.is_empty() and last[1] == x and (last[3] as Color).is_equal_approx(c):
+					last[1] = x + 1
+				else:
+					last = [x, x + 1, y + top, c, 1]
+					out.append(last)
 	_fringes[key] = out
 	return out
 
@@ -315,6 +349,7 @@ func _face_outline(tile_id: int) -> PackedVector2Array:
 	var top := _top_y() + drop
 	var left := PackedVector2Array()
 	var right := PackedVector2Array()
+	var spans := []
 	for r in 16:
 		var y := top + r
 		var x0 := -1
@@ -335,6 +370,7 @@ func _face_outline(tile_id: int) -> PackedVector2Array:
 		if x0 < 0:
 			_face[tile_id] = PackedVector2Array()
 			return _face[tile_id]
+		spans.append([y, x0, x1])
 		left.append(Vector2(x0, y))
 		left.append(Vector2(x0, y + 1))
 		right.append(Vector2(x1 + 1, y))
@@ -344,7 +380,15 @@ func _face_outline(tile_id: int) -> PackedVector2Array:
 	out.append_array(right)
 	out = _simplified(out)
 	_face[tile_id] = out
+	_spans[tile_id] = spans
 	return out
+
+
+## The face's rows as [y, first x, last x] (see _face_outline); empty when not solid.
+func _face_spans(tile_id: int) -> Array:
+	if _face_outline(tile_id).is_empty():
+		return []
+	return _spans.get(tile_id, [])
 
 
 ## `poly` without repeated points and points on a straight line between their
@@ -626,22 +670,16 @@ func _build_nodes() -> void:
 	flies_node.draw.connect(_draw_flies.bind(flies_node))
 	for n in [pools, mist_node, shafts, flies_node]:
 		add_child(n)
-	# The grade and the vignette over the world (after everything the view draws,
-	# z_index), so the HUD, a canvas layer, stays over them.
+	# The grade and the vignette over the world in one multiplying pass (after
+	# everything the view draws, z_index), so the HUD, a canvas layer, stays over them.
 	var white := Image.create(1, 1, false, Image.FORMAT_RGBA8)
 	white.fill(Color.WHITE)
 	_white = ImageTexture.create_from_image(white)
-	_grade = Node2D.new()
-	_grade.name = "Grade"
-	var mul := CanvasItemMaterial.new()
-	mul.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
-	_grade.material = mul
-	_grade.draw.connect(func(): _grade.draw_rect(_screen_rect(), def.grade))
-	add_child(_grade)
 	_vignette = Node2D.new()
-	_vignette.name = "Vignette"
+	_vignette.name = "GradeAndVignette"
 	var vm := ShaderMaterial.new()
 	vm.shader = preload("res://view/shaders/jungle_vignette.gdshader")
+	vm.set_shader_parameter("grade", def.grade)
 	vm.set_shader_parameter("tint", Color(def.vignette_color, def.vignette))
 	_vignette.material = vm
 	_vignette.draw.connect(func(): _vignette.draw_texture_rect(_white, _screen_rect(), false))
