@@ -17872,6 +17872,86 @@
         "type": "generations",
         "generations": 1.0
       }
+    },
+    "NP-07-1+pose-walking-forward": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+pose-walking-forward_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+pose-walking-forward_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 31.149339199066162
+      }
+    },
+    "NP-07-1+pose-firebending-attack-sweeps-the-torch-staf": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 16.076894760131836
+      }
+    },
+    "NP-07-1+pose-getting-hit": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+pose-getting-hit_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+pose-getting-hit_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 20.14013409614563
+      }
+    },
+    "NP-07-1+pose-collapsing-and-dying": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-07/NP-07-1+pose-collapsing-and-dying_2026-12-09_1.png",
+        "art/NP-07/NP-07-1+pose-collapsing-and-dying_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 16.770320415496826
+      }
+    },
+    "NP-08-1+pose-walking-forward": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-08/NP-08-1+pose-walking-forward_2026-12-09_1.png",
+        "art/NP-08/NP-08-1+pose-walking-forward_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 12.447641611099243
+      }
+    },
+    "NP-08-1+pose-waterbending-attack-swings-the-glowing-w": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-08/NP-08-1+pose-waterbending-attack-swings-the-glowing-w_2026-12-09_1.png",
+        "art/NP-08/NP-08-1+pose-waterbending-attack-swings-the-glowing-w_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 25.532575368881226
+      }
+    },
+    "NP-08-1+pose-getting-hit": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-08/NP-08-1+pose-getting-hit_2026-12-09_1.png",
+        "art/NP-08/NP-08-1+pose-getting-hit_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 13.809802055358887
+      }
+    },
+    "NP-08-1+pose-collapsing-and-dying": {
+      "date": "2026-12-09",
+      "files": [
+        "art/NP-08/NP-08-1+pose-collapsing-and-dying_2026-12-09_1.png",
+        "art/NP-08/NP-08-1+pose-collapsing-and-dying_2026-12-09_2.png"
+      ],
+      "usage": {
+        "seconds": 11.176029920578003
+      }
     }
   },
   "failures": {
@@ -17921,23 +18001,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "ZR-02-1",
-        "ZR-02-2",
-        "ZR-02-3",
-        "ZR-02-4",
-        "ZR-02-5",
-        "ZR-02-6",
-        "ZR-02-7",
-        "ZR-02-8",
-        "ZR-02-9",
-        "ZR-02-10"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -18926,6 +18989,21 @@
         "OP-01-6",
         "OP-01-7",
         "FX-17-1"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-09",
+      "made": [
+        "NP-07-1+pose-walking-forward",
+        "NP-07-1+pose-firebending-attack-sweeps-the-torch-staf",
+        "NP-07-1+pose-getting-hit",
+        "NP-07-1+pose-collapsing-and-dying",
+        "NP-08-1+pose-walking-forward",
+        "NP-08-1+pose-waterbending-attack-swings-the-glowing-w",
+        "NP-08-1+pose-getting-hit",
+        "NP-08-1+pose-collapsing-and-dying"
       ],
       "failed": [],
       "stopped": ""

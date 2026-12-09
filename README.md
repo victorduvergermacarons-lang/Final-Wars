@@ -121,6 +121,17 @@ keepers into the game's `assets/` folder by hand.
 - `approved/NP-12-7.png` unlocks 8 directions, talking
 - `approved/OP-01-6.png` unlocks 8 directions
 
+## Approve a pose to make its animation (and the 8 directions)
+
+- `approved/NP-07-1+pose-walking-forward.png`: walking forward
+- `approved/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf.png`: firebending attack: sweeps the torch-staff forward and a burst of flame shoots out
+- `approved/NP-07-1+pose-getting-hit.png`: getting hit
+- `approved/NP-07-1+pose-collapsing-and-dying.png`: collapsing and dying
+- `approved/NP-08-1+pose-walking-forward.png`: walking forward
+- `approved/NP-08-1+pose-waterbending-attack-swings-the-glowing-w.png`: waterbending attack: swings the glowing water orb out into a lash of water
+- `approved/NP-08-1+pose-getting-hit.png`: getting hit
+- `approved/NP-08-1+pose-collapsing-and-dying.png`: collapsing and dying
+
 ## Failed (retried next run, skipped after 3 tries)
 
 - **TX-01-1** (1x): HTTP 0: job da4a6d11-cd93-46ec-a6e4-210010d00ea6 failed: {"usage": {"type": "usd", "usd": 0.0}, "id": "da4a6d11-cd93-46ec-a6e4-210010d00ea6", "status": "failed"
@@ -137,35 +148,35 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron@south-west ·  (2026-12-09)
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@south-west · Hero base body (2026-12-09)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron@south-west](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@south-west_2026-12-09_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron@south ·  (2026-12-09)
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@south · Hero base body (2026-12-09)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron@south](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@south_2026-12-09_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
-### PL-01-1+water-stance-4-both-arms-swing-up-and-ou@east ·  (2026-12-09)
+### PL-01-1+water-stance-4-both-arms-swing-up-and-ou@east · Hero base body (2026-12-09)
 
 ![PL-01-1+water-stance-4-both-arms-swing-up-and-ou@east](art/PL-01/PL-01-1+water-stance-4-both-arms-swing-up-and-ou@east_2026-12-09_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 4: both arms swing up and outward, then hang heavy and curved at the sides as if wrapped in long arms of water</sub>
 
-### PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-east ·  (2026-12-09)
+### PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-east · Hero base body (2026-12-09)
 
 ![PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-east](art/PL-01/PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-east_2026-12-09_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 4: both arms swing up and outward, then hang heavy and curved at the sides as if wrapped in long arms of water</sub>
 
-### PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north ·  (2026-12-09)
+### PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north · Hero base body (2026-12-09)
 
 ![PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north](art/PL-01/PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north_2026-12-09_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 4: both arms swing up and outward, then hang heavy and curved at the sides as if wrapped in long arms of water</sub>
 
 ### CL-08-1 · Bedrun edge kit: red sandstone ridges, carved canyon wall, pine wall, stream fall, clan road ends (L and R), scree (2026-12-09)
 
@@ -563,35 +574,83 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Effect pieces for a Sunstone burn, one per quarter: top-left a ring of golden-orange flame wisps seen from above at the isometric angle, top-right a burst of small gold sparks, bottom-left a rising column of thin gold heat shimmer, bottom-right a few glowing gold embers. Only the effect, nothing els</sub>
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron@east ·  (2026-12-08)
+### NP-07-1+pose-walking-forward · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+pose-walking-forward](art/NP-07/NP-07-1+pose-walking-forward_2026-12-09_1.png) ![NP-07-1+pose-walking-forward](art/NP-07/NP-07-1+pose-walking-forward_2026-12-09_2.png)
+
+<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: walking forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-07-1+pose-firebending-attack-sweeps-the-torch-staf · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+pose-firebending-attack-sweeps-the-torch-staf](art/NP-07/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf_2026-12-09_1.png) ![NP-07-1+pose-firebending-attack-sweeps-the-torch-staf](art/NP-07/NP-07-1+pose-firebending-attack-sweeps-the-torch-staf_2026-12-09_2.png)
+
+<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: firebending attack: sweeps the torch-staff forward and a burst of flame shoots out. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-07-1+pose-getting-hit · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+pose-getting-hit](art/NP-07/NP-07-1+pose-getting-hit_2026-12-09_1.png) ![NP-07-1+pose-getting-hit](art/NP-07/NP-07-1+pose-getting-hit_2026-12-09_2.png)
+
+<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: getting hit. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-07-1+pose-collapsing-and-dying · Warden Kesh and Surveyor Iven (2026-12-09)
+
+![NP-07-1+pose-collapsing-and-dying](art/NP-07/NP-07-1+pose-collapsing-and-dying_2026-12-09_1.png) ![NP-07-1+pose-collapsing-and-dying](art/NP-07/NP-07-1+pose-collapsing-and-dying_2026-12-09_2.png)
+
+<sub>Made from approved/NP-07-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: collapsing and dying. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-08-1+pose-walking-forward · Sela and Keeper Amaru (2026-12-09)
+
+![NP-08-1+pose-walking-forward](art/NP-08/NP-08-1+pose-walking-forward_2026-12-09_1.png) ![NP-08-1+pose-walking-forward](art/NP-08/NP-08-1+pose-walking-forward_2026-12-09_2.png)
+
+<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: walking forward. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-08-1+pose-waterbending-attack-swings-the-glowing-w · Sela and Keeper Amaru (2026-12-09)
+
+![NP-08-1+pose-waterbending-attack-swings-the-glowing-w](art/NP-08/NP-08-1+pose-waterbending-attack-swings-the-glowing-w_2026-12-09_1.png) ![NP-08-1+pose-waterbending-attack-swings-the-glowing-w](art/NP-08/NP-08-1+pose-waterbending-attack-swings-the-glowing-w_2026-12-09_2.png)
+
+<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: waterbending attack: swings the glowing water orb out into a lash of water. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-08-1+pose-getting-hit · Sela and Keeper Amaru (2026-12-09)
+
+![NP-08-1+pose-getting-hit](art/NP-08/NP-08-1+pose-getting-hit_2026-12-09_1.png) ![NP-08-1+pose-getting-hit](art/NP-08/NP-08-1+pose-getting-hit_2026-12-09_2.png)
+
+<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: getting hit. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### NP-08-1+pose-collapsing-and-dying · Sela and Keeper Amaru (2026-12-09)
+
+![NP-08-1+pose-collapsing-and-dying](art/NP-08/NP-08-1+pose-collapsing-and-dying_2026-12-09_1.png) ![NP-08-1+pose-collapsing-and-dying](art/NP-08/NP-08-1+pose-collapsing-and-dying_2026-12-09_2.png)
+
+<sub>Made from approved/NP-08-1.png: The same character, same outfit, colours, size and facing, frozen in the key pose of this animation: collapsing and dying. Feet stay on the same spot. No dark outline, transparent background.</sub>
+
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@east · Hero base body (2026-12-08)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron@east](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@east_2026-12-08_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron@north-east ·  (2026-12-08)
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@north-east · Hero base body (2026-12-08)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron@north-east](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@north-east_2026-12-08_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron@north ·  (2026-12-08)
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@north · Hero base body (2026-12-08)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron@north](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@north_2026-12-08_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west ·  (2026-12-08)
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west · Hero base body (2026-12-08)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@north-west_2026-12-08_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron@west ·  (2026-12-08)
+### PL-01-1+water-stance-3-both-hands-gather-in-fron@west · Hero base body (2026-12-08)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron@west](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron@west_2026-12-08_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
 ### AN-06-1 · Tidereach creature animations, Dec 8 (bases) (2026-12-08)
 
@@ -1199,95 +1258,95 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Pixel art mossy rock with tiny ferns growing on it. Seen from high above at a three-quarter isometric angle. Deep jungle greens, soft shading, top-left light, no outline, transparent background.</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large-@north ·  (2026-12-06)
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@north · Hero base body (2026-12-06)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@north](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@north_2026-12-06_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large-@north-west ·  (2026-12-06)
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@north-west · Hero base body (2026-12-06)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@north-west](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@north-west_2026-12-06_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large-@west ·  (2026-12-06)
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@west · Hero base body (2026-12-06)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@west](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@west_2026-12-06_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large-@south-west ·  (2026-12-06)
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@south-west · Hero base body (2026-12-06)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@south-west](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@south-west_2026-12-06_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large-@south ·  (2026-12-06)
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@south · Hero base body (2026-12-06)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@south](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@south_2026-12-06_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th@west ·  (2026-12-05)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@west · Hero base body (2026-12-05)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th@west](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@west_2026-12-05_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th@south-west ·  (2026-12-05)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@south-west · Hero base body (2026-12-05)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th@south-west](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@south-west_2026-12-05_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th@south ·  (2026-12-05)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@south · Hero base body (2026-12-05)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th@south](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@south_2026-12-05_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large-@east ·  (2026-12-05)
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@east · Hero base body (2026-12-05)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@east](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@east_2026-12-05_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large-@north-east ·  (2026-12-05)
+### PL-01-1+water-stance-2-both-hands-trace-a-large-@north-east · Hero base body (2026-12-05)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-@north-east](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-@north-east_2026-12-05_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south ·  (2026-12-04)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south · Hero base body (2026-12-04)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south_2026-12-04_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th@east ·  (2026-12-04)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@east · Hero base body (2026-12-04)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th@east](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@east_2026-12-04_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east ·  (2026-12-04)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east · Hero base body (2026-12-04)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-east_2026-12-04_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north ·  (2026-12-04)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north · Hero base body (2026-12-04)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th@north](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north_2026-12-04_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west ·  (2026-12-04)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west · Hero base body (2026-12-04)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th@north-west_2026-12-04_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
 ### JT-12-1 · Jungle trees (canopy loop) (2026-12-03)
 
@@ -1685,65 +1744,65 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Four separate isometric 2:1 pixel art river water tiles, one per quarter, each a 32x16 diamond with a thin side face: opaque light brown silty jungle river water, warm tan and orange-brown, calm, with slow swirls of silt. Top-left light, soft shading, limited palette, no dark outline, transparent ba</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-east ·  (2026-12-03)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-east · Hero base body (2026-12-03)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-east](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-east_2026-12-03_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north ·  (2026-12-03)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north · Hero base body (2026-12-03)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north_2026-12-03_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-west ·  (2026-12-03)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-west · Hero base body (2026-12-03)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-west](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@north-west_2026-12-03_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@west ·  (2026-12-03)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@west · Hero base body (2026-12-03)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@west](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@west_2026-12-03_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south-west ·  (2026-12-03)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south-west · Hero base body (2026-12-03)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south-west](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@south-west_2026-12-03_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west ·  (2026-12-02)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west · Hero base body (2026-12-02)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-west_2026-12-02_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over@west ·  (2026-12-02)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over@west · Hero base body (2026-12-02)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over@west](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@west_2026-12-02_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over@south-west ·  (2026-12-02)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over@south-west · Hero base body (2026-12-02)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over@south-west](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@south-west_2026-12-02_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over@south ·  (2026-12-02)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over@south · Hero base body (2026-12-02)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over@south](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@south_2026-12-02_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@east ·  (2026-12-02)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an@east · Hero base body (2026-12-02)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an@east](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an@east_2026-12-02_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
 ### TR-04-1 · Tidereach vegetation (swamp-jungle look draft) (2026-12-01)
 
@@ -1889,35 +1948,35 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Pixel art lily pads for an isometric RPG, seen from a low top-down view: flat round green pads squashed to a 2:1 ellipse, each with a notch. No water. The pads lie flat in the lower half of the canvas. One big pad with a pink flower and a bud. Soft light from the top-left, soft shading, limited pale</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west ·  (2026-12-01)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west · Hero base body (2026-12-01)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south-west_2026-12-01_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south ·  (2026-12-01)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south · Hero base body (2026-12-01)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@south_2026-12-01_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over@east ·  (2026-12-01)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over@east · Hero base body (2026-12-01)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over@east](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@east_2026-12-01_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east ·  (2026-12-01)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east · Hero base body (2026-12-01)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north-east_2026-12-01_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north ·  (2026-12-01)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over@north · Hero base body (2026-12-01)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over@north](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over@north_2026-12-01_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
 ### JT-01-1 · Jungle trees (canopy loop) (2026-12-01)
 
@@ -3335,17 +3394,17 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Salamander hound south-east frame from the game, base for its missing actions and directions</sub>
 
-### BE-02-3+idle-breathing-slowly ·  (2026-11-29)
+### BE-02-3+idle-breathing-slowly · Bedrun animals (2026-11-29)
 
 ![BE-02-3+idle-breathing-slowly](art/BE-02/BE-02-3+idle-breathing-slowly_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: idle, breathing slowly</sub>
 
-### BE-02-3+walking-slowly-forward ·  (2026-11-29)
+### BE-02-3+walking-slowly-forward · Bedrun animals (2026-11-29)
 
 ![BE-02-3+walking-slowly-forward](art/BE-02/BE-02-3+walking-slowly-forward_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: walking slowly forward</sub>
 
 ### AN-02-8 · Stage 1 creature changes (Nov 29) (2026-11-29)
 
@@ -3389,11 +3448,11 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/BE-02-2.png: 8 directions of the approved picture</sub>
 
-### BE-02-3+8dir ·  (2026-11-29)
+### BE-02-3+8dir · Bedrun animals (2026-11-29)
 
 ![BE-02-3+8dir](art/BE-02/BE-02-3+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: 8 directions of the approved picture</sub>
 
 ### TR-03-5+8dir ·  (2026-11-29)
 
@@ -3419,23 +3478,23 @@ keepers into the game's `assets/` folder by hand.
 
 <sub></sub>
 
-### AN-02-7+8dir ·  (2026-11-29)
+### AN-02-7+8dir · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+8dir](art/AN-02/AN-02-7+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: 8 directions of the approved picture</sub>
 
-### AN-02-7+running-fast ·  (2026-11-29)
+### AN-02-7+running-fast · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+running-fast](art/AN-02/AN-02-7+running-fast_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: running fast</sub>
 
-### AN-02-7+collapsing-and-dying-its-glowing-spots-f ·  (2026-11-29)
+### AN-02-7+collapsing-and-dying-its-glowing-spots-f · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+collapsing-and-dying-its-glowing-spots-f](art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
 
 ### EN-05-1+idle-breathing-slowly-tail-swaying@south-east ·  (2026-11-29)
 
@@ -3557,17 +3616,17 @@ keepers into the game's `assets/` folder by hand.
 
 <sub></sub>
 
-### BE-02-3+idle-breathing-slowly@north-east ·  (2026-11-29)
+### BE-02-3+idle-breathing-slowly@north-east · Bedrun animals (2026-11-29)
 
 ![BE-02-3+idle-breathing-slowly@north-east](art/BE-02/BE-02-3+idle-breathing-slowly@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: idle, breathing slowly</sub>
 
-### BE-02-3+walking-slowly-forward@north-east ·  (2026-11-29)
+### BE-02-3+walking-slowly-forward@north-east · Bedrun animals (2026-11-29)
 
 ![BE-02-3+walking-slowly-forward@north-east](art/BE-02/BE-02-3+walking-slowly-forward@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/BE-02-3.png: walking slowly forward</sub>
 
 ### TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east ·  (2026-11-29)
 
@@ -3695,11 +3754,11 @@ keepers into the game's `assets/` folder by hand.
 
 <sub></sub>
 
-### AN-02-7+running-fast@north-east ·  (2026-11-29)
+### AN-02-7+running-fast@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+running-fast@north-east](art/AN-02/AN-02-7+running-fast@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: running fast</sub>
 
 ### AN-02-7+biting-forward@north-east ·  (2026-11-29)
 
@@ -3713,11 +3772,11 @@ keepers into the game's `assets/` folder by hand.
 
 <sub></sub>
 
-### AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east ·  (2026-11-29)
+### AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east · Stage 1 creature changes (Nov 29) (2026-11-29)
 
 ![AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east](art/AN-02/AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-02-7.png: collapsing and dying, its glowing spots fading</sub>
 
 ### CL-01-1 · Heartland steep cliffs (map edges) (2026-11-29)
 
@@ -3857,53 +3916,53 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>isometric ground block of worn sandstone paving slabs of different sizes in an underground city, irregular joints, no repeated shapes</sub>
 
-### AN-03-2+8dir ·  (2026-11-29)
+### AN-03-2+8dir · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+8dir](art/AN-03/AN-03-2+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: 8 directions of the approved picture</sub>
 
-### AN-03-2+idle-breathing-slowly-tail-swaying ·  (2026-11-29)
+### AN-03-2+idle-breathing-slowly-tail-swaying · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+idle-breathing-slowly-tail-swaying](art/AN-03/AN-03-2+idle-breathing-slowly-tail-swaying_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: idle, breathing slowly, tail swaying</sub>
 
-### AN-03-2+running-fast ·  (2026-11-29)
+### AN-03-2+running-fast · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+running-fast](art/AN-03/AN-03-2+running-fast_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: running fast</sub>
 
-### AN-03-2+pouncing-forward-and-swiping-with-a-fron ·  (2026-11-29)
+### AN-03-2+pouncing-forward-and-swiping-with-a-fron · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+pouncing-forward-and-swiping-with-a-fron](art/AN-03/AN-03-2+pouncing-forward-and-swiping-with-a-fron_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: pouncing forward and swiping with a front paw</sub>
 
-### AN-03-2+collapsing-to-the-ground-and-dying ·  (2026-11-29)
+### AN-03-2+collapsing-to-the-ground-and-dying · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+collapsing-to-the-ground-and-dying](art/AN-03/AN-03-2+collapsing-to-the-ground-and-dying_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: collapsing to the ground and dying</sub>
 
-### AN-03-3+8dir ·  (2026-11-29)
+### AN-03-3+8dir · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+8dir](art/AN-03/AN-03-3+8dir_2026-11-29_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: 8 directions of the approved picture</sub>
 
-### AN-03-3+idle-throat-pulsing-and-its-spots-glowin ·  (2026-11-29)
+### AN-03-3+idle-throat-pulsing-and-its-spots-glowin · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+idle-throat-pulsing-and-its-spots-glowin](art/AN-03/AN-03-3+idle-throat-pulsing-and-its-spots-glowin_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: idle, throat pulsing and its spots glowing</sub>
 
-### AN-03-3+hopping-forward-crouches-lifts-both-fron ·  (2026-11-29)
+### AN-03-3+hopping-forward-crouches-lifts-both-fron · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+hopping-forward-crouches-lifts-both-fron](art/AN-03/AN-03-3+hopping-forward-crouches-lifts-both-fron_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
 ### AN-04-1 · Salamander hound north-east base (redo) (2026-11-29)
 
@@ -3917,101 +3976,101 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>A red salamander hound: a low, long-bodied lizard-like dog with four short legs, a long thick tapering lizard tail held straight behind, glowing orange spots. Pixel art creature for an isometric 2:1 game where ground tiles are 32x16 diamonds. Seen from behind and slightly above, walking away up-righ</sub>
 
-### AN-03-2+idle-breathing-slowly-tail-swaying@north-east ·  (2026-11-29)
+### AN-03-2+idle-breathing-slowly-tail-swaying@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+idle-breathing-slowly-tail-swaying@north-east](art/AN-03/AN-03-2+idle-breathing-slowly-tail-swaying@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: idle, breathing slowly, tail swaying</sub>
 
-### AN-03-2+running-fast@north-east ·  (2026-11-29)
+### AN-03-2+running-fast@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+running-fast@north-east](art/AN-03/AN-03-2+running-fast@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: running fast</sub>
 
-### AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east ·  (2026-11-29)
+### AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east](art/AN-03/AN-03-2+pouncing-forward-and-swiping-with-a-fron@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: pouncing forward and swiping with a front paw</sub>
 
-### AN-03-2+collapsing-to-the-ground-and-dying@north-east ·  (2026-11-29)
+### AN-03-2+collapsing-to-the-ground-and-dying@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-2+collapsing-to-the-ground-and-dying@north-east](art/AN-03/AN-03-2+collapsing-to-the-ground-and-dying@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-2.png: collapsing to the ground and dying</sub>
 
-### AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east ·  (2026-11-29)
+### AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east](art/AN-03/AN-03-3+idle-throat-pulsing-and-its-spots-glowin@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: idle, throat pulsing and its spots glowing</sub>
 
-### AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east ·  (2026-11-29)
+### AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east · Re-faced creature bases (Nov 29 review) (2026-11-29)
 
 ![AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east](art/AN-03/AN-03-3+hopping-forward-crouches-lifts-both-fron@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/AN-03-3.png: hopping forward: crouches, lifts both front legs off the ground, pushes off with its long back legs fully extended behind it, flies forward and lands</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@east ·  (2026-11-29)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@east · Hero base body (2026-11-29)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@east](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-east ·  (2026-11-29)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-east · Hero base body (2026-11-29)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-east](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-east_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north ·  (2026-11-29)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north · Hero base body (2026-11-29)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-west ·  (2026-11-29)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-west · Hero base body (2026-11-29)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-west](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@north-west_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@west ·  (2026-11-29)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@west · Hero base body (2026-11-29)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@west](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo@west_2026-11-29_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north ·  (2026-11-28)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north · Hero base body (2026-11-28)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@north](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north_2026-11-28_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west ·  (2026-11-28)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west · Hero base body (2026-11-28)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-west_2026-11-28_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams@west ·  (2026-11-28)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@west · Hero base body (2026-11-28)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@west](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@west_2026-11-28_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west ·  (2026-11-28)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west · Hero base body (2026-11-28)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south-west_2026-11-28_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams@south ·  (2026-11-28)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@south · Hero base body (2026-11-28)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@south](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@south_2026-11-28_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
 ### AN-01-1 · Vael animals missing from the art branch (2026-11-28)
 
@@ -4085,155 +4144,155 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/AN-REF.png: Turn this deer into a saiga antelope: remove the branching antlers completely and give it two short straight upright amber horns with rings; make the nose a big swollen bulbous trunk that droops over the mouth; slightly stockier body, thick pale sandy winter coat. Same pose, size, view and pixel sty</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west ·  (2026-11-27)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west · Hero base body (2026-11-27)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@west_2026-11-27_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south-west ·  (2026-11-27)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south-west · Hero base body (2026-11-27)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south-west](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south-west_2026-11-27_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south ·  (2026-11-27)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south · Hero base body (2026-11-27)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@south_2026-11-27_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams@east ·  (2026-11-27)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@east · Hero base body (2026-11-27)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@east](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@east_2026-11-27_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-east ·  (2026-11-27)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-east · Hero base body (2026-11-27)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-east](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams@north-east_2026-11-27_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together@south ·  (2026-11-26)
+### PL-01-1+fire-stance-4-presses-the-palms-together@south · Hero base body (2026-11-26)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together@south](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together@south_2026-11-26_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@east ·  (2026-11-26)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@east · Hero base body (2026-11-26)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@east](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@east_2026-11-26_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-east ·  (2026-11-26)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-east · Hero base body (2026-11-26)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-east](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-east_2026-11-26_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north ·  (2026-11-26)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north · Hero base body (2026-11-26)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north_2026-11-26_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-west ·  (2026-11-26)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-west · Hero base body (2026-11-26)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-west](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide@north-west_2026-11-26_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together@north-east ·  (2026-11-25)
+### PL-01-1+fire-stance-4-presses-the-palms-together@north-east · Hero base body (2026-11-25)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together@north-east](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together@north-east_2026-11-25_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together@north ·  (2026-11-25)
+### PL-01-1+fire-stance-4-presses-the-palms-together@north · Hero base body (2026-11-25)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together@north](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together@north_2026-11-25_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together@north-west ·  (2026-11-25)
+### PL-01-1+fire-stance-4-presses-the-palms-together@north-west · Hero base body (2026-11-25)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together@north-west](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together@north-west_2026-11-25_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together@west ·  (2026-11-25)
+### PL-01-1+fire-stance-4-presses-the-palms-together@west · Hero base body (2026-11-25)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together@west](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together@west_2026-11-25_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together@south-west ·  (2026-11-25)
+### PL-01-1+fire-stance-4-presses-the-palms-together@south-west · Hero base body (2026-11-25)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together@south-west](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together@south-west_2026-11-25_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending@south-west ·  (2026-11-24)
+### PL-01-1+fire-stance-2-settles-into-a-firebending@south-west · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending@south-west](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending@south-west_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending@south ·  (2026-11-24)
+### PL-01-1+fire-stance-2-settles-into-a-firebending@south · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending@south](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending@south_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@east ·  (2026-11-24)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@east · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c@east](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c@east_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-east ·  (2026-11-24)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-east · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-east](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-east_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north ·  (2026-11-24)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-west ·  (2026-11-24)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-west · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-west](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c@north-west_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@west ·  (2026-11-24)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@west · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c@west](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c@west_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south-west ·  (2026-11-24)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south-west · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south-west](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south-west_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south ·  (2026-11-24)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c@south_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together@east ·  (2026-11-24)
+### PL-01-1+fire-stance-4-presses-the-palms-together@east · Hero base body (2026-11-24)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together@east](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together@east_2026-11-24_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
 ### FX-16-1 · Kits for code-drawn effects (lines and fronts) (2026-11-23)
 
@@ -5015,245 +5074,245 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a single floating sphere of clear blue water about 14 px wide, white highlights, in the middle of the canvas. A standing person in this game is 32 px tall and 16 px wide; one ground tile is a 32x16 diamond. Game spell/attack effect sprite, isometric view, glowing, bright readable colors, 32x32 canva</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending ·  (2026-11-22)
+### PL-01-1+fire-stance-2-settles-into-a-firebending · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
-### PL-01-1+fire-stance-3-drops-into-a-low-springy-c ·  (2026-11-22)
+### PL-01-1+fire-stance-3-drops-into-a-low-springy-c · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-3-drops-into-a-low-springy-c](art/PL-01/PL-01-1+fire-stance-3-drops-into-a-low-springy-c_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 3: drops into a low springy crouch on the balls of the feet, heels lifted, arms swept back, ready to dash</sub>
 
-### PL-01-1+fire-stance-4-presses-the-palms-together ·  (2026-11-22)
+### PL-01-1+fire-stance-4-presses-the-palms-together · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-4-presses-the-palms-together](art/PL-01/PL-01-1+fire-stance-4-presses-the-palms-together_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 4: presses the palms together at the chest, raises them overhead as if lifting a small sun, then points two fingers forward</sub>
 
-### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide ·  (2026-11-22)
+### PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide](art/PL-01/PL-01-1+fire-stance-5-sweeps-both-arms-in-a-wide_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 5: sweeps both arms in a wide circle around the body as if a fire dragon coils around it, ending in a wide stance with arms spread</sub>
 
-### PL-01-1+earth-stance-2-plants-the-feet-and-slams ·  (2026-11-22)
+### PL-01-1+earth-stance-2-plants-the-feet-and-slams · Hero base body (2026-11-22)
 
 ![PL-01-1+earth-stance-2-plants-the-feet-and-slams](art/PL-01/PL-01-1+earth-stance-2-plants-the-feet-and-slams_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 2: plants the feet and slams both forearms together in front of the chest, ending with fists raised in a heavy guard</sub>
 
-### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo ·  (2026-11-22)
+### PL-01-1+earth-stance-3-steps-into-a-very-wide-lo · Hero base body (2026-11-22)
 
 ![PL-01-1+earth-stance-3-steps-into-a-very-wide-lo](art/PL-01/PL-01-1+earth-stance-3-steps-into-a-very-wide-lo_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 3: steps into a very wide low barefoot stance and presses one palm toward the ground, head tilted as if listening to it</sub>
 
-### PL-01-1+earth-stance-4-lifts-both-arms-high-over ·  (2026-11-22)
+### PL-01-1+earth-stance-4-lifts-both-arms-high-over · Hero base body (2026-11-22)
 
 ![PL-01-1+earth-stance-4-lifts-both-arms-high-over](art/PL-01/PL-01-1+earth-stance-4-lifts-both-arms-high-over_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 4: lifts both arms high overhead with straining effort as if holding a huge boulder above the head, and holds it there</sub>
 
-### PL-01-1+earth-stance-5-spreads-both-arms-wide-an ·  (2026-11-22)
+### PL-01-1+earth-stance-5-spreads-both-arms-wide-an · Hero base body (2026-11-22)
 
 ![PL-01-1+earth-stance-5-spreads-both-arms-wide-an](art/PL-01/PL-01-1+earth-stance-5-spreads-both-arms-wide-an_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earth stance 5: spreads both arms wide and turns slowly in place as if raising a ring of boulders around the body, ending feet wide</sub>
 
-### PL-01-1+water-stance-1-one-hand-draws-up-from-th ·  (2026-11-22)
+### PL-01-1+water-stance-1-one-hand-draws-up-from-th · Hero base body (2026-11-22)
 
 ![PL-01-1+water-stance-1-one-hand-draws-up-from-th](art/PL-01/PL-01-1+water-stance-1-one-hand-draws-up-from-th_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 1: one hand draws up from the hip and circles once overhead as if pulling a rope of water around the body, ending relaxed</sub>
 
-### PL-01-1+water-stance-2-both-hands-trace-a-large- ·  (2026-11-22)
+### PL-01-1+water-stance-2-both-hands-trace-a-large- · Hero base body (2026-11-22)
 
 ![PL-01-1+water-stance-2-both-hands-trace-a-large-](art/PL-01/PL-01-1+water-stance-2-both-hands-trace-a-large-_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 2: both hands trace a large circle around the waist as if spinning a hoop of water around the body, knees softly bent</sub>
 
-### PL-01-1+water-stance-3-both-hands-gather-in-fron ·  (2026-11-22)
+### PL-01-1+water-stance-3-both-hands-gather-in-fron · Hero base body (2026-11-22)
 
 ![PL-01-1+water-stance-3-both-hands-gather-in-fron](art/PL-01/PL-01-1+water-stance-3-both-hands-gather-in-fron_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 3: both hands gather in front of the chest as if cradling a floating sphere of water, rocking gently forward</sub>
 
-### PL-01-1+water-stance-4-both-arms-swing-up-and-ou ·  (2026-11-22)
+### PL-01-1+water-stance-4-both-arms-swing-up-and-ou · Hero base body (2026-11-22)
 
 ![PL-01-1+water-stance-4-both-arms-swing-up-and-ou](art/PL-01/PL-01-1+water-stance-4-both-arms-swing-up-and-ou_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 4: both arms swing up and outward, then hang heavy and curved at the sides as if wrapped in long arms of water</sub>
 
-### PL-01-1+water-stance-5-raises-both-arms-high-and ·  (2026-11-22)
+### PL-01-1+water-stance-5-raises-both-arms-high-and · Hero base body (2026-11-22)
 
 ![PL-01-1+water-stance-5-raises-both-arms-high-and](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: water stance 5: raises both arms high and lets them sway like tentacles, ending in a wide swaying stance (octopus form)</sub>
 
-### PL-01-1+air-stance-1-light-hop-onto-the-balls-of ·  (2026-11-22)
+### PL-01-1+air-stance-1-light-hop-onto-the-balls-of · Hero base body (2026-11-22)
 
 ![PL-01-1+air-stance-1-light-hop-onto-the-balls-of](art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: air stance 1: light hop onto the balls of the feet, one open palm circles in front of the chest as if stirring a small swirl of wind</sub>
 
-### PL-01-1+air-stance-2-turns-once-on-the-spot-with ·  (2026-11-22)
+### PL-01-1+air-stance-2-turns-once-on-the-spot-with · Hero base body (2026-11-22)
 
 ![PL-01-1+air-stance-2-turns-once-on-the-spot-with](art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: air stance 2: turns once on the spot with both hands sweeping around the waist as if spinning a ring of air, ending light-footed</sub>
 
-### PL-01-1+air-stance-3-hops-up-and-lands-balanced- ·  (2026-11-22)
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced- · Hero base body (2026-11-22)
 
 ![PL-01-1+air-stance-3-hops-up-and-lands-balanced-](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
 
-### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir ·  (2026-11-22)
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir · Hero base body (2026-11-22)
 
 ![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
 
-### PL-01-1+air-stance-5-raises-both-arms-straight-u ·  (2026-11-22)
+### PL-01-1+air-stance-5-raises-both-arms-straight-u · Hero base body (2026-11-22)
 
 ![PL-01-1+air-stance-5-raises-both-arms-straight-u](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
 
-### PL-01-1+bending-push-thrusts-both-open-palms-str ·  (2026-11-22)
+### PL-01-1+bending-push-thrusts-both-open-palms-str · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-push-thrusts-both-open-palms-str](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
 
-### PL-01-1+bending-channel-holds-both-palms-forward ·  (2026-11-22)
+### PL-01-1+bending-channel-holds-both-palms-forward · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-channel-holds-both-palms-forward](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
 
-### PL-01-1+bending-overhead-slam-raises-both-arms-h ·  (2026-11-22)
+### PL-01-1+bending-overhead-slam-raises-both-arms-h · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-overhead-slam-raises-both-arms-h](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
 
-### PL-01-1+bending-ground-press-crouches-and-presse ·  (2026-11-22)
+### PL-01-1+bending-ground-press-crouches-and-presse · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-ground-press-crouches-and-presse](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
 
-### PL-01-1+bending-breath-inhales-deeply-with-the-c ·  (2026-11-22)
+### PL-01-1+bending-breath-inhales-deeply-with-the-c · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-breath-inhales-deeply-with-the-c](art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending breath: inhales deeply with the chest rising, then leans forward and exhales hard with both hands framing the mouth</sub>
 
-### PL-01-1+lightning-bending-two-fingers-trace-a-qu ·  (2026-11-22)
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu · Hero base body (2026-11-22)
 
 ![PL-01-1+lightning-bending-two-fingers-trace-a-qu](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
 
-### PL-01-1+combustion-focus-brings-both-hands-up-be ·  (2026-11-22)
+### PL-01-1+combustion-focus-brings-both-hands-up-be · Hero base body (2026-11-22)
 
 ![PL-01-1+combustion-focus-brings-both-hands-up-be](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
 
-### PL-01-1+bending-spin-attack-spins-a-full-turn-wi ·  (2026-11-22)
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-spin-attack-spins-a-full-turn-wi](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
 
-### PL-01-1+bending-leap-strike-jumps-forward-and-up ·  (2026-11-22)
+### PL-01-1+bending-leap-strike-jumps-forward-and-up · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-leap-strike-jumps-forward-and-up](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
 
-### PL-01-1+bending-dash-crouches-and-bursts-forward ·  (2026-11-22)
+### PL-01-1+bending-dash-crouches-and-bursts-forward · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-dash-crouches-and-bursts-forward](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
 
-### PL-01-1+bending-flight-airborne-loop-the-body-le ·  (2026-11-22)
+### PL-01-1+bending-flight-airborne-loop-the-body-le · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-flight-airborne-loop-the-body-le](art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending flight: airborne loop, the body leaning forward in the air, legs together, arms swept back, gently bobbing</sub>
 
-### PL-01-1+air-scooter-ride-loop-of-crouching-and-b ·  (2026-11-22)
+### PL-01-1+air-scooter-ride-loop-of-crouching-and-b · Hero base body (2026-11-22)
 
 ![PL-01-1+air-scooter-ride-loop-of-crouching-and-b](art/PL-01/PL-01-1+air-scooter-ride-loop-of-crouching-and-b_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: air scooter ride: loop of crouching and balancing on a small spinning ball of air under the feet, arms out</sub>
 
-### PL-01-1+bending-blessing-a-gentle-two-handed-ges ·  (2026-11-22)
+### PL-01-1+bending-blessing-a-gentle-two-handed-ges · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-blessing-a-gentle-two-handed-ges](art/PL-01/PL-01-1+bending-blessing-a-gentle-two-handed-ges_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending blessing: a gentle two-handed gesture, palms lifting from low to high toward someone in front, calm and graceful</sub>
 
-### PL-01-1+bending-revive-kneels-on-one-knee-and-sl ·  (2026-11-22)
+### PL-01-1+bending-revive-kneels-on-one-knee-and-sl · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-revive-kneels-on-one-knee-and-sl](art/PL-01/PL-01-1+bending-revive-kneels-on-one-knee-and-sl_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending revive: kneels on one knee and slowly lifts both palms from the ground upward as if raising someone</sub>
 
-### PL-01-1+bending-control-both-hands-clawed-and-tw ·  (2026-11-22)
+### PL-01-1+bending-control-both-hands-clawed-and-tw · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-control-both-hands-clawed-and-tw](art/PL-01/PL-01-1+bending-control-both-hands-clawed-and-tw_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending control: both hands clawed and twisting slowly as if pulling invisible strings, body tense and leaning forward</sub>
 
-### PL-01-1+bending-taunt-stomps-forward-with-the-ch ·  (2026-11-22)
+### PL-01-1+bending-taunt-stomps-forward-with-the-ch · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-taunt-stomps-forward-with-the-ch](art/PL-01/PL-01-1+bending-taunt-stomps-forward-with-the-ch_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending taunt: stomps forward with the chest out and both arms flung wide in a shout</sub>
 
-### PL-01-1+bending-storm-call-both-arms-circle-over ·  (2026-11-22)
+### PL-01-1+bending-storm-call-both-arms-circle-over · Hero base body (2026-11-22)
 
 ![PL-01-1+bending-storm-call-both-arms-circle-over](art/PL-01/PL-01-1+bending-storm-call-both-arms-circle-over_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: bending storm call: both arms circle overhead faster and faster, then thrust straight up</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending@east ·  (2026-11-22)
+### PL-01-1+fire-stance-2-settles-into-a-firebending@east · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending@east](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending@east_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending@north-east ·  (2026-11-22)
+### PL-01-1+fire-stance-2-settles-into-a-firebending@north-east · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending@north-east](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending@north-east_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending@north ·  (2026-11-22)
+### PL-01-1+fire-stance-2-settles-into-a-firebending@north · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending@north](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending@north_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending@north-west ·  (2026-11-22)
+### PL-01-1+fire-stance-2-settles-into-a-firebending@north-west · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending@north-west](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending@north-west_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
-### PL-01-1+fire-stance-2-settles-into-a-firebending@west ·  (2026-11-22)
+### PL-01-1+fire-stance-2-settles-into-a-firebending@west · Hero base body (2026-11-22)
 
 ![PL-01-1+fire-stance-2-settles-into-a-firebending@west](art/PL-01/PL-01-1+fire-stance-2-settles-into-a-firebending@west_2026-11-22_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: fire stance 2: settles into a firebending stance and swings both forearms in slow circles as if trailing ribbons of flame, ending guarded with fists up</sub>
 
 ### PL-01-3 · Hero base body (2026-11-21) ✓ approved
 
@@ -5309,485 +5368,485 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a crescent-shaped arc of orange and yellow flame, bright at its leading edge, trailing embers. Game spell/attack effect sprite, isometric view, glowing, bright readable colors, 64x64 canvas. pixel art, isometric 2:1 view, no dark outline, limited palette, soft light from top-left, transparent backgr</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey- ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey- · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide@east ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide@east · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide@east](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide@north-east ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide@north-east](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide@north ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide@north · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide@north](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide@north-west ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide@north-west](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide@west ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide@west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide@west](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide@south-west ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide@south-west](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-root-drops-into-a-very-wide@south ·  (2026-11-21)
+### PL-01-1+earthbending-root-drops-into-a-very-wide@south · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-root-drops-into-a-very-wide@south](art/PL-01/PL-01-1+earthbending-root-drops-into-a-very-wide@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending root: drops into a very wide, low horse stance, stomps one foot down, then lifts both palms up from the hips as if raising a heavy rock, ending with fists at chest height</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@east ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@east · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@east](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-east ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-east](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-west ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-west](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@west ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@west](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south-west ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south-west](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south ·  (2026-11-21)
+### PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south](art/PL-01/PL-01-1+earthbending-hold-keeps-a-deep-wide-hors@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending hold: keeps a deep, wide horse stance with fists at chest height, straining slightly, feet planted, subtle breathing</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@east ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@east · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho@east](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-east ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-east](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-west ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-west](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@west ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho@west](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south-west ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south-west](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south ·  (2026-11-21)
+### PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south · Hero base body (2026-11-21)
 
 ![PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south](art/PL-01/PL-01-1+earthbending-punch-from-a-wide-rooted-ho@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: earthbending punch: from a wide rooted horse stance, throws one powerful straight punch forward, twisting the torso, feet stay planted</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@east ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@east · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@east](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-east ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-east](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-west ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-west](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@west ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@west · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@west](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south-west ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south-west](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south ·  (2026-11-21)
+### PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south · Hero base body (2026-11-21)
 
 ![PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south](art/PL-01/PL-01-1+stone-skin-in-a-wide-rooted-stance-grey-@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: stone skin: in a wide rooted stance, grey-brown stone plates grow up from the feet and cover the whole body like stone armour</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@east ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@east · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an@east](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-east ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-east](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-west ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-west](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@west ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@west · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an@west](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south-west ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south-west](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south ·  (2026-11-21)
+### PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south](art/PL-01/PL-01-1+waterbending-heal-one-hand-sweeps-low-an@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending heal: one hand sweeps low and draws upward, both hands circle slowly in front of the chest, then push gently forward with open palms</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one@east ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one@east · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one@east](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one@north-east ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one@north-east](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one@north ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one@north · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one@north](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one@north-west ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one@north-west](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one@west ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one@west · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one@west](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one@south-west ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one@south-west](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+waterbending-whip-quick-pull-back-of-one@south ·  (2026-11-21)
+### PL-01-1+waterbending-whip-quick-pull-back-of-one@south · Hero base body (2026-11-21)
 
 ![PL-01-1+waterbending-whip-quick-pull-back-of-one@south](art/PL-01/PL-01-1+waterbending-whip-quick-pull-back-of-one@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: waterbending whip: quick pull back of one arm, then a sharp sideways crack of the wrist and arm like snapping a whip, brief recovery</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus@east ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus@east · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus@east](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus@north-east ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus@north-east](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus@north ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus@north · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus@north](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus@north-west ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus@north-west](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus@west ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus@west · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus@west](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus@south-west ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus@south-west](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-palm-light-step-forward-thrus@south ·  (2026-11-21)
+### PL-01-1+airbending-palm-light-step-forward-thrus@south · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-palm-light-step-forward-thrus@south](art/PL-01/PL-01-1+airbending-palm-light-step-forward-thrus@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending palm: light step forward, thrusts one open palm straight out at chest height, back arm swings back for balance</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s@east ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s@east · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s@east](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-east ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-east](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s@north ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s@north · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s@north](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-west ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-west](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s@west ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s@west · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s@west](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s@south-west ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s@south-west](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+airbending-gust-winds-both-arms-to-one-s@south ·  (2026-11-21)
+### PL-01-1+airbending-gust-winds-both-arms-to-one-s@south · Hero base body (2026-11-21)
 
 ![PL-01-1+airbending-gust-winds-both-arms-to-one-s@south](art/PL-01/PL-01-1+airbending-gust-winds-both-arms-to-one-s@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: airbending gust: winds both arms to one side, then sweeps both hands across the body in a wide horizontal arc, clothes flaring</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab@east ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab@east · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab@east](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab@north-east ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab@north-east](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab@north ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab@north · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab@north](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab@north-west ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab@north-west](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab@west ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab@west · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab@west](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab@south-west ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab@south-west](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-punch-very-fast-straight-jab@south ·  (2026-11-21)
+### PL-01-1+firebending-punch-very-fast-straight-jab@south · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-punch-very-fast-straight-jab@south](art/PL-01/PL-01-1+firebending-punch-very-fast-straight-jab@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending punch: very fast straight jab from a fighting stance, no wind-up, full extension then snapping back</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at@east ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at@east · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at@east](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-east ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-east · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-east](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at@north ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at@north · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at@north](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-west ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-west · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-west](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at@west ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at@west · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at@west](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at@south-west ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at@south-west · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at@south-west](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
-### PL-01-1+firebending-kick-fast-roundhouse-kick-at@south ·  (2026-11-21)
+### PL-01-1+firebending-kick-fast-roundhouse-kick-at@south · Hero base body (2026-11-21)
 
 ![PL-01-1+firebending-kick-fast-roundhouse-kick-at@south](art/PL-01/PL-01-1+firebending-kick-fast-roundhouse-kick-at@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: firebending kick: fast roundhouse kick at waist height, the leg whips around, full extension, then the foot returns to the ground</sub>
 
 ### FX-09-1 · Water whip effect, remade from the user's reference strip (2026-11-21) ✓ approved
 
@@ -5837,41 +5896,41 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>several overlapping see-through spiral curls of wind fanning out to the right, thin white lines with a faint cyan glow. Game spell/attack effect sprite, isometric view, glowing, bright readable colors, 64x64 canvas. pixel art, isometric 2:1 view, no dark outline, limited palette, soft light from top</sub>
 
-### PL-01-3+8dir ·  (2026-11-21)
+### PL-01-3+8dir · Hero base body (2026-11-21)
 
 ![PL-01-3+8dir](art/PL-01/PL-01-3+8dir_2026-11-21_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: 8 directions of the approved picture</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### FX-07-1+boulder-bursts-up-out-of-cracked-ground- ·  (2026-11-21)
+### FX-07-1+boulder-bursts-up-out-of-cracked-ground- · Ability effects for the animation rework (rock, stone, water, air, fire) (2026-11-21)
 
 ![FX-07-1+boulder-bursts-up-out-of-cracked-ground-](art/FX-07/FX-07-1+boulder-bursts-up-out-of-cracked-ground-_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-07-1.png: boulder bursts up out of cracked ground and rises to float</sub>
 
-### FX-07-1+boulder-bobs-gently-up-and-down-in-the-a ·  (2026-11-21)
+### FX-07-1+boulder-bobs-gently-up-and-down-in-the-a · Ability effects for the animation rework (rock, stone, water, air, fire) (2026-11-21)
 
 ![FX-07-1+boulder-bobs-gently-up-and-down-in-the-a](art/FX-07/FX-07-1+boulder-bobs-gently-up-and-down-in-the-a_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-07-1.png: boulder bobs gently up and down in the air, pebbles falling</sub>
 
-### FX-07-1+boulder-tumbles-end-over-end-through-the ·  (2026-11-21)
+### FX-07-1+boulder-tumbles-end-over-end-through-the · Ability effects for the animation rework (rock, stone, water, air, fire) (2026-11-21)
 
 ![FX-07-1+boulder-tumbles-end-over-end-through-the](art/FX-07/FX-07-1+boulder-tumbles-end-over-end-through-the_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-07-1.png: boulder tumbles end over end through the air with a short dust trail</sub>
 
-### FX-07-1+boulder-smashes-into-the-ground-rock-fra ·  (2026-11-21)
+### FX-07-1+boulder-smashes-into-the-ground-rock-fra · Ability effects for the animation rework (rock, stone, water, air, fire) (2026-11-21)
 
 ![FX-07-1+boulder-smashes-into-the-ground-rock-fra](art/FX-07/FX-07-1+boulder-smashes-into-the-ground-rock-fra_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-07-1.png: boulder smashes into the ground, rock fragments fly outward and a ring of dust spreads and fades</sub>
 
 ### FX-10-2 · Rock remade at hero scale (about 14 px), its flight; fire kick arc remade as an open crescent (2026-11-21) ✓ approved
 
@@ -5891,59 +5950,59 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a sweeping C-shaped slash of fire, an open arc and not a full ring, bright yellow leading edge fading to red at the tail, small embers trailing behind. Game spell/attack effect sprite, isometric view, 64x64 canvas. pixel art, isometric 2:1 view, no dark outline, limited palette, soft light from top-</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o@east ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o@east · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o@east](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o@east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-east ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-east · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-east](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-east_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o@north ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o@north · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o@north](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o@north_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-west ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-west · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-west](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o@north-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o@west ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o@west · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o@west](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o@west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o@south-west ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o@south-west · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o@south-west](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o@south-west_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### PL-01-3+stone-armour-cracks-all-over-and-falls-o@south ·  (2026-11-21)
+### PL-01-3+stone-armour-cracks-all-over-and-falls-o@south · Hero base body (2026-11-21)
 
 ![PL-01-3+stone-armour-cracks-all-over-and-falls-o@south](art/PL-01/PL-01-3+stone-armour-cracks-all-over-and-falls-o@south_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-3.png: stone armour cracks all over and falls off the body in chunks and dust</sub>
 
-### FX-08-5+the-spiralling-wind-sweeps-outward-to-th ·  (2026-11-21)
+### FX-08-5+the-spiralling-wind-sweeps-outward-to-th · Air effects, spiral and transparent (options for Air Palm and Gust) (2026-11-21)
 
 ![FX-08-5+the-spiralling-wind-sweeps-outward-to-th](art/FX-08/FX-08-5+the-spiralling-wind-sweeps-outward-to-th_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-08-5.png: the spiralling wind sweeps outward to the right, widening and swirling, then fades away</sub>
 
-### FX-08-5+the-spiral-of-wind-spins-and-shoots-to-t ·  (2026-11-21)
+### FX-08-5+the-spiral-of-wind-spins-and-shoots-to-t · Air effects, spiral and transparent (options for Air Palm and Gust) (2026-11-21)
 
 ![FX-08-5+the-spiral-of-wind-spins-and-shoots-to-t](art/FX-08/FX-08-5+the-spiral-of-wind-spins-and-shoots-to-t_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-08-5.png: the spiral of wind spins and shoots to the right, then thins out and fades away</sub>
 
 ### FX-10-1 · Rock remade at hero scale (about 14 px), its flight; fire kick arc remade as an open crescent (2026-11-21) ✓ approved
 
@@ -5957,77 +6016,77 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>one smooth, solid, rounded brown-grey rock about 14 px wide, a single piece with no loose stones around it, no dark rim, no shadow, no ground, floating alone near the left edge of the canvas, empty space to the right. Game spell/attack effect sprite, isometric view, 64x32 canvas. pixel art, isometri</sub>
 
-### FX-09-1+a-tiny-curl-of-water-grows-into-a-large- ·  (2026-11-21)
+### FX-09-1+a-tiny-curl-of-water-grows-into-a-large- · Water whip effect, remade from the user's reference strip (2026-11-21)
 
 ![FX-09-1+a-tiny-curl-of-water-grows-into-a-large-](art/FX-09/FX-09-1+a-tiny-curl-of-water-grows-into-a-large-_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-09-1.png: a tiny curl of water grows into a large S-shaped lash, snaps, then breaks apart into flying droplets and bursts into a star-shaped splash that fades</sub>
 
-### FX-10-1+the-rock-smashes-into-the-ground-and-bre ·  (2026-11-21)
+### FX-10-1+the-rock-smashes-into-the-ground-and-bre · Rock remade at hero scale (about 14 px), its flight; fire kick arc remade as an open crescent (2026-11-21)
 
 ![FX-10-1+the-rock-smashes-into-the-ground-and-bre](art/FX-10/FX-10-1+the-rock-smashes-into-the-ground-and-bre_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-10-1.png: the rock smashes into the ground and breaks into fragments, a small puff of dust spreads and fades</sub>
 
-### FX-10-2+the-rock-flies-forward-to-the-right-acro ·  (2026-11-21)
+### FX-10-2+the-rock-flies-forward-to-the-right-acro · Rock remade at hero scale (about 14 px), its flight; fire kick arc remade as an open crescent (2026-11-21)
 
 ![FX-10-2+the-rock-flies-forward-to-the-right-acro](art/FX-10/FX-10-2+the-rock-flies-forward-to-the-right-acro_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-10-2.png: the rock flies forward to the right across the canvas in a low arc, tumbling end over end; it travels alone, no pebbles or dust follow it</sub>
 
-### FX-10-4+the-flame-arc-sweeps-around-fast-in-a-ha ·  (2026-11-21)
+### FX-10-4+the-flame-arc-sweeps-around-fast-in-a-ha · Rock remade at hero scale (about 14 px), its flight; fire kick arc remade as an open crescent (2026-11-21)
 
 ![FX-10-4+the-flame-arc-sweeps-around-fast-in-a-ha](art/FX-10/FX-10-4+the-flame-arc-sweeps-around-fast-in-a-ha_2026-11-21_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/FX-10-4.png: the flame arc sweeps around fast in a half circle, then fades into embers</sub>
 
-### NP-02-1+8dir ·  (2026-11-20)
+### NP-02-1+8dir · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+8dir](art/NP-02/NP-02-1+8dir_2026-11-20_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: 8 directions of the approved picture</sub>
 
-### NP-02-1+fire-cast@north-east ·  (2026-11-20)
+### NP-02-1+fire-cast@north-east · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+fire-cast@north-east](art/NP-02/NP-02-1+fire-cast@north-east_2026-11-20_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
-### NP-02-1+fire-cast@north ·  (2026-11-20)
+### NP-02-1+fire-cast@north · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+fire-cast@north](art/NP-02/NP-02-1+fire-cast@north_2026-11-20_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
-### NP-02-1+fire-cast@north-west ·  (2026-11-20)
+### NP-02-1+fire-cast@north-west · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+fire-cast@north-west](art/NP-02/NP-02-1+fire-cast@north-west_2026-11-20_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
-### NP-02-1+fire-cast@west ·  (2026-11-20)
+### NP-02-1+fire-cast@west · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+fire-cast@west](art/NP-02/NP-02-1+fire-cast@west_2026-11-20_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
-### NP-02-1+fire-cast@south-west ·  (2026-11-20)
+### NP-02-1+fire-cast@south-west · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+fire-cast@south-west](art/NP-02/NP-02-1+fire-cast@south-west_2026-11-20_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
-### NP-02-1+fire-cast@south ·  (2026-11-20)
+### NP-02-1+fire-cast@south · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+fire-cast@south](art/NP-02/NP-02-1+fire-cast@south_2026-11-20_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
-### NP-02-1+fire-cast@east ·  (2026-11-20)
+### NP-02-1+fire-cast@east · Caedan Ashvale (2026-11-20)
 
 ![NP-02-1+fire-cast@east](art/NP-02/NP-02-1+fire-cast@east_2026-11-20_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
 ### NP-02-5 · Caedan Ashvale (2026-11-18)
 
@@ -6041,17 +6100,17 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/NP-02-1.png: turned dark king: grey ashen skin, cracked black crystal crown, tattered grey royal coat, carrying a jagged black crystal sword leaking grey smoke; about 34 px tall, feet at bottom centre (32, 52) of the 64x64 canvas so the blade and smoke aura fit</sub>
 
-### NP-02-1+talking ·  (2026-11-18)
+### NP-02-1+talking · Caedan Ashvale (2026-11-18)
 
 ![NP-02-1+talking](art/NP-02/NP-02-1+talking_2026-11-18_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: talking</sub>
 
-### NP-02-1+fire-cast ·  (2026-11-18)
+### NP-02-1+fire-cast · Caedan Ashvale (2026-11-18)
 
 ![NP-02-1+fire-cast](art/NP-02/NP-02-1+fire-cast_2026-11-18_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-02-1.png: fire cast</sub>
 
 ### PL-01-1+idle@south ·  (2026-11-17)
 
@@ -6365,47 +6424,47 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/NP-02-3.png: clean up this small pixel-art prince: same character, same outfit and colours, same size and position (about 32 px tall, feet at (24, 40)), remove the fire from his raised hand so the hand is empty with no flames or glow anywhere, crisp hand-placed pixels, clear readable face, dark outline like the </sub>
 
-### NP-07-1+8dir ·  (2026-11-17)
+### NP-07-1+8dir · Warden Kesh and Surveyor Iven (2026-11-17)
 
 ![NP-07-1+8dir](art/NP-07/NP-07-1+8dir_2026-11-17_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/NP-07-1.png: 8 directions of the approved picture</sub>
 
-### NP-07-1+idle ·  (2026-11-17)
+### NP-07-1+idle · Warden Kesh and Surveyor Iven (2026-11-17)
 
 ![NP-07-1+idle](art/NP-07/NP-07-1+idle_2026-11-17_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-07-1.png: idle</sub>
 
-### NP-07-1+talking ·  (2026-11-17)
+### NP-07-1+talking · Warden Kesh and Surveyor Iven (2026-11-17)
 
 ![NP-07-1+talking](art/NP-07/NP-07-1+talking_2026-11-17_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-07-1.png: talking</sub>
 
-### NP-08-1+8dir ·  (2026-11-17)
+### NP-08-1+8dir · Sela and Keeper Amaru (2026-11-17)
 
 ![NP-08-1+8dir](art/NP-08/NP-08-1+8dir_2026-11-17_sheet.png)
 
-<sub></sub>
+<sub>Made from approved/NP-08-1.png: 8 directions of the approved picture</sub>
 
-### NP-08-1+idle ·  (2026-11-17)
+### NP-08-1+idle · Sela and Keeper Amaru (2026-11-17)
 
 ![NP-08-1+idle](art/NP-08/NP-08-1+idle_2026-11-17_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-08-1.png: idle</sub>
 
-### NP-08-1+talking ·  (2026-11-17)
+### NP-08-1+talking · Sela and Keeper Amaru (2026-11-17)
 
 ![NP-08-1+talking](art/NP-08/NP-08-1+talking_2026-11-17_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-08-1.png: talking</sub>
 
-### NP-08-1+heal-cast ·  (2026-11-17)
+### NP-08-1+heal-cast · Sela and Keeper Amaru (2026-11-17)
 
 ![NP-08-1+heal-cast](art/NP-08/NP-08-1+heal-cast_2026-11-17_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/NP-08-1.png: heal cast</sub>
 
 ### PL-02-1+8dir ·  (2026-11-16)
 
@@ -6791,47 +6850,47 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>molten lava tiles and lava river with cooled dark crust edges, from the Ashkara region of the world of Veyra. Isometric game tiles/props for a 32x16 isometric grid (blocks 32 px wide with 16 px side faces), seamless edges, several variants. pixel art, isometric 2:1 view, limited palette, soft light </sub>
 
-### PL-01-1+idle ·  (2026-11-15)
+### PL-01-1+idle · Hero base body (2026-11-15)
 
 ![PL-01-1+idle](art/PL-01/PL-01-1+idle_2026-11-15_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: idle</sub>
 
-### PL-01-1+walk ·  (2026-11-15)
+### PL-01-1+walk · Hero base body (2026-11-15)
 
 ![PL-01-1+walk](art/PL-01/PL-01-1+walk_2026-11-15_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: walk</sub>
 
-### PL-01-1+cast ·  (2026-11-15)
+### PL-01-1+cast · Hero base body (2026-11-15)
 
 ![PL-01-1+cast](art/PL-01/PL-01-1+cast_2026-11-15_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: cast</sub>
 
-### PL-01-1+getting-hit ·  (2026-11-15)
+### PL-01-1+getting-hit · Hero base body (2026-11-15)
 
 ![PL-01-1+getting-hit](art/PL-01/PL-01-1+getting-hit_2026-11-15_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: getting hit</sub>
 
-### PL-01-1+death ·  (2026-11-15)
+### PL-01-1+death · Hero base body (2026-11-15)
 
 ![PL-01-1+death](art/PL-01/PL-01-1+death_2026-11-15_take1_preview.gif) ![PL-01-1+death](art/PL-01/PL-01-1+death_2026-11-15_take2_preview.gif) ![PL-01-1+death](art/PL-01/PL-01-1+death_2026-11-15_take3_preview.gif) ![PL-01-1+death](art/PL-01/PL-01-1+death_2026-11-15_take4_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: death</sub>
 
-### PL-01-1+downed ·  (2026-11-15)
+### PL-01-1+downed · Hero base body (2026-11-15)
 
 ![PL-01-1+downed](art/PL-01/PL-01-1+downed_2026-11-15_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: downed</sub>
 
-### PL-01-1+revived ·  (2026-11-15)
+### PL-01-1+revived · Hero base body (2026-11-15)
 
 ![PL-01-1+revived](art/PL-01/PL-01-1+revived_2026-11-15_preview.gif)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: revived</sub>
 
 ### BO-01-1 · The Foreman + Grey Heart (2026-11-14)
 
@@ -7049,11 +7108,11 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>a young adventurer in a plain linen tunic, trousers and boots, short hair, neutral build, no weapon, ready for gear to be layered on. Single character sprite, facing south-east (front three-quarter isometric view), full body, about 32 px tall and 16 px wide, feet at bottom centre (24, 40) of a 48x48</sub>
 
-### PL-01-1+8dir ·  (2026-11-06)
+### PL-01-1+8dir · Hero base body (2026-11-06)
 
 ![PL-01-1+8dir](art/PL-01/PL-01-1_no-bracelets_8dir_preview.png) ![PL-01-1+8dir](art/PL-01/PL-01-1_belt-bracelets_8dir_preview.png)
 
-<sub></sub>
+<sub>Made from approved/PL-01-1.png: 8 directions of the approved picture</sub>
 
 ### PL-01-2 · Hero base body (2026-11-06)
 
