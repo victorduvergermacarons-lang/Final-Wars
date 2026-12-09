@@ -54,7 +54,7 @@ OUT_OF_CREDITS_STATUS = {402, 429}
 OUT_OF_CREDITS_WORDS = ("insufficient", "no generations", "limit reached", "quota", "out of credits",
                         "subscription", "upgrade", "trial", "not available on your plan")
 
-KEY_RE = re.compile(r"^([A-Z]{2}-\d{2}-\d+)")
+KEY_RE = re.compile(r"^([A-Z]{2}-\d{2}-\d+(?:\+pose-[a-z0-9-]+)?)")
 
 
 class OutOfCredits(Exception):
@@ -150,16 +150,29 @@ def followups(stills: list[dict], approved: dict[str, Path], progress: dict | No
                   "width": s["width"], "height": s["height"], "no_background": True,
                   "animations": [], "rotate": False}
         common["facing"], common["view"] = s.get("facing", "south-east"), s.get("view", "low top-down")
-        if s["rotate"]:
+        # Pose previews (user request, 2026-12-09): one still per animation, made from the approved
+        # picture, to review before any animation or 8-direction set is made. An animation waits
+        # for approved/<KEY>+pose-<action>.png; the 8 directions wait for any approved pose (or,
+        # with no animations at all, only for the approved still).
+        actions = list(dict.fromkeys(s["animations"] + s.get("every_direction", [])))
+        for action in actions:
+            out.append({**common, "key": pose_key(s["key"], action), "op": "edit",
+                        "description": POSE_TEXT.format(action=action)})
+        posed = {a for a in actions if pose_key(s["key"], a) in approved}
+        if s["rotate"] and (posed or not actions):
             out.append({**common, "key": f"{s['key']}+8dir", "op": "rotate8",
                         "description": "8 directions of the approved picture"})
         # animations from the approved picture itself only when it faces south-east
         for action in (s["animations"] if common["facing"] == "south-east" else []):
+            if action not in posed:
+                continue
             out.append({**common, "key": f"{s['key']}+{slug(action)}", "op": "animate",
                         "description": action, "frames": s["frames"]})
         views = ((progress or {}).get("done", {}).get(f"{s['key']}+8dir") or {}).get("files", [])
         if s.get("every_direction") and len(views) >= 8:
             for action in s["every_direction"]:
+                if action not in posed:
+                    continue
                 pairs = list(zip(rotation_order(common["facing"]), views))
                 # "view_pick": {"south-east": 6} uses the 8-direction picture at that index instead
                 # (PixelLab's rotations of side-view sprites don't always land on the named direction)
@@ -173,6 +186,14 @@ def followups(stills: list[dict], approved: dict[str, Path], progress: dict | No
                     out.append({**common, "key": f"{s['key']}+{slug(action)}@{direction}", "op": "animate",
                                 "description": action, "frames": s["frames"], "base_file": view})
     return out
+
+
+POSE_TEXT = ("The same character, same outfit, colours, size and facing, frozen in the key pose of this "
+             "animation: {action}. Feet stay on the same spot. No dark outline, transparent background.")
+
+
+def pose_key(key: str, action: str) -> str:
+    return f"{key}+pose-{slug(action)}"
 
 
 def load_approved(drafts: Path) -> dict[str, Path]:
@@ -493,6 +514,13 @@ def write_review(drafts: Path, stills: list[dict], approved: dict[str, Path], pr
         for s in unlockable:
             extra = (["8 directions"] if s["rotate"] else []) + s["animations"]
             lines.append(f"- `approved/{s['key']}.png` unlocks {', '.join(extra)}")
+        lines.append("")
+    poses = [e for e in followups(stills, approved, progress) if "+pose-" in e["key"]
+             and e["key"] in done and e["key"] not in approved]
+    if poses:
+        lines += ["## Approve a pose to make its animation (and the 8 directions)", ""]
+        for e in poses:
+            lines.append(f"- `approved/{e['key']}.png`: {e['description'].split(': ', 1)[-1].split('. Feet')[0]}")
         lines.append("")
     failed = {k: v for k, v in progress["failures"].items() if k not in done}
     if failed:
