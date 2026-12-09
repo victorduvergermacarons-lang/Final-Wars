@@ -62,6 +62,22 @@ func test_tracker_lists_active_quests_and_ready_ones_say_return() -> void:
 	assert_string_contains(QuestText.tracker_bbcode(hero, quests), "Return to Captain Rowan")
 
 
+func test_tracker_points_to_the_next_main_quest() -> void:
+	# After 1-03 (and 1-01, 1-02) the tracker says where the story goes on.
+	var all: Dictionary = ContentDB.quests
+	hero.level = 12
+	for done in [&"act1_01_guild_comes_to_millbrook", &"act1_02_applicants_wanted", &"act1_03_wells_for_the_windsteppe"]:
+		hero.quest_state[String(done)] = {"state": "done"}
+	var text := QuestText.tracker_bbcode(hero, all)
+	assert_string_contains(text, "Next: 1-04 Grain for Deepcut")
+	assert_string_contains(text, "Read the Guild Board in The Crossing")
+	QuestLog.accept(hero, all[&"act1_04_grain_for_deepcut"])
+	assert_false(QuestText.tracker_bbcode(hero, all).contains("Next:"), "not while a main quest is under way")
+	var fresh := Hero.from_def(2, ContentDB.heroes[&"adventurer"])
+	fresh.level = 10
+	assert_string_contains(QuestText.tracker_bbcode(fresh, all), "Talk to Maren Voss in Millbrook", "1-01")
+
+
 func test_event_messages() -> void:
 	assert_eq(QuestText.event_message({"type": "quest_accepted", "quest": &"hunt"}, quests), "Quest accepted: Wolf Hunt")
 	assert_eq(QuestText.event_message({"type": "quest_progress", "quest": &"hunt", "count": 1, "needed": 2,
