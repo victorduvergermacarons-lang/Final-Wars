@@ -66,7 +66,7 @@ func _physics_process(_delta: float) -> void:
 	if session == null:
 		return
 	var hero: Hero = session.local_hero()
-	if hero == null or not hero.alive:
+	if hero == null or not hero.alive or hero.opening > 0: # the opening screen is up
 		_held = Vector2i.ZERO
 		if _sent_dir != Vector2i.ZERO and hero != null:
 			_send_move(Vector2i.ZERO, _sent_angle if absf(_sent_angle) < 10.0 else hero.facing_angle)
@@ -142,6 +142,8 @@ func held_direction() -> Vector2i:
 func _unhandled_input(event: InputEvent) -> void:
 	if session == null:
 		return
+	if session.local_hero() != null and session.local_hero().opening > 0:
+		return # the opening screen is up
 	if client.pad_menu and (event is InputEventJoypadButton or event is InputEventJoypadMotion):
 		return # a menu has the controller (PadNavigation)
 	# The timing button (Space, RT) during a timing bar is the press (before anything

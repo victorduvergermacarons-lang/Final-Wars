@@ -34,6 +34,7 @@ static func capture(hero: Hero) -> Dictionary:
 		"level": hero.level,
 		"element": String(hero.element),
 		"mode": String(hero.mode),
+		"opening": hero.opening,
 		"xp": hero.xp,
 		"gold": mini(hero.gold + hero.escrow_gold, MAX_GOLD),
 		"growth": _stats_out(hero.growth),
@@ -91,6 +92,7 @@ static func restore(id: int, data: Dictionary, content) -> Hero:
 	if elements is Dictionary and elements.has(element):
 		hero.element = element
 	hero.mode = &"multiplayer" if str(data.get("mode", "solo")) == "multiplayer" else &"solo"
+	hero.opening = 1 if _int(data.get("opening"), 0) > 0 and hero.mode == &"multiplayer" else 0
 	hero.xp = maxf(_float(data.get("xp"), 0.0), 0.0)
 	hero.gold = clampi(_int(data.get("gold"), 0), 0, MAX_GOLD)
 	hero.growth = _stats_in(data.get("growth"))
@@ -221,6 +223,7 @@ const MP_START_LEVEL := 10
 ## the Mastery of a fresh character (Mastery growth is left out).
 static func start_multiplayer(hero: Hero, rules: CombatRules) -> void:
 	hero.mode = &"multiplayer"
+	hero.opening = 1 # the backstory, the journey, then the Millbrook fight
 	var growing := hero.equipped_items()
 	if hero.learning_item != null and hero.learning_item.is_scroll:
 		growing.append(hero.learning_item)

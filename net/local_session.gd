@@ -23,6 +23,7 @@ func start(zones: Array, start_zone: StringName, rules: CombatRules, character: 
 	if OS.is_debug_build():
 		world.enable_debug(ContentDB)
 	local_hero_id = world.add_saved_hero(character, ContentDB).id
+	world.set_host(local_hero_id)
 	_zone_id = zone_sim().key
 
 

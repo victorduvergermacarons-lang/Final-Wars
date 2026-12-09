@@ -74,6 +74,8 @@ var debug_content = null
 ## One-time world events that have happened (e.g. a quest that changes the world).
 ## Saved by the host. Keys are event ids, values are true or small plain data.
 var world_flags := {}
+## The host's own hero (World.set_host): the one who starts the opening.
+var host_hero_id := -1
 ## Quest definitions (id -> QuestDef), shared by every zone.
 var quests := {}
 ## Kill, talk and reach credit is shared with heroes this close (party = everyone).
@@ -2263,6 +2265,10 @@ func _handle_intent(hero_id: int, intent: Dictionary) -> void:
 			reason = _intent_water_return(hero)
 		"accept_shared_quest":
 			reason = _intent_accept_shared_quest(hero, StringName(intent.get("quest", &"")))
+		"opening_ready":
+			reason = _intent_opening_ready(hero)
+		"opening_start":
+			reason = _intent_opening_start(hero)
 		"finish_act":
 			var def: QuestDef = quests.get(StringName(intent.get("quest", &"")))
 			if def == null or def.ends_act <= 0 or not QuestLog.is_done(hero, def.id):
@@ -4091,3 +4097,54 @@ func _end_escort(npc: Npc) -> void:
 func _drop_from_threat(actor: Actor) -> void:
 	for enemy in enemies():
 		enemy.threat.remove(actor.id)
+
+
+# --- The opening (Multiplayer characters, Act I rework 2026-12-09) -----------------
+
+## Where the Millbrook fight happens: the fields across the river (level-10 wolves
+## and boars there; the level-14 farm beasts are further south).
+const OPENING_TILE := Vector2i(28, 19)
+## The pack waiting there, and its level.
+const OPENING_WOLVES := 3
+const OPENING_LEVEL := 10
+
+
+func _intent_opening_ready(hero: Hero) -> String:
+	if hero.opening != 1:
+		return "no_opening"
+	hero.opening = 2
+	emit({"type": "opening_ready", "source": hero.id, "target": hero.id})
+	return ""
+
+
+## The host cuts everyone still in the opening into the Millbrook fight together:
+## they stand in the south fields, a wolf pack on them.
+func _intent_opening_start(hero: Hero) -> String:
+	if hero.id != host_hero_id:
+		return "not_host"
+	var party: Array[Hero] = []
+	for a in ctx.actors.values():
+		if a is Hero and (a as Hero).opening > 0:
+			party.append(a)
+	if party.is_empty():
+		return "no_opening"
+	var center := OPENING_TILE if zone.id == &"town" else hero.tile()
+	var spots := DebugCommands._free_tiles_near(self, center, party.size())
+	for i in party.size():
+		var h := party[i]
+		h.opening = 0
+		if i < spots.size():
+			h.move.place(spots[i])
+		h.hp = h.current_stats(now).hp
+		h.mana = h.current_stats(now).mana
+	var wolf: EnemyDef = load("res://content/enemies/wolf.tres")
+	var scaled := DebugCommands.at_level(wolf, OPENING_LEVEL)
+	var pack: Array = DebugCommands._free_tiles_near(self, center + Vector2i(0, 3), party.size() + OPENING_WOLVES)
+	pack = pack.filter(func(t): return not spots.has(t))
+	for t in pack.slice(0, OPENING_WOLVES):
+		var e := add_enemy(scaled, t)
+		e.level = scaled.level
+		e.temporary = true
+	emit({"type": "opening_start", "source": hero.id, "target": hero.id,
+			"heroes": party.map(func(h): return h.id)})
+	return ""

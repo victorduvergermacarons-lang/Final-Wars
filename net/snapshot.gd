@@ -17,6 +17,7 @@ static func capture(world: WorldSim, viewer_id: int) -> Dictionary:
 		d.kind = KIND_HERO
 		d.level = hero.level
 		d.element = String(hero.element)
+		d.opening = hero.opening
 		d.stance = [hero.stance_tree, hero.stance, hero.stance_at]
 		d.stance_water = hero.stance_water
 		if not hero.air_move.is_empty():

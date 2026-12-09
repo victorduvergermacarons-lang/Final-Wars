@@ -98,6 +98,16 @@ func add_saved_hero(data: Dictionary, content, zone_id: StringName = &"") -> Her
 	return hero
 
 
+## The host's own hero, who starts the opening (every zone and copy is told).
+var host_hero_id := -1
+
+
+func set_host(hero_id: int) -> void:
+	host_hero_id = hero_id
+	for z in _zones.values():
+		z.host_hero_id = hero_id
+
+
 func remove_hero(hero_id: int) -> void:
 	var sim := zone_of(hero_id)
 	if sim != null:
@@ -162,6 +172,7 @@ func dungeon_instance(def: ZoneDef, hero_id: int) -> WorldSim:
 	sim.debug_content = _debug_content
 	sim.sync_clock(_zones[start_zone].tick_count)
 	_zones[key] = sim
+	sim.host_hero_id = host_hero_id
 	return sim
 
 

@@ -109,7 +109,7 @@ static func sanitize(raw: Variant) -> Dictionary:
 			if typeof(mode) != TYPE_STRING or mode.length() > 24:
 				return {}
 			out.mode = mode
-		"release", "cancel_bar", "cancel_cast", "fill_water", "water_return":
+		"release", "cancel_bar", "cancel_cast", "fill_water", "water_return", "opening_ready", "opening_start":
 			pass
 		"talk":
 			if not _ints(raw, out, ["npc"]):

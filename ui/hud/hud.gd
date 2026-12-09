@@ -93,6 +93,7 @@ var _menu_hero := -1
 var duel_warning: Label
 ## "End of Act I": the party's records, then back to the Crossing.
 var act_end: ActEndScreen
+var opening: OpeningScreen
 var _act_end_pending := {}
 var vendor_window: VendorWindow
 var quest_log: QuestLogWindow
@@ -393,6 +394,8 @@ func _build() -> void:
 	_root.add_child(game_menu)
 	act_end = ActEndScreen.new(self)
 	_root.add_child(act_end)
+	opening = OpeningScreen.new(self)
+	_root.add_child(opening)
 	pad_nav = PadNavigation.new(self)
 	add_child(pad_nav)
 

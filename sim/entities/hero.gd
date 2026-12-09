@@ -20,6 +20,9 @@ var element: StringName = &""
 ## &"multiplayer" starts at level 10 for Act I with the party (CharacterData.MP_START_LEVEL).
 ## Saved with the character.
 var mode: StringName = &"solo"
+## The opening (Multiplayer characters, before their first fight): 1 = watching
+## the backstory and the journey, 2 = ready (waiting for the host), 0 = done.
+var opening := 0
 var gold: int = 0
 ## Per-quest progress, saved with the character (filled in by the quest system).
 var quest_state := {}
