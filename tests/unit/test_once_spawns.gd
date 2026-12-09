@@ -140,3 +140,30 @@ func test_quest_beasts_stay_while_another_party_member_needs_them() -> void:
 	world.move_hero(bob.id, &"crossing", db.zones[&"crossing"].hero_spawns[0])
 	world.step()
 	assert_eq(quest_beasts.call(), 0, "no one here needs them")
+
+
+## Item 36: the Crossing's song plays once in Millbrook, the first time the party is
+## there out of the opening and out of combat; once per world (a world flag).
+func _arrivals(events: Array) -> Array:
+	return events.filter(func(e): return e.get("type", "") == "arrival_music")
+
+
+func test_millbrook_plays_the_crossings_song_once_per_world() -> void:
+	assert_eq(db.zones[&"town"].arrival_music, &"town_crossing")
+	var h := _hero("Ada")
+	h.opening = 1
+	assert_eq(_arrivals(world.step()).size(), 0, "not during the opening")
+	h.opening = 0
+	var first := _arrivals(world.step())
+	assert_eq(first.size(), 1, "the first tick after it")
+	assert_eq(first[0].track, &"town_crossing")
+	assert_true(_town().world_flags.has("arrival_music:town"), "remembered with the world")
+	assert_eq(_arrivals(world.step()).size(), 0, "only once")
+	_hero("Bo")
+	assert_eq(_arrivals(world.step()).size(), 0, "not again for a second hero")
+
+
+func test_no_other_zone_plays_an_arrival_song() -> void:
+	for id in db.zones:
+		if id != &"town":
+			assert_eq(db.zones[id].arrival_music, &"", String(id))

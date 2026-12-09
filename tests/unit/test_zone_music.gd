@@ -81,3 +81,23 @@ func test_the_golem_track_takes_over_once_its_file_exists() -> void:
 	audio.tracks.append(stand_in)
 	assert_eq(_play(C.BOSS, shaft), &"boss_golem", "the boss track wins in its fight")
 	assert_eq(_play(C.DUNGEON, shaft), &"dungeon_silentshaft", "the dungeon track otherwise")
+
+
+func test_a_song_played_once_holds_until_it_ends_or_the_hero_leaves() -> void:
+	var town: ZoneDef = ContentDB.zones[&"town"]
+	audio.set_context(town.music_context, 1.0, town.region, town.id)
+	assert_eq(audio.current_track.id, &"town_millbrook")
+	assert_true(audio.play_once(&"town_crossing", &"town"))
+	assert_eq(audio.current_track.id, &"town_crossing")
+	audio.set_context(town.music_context, 1.0, town.region, town.id)
+	assert_eq(audio.current_track.id, &"town_crossing", "Millbrook's own track waits")
+	audio.once_finished()
+	audio.set_context(town.music_context, 1.0, town.region, town.id)
+	assert_eq(audio.current_track.id, &"town_millbrook", "back once it has played")
+	var t: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"town_crossing")[0]
+	assert_true(t.loop, "the Crossing still loops at the Crossing")
+	audio.play_once(&"town_crossing", &"town")
+	var g: ZoneDef = ContentDB.zones[&"greenfields"]
+	audio.set_context(g.music_context, 1.0, g.region, g.id)
+	assert_eq(audio.current_track.id, &"town_millbrook", "leaving Millbrook ends it")
+	assert_false(audio.play_once(&"no_such_track", &"town"))

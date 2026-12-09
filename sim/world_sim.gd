@@ -353,6 +353,22 @@ static func once_flag(zone_id: StringName, spawn: EnemySpawn) -> String:
 	return "cleared:%s:%s@%d,%d" % [zone_id, spawn.enemy.id, spawn.tile.x, spawn.tile.y]
 
 
+## ZoneDef.arrival_music: the first time in this world a hero is here, alive, past
+## the opening and out of combat, everyone here hears the track once (an
+## "arrival_music" event; the world flag keeps it from playing again).
+func _arrival_music() -> void:
+	if zone.arrival_music == &"" or zone.dungeon:
+		return
+	var flag := "arrival_music:%s" % zone.id
+	if world_flags.has(flag):
+		return
+	for h in heroes():
+		if h.alive and h.opening == 0 and not h.in_combat(now):
+			world_flags[flag] = true
+			emit({"type": "arrival_music", "zone": zone.id, "track": zone.arrival_music})
+			return
+
+
 ## Once-only spawns killed in an earlier session (their flag came with the world's
 ## save) leave; quest spawns come while a hero here needs them and go, out of
 ## combat, when no one does (EnemySpawn.once / .quest).
@@ -484,6 +500,7 @@ func step() -> Array[Dictionary]:
 	_intents = []
 	_respawn_when_empty()
 	_update_spawn_rules()
+	_arrival_music()
 	for entry in intents:
 		_handle_intent(entry[0], entry[1])
 	_move_heroes()
