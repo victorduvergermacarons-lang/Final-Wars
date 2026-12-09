@@ -2720,6 +2720,10 @@ func _track_water() -> void:
 		_update_pouch_fill(hero, dt)
 		if not hero.water_out.is_empty():
 			_check_water_out(hero) # even out of the stance: its window still closes
+		if hero.water_out.is_empty() and hero.shield_out.is_empty():
+			# (PT-22) the river's share is never more than what is in the stance once
+			# nothing is out (water used up comes off the pouch's share first).
+			hero.stance_river = mini(hero.stance_river, hero.stance_water)
 		if not WaterBending.in_water_stance(hero) or not hero.alive:
 			continue
 		if hero.in_combat(now) or not hero.casting.is_empty():
@@ -2745,6 +2749,8 @@ func _refill_stance_1(hero: Hero, dt: float) -> void:
 				hero.water_refill_t = 0.0
 				return
 			hero.water -= 1
+		else:
+			hero.stance_river += 1 # (PT-22) from the river: it goes back to the river
 		hero.water_refill_t -= WATER_REFILL_SECONDS
 		hero.stance_water += 1
 
@@ -2757,11 +2763,12 @@ func _gather_stance_water(hero: Hero, from_n: int) -> void:
 	hero.water_refill_t = 0.0
 	var before := hero.stance_water
 	if hero.stance_water > full:
-		_to_pouch(hero, hero.stance_water - full)
+		_stance_to_pouch(hero, hero.stance_water - full)
 		hero.stance_water = full
 	elif hero.stance == 2:
 		var need := full - hero.stance_water
 		if hero.near_water:
+			hero.stance_river += need # (PT-22)
 			hero.stance_water = full
 		elif hero.has_water_pouch():
 			var take := mini(need, hero.water)
@@ -2776,8 +2783,10 @@ func _gather_stance_water(hero: Hero, from_n: int) -> void:
 ## Leaving the Water stances: all the stance water flows back into the pouch.
 func _return_stance_water(hero: Hero) -> void:
 	if hero.stance_water > 0:
-		_to_pouch(hero, hero.stance_water)
+		_stance_to_pouch(hero, hero.stance_water)
 	hero.stance_water = 0
+	if hero.water_out.is_empty() and hero.shield_out.is_empty():
+		hero.stance_river = 0
 	hero.cast_water.clear()
 	emit({"type": "rope", "source": hero.id, "on": false})
 
@@ -2923,11 +2932,23 @@ func _water_home(hero: Hero, out: Dictionary, share: float) -> void:
 	if WaterBending.in_water_stance(hero):
 		var room := WaterBending.full(hero.stance) - hero.stance_water
 		hero.stance_water += mini(back, maxi(room, 0))
-		_to_pouch(hero, back - mini(back, maxi(room, 0)))
+		_stance_to_pouch(hero, back - mini(back, maxi(room, 0)))
 	else:
-		_to_pouch(hero, back)
+		_stance_to_pouch(hero, back)
+		if hero.water_out.is_empty() and hero.shield_out.is_empty():
+			hero.stance_river = 0
 	emit({"type": "water_return", "source": hero.id, "ability": out.get("ability", &""), "share": share,
 			"points": back, "sent": int(out.get("points", 0)), "t": float(out.get("t", now - float(out.get("at", now))))})
+
+
+## Stance water going back to the pouch (PT-22, 2026-12-09 playtest: switching stance by
+## a river filled the pouch): the points drawn from a river (`Hero.stance_river`) flow
+## back to it; only the rest, which came out of the pouch, goes back in. Only E at water
+## fills the pouch.
+func _stance_to_pouch(hero: Hero, points: int) -> void:
+	var river := clampi(points, 0, hero.stance_river)
+	hero.stance_river -= river
+	_to_pouch(hero, points - river)
 
 
 ## Puts `points` into the pouch, up to its capacity (without a pouch they're lost).

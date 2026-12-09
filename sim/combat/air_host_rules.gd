@@ -254,8 +254,11 @@ static func deflect(sim: WorldSim, e: Actor, by: Actor) -> bool:
 ## The other side's (or a pinned) waterbender loses the water in his stance: back to the
 ## pouch, out of the stance; `seconds` > 0 keeps him out of Water stances that long.
 static func drop_water(sim: WorldSim, h: Hero, why: String, seconds: float) -> void:
-	h.water = mini(h.water + h.stance_water, sim.rules.water_pouch_capacity) if h.has_water_pouch() else h.water
+	# Only what came out of the pouch goes back in (PT-22: river water goes back to the river).
+	var back := h.stance_water - mini(h.stance_water, h.stance_river)
+	h.water = mini(h.water + back, sim.rules.water_pouch_capacity) if h.has_water_pouch() else h.water
 	h.stance_water = 0
+	h.stance_river = 0
 	sim.set_stance(h, "", 0, why)
 	if seconds > 0.0:
 		var b: BuffDef = load("res://content/buffs/water_ripped.tres")

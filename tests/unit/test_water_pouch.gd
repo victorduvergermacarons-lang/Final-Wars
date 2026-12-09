@@ -367,6 +367,34 @@ func test_a_whip_press_that_takes_the_stance_says_building_whip() -> void:
 	assert_false(events.any(func(e): return e.type == "water_forming"))
 
 
+## PT-22 (2026-12-09 playtest): switching stance by a river never fills the pouch;
+## river water flows back to the river. Away from water the pouch's own water comes back.
+func test_switching_stance_by_a_river_never_fills_the_pouch() -> void:
+	_go(_tile_from_water(1.0, 2.5))
+	assert_true(hero.near_water)
+	hero.water = 100
+	for i in 3:
+		_stance(2)
+		assert_eq(hero.stance_water, 33, "the hoop from the river")
+		_stance(1)
+		_fill_rope()
+		_stance(0)
+	assert_eq(hero.water, 100, "the pouch is as it was")
+	# Away from water: what the stances took from the pouch comes back to it.
+	_go(_tile_from_water(8.0, 40.0))
+	_stance(2)
+	assert_eq(hero.water, 100 - 33)
+	_stance(1)
+	assert_eq(hero.water, 100 - 24, "the 9 above the rope's 24 back in the pouch")
+	_stance(0)
+	assert_eq(hero.water, 100, "all of it back")
+	# Saved: only the pouch's own water.
+	_go(_tile_from_water(1.0, 2.5))
+	_stance(1)
+	_fill_rope()
+	assert_eq(int(CharacterData.capture(hero).water), 100)
+
+
 ## PT-23 (2026-12-09 playtest): the rope and the pouch go with the hero to the next
 ## zone, on the host and in what the hero's player is sent.
 func test_the_water_goes_with_the_hero_to_the_next_zone() -> void:
