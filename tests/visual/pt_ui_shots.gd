@@ -64,4 +64,46 @@ func _run() -> void:
 	InputDevice.set_kind(InputDevice.Kind.GAMEPAD)
 	await _shot("pt44_pickup_prompt_controller")
 	InputDevice.set_kind(InputDevice.Kind.KEYBOARD)
+	for d in sim.drops.for_owner(hero.id):
+		sim.drops.remove(d.id)
+	# PT-45: the aim's outline for each hitbox shape (as PlayerInput._update_aim sets
+	# it), a held ability's red one, and one out of range.
+	var point := hero.move.pos + Vector2(3.5, 1.0)
+	for shape in [HitboxDef.Shape.RECT, HitboxDef.Shape.PROJECTILE, HitboxDef.Shape.CIRCLE,
+			HitboxDef.Shape.CONE, HitboxDef.Shape.LOB]:
+		var ability := _ability_with(shape)
+		if ability == null:
+			continue
+		var p := AimPreview.preview(game.session.grid(), game.session.rules(), game.session.actors(), hero,
+				ability, point, null, game.session.now())
+		game.client.aim = {"ability": ability, "tiles": p.tiles, "point": point, "valid": true,
+				"outline": p.get("outline", PackedVector2Array())}
+		await _shot("pt45_aim_%s" % HitboxDef.Shape.keys()[shape].to_lower())
+		if shape == HitboxDef.Shape.RECT:
+			game.client.aim.color = PlayerInput.HOLD_AIM_COLOR
+			await _shot("pt45_aim_rect_held")
+			game.client.aim.erase("color")
+			game.client.aim.valid = false
+			await _shot("pt45_aim_rect_out_of_range")
+	# A Fire ground ability (its outline follows the tiles that will burn).
+	var fire: AbilityDef = ContentDB.abilities.get(FireEffects.GROUND_LOOKS.keys()[0])
+	if fire != null:
+		var fp := AimPreview.preview(game.session.grid(), game.session.rules(), game.session.actors(), hero,
+				fire, point, null, game.session.now())
+		game.client.aim = {"ability": fire, "tiles": fp.tiles, "point": point, "valid": true,
+				"outline": fp.get("outline", PackedVector2Array())}
+
+		await _shot("pt45_aim_fire_ground")
+	game.client.aim = {}
 	get_tree().quit()
+
+
+## Any ability (not passive) whose hitbox has this shape, ids in order.
+func _ability_with(shape: int) -> AbilityDef:
+	var ids := ContentDB.abilities.keys()
+	ids.sort()
+	for id in ids:
+		var a: AbilityDef = ContentDB.abilities[id]
+		if a.hitbox != null and a.hitbox.shape == shape and not a.passive and a.tree != "Fire":
+			return a
+	return null

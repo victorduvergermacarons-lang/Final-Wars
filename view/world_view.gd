@@ -1666,7 +1666,9 @@ func _draw_outlines(grid: GridModel) -> void:
 	if client != null and not client.aim.is_empty():
 		var poly: PackedVector2Array = client.aim.get("outline", PackedVector2Array())
 		if poly.size() >= 3:
-			_draw_ground_poly(grid, poly, client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR))
+			var aim_color: Color = client.aim.get("color", AIM_COLOR if client.aim.valid else AIM_BAD_COLOR)
+			_draw_ground_poly(grid, poly, aim_color)
+			_draw_aim_marks(grid, poly, aim_shape(client.aim.get("ability")), aim_color)
 
 
 ## A red "!" over an enemy an Earth taunt holds (Seismic Stomp; EarthEffects.taunted).
@@ -1685,20 +1687,91 @@ static func _quiet(h: Dictionary) -> bool:
 ## A grid-space polygon drawn flat on the ground, at the height under its centre
 ## (corners at their own heights tear it apart across ledges).
 func _draw_ground_poly(grid: GridModel, poly: PackedVector2Array, color: Color) -> void:
+	var h := _poly_height(grid, poly)
+	var pts := PackedVector2Array()
+	for q in poly:
+		pts.append(Iso.to_screen(q, h))
+	# A soft fill, then the edge where it lands: a dark line under a bright one in
+	# the area's colour, so the outline reads on grass, stone and water (PT-45).
+	var fill := Color(color, color.a * 0.35)
+	if Geometry2D.triangulate_polygon(pts).size() > 0:
+		draw_colored_polygon(pts, fill)
+	pts.append(pts[0])
+	draw_polyline(pts, Color(0.03, 0.03, 0.06, 0.55), 4.0, true)
+	draw_polyline(pts, outline_color(color), 2.0, true)
+
+
+## The height a ground shape is drawn at: the tile under its centre (its marks use it too).
+static func _poly_height(grid: GridModel, poly: PackedVector2Array) -> int:
 	var centre := Vector2.ZERO
 	for q in poly:
 		centre += q
 	centre /= poly.size()
-	var h := grid.height_at(MoveState.tile_of(centre))
-	var pts := PackedVector2Array()
-	for q in poly:
-		pts.append(Iso.to_screen(q, h))
-	var fill := Color(color, color.a * 0.45)
-	if Geometry2D.triangulate_polygon(pts).size() > 0:
-		draw_colored_polygon(pts, fill)
-	pts.append(pts[0])
-	draw_polyline(pts, Color(0.05, 0.05, 0.1, 0.6), 3.0)
-	draw_polyline(pts, Color(color.lightened(0.25), minf(color.a + 0.4, 1.0)), 1.5)
+	return grid.height_at(MoveState.tile_of(centre))
+
+
+## The bright edge of an aim or telegraph area: its colour, lightened and nearly opaque.
+static func outline_color(color: Color) -> Color:
+	return Color(color.lightened(0.35), 0.95)
+
+
+## The hitbox shape an aimed ability covers (HitboxDef.Shape), or -1.
+static func aim_shape(ability) -> int:
+	return ability.hitbox.shape if ability is AbilityDef and ability.hitbox != null else -1
+
+
+## Marks inside an aim's outline that say how it lands (PT-45): chevrons down a lane
+## (a line, projectile or dash) toward a bar where it ends; an inner ring and a dot
+## at the centre of a circle (where a lob, leap or blast comes down).
+func _draw_aim_marks(grid: GridModel, poly: PackedVector2Array, shape: int, color: Color) -> void:
+	var edge := outline_color(color)
+	match shape:
+		HitboxDef.Shape.RECT, HitboxDef.Shape.PROJECTILE, HitboxDef.Shape.DASH:
+			var lane := lane_of(poly)
+			if lane.is_empty():
+				return
+			var from: Vector2 = lane.from
+			var to: Vector2 = lane.to
+			var length := from.distance_to(to)
+			if length < 0.3:
+				return
+			var dir := (to - from) / length
+			var side := dir.orthogonal() * minf(float(lane.width) * 0.35, 0.3)
+			var h := _poly_height(grid, poly)
+			var d := 0.7
+			while d < length - 0.2:
+				var tip := from + dir * d
+				var back := tip - dir * 0.25
+				draw_polyline(PackedVector2Array([Iso.to_screen(back + side, h), Iso.to_screen(tip, h),
+						Iso.to_screen(back - side, h)]), Color(edge, 0.8), 2.0, true)
+				d += 0.9
+			var end_side := dir.orthogonal() * float(lane.width) * 0.5
+			draw_line(Iso.to_screen(to + end_side, h), Iso.to_screen(to - end_side, h), edge, 3.0, true)
+		HitboxDef.Shape.CIRCLE, HitboxDef.Shape.LOB, HitboxDef.Shape.LEAP, HitboxDef.Shape.BLINK, \
+				HitboxDef.Shape.SELF_CIRCLE:
+			var centre := Vector2.ZERO
+			for q in poly:
+				centre += q
+			centre /= poly.size()
+			var h := _poly_height(grid, poly)
+			if poly[0].distance_to(centre) > 0.6:
+				var ring := PackedVector2Array()
+				for q in poly:
+					ring.append(Iso.to_screen(centre + (q - centre) * 0.5, h))
+				ring.append(ring[0])
+				draw_polyline(ring, Color(edge, 0.5), 1.5, true)
+			_draw_ellipse(Iso.to_screen(centre, h), 4.0, 2.0, edge, 2.0)
+
+
+## The centre line of a lane outline (Hitbox.outline "rect": one side out, the other
+## back): {"from", "to", "width"} in grid space, or {} if it isn't one.
+static func lane_of(poly: PackedVector2Array) -> Dictionary:
+	var n := poly.size()
+	if n < 4 or n % 2 != 0:
+		return {}
+	var half := n / 2
+	return {"from": (poly[0] + poly[n - 1]) * 0.5, "to": (poly[half - 1] + poly[half]) * 0.5,
+			"width": poly[0].distance_to(poly[n - 1])}
 
 
 ## Projectiles: a glowing ball moving along its path at the origin's height.
