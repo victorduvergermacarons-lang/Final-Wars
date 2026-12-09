@@ -101,7 +101,7 @@ func test_a_quest_board_offers_quests_with_the_files_answers() -> void:
 	await wait_process_frames(2)
 	assert_true(QuestLog.is_active(me, &"act1_04_grain_for_deepcut"))
 	assert_string_contains(hud._tracker.text, "Escort the grain wagon", "on the tracker")
-	assert_eq(hud.client.npc_markers.get(&"guild_board", ""), "!", "the board still has 1-05 to give")
+	assert_eq(hud.client.npc_markers.get(&"guild_board", ""), "", "1-05 waits until 1-04 is done (2026-12-09)")
 
 
 func test_coop_bubble_and_quest_prompt() -> void:
@@ -115,15 +115,15 @@ func test_coop_bubble_and_quest_prompt() -> void:
 	await wait_physics_frames(3)
 	assert_true(hud.client.live_bubbles().has(board.id), "I see a bubble over the board Bob reads")
 	assert_false(hud.dialogue.visible, "Bob's conversation isn't mine")
-	session.world.submit(bob.id, {"type": "accept_quest", "npc": board.id, "quest": &"act1_05_beasts_on_the_farms"})
+	session.world.submit(bob.id, {"type": "accept_quest", "npc": board.id, "quest": &"act1_04_grain_for_deepcut"})
 	await wait_physics_frames(3)
 	await wait_process_frames(2)
 	assert_true(hud.quest_prompt.visible, "the quest is offered to me too")
-	assert_eq(hud.quest_prompt.current_quest(), &"act1_05_beasts_on_the_farms")
+	assert_eq(hud.quest_prompt.current_quest(), &"act1_04_grain_for_deepcut")
 	assert_string_contains(hud.quest_prompt._text.text, "Bob")
 	me.move.place(Vector2i(30, 20)) # far from the board: Join works anyway
 	hud.quest_prompt._join()
 	await wait_physics_frames(3)
 	await wait_process_frames(2)
-	assert_true(QuestLog.is_active(me, &"act1_05_beasts_on_the_farms"), "joined")
+	assert_true(QuestLog.is_active(me, &"act1_04_grain_for_deepcut"), "joined")
 	assert_false(hud.quest_prompt.visible)
