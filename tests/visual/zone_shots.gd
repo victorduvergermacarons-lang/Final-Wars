@@ -10,8 +10,8 @@ var game: Game
 const VIEWS := {
 	&"town": [Vector2i(16, 16), Vector2i(14, 12), Vector2i(5, 24), Vector2i(24, 18)],
 	&"crossing": [Vector2i(20, 20), Vector2i(10, 10), Vector2i(17, 22), Vector2i(31, 31), Vector2i(8, 27)],
-	&"deepcut_road": [Vector2i(30, 11), Vector2i(8, 10), Vector2i(30, 8), Vector2i(50, 10)],
-	&"deepcut": [Vector2i(22, 20), Vector2i(34, 13), Vector2i(12, 13), Vector2i(26, 11)],
+	&"deepcut_road": [Vector2i(30, 21), Vector2i(8, 10), Vector2i(30, 8), Vector2i(50, 10), Vector2i(13, 19), Vector2i(30, 30)],
+	&"deepcut": [Vector2i(32, 30), Vector2i(34, 13), Vector2i(12, 13), Vector2i(26, 11), Vector2i(50, 14), Vector2i(30, 47)],
 	&"windsteppe": [Vector2i(28, 22), Vector2i(16, 21), Vector2i(30, 17), Vector2i(38, 34)],
 	&"tidereach_shore": [Vector2i(9, 7)],
 	&"silent_shaft": [Vector2i(33, 15), Vector2i(12, 14), Vector2i(36, 12), Vector2i(38, 23), Vector2i(55, 15)],
