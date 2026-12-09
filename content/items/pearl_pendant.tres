@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="1_stats"]
 [ext_resource type="Script" path="res://data/defs/item_def.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://65hog6f5hp6a" path="res://assets/icons/items/pearl_pendant.png" id="icon_tex"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("1_stats")
@@ -18,6 +19,7 @@ phys_def = 1.0
 script = ExtResource("2_item")
 id = &"pearl_pendant"
 display_name = "Pearl Pendant"
+icon = ExtResource("icon_tex")
 description = "A keepsake that steadies a Water adept."
 slot = 7
 price = 15

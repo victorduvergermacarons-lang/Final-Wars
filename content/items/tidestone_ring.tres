@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="1_stats"]
 [ext_resource type="Script" path="res://data/defs/item_def.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://cyo10hglgpdk8" path="res://assets/icons/items/tidestone_ring.png" id="icon_tex"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("1_stats")
@@ -18,6 +19,7 @@ phys_def = 0.5
 script = ExtResource("2_item")
 id = &"tidestone_ring"
 display_name = "Tidestone Ring"
+icon = ExtResource("icon_tex")
 description = "A plain ring that hums with Water."
 slot = 7
 price = 15

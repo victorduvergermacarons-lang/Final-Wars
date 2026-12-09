@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="NpcDef" format=3]
 
 [ext_resource type="Script" path="res://data/defs/npc_def.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/props/heartland/OP-01-6.png" id="spr"]
 
 [resource]
 script = ExtResource("1_npc")
@@ -11,3 +12,4 @@ faction = 1
 max_hp = 420.0
 phys_def = 20.0
 mag_def = 10.0
+sprite = ExtResource("spr")

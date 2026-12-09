@@ -81,7 +81,9 @@ func test_the_mire_slime_splits_in_two() -> void:
 
 
 func test_art_sheets_have_four_rows() -> void:
-	for id in [&"moon_jaguar", &"swamp_alligator", &"glowfen_spitter", &"mire_slime", &"riverwyrm"]:
+	# The mire slime has the dark-outline sheets since 2026-12-09: eight rows
+	# (test_creature_art_sheets.gd checks it).
+	for id in [&"moon_jaguar", &"swamp_alligator", &"glowfen_spitter", &"riverwyrm"]:
 		var art: CreatureArtDef = ContentDB.enemies[id].art
 		assert_eq(art.rows, PackedStringArray(["sw", "se", "nw", "ne"]), String(id))
 		for anim in art.sheets:

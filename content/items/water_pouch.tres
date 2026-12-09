@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="1_stats"]
 [ext_resource type="Script" path="res://data/defs/item_def.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://b57q0c3l3mart" path="res://assets/icons/items/water_pouch.png" id="icon_tex"]
 
 [sub_resource type="Resource" id="Resource_growth"]
 script = ExtResource("1_stats")
@@ -13,6 +14,7 @@ script = ExtResource("1_stats")
 script = ExtResource("2_item")
 id = &"water_pouch"
 display_name = "Water Pouch"
+icon = ExtResource("icon_tex")
 description = "A stitched waterskin worn at the hip. Holds 200 water points for waterbending: the Water stance 1 orbit takes 24, each Water Whip 4. Near water you bend the river itself and spend nothing. Fill it at any water with E."
 price = 20
 max_stack = 1

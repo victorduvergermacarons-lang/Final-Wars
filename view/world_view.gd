@@ -1559,9 +1559,13 @@ func _draw_npc(npc: Npc, feet: Vector2, body: Vector2) -> void:
 		top = feet - Vector2(0, (def.art.feet.y - def.art.head_y) * PixelCamera.ART_SCALE) + Vector2(0, -6)
 	elif def.sprite != null:
 		var s := PixelCamera.ART_SCALE
-		var box := DecorPainter.used_box(def.sprite)
+		var tex := def.sprite
+		var box := DecorPainter.used_box(tex)
+		if NpcDef.sprite_mirrored(def, npc.facing):
+			tex = DecorPainter.mirrored(tex)
+			box.position.x = tex.get_width() - box.end.x
 		var pos := (feet + Vector2(0, Iso.TILE_H * 0.5) - Vector2(box.get_center().x, box.end.y) * s).round()
-		draw_texture_rect(def.sprite, Rect2(pos, def.sprite.get_size() * s), false)
+		draw_texture_rect(tex, Rect2(pos, tex.get_size() * s), false)
 		top = pos + Vector2(box.get_center().x * s, box.position.y * s - 6)
 	else:
 		match def.kind:

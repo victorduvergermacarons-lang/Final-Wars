@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="1_stats"]
 [ext_resource type="Script" path="res://data/defs/item_def.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://dfou47lpsb6o6" path="res://assets/icons/items/quarrymans_hood.png" id="icon_tex"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("1_stats")
@@ -18,6 +19,7 @@ phys_def = 1.0
 script = ExtResource("2_item")
 id = &"quarrymans_hood"
 display_name = "Quarryman's Hood"
+icon = ExtResource("icon_tex")
 description = "A guild-issue hood, for a Earth adept."
 slot = 0
 price = 12

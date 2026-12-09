@@ -396,6 +396,7 @@
 				"range": 5.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/F22.png",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 4",
@@ -647,6 +648,7 @@
 				"range": 6.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/F23.png",
 			"extra": {
 				"Stance": "2",
 				"Key (stance → branch)": "2 → 4",
@@ -1771,6 +1773,7 @@
 				"size": 0.25,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/E21.png",
 			"extra": {
 				"Stance": "1",
 				"Key (stance → branch)": "1 → 4",
@@ -2242,6 +2245,7 @@
 				"size": 0.2,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/E22.png",
 			"extra": {
 				"Stance": "3",
 				"Key (stance → branch)": "3 → 4",
@@ -2361,6 +2365,7 @@
 				"radius": 0.5,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/E23.png",
 			"extra": {
 				"Stance": "4",
 				"Key (stance → branch)": "4 → 2",
@@ -2800,6 +2805,7 @@
 				"shape": "None",
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/E24.png",
 			"extra": {
 				"Key (stance → branch)": "Passive"
 			},
@@ -3541,6 +3547,7 @@
 				"range": 5.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W24.png",
 			"extra": {
 				"Stance": "3",
 				"Key (stance → branch)": "3 → 4",
@@ -5677,6 +5684,7 @@
 				"shape": "None",
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/A23.png",
 			"extra": {
 				"Key (stance → branch)": "Passive"
 			},
@@ -9079,6 +9087,7 @@
 				"angle": 90.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/E25.png",
 			"cast_move_speed_pct": 0.0,
 			"wheel_slot": "Y",
 			"manual_aim": true,
@@ -9129,6 +9138,7 @@
 				"width": 0.6,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W25.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9180,6 +9190,7 @@
 				"radius": 2.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W26.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9231,6 +9242,7 @@
 				"radius": 1.5,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/E26.png",
 			"cast_move_speed_pct": 0.0,
 			"wheel_slot": "Y",
 			"manual_aim": true,
@@ -9342,6 +9354,7 @@
 				"width": 1.2,
 				"pierce": true
 			},
+			"icon": "assets/icons/abilities/A25.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9401,6 +9414,7 @@
 				"shape": "None",
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/A26.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9456,6 +9470,7 @@
 				"shape": "None",
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/E27.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9503,6 +9518,7 @@
 				"width": 0.6,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W27.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9561,6 +9577,7 @@
 				"radius": 4.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W28.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9624,6 +9641,7 @@
 				"radius": 4.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W29.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9678,6 +9696,7 @@
 				"angle": 90.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W30.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9731,6 +9750,7 @@
 				"range": 5.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W31.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9785,6 +9805,7 @@
 				"angle": 60.0,
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W32.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9830,6 +9851,7 @@
 				"shape": "None",
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W33.png",
 			"extra": {
 				"Key (stance → branch)": "Kit"
 			},
@@ -9882,6 +9904,7 @@
 				"shape": "None",
 				"pierce": false
 			},
+			"icon": "assets/icons/abilities/W34.png",
 			"extra": {
 				"Key (stance → branch)": "Passive"
 			},

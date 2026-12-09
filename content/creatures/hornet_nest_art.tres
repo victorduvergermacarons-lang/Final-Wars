@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CreatureArtDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/creatures/hornet_nest/hornet_nest-idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/hornet_nest/hornet_nest-swarm.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/hornet_nest/hornet_nest-death.png" id="t2"]
+
+[resource]
+script = ExtResource("1_art")
+sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t0"),
+"swarm": ExtResource("t1"),
+"death": ExtResource("t2")
+}
+flash_sheets = {
+"idle": ExtResource("t0"),
+"run": ExtResource("t0"),
+"swarm": ExtResource("t1"),
+"death": ExtResource("t2")
+}
+frame_size = Vector2i(48, 64)
+feet = Vector2(24, 58)
+head_y = 4
+fps = {
+"idle": 6.0,
+"run": 6.0,
+"swarm": 12.5,
+"death": 8.0
+}
+looping = PackedStringArray("idle", "run")
+timed_abilities = {
+&"nest_swarm": ["swarm", 8]
+}
+recovery_frames = {
+"swarm": 0
+}
+rows = PackedStringArray("sw", "se", "nw", "ne")

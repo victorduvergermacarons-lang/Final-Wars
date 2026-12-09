@@ -31,7 +31,8 @@ const DIRECTIONS := ["sw", "se", "nw", "ne"]
 ## run frame, measured from the planted foot. When set, the run cycle follows
 ## the distance walked on screen (MoveState.screen_odometer) instead of tiles, so
 ## the feet match the ground whichever way it walks (the hero: walking up the
-## screen covers half the pixels of walking across it).
+## screen covers half the pixels of walking across it). Art with a walk and a run
+## can key it by animation first: {"walk": {facing: px}, "run": {...}}.
 @export var run_px_per_frame: Dictionary = {}
 ## Facings drawn as another facing's row, flipped left to right: animation ->
 ## {facing: source facing}. The hero's getting-hit animation: west shows east and
@@ -348,7 +349,9 @@ func run_frame(move: MoveState, dir: String, anim: String = "run", t: float = 0.
 	var n := maxi(frame_count(anim), 1)
 	if fps.has(anim):
 		return int(t * anim_fps(anim)) % n
-	var px := float(run_px_per_frame.get(dir, 0.0))
+	# Per facing, or per animation then facing (the bear walks and runs by stride).
+	var per = run_px_per_frame.get(anim, run_px_per_frame)
+	var px := float(per.get(dir, 0.0)) if per is Dictionary else 0.0
 	if px > 0.0:
 		return int(move.screen_odometer / px) % n
 	return int(move.odometer * run_frames_per_tile) % n

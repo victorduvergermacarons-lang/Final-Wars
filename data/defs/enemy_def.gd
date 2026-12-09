@@ -120,6 +120,10 @@ enum Look { DIAMOND, CRYSTAL }
 @export var emerge_seconds: float = 1.4
 @export var emerge_levels: int = 1
 @export var emerge_raise_seconds: float = 15.0
+## Set = it never walks on the surface (the wyrms, playtest 2026-12-08: the art
+## lives in its mound): up top it only strikes what is in reach, and it moves only
+## by tunnelling (to its target, and home after a fight).
+@export var moves_only_underground: bool = false
 
 @export_group("Summons")
 ## In a fight it calls summon_count of these every summon_every seconds (the

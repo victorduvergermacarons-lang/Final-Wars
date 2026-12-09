@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="CreatureArtDef" format=3]
 
 [ext_resource type="Script" path="res://data/defs/creature_art_def.gd" id="1_art"]
-[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/mire_slime-idle.png" id="t0"]
-[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/no_shadow/mire_slime-idle.png" id="f0"]
-[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/mire_slime-run.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/no_shadow/mire_slime-run.png" id="f1"]
-[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/mire_slime-lash.png" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/no_shadow/mire_slime-lash.png" id="f2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/dark_outline/mire_slime-idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/dark_outline/no_shadow/mire_slime-idle.png" id="f0"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/dark_outline/mire_slime-run.png" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/dark_outline/no_shadow/mire_slime-run.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/dark_outline/mire_slime-lash.png" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/creatures/mire_slime/dark_outline/no_shadow/mire_slime-lash.png" id="f2"]
 
 [resource]
 script = ExtResource("1_art")
@@ -36,4 +36,4 @@ timed_abilities = {
 recovery_frames = {
 "lash": 1
 }
-rows = PackedStringArray("sw", "se", "nw", "ne")
+rows = PackedStringArray("sw", "se", "nw", "ne", "s", "e", "n", "w")

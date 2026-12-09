@@ -26,6 +26,12 @@ enum Kind {
 ## A still picture instead (a notice board, a cart): its opaque box stands
 ## centred on the tile, its bottom on the tile's front corner.
 @export var sprite: Texture2D
+## A caravan's sprite is drawn facing south-west (screen left); heading right or
+## up (south-east, north-east) it is mirrored so it faces where it drives.
+static func sprite_mirrored(def: NpcDef, facing: Vector2i) -> bool:
+	return def.kind == Kind.CARAVAN and (facing == Vector2i.RIGHT or facing == Vector2i.UP)
+
+
 ## Health while being escorted (escort quests only; 0 = it can't be escorted).
 @export var max_hp: float = 0.0
 @export var phys_def: float = 0.0

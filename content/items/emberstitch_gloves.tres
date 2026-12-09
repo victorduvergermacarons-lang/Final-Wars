@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://data/defs/stat_block.gd" id="1_stats"]
 [ext_resource type="Script" path="res://data/defs/item_def.gd" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://c6ogtks7onwot" path="res://assets/icons/items/emberstitch_gloves.png" id="icon_tex"]
 
 [sub_resource type="Resource" id="stats"]
 script = ExtResource("1_stats")
@@ -18,6 +19,7 @@ mag_def = 0.5
 script = ExtResource("2_item")
 id = &"emberstitch_gloves"
 display_name = "Emberstitch Gloves"
+icon = ExtResource("icon_tex")
 description = "Work gloves of the Floor Guild, for a Fire adept."
 slot = 4
 price = 12
