@@ -2,8 +2,15 @@ class_name DebugConsole
 extends PanelContainer
 ## Debug console (`): type a command and press Enter; the host runs it on your
 ## hero (debug builds only). "help" lists the commands. Up/Down recall earlier lines.
+## The log keeps its last MAX_LINES lines and scrolls (PT-12, 2026-12-09): the mouse
+## wheel, Page Up / Page Down, or the right stick; it follows new lines.
+## Tab completes the word being typed (PT-52): a command, then its first argument
+## (zones for goto, trees, enemies, ability ids); with several matches it fills in
+## what they share and lists them.
 
-const MAX_LINES := 14
+const MAX_LINES := 300
+## The log's height: about this many lines show at once.
+const LOG_HEIGHT := 320.0
 
 var hud: Hud
 var input: LineEdit
@@ -24,9 +31,9 @@ func _init(p_hud: Hud) -> void:
 	add_child(box)
 	_log = RichTextLabel.new()
 	_log.bbcode_enabled = true
-	_log.fit_content = true
-	_log.scroll_active = false
-	_log.custom_minimum_size = Vector2(540, 0)
+	_log.scroll_active = true
+	_log.scroll_following = true
+	_log.custom_minimum_size = Vector2(540, LOG_HEIGHT)
 	box.add_child(_log)
 	input = LineEdit.new()
 	input.placeholder_text = "Debug command (help for the list) — ` to close"
@@ -39,6 +46,16 @@ func _init(p_hud: Hud) -> void:
 func open() -> void:
 	visible = true
 	input.grab_focus.call_deferred()
+
+
+func _process(delta: float) -> void:
+	if visible:
+		PadNavigation.stick_scroll(_log, delta)
+
+
+## Scrolls the log by `pages` of its height (negative: up).
+func scroll_pages(pages: float) -> void:
+	PadNavigation.scroll_text(_log, pages * _log.size.y * 0.8)
 
 
 func close() -> void:
@@ -60,6 +77,27 @@ func show_result(e: Dictionary) -> void:
 		print_line("[color=%s]%s[/color]" % [color, line.replace("[", "[lb]")])
 
 
+## Tab: completes the last word of the line from DebugCommands.completions. One
+## match: filled in, then a space. Several: filled in as far as they agree, and
+## listed in the log. None: says so.
+func complete() -> void:
+	var line := input.text.left(input.caret_column) if input.caret_column > 0 else input.text
+	var options := DebugCommands.completions(line, ContentDB)
+	var last_space := line.rfind(" ")
+	var head := line.left(last_space + 1)
+	var typed := line.substr(last_space + 1)
+	if options.is_empty():
+		print_line("[color=#a8a8b0]No match for '%s'.[/color]" % typed.replace("[", "[lb]"))
+		return
+	var fill := options[0] + " " if options.size() == 1 else DebugCommands.common_start(options)
+	if fill.length() < typed.length():
+		fill = typed
+	input.text = head + fill
+	input.caret_column = input.text.length()
+	if options.size() > 1:
+		print_line("[color=#a8a8b0]%s[/color]" % "  ".join(options))
+
+
 func _submit(text: String) -> void:
 	var line := text.strip_edges()
 	input.clear()
@@ -78,6 +116,12 @@ func _on_input_key(event: InputEvent) -> void:
 	match event.physical_keycode:
 		KEY_QUOTELEFT, KEY_ESCAPE:
 			close()
+			input.accept_event()
+		KEY_TAB:
+			complete()
+			input.accept_event()
+		KEY_PAGEUP, KEY_PAGEDOWN:
+			scroll_pages(-1.0 if event.physical_keycode == KEY_PAGEUP else 1.0)
 			input.accept_event()
 		KEY_UP:
 			if not _history.is_empty():

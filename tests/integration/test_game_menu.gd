@@ -156,3 +156,54 @@ func test_folding_the_tracker_before_moving_it_shrinks_it_too() -> void:
 	hud._fold_tracker(false)
 	await wait_process_frames(2)
 	assert_almost_eq(hud._tracker_panel.size.y, open_size.y, 2.0)
+
+
+## PT-9 (2026-12-09): the tracker on the right edge never runs into the ability wheel.
+func test_the_quest_tracker_stays_above_the_ability_wheel() -> void:
+	await _tracker_with_quests()
+	await wait_process_frames(2)
+	var tracker := hud._tracker_panel.get_global_rect()
+	var wheel := hud.ability_wheel().get_global_rect()
+	assert_true(hud.ability_wheel().is_visible_in_tree(), "the wheel shows")
+	assert_lt(tracker.end.y, wheel.position.y, "the tracker ends above the wheel")
+
+
+func test_tracker_top_rises_above_what_is_below_it() -> void:
+	assert_eq(Hud.tracker_top(720.0, 100.0, INF), 310.0, "centred with nothing below")
+	assert_eq(Hud.tracker_top(720.0, 100.0, 300.0), 300.0 - Hud.TRACKER_GAP - 100.0)
+	assert_eq(Hud.tracker_top(720.0, 400.0, 300.0), Hud.TRACKER_TOP, "never off the top")
+
+
+## PT-11 (2026-12-09): with Hilda's shop open, the book moves right so the shop
+## sheet doesn't cover its left page.
+func test_the_book_makes_room_for_the_shop() -> void:
+	var hilda: Npc = null
+	for n in game.session.zone_sim().npcs():
+		if n.def.id == &"hilda":
+			hilda = n
+	game.session.local_hero().move.place(hilda.tile() + Vector2i(0, 1))
+	hud.vendor_window.open(hilda)
+	hud.inventory_window.visible = true
+	await wait_process_frames(4)
+	var shop := hud.vendor_window.get_global_rect()
+	var left := hud.book.left_page.get_global_rect()
+	var right := hud.book.right_page.get_global_rect()
+	assert_lte(shop.end.x, left.position.x + 1.0, "the shop ends before the left page")
+	assert_lte(right.end.x, hud.book.size.x, "the right page stays on screen")
+	hud.vendor_window.close()
+	await wait_process_frames(2)
+	assert_lt(hud.book.left_page.get_global_rect().position.x, left.position.x, "back in the middle")
+
+
+## PT-12 (2026-12-09): the Controls tab is a text the right stick can scroll.
+func test_the_controls_tab_scrolls() -> void:
+	hud.game_menu.visible = true
+	hud.game_menu._tabs.current_tab = 1
+	await wait_process_frames(3)
+	var text := hud.game_menu.shown_text()
+	assert_eq(text, hud.game_menu._controls, "the Controls text is shown")
+	var bar := text.get_v_scroll_bar()
+	if bar.max_value > bar.page:
+		assert_true(PadNavigation.scroll_text(text, 80.0), "it scrolls down")
+	else:
+		pass_test("all of it fits on this screen")

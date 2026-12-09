@@ -168,3 +168,21 @@ func test_the_d_pad_moves_between_the_title_menu_s_buttons() -> void:
 			seen[owner] = true
 	assert_gt(seen.size(), 3, "the D-pad walks through several buttons")
 	menu.free()
+
+
+## PT-10 (2026-12-09): moving down Hilda's goods with the stick scrolls the list.
+func test_the_shop_scrolls_to_the_focused_item() -> void:
+	var hilda: Npc = null
+	for n in game.session.zone_sim().npcs():
+		if n.def.id == &"hilda":
+			hilda = n
+	assert_not_null(hilda, "Hilda is in town")
+	game.session.local_hero().move.place(hilda.tile() + Vector2i(0, 1))
+	hud.vendor_window.open(hilda)
+	await wait_process_frames(4)
+	assert_true(hud.client.pad_menu, "the shop has the controller")
+	var buys := hud.vendor_window._list.find_children("*", "Button", true, false)
+	assert_gt(buys.size(), 8, "a long list")
+	(buys.back() as Control).grab_focus()
+	await wait_process_frames(3)
+	assert_gt(hud.vendor_window._scroll.scroll_vertical, 0, "scrolled down to it")

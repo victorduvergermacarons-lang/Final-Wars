@@ -23,7 +23,6 @@ func before_each() -> void:
 	hero = session.local_hero()
 	hero.wear(ContentDB.items[&"rusty_shortsword"])
 	client = ClientState.new()
-	InputActions.apply_action_bar_keys(client.action_bar)
 	view = WorldView.new()
 	add_child(view)
 	view.setup(session, client, ContentDB.zones[&"crossing"])

@@ -18,6 +18,53 @@ const HELP := """Commands:
   fx <Tree>:<n>                hold a stance (its look) without its checks; Shift leaves it
   cast <ability> [x y]         cast an ability for real at the cursor (or tile x y): mastered if needed, cooldowns and mana reset"""
 
+## The commands, in the order help lists them (Tab completes them, PT-52).
+const COMMANDS := ["help", "level", "mastery", "ap", "master", "spawn", "heal", "goto", "gold", "fx", "cast"]
+
+
+## What Tab offers for the word being typed at the end of `line` (PT-52, 2026-12-09):
+## command names first, then a command's first argument (zones for goto, trees for
+## mastery, enemies for spawn, ability ids for master, fx and cast). Sorted; only
+## those starting with what is typed (any case). Empty if there is nothing to offer.
+static func completions(line: String, content) -> Array[String]:
+	var words := line.split(" ", true)
+	var typed := words[words.size() - 1].to_lower()
+	var options: Array[String] = []
+	if words.size() == 1:
+		options.assign(COMMANDS)
+	elif words.size() == 2:
+		match words[0].to_lower():
+			"goto":
+				for id in content.zones:
+					options.append(String(id))
+			"mastery":
+				options.assign(Mastery.TREES)
+			"spawn":
+				for id in content.enemies:
+					options.append(String(id))
+			"master", "fx", "cast":
+				for id in content.abilities:
+					if (content.abilities[id] as AbilityDef).is_tree_ability():
+						options.append(String(id))
+		options.sort()
+	var out: Array[String] = []
+	for o in options:
+		if o.to_lower().begins_with(typed):
+			out.append(o)
+	return out
+
+
+## The longest start every option shares (case kept from the first).
+static func common_start(options: Array[String]) -> String:
+	if options.is_empty():
+		return ""
+	var start := options[0]
+	for o in options:
+		while not o.to_lower().begins_with(start.to_lower()):
+			start = start.left(start.length() - 1)
+	return start
+
+
 ## Stats that scale with an enemy's level when spawned above or below its own.
 const LEVEL_STATS := [Stat.Id.HP, Stat.Id.PHYS_ATK, Stat.Id.MAG_ATK, Stat.Id.PHYS_DEF, Stat.Id.MAG_DEF]
 ## Per level of difference, as a fraction of the type's stats.

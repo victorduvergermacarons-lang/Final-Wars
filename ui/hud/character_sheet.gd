@@ -57,6 +57,7 @@ func _init(p_hud: Hud) -> void:
 	body.add_child(LearningRow.new(hud))
 	# Fills the rest of the page and scrolls once the list gets long.
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true # controller focus scrolls into view (PT-10)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body.add_child(scroll)

@@ -25,6 +25,8 @@ const SIDES := Vector2(35, 438)
 const REF_ART_SCALE := 8.0 / 3.0
 ## How much of the book must stay on screen when it is dragged (UI units).
 const KEEP_VISIBLE := Vector2(160, 60)
+## Space between the book's pages and a sheet beside them (clear_left), or the edge.
+const CLEAR_GAP := 6.0
 ## The page-turn arrows' text size (they sit in the margin under the pages).
 const TURN_FONT_SIZE := 16
 
@@ -47,6 +49,15 @@ var page_art: Texture2D:
 			queue_redraw()
 ## Where the player dragged the book, from its centred place (UI units).
 var offset := Vector2.ZERO
+## A sheet beside the book on the left (the shop) ends at this x (UI units), 0 for
+## none: the book moves right until its left page clears it, as far as its right
+## page stays on screen (PT-11, 2026-12-09).
+var clear_left := 0.0:
+	set(value):
+		if value != clear_left:
+			clear_left = value
+			if is_inside_tree():
+				_layout()
 var _handle := Control.new()
 var _dragging := false
 var _stretch := 1.0
@@ -170,6 +181,7 @@ func _layout() -> void:
 	var book_size := ART_SIZE * art_scale
 	# Dragged, but never so far that the handle leaves the screen.
 	var centred := (view - book_size) * 0.5
+	centred.x += make_room(clear_left, centred.x, art_scale, view.x)
 	var lo := Vector2(KEEP_VISIBLE.x - SIDES.y * art_scale, -TOP_EDGE * art_scale)
 	var hi := Vector2(view.x - KEEP_VISIBLE.x - SIDES.x * art_scale, view.y - KEEP_VISIBLE.y - TOP_EDGE * art_scale)
 	offset = (centred + offset).clamp(lo, hi) - centred
@@ -189,6 +201,16 @@ func _layout() -> void:
 	if auto_fit:
 		fit_pages()
 	queue_redraw()
+
+
+## How far right the book moves so its left page starts at `clear_x` (plus a gap),
+## at most until its right page reaches the screen's edge.
+static func make_room(clear_x: float, book_x: float, scale: float, view_w: float) -> float:
+	if clear_x <= 0.0:
+		return 0.0
+	var need := clear_x + CLEAR_GAP - (book_x + LEFT_PAGE.position.x * scale)
+	var room := view_w - CLEAR_GAP - (book_x + RIGHT_PAGE.end.x * scale)
+	return clampf(need, 0.0, maxf(room, 0.0))
 
 
 static func _set_rect(c: Control, r: Rect2) -> void:

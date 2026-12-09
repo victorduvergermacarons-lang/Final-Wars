@@ -53,6 +53,11 @@ func step_zoom(direction: int) -> void:
 	position = snapped_position(_smooth, zoom.x * s)
 
 
+## Takes another camera's zoom (a new map keeps the player's zoom, PT-13).
+func set_art_scale(scale_px: int) -> void:
+	_apply(scale_px)
+
+
 func _apply(scale_px: int) -> void:
 	art_scale = maxi(scale_px, 1)
 	var z := zoom_for(art_scale, stretch())

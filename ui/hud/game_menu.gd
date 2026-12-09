@@ -125,6 +125,13 @@ func _init(p_hud: Hud) -> void:
 	visible = false
 
 
+## The text tab shown now (Log or Controls), else null: the right stick scrolls it.
+func shown_text() -> RichTextLabel:
+	if _tabs == null:
+		return null
+	return _tabs.get_current_tab_control() as RichTextLabel
+
+
 ## L1 / R1 with a controller: the previous / next tab, wrapping around.
 func turn_tab(direction: int) -> void:
 	if _tabs != null and _tabs.get_tab_count() > 0:

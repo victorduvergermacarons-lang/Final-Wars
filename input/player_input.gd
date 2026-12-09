@@ -594,8 +594,14 @@ static func _peaceful(a: Actor) -> bool:
 
 ## Your own drop nearest the hero within pickup range, or {}.
 func nearest_drop() -> Dictionary:
+	return drop_in_reach(session)
+
+
+## The drop E would pick up now: your own nearest within pickup range, or {} (the
+## view shows "[E] Pick up" over it, PT-44).
+static func drop_in_reach(session) -> Dictionary:
 	var hero: Hero = session.local_hero()
-	if hero == null:
+	if hero == null or not hero.alive:
 		return {}
 	var best := {}
 	var best_d: float = session.rules().party_play.pickup_range

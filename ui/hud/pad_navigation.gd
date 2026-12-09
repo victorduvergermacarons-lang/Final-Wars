@@ -10,6 +10,9 @@ extends Node
 ## Every control keeps FOCUS_NONE otherwise, so the keyboard (Space) never presses a
 ## button by accident.
 
+## The right stick scrolls long texts: pixels a second at full tilt.
+const STICK_SCROLL_SPEED := 900.0
+
 var hud: Hud
 ## True while menus have the controller (PlayerInput leaves it alone).
 var active := false
@@ -42,8 +45,29 @@ func open_roots() -> Array[Control]:
 	return out
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	update()
+	# The right stick scrolls the Escape menu's text tabs (Log, Controls) (PT-12).
+	if active and hud.game_menu.visible:
+		var text := hud.game_menu.shown_text()
+		if text != null:
+			stick_scroll(text, delta)
+
+
+## Scrolls a text with the right stick (PT-12, 2026-12-09); true if it moved.
+static func stick_scroll(text: RichTextLabel, delta: float) -> bool:
+	var y := InputDevice.right_stick().y
+	if y == 0.0:
+		return false
+	return scroll_text(text, y * STICK_SCROLL_SPEED * delta)
+
+
+## Scrolls a text by `pixels` (down if positive); true if it moved.
+static func scroll_text(text: RichTextLabel, pixels: float) -> bool:
+	var bar := text.get_v_scroll_bar()
+	var before := bar.value
+	bar.value = clampf(bar.value + pixels, bar.min_value, maxf(bar.max_value - bar.page, bar.min_value))
+	return bar.value != before
 
 
 func update() -> void:

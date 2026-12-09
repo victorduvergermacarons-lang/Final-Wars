@@ -30,6 +30,7 @@ func _init(p_hud: Hud) -> void:
 	right.add_child(BookSpread.spacer(TOP_GAP + 8.0))
 	# Long quest text scrolls; Abandon stays right under it.
 	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true # controller focus scrolls into view (PT-10)
 	scroll.custom_minimum_size = Vector2(0, DETAILS_H)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(scroll)

@@ -142,10 +142,15 @@ func _make_view(zone: ZoneDef) -> WorldView:
 ## New map: rebuild the view for it and drop a target that stayed behind.
 func _on_zone_changed(zone: ZoneDef) -> void:
 	var old: WorldView = get_node_or_null("WorldView")
+	var art_scale := 0
 	if old != null:
+		if old.camera != null:
+			art_scale = old.camera.art_scale
 		old.name = "OldWorldView"
 		old.queue_free()
 	var view := _make_view(zone)
+	if art_scale > 0: # the zoom carries over to the new map (PT-13)
+		view.camera.set_art_scale(art_scale)
 	var input: PlayerInput = get_node_or_null("PlayerInput")
 	if input != null:
 		input.view = view
