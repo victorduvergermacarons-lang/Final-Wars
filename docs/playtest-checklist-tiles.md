@@ -58,3 +58,10 @@ use placeholder shapes. Play solo first, then with a friend.
       **Expect:** the red warning and the orange burning area are easy to see on grass.
 - [ ] **Do:** aim at a tile in the river or the pond.
       **Expect:** the highlight lies on the water surface, not floating above it.
+
+## Playtest fixes (8 Dec 2026)
+
+- [ ] Walk all round Ilyth the Seer's house and Maren Voss's house in Millbrook. The grass in front never covers the bottom of the walls or the door, and no dark marks appear beside the house.
+- [ ] Stand right behind a house. Your hero's head doesn't show through the roof.
+- [ ] Stand behind a house or tree. A soft round window opens in it round your hero and closes smoothly when you step out. Other players don't get a window round their heroes.
+- [ ] Walk past the Village Well. Your hero is never drawn over it from behind.

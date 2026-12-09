@@ -58,7 +58,8 @@ and `docs/playtest-checklist-earth-bench.md`. Both merged in `feature/water-eart
 opening, Heartland art, edge strips, burrowing wyrms, the Earth Golem; see **Act I rework, Part 1** and
 `docs/playtest-checklist-act1-rework.md`. **Act II, Tidereach** (Part 2, same branch, 2026-12-09): 12 maps, the
 river creatures, the jaguar order, the Riverwyrm, quests 2-01 to 2-07 at levels 20–36; see **Act II: Tidereach** and
-`docs/playtest-checklist-tidereach.md`. Tile steps, step
+`docs/playtest-checklist-tidereach.md`. **Playtest fixes, 8 Dec 2026** (same branch, 2026-12-09): see that
+section. Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -3494,6 +3495,95 @@ Checklist: `docs/playtest-checklist-tidereach.md`; art still to come: `docs/miss
 - Act I fixes found on the way: Brann's line in the shaft (the miners died, as the World Bible says),
   the end-of-act line for Act I (Millbrook's farms, not medicine).
 
+## Playtest fixes, 8 Dec 2026 (branch `feature/act1-rework-tidereach`, 2026-12-09)
+
+User brief: fixes from a playtest of Act I and Tidereach with a PS4 controller (52 items, the
+startup error, the world-map links). Checks: the "Playtest fixes (8 Dec 2026)" section at the end
+of each affected checklist. Items still waiting on the user are in the decisions log.
+- **Startup error:** `InputActions.apply_action_bar_keys` went with the keybind bar (09d3148a);
+  `test_input_buffer.gd` no longer calls it.
+- **World-map links** (the claude.ai artifact "Veyra World Map & Zone Design"; pinned by
+  `test_world_map_links.gd`): Deepcut's north-west side, rows 26–37 (`ZoneEdge.span`,
+  `ZoneDef.edge_toward(dir, tile)`, `WorldSim.edge_for`), leads to Black-water Run's south-east
+  side (the road to the Crossing keeps the rest of that side; the south-west edge is gone).
+  Black-water Run: Canopy Walk NW, Lunhaven SW. Lunhaven: Weaverfall NW, Cleared Lands SE, River
+  Lowlands SW. Weaverfall: Canopy Walk NE, Estuary SW, the Moon Tide's cave at its west end. River
+  Lowlands: Lagoon NW, Glowfen SW, the Drowned Dig's cave at the east end of its road. Estuary S →
+  Lagoon; Cleared Lands SW → Ark Landing. A map's `open_sprites` are written with `solid = false`.
+- **UI and controls:** the quest tracker stays 12 px above the ability wheel
+  (`Hud._keep_tracker_above_wheel`; a dragged tracker stays put). Menu scroll lists follow focus
+  (shop, quest log, trade, character sheet). The shop sheet is 350 wide at (6, 120); while it is
+  open on the left, `BookView.clear_left` moves the book right until its left page clears it.
+  The debug console keeps 300 lines and scrolls (wheel, Page Up/Down, right stick); the right
+  stick scrolls the Escape menu's text tabs (`PadNavigation.stick_scroll`). Tab in the console
+  completes a command, then its first argument (`DebugCommands.completions()`). The camera zoom
+  carries over between maps (`Game._on_zone_changed`). "[E] Pick up" (device glyph,
+  `InputActions.hint(&"interact")`) over the drop in reach, "Get closer, then [E]" on one the
+  mouse points at. Aim and telegraph areas: a soft fill and a bright edge in their colour; the
+  local aim adds arrows and an end bar on lanes, a ring and dot on circles (`_draw_aim_marks`).
+- **Water:** Circle (Healing Touch) with no ally around heals you at once; a refused heal says
+  why; an ally choice ("Choose an ally, press again") ends after 5 s. "Building whip…" /
+  "Gathering water…" float over the hero while stance water forms (`water_forming` event; the
+  stance intent carries `for`). A perfect call-back (±0.05 s) brings all the water back and
+  clears the whip's cooldown. Kit abilities never go off on stance entry (W20 went off on every
+  switch). The host counts the river's share of stance water (`Hero.stance_river`); it never goes
+  into the pouch. A zone's view shows an arriving hero's rope whole. Spent rope water falls a point
+  every 4 frames, one drop each (`DROP_EVERY`, the bench's value); `test_water_rope.gd` checks every
+  setting against the bench (exceptions written in it).
+- **Air, Earth, Fire:** Air Step dashes 2.2 tiles (was 1.7) and leaves no puff behind. Tornado
+  carries 1.4 s (`TORNADO_CARRY_SECONDS`, was 0.8), bosses stunned 0.7 s. Wind Fists: front drawn
+  bold (`WIND_FISTS_BOLD` 2), 3 wisps a punch, strength 2.0 / 2.6, range 28 / 36 (Mastery 0 / 365).
+  Stone Fist: the `earth_punch` SE/E/NW rows are mirrored (they punched left); controller manual
+  aim keeps the right stick's angle 0.5 s (`PlayerInput.MANUAL_AIM_KEEP`), then the facing. Fire
+  Punch's flame starts at the fist (`FireKinds.PUNCH_Z` −4). Jet Propulsion is drawn standing (no
+  `bend_flight`) and scorches enemies within 1 tile every 1 s (`jet_scorch`, 0.2 × the tier-3
+  default, magical, no crit). Weightless glides leave nothing behind
+  (`test_weightless_leaves_nothing_behind_after_its_glide`).
+- **Act I world:** a walkable `thicket` terrain (the bush tiles) fills the Wilds' inner bushes;
+  grass never blocks walking. Road to Deepcut spawns stay their aggro radius + 2 tiles from the
+  road. Greenfields' enemies are level 12 (brutes 13) and it releases heroes to Millbrook, whose
+  graveyard is by the Village Well (13, 11). Millbrook's wolves and boars spawn once per world
+  (`EnemySpawn.once`, world flag `cleared:<zone>:<enemy>@x,y`) and patrol; 1-01 and 1-05 have
+  quest-only spawns (`EnemySpawn.quest`), there while anyone in the zone needs them.
+  `ZoneDef.arrival_music`: the Crossing's song plays once in Millbrook per world (flag
+  `arrival_music:town`) after the opening (`Audio.play_once`).
+- **Act I quests:** one Maren Voss (Millbrook: 1-01, 1-02, 1-05's hand-in); Warden Dorne gives
+  1-03 and 1-06. 1-05 is on the Guild Board after 1-04 (level 12). Saran's 1-03 line sends you back
+  to the board; with no main quest active the tracker shows "Next: <quest>" and where to start it
+  (`QuestText.next_main_lines`).
+- **Tidereach:** black water is tiles 199–202 and the channel 203–206 (animated recolours of the
+  river ripple, placeholders); white water is pale foam. The Moon Tide stands in tide water (no
+  wall). The Council of Tides' steps lead up to its door. The Guild Station long house (TR-08-3)
+  is gone (Lunhaven: stilt hut TR-08-6; Cleared Lands: TR-08-2). The draft's big trees (JT-05-3,
+  JT-13-1) grow in clumps of three in the wild zones. Swamp Alligator aggro 6. Without 2-01 the
+  Guild Fleet says what it waits for. `AbilityDef.water_look` / `water_look_seconds`: enemy
+  abilities drawn with a hero Water look (Mire Lash, tide/moon bolts: W11; Lunge Slam, Bog
+  Puddle, Tide Crash, Tidal Surge: W06); Moonseers cast Healing Rain (`moon_rain`, W17 look). The
+  water track covers town, explore and dungeon music in every Tidereach zone.
+- **Creatures and art:** `tools/once/import_dark_outline.py [SRC] [--dry-run]` imports the "New
+  Creatures and Hero" dark-outline sheets into `assets/creatures/<creature>/dark_outline/`
+  (Grizzlehide, the Golem, the wyrms, the slimes; run it again on `assets/creatures/_dark_outline/`
+  once that folder is pushed). Grizzlehide's Charge plays `maul` (hit frame 8);
+  `CreatureArtDef.run_px_per_frame` per animation. `EnemyDef.moves_only_underground` (the four
+  sandworm wyrms): they never walk on the surface, burrow to chase and tunnel home
+  (`EnemyBrain._tunnel_home`); `burrow_min_distance` 2.0. Giant Hornet and Hornet Nest art:
+  AN-07-19…24 and 30…32 (`tools/once/make_hornet_sheets.py`). Vael gers on the Windsteppe
+  (`assets/props/vael/`, WO-04-2). The grain wagon is OP-01-6; caravan sprites mirror when heading
+  right or up (`NpcDef.sprite_mirrored`). Icons: `tools/once/fill_icon_gaps.py` and
+  `fill_icon_cells.py`; only the five Legs items and the weapon arts lack icons.
+- **Draw order and see-through:** each footprint tile of a sprite object draws a half-tile
+  column reaching toward the neighbour drawn earlier (`DecorPainter.art_part`). With the terrain
+  cache, the search for tiles to redraw reaches as deep as the tallest object, every bare tile a
+  redrawn tile hides is put back, and actors use their whole sprite frame (the head no longer
+  pokes through roofs). Free movers are never drawn with an unwalkable tile. Millbrook's HL-01-2
+  houses use `anchor (66, 77)` and a 4×3 or 3×4 footprint (the shed takes the extra row or
+  column). Objects, props and trees drawn over the local hero fade in a soft circle round it
+  (`view/shaders/see_through.gdshader`; `content/rules/see_through.tres`, `SeeThroughDef`: radius
+  112, cut curve 0.95 / 0.85 / 0.45 / 0.12 / 0 from the Tidereach draft, ease 8, lift 24, terrain
+  off; a zone can override it with `ZoneDef.see_through`). Pictures:
+  `tests/visual/draw_order_shots.tscn`.
+
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -4362,6 +4452,15 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-09 | Playtest fixes from the 8 Dec 2026 playtest (52 items, the startup error, the world-map links) | User brief ("don't guess; list what needs a decision"). See **Playtest fixes, 8 Dec 2026**. My decisions are in the next rows; open questions are in the rows marked "Open". |
+| 2026-12-09 | Links follow the world map (the artifact "Veyra World Map & Zone Design"): Tidereach leaves Deepcut by its north-west side; every Tidereach link re-sided | User report (Tidereach was south-west of Bedrun). My choices: two exits on Deepcut's north-west side told apart by `ZoneEdge.span` (river rows 26–37 to Black-water Run, the rest the road); cave doors on the side facing their dungeon (Moon Tide from Weaverfall, Drowned Dig from River Lowlands); Estuary treated as north-east of the Lagoon. Open: the Crossing → Windsteppe link is north-west in the game but north-east on the map (left, it would collide with Millbrook's side); links on the map the game doesn't have (Ark Landing ↔ Millbrook Fields, Black-water Run ↔ Windsteppe South, Glowfen ↔ Sulfur Flats, Ark Landing ↔ the Drowned Dig). |
+| 2026-12-09 | UI: tracker above the wheel; lists follow focus; the book moves right of the shop (shop 350 wide at x 6); console keeps 300 lines and scrolls; Tab completion; zoom kept between maps; pickup prompt; aim outlines with a bright edge, arrows and centre dots | Playtest items 9–13, 44, 45, 52. My readings: "ability menu" = the ability wheel; "help chat" = the debug console. Open: which ability showed the "red rectangle" (held abilities are red by design); whether the wheel should hide while the book is open (it covers the bag page's corner). |
+| 2026-12-09 | Water: Circle with no ally heals you at once, a refused heal says why, ally choice times out after 5 s; "Building whip…"; a perfect call-back returns all water and resets the whip; kit abilities never cast on stance entry; river water never enters the pouch; the rope shows whole in a new zone; drops every 4 frames | Playtest items 18–23. Open (item 21): the bench refills a point every 26 frames (10.4 s), the game every 8.5 (3.4 s, the user's 2026-11-28 rule); the bench rebuilds new water from a hip point, the game spirals it out of the waist (also the user's 2026-11-28 choice). Kept the game's until the user decides. |
+| 2026-12-09 | Air Step 2.2 tiles (+29%); Tornado carry 1.4 s (bosses 0.7 s); Wind Fists bolder (front ×2, 3 wisps, strength 2.0/2.6, range 28/36); controller aim keeps the stick's angle 0.5 s; Fire Punch flame 4 px lower; Jet Propulsion standing, scorching 0.2 × tier-3 every 1 s within 1 tile | Playtest items 6, 14–17, 46, 47 (numbers mine). Open (item 24): the Weightless frame drop wasn't reproduced (no leak found; no zone has ramparts): need the zone and spot. |
+| 2026-12-09 | Act I: walkable `thicket` in the Wilds; Road spawns aggro radius + 2 from the road; Greenfields level 12/13, releases to Millbrook; Millbrook graveyard by the well (13, 11); one Maren Voss (Dorne gives 1-03, 1-06); 1-05 after 1-04 at level 12, handed in to Maren; "Next:" tracker line; Millbrook beasts spawn once per world and patrol, quest-only spawns for 1-01 and 1-05; the Crossing's song once per world in Millbrook | Playtest items 1, 27–29, 32–36. My choices: "south-east of Millbrook" = Greenfields; 1-05's hand-in = Maren Voss (farm country); once-spawns and the arrival song per world (host-saved flags), so guests don't replay them. Open: Rowan's and Maren's old Greenfields side quests are levels 1–3 but face level-12/13 enemies now (raise them, or keep some low enemies?). |
+| 2026-12-09 | Tidereach: black water and the channel animated dark-teal recolours, white water pale foam (placeholders); Moon Tide in tide water; Council of Tides' steps; the Guild Station house replaced; big trees in clumps of three; alligator aggro 6; the fleet explains why it waits; enemy water attacks use the hero Water looks, Moonseers cast Healing Rain; the water song in every Tidereach zone | Playtest items 7, 8, 30, 31, 40, 41 (partly), 48–51. My choices: no house interiors exist, so the Tide Board house (the Council of Tides) gets steps to its door; Water Whip isn't given to enemies (it's the hero's stance rope). Item 41 left: the draft's lighting, shadows and light shafts, and trunks blocking the tiles round them. |
+| 2026-12-09 | Art: dark-outline sheets from the "New Creatures and Hero" artifact for Grizzlehide, the Golem, the wyrms and the slimes (import script for `assets/creatures/_dark_outline/`); wyrms move only underground; hornet and nest art; Vael gers; the OP-01-6 grain wagon; icons from unused art | Playtest items 25 (partly: the folder isn't pushed), 26, 37–39, 42. My choices: Grizzlehide's Charge plays its maul; wyrms tunnel home; gers stay one tile; the wagon is a still; icon matches listed in the commit. Still without dark outline: wolf, iron wolf, boar, alligator, hound, drake, stag, jaguar, spitter, Riverwyrm, hornet, nest. Still without icons: the five Legs items and the weapon arts. |
+| 2026-12-09 | Draw order fixed at the root (footprint columns, redraw depth, whole-frame actors); see-through circle round the local hero with the Tidereach draft's curve | Playtest items 2–5, 43. My choices: one fade curve for everything (the draft's per-kind alphas and canopy clumps not used); radius 112 world px; raised terrain doesn't fade; settings in `content/rules/see_through.tres`, per zone override. |
 | 2026-12-09 | Act II, Tidereach (Part 2): 12 maps, creatures, human enemies, the Riverwyrm, quests 2-01 to 2-07 at levels 20-36 (about 44,000 XP), coming-soon hooks, a check that a map holds under 30 enemies | User brief and the World Bible's Act II. See **Act II: Tidereach**. My decisions are in the next rows. |
 | 2026-12-09 | Tidereach is reached through Deepcut's south edge (the grey river flows down into Black-water Run) | Mine, from "the grey water flows down from Bedrun". The old Tidereach Shore test zone stays as it was. |
 | 2026-12-09 | Map sizes 32-80 tiles; enemies 9-14 per wild map | Mine, inside the brief's 32-125 and under 30. |
