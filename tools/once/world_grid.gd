@@ -148,7 +148,9 @@ func _bare_north(edit: ZoneEdit, id: String) -> void:
 			elif not (t.x == 0 and t.y == 0 and side == LEFT): # the corner was done with UP
 				edit.paint_terrain([t], "bush")
 			edit.paint_prop([t], "")
-	edit._rebake(_tiles(Vector2i.ZERO, Vector2i(edit.width() - 1, edit.depth() - 1)))
+	var all: Array[Vector2i] = []
+	all.assign(_tiles(Vector2i.ZERO, Vector2i(edit.width() - 1, edit.depth() - 1)))
+	edit._rebake(all)
 
 
 # --- Stages --------------------------------------------------------------------
@@ -207,8 +209,11 @@ func _ark() -> void:
 	var cr := _open("crossing")
 	_set_edges(cr, "crossing")
 	_save("crossing", cr)
-	var lu := _open("lunhaven")
-	_set_edges(lu, "lunhaven")
+	var lu := _open("lunhaven") # its way south-east now leads to Ark Landing
+	for e in lu.zone.edges:
+		if e.side == RIGHT:
+			e.to_zone = &"ark_landing"
+			e.offset = -12
 	_save("lunhaven", lu)
 
 
