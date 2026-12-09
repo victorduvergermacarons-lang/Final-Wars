@@ -87,6 +87,8 @@ static func low_quality() -> bool:
 
 var _wired_low := false
 var _skip := {} # passes that don't run at the current quality
+var _alive_img: Image = null # FASTEST's last read (flames_left)
+var _alive_frame := -1000
 var blue_ramp := false
 ## The three optimizations of the fire-optimization branch (they don't change the look;
 ## off: every pass over every window in use, as before, for comparisons):
@@ -845,5 +847,17 @@ func set_blue(on: bool) -> void:
 
 
 ## Reads one state texture back (tests and benches only: it stalls the GPU).
+## Whether a window still shows flames (its hottest cell above the drawing's 0.05). Read back
+## from the tiny FASTEST texture, at most every 15 frames: only asked of an effect that has run
+## past its tail (FireEffects), so it rarely costs a read.
+func flames_left(slot: int) -> bool:
+	if not _slots.has(slot) or not _fluid_on(slot):
+		return false
+	if _alive_img == null or frames_run - _alive_frame >= 15:
+		_alive_img = read("m4")
+		_alive_frame = frames_run
+	return _alive_img.get_pixel(slot % COLS, slot / COLS).g > 0.05
+
+
 func read(name: String) -> Image:
 	return _passes[name].get_texture().get_image()

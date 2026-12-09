@@ -689,7 +689,9 @@ func advance(dt: float, actors: Array) -> void:
 	_viewer = viewer
 	_actors = actors
 	for e in effects.duplicate():
-		if e.finished():
+		# an effect waits past its tail while its flames still burn (up to a cap), so a fire that
+		# burns long isn't cut off (fire-splashback, 2026-12)
+		if e.finished() and (e.ground or e.past_cap() or not sim.flames_left(e.slot)):
 			sim.release(e.slot)
 			effects.erase(e)
 			continue

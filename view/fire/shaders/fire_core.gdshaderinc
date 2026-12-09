@@ -1104,21 +1104,22 @@ void fragment() {
 
 #if PASS == 46
 // ---- FASTEST FLAME, one level: each texel takes the max of 4 x 4 (2 x 2 at the last level) of
-// the level below; the first level reads the smoothed FA (t_a) and the solids ----
+// the level below; the first level reads the smoothed FA (t_a) and the solids. r: the fastest
+// flame's speed (the rings it needs); g: the hottest flame (FireSim.flames_left) ----
 uniform int lvl_in = 128;
 void fragment() {
 	ivec2 c = ivec2(floor(FRAGCOORD.xy));
 	int f = lvl_in == 2 ? 2 : 4;
-	float m = 0.0;
+	float m = 0.0, h = 0.0;
 	for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) {
 		if (i >= f || j >= f) continue;
 		ivec2 src = c * f + ivec2(i, j);
 		if (lvl_in == 128) {
 			vec4 a = texelFetch(t_a, src, 0);
-			if (a.x >= 0.02 && texelFetch(t_sol, src, 0).x < 0.5) m = max(m, max(abs(a.y), abs(a.z)));
-		} else m = max(m, texelFetch(t_a, src, 0).x);
+			if (a.x >= 0.02 && texelFetch(t_sol, src, 0).x < 0.5) { m = max(m, max(abs(a.y), abs(a.z))); h = max(h, a.x); }
+		} else { vec4 o = texelFetch(t_a, src, 0); m = max(m, o.x); h = max(h, o.y); }
 	}
-	COLOR = vec4(m, 0.0, 0.0, 0.0);
+	COLOR = vec4(m, h, 0.0, 0.0);
 }
 #endif
 

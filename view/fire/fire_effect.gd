@@ -306,5 +306,14 @@ func landed(o: Dictionary) -> void:
 		patches.append({"x": o.x, "y": o.y, "r": 0.6, "sec": 0.0, "ign": 1.0, "left": 3})
 
 
+## Steps an effect may wait past its tail while its flames still burn (FireEffects asks the GPU).
+const BURN_CAP := 240
+
+
 func finished() -> bool:
 	return ct > done_after + tail_steps
+
+
+## Past its tail and its cap: removed even if flames still show.
+func past_cap() -> bool:
+	return ct > done_after + tail_steps + BURN_CAP

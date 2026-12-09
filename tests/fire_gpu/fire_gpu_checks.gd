@@ -276,8 +276,11 @@ func _check_burnout(sim: FireSim) -> void:
 		var sp := hero + aim * 6.5
 		sim.emit(s, sp.x, sp.y, aim.x, aim.y, 1.25, float(p.temp), float(p.launch), wob))
 	var out_at := -1
+	var alive_mid := false
 	for i in 260:
 		await _steps(sim, s, 1, func(_f): pass)
+		if i == 20:
+			alive_mid = sim.flames_left(s)
 		var fa := sim.read("fa")
 		var ox := (s % 4) * FireSim.SW
 		var oy := (s / 4) * FireSim.SW
@@ -298,6 +301,8 @@ func _check_burnout(sim: FireSim) -> void:
 			out_at = i + 1
 			break
 	_check(out_at > 0 and out_at <= 140, "a Fire Stream stopped after 31 steps burns out %d steps later (the bench: about 110)" % out_at)
+	await _steps(sim, s, 16, func(_f): pass) # past flames_left's 15-frame cache
+	_check(alive_mid and not sim.flames_left(s), "flames_left: true while it burns (%s), false once out" % alive_mid)
 	var share := float(behind[0]) / maxf(1.0, float(behind[0] + front[0]))
 	_check(share < 0.05, "splash back: the middle behind the dummy is empty: %d%% of the fire past it (%d cells; %d to the sides), steps 40-60 after it stops" % [int(round(share * 100.0)), behind[0], front[0]])
 	sim.release(s)
