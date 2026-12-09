@@ -149,9 +149,11 @@ var element_screen: ElementScreen
 
 
 func _create(char_name: String, element: StartingElementDef) -> void:
+	var mode: StringName = element_screen.mode if element_screen != null else &"solo"
 	_close_element_screen()
-	store.save(CharacterData.new_character(char_name, ContentDB.heroes[&"adventurer"], element))
-	show_status("Created %s, %s adept." % [char_name, element.display_name])
+	store.save(CharacterData.new_character(char_name, ContentDB.heroes[&"adventurer"], element, null, mode))
+	show_status("Created %s, %s adept%s." % [char_name, element.display_name,
+			" (Multiplayer, level %d)" % CharacterData.MP_START_LEVEL if mode == &"multiplayer" else ""])
 	_new_name.text = ""
 	_refresh_characters(char_name)
 

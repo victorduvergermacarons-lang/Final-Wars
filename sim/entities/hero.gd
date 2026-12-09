@@ -16,6 +16,10 @@ var stance_at: float = -1.0e9
 ## &"air"; ContentDB.elements), or empty for characters made before the element
 ## screen. Saved, and sent to every player in the snapshot.
 var element: StringName = &""
+## How the character was made (2026-12-09): &"solo" starts at level 1 as before;
+## &"multiplayer" starts at level 10 for Act I with the party (CharacterData.MP_START_LEVEL).
+## Saved with the character.
+var mode: StringName = &"solo"
 var gold: int = 0
 ## Per-quest progress, saved with the character (filled in by the quest system).
 var quest_state := {}

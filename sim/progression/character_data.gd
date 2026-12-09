@@ -33,6 +33,7 @@ static func capture(hero: Hero) -> Dictionary:
 		"hero": String(hero.def_id),
 		"level": hero.level,
 		"element": String(hero.element),
+		"mode": String(hero.mode),
 		"xp": hero.xp,
 		"gold": mini(hero.gold + hero.escrow_gold, MAX_GOLD),
 		"growth": _stats_out(hero.growth),
@@ -89,6 +90,7 @@ static func restore(id: int, data: Dictionary, content) -> Hero:
 	var element := StringName(str(data.get("element", "")))
 	if elements is Dictionary and elements.has(element):
 		hero.element = element
+	hero.mode = &"multiplayer" if str(data.get("mode", "solo")) == "multiplayer" else &"solo"
 	hero.xp = maxf(_float(data.get("xp"), 0.0), 0.0)
 	hero.gold = clampi(_int(data.get("gold"), 0), 0, MAX_GOLD)
 	hero.growth = _stats_in(data.get("growth"))
@@ -199,12 +201,39 @@ static func _has_tree_item(hero: Hero) -> bool:
 ## A fresh level-1 character. With an `element` (the element screen), its kit
 ## replaces the default scrolls (see apply_element); without one, the default kit.
 static func new_character(char_name: String, hero_def: HeroDef, element: StartingElementDef = null,
-		content = null) -> Dictionary:
+		content = null, mode: StringName = &"solo", rules: CombatRules = null) -> Dictionary:
 	var hero := Hero.from_def(0, hero_def)
 	hero.display_name = clean_name(char_name)
 	if element != null:
 		apply_element(hero, element, content if content != null else ContentDB)
+	if mode == &"multiplayer":
+		start_multiplayer(hero, rules if rules != null else (content if content != null else ContentDB).rules)
 	return capture(hero)
+
+
+## Level a Multiplayer character starts at (Act I runs from 10 to 20).
+const MP_START_LEVEL := 10
+
+
+## A Multiplayer character (2026-12-09): level 10 with the stats of a hero who
+## levelled from 1 to 10 wearing its starting kit (worn items and the scroll in the
+## learning slot, at today's growth rate), and nothing else: no items, no AP, and
+## the Mastery of a fresh character (Mastery growth is left out).
+static func start_multiplayer(hero: Hero, rules: CombatRules) -> void:
+	hero.mode = &"multiplayer"
+	var growing := hero.equipped_items()
+	if hero.learning_item != null and hero.learning_item.is_scroll:
+		growing.append(hero.learning_item)
+	for i in MP_START_LEVEL - hero.level:
+		var gain := ItemGrowth.gain_for_level(growing, hero.growth, rules)
+		for tree in Mastery.TREES:
+			gain.set_stat(Mastery.stat_for(tree), 0.0)
+		hero.growth.add(gain)
+	hero.level = MP_START_LEVEL
+	hero.xp = 0.0
+	hero.refresh_stats()
+	hero.hp = hero.stats.hp
+	hero.mana = hero.stats.mana
 
 
 ## Gives a new hero its element's start: the default scrolls (HeroDef's starting

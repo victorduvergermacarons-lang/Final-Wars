@@ -16,6 +16,11 @@ var char_name := ""
 var book: BookView
 ## The "Choose" button of each element, by id (tests press them).
 var buttons := {}
+## Solo (level 1, today's start) or Multiplayer (level 10, Act I with the party):
+## read by the main menu when `chosen` fires (2026-12-09).
+var mode: StringName = &"solo"
+## The Solo and Multiplayer buttons, by mode (tests press them).
+var mode_buttons := {}
 
 
 func _init(p_char_name: String = "") -> void:
@@ -36,6 +41,7 @@ func _ready() -> void:
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", UiPalette.LEATHER_DARK)
 	pages[0].add_child(title)
+	pages[0].add_child(_mode_row())
 	for i in elements.size():
 		pages[0 if i < 2 else 1].add_child(_card(elements[i]))
 	var back := Button.new()
@@ -43,6 +49,26 @@ func _ready() -> void:
 	back.pressed.connect(func(): cancelled.emit())
 	pages[1].add_child(back)
 	add_child(PadMenuFocus.new(self, func(): cancelled.emit())) # Circle: Back
+
+
+## Solo / Multiplayer: two toggle buttons, one of them pressed.
+func _mode_row() -> Control:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var group := ButtonGroup.new()
+	for m in [[&"solo", "Solo (level 1)"], [&"multiplayer", "Multiplayer (level 10)"]]:
+		var b := Button.new()
+		b.text = m[1]
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = m[0] == mode
+		b.tooltip_text = "Starts at level 1, at the start of the story." if m[0] == &"solo" \
+				else "Starts at level 10 with the stats a level-10 hero would have, for Act I with your party."
+		var id: StringName = m[0]
+		b.toggled.connect(func(on): if on: mode = id)
+		mode_buttons[id] = b
+		row.add_child(b)
+	return row
 
 
 func _page(page: Control) -> VBoxContainer:
