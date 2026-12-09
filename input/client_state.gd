@@ -12,6 +12,9 @@ var action_bar := ActionBarModel.new()
 ## Abilities marked Manual Aim always use the right stick.
 enum PadAim { AUTO_LOCK, TWIN_STICK }
 var pad_aim: PadAim = PadAim.AUTO_LOCK
+## How the local player's own aim areas look (AimStyles.Style; a per-player setting
+## in the Gameplay test tab). CURRENT until the player picks a draft.
+var aim_style: int = 0
 ## The element kit's mode (an index in ElementKits.modes: Water 0, Ice 1), switched
 ## with RT / Space.
 var kit_mode := 0
