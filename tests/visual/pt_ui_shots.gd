@@ -95,6 +95,18 @@ func _run() -> void:
 
 		await _shot("pt45_aim_fire_ground")
 	game.client.aim = {}
+	# PT-12 and PT-52: the console's help scrolls; Tab lists the zones for goto.
+	hud.console.open()
+	hud.console._submit("help")
+	await _frames(6)
+	hud.console.input.text = "goto "
+	hud.console.input.caret_column = 5
+	hud.console.complete()
+	hud.console.input.text = "goto d"
+	hud.console.input.caret_column = 6
+	hud.console.complete()
+	await _shot("pt52_console_tab")
+	hud.console.close()
 	get_tree().quit()
 
 
