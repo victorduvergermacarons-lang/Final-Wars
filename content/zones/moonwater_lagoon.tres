@@ -1,20 +1,22 @@
 [gd_resource type="Resource" script_class="ZoneDef" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-04-6.png" id="9_jwxco"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-3.png" id="10_8gwqf"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-06-8.png" id="11_8b062"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-1.png" id="12_ytkqm"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-2.png" id="13_xcmnt"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-10_pebbles.png" id="14_4ho1x"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-10_half_buried.png" id="15_i21ah"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-10_stones.png" id="16_2qc1v"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-06-4.png" id="17_mhmrn"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-8.png" id="18_m4u55"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-06-1.png" id="19_8f2nn"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-9.png" id="20_6vl6v"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-11_fern.png" id="21_t83jj"]
-[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-11_fern_clover.png" id="22_afjk5"]
-[ext_resource type="Script" path="res://data/defs/zone_exit.gd" id="29_huqca"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-04-6.png" id="11_8b062"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-3.png" id="12_ytkqm"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-06-8.png" id="13_xcmnt"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-1.png" id="14_4ho1x"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-2.png" id="15_i21ah"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-10_pebbles.png" id="16_2qc1v"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-10_half_buried.png" id="17_mhmrn"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-10_stones.png" id="18_m4u55"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-06-4.png" id="19_8f2nn"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-8.png" id="20_6vl6v"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-06-1.png" id="21_t83jj"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-9.png" id="22_afjk5"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-11_fern.png" id="23_huqca"]
+[ext_resource type="Texture2D" path="res://assets/edges/heartland/CL-05-11_fern_clover.png" id="24_pnpuf"]
+[ext_resource type="Script" path="res://data/defs/zone_exit.gd" id="31_3r050"]
+[ext_resource type="Texture2D" path="res://assets/props/tidereach/JT-05-3.png" id="art_JT-05-3"]
+[ext_resource type="Texture2D" path="res://assets/props/tidereach/JT-13-1.png" id="art_JT-13-1"]
 [ext_resource type="Texture2D" path="res://assets/props/tidereach/TR-03-6.png" id="art_TR-03-6"]
 [ext_resource type="Texture2D" path="res://assets/props/tidereach/TR-03-7.png" id="art_TR-03-7"]
 [ext_resource type="Texture2D" path="res://assets/props/tidereach/TR-03-8.png" id="art_TR-03-8"]
@@ -1693,29 +1695,229 @@ art = ExtResource("art_TR-08-5")
 size = Vector2i(2, 2)
 tall = true
 
-[sub_resource type="Resource" id="Resource_pnpuf"]
+[sub_resource type="Resource" id="sprite_195"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(2, 0)
-art = ExtResource("9_jwxco")
-size = Vector2i(4, 1)
-anchor = Vector2(40, 84)
+tile = Vector2i(12, 36)
+art = ExtResource("art_JT-05-3")
+art_offset = Vector2(-38, 0)
 tall = true
 
-[sub_resource type="Resource" id="Resource_3r050"]
+[sub_resource type="Resource" id="sprite_196"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(6, 0)
-art = ExtResource("9_jwxco")
-size = Vector2i(4, 1)
-anchor = Vector2(40, 84)
+tile = Vector2i(11, 38)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_197"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(38, 12)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_198"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(40, 13)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_199"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(33, 3)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_200"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(35, 4)
+art = ExtResource("art_JT-13-1")
+flip = true
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_201"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(13, 20)
+art = ExtResource("art_JT-05-3")
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_202"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(15, 21)
+art = ExtResource("art_JT-05-3")
+flip = true
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_203"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(12, 22)
+art = ExtResource("art_JT-05-3")
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_204"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(47, 4)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_205"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(44, 5)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_206"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(34, 59)
+art = ExtResource("art_JT-13-1")
+flip = true
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_207"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(31, 60)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_208"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(52, 7)
+art = ExtResource("art_JT-05-3")
+flip = true
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_209"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(54, 8)
+art = ExtResource("art_JT-05-3")
+flip = true
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_210"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(51, 9)
+art = ExtResource("art_JT-13-1")
+flip = true
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_211"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(54, 21)
+art = ExtResource("art_JT-13-1")
+flip = true
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_212"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(51, 22)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_213"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(30, 52)
+art = ExtResource("art_JT-05-3")
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_214"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(32, 53)
+art = ExtResource("art_JT-13-1")
+flip = true
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_215"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(29, 54)
+art = ExtResource("art_JT-05-3")
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_216"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(19, 10)
+art = ExtResource("art_JT-05-3")
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_217"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(21, 11)
+art = ExtResource("art_JT-13-1")
+art_offset = Vector2(-104, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_218"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(53, 36)
+art = ExtResource("art_JT-05-3")
+flip = true
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_219"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(55, 37)
+art = ExtResource("art_JT-05-3")
+art_offset = Vector2(-38, 0)
+tall = true
+
+[sub_resource type="Resource" id="sprite_220"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(52, 38)
+art = ExtResource("art_JT-05-3")
+flip = true
+art_offset = Vector2(-38, 0)
 tall = true
 
 [sub_resource type="Resource" id="Resource_03scb"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(10, 0)
-art = ExtResource("10_8gwqf")
+tile = Vector2i(2, 0)
+art = ExtResource("11_8b062")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1723,8 +1925,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_1pmkv"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(14, 0)
-art = ExtResource("9_jwxco")
+tile = Vector2i(6, 0)
+art = ExtResource("11_8b062")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1732,8 +1934,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_yqkv0"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(18, 0)
-art = ExtResource("10_8gwqf")
+tile = Vector2i(10, 0)
+art = ExtResource("12_ytkqm")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1741,8 +1943,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_w0hme"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(22, 0)
-art = ExtResource("9_jwxco")
+tile = Vector2i(14, 0)
+art = ExtResource("11_8b062")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1750,8 +1952,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_2q5n8"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(26, 0)
-art = ExtResource("11_8b062")
+tile = Vector2i(18, 0)
+art = ExtResource("12_ytkqm")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1759,8 +1961,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_28hhu"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(34, 0)
-art = ExtResource("12_ytkqm")
+tile = Vector2i(22, 0)
+art = ExtResource("11_8b062")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1768,7 +1970,7 @@ tall = true
 [sub_resource type="Resource" id="Resource_pfxar"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(38, 0)
+tile = Vector2i(26, 0)
 art = ExtResource("13_xcmnt")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
@@ -1777,8 +1979,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_b83sn"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(42, 0)
-art = ExtResource("9_jwxco")
+tile = Vector2i(34, 0)
+art = ExtResource("14_4ho1x")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1786,8 +1988,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_cwaqr"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(46, 0)
-art = ExtResource("10_8gwqf")
+tile = Vector2i(38, 0)
+art = ExtResource("15_i21ah")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1795,8 +1997,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_4ga27"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(50, 0)
-art = ExtResource("9_jwxco")
+tile = Vector2i(42, 0)
+art = ExtResource("11_8b062")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1804,8 +2006,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_33jo8"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(54, 0)
-art = ExtResource("10_8gwqf")
+tile = Vector2i(46, 0)
+art = ExtResource("12_ytkqm")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1813,8 +2015,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_kt5wr"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(58, 0)
-art = ExtResource("9_jwxco")
+tile = Vector2i(50, 0)
+art = ExtResource("11_8b062")
 size = Vector2i(4, 1)
 anchor = Vector2(40, 84)
 tall = true
@@ -1822,52 +2024,52 @@ tall = true
 [sub_resource type="Resource" id="Resource_44l58"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(1, 1)
-art = ExtResource("14_4ho1x")
-anchor = Vector2(16, 16)
-solid = false
+tile = Vector2i(54, 0)
+art = ExtResource("12_ytkqm")
+size = Vector2i(4, 1)
+anchor = Vector2(40, 84)
+tall = true
 
 [sub_resource type="Resource" id="Resource_rfva2"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(2, 1)
-art = ExtResource("15_i21ah")
-flip = true
-anchor = Vector2(16, 16)
-solid = false
+tile = Vector2i(58, 0)
+art = ExtResource("11_8b062")
+size = Vector2i(4, 1)
+anchor = Vector2(40, 84)
+tall = true
 
 [sub_resource type="Resource" id="Resource_ojxpm"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(62, 1)
+tile = Vector2i(1, 1)
 art = ExtResource("16_2qc1v")
-flip = true
 anchor = Vector2(16, 16)
 solid = false
 
 [sub_resource type="Resource" id="Resource_r6a3v"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 4)
+tile = Vector2i(2, 1)
 art = ExtResource("17_mhmrn")
-size = Vector2i(1, 4)
-anchor = Vector2(88, 84)
-tall = true
+flip = true
+anchor = Vector2(16, 16)
+solid = false
 
 [sub_resource type="Resource" id="Resource_2vwln"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 8)
+tile = Vector2i(62, 1)
 art = ExtResource("18_m4u55")
-size = Vector2i(1, 4)
-anchor = Vector2(88, 84)
-tall = true
+flip = true
+anchor = Vector2(16, 16)
+solid = false
 
 [sub_resource type="Resource" id="Resource_d7wq6"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 12)
-art = ExtResource("17_mhmrn")
+tile = Vector2i(0, 4)
+art = ExtResource("19_8f2nn")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1875,8 +2077,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_st8sm"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 16)
-art = ExtResource("19_8f2nn")
+tile = Vector2i(0, 8)
+art = ExtResource("20_6vl6v")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1884,8 +2086,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_ryl4q"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 20)
-art = ExtResource("17_mhmrn")
+tile = Vector2i(0, 12)
+art = ExtResource("19_8f2nn")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1893,8 +2095,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_ad0j1"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 24)
-art = ExtResource("18_m4u55")
+tile = Vector2i(0, 16)
+art = ExtResource("21_t83jj")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1902,8 +2104,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_hy4ni"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 28)
-art = ExtResource("17_mhmrn")
+tile = Vector2i(0, 20)
+art = ExtResource("19_8f2nn")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1911,8 +2113,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_lwoth"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 32)
-art = ExtResource("18_m4u55")
+tile = Vector2i(0, 24)
+art = ExtResource("20_6vl6v")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1920,8 +2122,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_o2txp"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 36)
-art = ExtResource("17_mhmrn")
+tile = Vector2i(0, 28)
+art = ExtResource("19_8f2nn")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1929,8 +2131,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_hx1oy"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 40)
-art = ExtResource("19_8f2nn")
+tile = Vector2i(0, 32)
+art = ExtResource("20_6vl6v")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1938,8 +2140,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_xmrji"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 44)
-art = ExtResource("17_mhmrn")
+tile = Vector2i(0, 36)
+art = ExtResource("19_8f2nn")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1947,8 +2149,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_s8qe5"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 48)
-art = ExtResource("20_6vl6v")
+tile = Vector2i(0, 40)
+art = ExtResource("21_t83jj")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1956,8 +2158,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_euxtq"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 52)
-art = ExtResource("17_mhmrn")
+tile = Vector2i(0, 44)
+art = ExtResource("19_8f2nn")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1965,8 +2167,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_xywig"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 56)
-art = ExtResource("18_m4u55")
+tile = Vector2i(0, 48)
+art = ExtResource("22_afjk5")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1974,8 +2176,8 @@ tall = true
 [sub_resource type="Resource" id="Resource_fgi0q"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(0, 60)
-art = ExtResource("17_mhmrn")
+tile = Vector2i(0, 52)
+art = ExtResource("19_8f2nn")
 size = Vector2i(1, 4)
 anchor = Vector2(88, 84)
 tall = true
@@ -1983,25 +2185,43 @@ tall = true
 [sub_resource type="Resource" id="Resource_nki8j"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(1, 2)
-art = ExtResource("21_t83jj")
-flip = true
-anchor = Vector2(16, 16)
-solid = false
+tile = Vector2i(0, 56)
+art = ExtResource("20_6vl6v")
+size = Vector2i(1, 4)
+anchor = Vector2(88, 84)
+tall = true
 
 [sub_resource type="Resource" id="Resource_musdt"]
 script = ExtResource("s_decor")
 kind = 11
-tile = Vector2i(1, 3)
-art = ExtResource("22_afjk5")
-anchor = Vector2(16, 16)
-solid = false
+tile = Vector2i(0, 60)
+art = ExtResource("19_8f2nn")
+size = Vector2i(1, 4)
+anchor = Vector2(88, 84)
+tall = true
 
 [sub_resource type="Resource" id="Resource_0cdgp"]
 script = ExtResource("s_decor")
 kind = 11
+tile = Vector2i(1, 2)
+art = ExtResource("23_huqca")
+flip = true
+anchor = Vector2(16, 16)
+solid = false
+
+[sub_resource type="Resource" id="Resource_nesgp"]
+script = ExtResource("s_decor")
+kind = 11
+tile = Vector2i(1, 3)
+art = ExtResource("24_pnpuf")
+anchor = Vector2(16, 16)
+solid = false
+
+[sub_resource type="Resource" id="Resource_33rga"]
+script = ExtResource("s_decor")
+kind = 11
 tile = Vector2i(1, 4)
-art = ExtResource("22_afjk5")
+art = ExtResource("24_pnpuf")
 anchor = Vector2(16, 16)
 solid = false
 
@@ -2097,12 +2317,12 @@ script = ExtResource("s_zone")
 id = &"moonwater_lagoon"
 display_name = "Moonwater Lagoon"
 height_rows = PackedStringArray("1100000000000000000000000000001110000000000000000000000000000011", "1000000000000000000000000000001110000000000000000000000000000001", "1000000000000000000000000000001110000000000000000000000000000001", "1000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001110000000000000000000000000000001", "0000000000000000000000000000001111100000000000000000000000000001", "0000000000000000000000000000111111111110000000000000000000000011", "0000000000000000000000000001111111111110000000000000001111111111", "0000000000000000000000000011111111111110000001111111111111111111", "0000000000000000000000000011111111111111111111111111111100000000", "0000000000000000000000000011111111111111111111100000000000000001", "0000000000000000000000000011111111111110000000000000000000000001", "0000000000000000000000000011111111111110000000000000000000000001", "0000000000000000000000000011111111111110000000000000000000000001", "0000000000000000000000000111111111111110000000000000000000000001", "0000000000000000000000011110011111111110000000000000000000000001", "0000000000000000000000111100001111111110000000000000000000000001", "0000000000000000000001111000000000000000000000000000000000000001", "0000000000000000000011100000000000000000000000000000000000000001", "0000000000000000001111000000000000000000000000000000000000000001", "0000000000000000011110000000000000000000000000000000000000000001", "0000000000000000111100000000000000000000000000000000000000000001", "0000000000000001110000000000000000000000000000000000000000000001", "0000000000000001110000000000000000000000000000000000000000000001", "0000000000000001110000000000000000000000000000000000000000000001", "0000000000000001110000000000000000000000000000000000000000000001", "0000000000000001110000000000000000000000000000000000000000000001", "0000000000000001110000000000000000000000000000000000000000000001", "0000000000000001110000000000000000000000000000000000000000000001", "0000000000000000100000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "0000000000000000000000000000000000000000000000000000000000000001", "1111111111111111111111111111111111111111111111111111111111111111")
-walk_rows = PackedStringArray("##############################....##############################", "#.....#...........................#..#.......................#.#", "#......#..................................#......#..#..........#", "#.....................................#......#.................#", "#......................#............#..........................#", "#......................................................#.#.....#", "#.....................#...........#.......#...#......#...#.....#", "#.........#.....#......................#......#................#", "#......................#.......................#........#.....##", "##..#......................#......#......#.......##............#", "#..#...#.......#.....##.................#......................#", "#.................#...............#.................#..#.......#", "#.................#.#....#.................#...........#.......#", "##....#.....#............................#...........#.........#", "#................................#.............................#", "#.....#.........#..............................................#", "#..##..#..................#................#...................#", "#..........................#.#..........#...#..................#", "#...................................#......#.............#.....#", "#.#........#...............##........#..#.......#..............#", "#........#..............######...######.........#...#..........#", "#................##....#######...######..##....................#", "#...#..........#.#.....#######...###########....#..............#", "#....#.#.......#.#....########...###########...#....#..........#", "#........#...........#########...############.........#.#....#.#", "#...#.....#.........##########...#############.................#", "#....#....#.....#...##########...################....#.#.......#", "#..........#.....#.###########...################........#.....#", "#.................############...#################.....###.....#", "#.........##....##############.....###############.............#", "#.....#.........############...........###########..............", "#...............###########............###########..............", "#...##........#.##########.............######...................", "#.#.....#...#...##########....##............................#...", "#....#.........###########....##...............###.........#...#", "#....#........############.............##########.....#........#", "#.............############.............##########..............#", "#.....#.......############.............##########.#...........##", "#.............#.#########..............###########.....#.......#", "#.................#####....##..........##########.#............#", "#.##..............####....####.........############............#", "#..................##....########################.........#....#", "#..................#...#########################...............#", "#.....................#########################......#.........#", "#....................#########################.................#", "#...................##########################.###.............#", "#...................########################.#.#...............#", "#.............#.......###################...........#..#.......#", "#........#............##################.................#.....#", "#......#..............#.######.######....................#.....#", "#...........#..............#....####.#.......#.#...............#", "#...................#............#..........#..................#", "#..................#.#.......#............#....................#", "#.............#...#....#.....#.................................#", "#..........................#..##..............#.......##.......#", "#.....................#...#..#.................................#", "#.................#....#......#....................#...........#", "##........#.....................#.............#................#", "##.....#...........#..#.........#..............................#", "#...................................................#.#........#", "#............................#............##....#......#.......#", "#................................#..........................#..#", "#....................................................#.........#", "################################################################")
+walk_rows = PackedStringArray("##############################....##############################", "#.....#...........................#..#.......................#.#", "#......#..................................#......#..#..........#", "#................................#....#......#.................#", "#......................#...........##..........#...............#", "#...........................................#..........#.#.....#", "#.....................#...........#.......#...#......#...#.....#", "#.........#.....#......................#......#.....#..........#", "#......................#.......................#......#.#.....##", "##..#......................#......#......#.......###...........#", "#..#...#.......#...#.##.................#......................#", "#.................#..#............#.................#..#.......#", "#.................#.#....#............#....#...........#.......#", "##....#.....#...........................##...........#.........#", "#................................#.............................#", "#.....#.........#..............................................#", "#..##..#..................#................#...................#", "#..........................#.#..........#...#..................#", "#...................................#......#.............#.....#", "#.#........#...............##........#..#.......#..............#", "#........#...#..........######...######.........#...#..........#", "#..............#.##....#######...######..##...........#........#", "#...#.......#..#.#.....#######...###########....#..#...........#", "#....#.#.......#.#....########...###########...#....#..........#", "#........#...........#########...############.........#.#....#.#", "#...#.....#.........##########...#############.................#", "#....#....#.....#...##########...################....#.#.......#", "#..........#.....#.###########...################........#.....#", "#.................############...#################.....###.....#", "#.........##....##############.....###############.............#", "#.....#.........############...........###########..............", "#...............###########............###########..............", "#...##........#.##########.............######...................", "#.#.....#...#...##########....##............................#...", "#....#.........###########....##...............###.........#...#", "#....#........############.............##########.....#........#", "#...........#.############.............##########....#.........#", "#.....#.......############.............##########.#....#......##", "#..........#..#.#########..............###########..#..#.......#", "#.................#####....##..........##########.#............#", "#.##..............####....####.........############............#", "#..................##....########################.........#....#", "#..................#...#########################...............#", "#.....................#########################......#.........#", "#....................#########################.................#", "#...................##########################.###.............#", "#...................########################.#.#...............#", "#.............#.......###################...........#..#.......#", "#........#............##################.................#.....#", "#......#..............#.######.######....................#.....#", "#...........#..............#....####.#.......#.#...............#", "#...................#............#..........#..................#", "#..................#.#.......##...........#....................#", "#.............#...#....#.....#..#..............................#", "#..........................#.###..............#.......##.......#", "#.....................#...#..#.................................#", "#.................#....#......#....................#...........#", "##........#.....................#.............#................#", "##.....#...........#..#.........#..............................#", "#.................................#.................#.#........#", "#............................#.#..........##....#......#.......#", "#................................#..........................#..#", "#....................................................#.........#", "################################################################")
 graveyards = Array[Vector2i]([Vector2i(44, 8)])
 hero_spawns = Array[Vector2i]([Vector2i(31, 2), Vector2i(32, 2)])
 enemy_spawns = Array[ExtResource("s_enemy_spawn")]([SubResource("enemy_spawn_0"), SubResource("enemy_spawn_1"), SubResource("enemy_spawn_2"), SubResource("enemy_spawn_3"), SubResource("enemy_spawn_4"), SubResource("enemy_spawn_5"), SubResource("enemy_spawn_6"), SubResource("enemy_spawn_7"), SubResource("enemy_spawn_8"), SubResource("enemy_spawn_9"), SubResource("enemy_spawn_10"), SubResource("enemy_spawn_11")])
 landmarks = Array[ExtResource("s_landmark")]([SubResource("landmark_0")])
-decor = Array[ExtResource("s_decor")]([SubResource("sprite_0"), SubResource("sprite_1"), SubResource("sprite_2"), SubResource("sprite_3"), SubResource("sprite_4"), SubResource("sprite_5"), SubResource("sprite_6"), SubResource("sprite_7"), SubResource("sprite_8"), SubResource("sprite_9"), SubResource("sprite_10"), SubResource("sprite_11"), SubResource("sprite_12"), SubResource("sprite_13"), SubResource("sprite_14"), SubResource("sprite_15"), SubResource("sprite_16"), SubResource("sprite_17"), SubResource("sprite_18"), SubResource("sprite_19"), SubResource("sprite_20"), SubResource("sprite_21"), SubResource("sprite_22"), SubResource("sprite_23"), SubResource("sprite_24"), SubResource("sprite_25"), SubResource("sprite_26"), SubResource("sprite_27"), SubResource("sprite_28"), SubResource("sprite_29"), SubResource("sprite_30"), SubResource("sprite_31"), SubResource("sprite_32"), SubResource("sprite_33"), SubResource("sprite_34"), SubResource("sprite_35"), SubResource("sprite_36"), SubResource("sprite_37"), SubResource("sprite_38"), SubResource("sprite_39"), SubResource("sprite_40"), SubResource("sprite_41"), SubResource("sprite_42"), SubResource("sprite_43"), SubResource("sprite_44"), SubResource("sprite_45"), SubResource("sprite_46"), SubResource("sprite_47"), SubResource("sprite_48"), SubResource("sprite_49"), SubResource("sprite_50"), SubResource("sprite_51"), SubResource("sprite_52"), SubResource("sprite_53"), SubResource("sprite_54"), SubResource("sprite_55"), SubResource("sprite_56"), SubResource("sprite_57"), SubResource("sprite_58"), SubResource("sprite_59"), SubResource("sprite_60"), SubResource("sprite_61"), SubResource("sprite_62"), SubResource("sprite_63"), SubResource("sprite_64"), SubResource("sprite_65"), SubResource("sprite_66"), SubResource("sprite_67"), SubResource("sprite_68"), SubResource("sprite_69"), SubResource("sprite_70"), SubResource("sprite_71"), SubResource("sprite_72"), SubResource("sprite_73"), SubResource("sprite_74"), SubResource("sprite_75"), SubResource("sprite_76"), SubResource("sprite_77"), SubResource("sprite_78"), SubResource("sprite_79"), SubResource("sprite_80"), SubResource("sprite_81"), SubResource("sprite_82"), SubResource("sprite_83"), SubResource("sprite_84"), SubResource("sprite_85"), SubResource("sprite_86"), SubResource("sprite_87"), SubResource("sprite_88"), SubResource("sprite_89"), SubResource("sprite_90"), SubResource("sprite_91"), SubResource("sprite_92"), SubResource("sprite_93"), SubResource("sprite_94"), SubResource("sprite_95"), SubResource("sprite_96"), SubResource("sprite_97"), SubResource("sprite_98"), SubResource("sprite_99"), SubResource("sprite_100"), SubResource("sprite_101"), SubResource("sprite_102"), SubResource("sprite_103"), SubResource("sprite_104"), SubResource("sprite_105"), SubResource("sprite_106"), SubResource("sprite_107"), SubResource("sprite_108"), SubResource("sprite_109"), SubResource("sprite_110"), SubResource("sprite_111"), SubResource("sprite_112"), SubResource("sprite_113"), SubResource("sprite_114"), SubResource("sprite_115"), SubResource("sprite_116"), SubResource("sprite_117"), SubResource("sprite_118"), SubResource("sprite_119"), SubResource("sprite_120"), SubResource("sprite_121"), SubResource("sprite_122"), SubResource("sprite_123"), SubResource("sprite_124"), SubResource("sprite_125"), SubResource("sprite_126"), SubResource("sprite_127"), SubResource("sprite_128"), SubResource("sprite_129"), SubResource("sprite_130"), SubResource("sprite_131"), SubResource("sprite_132"), SubResource("sprite_133"), SubResource("sprite_134"), SubResource("sprite_135"), SubResource("sprite_136"), SubResource("sprite_137"), SubResource("sprite_138"), SubResource("sprite_139"), SubResource("sprite_140"), SubResource("sprite_141"), SubResource("sprite_142"), SubResource("sprite_143"), SubResource("sprite_144"), SubResource("sprite_145"), SubResource("sprite_146"), SubResource("sprite_147"), SubResource("sprite_148"), SubResource("sprite_149"), SubResource("sprite_150"), SubResource("sprite_151"), SubResource("sprite_152"), SubResource("sprite_153"), SubResource("sprite_154"), SubResource("sprite_155"), SubResource("sprite_156"), SubResource("sprite_157"), SubResource("sprite_158"), SubResource("sprite_159"), SubResource("sprite_160"), SubResource("sprite_161"), SubResource("sprite_162"), SubResource("sprite_163"), SubResource("sprite_164"), SubResource("sprite_165"), SubResource("sprite_166"), SubResource("sprite_167"), SubResource("sprite_168"), SubResource("sprite_169"), SubResource("sprite_170"), SubResource("sprite_171"), SubResource("sprite_172"), SubResource("sprite_173"), SubResource("sprite_174"), SubResource("sprite_175"), SubResource("sprite_176"), SubResource("sprite_177"), SubResource("sprite_178"), SubResource("sprite_179"), SubResource("sprite_180"), SubResource("sprite_181"), SubResource("sprite_182"), SubResource("sprite_183"), SubResource("sprite_184"), SubResource("sprite_185"), SubResource("sprite_186"), SubResource("sprite_187"), SubResource("sprite_188"), SubResource("sprite_189"), SubResource("sprite_190"), SubResource("sprite_191"), SubResource("sprite_192"), SubResource("sprite_193"), SubResource("sprite_194"), SubResource("Resource_pnpuf"), SubResource("Resource_3r050"), SubResource("Resource_03scb"), SubResource("Resource_1pmkv"), SubResource("Resource_yqkv0"), SubResource("Resource_w0hme"), SubResource("Resource_2q5n8"), SubResource("Resource_28hhu"), SubResource("Resource_pfxar"), SubResource("Resource_b83sn"), SubResource("Resource_cwaqr"), SubResource("Resource_4ga27"), SubResource("Resource_33jo8"), SubResource("Resource_kt5wr"), SubResource("Resource_44l58"), SubResource("Resource_rfva2"), SubResource("Resource_ojxpm"), SubResource("Resource_r6a3v"), SubResource("Resource_2vwln"), SubResource("Resource_d7wq6"), SubResource("Resource_st8sm"), SubResource("Resource_ryl4q"), SubResource("Resource_ad0j1"), SubResource("Resource_hy4ni"), SubResource("Resource_lwoth"), SubResource("Resource_o2txp"), SubResource("Resource_hx1oy"), SubResource("Resource_xmrji"), SubResource("Resource_s8qe5"), SubResource("Resource_euxtq"), SubResource("Resource_xywig"), SubResource("Resource_fgi0q"), SubResource("Resource_nki8j"), SubResource("Resource_musdt"), SubResource("Resource_0cdgp")])
+decor = Array[ExtResource("s_decor")]([SubResource("sprite_0"), SubResource("sprite_1"), SubResource("sprite_2"), SubResource("sprite_3"), SubResource("sprite_4"), SubResource("sprite_5"), SubResource("sprite_6"), SubResource("sprite_7"), SubResource("sprite_8"), SubResource("sprite_9"), SubResource("sprite_10"), SubResource("sprite_11"), SubResource("sprite_12"), SubResource("sprite_13"), SubResource("sprite_14"), SubResource("sprite_15"), SubResource("sprite_16"), SubResource("sprite_17"), SubResource("sprite_18"), SubResource("sprite_19"), SubResource("sprite_20"), SubResource("sprite_21"), SubResource("sprite_22"), SubResource("sprite_23"), SubResource("sprite_24"), SubResource("sprite_25"), SubResource("sprite_26"), SubResource("sprite_27"), SubResource("sprite_28"), SubResource("sprite_29"), SubResource("sprite_30"), SubResource("sprite_31"), SubResource("sprite_32"), SubResource("sprite_33"), SubResource("sprite_34"), SubResource("sprite_35"), SubResource("sprite_36"), SubResource("sprite_37"), SubResource("sprite_38"), SubResource("sprite_39"), SubResource("sprite_40"), SubResource("sprite_41"), SubResource("sprite_42"), SubResource("sprite_43"), SubResource("sprite_44"), SubResource("sprite_45"), SubResource("sprite_46"), SubResource("sprite_47"), SubResource("sprite_48"), SubResource("sprite_49"), SubResource("sprite_50"), SubResource("sprite_51"), SubResource("sprite_52"), SubResource("sprite_53"), SubResource("sprite_54"), SubResource("sprite_55"), SubResource("sprite_56"), SubResource("sprite_57"), SubResource("sprite_58"), SubResource("sprite_59"), SubResource("sprite_60"), SubResource("sprite_61"), SubResource("sprite_62"), SubResource("sprite_63"), SubResource("sprite_64"), SubResource("sprite_65"), SubResource("sprite_66"), SubResource("sprite_67"), SubResource("sprite_68"), SubResource("sprite_69"), SubResource("sprite_70"), SubResource("sprite_71"), SubResource("sprite_72"), SubResource("sprite_73"), SubResource("sprite_74"), SubResource("sprite_75"), SubResource("sprite_76"), SubResource("sprite_77"), SubResource("sprite_78"), SubResource("sprite_79"), SubResource("sprite_80"), SubResource("sprite_81"), SubResource("sprite_82"), SubResource("sprite_83"), SubResource("sprite_84"), SubResource("sprite_85"), SubResource("sprite_86"), SubResource("sprite_87"), SubResource("sprite_88"), SubResource("sprite_89"), SubResource("sprite_90"), SubResource("sprite_91"), SubResource("sprite_92"), SubResource("sprite_93"), SubResource("sprite_94"), SubResource("sprite_95"), SubResource("sprite_96"), SubResource("sprite_97"), SubResource("sprite_98"), SubResource("sprite_99"), SubResource("sprite_100"), SubResource("sprite_101"), SubResource("sprite_102"), SubResource("sprite_103"), SubResource("sprite_104"), SubResource("sprite_105"), SubResource("sprite_106"), SubResource("sprite_107"), SubResource("sprite_108"), SubResource("sprite_109"), SubResource("sprite_110"), SubResource("sprite_111"), SubResource("sprite_112"), SubResource("sprite_113"), SubResource("sprite_114"), SubResource("sprite_115"), SubResource("sprite_116"), SubResource("sprite_117"), SubResource("sprite_118"), SubResource("sprite_119"), SubResource("sprite_120"), SubResource("sprite_121"), SubResource("sprite_122"), SubResource("sprite_123"), SubResource("sprite_124"), SubResource("sprite_125"), SubResource("sprite_126"), SubResource("sprite_127"), SubResource("sprite_128"), SubResource("sprite_129"), SubResource("sprite_130"), SubResource("sprite_131"), SubResource("sprite_132"), SubResource("sprite_133"), SubResource("sprite_134"), SubResource("sprite_135"), SubResource("sprite_136"), SubResource("sprite_137"), SubResource("sprite_138"), SubResource("sprite_139"), SubResource("sprite_140"), SubResource("sprite_141"), SubResource("sprite_142"), SubResource("sprite_143"), SubResource("sprite_144"), SubResource("sprite_145"), SubResource("sprite_146"), SubResource("sprite_147"), SubResource("sprite_148"), SubResource("sprite_149"), SubResource("sprite_150"), SubResource("sprite_151"), SubResource("sprite_152"), SubResource("sprite_153"), SubResource("sprite_154"), SubResource("sprite_155"), SubResource("sprite_156"), SubResource("sprite_157"), SubResource("sprite_158"), SubResource("sprite_159"), SubResource("sprite_160"), SubResource("sprite_161"), SubResource("sprite_162"), SubResource("sprite_163"), SubResource("sprite_164"), SubResource("sprite_165"), SubResource("sprite_166"), SubResource("sprite_167"), SubResource("sprite_168"), SubResource("sprite_169"), SubResource("sprite_170"), SubResource("sprite_171"), SubResource("sprite_172"), SubResource("sprite_173"), SubResource("sprite_174"), SubResource("sprite_175"), SubResource("sprite_176"), SubResource("sprite_177"), SubResource("sprite_178"), SubResource("sprite_179"), SubResource("sprite_180"), SubResource("sprite_181"), SubResource("sprite_182"), SubResource("sprite_183"), SubResource("sprite_184"), SubResource("sprite_185"), SubResource("sprite_186"), SubResource("sprite_187"), SubResource("sprite_188"), SubResource("sprite_189"), SubResource("sprite_190"), SubResource("sprite_191"), SubResource("sprite_192"), SubResource("sprite_193"), SubResource("sprite_194"), SubResource("sprite_195"), SubResource("sprite_196"), SubResource("sprite_197"), SubResource("sprite_198"), SubResource("sprite_199"), SubResource("sprite_200"), SubResource("sprite_201"), SubResource("sprite_202"), SubResource("sprite_203"), SubResource("sprite_204"), SubResource("sprite_205"), SubResource("sprite_206"), SubResource("sprite_207"), SubResource("sprite_208"), SubResource("sprite_209"), SubResource("sprite_210"), SubResource("sprite_211"), SubResource("sprite_212"), SubResource("sprite_213"), SubResource("sprite_214"), SubResource("sprite_215"), SubResource("sprite_216"), SubResource("sprite_217"), SubResource("sprite_218"), SubResource("sprite_219"), SubResource("sprite_220"), SubResource("Resource_03scb"), SubResource("Resource_1pmkv"), SubResource("Resource_yqkv0"), SubResource("Resource_w0hme"), SubResource("Resource_2q5n8"), SubResource("Resource_28hhu"), SubResource("Resource_pfxar"), SubResource("Resource_b83sn"), SubResource("Resource_cwaqr"), SubResource("Resource_4ga27"), SubResource("Resource_33jo8"), SubResource("Resource_kt5wr"), SubResource("Resource_44l58"), SubResource("Resource_rfva2"), SubResource("Resource_ojxpm"), SubResource("Resource_r6a3v"), SubResource("Resource_2vwln"), SubResource("Resource_d7wq6"), SubResource("Resource_st8sm"), SubResource("Resource_ryl4q"), SubResource("Resource_ad0j1"), SubResource("Resource_hy4ni"), SubResource("Resource_lwoth"), SubResource("Resource_o2txp"), SubResource("Resource_hx1oy"), SubResource("Resource_xmrji"), SubResource("Resource_s8qe5"), SubResource("Resource_euxtq"), SubResource("Resource_xywig"), SubResource("Resource_fgi0q"), SubResource("Resource_nki8j"), SubResource("Resource_musdt"), SubResource("Resource_0cdgp"), SubResource("Resource_nesgp"), SubResource("Resource_33rga")])
 edges = Array[ExtResource("s_edge")]([SubResource("edge_0"), SubResource("edge_1")])
 tileset = &"iso_basic"
 terrain_rows = PackedStringArray("bbddfeeeddddddddddffffffeeeeedaaadffffffffffffffffffffffffffffbb", "bdddfeeeddddddddddffffffeeeeedaaadfffffffffffffffffffffffffffffb", "bddffeeeddddddddddffffffffffddaaadfffffffeeefffffffffffffffffffb", "bfffddddeeeedddddddfffffffffddaaafffffffeeeeeffffffffffffffffffb", "ffffddddeeeeddddddddddfffffdddaaafffffffeeeeeefffffffffffffffffb", "ffffddddeeeeeddddddddddffffdddaaafffffffeeeeeefffffffffffffffffb", "ffffdddeeeeeedddddddddffffffddaaafffffffeeeeeeeffffffffffffffffb", "ffffeeeeeeeeeeeeffffffffffffffaaafffffffeeeeeeeffffffffffffffffb", "fffeeeeeeeeeeeefffffffffffffffaaaffffffeeeeeeeeffffffffffffffffb", "ffeeeeeeeeffffffffffffffffffffaaaffffeeeeeeeddddeffffffffffffffb", "eeeeeeeeeffffffffeeeefffffffffaaafeeeeeeeeeeddddeefffffffffeeeeb", "eeeeeeeeffffffffeeeeefffffffffaaaeeeeeeeeeeedddddeffffffffeeeeeb", "eeeeeeeeffffffffeeeeeeffffffffaaaeeeeeeeeeeeddddddddffffffeeeeeb", "eeeeeeeffffffffffeeeeeffffffffaaaeeeeeeeeeedddddddddffffffeeeeeb", "eeeeeffffffffffffeedddffffffffaaaeeddddddddddddddddddffffffeeeeb", "eeeefffffffffffffffddddfffffffaaafdddddddddddfdddddddfffffffeeeb", "eeeffffffffffffffffdddffffffffaaaffdddddeeeeefdddddddffffffffffb", "eeefffffffffffffffffdffeeeeeeeaaaffffffffeeeeffddddddffffffffffb", "eeeffffffffffffffffffffeeeeeeeaaaffffffffeeeefffddddffffffffdddb", "eeefddddfffffffffffffffeeeeggdaaaffffffffeeeeffffffffffffddddddb", "eeefddddffffffffffffffeeggggggaaaggggggffeeeefffffffffdddddddddb", "eeefddddffffffffffffeeegggggggaaaggggggffggeeeeeeffffffffddddddb", "fffeedeeefffffffeeeeeeegggggggaaagggggggggggeeeeeeefffffffffeedb", "fffeeeeeeefffffeeeeeeeggggggggaaagggggggggggeeeeeeeffffffffeeefb", "fffeeeeeeefffffeeeeeegggggggggaaaggggggggggggeeeeeeefffffffeeefb", "fffeeeeeeefffffeeeeeggggggggggaaagggggggggggggeeeeeffffffffeeefb", "ffffeeeeeeeffffeeeeeggggggggggaaaggggggggggggggggeefffffffeeeeeb", "ffffeeeeeeeeeeeeeeegggggggggggaaaggggggggggggggggfffffffffeeeeeb", "fffffeeeeeeeeeeeffggggggggggggaaagggggggggggggggggffffffffeeeeeb", "ffffffeeeeeeeeddggggggggggggggaaaccgggggggggggggggffffffffeeeeeb", "fffffffeeeeeeeddggggggggggggccaaaccccccgggggggggggffffffffeeedaa", "ffffffffeeeeeeedgggggggggggccccacccccccgggggggggggffffaaaaaaaaaa", "fffffffffeeeeeefggggggggggcccccccccccccggggggaaaaaaaaaaaaaaaaaaa", "fffffffffffeeeffggggggggggcccccccccccaaaaaaaaaaaaaaaaaaafffffddd", "ddfffffffffffffgggggggggggccccccccccaaaaaaaaaaagggfffffffffffffb", "dddfffffffffffggggggggggggcccccccccccaaggggggggggefffffddddddffb", "dddfffffffffffggggggggggggcccccccccccccggggggggggeefffffffffdffb", "ddffffffffffffggggggggggggaccccccccccccggggggggggeeffffffffffffb", "ddffffffffffffffgggggggggaaacccccccccccgggggggggggeeeffffffffffb", "ddfffeeeeeddddddddgggggaaaaggccccccccccggggggggggeeeeeeeeffffffb", "ddfeeeeeeeddddddddggggaaaaggggcccccccccggggggggggeeeeeeeeffffffb", "dddeeeeeeddddddddddggaaaaggggggggggggggggggggggggeeeeeeeeefffffb", "dddeeeeeeddddddddddgaaagggggggggggggggggggggggggeeeeeeeeeefffffb", "ddddeeedddddddddddaaaagggggggggggggggggggggggggeeeeeeedddddddddb", "dddddddddddddddddaaaagggggggggggggggggggggggggeeeeeedddddddddddb", "ddddddddddddddddaaaaggggggggggggggggggggggggggeeffeddddddddddddb", "dddddddddddddddaaaddggggggggggggggggggggggggeeefffeddddddddddddb", "ddddfffffddffffaaaddddgggggggggggggggggggeeeeeefffddeeeeeddddddb", "dddefffffffffffaaafddffgggggggggggggggggddeeeeefffdeeeeeeedddddb", "ddeefffffffffffaaaffffffggggggeggggggfddddeeeeefffdeeeeeeeeddddb", "ddeefffffffffffaaafffffffffgeeeeggggeeddddeeeeefffdffeeeeeeddddb", "ddeffffffffffffaaaffffffffffeeeeeeeeeeddddffffffffffffffffeddddb", "dddffffffffffffaaaffffffffffffeeeeeeedddddfffffeeefffffffffddddb", "ddddddffffffffffafffffffffffffffeeddddddddfffffeeeffffffffdddddb", "dddddddffffffffffffffffffffffffffeddddddddfffffeeeffffffdddddddb", "ddddddddfffffffdfffffffffffffffffdddddddddfffffeeefffffddddddddb", "ddddddddfffffffdfffffffffffffffffdddddddddfffffeeeeffffddddddddb", "fffffdffffffffffffffffffffffffffffdddddffffffffeeeeffffffffffffb", "ffffffffffeeeeeeefffffffffffffffffdddffffffffffeeeeffffffffffffb", "fffffffffdddeeeeeffdddfffffffffffffdffffffffdddeeeeffffffffffffb", "fffffffffddddeeeefddddffffffffffffffffffffffdddeeeeffffffffffffb", "fffffffffdddeeeeeefdddffffffffffffffffffffffdddeeeeffffffffffffb", "ffffffffffddeeeeeeeeeffffffffffffffffffffffffeeeeeeffffffffffffb", "cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
@@ -2119,5 +2339,5 @@ prop_rows = PackedStringArray(".................................................
 prop_legend = {
 "a": "lily_pads"
 }
-sight_rows = PackedStringArray("..############################....############################..", "......#...........................#..#.......................#..", ".......#..................................#......#..#...........", "......................................#......#..................", "#......................#............#...........................", "#......................................................#.#......", "#.....................#...........#.......#...#......#...#......", "#.........#.....#......................#......#.................", "#......................#.......................#........#.....#.", "##..#......................#......#......#.......##.............", "#..#...#.......#.....##.................#.......................", "#.................#...............#.................#..#........", "#.................#.#....#.................#...........#........", "##....#.....#............................#...........#..........", "#................................#..............................", "#.....#.........#...............................................", "#..##..#..................#................#....................", "#..........................#.#..........#...#...................", "#...................................#......#.............#......", "#.#........#.........................#..#.......#...............", "#........#......................................#...#...........", "#................##.............................................", "#...#..........#.#..............................#...............", "#....#.#.......#.#.............................#....#...........", "#........#............................................#.#....#..", "#...#.....#.....................................................", "#....#....#.....#....................................#.#........", "#..........#.....#.......................................#......", "#......................................................###......", "#.........##....................................................", "#.....#.........................................................", "#...............................................................", "#...##........#.................................................", "#.#.....#...#.................##............................#...", "#....#........................##...........................#....", "#....#................................................#.........", "#...............................................................", "#.....#...........................................#...........#.", "#.............#........................................#........", "#.................................................#.............", "#.##.............................................##.............", "#.........................................................#.....", "#...............................................................", "#....................................................#..........", "#...............................................................", "#..............................................###..............", "#............................................#.#................", "#.............#.....................................#..#........", "#........#............#..................................#......", "#......#..............#..................................#......", "#...........#........................#.......#.#................", "#...................#............#..........#...................", "#..................#.#.......#............#.....................", "#.............#...#....#.....#..................................", "#..........................#..##..............#.......##........", "#.....................#...#..#..................................", "#.................#....#......#....................#............", "##........#.....................#.............#.................", "##.....#...........#..#.........#...............................", "#...................................................#.#.........", "#............................#............##....#......#........", "#................................#..........................#...", "#....................................................#..........", "#...............................................................")
+sight_rows = PackedStringArray("..############################....############################..", "......#...........................#..#.......................#..", ".......#..................................#......#..#...........", ".................................#....#......#..................", "#......................#...........##..........#................", "#...........................................#..........#.#......", "#.....................#...........#.......#...#......#...#......", "#.........#.....#......................#......#.....#...........", "#......................#.......................#......#.#.....#.", "##..#......................#......#......#.......###............", "#..#...#.......#...#.##.................#.......................", "#.................#..#............#.................#..#........", "#.................#.#....#............#....#...........#........", "##....#.....#...........................##...........#..........", "#................................#..............................", "#.....#.........#...............................................", "#..##..#..................#................#....................", "#..........................#.#..........#...#...................", "#...................................#......#.............#......", "#.#........#.........................#..#.......#...............", "#........#...#..................................#...#...........", "#..............#.##...................................#.........", "#...#.......#..#.#..............................#..#............", "#....#.#.......#.#.............................#....#...........", "#........#............................................#.#....#..", "#...#.....#.....................................................", "#....#....#.....#....................................#.#........", "#..........#.....#.......................................#......", "#......................................................###......", "#.........##....................................................", "#.....#.........................................................", "#...............................................................", "#...##........#.................................................", "#.#.....#...#.................##............................#...", "#....#........................##...........................#....", "#....#................................................#.........", "#...........#........................................#..........", "#.....#...........................................#....#......#.", "#..........#..#.....................................#..#........", "#.................................................#.............", "#.##.............................................##.............", "#.........................................................#.....", "#...............................................................", "#....................................................#..........", "#...............................................................", "#..............................................###..............", "#............................................#.#................", "#.............#.....................................#..#........", "#........#............#..................................#......", "#......#..............#..................................#......", "#...........#........................#.......#.#................", "#...................#............#..........#...................", "#..................#.#.......##...........#.....................", "#.............#...#....#.....#..#...............................", "#..........................#.###..............#.......##........", "#.....................#...#..#..................................", "#.................#....#......#....................#............", "##........#.....................#.............#.................", "##.....#...........#..#.........#...............................", "#.................................#.................#.#.........", "#............................#.#..........##....#......#........", "#................................#..........................#...", "#....................................................#..........", "#...............................................................")
 region = 3

@@ -25,10 +25,41 @@ WIDTH = {"TR-08-1": 85, "TR-08-2": 95, "TR-08-3": 230, "TR-08-4": 237, "TR-08-5"
          "TR-07-5": 50, "TR-07-6": 54, "TR-07-12": 40, "TR-03-6": 60, "TR-03-7": 54, "TR-03-8": 43,
          "TR-03-10": 56, "ZR-02-9": 58, "ZR-02-10": 58, "TR-04-1": 86, "TR-04-2": 86, "TR-04-3": 92,
          "TR-04-4": 82, "TR-04-5": 168, "TR-04-6": 137, "TR-04-7": 160, "TR-04-8": 156, "TR-04-12": 30,
-         "TR-04-15": 24, "TR-04-21": 26}
+         "TR-04-15": 24, "TR-04-21": 26, "JT-05-3": 108, "JT-13-1": 240}
 JUNGLE = ["ZR-02-9", "ZR-02-10", "TR-03-7", "TR-03-8", "TR-03-10", "TR-03-6"]
 GLOW = ["TR-04-1", "TR-04-2", "TR-04-3", "TR-04-4"]
 CANOPY = ["TR-04-5", "TR-04-6", "TR-04-7", "TR-04-8"]
+# Playtest 2026-12-08 (PT-41): the Tidereach draft's big jungle trees (PixelLab JT-05-3 and
+# JT-13-1, from the art-drafts branch), set in clumps of three like the draft's.
+BIG = ["JT-13-1", "JT-05-3"]
+# Zone -> clumps (about one per 350 tiles, the draft's density) and the ground they grow on.
+CLUMPS = {
+    "blackwater_run": (10, ["marsh", "swamp_grass", "roots"]),
+    "river_lowlands": (14, ["swamp_grass", "moss", "roots"]),
+    "canopy_walk": (10, ["roots", "moss"]),
+    "moonwave_estuary": (8, ["swamp_grass"]),
+    "moonwater_lagoon": (11, ["swamp_moss", "swamp_grass"]),
+    "glowfen_ponds": (10, ["swamp_moss", "swamp_grass"]),
+}
+
+
+def clumps(m, n, on, salt=401):
+    """Clumps of three big trees, their centres 8+ tiles apart (as in the draft)."""
+    centres = []
+    for i in range(600):
+        if len(centres) >= n:
+            break
+        x = 3 + h32(i, salt, 1) % (m.w - 6)
+        y = 3 + h32(i, salt, 2) % (m.d - 6)
+        if m.T[y][x] not in on or any(abs(x - a) + abs(y - b) < 8 for a, b in centres):
+            continue
+        placed = 0
+        for dx, dy in [(0, 0), (2, 1), (-1, 2)]:
+            tx, ty = x + dx, y + dy
+            if m.inside(tx, ty) and m.T[ty][tx] in on and m.P[ty][tx] is None:
+                placed += m.tree(BIG[h32(tx, ty, salt + 3) % 2], tx, ty, h32(tx, ty, salt + 4) % 2 == 1)
+        if placed:
+            centres.append((x, y))
 
 
 class TMap(Map):
@@ -626,6 +657,8 @@ BUILDERS = [blackwater_run, lunhaven, river_lowlands, weaverfall, canopy_walk, m
 if __name__ == "__main__" or True:
     for build in BUILDERS:
         m = build()
+        if m.id in CLUMPS:
+            clumps(m, *CLUMPS[m.id])
         for row in m.T:
             for i, t in enumerate(row):
                 if t == "x":
