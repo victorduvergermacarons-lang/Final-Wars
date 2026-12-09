@@ -155,10 +155,13 @@ def followups(stills: list[dict], approved: dict[str, Path], progress: dict | No
         # for approved/<KEY>+pose-<action>.png; the 8 directions wait for any approved pose (or,
         # with no animations at all, only for the approved still).
         actions = list(dict.fromkeys(s["animations"] + s.get("every_direction", [])))
+        made = (progress or {}).get("done", {})
         for action in actions:
+            if f"{s['key']}+{slug(action)}" in made:
+                continue  # animated before pose previews existed
             out.append({**common, "key": pose_key(s["key"], action), "op": "edit",
                         "description": POSE_TEXT.format(action=action)})
-        posed = {a for a in actions if pose_key(s["key"], a) in approved}
+        posed = {a for a in actions if pose_key(s["key"], a) in approved or f"{s['key']}+{slug(a)}" in made}
         if s["rotate"] and (posed or not actions):
             out.append({**common, "key": f"{s['key']}+8dir", "op": "rotate8",
                         "description": "8 directions of the approved picture"})
