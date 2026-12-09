@@ -252,12 +252,35 @@ def main(src, out):
         for x in z["exits"]:
             if x["to"] and x["to"] != a and x["to"] in zones:
                 doors.append((a, x["to"], x["tile"]))
+    def rect(i, at):
+        return (at[0], at[1], at[0] + zones[i]["w"], at[1] + zones[i]["h"])
+
+    def hits(r, s, gap=0):
+        return r[0] < s[2] + gap and s[0] < r[2] + gap and r[1] < s[3] + gap and s[1] < r[3] + gap
+
+    # maps on the grid must not overlap
+    grid_ids = sorted(pos)
+    for n, a in enumerate(grid_ids):
+        for b in grid_ids[n + 1:]:
+            if hits(rect(a, pos[a]), rect(b, pos[b])):
+                problems.append("%s and %s overlap on the grid." % (zones[a]["name"], zones[b]["name"]))
     unplaced = [i for i in zones if i not in pos]
     for i in unplaced:
         host = next((d[0] for d in doors if d[1] == i and d[0] in pos), None)
         if host is not None:
+            # off the grid: the nearest free spot beside the zone with its door, clear of
+            # every map already drawn (dungeons aren't on the grid; they only need a door)
             hx, hy = pos[host]
-            pos[i] = (hx + zones[host]["w"] + 20, hy - zones[i]["h"] - 20)
+            free = None
+            for ring in range(0, 400, 8):
+                for dx, dy in [(1, -1), (-1, -1), (1, 1), (-1, 1), (1, 0), (0, -1), (-1, 0), (0, 1)]:
+                    cand = (hx + dx * (zones[host]["w"] + 12 + ring), hy + dy * (zones[i]["h"] + 12 + ring))
+                    if not any(hits(rect(i, cand), rect(k, p), 6) for k, p in pos.items()):
+                        free = cand
+                        break
+                if free:
+                    break
+            pos[i] = free or (hx + zones[host]["w"] + 20, hy - zones[i]["h"] - 20)
         else:
             mx = max(p[0] + zones[k]["w"] for k, p in pos.items()) if pos else 0
             pos[i] = (mx + 30, 0)

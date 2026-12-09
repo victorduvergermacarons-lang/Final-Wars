@@ -11,19 +11,38 @@ const RIGHT := Vector2i.RIGHT
 const DOWN := Vector2i.DOWN
 const LEFT := Vector2i.LEFT
 
-## Map edges: zone -> {side: the zone it leads to}.
+## Map edges: zone -> {side: the zone it leads to}. Since the world grid (2026-12-09)
+## Tidereach is entered from the Crossing's north-west side through Ark Landing, and the
+## Windsteppe lies off Millbrook's north-east side.
 const EDGES := {
-	&"deepcut": {LEFT: [&"deepcut_road", &"blackwater_run"]},
-	&"blackwater_run": {RIGHT: [&"deepcut"], LEFT: [&"canopy_walk"], DOWN: [&"lunhaven"]},
-	&"lunhaven": {UP: [&"blackwater_run"], RIGHT: [&"cleared_lands"], LEFT: [&"weaverfall"], DOWN: [&"river_lowlands"]},
+	&"town": {RIGHT: [&"greenfields"], UP: [&"windsteppe"], DOWN: [&"crossing"]},
+	&"windsteppe": {DOWN: [&"town"]},
+	&"crossing": {UP: [&"town"], RIGHT: [&"deepcut_road"], LEFT: [&"ark_landing"]},
+	&"deepcut_road": {LEFT: [&"crossing"], RIGHT: [&"deepcut"]},
+	&"deepcut": {LEFT: [&"deepcut_road"]},
+	&"ark_landing": {RIGHT: [&"crossing"], LEFT: [&"lunhaven"], DOWN: [&"cleared_lands"]},
+	&"cleared_lands": {UP: [&"ark_landing"]},
+	&"blackwater_run": {LEFT: [&"canopy_walk"], DOWN: [&"lunhaven"]},
+	&"lunhaven": {UP: [&"blackwater_run"], RIGHT: [&"ark_landing"], LEFT: [&"weaverfall"], DOWN: [&"river_lowlands"]},
 	&"canopy_walk": {RIGHT: [&"blackwater_run"], DOWN: [&"weaverfall"]},
 	&"weaverfall": {UP: [&"canopy_walk"], RIGHT: [&"lunhaven"], DOWN: [&"moonwave_estuary"]},
 	&"moonwave_estuary": {UP: [&"weaverfall"], DOWN: [&"moonwater_lagoon"]},
 	&"moonwater_lagoon": {UP: [&"moonwave_estuary"], RIGHT: [&"river_lowlands"]},
 	&"river_lowlands": {UP: [&"lunhaven"], LEFT: [&"moonwater_lagoon"], DOWN: [&"glowfen_ponds"]},
 	&"glowfen_ponds": {UP: [&"river_lowlands"]},
-	&"cleared_lands": {LEFT: [&"lunhaven"], DOWN: [&"ark_landing"]},
-	&"ark_landing": {UP: [&"cleared_lands"]},
+}
+
+## Offsets along each edge (world grid, 2026-12-09): zone -> {the zone it leads to: offset}.
+const OFFSETS := {
+	&"town": {&"windsteppe": 27, &"crossing": 0, &"greenfields": 13},
+	&"crossing": {&"ark_landing": -12, &"deepcut_road": -9},
+	&"ark_landing": {&"lunhaven": 12, &"cleared_lands": 0},
+	&"lunhaven": {&"blackwater_run": 10, &"weaverfall": -4, &"river_lowlands": 0},
+	&"canopy_walk": {&"weaverfall": -26, &"blackwater_run": -4},
+	&"weaverfall": {&"moonwave_estuary": 28},
+	&"moonwave_estuary": {&"moonwater_lagoon": -12},
+	&"moonwater_lagoon": {&"river_lowlands": 0},
+	&"river_lowlands": {&"glowfen_ponds": -14},
 }
 
 ## Doors (caves): zone -> [the zone the door leads to, the side of the map it sits on].
@@ -45,8 +64,7 @@ func test_each_edge_leaves_toward_the_world_map_bearing() -> void:
 			got[e.side].append(e.to_zone)
 		for side in EDGES[id]:
 			assert_eq(got.get(side, []), EDGES[id][side], "%s side %s" % [id, side])
-		if id != &"deepcut": # Deepcut's other sides belong to Act I
-			assert_eq(got.size(), EDGES[id].size(), "%s has no other edges: %s" % [id, got])
+		assert_eq(got.size(), EDGES[id].size(), "%s has no other edges: %s" % [id, got])
 
 
 func test_each_way_back_is_on_the_facing_side() -> void:
@@ -76,11 +94,23 @@ func test_the_caves_sit_on_their_side_of_the_map() -> void:
 		assert_true(ContentDB.zones[id].exits.is_empty(), "%s has no cave door any more" % id)
 
 
-func test_bedrun_leads_to_tidereach_from_its_north_west_side() -> void:
-	# The user's report: Tidereach hung off Deepcut's south-west side, but the world map puts
-	# it north-west of Bedrun. Deepcut's north-west side now holds both ways out: the road
-	# to the Crossing at the top, Black-water Run further down (beside the grey river).
+func test_the_offsets_put_every_map_on_one_grid() -> void:
+	for id in OFFSETS:
+		for to in OFFSETS[id]:
+			var e: Array = ContentDB.zones[id].edges.filter(func(x): return x.to_zone == to)
+			assert_eq(e.size(), 1, "%s leads to %s" % [id, to])
+			if e.size() == 1:
+				assert_eq(e[0].offset, OFFSETS[id][to], "%s -> %s offset" % [id, to])
+
+
+func test_tidereach_is_entered_through_ark_landing() -> void:
+	# The user (2026-12-09): Ark Landing, off the Crossing's north-west side, is the way into
+	# Tidereach, on to Lunhaven; Deepcut no longer leads to Black-water Run.
 	var dc: ZoneDef = ContentDB.zones[&"deepcut"]
-	assert_false(dc.edges.any(func(e): return e.side == DOWN), "nothing leads off Deepcut's south-west")
-	assert_eq(dc.edge_toward(LEFT, Vector2i(0, 17)).to_zone, &"deepcut_road")
-	assert_eq(dc.edge_toward(LEFT, Vector2i(0, 30)).to_zone, &"blackwater_run")
+	assert_false(dc.edges.any(func(e): return e.to_zone == &"blackwater_run"), "Deepcut doesn't lead to Black-water Run")
+	assert_false(ContentDB.zones[&"blackwater_run"].edges.any(func(e): return e.to_zone == &"deepcut"))
+	for row in range(26, 38): # its old river exit is closed
+		assert_eq(dc.walk_rows[row][0], "#", "Deepcut's old river exit, row %d" % row)
+	assert_eq(ContentDB.zones[&"crossing"].edge_toward(LEFT).to_zone, &"ark_landing")
+	assert_eq(ContentDB.zones[&"ark_landing"].edge_toward(LEFT).to_zone, &"lunhaven")
+	assert_eq(ContentDB.zones[&"windsteppe"].respawn_zone, &"town", "the Windsteppe's dead go to Millbrook")
