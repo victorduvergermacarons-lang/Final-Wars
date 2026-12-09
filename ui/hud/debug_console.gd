@@ -2,8 +2,12 @@ class_name DebugConsole
 extends PanelContainer
 ## Debug console (`): type a command and press Enter; the host runs it on your
 ## hero (debug builds only). "help" lists the commands. Up/Down recall earlier lines.
+## The log keeps its last MAX_LINES lines and scrolls (PT-12, 2026-12-09): the mouse
+## wheel, Page Up / Page Down, or the right stick; it follows new lines.
 
-const MAX_LINES := 14
+const MAX_LINES := 300
+## The log's height: about this many lines show at once.
+const LOG_HEIGHT := 320.0
 
 var hud: Hud
 var input: LineEdit
@@ -24,9 +28,9 @@ func _init(p_hud: Hud) -> void:
 	add_child(box)
 	_log = RichTextLabel.new()
 	_log.bbcode_enabled = true
-	_log.fit_content = true
-	_log.scroll_active = false
-	_log.custom_minimum_size = Vector2(540, 0)
+	_log.scroll_active = true
+	_log.scroll_following = true
+	_log.custom_minimum_size = Vector2(540, LOG_HEIGHT)
 	box.add_child(_log)
 	input = LineEdit.new()
 	input.placeholder_text = "Debug command (help for the list) — ` to close"
@@ -39,6 +43,16 @@ func _init(p_hud: Hud) -> void:
 func open() -> void:
 	visible = true
 	input.grab_focus.call_deferred()
+
+
+func _process(delta: float) -> void:
+	if visible:
+		PadNavigation.stick_scroll(_log, delta)
+
+
+## Scrolls the log by `pages` of its height (negative: up).
+func scroll_pages(pages: float) -> void:
+	PadNavigation.scroll_text(_log, pages * _log.size.y * 0.8)
 
 
 func close() -> void:
@@ -78,6 +92,9 @@ func _on_input_key(event: InputEvent) -> void:
 	match event.physical_keycode:
 		KEY_QUOTELEFT, KEY_ESCAPE:
 			close()
+			input.accept_event()
+		KEY_PAGEUP, KEY_PAGEDOWN:
+			scroll_pages(-1.0 if event.physical_keycode == KEY_PAGEUP else 1.0)
 			input.accept_event()
 		KEY_UP:
 			if not _history.is_empty():

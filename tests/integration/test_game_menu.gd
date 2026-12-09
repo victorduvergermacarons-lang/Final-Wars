@@ -193,3 +193,17 @@ func test_the_book_makes_room_for_the_shop() -> void:
 	hud.vendor_window.close()
 	await wait_process_frames(2)
 	assert_lt(hud.book.left_page.get_global_rect().position.x, left.position.x, "back in the middle")
+
+
+## PT-12 (2026-12-09): the Controls tab is a text the right stick can scroll.
+func test_the_controls_tab_scrolls() -> void:
+	hud.game_menu.visible = true
+	hud.game_menu._tabs.current_tab = 1
+	await wait_process_frames(3)
+	var text := hud.game_menu.shown_text()
+	assert_eq(text, hud.game_menu._controls, "the Controls text is shown")
+	var bar := text.get_v_scroll_bar()
+	if bar.max_value > bar.page:
+		assert_true(PadNavigation.scroll_text(text, 80.0), "it scrolls down")
+	else:
+		pass_test("all of it fits on this screen")
