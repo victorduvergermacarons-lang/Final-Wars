@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-458 keys, 13 with a file, 445 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+461 keys, 13 with a file, 448 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -510,6 +510,8 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_iron_wolf_step` | Iron Wolf moves one tile (paws, wings...) | **missing** |
 | `creature_jaguar_moonseer_aggro` | Jaguar Order Moonseer starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_jaguar_moonseer_death` | Jaguar Order Moonseer dies | **missing** |
+| `creature_jaguar_moonseer_healing_rain` | Healing Rain is used | **missing** |
+| `creature_jaguar_moonseer_healing_rain_hit` | Healing Rain lands on someone | **missing** |
 | `creature_jaguar_moonseer_hurt` | Jaguar Order Moonseer takes damage | **missing** |
 | `creature_jaguar_moonseer_moon_bolt` | Moon Bolt is used | **missing** |
 | `creature_jaguar_moonseer_moon_bolt_hit` | Moon Bolt lands on someone | **missing** |

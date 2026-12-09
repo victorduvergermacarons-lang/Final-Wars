@@ -40,6 +40,11 @@ func test_game_sounds_and_combat_music() -> void:
 	await wait_process_frames(2)
 	assert_eq(sound.music_context(), MusicTrackDef.Context.TOWN, "Millbrook plays town music")
 	assert_eq(Audio.context, MusicTrackDef.Context.TOWN)
+	# Playtest 2026-12-08 (PT-36): the world's first arrival in Millbrook plays the Crossing's
+	# song once; Millbrook's own track follows it.
+	assert_eq(Audio.current_track.id, &"town_crossing", "the arrival song first")
+	Audio.once_finished()
+	Audio.set_context(MusicTrackDef.Context.TOWN, 1.0, ContentDB.zones[&"town"].region, &"town")
 	assert_eq(Audio.current_track.id, &"town_millbrook", "Millbrook has its own track")
 
 	# Walking plays footsteps; sounds without files are skipped, never fatal.

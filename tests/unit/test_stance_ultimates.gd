@@ -113,11 +113,12 @@ func test_jet_propulsion_flies_until_turned_off() -> void:
 	assert_true(hero.buffs.is_flying(world.now), "flying")
 	world.advance(3.2)
 	assert_true(hero.buffs.is_flying(world.now), "still flying after the old 3 s")
+	var scorched := _lost(foe) # the jets scorch what is below them (playtest 2026-12-08)
 	world.submit(hero.id, {"type": "cast", "ability": &"F11", "target": hero.id})
 	world.step()
 	world.step()
 	assert_false(hero.buffs.is_flying(world.now), "turned off: down at once")
-	assert_eq(_lost(foe), 0.0, "turned off by hand: no burst (2026-11-30)")
+	assert_eq(_lost(foe), scorched, "turned off by hand: no burst (2026-11-30)")
 
 
 func test_jet_propulsion_bursts_when_its_mana_runs_out() -> void:

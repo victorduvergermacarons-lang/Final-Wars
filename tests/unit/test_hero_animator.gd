@@ -250,7 +250,8 @@ func test_kit_moves_and_poses_have_their_animations() -> void:
 	# 2026-11-29: the art bot's bending moves wired to the kit moves; every entry's
 	# sheet is in the art, and the stance button's pose plays from Hero.anim.act.
 	var art: CreatureArtDef = ContentDB.heroes[&"adventurer"].art
-	for id in ["F18", "F17", "F12", "F11", "F04", "F05", "W23", "W13", "W06", "W25", "W26", "E20", "E26",
+	# F11 (Jet Propulsion) is drawn standing on its jets since the playtest of 2026-12-08: no entry.
+	for id in ["F18", "F17", "F12", "F04", "F05", "W23", "W13", "W06", "W25", "W26", "E20", "E26",
 			"E06", "E11", "E04", "E27", "A03", "A05", "A09", "A10", "A12", "A13", "A24", "A25", "A26", "E25",
 			"pose:Blaze", "pose:Water", "pose:Ice", "pose:Earth", "pose:Quake", "pose:Air", "pose:Gale"]:
 		var e := art.ability_anim(StringName(id))
