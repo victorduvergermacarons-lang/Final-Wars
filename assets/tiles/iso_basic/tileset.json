@@ -316,8 +316,8 @@
   "mud": {"tiles": [148, 149, 150]},
   "swamp_moss": {"tiles": [164, 165, 166, [168, 0.5], [169, 0.5], [170, 0.5]], "fill": "mud"},
   "marsh": {"tiles": [148, 149, 150, [164, 0.7], [165, 0.7], [166, 0.7]], "fill": "mud"},
-  "black_water": {"tiles": [207, 211, 215], "animation": "black_ripple"},
-  "channel": {"tiles": [219, 223], "walkable": true, "animation": "channel_ripple"},
+  "black_water": {"tiles": [207, 211, 215], "animation": "black_ripple", "sparkle": false},
+  "channel": {"tiles": [219, 223], "walkable": true, "animation": "channel_ripple", "sparkle": false},
   "clay": {"tiles": [159, 160], "fill": "mud"},
   "boardwalk": {"tiles": [161, 162]},
   "moss": {"tiles": [164, 165, 166], "fill": "mud"},
@@ -325,7 +325,7 @@
   "roots": {"tiles": [172, 173, 174, [171, 0.2]], "fill": "mud"},
   "torn_earth": {"tiles": [176, 177, 178], "fill": "mud"},
   "lunhaven_stone": {"tiles": [179, 180, 181, 182, [175, 0.3]]},
-  "white_water": {"tiles": [227, 231, 235, 239, 243], "animation": "white_ripple"}
+  "white_water": {"tiles": [227, 231, 235, 239, 243], "animation": "white_ripple", "sparkle": false}
  },
  "props": {
   "flowers": {"tiles": [41, 44, 46, 47, [42, 0.5]]},

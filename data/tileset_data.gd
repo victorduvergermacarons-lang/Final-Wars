@@ -86,6 +86,8 @@ func load_dict(d: Dictionary, folder: String) -> void:
 		tr.fill = str(d.terrains[name].get("fill", ""))
 		tr.shore = bool(d.terrains[name].get("shore", false))
 		tr.animation = str(d.terrains[name].get("animation", ""))
+		# Water whose own frames glint (the Tidereach draft's) takes no sparkle.
+		tr.sparkle = bool(d.terrains[name].get("sparkle", true))
 		if d.terrains[name].has("walkable"):
 			tr.walkable = bool(d.terrains[name].walkable)
 		terrains[name] = tr
