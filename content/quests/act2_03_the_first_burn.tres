@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://data/defs/quest_def.gd" id="2_quest"]
+[ext_resource type="Script" path="res://data/defs/item_def.gd" id="3_item"]
+[ext_resource type="Resource" path="res://content/items/minor_health_potion.tres" id="item_minor_health_potion"]
+[ext_resource type="Resource" path="res://content/items/minor_mana_potion.tres" id="item_minor_mana_potion"]
+
+[sub_resource type="Resource" id="Objective_0"]
+script = ExtResource("1_obj")
+kind = 0
+text = "Mire Slimes cleared off the pump line"
+count = 5
+enemy = &"mire_slime"
+
+[sub_resource type="Resource" id="Objective_1"]
+script = ExtResource("1_obj")
+kind = 6
+text = "Weaverfall's east pump started"
+npc = &"weaverfall_pump_1"
+
+[sub_resource type="Resource" id="Objective_2"]
+script = ExtResource("1_obj")
+kind = 6
+text = "Weaverfall's fall pump started"
+npc = &"weaverfall_pump_2"
+
+[sub_resource type="Resource" id="Objective_3"]
+script = ExtResource("1_obj")
+kind = 6
+text = "Weaverfall's south pump started"
+npc = &"weaverfall_pump_3"
+
+[resource]
+script = ExtResource("2_quest")
+id = &"act2_03_the_first_burn"
+title = "2-03 The First Burn"
+category = 0
+area = "River Lowlands"
+giver = &"sela"
+turn_in = &"headwoman_ilo"
+prerequisites = Array[StringName]([&"act2_02_a_house_divided"])
+min_level = 22
+objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0"), SubResource("Objective_1"), SubResource("Objective_2"), SubResource("Objective_3")])
+reward_xp = 3000
+reward_gold = 140
+reward_items = Array[ExtResource("3_item")]([ExtResource("item_minor_health_potion"), ExtResource("item_minor_health_potion"), ExtResource("item_minor_mana_potion"), ExtResource("item_minor_mana_potion")])

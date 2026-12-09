@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://data/defs/quest_def.gd" id="2_quest"]
+[ext_resource type="Script" path="res://data/defs/item_def.gd" id="3_item"]
+[ext_resource type="Resource" path="res://content/items/minor_health_potion.tres" id="item_minor_health_potion"]
+[ext_resource type="Resource" path="res://content/items/minor_mana_potion.tres" id="item_minor_mana_potion"]
+
+[sub_resource type="Resource" id="Objective_0"]
+script = ExtResource("1_obj")
+kind = 2
+text = "Hear Councillor Oru"
+npc = &"councillor_oru"
+
+[sub_resource type="Resource" id="Objective_1"]
+script = ExtResource("1_obj")
+kind = 2
+text = "Hear Elder Naia"
+npc = &"elder_naia"
+
+[resource]
+script = ExtResource("2_quest")
+id = &"act2_02_a_house_divided"
+title = "2-02 A House Divided"
+category = 0
+area = "Lunhaven"
+giver = &"guild_factor_pell"
+turn_in = &"sela"
+prerequisites = Array[StringName]([&"act2_01_down_the_river"])
+min_level = 21
+objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0"), SubResource("Objective_1")])
+reward_xp = 2300
+reward_gold = 90
+reward_items = Array[ExtResource("3_item")]([ExtResource("item_minor_health_potion"), ExtResource("item_minor_health_potion"), ExtResource("item_minor_mana_potion"), ExtResource("item_minor_mana_potion")])

@@ -54,7 +54,7 @@ static func build(content) -> String:
 	var out := "# Quests\n\n"
 	out += "Every quest in the game, written by `tools/write_quest_list.gd` from `content/quests/`\n"
 	out += "(regenerate with `godot --headless --path . -s res://tools/write_quest_list.gd`; don't edit\n"
-	out += "this file by hand). What people say is in `content/dialogue/act1.json`.\n\n"
+	out += "this file by hand). What people say is in `content/dialogue/` (act1.json, act2.json).\n\n"
 	var mains := quests.filter(func(q): return q.is_main()).size()
 	out += "%d quests: %d main, %d side.\n\n" % [quests.size(), mains, quests.size() - mains]
 	out += "| Quest | Kind | Level | Where | Giver → hand in | XP | Gold |\n"

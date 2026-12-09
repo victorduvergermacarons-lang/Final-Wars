@@ -1,7 +1,7 @@
 class_name DialogueLines
 extends RefCounted
-## Every line of dialogue, loaded from one editable JSON file
-## (content/dialogue/act1.json). Code and data refer to lines by id only, so lines
+## Every line of dialogue, loaded from editable JSON files, one per act
+## (content/dialogue/act1.json, act2.json, …). Code and data refer to lines by id only, so lines
 ## can be rewritten without touching either.
 ##
 ## File format:
@@ -29,17 +29,26 @@ var _lines := {} # id -> {"text", "speaker", "next", "choices"}
 
 static func load_file(path: String = PATH) -> DialogueLines:
 	var out := DialogueLines.new()
-	var text := FileAccess.get_file_as_string(path)
-	var parsed = JSON.parse_string(text) if text != "" else null
-	if typeof(parsed) == TYPE_DICTIONARY:
-		out.load_dict(parsed)
-	else:
-		push_error("Dialogue: can't read %s" % path)
+	var paths := [path]
+	if path == PATH: # every act's file: act1.json, then act2.json, …
+		for f in DirAccess.get_files_at(PATH.get_base_dir()):
+			var full := PATH.get_base_dir().path_join(f)
+			if f.get_extension() == "json" and full != PATH:
+				paths.append(full)
+	for i in paths.size():
+		var text := FileAccess.get_file_as_string(paths[i])
+		var parsed = JSON.parse_string(text) if text != "" else null
+		if typeof(parsed) == TYPE_DICTIONARY:
+			out.load_dict(parsed, i > 0)
+		else:
+			push_error("Dialogue: can't read %s" % paths[i])
 	return out
 
 
-func load_dict(data: Dictionary) -> void:
-	_lines.clear()
+## `add`: keep the lines already loaded (a further act's file).
+func load_dict(data: Dictionary, add := false) -> void:
+	if not add:
+		_lines.clear()
 	var raw = data.get("lines", {})
 	if typeof(raw) != TYPE_DICTIONARY:
 		return

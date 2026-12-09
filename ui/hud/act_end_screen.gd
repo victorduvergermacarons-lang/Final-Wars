@@ -6,8 +6,9 @@ extends Control
 ## defeated, damage dealt, healing done, deaths, quests handed in). The button
 ## sends finish_act: the host takes the hero to the quest's return zone.
 
-const TITLES := {1: "Act I: The Floor Guild"}
-const LINES := {1: "Wells on the steppe, bread in Deepcut, medicine in Millbrook: every good deed was paid for in Sunstone. Now the Floor Guild's founder walks with the Ember Hand, and so do you."}
+const TITLES := {1: "Act I: The Floor Guild", 2: "Act II: The River Wars"}
+const LINES := {1: "Wells on the steppe, bread in Deepcut, Millbrook's farms safe again: every good deed was paid for in Sunstone. Now the Floor Guild's founder walks with the Ember Hand, and so do you.",
+		2: "The pumps run, the boats sail, and the River's Mother is dead. The Isles mourn her, and nobody can say why the jungle turned."}
 const COLUMNS := ["Hero", "Level", "Defeated", "Damage", "Healing", "Deaths", "Quests"]
 
 var hud: Hud

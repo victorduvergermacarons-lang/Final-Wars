@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="QuestDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://data/defs/quest_def.gd" id="2_quest"]
+[ext_resource type="Script" path="res://data/defs/item_def.gd" id="3_item"]
+[ext_resource type="Resource" path="res://content/items/minor_health_potion.tres" id="item_minor_health_potion"]
+[ext_resource type="Resource" path="res://content/items/minor_mana_potion.tres" id="item_minor_mana_potion"]
+
+[sub_resource type="Resource" id="Objective_0"]
+script = ExtResource("1_obj")
+kind = 0
+text = "Sunburnt Tidecallers turned back"
+count = 5
+enemy = &"sunburnt_tidecaller"
+
+[sub_resource type="Resource" id="Objective_1"]
+script = ExtResource("1_obj")
+kind = 2
+text = "Tell Councillor Oru that Ark Landing stands"
+npc = &"councillor_oru"
+
+[resource]
+script = ExtResource("2_quest")
+id = &"act2_06_stand_firm"
+title = "2-06 The Holdouts: Stand Firm"
+category = 0
+area = "The Cleared Lands"
+giver = &"grandmother_ysel"
+turn_in = &"grandmother_ysel"
+prerequisites = Array[StringName]([&"act2_05_beasts_follow_the_smoke"])
+min_level = 28
+objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0"), SubResource("Objective_1")])
+reward_xp = 4800
+reward_gold = 240
+reward_items = Array[ExtResource("3_item")]([ExtResource("item_minor_health_potion"), ExtResource("item_minor_health_potion"), ExtResource("item_minor_mana_potion"), ExtResource("item_minor_mana_potion")])
+excludes = Array[StringName]([&"act2_06_enforce_the_deal"])
