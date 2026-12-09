@@ -206,6 +206,20 @@ func _speed_tab() -> Control:
 	aim.select(aim.get_item_index(hud.client.pad_aim))
 	aim.item_selected.connect(func(i: int): hud.set_pad_aim(aim.get_item_id(i)))
 	aim_row.add_child(aim)
+	# Draft looks for your own aim areas (2026-12-09 playtest: "the red rectangle").
+	var style_row := HBoxContainer.new()
+	style_row.add_theme_constant_override("separation", 10)
+	page.add_child(style_row)
+	var style_label := Label.new()
+	style_label.text = "Aim outline style"
+	style_row.add_child(style_label)
+	var style := OptionButton.new()
+	style.focus_mode = Control.FOCUS_NONE
+	for s in AimStyles.Style.values():
+		style.add_item(AimStyles.NAMES[s], s)
+	style.select(style.get_item_index(hud.client.aim_style))
+	style.item_selected.connect(func(i: int): hud.set_aim_style(style.get_item_id(i)))
+	style_row.add_child(style)
 	# The timing bar mechanic itself, on or off (off: abilities go off at once).
 	_timing_bars = CheckBox.new()
 	_timing_bars.focus_mode = Control.FOCUS_NONE
