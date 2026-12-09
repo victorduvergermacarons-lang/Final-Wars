@@ -19,6 +19,18 @@ const EXPECTED := {
 	&"windsteppe": [&"explore_windsteppe", "keep", "keep"],
 	&"tidereach_shore": [&"explore_tidereach", "keep", "keep"],
 	&"wilds": [&"idle_draft", "keep", "keep"],
+	&"blackwater_run": [&"explore_tidereach", "keep", "keep"],
+	&"river_lowlands": [&"explore_tidereach", "keep", "keep"],
+	&"canopy_walk": [&"explore_tidereach", "keep", "keep"],
+	&"moonwave_estuary": [&"explore_tidereach", "keep", "keep"],
+	&"moonwater_lagoon": [&"explore_tidereach", "keep", "keep"],
+	&"glowfen_ponds": [&"explore_tidereach", "keep", "keep"],
+	&"cleared_lands": [&"explore_tidereach", "keep", "keep"],
+	&"lunhaven": [&"idle_draft", "keep", "keep"],
+	&"weaverfall": [&"idle_draft", "keep", "keep"],
+	&"ark_landing": [&"idle_draft", "keep", "keep"],
+	&"drowned_dig": [&"explore_tidereach", "keep", "keep"],
+	&"moon_tide": [&"explore_tidereach", "keep", "keep"],
 }
 
 var audio

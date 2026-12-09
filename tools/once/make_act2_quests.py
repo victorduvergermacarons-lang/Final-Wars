@@ -24,7 +24,7 @@ def extra(qid, lines):
 
 quest(Q[0], "2-01 Down the River", MAIN, "Black-water Run", "caedan_ashvale", [
     {"kind": "escort", "text": "Escort the Guild fleet down Black-water Run", "npc": "guild_fleet",
-     "zone": "blackwater_run", "path": [(31, 2), (30, 8), (36, 16), (44, 22), (42, 30), (35, 37), (35, 46)]},
+     "zone": "blackwater_run", "path": [(24, 2), (26, 8), (36, 16), (44, 22), (42, 30), (35, 37), (33, 46)]},
     {"kind": "reach", "text": "Lunhaven reached", "zone": "lunhaven", "tile": (31, 8), "radius": 3},
 ], 2300, 120, turn_in="guild_factor_pell", prereq=["act1_07_the_silent_shaft"], min_level=20, items=POT)
 

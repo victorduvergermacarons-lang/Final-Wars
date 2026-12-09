@@ -18,3 +18,18 @@ bot. Creatures face along the grid diagonals: draw SE and NE; SW and NW are mirr
 | Bedrun scree props (red stones) | the ends of Bedrun edge runs | 32×32, one tile | CL-05-10 recoloured red | CL-08-11 |
 | Backstory panels, one set per element (Bedrun mines, Tidereach tide-towns, Ashkara forges, Vael steppe) | the opening of a Multiplayer character (`OpeningScreen`) | 4 still panels per element, about 520×300 (pixel art at 2×, so 260×150) | shapes in the element's colours drawn in code, "[placeholder panel]" | ST-01-1 to ST-01-16 |
 | Journey montage loops (walking by day, a campfire, walking at dusk, a campfire under stars, a wagon ride) | the opening, after the backstory | 5 short loops, about 640×360 at 2×, the hero facing SE | sky, hills and a campfire drawn in code with the hero's own sprite | ST-02-1 to ST-02-5 |
+| **Tidereach (Act II)** | | | | |
+| Moon Jaguar run cycle that reaches the ground (the drawn run is a lope in place) | every moon jaguar (Canopy Walk, the estuary, the lagoon, the Moon Tide) | 48×48, SE / NE, 9 frames | EN-05-1's "running-fast" played at 12 fps | EN-05-2 |
+| Glowfen Spitter death and burrowing down | Glowfen Ponds, the Drowned Dig | 64×64, SE / NE | its rise from a hole, played backwards (death and burrow) | AN-02-9 |
+| Mire Slime: back views, a bigger body, the death split | River Lowlands, Black-water Run, Glowfen Ponds, the Drowned Dig | 64×64 cells, SE / NE (its sheet's front row stands in for all four), a split-apart death | the New Creatures slime, its front row mirrored | AN-02-10 |
+| Giant Hornet | Canopy Walk, Glowfen Ponds, River Lowlands (and from the nests) | 32×32, SE / NE, idle (flying), sting, death | a red diamond | AN-02-2 (draft) |
+| Giant Hornet Nest | Canopy Walk, Glowfen Ponds | 64×64, one facing, a pulse when it calls hornets | a crystal shape | AN-02-1 (draft) |
+| Crown Harpy | the estuary, the lagoon, the Cleared Lands | 48×48, SE / NE, fly, talons, dive, death | a red diamond | AN-02-11 |
+| Jaguar Order warrior and moonseer (people) | Canopy Walk, the lagoon, the Cleared Lands, the Moon Tide | the hero's 48×48 sheets: idle, run, a curved-blade swing, a cast, death | the hero's sprite recoloured night-blue and silver | EN-05-3, EN-05-4 |
+| Sunburnt Tidecaller (a Sunstone-boosted waterbender) | the Cleared Lands | the hero's 48×48 sheets: idle, run, cast, death | the hero's sprite recoloured rust and gold | EN-05-5 |
+| The Riverwyrm: animations | the Drowned Dig, the Mother's Pool | 96×96 (or larger), SE / NE: idle coil, bite, surge, dive under, rise, death | the BO-03-1 still, mirrored for the right-hand facings | BO-03-2 to BO-03-7 |
+| Healer Frog and Ark Turtle: back views redrawn | Glowfen Ponds, Ark Landing | as drawn (32×32, 64×64) | the drawn NE rows (fine), SW / NW mirrored | — |
+| Tidereach edge strips (jungle bank, mangrove roots, stilt-hut cliff, waterfall) | the north borders of the nine Tidereach wild maps and villages | 128×128 canvas, 4 tiles, L and R, like CL-05 / CL-06 | the Heartland canopy, ivy and mixed pieces | CL-09-1 to CL-09-10 |
+| White river water (where the rivers meet at Lunhaven) | Lunhaven, the Lowlands, Weaverfall, the lagoon, the estuary | 32×32 block tiles, 4 ripple frames | the blue river tiles recoloured pale grey-blue | TR-01-9 |
+| Lunhaven's people (Sela, the Council, Pell, the trader), Weaverfall's, Ark Landing's | the Tidereach towns | 48×48 people, SE / NE, idle | coloured shapes in the Tidereach (sea-green) or Guild colours | NP-03-1 to NP-03-12 |
+| Guild pump objects (as people to use) | Weaverfall | the TR-08-9 pump sprite is drawn beside them | a wooden block beside the pump | — |

@@ -135,7 +135,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-345 keys, 13 with a file, 332 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+457 keys, 13 with a file, 444 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -183,6 +183,9 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 | Key | Plays when | File |
 |-----|-----------|------|
+| `footstep_boardwalk` | a hero steps on boardwalk | **missing** |
+| `footstep_channel` | a hero steps on channel | **missing** |
+| `footstep_clay` | a hero steps on clay | **missing** |
 | `footstep_cobble` | a hero steps on cobble | **missing** |
 | `footstep_cracked` | a hero steps on cracked | **missing** |
 | `footstep_dark_earth` | a hero steps on dark earth | **missing** |
@@ -193,19 +196,27 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `footstep_ford` | a hero steps on ford | **missing** |
 | `footstep_grass` | a hero steps on grass | **missing** |
 | `footstep_grey_rock` | a hero steps on grey rock | **missing** |
+| `footstep_lunhaven_stone` | a hero steps on lunhaven stone | **missing** |
+| `footstep_marsh` | a hero steps on marsh | **missing** |
 | `footstep_meadow` | a hero steps on meadow | **missing** |
 | `footstep_mine_floor` | a hero steps on mine floor | **missing** |
 | `footstep_mine_stone` | a hero steps on mine stone | **missing** |
+| `footstep_moss` | a hero steps on moss | **missing** |
+| `footstep_mud` | a hero steps on mud | **missing** |
 | `footstep_path` | a hero steps on path | **missing** |
 | `footstep_red_earth` | a hero steps on red earth | **missing** |
 | `footstep_red_rock` | a hero steps on red rock | **missing** |
 | `footstep_red_stone` | a hero steps on red stone | **missing** |
 | `footstep_rocky_ground` | a hero steps on rocky ground | **missing** |
+| `footstep_roots` | a hero steps on roots | **missing** |
 | `footstep_slab` | a hero steps on slab | **missing** |
 | `footstep_steppe` | a hero steps on steppe | **missing** |
 | `footstep_steppe_dry` | a hero steps on steppe dry | **missing** |
+| `footstep_swamp_grass` | a hero steps on swamp grass | **missing** |
+| `footstep_swamp_moss` | a hero steps on swamp moss | **missing** |
 | `footstep_tall_grass` | a hero steps on tall grass | **missing** |
 | `footstep_tilled` | a hero steps on tilled | **missing** |
+| `footstep_torn_earth` | a hero steps on torn earth | **missing** |
 
 ### Weapons: Sword, Bow and Hammer arts (audio/sfx/weapons)
 
@@ -413,6 +424,14 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_burrowing_wyrm_gravel_spit_hit` | Gravel Spit lands on someone | **missing** |
 | `creature_burrowing_wyrm_hurt` | Burrowing Wyrm takes damage | **missing** |
 | `creature_burrowing_wyrm_step` | Burrowing Wyrm moves one tile (paws, wings...) | **missing** |
+| `creature_crown_harpy_aggro` | Crown Harpy starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_crown_harpy_crown_dive` | Crown Dive is used | **missing** |
+| `creature_crown_harpy_crown_dive_hit` | Crown Dive lands on someone | **missing** |
+| `creature_crown_harpy_death` | Crown Harpy dies | **missing** |
+| `creature_crown_harpy_hurt` | Crown Harpy takes damage | **missing** |
+| `creature_crown_harpy_step` | Crown Harpy moves one tile (paws, wings...) | **missing** |
+| `creature_crown_harpy_talons` | Talons is used | **missing** |
+| `creature_crown_harpy_talons_hit` | Talons lands on someone | **missing** |
 | `creature_earth_golem_adds` | Earth Golem splits the floor: Hollowed Wyrmling climb out of the cracks | **missing** |
 | `creature_earth_golem_aggro` | Earth Golem starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_earth_golem_death` | Earth Golem dies | **missing** |
@@ -434,6 +453,18 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_fen_skirmisher_quick_slash` | Quick Slash is used | **missing** |
 | `creature_fen_skirmisher_quick_slash_hit` | Quick Slash lands on someone | **missing** |
 | `creature_fen_skirmisher_step` | Fen Skirmisher moves one tile (paws, wings...) | **missing** |
+| `creature_giant_hornet_aggro` | Giant Hornet starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_giant_hornet_death` | Giant Hornet dies | **missing** |
+| `creature_giant_hornet_hurt` | Giant Hornet takes damage | **missing** |
+| `creature_giant_hornet_step` | Giant Hornet moves one tile (paws, wings...) | **missing** |
+| `creature_giant_hornet_sting` | Sting is used | **missing** |
+| `creature_giant_hornet_sting_hit` | Sting lands on someone | **missing** |
+| `creature_glowfen_spitter_aggro` | Glowfen Spitter starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_glowfen_spitter_crystal_spit` | Crystal Spit is used | **missing** |
+| `creature_glowfen_spitter_crystal_spit_hit` | Crystal Spit lands on someone | **missing** |
+| `creature_glowfen_spitter_death` | Glowfen Spitter dies | **missing** |
+| `creature_glowfen_spitter_hurt` | Glowfen Spitter takes damage | **missing** |
+| `creature_glowfen_spitter_step` | Glowfen Spitter moves one tile (paws, wings...) | **missing** |
 | `creature_goblin_shaman_aggro` | Goblin Shaman starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_goblin_shaman_death` | Goblin Shaman dies | **missing** |
 | `creature_goblin_shaman_hurt` | Goblin Shaman takes damage | **missing** |
@@ -462,6 +493,12 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_hollowed_wyrmling_death` | Hollowed Wyrmling dies | **missing** |
 | `creature_hollowed_wyrmling_hurt` | Hollowed Wyrmling takes damage | **missing** |
 | `creature_hollowed_wyrmling_step` | Hollowed Wyrmling moves one tile (paws, wings...) | **missing** |
+| `creature_hornet_nest_aggro` | Giant Hornet Nest starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_hornet_nest_death` | Giant Hornet Nest dies | **missing** |
+| `creature_hornet_nest_hurt` | Giant Hornet Nest takes damage | **missing** |
+| `creature_hornet_nest_step` | Giant Hornet Nest moves one tile (paws, wings...) | **missing** |
+| `creature_hornet_nest_swarm` | Swarm is used | **missing** |
+| `creature_hornet_nest_swarm_hit` | Swarm lands on someone | **missing** |
 | `creature_iron_wolf_aggro` | Iron Wolf starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_iron_wolf_bite` | Bite is used | yes |
 | `creature_iron_wolf_bite_hit` | Bite lands on someone | **missing** |
@@ -469,6 +506,44 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_iron_wolf_howl` | Howl is used | **missing** |
 | `creature_iron_wolf_hurt` | Iron Wolf takes damage | **missing** |
 | `creature_iron_wolf_step` | Iron Wolf moves one tile (paws, wings...) | **missing** |
+| `creature_jaguar_moonseer_aggro` | Jaguar Order Moonseer starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_jaguar_moonseer_death` | Jaguar Order Moonseer dies | **missing** |
+| `creature_jaguar_moonseer_hurt` | Jaguar Order Moonseer takes damage | **missing** |
+| `creature_jaguar_moonseer_moon_bolt` | Moon Bolt is used | **missing** |
+| `creature_jaguar_moonseer_moon_bolt_hit` | Moon Bolt lands on someone | **missing** |
+| `creature_jaguar_moonseer_step` | Jaguar Order Moonseer moves one tile (paws, wings...) | **missing** |
+| `creature_jaguar_warrior_aggro` | Jaguar Order Warrior starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_jaguar_warrior_death` | Jaguar Order Warrior dies | **missing** |
+| `creature_jaguar_warrior_hurt` | Jaguar Order Warrior takes damage | **missing** |
+| `creature_jaguar_warrior_moon_blade` | Moon Blade is used | **missing** |
+| `creature_jaguar_warrior_moon_blade_hit` | Moon Blade lands on someone | **missing** |
+| `creature_jaguar_warrior_moon_pounce` | Moon Pounce is used | **missing** |
+| `creature_jaguar_warrior_moon_pounce_hit` | Moon Pounce lands on someone | **missing** |
+| `creature_jaguar_warrior_step` | Jaguar Order Warrior moves one tile (paws, wings...) | **missing** |
+| `creature_mire_slime_aggro` | Mire Slime starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_mire_slime_bog_hit` | Bog Puddle: its ground zone hurts someone standing in it | **missing** |
+| `creature_mire_slime_bog_puddle` | Bog Puddle is used | **missing** |
+| `creature_mire_slime_death` | Mire Slime dies | **missing** |
+| `creature_mire_slime_hurt` | Mire Slime takes damage | **missing** |
+| `creature_mire_slime_lunge_slam` | Lunge Slam is used | **missing** |
+| `creature_mire_slime_lunge_slam_hit` | Lunge Slam lands on someone | **missing** |
+| `creature_mire_slime_mire_lash` | Mire Lash is used | **missing** |
+| `creature_mire_slime_mire_lash_hit` | Mire Lash lands on someone | **missing** |
+| `creature_mire_slime_step` | Mire Slime moves one tile (paws, wings...) | **missing** |
+| `creature_mire_slimelet_aggro` | Mire Slimelet starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_mire_slimelet_death` | Mire Slimelet dies | **missing** |
+| `creature_mire_slimelet_hurt` | Mire Slimelet takes damage | **missing** |
+| `creature_mire_slimelet_lunge_slam` | Lunge Slam is used | **missing** |
+| `creature_mire_slimelet_lunge_slam_hit` | Lunge Slam lands on someone | **missing** |
+| `creature_mire_slimelet_step` | Mire Slimelet moves one tile (paws, wings...) | **missing** |
+| `creature_moon_jaguar_aggro` | Moon Jaguar starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_moon_jaguar_death` | Moon Jaguar dies | **missing** |
+| `creature_moon_jaguar_hurt` | Moon Jaguar takes damage | **missing** |
+| `creature_moon_jaguar_moon_pounce` | Moon Pounce is used | **missing** |
+| `creature_moon_jaguar_moon_pounce_hit` | Moon Pounce lands on someone | **missing** |
+| `creature_moon_jaguar_moon_rake` | Moon Rake is used | **missing** |
+| `creature_moon_jaguar_moon_rake_hit` | Moon Rake lands on someone | **missing** |
+| `creature_moon_jaguar_step` | Moon Jaguar moves one tile (paws, wings...) | **missing** |
 | `creature_old_grizzlehide_aggro` | Old Grizzlehide starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_old_grizzlehide_charge` | Charge is used | **missing** |
 | `creature_old_grizzlehide_charge_hit` | Charge lands on someone | **missing** |
@@ -477,6 +552,15 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_old_grizzlehide_death` | Old Grizzlehide dies | **missing** |
 | `creature_old_grizzlehide_hurt` | Old Grizzlehide takes damage | **missing** |
 | `creature_old_grizzlehide_step` | Old Grizzlehide moves one tile (paws, wings...) | **missing** |
+| `creature_riverwyrm_aggro` | The Riverwyrm starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_riverwyrm_death` | The Riverwyrm dies | **missing** |
+| `creature_riverwyrm_enrage` | The Riverwyrm enrages (Mother's Fury) | **missing** |
+| `creature_riverwyrm_hurt` | The Riverwyrm takes damage | **missing** |
+| `creature_riverwyrm_river_bite` | River Bite is used | **missing** |
+| `creature_riverwyrm_river_bite_hit` | River Bite lands on someone | **missing** |
+| `creature_riverwyrm_step` | The Riverwyrm moves one tile (paws, wings...) | **missing** |
+| `creature_riverwyrm_tidal_surge` | Tidal Surge is used | **missing** |
+| `creature_riverwyrm_tidal_surge_hit` | Tidal Surge lands on someone | **missing** |
 | `creature_salamander_hound_aggro` | Salamander Hound starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_salamander_hound_bite` | Bite is used | **missing** |
 | `creature_salamander_hound_bite_hit` | Bite lands on someone | **missing** |
@@ -492,6 +576,14 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_stag_death` | Stag dies | **missing** |
 | `creature_stag_hurt` | Stag takes damage | **missing** |
 | `creature_stag_step` | Stag moves one tile (paws, wings...) | **missing** |
+| `creature_sunburnt_tidecaller_aggro` | Sunburnt Tidecaller starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_sunburnt_tidecaller_burning_tide` | Burning Tide is used | **missing** |
+| `creature_sunburnt_tidecaller_burning_tide_hit` | Burning Tide lands on someone | **missing** |
+| `creature_sunburnt_tidecaller_death` | Sunburnt Tidecaller dies | **missing** |
+| `creature_sunburnt_tidecaller_hurt` | Sunburnt Tidecaller takes damage | **missing** |
+| `creature_sunburnt_tidecaller_step` | Sunburnt Tidecaller moves one tile (paws, wings...) | **missing** |
+| `creature_sunburnt_tidecaller_tide_crash` | Tide Crash is used | **missing** |
+| `creature_sunburnt_tidecaller_tide_crash_hit` | Tide Crash lands on someone | **missing** |
 | `creature_sunscale_drake_aggro` | Sunscale Drake starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_sunscale_drake_death` | Sunscale Drake dies | **missing** |
 | `creature_sunscale_drake_enrage` | Sunscale Drake enrages (Molten Fury) | **missing** |
@@ -505,6 +597,14 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `creature_sunscale_drake_sunfire_hit` | Sunfire Breath: its ground zone hurts someone standing in it | **missing** |
 | `creature_sunscale_drake_talon_rake` | Talon Rake is used | **missing** |
 | `creature_sunscale_drake_talon_rake_hit` | Talon Rake lands on someone | **missing** |
+| `creature_swamp_alligator_aggro` | Swamp Alligator starts a fight (spots a hero, or is attacked first) | **missing** |
+| `creature_swamp_alligator_death` | Swamp Alligator dies | **missing** |
+| `creature_swamp_alligator_hurt` | Swamp Alligator takes damage | **missing** |
+| `creature_swamp_alligator_snap` | Snap is used | **missing** |
+| `creature_swamp_alligator_snap_hit` | Snap lands on someone | **missing** |
+| `creature_swamp_alligator_step` | Swamp Alligator moves one tile (paws, wings...) | **missing** |
+| `creature_swamp_alligator_tail_sweep` | Tail Sweep is used | **missing** |
+| `creature_swamp_alligator_tail_sweep_hit` | Tail Sweep lands on someone | **missing** |
 | `creature_training_dummy_aggro` | Training Dummy starts a fight (spots a hero, or is attacked first) | **missing** |
 | `creature_training_dummy_death` | Training Dummy dies | **missing** |
 | `creature_training_dummy_hurt` | Training Dummy takes damage | **missing** |
@@ -521,14 +621,26 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 | Key | Plays when | File |
 |-----|-----------|------|
+| `ambience_ark_landing` | background loop in Ark Landing (Ambience bus, OGG) | **missing** |
+| `ambience_blackwater_run` | background loop in Black-water Run (Ambience bus, OGG) | **missing** |
+| `ambience_canopy_walk` | background loop in Canopy Walk (Ambience bus, OGG) | **missing** |
+| `ambience_cleared_lands` | background loop in The Cleared Lands (Ambience bus, OGG) | **missing** |
 | `ambience_crossing` | background loop in The Crossing (Ambience bus, OGG) | **missing** |
 | `ambience_deepcut` | background loop in Deepcut (Ambience bus, OGG) | **missing** |
 | `ambience_deepcut_road` | background loop in Road to Deepcut (Ambience bus, OGG) | **missing** |
+| `ambience_drowned_dig` | background loop in The Drowned Dig (Ambience bus, OGG) | **missing** |
+| `ambience_glowfen_ponds` | background loop in Glowfen Ponds (Ambience bus, OGG) | **missing** |
 | `ambience_greenfields` | background loop in Greenfields (Ambience bus, OGG) | **missing** |
+| `ambience_lunhaven` | background loop in Lunhaven (Ambience bus, OGG) | **missing** |
+| `ambience_moon_tide` | background loop in The Moon Tide (Ambience bus, OGG) | **missing** |
+| `ambience_moonwater_lagoon` | background loop in Moonwater Lagoon (Ambience bus, OGG) | **missing** |
+| `ambience_moonwave_estuary` | background loop in Moonwave Estuary (Ambience bus, OGG) | **missing** |
+| `ambience_river_lowlands` | background loop in River Lowlands (Ambience bus, OGG) | **missing** |
 | `ambience_silent_shaft` | background loop in The Silent Shaft (Ambience bus, OGG) | **missing** |
 | `ambience_tidereach_shore` | background loop in Tidereach Shore (test) (Ambience bus, OGG) | **missing** |
 | `ambience_town` | background loop in Millbrook (Ambience bus, OGG) | **missing** |
 | `ambience_water` | water nearby: loops beside rivers, ponds and lakes close to you, a few at once (Ambience bus, OGG, mono; see AudioConfig water_…) | yes |
+| `ambience_weaverfall` | background loop in Weaverfall (Ambience bus, OGG) | **missing** |
 | `ambience_wilds` | background loop in The Wilds (Ambience bus, OGG) | **missing** |
 | `ambience_windsteppe` | background loop in Windsteppe (Ambience bus, OGG) | **missing** |
 

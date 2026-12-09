@@ -498,7 +498,7 @@ tall = true
 script = ExtResource("s_edge")
 side = Vector2i(0, -1)
 to_zone = &"blackwater_run"
-offset = 4
+offset = 10
 
 [sub_resource type="Resource" id="edge_1"]
 script = ExtResource("s_edge")

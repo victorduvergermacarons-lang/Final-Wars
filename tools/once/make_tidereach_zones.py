@@ -109,7 +109,7 @@ WATERS = {"water", "black_water", "white_water", "grey_water", "deep_water", "li
 def finish(m):
     """Writes the zone, then adds sprites, doors and dungeon flags."""
     # Nothing gameplay stands on a tree.
-    keep = [(x, y) for _, x, y, _ in m.npcs] + m.graveyards + m.spawns + [(t[0], t[1]) for t, _, _ in m.exits]
+    keep = [(x, y) for _, x, y, _ in m.npcs] + [(x, y) for _, x, y in m.landmarks] + m.graveyards + m.spawns + [(t[0], t[1]) for t, _, _ in m.exits]
     for _, x, y, patrol, _ in m.enemies:
         keep += [(x, y)] + patrol
     m.sprites = [s for s in m.sprites if not any(s[1] <= k[0] < s[1] + s[3][0] and s[2] <= k[1] < s[2] + s[3][1]
@@ -180,13 +180,13 @@ def ring(m, gates, t="bush", h=1):
 def blackwater_run():
     m = TMap("blackwater_run", "Black-water Run", 72, 48)
     wild(m, "marsh")
-    ring(m, [(UP, 30, 37), (DOWN, 34, 37)])
-    river = [(31, 0), (30, 8), (36, 16), (44, 22), (42, 30), (35, 37), (35, 47)]
+    ring(m, [(UP, 30, 37), (DOWN, 40, 43)])
+    river = [(24, 0), (26, 8), (36, 16), (44, 22), (42, 30), (35, 37), (33, 47)]
     m.stroke(river, 3.2, "black_water", 0, prop=None)
     m.stroke(river[:2], 3.2, "grey_water", 0, prop=None)
     # The shallow lane the fleet sails down (walkable black water: a channel).
     m.stroke(river, 0.6, "channel", 0, prop=None)
-    tow = [(36, 1), (36, 7), (41, 14), (49, 21), (48, 30), (41, 38), (37, 45)]
+    tow = [(33, 1), (33, 7), (41, 14), (49, 21), (48, 30), (41, 38), (41, 47)]
     m.stroke(tow, 1.0, "clay", 0, prop=None)
     m.blob(14, 12, 7, 5, "black_water", 0, 3, prop=None)
     for a, b in [((22, 12), (42, 12)), ((26, 33), (48, 33))]:  # bridges over the river (the fleet sails under)
@@ -198,18 +198,18 @@ def blackwater_run():
     m.scatter("lily_pads", 0.08, ["black_water"], 12)
     m.forest(JUNGLE, 0.07, ["marsh", "swamp_grass", "roots"], 21)
     m.sprite("TR-08-11", 42, 26, tall=False, label="Tow Landing")
-    m.spawns += [(34, 2), (35, 2), (36, 3), (37, 3)]
+    m.spawns += [(32, 2), (33, 2), (34, 3), (35, 3)]
     m.graveyards.append((52, 20))
     m.landmarks.append(("Black-water Run", 40, 10))
-    m.npc("guild_fleet", 31, 2, DOWN)
-    m.npc("fleet_pilot_jory", 34, 4, DOWN)
+    m.npc("guild_fleet", 24, 2, DOWN)
+    m.npc("fleet_pilot_jory", 30, 4, DOWN)
     for (x, y), lv in [((20, 8), 20), ((24, 16), 20), ((52, 12), 21), ((58, 26), 21), ((26, 30), 21),
                        ((48, 40), 22), ((22, 40), 22), ((64, 44), 22)]:
         m.enemy("swamp_alligator", x, y, level=lv)
     for (x, y), lv in [((12, 22), 21), ((16, 24), 21), ((62, 18), 22), ((10, 38), 22)]:
         m.enemy("mire_slime", x, y, level=lv)
     m.edge(UP, "deepcut", -3)
-    m.edge(DOWN, "lunhaven", -4)
+    m.edge(DOWN, "lunhaven", -10)
     return m
 
 
@@ -257,7 +257,7 @@ def lunhaven():
     m.npc("elder_naia", 28, 36, UP)
     m.npc("lunhaven_trader", 47, 13, DOWN)
     m.npc("tide_board", 33, 24, DOWN)
-    m.edge(UP, "blackwater_run", 4)
+    m.edge(UP, "blackwater_run", 10)
     m.edge(RIGHT, "river_lowlands", 0)
     m.edge(LEFT, "moonwave_estuary", -2)
     m.edge(DOWN, "moonwater_lagoon", 0)
@@ -270,8 +270,8 @@ def river_lowlands():
     m = TMap("river_lowlands", "River Lowlands", 80, 64)
     wild(m, "swamp_grass")
     ring(m, [(LEFT, 30, 33), (RIGHT, 20, 23), (DOWN, 40, 43)])
-    m.stroke([(0, 31), (20, 34), (38, 28), (55, 22), (79, 21)], 2.5, "white_water", 0, prop=None)
-    m.stroke([(38, 28), (40, 45), (41, 63)], 2.0, "black_water", 0, prop=None)
+    m.stroke([(0, 44), (20, 38), (38, 28), (55, 18), (79, 12)], 2.5, "white_water", 0, prop=None)
+    m.stroke([(38, 28), (40, 45), (28, 63)], 2.0, "black_water", 0, prop=None)
     m.stroke([(1, 31), (24, 31), (36, 25), (54, 19), (78, 21)], 1.0, "clay", 1, prop=None)
     m.rect(36, 24, 41, 30, "boardwalk", 1, prop=None)  # the pump line's bridge
     m.stroke([(42, 30), (44, 46), (42, 62)], 1.0, "clay", 1, prop=None)
@@ -291,7 +291,7 @@ def river_lowlands():
     for (x, y), lv in [((22, 40), 22), ((26, 44), 22), ((58, 30), 23), ((64, 34), 23), ((70, 44), 24),
                        ((54, 52), 24), ((20, 22), 23)]:
         m.enemy("mire_slime", x, y, level=lv)
-    for (x, y), lv in [((8, 44), 22), ((20, 56), 23), ((60, 10), 24), ((72, 12), 24), ((32, 54), 24)]:
+    for (x, y), lv in [((4, 50), 22), ((20, 56), 23), ((60, 10), 24), ((72, 8), 24), ((28, 48), 24)]:
         m.enemy("swamp_alligator", x, y, level=lv)
     for (x, y), lv in [((50, 40), 24), ((66, 56), 25)]:
         m.enemy("giant_hornet", x, y, level=lv)
@@ -329,7 +329,7 @@ def weaverfall():
     m.scatter("ferns", 0.08, ["moss"], 52)
     m.graveyards.append((8, 41))
     m.spawns += [(3, 23), (3, 24)]
-    m.landmarks.append(("Weaverfall", 23, 19))
+    m.landmarks.append(("Weaverfall", 12, 23))
     m.npc("headwoman_ilo", 17, 22, RIGHT)
     m.npc("bender_tamo", 26, 26, LEFT)
     for i, (x, y) in enumerate(pumps):

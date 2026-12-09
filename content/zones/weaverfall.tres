@@ -820,7 +820,7 @@ offset = 8
 [sub_resource type="Resource" id="landmark_0"]
 script = ExtResource("s_landmark")
 name = "Weaverfall"
-tile = Vector2i(23, 19)
+tile = Vector2i(12, 23)
 
 [sub_resource type="Resource" id="npc_spawn_0"]
 script = ExtResource("s_npc_spawn")

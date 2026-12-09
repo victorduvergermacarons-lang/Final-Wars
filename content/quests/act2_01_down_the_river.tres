@@ -12,7 +12,7 @@ kind = 4
 text = "Escort the Guild fleet down Black-water Run"
 npc = &"guild_fleet"
 zone = &"blackwater_run"
-path = Array[Vector2i]([Vector2i(31, 2), Vector2i(30, 8), Vector2i(36, 16), Vector2i(44, 22), Vector2i(42, 30), Vector2i(35, 37), Vector2i(35, 46)])
+path = Array[Vector2i]([Vector2i(24, 2), Vector2i(26, 8), Vector2i(36, 16), Vector2i(44, 22), Vector2i(42, 30), Vector2i(35, 37), Vector2i(33, 46)])
 
 [sub_resource type="Resource" id="Objective_1"]
 script = ExtResource("1_obj")

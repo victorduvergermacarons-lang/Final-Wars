@@ -56,7 +56,9 @@ on all ten Earth kit abilities, Stone Skin as one plate shader, animation holds 
 and `docs/playtest-checklist-earth-bench.md`. Both merged in `feature/water-earth` (2026-12-06). **Act I rework, Part 1** (branch
 `feature/act1-rework-tidereach`, 2026-12-09): Act I at levels 10–20, Solo / Multiplayer characters and the
 opening, Heartland art, edge strips, burrowing wyrms, the Earth Golem; see **Act I rework, Part 1** and
-`docs/playtest-checklist-act1-rework.md`. Tile steps, step
+`docs/playtest-checklist-act1-rework.md`. **Act II, Tidereach** (Part 2, same branch, 2026-12-09): 12 maps, the
+river creatures, the jaguar order, the Riverwyrm, quests 2-01 to 2-07 at levels 20–36; see **Act II: Tidereach** and
+`docs/playtest-checklist-tidereach.md`. Tile steps, step
 cooldowns and "adjacent" in the older sections below describe the grid version. For the numbers
 the game actually uses today, see **Gameplay as built** below (Milestone 3 section first:
 the M1/M2 hero abilities and weapons are retired); the brief sections keep the original
@@ -3410,6 +3412,88 @@ art still to come: `docs/missing-art.md`; art credits: `CREDITS.md`; screenshots
   `test_earth_golem.gd`, `test_edge_strips.gd`, `test_act1_playthrough.gd`,
   `test_act1_zones.gd`.
 
+## Act II: Tidereach (branch `feature/act1-rework-tidereach`, Part 2, 2026-12-09)
+
+User brief (Part 2) and the World Bible's Act II, "The River Wars": the Ember Hand escorts the Floor
+Guild's Sunstone fleet into Tidereach; beasts attack wherever the machines run, the jaguar order
+raids work sites, the Council of Tides is split; nobody learns why by the act's end. Levels 20–36.
+Checklist: `docs/playtest-checklist-tidereach.md`; art still to come: `docs/missing-art.md`
+("Tidereach" rows); screenshots: `docs/tidereach/`.
+- **Tiles** (`tools/once/tidereach_tiles.py`, tiles 147–198 of `iso_basic`, take 1 of each picture,
+  each 64×64 picture four tiles in the tileset's format): terrains `mud`, `pale_mud`, `marsh`,
+  `swamp_moss`, `black_water`, `channel` (black water you can walk: the fleet's lane), `clay`,
+  `boardwalk` (planks on stilts), `moss`, `swamp_grass`, `roots`, `torn_earth`, `lunhaven_stone`,
+  `white_water` (a recolour of the river, placeholder); props `reeds`, `ferns`, `lily_pads`,
+  `canoe`, `drift_log`, `lantern`, `planks`.
+- **Buildings and trees** (`assets/props/tidereach/`, sprite decor): the Council of Tides' round hall
+  TR-08-4, the Guild Station TR-08-3, stilt houses TR-08-1/2/6/17, huts TR-08-5/13, the Ark
+  TR-08-7, the Weaver's Fall TR-08-12, caves TR-08-16 (dungeon mouths), the Sunstone pump TR-08-9,
+  steamboats TR-08-10, crates TR-08-11; trees ZR-02-9/10, TR-03-6/7/8/10, glowing black trees
+  TR-04-1…4, canopy giants TR-04-5…8 (one tile each, centred with `art_offset`).
+- **Maps** (`tools/once/make_tidereach_zones.py`, then `bake_tidereach_rows.gd` and the edge strips;
+  edit the files now), all region Tidereach:
+
+  | Map | Size | What | Levels | Links |
+  |-----|------|------|--------|-------|
+  | Black-water Run | 72×48 | the grey river out of Deepcut turning black; the fleet's lane, two bridges | 20–22 | Deepcut's south edge (offset +3), Lunhaven |
+  | Lunhaven (town) | 64×64 | the capital on stilts: five isles on white and black water, boardwalks | — | north, east, west, south |
+  | River Lowlands | 80×64 | the pump line, slimes, alligators, hornets | 22–25 | Lunhaven, Weaverfall, the Cleared Lands |
+  | Weaverfall (town) | 48×48 | canopy village under a waterfall, three Guild pumps | — | the Lowlands, Canopy Walk |
+  | Canopy Walk | 64×56 | boardwalks over a black mire between giant trees, three hornet nests | 26–29 | Weaverfall |
+  | Moonwave Estuary | 72×56 | wrecked steamboats, harpies, jaguars; the Drowned Dig's cave | 28–30 | Lunhaven, the Drowned Dig (door) |
+  | Moonwater Lagoon | 64×64 | the jaguar order's island camp; the Moon Tide's cave | 29–31 | Lunhaven, Glowfen Ponds, Ark Landing, the Moon Tide (door) |
+  | Ark Landing (town) | 32×32 | the holdouts' beach, the Ark in the water | — | the lagoon |
+  | Glowfen Ponds | 64×56 | black ponds, glowing trees, spitters | 30–33 | the lagoon |
+  | The Cleared Lands | 64×64 | jungle torn down for the pump works, tidecallers | 31–34 | the Lowlands |
+  | The Drowned Dig (dungeon) | 60×44 | the sunken Guild station; the Mother's Pool | 34–36 | the estuary; needs 2-07 |
+  | The Moon Tide (dungeon) | 48×40 | the jaguar order's tide caves (no quest yet) | 35–36 | the lagoon; needs 2-07 |
+
+  North borders get edge strips, the Heartland pieces standing in (Lunhaven's borders are open
+  river and the dungeons' cave walls: none there). A test (`tests/unit/test_spawn_cap.gd`)
+  checks no map can hold more than 29 enemies: its spawns, plus what each summoner can have
+  out and what each splitter leaves.
+- **Creatures** (`tools/once/make_tidereach_sheets.py` cuts the art-drafts frames: SE and NE drawn,
+  SW and NW mirrored; `tools/once/make_tidereach_enemies.py` writes the data):
+
+  | Enemy | Lv | Art | Abilities |
+  |-------|----|-----|-----------|
+  | Moon Jaguar | 26 | EN-05-1 | Moon Rake (cone), Moon Pounce (a leap beside you, 0.67 s mark) |
+  | Swamp Alligator | 22 | TR-03-11 | Snap (cone), Tail Sweep (ring 1.8, knockback, 0.64 s) |
+  | Glowfen Spitter | 30 | AN-02-6 | Crystal Spit (projectile); burrows and bursts up under you |
+  | Mire Slime / Slimelet | 23 / 22 | the New Creatures slime | Lunge Slam, Mire Lash (a 4-tile line, slows), Bog Puddle (a zone); **splits into two slimelets** when it dies (`EnemyDef.split_into`, `split_count`) |
+  | Giant Hornet / Nest | 27 / 28 | placeholders | Sting (with venom); the nest is **rooted** (`EnemyDef.rooted`: never moves, still fights), calls up to 4 hornets, Swarm round it |
+  | Crown Harpy | 30 | placeholder | flies; Talons, Crown Dive (a marked dash) |
+  | Jaguar Order Warrior / Moonseer | 25 | the hero's sprite recoloured | Moon Blade, Moon Pounce (flanker) / Moon Bolt (kiter) |
+  | Sunburnt Tidecaller | 31 | the hero's sprite recoloured | Burning Tide, Tide Crash (a marked circle) |
+  | **The Riverwyrm** (elite, dungeon boss) | 36 | the BO-03-1 still | River Bite (cone 2.2, 0.8 s), Tidal Surge (a 7-tile lane, 1 s, knockback), dives and rises under a hero (stun 1.5 s), calls slimelets, Mother's Fury below 25%; HP 9,500 solo, +45% per extra hero |
+
+  People and companions: the Healer Frog (TR-02-3) and the Ark Turtle (TR-03-5) are animated NPCs.
+  New faction Tidereach (sea green).
+- **Quests** (`tools/once/make_act2_quests.py`; every line in `content/dialogue/act2.json`, loaded
+  after act1.json: dialogue now reads every file in `content/dialogue/`):
+
+  | Quest | Lv | Giver → hand-in | Objectives | XP |
+  |-------|----|-----------------|------------|----|
+  | 2-01 Down the River | 20 | Caedan (Crossing) → Factor Pell | escort the Guild Fleet down Black-water Run; reach Lunhaven | 2,300 |
+  | 2-02 A House Divided | 21 | Pell → Sela | hear Councillor Oru and Elder Naia (her grandchildren bend weaker; the tidesong) | 2,300 |
+  | 2-03 The First Burn | 22 | Sela → Headwoman Ilo | 5 Mire Slimes on the pump line; start Weaverfall's 3 pumps | 3,000 |
+  | 2-04 Jaguars at Night | 23 | Ilo → Ilo | claw marks at the pumps; 4 warriors, 2 moonseers | 3,900 |
+  | 2-05 Beasts Follow the Smoke | 25 | Ilo → Sela | 4 harpies, 4 moon jaguars, 3 wrecks; Sela's hunch | 4,600 |
+  | 2-06 The Holdouts: Enforce the Deal | 28 | Pell → Pell | the terms to Grandmother Ysel; 5 warriors, 2 moonseers on the lagoon | 4,800 |
+  | 2-06 The Holdouts: Stand Firm | 28 | Ysel → Ysel | 5 Sunburnt Tidecallers; tell Oru | 4,800 |
+  | 2-07 The Drowned Dig | 31 | Sela → Sela | reach the Mother's Pool; kill the Riverwyrm; ends Act II | 6,000 |
+
+  - **The choice:** the two 2-06 quests shut each other out (`QuestDef.excludes`; refused as
+    "You chose the other path"); 2-07 needs either (`QuestDef.prerequisites_any`).
+  - **Coming soon:** Frogkeeper Mossa (The Last Healer Frogs) and Kade of the Black Fish say so
+    in their greetings.
+  - **End of Act II:** the end-of-act screen ("Act II: The River Wars"), back to Lunhaven, world
+    flag `act2_complete`, `records.acts` [1, 2].
+  - **Levels:** the scripted playthrough (`tests/integration/test_act2_playthrough.gd`, after a full
+    Act I) earns 44,267 XP solo and 43,081 for four, from level 20 to 36.
+- Act I fixes found on the way: Brann's line in the shaft (the miners died, as the World Bible says),
+  the end-of-act line for Act I (Millbrook's farms, not medicine).
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -4278,6 +4362,20 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-09 | Act II, Tidereach (Part 2): 12 maps, creatures, human enemies, the Riverwyrm, quests 2-01 to 2-07 at levels 20-36 (about 44,000 XP), coming-soon hooks, a check that a map holds under 30 enemies | User brief and the World Bible's Act II. See **Act II: Tidereach**. My decisions are in the next rows. |
+| 2026-12-09 | Tidereach is reached through Deepcut's south edge (the grey river flows down into Black-water Run) | Mine, from "the grey water flows down from Bedrun". The old Tidereach Shore test zone stays as it was. |
+| 2026-12-09 | Map sizes 32-80 tiles; enemies 9-14 per wild map | Mine, inside the brief's 32-125 and under 30. |
+| 2026-12-09 | The towns: Lunhaven the capital (Council, Guild Station, Sela, Pell, Oru, Naia, a trader), Weaverfall the willing village (2-03, 2-04), Ark Landing the holdouts' village (2-06) | Mine, from the artboard's town list and the Bible's quests. |
+| 2026-12-09 | 2-06's choice as two quests that shut each other out, either one opening 2-07 | Mine: the quest system had no branching; both paths give the same XP and lead on. |
+| 2026-12-09 | People's names: Pilot Jory, Guild Factor Pell, Councillor Oru, Elder Naia, Weir the Trader, Headwoman Ilo, Tamo, Grandmother Ysel, Little Pim, Frogkeeper Mossa, Kade of the Black Fish | Mine (Sela and the Council of Tides from the Bible). |
+| 2026-12-09 | Enemy kits and numbers (stats about 55 HP, 1.6 attack, 1.1 defence per level) | Mine, first numbers for playtesting. |
+| 2026-12-09 | The jaguar order and the tidecallers use the hero's sprite recoloured; the hornets and harpies are placeholder shapes; the Riverwyrm is its still | Mine: no art yet (missing-art rows). |
+| 2026-12-09 | The Glowfen Spitter (AN-02-6) burrows like the wyrms (its rise played backwards to go down); AN-02-7 (the red salamander, NE only) isn't used | Mine. |
+| 2026-12-09 | Mire Slime splits into two slimelets (new `EnemyDef.split_into`); the hornet nest is `rooted` (new: fights without moving; `immobile` ones still wait for an encounter) | Mine, from the bestiary ("splits on death") and the nest. |
+| 2026-12-09 | Dialogue loads every JSON file in `content/dialogue/` (act1.json, then act2.json) | Mine: one file per act. |
+| 2026-12-09 | Rewards: gold and potions only for Act II | Mine: no Tidereach gear exists yet. |
+| 2026-12-09 | The Moon Tide dungeon opens with 2-07, enemies only, no quest | Mine: the 12th map; its story is for later. |
+| 2026-12-09 | Brann's shaft line rewritten: the miners died (Part 1 had them alive) | The World Bible ("the miners went silent because they are dead"). |
 | 2026-12-09 | Act I rework Part 1: Act I at levels 10-20; Solo / Multiplayer characters (Multiplayer at level 10 with the kit's growth); the Hollow never touches humans (the Silent Shaft has Hollowed Wyrms and the Earth Golem; 1-05's raiders are wolves and boars); Brann survives; quest rewards kept, XP retuned | User brief. See **Act I rework, Part 1**. My decisions are in the next rows. |
 | 2026-12-09 | Solo level-1 characters can't handle Act I's level-10 content yet | User brief: noted; an Act Zero (levels 1-10) later. |
 | 2026-12-09 | Multiplayer stats: a level-1 hero levelled to 10 wearing its starting kit (and its learning scroll), Mastery growth left out, no AP | Mine: "the kit's levelled stats". |

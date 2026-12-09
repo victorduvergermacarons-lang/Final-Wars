@@ -57,11 +57,18 @@ func _edge_tiles(z: ZoneDef, side: Vector2i) -> Array:
 
 # --- The map --------------------------------------------------------------------
 
+const TIDEREACH_ZONES := [&"blackwater_run", &"lunhaven", &"river_lowlands", &"weaverfall", &"canopy_walk",
+		&"moonwave_estuary", &"moonwater_lagoon", &"ark_landing", &"glowfen_ponds", &"cleared_lands",
+		&"drowned_dig", &"moon_tide"]
+
+
 func test_every_zone_has_its_region_and_music() -> void:
 	var expect := {&"town": Regions.Id.HEARTLAND, &"crossing": Regions.Id.HEARTLAND, &"greenfields": Regions.Id.HEARTLAND,
 			&"wilds": Regions.Id.HEARTLAND, &"deepcut_road": Regions.Id.BEDRUN, &"deepcut": Regions.Id.BEDRUN,
 			&"windsteppe": Regions.Id.VAEL, &"tidereach_shore": Regions.Id.TIDEREACH,
 			&"silent_shaft": Regions.Id.BEDRUN}
+	for id in TIDEREACH_ZONES:
+		expect[id] = Regions.Id.TIDEREACH
 	assert_eq(db.zones.size(), expect.size(), "every zone is listed here")
 	for id in expect:
 		assert_eq(db.zones[id].region, expect[id], "%s is in %s" % [id, Regions.display_name(expect[id])])
@@ -146,7 +153,7 @@ func test_the_crossing_is_the_hub() -> void:
 	for id in [&"town", &"deepcut_road", &"windsteppe"]:
 		assert_true(links.call(&"crossing").has(id), "the Crossing leads to %s" % id)
 	assert_eq(links.call(&"deepcut_road"), [&"crossing", &"deepcut"])
-	assert_eq(links.call(&"deepcut"), [&"deepcut_road"])
+	assert_eq(links.call(&"deepcut"), [&"deepcut_road", &"blackwater_run"])
 	assert_eq(links.call(&"windsteppe"), [&"crossing"])
 	for id in [&"greenfields", &"wilds", &"crossing"]:
 		assert_true(links.call(&"town").has(id), "Millbrook still leads to %s" % id)
@@ -202,7 +209,7 @@ func test_players_can_be_in_different_zones() -> void:
 	events = world.advance(0.2)
 	for e in events:
 		assert_has([&"crossing", &"greenfields", &"town", &"windsteppe", &"deepcut", &"deepcut_road",
-				&"wilds", &"tidereach_shore"], e.zone)
+				&"wilds", &"tidereach_shore"] + TIDEREACH_ZONES, e.zone)
 	# Ann carries on east to Deepcut while Bob comes back: zones fill and empty.
 	world.move_hero(ann.id, &"crossing", Vector2i(37, 19))
 	assert_true(_walk(ann, Vector2i(39, 19)))
