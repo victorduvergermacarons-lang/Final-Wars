@@ -87,3 +87,13 @@ func test_art_sheets_have_four_rows() -> void:
 		for anim in art.sheets:
 			var tex: Texture2D = art.sheets[anim]
 			assert_eq(tex.get_height(), art.frame_size.y * 4, "%s %s" % [id, anim])
+
+
+## Playtest 2026-12-08 (PT-48): alligators lie in wait and notice heroes from 6 tiles.
+func test_the_swamp_alligator_notices_heroes_from_six_tiles() -> void:
+	var def: EnemyDef = ContentDB.enemies[&"swamp_alligator"]
+	assert_eq(def.aggro_radius, 6.0)
+	var e := world.add_enemy(def, Vector2i(15, 20))
+	hero.move.place(Vector2i(10, 20))
+	_run(1.0)
+	assert_true(e.threat.has(hero.id), "a hero 5 tiles away is noticed")

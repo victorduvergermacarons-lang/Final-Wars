@@ -274,7 +274,7 @@ for lid, g in (("moon_jaguar", (14, 30)), ("swamp_alligator", (12, 26)), ("glowf
 enemy("moon_jaguar", "Moon Jaguar", 26, stats(26, 1300, atk=1.0, eva=10), ["jaguar_rake", "moon_pounce"], 330, 6,
       "aggro_radius = 6\nleash_radius = 22\ncollider_radius = 0.4\nmove_speed = 3.4\nweight = 1", "moon_jaguar")
 enemy("swamp_alligator", "Swamp Alligator", 22, stats(22, 1500, atk=1.05, pdef=1.4), ["gator_snap", "gator_roll"], 280, 5,
-      "aggro_radius = 4\nleash_radius = 18\ncollider_radius = 0.45\nmove_speed = 2.2\nweight = 2", "swamp_alligator")
+      "aggro_radius = 6\nleash_radius = 18\ncollider_radius = 0.45\nmove_speed = 2.2\nweight = 2", "swamp_alligator")
 enemy("glowfen_spitter", "Glowfen Spitter", 30, stats(30, 1250, mag=1.1, mdef=1.4), ["crystal_spit"], 370, 6,
       "behavior = 1\nkeep_away_distance = 3\naggro_radius = 7\nleash_radius = 20\ncollider_radius = 0.4\nmove_speed = 1.6\n"
       "burrow_cooldown = 9.0\ntunnel_speed = 3.5", "glowfen_spitter", {"emerge_ability": "abilities/spitter_emerge"})
