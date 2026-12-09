@@ -1,5 +1,5 @@
 {
- "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07. AN-07: jaguar from AN-06-6 mirrored (reference/creatures/jaguar_se.png); its and the anteater's north-east animations follow in AN-08 once AN-07-1/2 exist. AN-08: the heavy jaguar of AN-07 lost its rosettes and blue eyes, so the jaguar is animated from the EN-05-1 turns instead; AN-07-1/2 turns failed (two tails; anteater still facing east), so the anteater's north-east view is drawn fresh. AN-09 (Dec 8): Ashbark Colossus animated from the bark version's SE/NE frames; alligator re-animated from TR-03-11 mirrored and column-sheared to the 2:1 grid slope; new grid-aligned bases for its NE view and for the healer frog. AN-10: alligator NE from AN-09-18; frog from AN-09-25 (SE) and AN-09-22 (NE), padded to 48x48 for the hop. 2026-12-09: art for the Act I rework and Tidereach implementation prompt (Project doc claude/act1-tidereach-implementation-prompt.md): CL-08 Bedrun edges, CL-09 Tidereach edges, TR-08 buildings and machinery, TR-09 Drowned Dig kit, EN-09 human enemies, NP-12 Tidereach NPCs, OP-01 opening panels, wagon and campfire, FX-17 Sunstone burn; EN-06 (crown harpy) gets its animations once approved. 2026-12-09 (2): TR-08-1 to 6 drawn new instead of editing the Heartland house blocks (user: those edits weren't good enough); pose previews: an approved character still now gets one key-pose still per animation first, and each animation (and the 8 directions) waits for its pose to be approved (user request).",
+ "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-08: AN-06, Tidereach creature animations (user request): bases first (moon jaguar redone from the approved EN-05-1 because AN-03-2 looked like a scrawny cat; north-east turns of the anteater, Riverwyrm and hornet), then the animations from the chosen bases in AN-07. AN-07: jaguar from AN-06-6 mirrored (reference/creatures/jaguar_se.png); its and the anteater's north-east animations follow in AN-08 once AN-07-1/2 exist. AN-08: the heavy jaguar of AN-07 lost its rosettes and blue eyes, so the jaguar is animated from the EN-05-1 turns instead; AN-07-1/2 turns failed (two tails; anteater still facing east), so the anteater's north-east view is drawn fresh. AN-09 (Dec 8): Ashbark Colossus animated from the bark version's SE/NE frames; alligator re-animated from TR-03-11 mirrored and column-sheared to the 2:1 grid slope; new grid-aligned bases for its NE view and for the healer frog. AN-10: alligator NE from AN-09-18; frog from AN-09-25 (SE) and AN-09-22 (NE), padded to 48x48 for the hop. 2026-12-09: art for the Act I rework and Tidereach implementation prompt (Project doc claude/act1-tidereach-implementation-prompt.md): CL-08 Bedrun edges, CL-09 Tidereach edges, TR-08 buildings and machinery, TR-09 Drowned Dig kit, EN-09 human enemies, NP-12 Tidereach NPCs, OP-01 opening panels, wagon and campfire, FX-17 Sunstone burn; EN-06 (crown harpy) gets its animations once approved. 2026-12-09 (2): TR-08-1 to 6 drawn new instead of editing the Heartland house blocks (user: those edits weren't good enough); pose previews: an approved character still now gets one key-pose still per animation first, and each animation (and the 8 directions) waits for its pose to be approved (user request). TR-08-1 to 6 (user request): wood and reed, round, low and wide.",
  "kinds": {
   "plain": {
    "size": [
@@ -11031,13 +11031,13 @@
    "act": "Act II",
    "prompts": [
     {
-     "subject": "Pixel art building: A Tidereach river house on tall wooden stilts above shallow water: woven reed and dark wood walls, a steep palm-leaf thatched roof, a small porch with a ladder, a moon lantern. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 3x3 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
+     "subject": "Pixel art Tidereach building: A Tidereach river house on tall wooden stilts above shallow water: woven reed and dark wood walls, a low palm-leaf thatched roof, a small porch with a ladder, a moon lantern. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low and wide rather than tall, under a broad domed or conical thatched roof that overhangs far past the walls. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 3x3 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
      "kind": "plain",
      "size": [
       112,
       128
      ],
-     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour",
+     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour, stone, brick, square building, tall tower, chimney",
      "rotate": false,
      "animations": [],
      "extra": {
@@ -11046,13 +11046,13 @@
      }
     },
     {
-     "subject": "Pixel art building: A Tidereach family house on stilts: pale bamboo walls, a broad curved roof of layered palm leaves, carved wave patterns on the beams, fishing nets drying on the rail. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 3x3 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
+     "subject": "Pixel art Tidereach building: A Tidereach family house on stilts: pale bamboo walls on short stilts, a broad curved roof of layered palm leaves, carved wave patterns on the beams, fishing nets drying on the rail. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low and wide rather than tall, under a broad domed or conical thatched roof that overhangs far past the walls. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 3x3 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
      "kind": "plain",
      "size": [
       112,
       128
      ],
-     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour",
+     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour, stone, brick, square building, tall tower, chimney",
      "rotate": false,
      "animations": [],
      "extra": {
@@ -11061,13 +11061,13 @@
      }
     },
     {
-     "subject": "Pixel art building: The Healing Houses of Lunhaven: a long airy hall on thick stilts, white and teal painted wood, a layered green-tiled roof, open sides with hanging curtains, herb pots and water basins along the veranda. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 6x7 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
+     "subject": "Pixel art Tidereach building: The Healing Houses of Lunhaven: a wide round airy hall on thick stilts, white and teal painted wood, a broad layered thatched roof, open sides with hanging curtains, herb pots and water basins along the veranda. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low and wide rather than tall, under a broad domed or conical thatched roof that overhangs far past the walls. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 6x7 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
      "kind": "plain",
      "size": [
       240,
       232
      ],
-     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour",
+     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour, stone, brick, square building, tall tower, chimney",
      "rotate": false,
      "animations": [],
      "extra": {
@@ -11076,13 +11076,13 @@
      }
     },
     {
-     "subject": "Pixel art building: The hall of the Council of Tides: a grand hall on stilts and giant lily pads, dark lacquered wood with silver moon and wave carvings, a tall layered roof of green tiles, wide steps down to the water. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 5x7 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
+     "subject": "Pixel art Tidereach building: The hall of the Council of Tides: a grand round hall on stilts and giant lily pads, dark lacquered wood with silver moon and wave carvings, a broad low domed roof of layered palm thatch, wide steps down to the water. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low and wide rather than tall, under a broad domed or conical thatched roof that overhangs far past the walls. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 5x7 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
      "kind": "plain",
      "size": [
       240,
       240
      ],
-     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour",
+     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour, stone, brick, square building, tall tower, chimney",
      "rotate": false,
      "animations": [],
      "extra": {
@@ -11091,13 +11091,13 @@
      }
     },
     {
-     "subject": "Pixel art building: A small canopy hut for Weaverfall: woven vine and bark walls, a round leaf roof, rope ties, built on a platform among tree branches. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 2x2 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
+     "subject": "Pixel art Tidereach building: A small canopy hut for Weaverfall: woven vine and bark walls, a round leaf roof, rope ties, built on a platform among tree branches. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low and wide rather than tall, under a broad domed or conical thatched roof that overhangs far past the walls. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 2x2 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
      "kind": "plain",
      "size": [
       80,
       96
      ],
-     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour",
+     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour, stone, brick, square building, tall tower, chimney",
      "rotate": false,
      "animations": [],
      "extra": {
@@ -11106,13 +11106,13 @@
      }
     },
     {
-     "subject": "Pixel art building: A Floor Guild relief station on stilts: timber and riveted iron walls painted Guild blue, a squat brass boiler with a glowing gold Sunstone furnace door, a short smoking chimney, pipes running down into the water. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 3x3 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
+     "subject": "Pixel art Tidereach building: A Floor Guild relief station on stilts: round timber walls painted Guild blue, a squat brass boiler with a glowing gold Sunstone furnace door, a short smoking chimney, pipes running down into the water. Built of wood, reed and woven palm leaf, no stone; a round or oval plan with curved walls, low and wide rather than tall, under a broad domed or conical thatched roof that overhangs far past the walls. Seen from high above at the game's three-quarter isometric 2:1 angle (ground tiles are 32x16 diamonds, a person is 32 px tall), the building's footprint is 3x3 tiles, its base a clean isometric diamond with straight edges. Soft shading, light from top-left, limited palette, no dark outline, transparent background, no ground tile under it.",
      "kind": "plain",
      "size": [
       112,
       128
      ],
-     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour",
+     "negative": "dark outline, black outline, side view, front view, ground tile, grass base, text, frame, sky, background colour, stone, brick, square building, tall tower",
      "rotate": false,
      "animations": [],
      "extra": {
