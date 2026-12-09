@@ -207,3 +207,16 @@ func test_the_controls_tab_scrolls() -> void:
 		assert_true(PadNavigation.scroll_text(text, 80.0), "it scrolls down")
 	else:
 		pass_test("all of it fits on this screen")
+
+
+func test_the_ability_wheel_hides_while_the_book_is_open() -> void:
+	# Playtest 2026-12-08: the wheel covered the bag page's corner.
+	await wait_process_frames(2)
+	assert_true(hud.ability_wheel().visible, "shown with the book closed")
+	hud.inventory_window.visible = true
+	await wait_process_frames(2)
+	assert_true(hud.book.visible)
+	assert_false(hud.ability_wheel().visible, "hidden while the book is open")
+	hud.inventory_window.visible = false
+	await wait_process_frames(2)
+	assert_true(hud.ability_wheel().visible, "back once it closes")

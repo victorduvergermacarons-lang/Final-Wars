@@ -35,7 +35,9 @@ func _hero() -> Hero:
 
 func _process(_delta: float) -> void:
 	var hero := _hero()
-	var on := hero != null and ElementKits.is_test_mode(hero, hud.client.kit_mode)
+	# hidden while the menu book is open, like the wheel (playtest 2026-12-08)
+	var on := hero != null and ElementKits.is_test_mode(hero, hud.client.kit_mode) \
+			and not hud.book.visible
 	if visible != on:
 		visible = on
 	if not on:

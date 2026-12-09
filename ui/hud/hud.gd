@@ -610,6 +610,10 @@ func _update_book() -> void:
 		if w.visible and w != _open_menu:
 			_close_menu(w)
 	book.visible = _open_menu != null
+	# The ability wheel (with its ultimate, passives and notes) hides while the book is
+	# open: it covered the bag page's corner (playtest 2026-12-08).
+	if _action_bar != null:
+		_action_bar.visible = not book.visible
 	if book.visible:
 		book.page_art = (_open_menu as BookSpread).page_art
 		var order := _page_order()
