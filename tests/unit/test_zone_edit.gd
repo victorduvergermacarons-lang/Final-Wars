@@ -165,6 +165,9 @@ func test_tidy_drops_legend_letters_nothing_uses() -> void:
 
 func test_the_check_finds_a_walled_in_graveyard() -> void:
 	assert_eq(Array(ZoneCheck.problems(edit.zone, edit.grid)), [])
+	# Millbrook's graveyard sits by the well among the hero spawns since 2026-12-09:
+	# wall in a graveyard away from them (the old spot by the healer's hut).
+	edit.zone.graveyards = [Vector2i(3, 26)] as Array[Vector2i]
 	var g: Vector2i = edit.zone.graveyards[0]
 	var ring: Array[Vector2i] = []
 	for p in edit.brush(g, 3):

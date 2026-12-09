@@ -24,6 +24,9 @@ var rng := RandomNumberGenerator.new()
 
 ## Music state: the track playing (null = none), the context asked for, the bond.
 var current_track: MusicTrackDef = null
+## A track playing once (play_once), and the zone it plays in; null = none.
+var once_track: MusicTrackDef = null
+var _once_zone: StringName = &""
 var context: int = -1
 var bond: float = 1.0
 var region: int = -1
@@ -216,14 +219,45 @@ func set_context(ctx: int, p_bond: float = 1.0, p_region: int = -1, p_zone: Stri
 	context = ctx
 	bond = p_bond
 	region = p_region
+	if once_track != null:
+		if p_zone == _once_zone:
+			return # the one-off track plays to its end first
+		once_track = null # left the zone: back to the usual music
 	var pick := pick_track(ctx, p_bond, p_region, p_zone)
 	if pick.keep:
 		return
 	_switch_to(pick.track)
 
 
-func _switch_to(track: MusicTrackDef) -> void:
-	if track == current_track:
+## Plays track `track_id` once, not looped, over whatever plays in zone `zone_id`
+## (ZoneDef.arrival_music: Millbrook's first arrival); the zone's own music comes
+## back when it ends, or at once if the hero leaves the zone. False if the track
+## or its file is missing.
+func play_once(track_id: StringName, zone_id: StringName) -> bool:
+	var track: MusicTrackDef = null
+	for t in tracks:
+		if t.id == track_id and _has_file(t):
+			track = t
+	if track == null:
+		return false
+	_once_zone = zone_id
+	_switch_to(track, true)
+	once_track = track
+	return true
+
+
+## The one-off track has played to its end: the next set_context() picks the
+## zone's music again.
+func once_finished() -> void:
+	if once_track == null:
+		return
+	once_track = null
+	current_track = null
+	_fade_target[_active] = 0.0
+
+
+func _switch_to(track: MusicTrackDef, once := false) -> void:
+	if track == current_track and not once:
 		return
 	current_track = track
 	# The old track fades out on its player; the new one fades in on the other.
@@ -231,6 +265,13 @@ func _switch_to(track: MusicTrackDef) -> void:
 	if track == null:
 		return
 	var stream := _music_stream(track)
+	if stream != null and once:
+		# A copy, so the shared stream keeps looping wherever the track plays normally.
+		stream = stream.duplicate()
+		if stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = false
+		elif stream is AudioStreamMP3:
+			(stream as AudioStreamMP3).loop = false
 	if stream == null:
 		return
 	_active = 1 - _active
@@ -272,6 +313,8 @@ func step(delta: float) -> void:
 		p.volume_db = music_db(_fade[i], track_db)
 		if _fade[i] <= 0.0 and _fade_target[i] <= 0.0 and p.playing:
 			p.stop()
+	if once_track != null and _players.size() == 2 and not _players[_active].playing:
+		once_finished()
 
 
 ## The volume a music player gets at fade level `fade` (0..1).

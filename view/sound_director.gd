@@ -153,6 +153,9 @@ func _on_events(events: Array) -> void:
 	var me: int = session.local_hero_id
 	for e in events:
 		match e.type:
+			"arrival_music":
+				# The party's first arrival (ZoneDef.arrival_music): the track once.
+				Audio.play_once(StringName(e.track), StringName(e.zone))
 			"cast_start":
 				_started[e.source] = e.ability
 				_play_on(catalog.cast_key(e.ability, _enemy_id(e.source)), _actor(e.source))

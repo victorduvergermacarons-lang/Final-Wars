@@ -146,6 +146,48 @@ func test_the_zones_have_what_the_brief_asks_for() -> void:
 		assert_true(cliff and high, "%s uses height: cliffs %s, high ground %s" % [id, cliff, high])
 
 
+## Walking the Road to Deepcut never pulls an enemy (2026-12-08 playtest): every
+## spawn, and every patrol point, is farther from every road tile (path or ford)
+## than its aggro radius plus a margin of 2 tiles, and stands on walkable ground
+## reachable from the road.
+const ROAD_AGGRO_MARGIN := 2
+
+
+func test_enemies_on_the_road_to_deepcut_stay_out_of_aggro_range_of_the_road() -> void:
+	var z: ZoneDef = db.zones[&"deepcut_road"]
+	var grid := GridModel.from_zone(z)
+	var road: Array[Vector2i] = []
+	for y in z.terrain_rows.size():
+		for x in z.get_width():
+			if z.terrain_at(Vector2i(x, y)) in ["path", "ford"]:
+				road.append(Vector2i(x, y))
+	assert_gt(road.size(), 100, "the road")
+	assert_gt(z.enemy_spawns.size(), 0)
+	for s in z.enemy_spawns:
+		var points: Array[Vector2i] = [s.tile]
+		points.append_array(s.patrol)
+		for p in points:
+			var nearest := 1 << 30
+			for r in road:
+				nearest = mini(nearest, GridModel.distance(p, r))
+			assert_gt(nearest, s.enemy.aggro_radius + ROAD_AGGRO_MARGIN,
+					"%s at %s is %d tiles from the road (aggro %d)" % [s.enemy.id, p, nearest, s.enemy.aggro_radius])
+			assert_true(grid.is_walkable(p), "%s stands on walkable ground at %s" % [s.enemy.id, p])
+			var path := Pathfinder.find_path(grid, road[0], p, 2, {}, -1, 20000)
+			assert_false(path.is_empty(), "%s at %s can be reached from the road" % [s.enemy.id, p])
+
+
+## Greenfields, through Millbrook's east (screen south-east) side, sits between
+## Millbrook's fields (10) and farms (14): no level-1 wolves there any more.
+func test_greenfields_enemies_fit_their_place_beside_millbrook() -> void:
+	for s in db.zones[&"greenfields"].enemy_spawns:
+		var lv: int = s.level if s.level > 0 else s.enemy.level
+		if s.enemy.elite:
+			assert_gte(lv, 14, "%s, an elite" % s.enemy.id)
+			continue
+		assert_between(lv, 10, 14, "%s at %s is level %d" % [s.enemy.id, s.tile, lv])
+
+
 func test_the_crossing_is_the_hub() -> void:
 	var links := func(id: StringName) -> Array:
 		return db.zones[id].edges.map(func(e): return e.to_zone)
@@ -268,18 +310,29 @@ func test_released_heroes_respawn_at_the_crossing_shrine() -> void:
 		world.remove_hero(h.id)
 
 
-func test_millbrook_and_greenfields_keep_their_own_graveyards() -> void:
+func test_millbrook_keeps_its_graveyard_and_greenfields_sends_you_there() -> void:
 	var h := _hero("Local")
 	h.die()
 	world.submit(h.id, {"type": "release"})
 	world.step()
 	assert_eq(_zone_id(h), &"town")
-	assert_eq(h.tile(), world.zone(&"town").zone.graveyards[0], "by the healer's hut")
+	var grave: Vector2i = world.zone(&"town").zone.graveyards[0]
+	assert_eq(h.tile(), grave)
+	# By the village well, not among the farm wolves (2026-12-08 playtest).
+	var well: ZoneDecor = null
+	for d in db.zones[&"town"].decor:
+		if d.label == "Village Well":
+			well = d
+	assert_not_null(well)
+	assert_lte(GridModel.distance(grave, well.tile), 2, "next to the village well")
+	for s in db.zones[&"town"].enemy_spawns:
+		assert_gt(GridModel.distance(grave, s.tile), s.enemy.aggro_radius + 4, "%s at %s is far from the graveyard" % [s.enemy.id, s.tile])
 	world.move_hero(h.id, &"greenfields", Vector2i(2, 25))
 	h.die()
 	world.submit(h.id, {"type": "release"})
 	world.step()
-	assert_eq(_zone_id(h), &"greenfields")
+	assert_eq(_zone_id(h), &"town", "Greenfields, south-east of Millbrook, sends you back to Millbrook")
+	assert_lte(GridModel.distance(h.tile(), grave), 1)
 
 
 func test_a_released_hero_leaves_the_fight_behind() -> void:
@@ -323,7 +376,8 @@ func test_music_switches_by_region_when_walking_between_regions() -> void:
 	game.start_solo(CharacterData.new_character("Listener", ContentDB.heroes[&"adventurer"]))
 	var session: LocalSession = game.session
 	await wait_process_frames(3)
-	assert_eq(Audio.current_track.id, &"town_millbrook", "Millbrook: its own track (town)")
+	# Millbrook: its own track, or the Crossing's song the world plays there once (item 36).
+	assert_has([&"town_millbrook", &"town_crossing"], Audio.current_track.id, "Millbrook's music")
 	# The Tidereach shore (debug goto) plays the water track.
 	session.send_intent({"type": "debug", "line": "goto tidereach_shore"})
 	await wait_physics_frames(4)

@@ -77,7 +77,45 @@ static func tracker_bbcode(hero: Hero, quests: Dictionary) -> String:
 			blocks.append("[color=%s][b]%s[/b][/color]\n[color=%s]• Return to %s[/color]" % [GOLD, def.title, GREEN, giver])
 		else:
 			blocks.append("[b]%s[/b]\n%s" % [def.title, objectives_bbcode(hero, def)])
+	blocks.append_array(next_main_lines(hero, quests))
 	return "\n".join(blocks)
+
+
+## With no main quest under way, where the story goes on: "Next: 1-04 Grain for
+## Deepcut / • Read the Guild Board in The Crossing" for each main quest the hero
+## can take now (2026-12-08 playtest: nothing pointed back to the Guild Board).
+static func next_main_lines(hero: Hero, quests: Dictionary) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var next: Array[QuestDef] = []
+	for def in quests.values():
+		if def.category != QuestDef.Category.MAIN:
+			continue
+		var st := QuestLog.status(hero, def)
+		if st in [QuestLog.Status.ACTIVE, QuestLog.Status.READY, QuestLog.Status.FAILED]:
+			return out
+		if st == QuestLog.Status.AVAILABLE:
+			next.append(def)
+	next.sort_custom(func(a, b): return a.title < b.title)
+	for def in next:
+		out.append("[color=%s][b]Next: %s[/b][/color]\n[color=%s]• %s[/color]" % [GOLD, def.title, GREY, where_to_start(def.giver)])
+	return out
+
+
+## "Talk to Maren Voss in Millbrook", "Read the Guild Board in The Crossing".
+static func where_to_start(npc_id: StringName) -> String:
+	var npc: NpcDef = ContentDB.npcs.get(npc_id)
+	var verb := "Talk to"
+	if npc != null and npc.kind == NpcDef.Kind.BOARD:
+		verb = "Read the"
+	elif npc != null and npc.kind == NpcDef.Kind.OBJECT:
+		verb = "Use the"
+	var text := "%s %s" % [verb, npc_name(npc_id)]
+	for zid in ContentDB.zones:
+		var z: ZoneDef = ContentDB.zones[zid]
+		for s in z.npcs:
+			if s.npc != null and s.npc.id == npc_id:
+				return "%s in %s" % [text, z.display_name]
+	return text
 
 
 ## Active and failed quests for the tracker and the log: main quests first, then

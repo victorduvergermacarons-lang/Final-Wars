@@ -61,6 +61,10 @@ extends Resource
 @export var music_context: MusicTrackDef.Context = MusicTrackDef.Context.EXPLORE
 ## The ambience loop key ("" = ambience_<id>; see SoundCatalog).
 @export var ambience: StringName = &""
+## A track (MusicTrackDef id) played once, not looped, the first time the party
+## arrives here: once per world, saved with the world's flags as
+## "arrival_music:<zone>" (Millbrook: the Crossing's song). &"" = none.
+@export var arrival_music: StringName = &""
 ## The zone's bond (0..1). Low bond will switch music to drained variants
 ## (AudioConfig.drained_bond_below); nothing lowers it yet.
 @export_range(0.0, 1.0) var bond: float = 1.0

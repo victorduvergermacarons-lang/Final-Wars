@@ -245,55 +245,55 @@ offset = 7
 [sub_resource type="Resource" id="Resource_83861"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("enemy_wolf")
-tile = Vector2i(10, 4)
+tile = Vector2i(14, 3)
 level = 13
 
 [sub_resource type="Resource" id="Resource_6d0w6"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("enemy_wolf")
-tile = Vector2i(13, 14)
+tile = Vector2i(22, 22)
 level = 13
 
 [sub_resource type="Resource" id="Resource_b6qtv"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("enemy_bandit_brute")
-tile = Vector2i(26, 3)
+tile = Vector2i(50, 3)
 level = 14
 
 [sub_resource type="Resource" id="Resource_rgft7"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("enemy_bandit_brute")
-tile = Vector2i(31, 11)
+tile = Vector2i(30, 15)
 level = 14
 
 [sub_resource type="Resource" id="Resource_nudu0"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("enemy_bandit_brute")
-tile = Vector2i(47, 13)
+tile = Vector2i(4, 3)
 level = 14
 
 [sub_resource type="Resource" id="Resource_ban33"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("6_y40la")
-tile = Vector2i(30, 25)
+tile = Vector2i(30, 23)
 level = 14
 
 [sub_resource type="Resource" id="Resource_q2cmb"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("6_y40la")
-tile = Vector2i(41, 24)
+tile = Vector2i(36, 22)
 level = 14
 
 [sub_resource type="Resource" id="Resource_py2ad"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("6_y40la")
-tile = Vector2i(17, 36)
+tile = Vector2i(17, 40)
 level = 14
 
 [sub_resource type="Resource" id="Resource_l65pf"]
 script = ExtResource("s_enemy_spawn")
 enemy = ExtResource("6_y40la")
-tile = Vector2i(48, 37)
+tile = Vector2i(52, 40)
 level = 14
 
 [sub_resource type="Resource" id="Resource_pwmr0"]

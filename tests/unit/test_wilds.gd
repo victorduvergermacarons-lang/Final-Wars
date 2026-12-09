@@ -50,7 +50,7 @@ func test_streams_puddles_and_dense_vegetation() -> void:
 	assert_gt(count.get("water", 0), 250, "winding streams")
 	assert_gt(count.get("light_water", 0), 60, "puddles")
 	var land: int = 64 * 64 - count.get("water", 0) - count.get("light_water", 0) - count.get("ford", 0) - count.get("path", 0)
-	var green: int = count.get("tall_grass", 0) + count.get("dense_grass", 0) + count.get("bush", 0)
+	var green: int = count.get("tall_grass", 0) + count.get("dense_grass", 0) + count.get("bush", 0) + count.get("thicket", 0)
 	assert_gt(float(green) / land, 0.6, "vegetation covers most of the land")
 
 

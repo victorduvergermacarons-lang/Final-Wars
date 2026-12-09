@@ -61,6 +61,8 @@ var _heroes := {} # id -> Hero
 var _enemies := {} # id -> Enemy
 ## Temporary enemies that died this tick, removed once it ends.
 var _remove_after_tick: Array[int] = []
+## Quest spawns (EnemySpawn.quest): [{"spawn": EnemySpawn, "enemy": id or 0}].
+var _quest_spawns: Array = []
 
 
 ## Removes an actor at the end of this tick (not mid-tick: loops walk the actors).
@@ -142,13 +144,12 @@ func _init(p_zone: ZoneDef, p_rules: CombatRules, rng_seed: int = 0, p_ids: IdSo
 	rng.seed = rng_seed
 	ctx = CombatContext.new(grid, rules, rng)
 	for spawn in zone.enemy_spawns:
-		var def := spawn.enemy
-		if spawn.level > 0 and spawn.level != def.level:
-			def = DebugCommands.at_level(def, spawn.level)
-		var enemy := add_enemy(def, spawn.tile)
-		enemy.level = def.level
-		enemy.patrol = spawn.patrol.duplicate()
-		enemy.respawn_seconds = spawn.respawn_seconds
+		if spawn.quest != &"":
+			_quest_spawns.append({"spawn": spawn, "enemy": 0})
+			continue
+		var enemy := _add_spawned(spawn)
+		if spawn.once and not zone.dungeon:
+			enemy.once_flag = once_flag(zone.id, spawn)
 	for spawn in zone.npcs:
 		add_npc(spawn.npc, spawn.tile, spawn.facing)
 	if zone.encounter != null:
@@ -332,6 +333,61 @@ func add_enemy(def: EnemyDef, tile: Vector2i) -> Enemy:
 	return enemy
 
 
+## An enemy from one of the zone's spawns, at the spawn's level, with its patrol.
+func _add_spawned(spawn: EnemySpawn) -> Enemy:
+	var def := spawn.enemy
+	if spawn.level > 0 and spawn.level != def.level:
+		def = DebugCommands.at_level(def, spawn.level)
+	var enemy := add_enemy(def, spawn.tile)
+	enemy.level = def.level
+	enemy.patrol = spawn.patrol.duplicate()
+	enemy.respawn_seconds = spawn.respawn_seconds
+	return enemy
+
+
+## The world flag that remembers a once-only spawn was killed (EnemySpawn.once).
+static func once_flag(zone_id: StringName, spawn: EnemySpawn) -> String:
+	return "cleared:%s:%s@%d,%d" % [zone_id, spawn.enemy.id, spawn.tile.x, spawn.tile.y]
+
+
+## ZoneDef.arrival_music: the first time in this world a hero is here, alive, past
+## the opening and out of combat, everyone here hears the track once (an
+## "arrival_music" event; the world flag keeps it from playing again).
+func _arrival_music() -> void:
+	if zone.arrival_music == &"" or zone.dungeon:
+		return
+	var flag := "arrival_music:%s" % zone.id
+	if world_flags.has(flag):
+		return
+	for h in heroes():
+		if h.alive and h.opening == 0 and not h.in_combat(now):
+			world_flags[flag] = true
+			emit({"type": "arrival_music", "zone": zone.id, "track": zone.arrival_music})
+			return
+
+
+## Once-only spawns killed in an earlier session (their flag came with the world's
+## save) leave; quest spawns come while a hero here needs them and go, out of
+## combat, when no one does (EnemySpawn.once / .quest).
+func _update_spawn_rules() -> void:
+	for enemy in enemies():
+		if enemy.once_flag != "" and enemy.state != Enemy.State.DEAD and enemy.threat.is_empty() \
+				and world_flags.has(enemy.once_flag):
+			remove_enemy(enemy.id)
+	for entry in _quest_spawns:
+		var spawn: EnemySpawn = entry.spawn
+		var def: QuestDef = quests.get(spawn.quest)
+		var wanted := heroes().any(func(h): return QuestLog.is_active(h, spawn.quest) \
+				and (def == null or not QuestLog.is_complete(h, def)))
+		var enemy: Enemy = _enemies.get(int(entry.enemy))
+		if wanted and enemy == null:
+			entry.enemy = _add_spawned(spawn).id
+		elif not wanted and enemy != null and enemy.state != Enemy.State.COMBAT \
+				and (enemy.state != Enemy.State.DEAD or now >= enemy.respawn_at):
+			remove_enemy(enemy.id)
+			entry.enemy = 0
+
+
 ## NPCs the story has moved on (NpcDef.gone_after_flag set in the world flags).
 func _remove_gone_npcs() -> void:
 	for npc in npcs():
@@ -440,6 +496,8 @@ func step() -> Array[Dictionary]:
 	var intents := _intents
 	_intents = []
 	_respawn_when_empty()
+	_update_spawn_rules()
+	_arrival_music()
 	for entry in intents:
 		_handle_intent(entry[0], entry[1])
 	_move_heroes()
@@ -3472,6 +3530,10 @@ func _on_death(actor: Actor) -> void:
 		enemy.threat.clear()
 		enemy.died_at = now
 		enemy.respawn_at = now + enemy.respawn_delay()
+		if enemy.once_flag != "":
+			# A once-only spawn (Millbrook's wildlife) is gone for good, for the world.
+			world_flags[enemy.once_flag] = true
+			enemy.temporary = true
 		if enemy.temporary:
 			# Spawned enemies don't respawn: they go once their corpse has faded.
 			enemy.respawn_at = now + (enemy.def.art.corpse_total() if enemy.def.art != null else 0.0)

@@ -23,25 +23,11 @@
 		"npc.hilda.greeting": "Welcome to Millbrook, traveler! I buy what you find out there and sell what you'll need to stay alive.",
 		"npc.innkeeper_bram.greeting": "Welcome to the Crossed Keys! Every road in the Heartland ends at my door sooner or later. Mind the Bedrun lads, they sing.",
 		"npc.maren.greeting": "Mind the old graveyard, child. The dead rest easy here — it's the living out east who worry me.",
-		"npc.maren_voss.about_caedan": {
-			"text": "Prince Caedan Ashvale. He's widely regarded as the greatest bending prodigy in a hundred years, having mastered all four elements. And he spends it founding a guild that digs wells.",
-			"next": "npc.maren_voss.about_caedan_2"
-		},
-		"npc.maren_voss.about_caedan_2": "He believes there's no hurt in Veyra that enough willing hands can't mend. He remembers every volunteer's name. Most days, I believe him.",
-		"npc.maren_voss.greeting": {
-			"text": "You came! Welcome to the Crossing. Every road in the Heartland ends here sooner or later, and so does every trouble.",
-			"choices": [
-				{
-					"text": "Tell me about Prince Caedan.",
-					"next": "npc.maren_voss.about_caedan"
-				}
-			]
-		},
 		"npc.maren_voss_field.about_fighting": {
 			"text": "You face your mouse pointer, and your abilities sit on the bar at the bottom: keys 1 to 0. Some run a timing bar: right-click on the green for a full hit, on the yellow for a sure crit.",
 			"next": "npc.maren_voss_field.about_fighting_2"
 		},
-		"npc.maren_voss_field.about_fighting_2": "When something winds up, step aside. Never stand in a red mark. And if you do fall, release: you'll wake by the healer's hut, none the worse but your pride.",
+		"npc.maren_voss_field.about_fighting_2": "When something winds up, step aside. Never stand in a red mark. And if you do fall, release: you'll wake by the village well, none the worse but your pride.",
 		"npc.maren_voss_field.about_guild": {
 			"text": "Prince Caedan's idea. Folk from every town, sworn to mend what's broken: wells, roads, bridges, fevers. We go where we're needed.",
 			"next": "npc.maren_voss_field.about_guild_2"
@@ -57,9 +43,18 @@
 				{
 					"text": "How do I fight?",
 					"next": "npc.maren_voss_field.about_fighting"
+				},
+				{
+					"text": "Tell me about Prince Caedan.",
+					"next": "npc.maren_voss_field.about_caedan"
 				}
 			]
 		},
+		"npc.maren_voss_field.about_caedan": {
+			"text": "Prince Caedan Ashvale. He's widely regarded as the greatest bending prodigy in a hundred years, having mastered all four elements. And he spends it founding a guild that digs wells.",
+			"next": "npc.maren_voss_field.about_caedan_2"
+		},
+		"npc.maren_voss_field.about_caedan_2": "He believes there's no hurt in Veyra that enough willing hands can't mend. He remembers every volunteer's name. Most days, I believe him.",
 		"npc.mine_board.greeting": "The Mine Board, nailed to a pit-prop. Bedrun work notices in ochre chalk, some half rubbed out by rain.",
 		"npc.reset_shrine.greeting": "You lay a hand on the warm stone. Every creature in the testing grounds returns to its pen at full strength, and every lingering effect fades.",
 		"npc.rowan.greeting": "The wolves of Greenfields grow bolder every week. If you can swing a blade, the town could use you.",
@@ -106,30 +101,30 @@
 		"npc.well_diggers.greeting": "We're the diggers. Point us at dry ground and keep the wolves off our backs.",
 		"quest.act1_01_guild_comes_to_millbrook.accept": "I'll clear the fields",
 		"quest.act1_01_guild_comes_to_millbrook.accepted": "Over the south bridge, then. Let them come to you, and step aside when they lunge.",
-		"quest.act1_01_guild_comes_to_millbrook.complete": "That's how it's done: clean, quick, nobody trampled. You didn't come all this way to pull turnips, did you? The Floor Guild is taking applicants at the Crossing, down the south road. Come and find me there. I'll put your names forward myself.",
+		"quest.act1_01_guild_comes_to_millbrook.complete": "That's how it's done: clean, quick, nobody trampled. You didn't come all this way to pull turnips, did you? The Floor Guild is taking applicants at the Crossing, down the south road. I'll put your names forward myself. Talk to me again when you're ready.",
 		"quest.act1_01_guild_comes_to_millbrook.decline": "Not yet",
 		"quest.act1_01_guild_comes_to_millbrook.declined": "Fair enough. They'll still be there. That's rather the trouble.",
 		"quest.act1_01_guild_comes_to_millbrook.offer": "You're the ones off the wagon from the south road? Good timing, or bad. Wolves came down off the hills last night, and the boars followed them into the fields beyond the south bridge. I'm Maren Voss, of the Floor Guild. Help me drive them off, three wolves and two boars, and I'll see what you're made of.",
 		"quest.act1_01_guild_comes_to_millbrook.progress": "Still a few in the fields. Face them, hit them, and don't stand where they're about to be.",
 		"quest.act1_02_applicants_wanted.accept": "Sign me up",
 		"quest.act1_02_applicants_wanted.accepted": "Dorne's at the hall door; Harrow keeps the stores along the north wall. Don't let her talk you into the big boots.",
-		"quest.act1_02_applicants_wanted.complete": "There. You're one of us. Now, three trials, in any order you like: wells for the Windsteppe clans (that one's mine to give), grain for the miners of Deepcut, and beasts on Millbrook's farms. The last two are on the Guild Board.",
+		"quest.act1_02_applicants_wanted.complete": "There. You're one of us. Now, three trials, in any order you like: wells for the Windsteppe clans (that one's mine to give, ask me), grain for the miners of Deepcut, and beasts on Millbrook's farms. The last two are on the Guild Board, just outside the hall.",
 		"quest.act1_02_applicants_wanted.decline": "Give me a moment",
 		"quest.act1_02_applicants_wanted.declined": "Take your time. The ink won't dry.",
-		"quest.act1_02_applicants_wanted.offer": "The Guild takes anyone willing, but there's a ledger for everything. Register with Warden Dorne at the hall door and draw a kit from Quartermaster Harrow. Then I'll have real work for you.",
-		"quest.act1_02_applicants_wanted.progress": "Dorne first, then the quartermaster.",
+		"quest.act1_02_applicants_wanted.offer": "The Guild takes anyone willing, but there's a ledger for everything. Go down the south road to the Crossing. Register with Warden Dorne at the Guild Hall and draw a kit from Quartermaster Harrow. Then report back to Dorne for real work.",
+		"quest.act1_02_applicants_wanted.progress": "Dorne first, then the quartermaster, then back to Dorne.",
 		"quest.act1_02_applicants_wanted.talk.0": "Name? Village? Good. You're in the ledger now, on probation. Everyone starts on probation, even the Prince did.",
 		"quest.act1_02_applicants_wanted.talk.1": "One Guild kit: a bedroll, a bandage, a blue armband. Wear the armband. People treat you kindly when they see it.",
 		"quest.act1_03_wells_for_the_windsteppe.accept": "I'll guard the diggers",
 		"quest.act1_03_wells_for_the_windsteppe.accepted": "The crew's waiting where the track leaves the Crossing, on the steppe side. Talk to them when you're ready to go.",
-		"quest.act1_03_wells_for_the_windsteppe.complete": "Water. Real water, in the old well! My grandmother would have wept. The herds are still dying, mind: it's the cold that takes them now. Winter came early and hard. But you did what you came for, and the clan won't forget it.",
+		"quest.act1_03_wells_for_the_windsteppe.complete": "Water. Real water, in the old well! My grandmother would have wept. The herds are still dying, mind: it's the cold that takes them now. Winter came early and hard. But you did what you came for, and the clan won't forget it. Now go back to the Crossing and tell the Guild. There's more work on the Guild Board outside the hall.",
 		"quest.act1_03_wells_for_the_windsteppe.decline": "Not now",
 		"quest.act1_03_wells_for_the_windsteppe.declined": "The wells will keep. The herds won't.",
 		"quest.act1_03_wells_for_the_windsteppe.escort.0": {
 			"speaker": "well_diggers",
 			"text": "Picks up, lads! Keep the Guild folk in sight. I'm not losing a hand to a wolf for one well."
 		},
-		"quest.act1_03_wells_for_the_windsteppe.failed": "The wolves got the diggers. Maren will find another crew.",
+		"quest.act1_03_wells_for_the_windsteppe.failed": "The wolves got the diggers. Warden Dorne will find another crew.",
 		"quest.act1_03_wells_for_the_windsteppe.offer": "The clans on the Windsteppe have lost their wells to the drought, and their herds are thinning. The Guild has hired a digging crew. Walk them out to Tsaga's Camp, where the iron wolves have grown bold, and see the wells sunk. Saran will meet you there.",
 		"quest.act1_03_wells_for_the_windsteppe.progress": "Are the diggers through? And the wolves: they've been at the herds every night.",
 		"quest.act1_03_wells_for_the_windsteppe.restart": "Another crew volunteered: braver than the first, or they haven't heard. Will you walk them out?",
@@ -210,15 +205,15 @@
 		"quest.act1_07_the_silent_shaft.complete": "Here: these were the Guild's. Let them do some good now. Come, the lift is waiting. The Crossing first, and then we begin.",
 		"quest.act1_07_the_silent_shaft.world_flag": "Far below Deepcut, the Sentinel lies still. The Floor Guild has lost its founder to the Ember Hand.",
 		"npc.caedan_shaft.greeting": "I came down as soon as they gave me the keys. Brann's alive. Thank the Sun for that. Give me a moment.",
-		"npc.maren_voss.greeting.act1_complete": "You're back. They say the deep seams are quiet now, and the Prince won't speak of what he saw down there. Whatever you do next... I hope it's the right thing.",
+		"npc.maren_voss_field.greeting.act1_complete": "You're back. They say the deep seams are quiet now, and the Prince won't speak of what he saw down there. Whatever you do next... I hope it's the right thing.",
 		"npc.caedan_ashvale.greeting.brann_descended": "Brann went down alone. Of course he did; he never asked anyone to do what he wouldn't. I should have gone with him.",
-		"quest.act1_05_beasts_on_the_farms.offer": "HELP WANTED: Wolves and boars are raiding the farms around Millbrook, north and west of the village. Farmhands hurt, stock lost. Drive the beasts off, then report to Healer Wenna, who is tending the wounded. (Floor Guild)",
+		"quest.act1_05_beasts_on_the_farms.offer": "HELP WANTED: Wolves and boars are raiding the farms around Millbrook, north and west of the village. Farmhands hurt, stock lost. Drive the beasts off, then report to Maren Voss of the Guild, by the south bridge in Millbrook. (Floor Guild)",
 		"quest.act1_05_beasts_on_the_farms.accept": "Take the notice",
 		"quest.act1_05_beasts_on_the_farms.accepted": "Someone has pencilled under the notice: 'they come at dusk, from the hills behind the north field.'",
 		"quest.act1_05_beasts_on_the_farms.decline": "Leave it pinned",
 		"quest.act1_05_beasts_on_the_farms.declined": "The notice flutters on its pin.",
-		"quest.act1_05_beasts_on_the_farms.progress": "Still more at the fields? Then the farmers will keep coming to me in pieces. Please hurry.",
-		"quest.act1_05_beasts_on_the_farms.complete": "Driven off? Thank the Sun. The odd thing is, the shepherds say they weren't hunting. They were running, out of the hills, as if the ground itself had frightened them. What frightens a wolf? Well. My farmhands can sleep tonight. That's what matters today, isn't it?",
+		"quest.act1_05_beasts_on_the_farms.progress": "Still more on the farms? The farmhands won't go out to the fields until they're gone. Look for tracks at the field edges too.",
+		"quest.act1_05_beasts_on_the_farms.complete": "Driven off? Good work, and the farmers will say so louder than I can. The odd thing is, the shepherds say they weren't hunting. They were running, out of the hills, as if the ground itself had frightened them. What frightens a wolf? Well. The farmhands can sleep tonight. That's what matters today, isn't it?",
 		"quest.act1_07_the_silent_shaft.talk.1": "Who's there? Put the light down, it draws them. ...You're real. Sun be thanked. I'm Brann, the Steward. I came down after my miners and found them. What's left of them. The wyrms came up through the seams, grey and wrong, and my people never had a chance. I hid in the old office and listened to it. Something deeper keeps them coming. I stayed to see what. Go on, toward the chamber. I'll follow when I can stand.",
 		"npc.brann_shaft.greeting": "Mind the cracks in the floor. That's where they come up from.",
 		"quest.act1_07_the_silent_shaft.talk.4": {

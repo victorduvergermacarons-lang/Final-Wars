@@ -9,11 +9,11 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 | Quest | Kind | Level | Where | Giver → hand in | XP | Gold |
 |-------|------|-------|-------|-----------------|----|------|
 | [1-01 Arrival](#1-01-arrival) | Main | 10 | Millbrook | Maren Voss (Millbrook) | 350 | 15 |
-| [1-02 Applicants Wanted](#1-02-applicants-wanted) | Main | 10 | The Crossing | Maren Voss (The Crossing) | 300 | 20 |
-| [1-03 Wells for the Windsteppe](#1-03-wells-for-the-windsteppe) | Main | 11 | Windsteppe | Maren Voss (The Crossing) → Saran (Windsteppe) | 700 | 40 |
+| [1-02 Applicants Wanted](#1-02-applicants-wanted) | Main | 10 | The Crossing | Maren Voss (Millbrook) → Warden Iska Dorne (The Crossing) | 300 | 20 |
+| [1-03 Wells for the Windsteppe](#1-03-wells-for-the-windsteppe) | Main | 11 | Windsteppe | Warden Iska Dorne (The Crossing) → Saran (Windsteppe) | 700 | 40 |
 | [1-04 Grain for Deepcut](#1-04-grain-for-deepcut) | Main | 12 | Road to Deepcut | Guild Board (The Crossing) → Steward Brann (Deepcut) | 750 | 40 |
-| [1-05 Beasts on the Farms](#1-05-beasts-on-the-farms) | Main | 14 | Millbrook | Guild Board (The Crossing) → Healer Wenna Ashby (Millbrook) | 700 | 40 |
-| [1-06 Recognition](#1-06-recognition) | Main | 15 | The Crossing | Maren Voss (The Crossing) → Prince Caedan Ashvale (The Crossing) | 700 | 60 |
+| [1-05 Beasts on the Farms](#1-05-beasts-on-the-farms) | Main | 12 | Millbrook | Guild Board (The Crossing) → Maren Voss (Millbrook) | 700 | 40 |
+| [1-06 Recognition](#1-06-recognition) | Main | 15 | The Crossing | Warden Iska Dorne (The Crossing) → Prince Caedan Ashvale (The Crossing) | 700 | 60 |
 | [1-07 The Silent Shaft](#1-07-the-silent-shaft) | Main | 16 | The Silent Shaft | Prince Caedan Ashvale (The Crossing) → Prince Caedan Ashvale | 2600 | 120 |
 | [2-01 Down the River](#2-01-down-the-river) | Main | 20 | Black-water Run | Prince Caedan Ashvale (The Crossing) → Guild Factor Pell (Lunhaven) | 2300 | 120 |
 | [2-02 A House Divided](#2-02-a-house-divided) | Main | 21 | Lunhaven | Guild Factor Pell (Lunhaven) → Sela (Lunhaven) | 2300 | 90 |
@@ -30,7 +30,7 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 | [The White Death](#the-white-death) | Side | 12 | Windsteppe | Saran (Windsteppe) | 500 | 30 |
 | [Shift Bell](#shift-bell) | Side | 13 | Deepcut | Mine Board (Deepcut) → Miner Ostrik (Deepcut) | 550 | 45 |
 | [The Beast of Greenfields](#the-beast-of-greenfields) | Side | 14 | Greenfields | Captain Rowan (Millbrook) | 500 | 60 |
-| [Pins on the Map](#pins-on-the-map) | Side | 15 | The Crossing | Guild Board (The Crossing) → Maren Voss (The Crossing) | 900 | 40 |
+| [Pins on the Map](#pins-on-the-map) | Side | 15 | The Crossing | Guild Board (The Crossing) → Warden Iska Dorne (The Crossing) | 900 | 40 |
 
 ## 1-01 Arrival
 
@@ -52,7 +52,7 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 
 - **Id:** `act1_02_applicants_wanted` (`content/quests/act1_02_applicants_wanted.tres`)
 - **Main quest**, level 10, The Crossing
-- **Giver:** Maren Voss (The Crossing); **hand in:** Maren Voss (The Crossing)
+- **Giver:** Maren Voss (Millbrook); **hand in:** Warden Iska Dorne (The Crossing)
 - **Needs first:** 1-01 Arrival
 - **Objectives:**
   - Talk: Warden Iska Dorne (The Crossing) ("Register with Warden Dorne at the Guild Hall")
@@ -64,13 +64,13 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
   - Fire heroes: given Emberstitch Cap
   - Air heroes: given Breezecloth Hood
 
-> The Guild takes anyone willing, but there's a ledger for everything. Register with Warden Dorne at the hall door and draw a kit from Quartermaster Harrow. Then I'll have real work for you.
+> The Guild takes anyone willing, but there's a ledger for everything. Go down the south road to the Crossing. Register with Warden Dorne at the Guild Hall and draw a kit from Quartermaster Harrow. Then report back to Dorne for real work.
 
 ## 1-03 Wells for the Windsteppe
 
 - **Id:** `act1_03_wells_for_the_windsteppe` (`content/quests/act1_03_wells_for_the_windsteppe.tres`)
 - **Main quest**, level 11, Windsteppe
-- **Giver:** Maren Voss (The Crossing); **hand in:** Saran (Windsteppe)
+- **Giver:** Warden Iska Dorne (The Crossing); **hand in:** Saran (Windsteppe)
 - **Needs first:** 1-02 Applicants Wanted
 - **Objectives:**
   - Escort: Well-Digging Crew in Windsteppe, 4 waypoints ("Escort the well-diggers to Tsaga's Camp")
@@ -102,9 +102,9 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 ## 1-05 Beasts on the Farms
 
 - **Id:** `act1_05_beasts_on_the_farms` (`content/quests/act1_05_beasts_on_the_farms.tres`)
-- **Main quest**, level 14, Millbrook
-- **Giver:** Guild Board (The Crossing); **hand in:** Healer Wenna Ashby (Millbrook)
-- **Needs first:** 1-02 Applicants Wanted
+- **Main quest**, level 12, Millbrook
+- **Giver:** Guild Board (The Crossing); **hand in:** Maren Voss (Millbrook)
+- **Needs first:** 1-04 Grain for Deepcut
 - **Objectives:**
   - Kill: 4 × Wolf ("Wolves driven off Millbrook's farms")
   - Kill: 3 × Boar ("Boars driven off Millbrook's farms")
@@ -116,13 +116,13 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
   - Fire heroes: in the choice of one: Ashglass Pendant
   - Air heroes: in the choice of one: Feather Charm
 
-> HELP WANTED: Wolves and boars are raiding the farms around Millbrook, north and west of the village. Farmhands hurt, stock lost. Drive the beasts off, then report to Healer Wenna, who is tending the wounded. (Floor Guild)
+> HELP WANTED: Wolves and boars are raiding the farms around Millbrook, north and west of the village. Farmhands hurt, stock lost. Drive the beasts off, then report to Maren Voss of the Guild, by the south bridge in Millbrook. (Floor Guild)
 
 ## 1-06 Recognition
 
 - **Id:** `act1_06_recognition` (`content/quests/act1_06_recognition.tres`)
 - **Main quest**, level 15, The Crossing
-- **Giver:** Maren Voss (The Crossing); **hand in:** Prince Caedan Ashvale (The Crossing)
+- **Giver:** Warden Iska Dorne (The Crossing); **hand in:** Prince Caedan Ashvale (The Crossing)
 - **Needs first:** 1-03 Wells for the Windsteppe, 1-04 Grain for Deepcut, 1-05 Beasts on the Farms
 - **Objectives:**
   - Talk: Prince Caedan Ashvale (The Crossing) ("Hear out Prince Caedan Ashvale")
@@ -355,7 +355,7 @@ this file by hand). What people say is in `content/dialogue/` (act1.json, act2.j
 
 - **Id:** `act1_side_pins_on_the_map` (`content/quests/act1_side_pins_on_the_map.tres`)
 - **Side quest**, level 15, The Crossing
-- **Giver:** Guild Board (The Crossing); **hand in:** Maren Voss (The Crossing)
+- **Giver:** Guild Board (The Crossing); **hand in:** Warden Iska Dorne (The Crossing)
 - **Needs first:** 1-06 Recognition
 - **Objectives:**
   - Reach: within 2 tiles of (22, 20) in Millbrook ("Millbrook's river visited")

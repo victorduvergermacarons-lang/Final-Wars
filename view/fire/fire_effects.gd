@@ -54,7 +54,7 @@ const GROUND_LOOKS := {
 ## earth). Seconds.
 const CHAR_FADE_LONG := 30.0
 const CHAR_FADE_SHORT := 5.0
-const LONG_FADE_TERRAINS := ["grass", "meadow", "dark_grass", "dense_grass", "tall_grass", "bush", "steppe",
+const LONG_FADE_TERRAINS := ["grass", "meadow", "dark_grass", "dense_grass", "tall_grass", "bush", "thicket", "steppe",
 		"steppe_dry", "roof_thatch"]
 const WOOD_PROPS := ["logs", "stump"]
 ## Plants that burn away, and grow back a minute after the fire.

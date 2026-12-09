@@ -215,6 +215,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `footstep_swamp_grass` | a hero steps on swamp grass | **missing** |
 | `footstep_swamp_moss` | a hero steps on swamp moss | **missing** |
 | `footstep_tall_grass` | a hero steps on tall grass | **missing** |
+| `footstep_thicket` | a hero steps on thicket | **missing** |
 | `footstep_tilled` | a hero steps on tilled | **missing** |
 | `footstep_torn_earth` | a hero steps on torn earth | **missing** |
 
