@@ -225,6 +225,7 @@
   "dense_grass": {"tiles": [27, 28], "fill": "dirt"},
   "tall_grass": {"tiles": [36], "fill": "dirt"},
   "bush": {"tiles": [29, 30, 31, 32, 33, 34, 35], "fill": "dirt"},
+  "thicket": {"tiles": [29, 30, 31, 32, 33, 34, 35], "fill": "dirt", "walkable": true},
   "cobble": {"tiles": [61]},
   "slab": {"tiles": [63], "fill": "cobble"},
   "ford": {"tiles": [69, [66, 0.5]]},
