@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+water-stance-5-raises-both-arms-high-and@north-east · Hero base body (2026-12-11)
+
+![PL-01-1+water-stance-5-raises-both-arms-high-and@north-east](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@north-east_2026-12-11_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 5: raises both arms high and lets them sway like tentacles, ending in a wide swaying stance (octopus form)</sub>
+
+### PL-01-1+water-stance-5-raises-both-arms-high-and@north · Hero base body (2026-12-11)
+
+![PL-01-1+water-stance-5-raises-both-arms-high-and@north](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@north_2026-12-11_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 5: raises both arms high and lets them sway like tentacles, ending in a wide swaying stance (octopus form)</sub>
+
+### PL-01-1+water-stance-5-raises-both-arms-high-and@north-west · Hero base body (2026-12-11)
+
+![PL-01-1+water-stance-5-raises-both-arms-high-and@north-west](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@north-west_2026-12-11_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 5: raises both arms high and lets them sway like tentacles, ending in a wide swaying stance (octopus form)</sub>
+
+### PL-01-1+water-stance-5-raises-both-arms-high-and@west · Hero base body (2026-12-11)
+
+![PL-01-1+water-stance-5-raises-both-arms-high-and@west](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@west_2026-12-11_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 5: raises both arms high and lets them sway like tentacles, ending in a wide swaying stance (octopus form)</sub>
+
+### PL-01-1+water-stance-5-raises-both-arms-high-and@south-west · Hero base body (2026-12-11)
+
+![PL-01-1+water-stance-5-raises-both-arms-high-and@south-west](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south-west_2026-12-11_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 5: raises both arms high and lets them sway like tentacles, ending in a wide swaying stance (octopus form)</sub>
+
 ### PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-west · Hero base body (2026-12-10)
 
 ![PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-west](art/PL-01/PL-01-1+water-stance-4-both-arms-swing-up-and-ou@north-west_2026-12-10_preview.gif)
