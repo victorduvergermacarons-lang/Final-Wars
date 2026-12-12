@@ -7,6 +7,7 @@
 script = ExtResource("1_eff")
 base_amount = -1.0
 sheet_scaling = true
+power = 1.6
 
 [resource]
 script = ExtResource("2_def")

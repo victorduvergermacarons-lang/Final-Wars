@@ -24,6 +24,12 @@ var problem := ""
 ## XP earned per quest by the first hero: [quest id, from kills, from the reward, level after, kills].
 var log: Array = []
 var kills := 0
+## Kills on the way, per quest (as players clear what stands between them and the
+## objective): quest id -> [[zone id, how many], ...], fought after accepting and
+## before the objectives. Empty by default (the act tests kill only what is needed).
+var travel := {}
+## Party level when each quest was accepted: quest id -> level (the leader's).
+var accept_level := {}
 ## The last "act_complete" event (the last hero to hand in: the end-of-act screen's data).
 var act_end := {}
 
@@ -157,6 +163,10 @@ func play(id: StringName) -> bool:
 	for h in party:
 		if not QuestLog.is_active(h, id):
 			return _fail("%s didn't get %s" % [h.display_name, id])
+	accept_level[id] = leader().level
+	for leg in travel.get(id, []):
+		if not kill_in_zone(leg[0], leg[1]):
+			return false
 	for i in def.objectives.size():
 		if not _objective(def, i):
 			return false
@@ -263,6 +273,46 @@ func _kill_until(enemy_id: StringName, done: Callable) -> bool:
 		world.step()
 		_pick_up_drops(sim)
 	return _fail("gave up killing %s" % enemy_id)
+
+
+## Kills `n` enemies in zone `zone_id` (a dungeon: the party's copy), the ones nearest
+## the party's level first, never a boss encounter's boss; the party fights each, as
+## in _kill_until. Respawns are waited for. False (and `problem`) if none are there.
+func kill_in_zone(zone_id: StringName, n: int) -> bool:
+	var zid := zone_id
+	if world.is_dungeon(zone_id):
+		zid = enter_dungeon(zone_id)
+		if problem != "":
+			return false
+	elif world.zone_of(leader().id).key != zone_id:
+		gather(zone_id, world.zone(zone_id).zone.hero_spawns[0])
+	var sim := world.zone(zid)
+	var boss: StringName = sim.encounter.def.boss.id if sim.encounter != null else &""
+	var done := 0
+	for attempt in LOOP_LIMIT:
+		if done >= n:
+			return true
+		var target: Enemy = null
+		for e in sim.enemies():
+			if e.alive and not e.evading and e.def.id != boss and not e.def.training_dummy and (target == null
+					or absi(e.level - leader().level) < absi(target.level - leader().level)):
+				target = e
+		if target == null:
+			world.advance(5.0) # wait for a respawn
+			continue
+		gather(zid, target.tile())
+		world.step()
+		for h in party:
+			target.threat.add(h.id, 1.0)
+		target.state = Enemy.State.COMBAT
+		var hits: Array[Dictionary] = []
+		AbilityResolver.deal_damage(sim.ctx, leader(), target, &"S01", 999999.0, false, hits)
+		sim._emit_resolved(hits)
+		kills += 1
+		done += 1
+		world.step()
+		_pick_up_drops(sim)
+	return _fail("gave up killing in %s" % zone_id)
 
 
 ## Every hero walks to its own drops and picks them up (quest drops lie on the

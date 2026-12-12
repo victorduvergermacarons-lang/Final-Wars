@@ -55,7 +55,7 @@ func test_game_sounds_and_combat_music() -> void:
 	# fit in a few physics frames varies, and a footstep only sounds once a step is
 	# taken (this used to fail now and then).
 	var stepped := func() -> bool:
-		return Audio.missing_keys().keys().any(func(k): return String(k).begins_with("footstep_"))
+		return Audio.asked_keys().keys().any(func(k): return String(k).begins_with("footstep_"))
 	for i in 60:
 		if stepped.call():
 			break
@@ -81,7 +81,7 @@ func test_game_sounds_and_combat_music() -> void:
 	await wait_process_frames(2)
 	assert_true(hero.in_combat(session.now()), "the hero is fighting")
 	assert_eq(sound.music_context(), MusicTrackDef.Context.COMBAT)
-	assert_true(Audio.missing_keys().has(&"weapon_slash_cast"), "Slash asked for its sound")
+	assert_true(Audio.asked_keys().has(&"weapon_slash_cast"), "Slash asked for its sound")
 	session.send_intent({"type": "debug", "line": "heal"})
 	wolf.die()
 	await wait_physics_frames(6)

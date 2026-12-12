@@ -250,6 +250,9 @@ func _apply_actor(a: Actor, d: Dictionary) -> void:
 	var stacks: Dictionary = d.get("stacks", {})
 	for id in stacks:
 		a.buffs.set_stacks(StringName(id), int(stacks[id]))
+	var shields: Dictionary = d.get("shields", {})
+	for id in shields:
+		a.buffs.set_shield(StringName(id), float(shields[id]))
 	if a is Hero:
 		_apply_hero_extras(a as Hero, d)
 	elif a is Enemy:

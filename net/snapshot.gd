@@ -105,6 +105,7 @@ static func _actor(a: Actor) -> Dictionary:
 		"cd": a.cooldowns.to_dict(),
 		"buffs": a.buffs.to_dict(),
 		"stacks": a.buffs.stacks_dict(),
+		"shields": a.buffs.shields_dict(),
 		"cast": {} if a.casting.is_empty() else {"ability": a.casting.ability.id, "kind": a.casting.kind,
 				"start": a.casting.start, "end": a.casting.end, "aim": a.casting.get("aim")},
 	}

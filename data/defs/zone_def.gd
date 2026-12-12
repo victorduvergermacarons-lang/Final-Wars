@@ -62,6 +62,10 @@ extends Resource
 
 ## The region the zone is in (picks its explore music; see MusicTrackDef.regions).
 @export var region: Regions.Id = Regions.Id.HEARTLAND
+## Hero levels this map is built for (min, max), following the quest order: Act I
+## 10-20, Act II 20-36 (2026-12-12). Towns and hubs span the quests given there.
+## (0, 0) = none. Checked by tests/integration/test_leveling_route.gd.
+@export var level_band: Vector2i = Vector2i.ZERO
 @export_group("Audio")
 ## Which music plays here (SoundDirector switches to combat/boss music in fights).
 @export var music_context: MusicTrackDef.Context = MusicTrackDef.Context.EXPLORE

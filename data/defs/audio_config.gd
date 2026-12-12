@@ -44,6 +44,12 @@ const BUSES := ["Master", "Music", "Ambience", "SFX", "UI"]
 	"world": {"folder": "sfx/world", "bus": "SFX", "pitch": 0.03, "volume": 1.0, "ext": "wav"},
 	"ambience": {"folder": "ambience", "bus": "Ambience", "pitch": 0.0, "volume": 0.0, "ext": "ogg"},
 }
+## Mixing level per kind of sound (dB, added to every play): key suffix -> dB. Keeps
+## the sounds that repeat a lot in a 4-player fight (steps, hurt cries, the hits of
+## basic attacks) under the ability casts. A key's own SfxDef.volume_db adds to it.
+@export var suffix_levels: Dictionary = {"_step": -10.0, "_hurt": -5.0, "_hit": -2.0}
+## Mixing level per category (key prefix -> dB), added like suffix_levels.
+@export var category_levels: Dictionary = {"footstep": -10.0, "ui": 0.0}
 ## Tuning per key (optional; see SfxDef).
 @export var sfx: Array[SfxDef] = []
 
@@ -80,6 +86,20 @@ func entry(key: StringName) -> SfxDef:
 		if e.key == key:
 			return e
 	return null
+
+
+## The mixing level of `key` (category + suffix + its own entry), in dB.
+func level_db(key: StringName) -> float:
+	var k := String(key)
+	var db := float(category_levels.get(k.get_slice("_", 0), 0.0))
+	for suffix in suffix_levels:
+		if k.ends_with(suffix):
+			db += float(suffix_levels[suffix])
+			break
+	var e := entry(key)
+	if e != null:
+		db += e.volume_db
+	return db
 
 
 ## The file a key plays: its entry's file, else audio/<folder>/<key>.<ext>.

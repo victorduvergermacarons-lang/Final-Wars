@@ -1,6 +1,6 @@
 extends GutTest
-## The Earth (Stone Guard) tanking abilities: Rock Throw's ×3 threat, Seismic Stomp's
-## 4 s taunt with light damage, Rumbling Taunt's 5 s taunt within 2 tiles, Metalbending
+## The Earth (Stone Guard) tanking abilities: Rock Throw's ×3 threat, Seismic Shout's
+## 10 s taunt within 6 tiles, Stone Skin's taunting shield, Earth Shield, Rumbling Taunt's 5 s taunt within 2 tiles, Metalbending
 ## (pull, Physical Defense down, a 3 s taunt only under Stone Skin or Earth Armor),
 ## and Stone Skin, Boulder Shield and Earth Armor.
 
@@ -86,32 +86,22 @@ func test_rock_throw_makes_three_times_its_damage_in_threat() -> void:
 	assert_almost_eq(foe.threat.get_threat(tank.id), dealt * 3.0 * def_mult, 0.01)
 
 
-# --- Seismic Stomp ------------------------------------------------------------------
+# --- Seismic Shout (was Seismic Stomp; 2026-12-12) ---------------------------------------
 
-func test_seismic_stomp_taunts_for_4s_and_hits_lightly() -> void:
-	var second := world.add_enemy(_foe_def(), Vector2i(4, 4)) # diagonal: one of the 8 tiles
-	var far := world.add_enemy(_foe_def(), Vector2i(9, 5))
+func test_seismic_shout_taunts_everything_within_6_tiles_for_10s_without_damage() -> void:
+	var second := world.add_enemy(_foe_def(), Vector2i(10, 5)) # 5 tiles
+	var far := world.add_enemy(_foe_def(), Vector2i(13, 5)) # 8 tiles
 	for e in [foe, second, far]:
 		e.threat.add(ally.id, 500.0)
 	assert_eq(world.cast(tank, _a("E04"), null), AbilityResolver.Result.OK)
-	world.advance(_a("E04").release_delay_seconds + 0.05) # the stomp lands on bend_taunt's contact frame
+	world.advance(_a("E04").release_delay_seconds + 0.05)
 	for e in [foe, second]:
 		assert_eq(e.threat.target(), tank.id)
-		_forced_for(e, 4.0)
-		assert_gt(_lost(e), 0.0, "light damage")
-	assert_eq(far.threat.target(), ally.id, "3 tiles away: not taunted")
-	assert_eq(_a("E04").cooldown_seconds, 10.0, "the stance sheet's cooldown")
-
-
-func test_seismic_stomp_hits_lighter_than_rock_throw() -> void:
-	var stomp: AbilityEffect = _a("E04").effects.filter(func(e): return e.kind == AbilityEffect.Kind.DAMAGE)[0]
-	var rock: AbilityEffect = _a("E01").effects[0]
-	var s := AbilityPower.amount(tank, _a("E04"), stomp, world.now, world.rules)
-	var r := AbilityPower.amount(tank, _a("E01"), rock, world.now, world.rules)
-	assert_gt(s, 0.0)
-	assert_lt(s, r)
-	assert_eq(stomp.damage_type, AbilityEffect.DamageType.PHYSICAL)
-
+		_forced_for(e, 10.0)
+		assert_eq(_lost(e), 0.0, "no damage")
+	assert_eq(far.threat.target(), ally.id, "8 tiles away: not taunted")
+	assert_eq(_a("E04").display_name, "Seismic Shout")
+	assert_eq(_a("E04").effects.filter(func(e): return e.kind == AbilityEffect.Kind.DAMAGE).size(), 0)
 
 func test_the_tank_keeps_aggro_after_a_stomp() -> void:
 	foe.threat.add(ally.id, 100.0)
@@ -119,8 +109,8 @@ func test_the_tank_keeps_aggro_after_a_stomp() -> void:
 	world.advance(_a("E04").release_delay_seconds + 0.05)
 	foe.threat.add(ally.id, 5.0) # the damage dealer keeps hitting a little
 	EnemyBrain.pick_target(world, foe)
-	world.advance(5.0) # past the forced time
-	assert_eq(EnemyBrain.pick_target(world, foe), tank.id, "the +10% lead and the stomp's damage hold it")
+	world.advance(11.0) # past the forced time
+	assert_eq(EnemyBrain.pick_target(world, foe), tank.id, "the +10% lead holds it")
 
 
 # --- Rumbling Taunt -----------------------------------------------------------------------
@@ -165,19 +155,70 @@ func test_metalbending_never_taunts_even_under_stone_skin() -> void:
 
 # --- Stone Skin, Boulder Shield, Earth Armor -----------------------------------------------------
 
-func test_stone_skin_raises_defense_and_threat_while_up() -> void:
-	var mult := AbilityResolver.defense_threat_multiplier(world.ctx, tank)
+func test_stone_skin_stacks_a_shield_of_a_fifth_of_max_health_and_no_defense() -> void:
 	var def := tank.current_stats(world.now).phys_def
-	# Stone Skin stacks to 3 (element kits): each cast a third of +20, three casts +20.
+	var max_hp := tank.current_stats(world.now).hp
+	world.cast(tank, _a("E02"), null)
+	assert_almost_eq(tank.buffs.shield_total(), max_hp * 0.2, 1.0, "one: 20% of max health")
 	for i in 3:
-		world.cast(tank, _a("E02"), null)
 		world.advance(1.1)
-	assert_almost_eq(tank.current_stats(world.now).phys_def, def + 20.0, 0.01)
-	assert_almost_eq(AbilityResolver.defense_threat_multiplier(world.ctx, tank),
-			mult + 20.0 / world.rules.threat_def_divisor, 0.001)
+		world.cast(tank, _a("E02"), null)
+	assert_almost_eq(tank.buffs.shield_total(), max_hp * 0.6, 1.0, "at most three (a fourth adds nothing)")
+	assert_eq(tank.buffs.stacks(&"stone_skin", world.now), 3)
+	assert_eq(tank.current_stats(world.now).phys_def, def, "no defense bonus any more")
+	# A hit takes a stack's worth off, and the stacks shown follow.
+	var events: Array[Dictionary] = []
+	AbilityResolver.deal_damage(world.ctx, foe, tank, &"test", max_hp * 0.25, false, events)
+	assert_eq(_lost(tank), 0.0, "absorbed")
+	assert_eq(tank.buffs.stacks(&"stone_skin", world.now), 2)
 	world.advance(10.0)
-	assert_eq(tank.current_stats(world.now).phys_def, def, "gone 10 s after the last")
+	assert_eq(tank.buffs.shield_total(), 0.0, "gone 10 s after the last")
 
+
+func test_an_enemy_that_hits_stone_skin_is_taunted_onto_the_tank() -> void:
+	foe.threat.add(ally.id, 500.0)
+	world.cast(tank, _a("E02"), null)
+	var events: Array[Dictionary] = []
+	AbilityResolver.deal_damage(world.ctx, foe, tank, &"test", 10.0, false, events)
+	assert_eq(foe.threat.target(), tank.id, "it keeps hitting the shield")
+	assert_true(foe.threat.is_forced(world.now + 2.9))
+	assert_eq(events.filter(func(e): return e.type == "taunt").size(), 1)
+
+
+func test_a_hit_with_no_shield_left_taunts_nobody() -> void:
+	foe.threat.add(ally.id, 500.0)
+	var events: Array[Dictionary] = []
+	AbilityResolver.deal_damage(world.ctx, foe, tank, &"test", 10.0, false, events)
+	assert_eq(foe.threat.target(), ally.id)
+
+
+# --- Earth Shield (the ultimate, was Unbreakable Defense; 2026-12-12) ----------------------
+
+func test_earth_shield_gives_three_shields_to_the_caster_and_two_to_allies() -> void:
+	ally.move.place(Vector2i(5, 7)) # 2 tiles: inside its 4
+	var far := _hero(Vector2i(12, 12))
+	var max_hp := tank.current_stats(world.now).hp
+	assert_eq(world.cast(tank, _a("E27"), null), AbilityResolver.Result.OK)
+	assert_almost_eq(tank.buffs.shield_total(), max_hp * 0.6, 1.0, "three shields")
+	assert_almost_eq(ally.buffs.shield_total(), ally.current_stats(world.now).hp * 0.4, 1.0, "two shields")
+	assert_eq(far.buffs.shield_total(), 0.0, "too far")
+	assert_eq(_a("E27").display_name, "Earth Shield")
+
+
+func test_earth_shield_hurts_attackers_only_while_a_shield_holds() -> void:
+	world.cast(tank, _a("E27"), null)
+	var events: Array[Dictionary] = []
+	var before := foe.hp
+	AbilityResolver.deal_damage(world.ctx, foe, tank, &"test", 20.0, false, events)
+	assert_lt(foe.hp, before, "thrown back")
+	# The shields used up: no more damage back.
+	AbilityResolver.deal_damage(world.ctx, foe, tank, &"test", 400.0, false, events) # past the 300 of shields
+	before = foe.hp
+	AbilityResolver.deal_damage(world.ctx, foe, tank, &"test", 5.0, false, events)
+	assert_eq(foe.hp, before, "no shield, no thorns")
+	events = []
+	AbilityResolver.deal_damage(world.ctx, foe, ally, &"test", 20.0, false, events)
+	assert_eq(events.filter(func(e): return e.type == "damage" and e.target == foe.id).size(), 0, "only the caster's hits")
 
 func test_earth_armor_is_a_big_defense_boost_that_slows() -> void:
 	var def := tank.current_stats(world.now).phys_def

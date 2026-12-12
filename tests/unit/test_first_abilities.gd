@@ -13,7 +13,9 @@ const FIRST := ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "
 		"F17", "W13", "W23", "E06", "E27", "E11", "E20", "E26",
 		"A09", "A10", "A12", "A13", "A24", "A25", "A26",
 		# air physics, 2026-11-30: the rest of Air
-		"A04", "A06", "A07", "A11", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A22"]
+		"A04", "A06", "A07", "A11", "A14", "A15", "A16", "A17", "A18", "A19", "A20", "A22",
+		# the user's Earth stance plan, 2026-12-12: Boulder Crush and Stone Punch
+		"E23", "E28"]
 ## Built later for tanking (2026-11-17, tests/unit/test_earth_tanking.gd).
 const EARTH_TANKING := ["E07", "E08", "E14", "E15", "W12"] # E02 Stone Skin is in FIRST; W12 built 2026-11-25
 ## Built by the Water bench port (2026-12-06; their shapes: tests/unit/test_water_bench.gd).
@@ -72,6 +74,14 @@ func _a(id: String) -> AbilityDef:
 	return db.abilities[StringName(id)]
 
 
+func _foe_def() -> EnemyDef:
+	var def := EnemyDef.new()
+	def.id = &"dummy"
+	def.stats = StatBlock.make({Stat.Id.HP: 2000})
+	def.aggro_radius = 0
+	return def
+
+
 func _lost(actor: Actor) -> float:
 	return actor.current_stats(world.now).hp - actor.hp
 
@@ -81,7 +91,7 @@ func test_the_first_abilities_are_implemented_and_the_rest_are_not() -> void:
 	for id in built:
 		assert_true(_a(id).implemented, id)
 	var others: Array = db.tree.ids().filter(func(id): return not String(id) in built)
-	assert_eq(others.size(), 166 - built.size())
+	assert_eq(others.size(), 167 - built.size())
 	for id in others:
 		assert_false(db.abilities[StringName(id)].implemented, String(id))
 
@@ -195,33 +205,30 @@ func test_fireball_explodes_where_it_lands_if_it_hits_nothing() -> void:
 	assert_gt(_lost(near_end), 0.0, "at the end of its flight it still explodes")
 
 
-func test_fire_whip_pulls_only_the_first_enemy_a_tile() -> void:
+func test_fire_whip_drags_only_the_first_enemy_to_the_hero() -> void:
 	var still: EnemyDef = foe.def.duplicate()
 	still.immobile = true # they'd walk to the hero once hit
 	var first := world.add_enemy(still, Vector2i(8, 5))
 	var second := world.add_enemy(still, Vector2i(10, 5))
 	foe.move.place(Vector2i(12, 12))
 	world.cast(hero, _a("F06"), null, Vector2(10, 5))
-	world.advance(0.75 + 0.3) # the lash cracks 0.75 s after the cast (fire physics), then the pull
+	world.advance(2.0) # the crack, the 0.25 s hold, then the drag (2026-12-05)
 	foe = first
-	assert_almost_eq(foe.move.pos.x, 7.0, 0.15, "the first one hit comes a tile closer")
+	assert_lt(foe.move.pos.distance_to(hero.move.pos), 0.8, "the first one hit is dragged to punching distance")
 	assert_almost_eq(second.move.pos.x, 10.0, 0.05, "the one behind it only takes the lash")
 	assert_gt(_lost(second), 0.0)
 
 
-func test_earth_wall_digs_a_trench_in_front() -> void:
+func test_protection_wall_rises_three_levels_one_tile_ahead_without_a_trench() -> void:
 	for x in range(3, 8):
-		for y in range(7, 11):
+		for y in range(6, 10):
 			world.grid.set_tile(Vector2i(x, y), 1, true)
-	world.cast(hero, _a("E05"), null, Vector2(5, 8))
+	world.cast(hero, _a("E05"), null, Vector2(5, 6))
 	for x in [4, 5, 6]:
-		assert_eq(world.grid.height_at(Vector2i(x, 8)), 3, "the wall: +2")
-		assert_eq(world.grid.height_at(Vector2i(x, 9)), 0, "the trench in front: -1")
-	assert_eq(world.grid.height_at(Vector2i(5, 10)), 1, "only one row")
+		assert_eq(world.grid.height_at(Vector2i(x, 6)), 4, "the wall: +3 (2026-12-12)")
+		assert_eq(world.grid.height_at(Vector2i(x, 7)), 1, "no trench any more")
 	world.advance(12.5)
-	assert_eq(world.grid.height_at(Vector2i(5, 9)), 1, "back when the wall falls")
-	assert_eq(world.grid.height_at(Vector2i(5, 8)), 1)
-
+	assert_eq(world.grid.height_at(Vector2i(5, 6)), 1, "gone when the wall falls")
 
 func test_weightless_glides_over_gaps_and_down_without_falling() -> void:
 	# Air physics (2026-11-30): a glide steered with the movement keys. Air Step is a dash
@@ -286,23 +293,18 @@ func test_blazing_combo_hits_three_times_and_knocks_back() -> void:
 	assert_gt(_lost(foe), 0.0)
 
 
-func test_rock_throw_lands_after_its_arc() -> void:
+func test_rock_throw_flies_straight_and_breaks_on_the_first_enemy() -> void:
 	foe.move.place(Vector2i(8, 5))
-	world.cast(hero, _a("E01"), null, Vector2(8, 5))
-	assert_eq(_lost(foe), 0.0)
-	world.advance(0.35)
-	assert_gt(_lost(foe), 0.0)
+	var behind := world.add_enemy(_foe_def(), Vector2i(10, 5))
+	world.cast(hero, _a("E01"), null, Vector2(10, 5))
+	world.advance(0.6)
+	assert_gt(_lost(foe), 0.0, "the first one on its line")
+	assert_eq(_lost(behind), 0.0, "it broke there")
 
 
-func test_raise_pillar_two_levels_at_500_mastery_but_not_three() -> void:
-	world.cast(hero, _a("E03"), null, Vector2(6, 7))
-	assert_eq(world.grid.height_at(Vector2i(6, 7)), 1)
-	before_each()
-	hero.growth.set_stat(Stat.Id.EARTH_MASTERY, 1200)
-	hero.refresh_stats()
-	world.cast(hero, _a("E03"), null, Vector2(6, 7))
-	assert_eq(world.grid.height_at(Vector2i(6, 7)), 2)
-
+func test_raise_pillar_is_three_levels_high() -> void:
+	world.cast(hero, _a("E03"), null, Vector2(6, 5))
+	assert_eq(world.grid.height_at(Vector2i(6, 5)), 3, "2026-12-12: 3 levels on a tap")
 
 func test_seismic_stomp_taunts_adjacent_enemies() -> void:
 	var hd := HeroDef.new()
@@ -311,26 +313,21 @@ func test_seismic_stomp_taunts_adjacent_enemies() -> void:
 	tank.move.place(Vector2i(7, 6))
 	foe.threat.add(hero.id, 100.0)
 	assert_eq(world.cast(tank, _a("E04"), null), AbilityResolver.Result.OK)
-	world.advance(_a("E04").release_delay_seconds + 0.05) # the stomp lands on bend_taunt's contact frame
-	assert_eq(foe.threat.target(), tank.id)
+	world.advance(0.1)
+	assert_eq(foe.threat.target(), tank.id, "Seismic Shout")
 
 
-func test_earth_wall_can_be_climbed_with_enough_jump() -> void:
-	world.cast(hero, _a("E05"), null, Vector2(5, 8))
-	for x in [4, 5, 6]:
-		assert_eq(world.grid.height_at(Vector2i(x, 8)), 2)
-		assert_true(world.grid.is_walkable(Vector2i(x, 8)), "a wall is just high ground")
-	assert_true(world.grid.can_step(Vector2i(5, 7), Vector2i(5, 8), 2), "Jump 2 climbs it")
-	assert_false(world.grid.can_step(Vector2i(5, 7), Vector2i(5, 8), 1), "a Wolf (Jump 1) can't")
+func test_protection_wall_blocks_even_jump_two() -> void:
+	world.cast(hero, _a("E05"), null, Vector2(5, 6))
+	assert_false(world.grid.can_step(Vector2i(5, 5), Vector2i(5, 6), 2), "3 levels: too high for Jump 2")
 
 
-func test_earth_wall_lifts_an_enemy_and_hurts_it() -> void:
-	foe.move.place(Vector2i(6, 8))
+func test_protection_wall_lifts_an_enemy_and_hurts_it() -> void:
+	foe.move.place(Vector2i(6, 6))
 	var before := _lost(foe)
-	world.cast(hero, _a("E05"), null, Vector2(5, 8))
-	assert_eq(world.grid.height_at(foe.tile()), 2, "rides up with the wall")
+	world.cast(hero, _a("E05"), null, Vector2(5, 6))
+	assert_eq(world.grid.height_at(foe.tile()), 3, "rides up with the wall")
 	assert_between(_lost(foe) - before, 1.0, 15.0, "a small amount of damage")
-
 
 func test_healing_touch_and_soothing_mist_heal() -> void:
 	hero.hp = 100
@@ -420,19 +417,20 @@ func test_each_ability_has_the_planned_hitbox() -> void:
 		"F06": H.RECT, "F07": H.PROJECTILE, "F08": H.TILES, "F09": H.CONE, "F22": H.TARGETED, "W01": H.TARGETED,
 		"W02": H.TARGETED, "W03": H.TARGETED, "W04": H.PROJECTILE, "W05": H.TARGETED, "W06": H.RECT,
 		"W07": H.TARGETED, "W08": H.TARGETED, "W09": H.TILES, "A01": H.CONE, "A02": H.CONE,
-		"A03": H.DASH, "A05": H.PROJECTILE, "E01": H.LOB, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
+		"A03": H.DASH, "A05": H.PROJECTILE, "E01": H.PROJECTILE, "E02": H.NONE, "E03": H.TILES, "E04": H.SELF_CIRCLE,
 		"E05": H.TILES, "S01": H.CONE, "S04": H.DASH, "B01": H.PROJECTILE, "B02": H.PROJECTILE,
 		"H01": H.CONE, "H02": H.SELF_CIRCLE, "E25": H.CONE, "W25": H.DASH, "W26": H.SELF_CIRCLE,
 		# fire physics (2026-11-28)
 		"F10": H.SELF_CIRCLE, "F14": H.CONE, "F15": H.TARGETED, "F16": H.TILES, "F23": H.TARGETED, "F21": H.NONE,
 		# the second stances and the ultimates (2026-11-28)
 		"F11": H.NONE, "F12": H.RECT, "F17": H.TARGETED, "F18": H.SELF_CIRCLE, "W13": H.SELF_CIRCLE,
-		"W23": H.SELF_CIRCLE, "E06": H.CIRCLE, "E27": H.NONE, "E11": H.CONE, "E20": H.TILES, "E26": H.LEAP,
+		"W23": H.SELF_CIRCLE, "E06": H.CIRCLE, "E27": H.SELF_CIRCLE, "E11": H.CONE, "E20": H.TILES, "E26": H.LEAP,
 		"A09": H.NONE, "A10": H.SELF_CIRCLE, "A12": H.TARGETED, "A13": H.SELF_CIRCLE, "A24": H.CONE, "A25": H.RECT,
 		"A26": H.NONE, # the Gale ultimate (2026-12-06)
 		# air physics (2026-11-30)
 		"A04": H.PROJECTILE, "A06": H.CIRCLE, "A07": H.TARGETED, "A11": H.CIRCLE, "A14": H.BLINK, "A15": H.SELF_CIRCLE,
-		"A16": H.TARGETED, "A17": H.CIRCLE, "A18": H.CIRCLE, "A19": H.NONE, "A20": H.SELF_CIRCLE, "A22": H.PROJECTILE}
+		"A16": H.TARGETED, "A17": H.CIRCLE, "A18": H.CIRCLE, "A19": H.NONE, "A20": H.SELF_CIRCLE, "A22": H.PROJECTILE,
+		"E23": H.CIRCLE, "E28": H.CONE}
 	assert_eq(want.size(), FIRST.size())
 	for id in FIRST:
 		var hb: HitboxDef = _a(id).hitbox

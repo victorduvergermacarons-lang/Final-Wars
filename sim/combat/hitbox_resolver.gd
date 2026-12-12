@@ -131,13 +131,19 @@ static func resolve(ctx: CombatContext, caster: Actor, ability: AbilityDef, targ
 							"from": MoveState.tile_of(r.from), "to": MoveState.tile_of(r.end), "end": r.end})
 		HitboxDef.Shape.CIRCLE, HitboxDef.Shape.LOB:
 			var center := clamp_point(caster, point, hb.reach)
+			var followed := _followed(ctx, caster, ability, target, center)
+			if followed != null:
+				center = followed.move.pos
 			var poly := Hitbox.outline("circle", center, dir, hb.radius, 0.0, center)
 			var delay := ability.telegraph_seconds if hb.shape == HitboxDef.Shape.CIRCLE else ability.arc_seconds
-			events.append({"type": "cast", "source": caster.id, "target": -1, "ability": ability.id,
-					"outline": poly, "telegraph": delay, "tiles": Hitbox.tiles_in(ctx.grid, poly)})
+			events.append({"type": "cast", "source": caster.id, "target": followed.id if followed != null else -1,
+					"ability": ability.id, "outline": poly, "telegraph": delay, "tiles": Hitbox.tiles_in(ctx.grid, poly)})
 			AbilityResolver.apply_caster_effects(ctx, caster, ability, events)
 			if delay > 0.0:
 				out.pending = pending_circle(caster, ability, center, hb.radius, ctx.now + delay)
+				if followed != null:
+					out.pending.follow = followed.id # (WorldSim moves it with the target)
+					out.pending.drop = true
 			else:
 				hit_circle(ctx, caster, ability, center, hb.radius, events)
 		HitboxDef.Shape.SELF_CIRCLE:
@@ -392,6 +398,26 @@ static func shape_outline(ctx: CombatContext, caster: Actor, ability: AbilityDef
 			var reach := minf(hb.reach, origin.distance_to(point))
 			return Hitbox.outline("rect", origin, dir, reach, maxf(hb.width, caster.move.radius * 2.0))
 	return PackedVector2Array()
+
+
+## The unit a follows_target circle hovers over: the target cast at if it is a foe,
+## else the foe nearest `point` within 2 tiles; null if none (or not following).
+static func _followed(ctx: CombatContext, caster: Actor, ability: AbilityDef, target: Actor, point: Vector2) -> Actor:
+	if not ability.follows_target:
+		return null
+	if target != null and target != caster and target.alive and caster.is_hostile_to(target) and not target.evading:
+		return target
+	var best: Actor = null
+	var best_d := 2.0
+	for id in ctx.actors:
+		var a: Actor = ctx.actors[id]
+		if not a.alive or a == caster or not caster.is_hostile_to(a) or a.evading:
+			continue
+		var d := a.move.pos.distance_to(point)
+		if d <= best_d:
+			best_d = d
+			best = a
+	return best
 
 
 ## A delayed circle (a telegraph or a lob's landing).

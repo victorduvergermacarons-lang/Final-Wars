@@ -47,7 +47,7 @@
 				"Terraform",
 				"Specialty Bending"
 			],
-			"abilities": 25
+			"abilities": 26
 		},
 		{
 			"name": "Water",
@@ -1487,9 +1487,9 @@
 			"role": "Damage",
 			"item_type": "Scroll",
 			"taught_by": "Pebble Scroll",
-			"effect": "Hurl a rock, range 6.",
+			"effect": "Earth stance, Triangle: hurl a rock in a straight line, range 6; it breaks on the first enemy it hits.",
 			"targeting": "Skillshot",
-			"targeting_details": "Aim at an enemy within 6. The rock arcs over low obstacles and lands on that tile after 0.3s; misses if the target moved.",
+			"targeting_details": "A straight line toward where you aim; the rock stops and breaks at the first enemy.",
 			"mastery_required_text": "Earth Mastery 0",
 			"prerequisites_text": "—",
 			"scales_with_text": "Earth Mastery, Phys Atk",
@@ -1515,26 +1515,17 @@
 			],
 			"timing": {
 				"status": "generated",
-				"seconds": 3.0,
-				"taps": [
-					[
-						0.6,
-						2.0
-					]
-				],
-				"crits": [
-					[
-						0.9,
-						0.2
-					]
-				],
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
 				"holds": [],
-				"notes": "Two presses (2026-11-21): the first raises the rock, the second (right-click or Space) throws it; no press, it throws itself at the bar's end. Was 1.6 s, Tap 1.1–1.5; Crit 1.25–1.35."
+				"notes": "No bar since 2026-12-12: a straight throw on a tap."
 			},
 			"hitbox": {
-				"shape": "Lob",
+				"shape": "Projectile",
 				"range": 6.0,
-				"radius": 0.5,
+				"speed": 14.0,
+				"size": 0.35,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E01.png",
@@ -1553,27 +1544,26 @@
 		},
 		{
 			"id": "E04",
-			"name": "Seismic Stomp",
+			"name": "Seismic Shout",
 			"tree": "Earth",
 			"branch": "Seismic",
 			"role": "Taunt",
 			"item_type": "Scroll",
 			"taught_by": "Stomp Scroll",
-			"effect": "Taunt adjacent enemies for 4s.",
+			"effect": "Earth stance, Cross held: a shout that taunts every enemy within 6 tiles for 10 s (its area shows in red while held). No damage.",
 			"targeting": "Self",
-			"targeting_details": "Taunts every enemy on the 8 tiles around you.",
+			"targeting_details": "Every enemy within 6 tiles of you.",
 			"mastery_required_text": "Earth Mastery 0",
 			"prerequisites_text": "—",
 			"scales_with_text": "Earth Mastery, Phys Def",
 			"mastery_contribution": "+5 Earth Mastery when learned, +0.4 per use vs. enemies near your level, up to 50",
-			"notes": "Stance 1 entry cast: pressing 1 stomps (taunt) and enters stance 1.",
+			"notes": "Was Seismic Stomp (taunt and light damage on the tiles around you).",
 			"tier": 1,
 			"mastery_required": 0,
-			"stance": 1,
-			"entry_cast": true,
+			"kit": true,
 			"unlock_step": 0,
 			"item_id": "stomp_scroll",
-			"cooldown": 10.0,
+			"cooldown": 15.0,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.4,
 			"mastery_cap": 50.0,
@@ -1595,13 +1585,13 @@
 			},
 			"hitbox": {
 				"shape": "Self Circle",
-				"radius": 1.6,
+				"radius": 6.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E04.png",
 			"extra": {
 				"Stance": "1",
-				"Key (stance → branch)": "1 (casts on entering stance 1)",
+				"Key (stance → branch)": "Kit",
 				"Unlock Step": "0"
 			},
 			"prerequisites": {
@@ -1614,17 +1604,17 @@
 			"name": "Stone Skin",
 			"tree": "Earth",
 			"branch": "Stone Guard",
-			"role": "Self buff",
+			"role": "Self shield",
 			"item_type": "Scroll",
 			"taught_by": "Granite Skin Scroll",
-			"effect": "Stacks up to 3 times: each use adds a third of +20 Physical Defense, for 10s.",
+			"effect": "Earth stance, Cross: a stone shield worth 20% of your max health, for 10 s; taps stack it up to 3 times (60%). An enemy whose hit lands on the shield is taunted onto you.",
 			"targeting": "Self",
 			"targeting_details": "No target.",
 			"mastery_required_text": "Earth Mastery 0",
 			"prerequisites_text": "—",
 			"scales_with_text": "Earth Mastery, Phys Def",
 			"mastery_contribution": "+5 Earth Mastery when learned, +0.4 per use vs. enemies near your level, up to 50",
-			"notes": "Physical Defense raises all your threat while it lasts; lets Metalbending taunt.",
+			"notes": "No defense bonus since 2026-12-12: the shield is the protection.",
 			"tier": 1,
 			"mastery_required": 0,
 			"stance": 1,
@@ -1675,9 +1665,9 @@
 			"role": "Terrain",
 			"item_type": "Scroll",
 			"taught_by": "Pillar Scroll",
-			"effect": "Raise a pillar on the tile in front of you for 15s: 1 level, up to 3 the longer you hold. A Stone Fist slides it 5 tiles.",
+			"effect": "Earth stance, Circle: a stone pillar 3 levels high rises on the tile in front of you for 15 s, hurting enemies it lifts. A Stone Fist or a Stone Punch pushes it.",
 			"targeting": "Ground",
-			"targeting_details": "Pick a tile within 5. Any unit on it is lifted with the tile.",
+			"targeting_details": "The tile in front of you. Any unit on it is lifted with the tile.",
 			"mastery_required_text": "Earth Mastery 25",
 			"prerequisites_text": "—",
 			"scales_with_text": "Earth Mastery",
@@ -2325,11 +2315,11 @@
 			"role": "Burst damage / CC",
 			"item_type": "Scroll",
 			"taught_by": "Boulder Crush Scroll",
-			"effect": "Drop a hovering boulder on an enemy within 5: heavy damage and stun for 1s.",
+			"effect": "Earth stance, Triangle held: a boulder grows the longer you hold, then hovers over the nearest enemy, following it, and slams down 1 s later: heavy damage and a 3 s stun to everyone under it. The area grows with the hold.",
 			"targeting": "Ground",
-			"targeting_details": "Pick a tile within 5. The boulder's shadow shows for 0.5s before it lands; hits that tile only.",
+			"targeting_details": "The nearest enemy within 6 (else where you aim); the boulder follows it until it falls.",
 			"mastery_required_text": "Earth Mastery 415",
-			"prerequisites_text": "Seismic Sense",
+			"prerequisites_text": "—",
 			"scales_with_text": "Earth Mastery, Phys Atk",
 			"mastery_contribution": "+25 Earth Mastery when learned, +1 per use vs. enemies near your level, up to 150",
 			"notes": "NEW in the stance rework.",
@@ -2339,7 +2329,7 @@
 			"branch_key": 2,
 			"unlock_step": 1,
 			"item_id": "boulder_crush_scroll",
-			"cooldown": 16.0,
+			"cooldown": 12.0,
 			"mastery_on_learn": 25.0,
 			"mastery_per_use": 1.0,
 			"mastery_cap": 150.0,
@@ -2352,17 +2342,17 @@
 				}
 			],
 			"timing": {
-				"status": "none",
+				"status": "generated",
 				"seconds": 0.0,
 				"taps": [],
 				"crits": [],
 				"holds": [],
-				"notes": ""
+				"notes": "No bar: a held throw."
 			},
 			"hitbox": {
 				"shape": "Circle",
-				"range": 5.0,
-				"radius": 0.5,
+				"range": 6.0,
+				"radius": 1.5,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E23.png",
@@ -2372,28 +2362,26 @@
 				"Unlock Step": "1"
 			},
 			"prerequisites": {
-				"abilities": [
-					"E13"
-				],
+				"abilities": [],
 				"mastery": []
 			}
 		},
 		{
 			"id": "E05",
-			"name": "Earth Wall",
+			"name": "Protection Wall",
 			"tree": "Earth",
 			"branch": "Terraform",
 			"role": "Terrain",
 			"item_type": "Scroll",
 			"taught_by": "Bulwark Scroll",
-			"effect": "Raise a 3-tile wall (+2 height) that blocks movement and line of sight for 12s; the tiles in front of it sink 1 level into a trench. +1 length per 300 Earth Mastery.",
+			"effect": "Earth stance, Circle held: a 3-tile stone wall, 3 levels high, rises in a line one tile in front of you for 12 s, hurting enemies on it; you and every ally in the 3x3 area behind it get a stone shield worth 20% of max health. A Stone Punch pushes it as one piece.",
 			"targeting": "Ground",
-			"targeting_details": "Pick a tile within 6. The wall rises crosswise to the direction you're facing; skips tiles occupied by units.",
+			"targeting_details": "Crosswise to where you face, one tile ahead; the shield covers the 3x3 tiles behind it.",
 			"mastery_required_text": "Earth Mastery 455",
-			"prerequisites_text": "Earth Ramp",
+			"prerequisites_text": "—",
 			"scales_with_text": "Earth Mastery",
 			"mastery_contribution": "+25 Earth Mastery when learned, +1 per use vs. enemies near your level, up to 150",
-			"notes": "Trench merged in.",
+			"notes": "Was Earth Wall (+2 height and a trench).",
 			"tier": 4,
 			"mastery_required": 455,
 			"stance": 4,
@@ -2419,7 +2407,7 @@
 			},
 			"hitbox": {
 				"shape": "Tiles",
-				"range": 6.0,
+				"range": 2.0,
 				"radius": 0.0,
 				"pierce": false
 			},
@@ -2431,9 +2419,7 @@
 				"Unlock Step": "2"
 			},
 			"prerequisites": {
-				"abilities": [
-					"E09"
-				],
+				"abilities": [],
 				"mastery": []
 			}
 		},
@@ -2637,7 +2623,7 @@
 			"targeting": "Ground",
 			"targeting_details": "Centered on a tile within 5. 1s rumble telegraph.",
 			"mastery_required_text": "Earth Mastery 650",
-			"prerequisites_text": "Earth Wall",
+			"prerequisites_text": "Protection Wall",
 			"scales_with_text": "Earth Mastery, Phys Atk",
 			"mastery_contribution": "+50 Earth Mastery when learned, +10.0 per use vs. enemies near your level, up to 200",
 			"notes": "",
@@ -9052,19 +9038,19 @@
 			"role": "Damage",
 			"item_type": "Scroll",
 			"taught_by": "Stone Fist Scroll",
-			"effect": "Short-range punch in front of you. Punching your own pillar slides it 5 tiles, hitting what it meets.",
+			"effect": "Earth and Quake stances, Square: a slow, heavy punch in front of you. Punching your own pillar slides it 5 tiles, hitting what it meets.",
 			"targeting": "Skillshot",
 			"targeting_details": "Cone in front, 1.4 tiles",
 			"mastery_required_text": "Earth Mastery 0",
 			"prerequisites_text": "",
 			"scales_with_text": "Phys Atk",
 			"mastery_contribution": "+5 Earth Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
-			"notes": "Threat x3: the Stone Guard's ranged opener.",
+			"notes": "The Earth stance's Square since 2026-12-12 (no weapon there any more).",
 			"tier": 1,
 			"mastery_required": 0,
 			"kit": true,
 			"item_id": "stone_fist_scroll",
-			"cooldown": 0.6,
+			"cooldown": 1.2,
 			"mastery_on_learn": 5.0,
 			"mastery_per_use": 0.2,
 			"mastery_cap": 50.0,
@@ -9089,7 +9075,7 @@
 			},
 			"icon": "assets/icons/abilities/E25.png",
 			"cast_move_speed_pct": 0.0,
-			"wheel_slot": "Y",
+			"wheel_slot": "X",
 			"manual_aim": true,
 			"extra": {
 				"Key (stance → branch)": "Kit"
@@ -9425,20 +9411,20 @@
 		},
 		{
 			"id": "E27",
-			"name": "Unbreakable Defense",
+			"name": "Earth Shield",
 			"tree": "Earth",
 			"branch": "Stone Guard",
 			"role": "Party protection",
 			"item_type": "Scroll",
 			"taught_by": "Unbreakable Defense Scroll",
-			"effect": "Earth ultimate: for 3 s you take no damage, and half of every hit is thrown back at its attacker.",
+			"effect": "Earth ultimate: three stone shields (20% of max health each) on you and two on every ally within 4 tiles, for 10 s. While a shield holds on you, enemies whose attacks hit you take damage back.",
 			"targeting": "Self",
-			"targeting_details": "Walls form in a ring around you; allies inside at cast time are protected.",
+			"targeting_details": "You and every ally within 4 tiles.",
 			"mastery_required_text": "Earth Mastery 550",
 			"prerequisites_text": "",
 			"scales_with_text": "",
 			"mastery_contribution": "+50 Earth Mastery when learned, +10.0 per use vs. enemies near your level, up to 200",
-			"notes": "",
+			"notes": "Was Unbreakable Defense (3 s immune, half of each hit thrown back).",
 			"tier": 5,
 			"mastery_required": 550,
 			"kit": true,
@@ -9467,7 +9453,8 @@
 				"notes": "Ultimate (template): hold R / R1 for 2 s, then Space / R2 in the green zone."
 			},
 			"hitbox": {
-				"shape": "None",
+				"shape": "Self Circle",
+				"radius": 4.0,
 				"pierce": false
 			},
 			"icon": "assets/icons/abilities/E27.png",
@@ -9907,6 +9894,61 @@
 			"icon": "assets/icons/abilities/W34.png",
 			"extra": {
 				"Key (stance → branch)": "Passive"
+			},
+			"prerequisites": {
+				"abilities": [],
+				"mastery": []
+			}
+		},
+		{
+			"id": "E28",
+			"name": "Stone Punch",
+			"tree": "Earth",
+			"branch": "Seismic",
+			"role": "Damage",
+			"item_type": "Scroll",
+			"taught_by": "Stone Punch Scroll",
+			"effect": "Earth stance, Square held: a punch that hits an area in front of you; a pillar or wall in it is pushed 3 tiles the way you punch, hurting and knocking back the enemies it hits.",
+			"targeting": "Skillshot",
+			"targeting_details": "Cone in front, 2 tiles, 120 degrees.",
+			"mastery_required_text": "Earth Mastery 0",
+			"prerequisites_text": "—",
+			"scales_with_text": "Phys Atk",
+			"mastery_contribution": "+5 Earth Mastery when learned, +0.2 per use vs. enemies near your level, up to 50",
+			"notes": "NEW (2026-12-12): the user's Earth stance plan.",
+			"tier": 1,
+			"mastery_required": 0,
+			"kit": true,
+			"item_id": "stone_punch_scroll",
+			"cooldown": 4.0,
+			"mastery_on_learn": 5.0,
+			"mastery_per_use": 0.2,
+			"mastery_cap": 50.0,
+			"scales_with": [
+				{
+					"stat": "phys_atk"
+				}
+			],
+			"timing": {
+				"status": "generated",
+				"seconds": 0.0,
+				"taps": [],
+				"crits": [],
+				"holds": [],
+				"notes": "No bar: a held punch."
+			},
+			"hitbox": {
+				"shape": "Cone",
+				"range": 2.0,
+				"angle": 120.0,
+				"pierce": false
+			},
+			"icon": "assets/icons/abilities/E28.png",
+			"cast_move_speed_pct": 0.0,
+			"wheel_slot": "X",
+			"manual_aim": true,
+			"extra": {
+				"Key (stance → branch)": "Kit"
 			},
 			"prerequisites": {
 				"abilities": [],
@@ -11242,6 +11284,14 @@
 			"tree": "Water",
 			"tier": 2,
 			"ability": "W34"
+		},
+		{
+			"id": "stone_punch_scroll",
+			"name": "Stone Punch Scroll",
+			"type": "Scroll",
+			"tree": "Earth",
+			"tier": 1,
+			"ability": "E28"
 		}
 	],
 	"rules": [

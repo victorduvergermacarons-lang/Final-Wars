@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MusicTrackDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/music_track_def.gd" id="1_music"]
+
+[resource]
+script = ExtResource("1_music")
+id = &"explore_generic"
+display_name = "Medieval: Exploration (randommind, CC0)"
+file = "res://audio/music/music_explore_generic.ogg"
+contexts = Array[int]([2])
+

@@ -29,13 +29,21 @@ func _wolf(zone: StringName) -> Enemy:
 	return world.zone(zone).enemies().filter(func(e): return e.def.id == &"wolf")[0]
 
 
-func test_empty_zones_fall_asleep_after_the_wait() -> void:
+func test_zones_no_hero_entered_sleep_from_the_start() -> void:
+	world.step()
+	assert_true(world.is_asleep(&"greenfields"), "nothing to settle")
+	assert_true(world.is_asleep(&"lunhaven"))
+	assert_false(world.is_asleep(&"town"), "the hero is here")
+
+
+func test_a_zone_entered_then_left_sleeps_after_the_wait() -> void:
+	world.move_hero(hero.id, &"greenfields", Vector2i(15, 15))
+	world.step()
+	world.move_hero(hero.id, &"town", Vector2i(9, 9))
 	world.advance(4.0)
 	assert_false(world.is_asleep(&"greenfields"), "still settling")
 	world.advance(1.5)
 	assert_true(world.is_asleep(&"greenfields"))
-	assert_true(world.is_asleep(&"lunhaven"))
-	assert_false(world.is_asleep(&"town"), "the hero is here")
 
 
 func test_clocks_stay_together() -> void:

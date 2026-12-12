@@ -54,9 +54,10 @@
 		"earth": {
 			"modes": ["Earth", "Quake"],
 			"Earth": {
-				"Y": {"tap": "E25", "hold": "E01", "seconds": 0.9},
-				"A": {"tap": "E02", "hold": "E04"},
-				"B": {"charge": "E03", "in_front": true},
+				"X": {"tap": "E25", "hold": "E28"},
+				"Y": {"tap": "E01", "hold": "E23", "hold_aim": "enemy"},
+				"A": {"tap": "E02", "hold": "E04", "hold_full": true},
+				"B": {"tap": "E03", "hold": "E05", "in_front": true},
 				"ultimate": "E27"
 			},
 			"Quake": {

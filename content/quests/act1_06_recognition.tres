@@ -19,9 +19,9 @@ area = "The Crossing"
 giver = &"warden_dorne"
 turn_in = &"caedan_ashvale"
 prerequisites = Array[StringName]([&"act1_03_wells_for_the_windsteppe", &"act1_04_grain_for_deepcut", &"act1_05_beasts_on_the_farms"])
-min_level = 15
+min_level = 14
 objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0")])
-reward_xp = 700
+reward_xp = 1100
 reward_gold = 60
 element_reward_ids = {
 "earth": [&"stomp_scroll"],

@@ -9,3 +9,4 @@ display_name = "Millbrook / Greenfields"
 file = "res://audio/music/music_town_millbrook.ogg"
 contexts = Array[int]([1, 2])
 zones = Array[StringName]([&"town", &"greenfields"])
+volume_db = -1.8

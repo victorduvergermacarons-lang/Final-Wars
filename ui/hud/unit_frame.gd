@@ -59,6 +59,13 @@ func _draw() -> void:
 	_text(title, Vector2(6, 14), 13, Color(1, 0.6, 0.6) if a.team == Actor.Team.ENEMIES else Color.WHITE)
 	var w := size.x - 12
 	_bar(Rect2(6, 20, w, 12), a.hp, stats.hp, Color(0.2, 0.75, 0.3))
+	var shield := a.buffs.shield_total()
+	if shield > 0.0 and a.alive:
+		# Shields in white over the end of the health bar (2026-12-12: Stone Skin).
+		var f := clampf(a.hp / maxf(stats.hp, 1.0), 0.0, 1.0)
+		var s := clampf(shield / maxf(stats.hp, 1.0), 0.0, 1.0)
+		draw_rect(Rect2(6 + w * minf(f, 1.0 - s), 20, w * s, 12), Color(1, 1, 1, 0.85))
+		_text("+%d" % roundi(shield), Vector2(6 + w - 34, 30), 10, Color(0.2, 0.2, 0.25))
 	if stats.mana > 0:
 		_bar(Rect2(6, 34, w, 8), a.mana, stats.mana, Color(0.25, 0.45, 0.95))
 	var effects: PackedStringArray = []

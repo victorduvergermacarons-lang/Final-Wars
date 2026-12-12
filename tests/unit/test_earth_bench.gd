@@ -79,7 +79,7 @@ func test_growth_is_half_at_180_and_85_percent_at_1000() -> void:
 
 
 func test_every_earth_look_sets_its_limit_for_each_setting() -> void:
-	for id in ["E01", "E02", "E03", "E04", "E06", "E11", "E20", "E25", "E26", "E27"]:
+	for id in ["E01", "E02", "E03", "E04", "E06", "E11", "E20", "E23", "E25", "E26", "E27"]:
 		var l := _look(id)
 		assert_not_null(l, id)
 		for k in l.m1:
@@ -93,48 +93,30 @@ func test_sinkhole_depth_grows_with_mastery() -> void:
 		assert_eq(roundf(float(_look("E06").settings(m).depth)), want[m], "Mastery %d" % m)
 
 
-# --- Seismic Stomp ----------------------------------------------------------------
+# --- Seismic Shout (was Seismic Stomp, 2026-12-12) -------------------------------------
 
-func test_stomp_hits_a_5x5_square_on_its_contact_frame() -> void:
-	var near := world.add_enemy(_dummy(), Vector2i(7, 7)) # a corner of the 5x5
-	var out := world.add_enemy(_dummy(), Vector2i(8, 5)) # 3 tiles off: outside
+func test_the_shout_taunts_within_6_tiles_and_hurts_nobody() -> void:
+	var near := world.add_enemy(_dummy(), Vector2i(9, 9)) # 4 tiles diagonally
+	var out := world.add_enemy(_dummy(), Vector2i(13, 5)) # 8 tiles off: outside
 	world.cast(hero, _a("E04"), null)
-	assert_eq(_lost(near), 0.0, "not before the stomp lands")
-	world.advance(_a("E04").release_delay_seconds + 0.05)
-	assert_gt(_lost(near), 0.0, "the square's corner")
-	assert_eq(_lost(out), 0.0)
+	world.advance(0.1)
 	assert_eq(near.threat.target(), hero.id, "taunted")
-
-
-func test_stomp_grows_to_7x7_at_1000_earth_mastery() -> void:
-	hero.growth.set_stat(Stat.Id.EARTH_MASTERY, 1000)
-	hero.refresh_stats()
-	var edge := world.add_enemy(_dummy(), Vector2i(8, 8))
-	world.cast(hero, _a("E04"), null)
-	world.advance(_a("E04").release_delay_seconds + 0.05)
-	assert_gt(_lost(edge), 0.0, "3 tiles off diagonally: inside the 7x7")
-	assert_eq(HitboxResolver.self_radius(world.ctx, hero, _a("E04")), 3.0)
-
-
-func test_the_stomp_lands_on_bend_taunts_contact_frame() -> void:
-	var art: CreatureArtDef = db.heroes[&"adventurer"].art
-	var e: Dictionary = art.ability_anim(&"E04")
-	assert_almost_eq(_a("E04").release_delay_seconds, e.contact / art.anim_fps(e.anim), 0.001)
-
+	assert_eq(_lost(near), 0.0, "no damage")
+	assert_eq(out.threat.target(), -1, "too far")
 
 func test_an_earth_taunt_carries_its_seconds_and_marks_the_enemy() -> void:
 	var near := world.add_enemy(_dummy(), Vector2i(6, 5))
 	world.cast(hero, _a("E04"), null)
-	var taunt: Array = world.advance(_a("E04").release_delay_seconds + 0.05).filter(func(e): return e.type == "taunt")
+	var taunt: Array = world._events.filter(func(e): return e.type == "taunt") # (on the cast itself)
 	assert_eq(taunt.size(), 1)
-	assert_eq(float(taunt[0].seconds), 4.0)
+	assert_eq(float(taunt[0].seconds), 10.0)
 	var fx := EarthEffects.new()
 	fx.actors = {near.id: near}
 	fx.on_event(taunt[0])
-	assert_eq(int(fx.taunted[near.id]), 240, "4 s of frames")
+	assert_eq(int(fx.taunted[near.id]), 600, "10 s of frames")
 	for i in 60: # a second of frames (advance steps at most 8 at a time)
 		fx.advance(1.0 / 60.0, [near], Vector2i.ZERO)
-	assert_eq(int(fx.taunted[near.id]), 180)
+	assert_eq(int(fx.taunted[near.id]), 540)
 	fx.on_event({"type": "taunt", "target": 99, "ability": "taunt", "seconds": 3.0})
 	assert_false(fx.taunted.has(99), "only Earth abilities' taunts")
 

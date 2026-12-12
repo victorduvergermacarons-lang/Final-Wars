@@ -29,7 +29,7 @@ func _give(item: ItemDef) -> int:
 
 
 func test_items_exist_for_every_ability() -> void:
-	assert_eq(items.size(), 158)
+	assert_eq(items.size(), 166) # W27-W34 added with the Water redesign (2026-12-02)
 	var ember: ItemDef = items[&"ember_fist_scroll"]
 	assert_true(ember.is_scroll)
 	assert_eq(ember.slot, EquipSlot.Type.NONE, "scrolls aren't worn")
@@ -196,7 +196,7 @@ func test_weapon_learns_automatically_when_the_slot_is_empty() -> void:
 ## the tier's base + Unlock Step × its points). Water's, from the sheet.
 const WATER_STEPS := {&"W01": 0, &"W02": 0, &"W12": 25, &"W04": 50, &"W05": 100, &"W07": 130, &"W08": 160,
 		&"W13": 190, &"W14": 225, &"W06": 260, &"W03": 295, &"W24": 330, &"W10": 375, &"W11": 415, &"W18": 455,
-		&"W19": 495, &"W17": 550, &"W15": 600, &"W16": 650, &"W09": 700, &"W20": 750, &"W23": 550, &"W21": 200,
+		&"W19": 495, &"W17": 550, &"W15": 600, &"W16": 650, &"W09": 700, &"W20": 750, &"W23": 550, &"W21": 100,
 		&"W22": 225}
 
 

@@ -18,10 +18,21 @@ func apply(buff: BuffDef, now: float, tick_amount: float = 0.0, source: int = -1
 	var stacks := 1
 	if buff.max_stacks > 1 and has(buff.id, now):
 		stacks = mini(int(_active[buff.id].get("stacks", 1)) + 1, buff.max_stacks)
+	var shield := float(opts.get("shield", 0.0))
+	var shield_max := shield
+	var per := shield
+	if buff.shield_stacks and shield > 0.0:
+		# Stone Skin (2026-12-12): each one adds a shield to what is left, up to
+		# max_stacks of them; the stacks shown follow the shield left.
+		var cap := shield * maxi(buff.max_stacks, 1)
+		var left := float(_active[buff.id].get("shield", 0.0)) if has(buff.id, now) else 0.0
+		shield = minf(left + shield, cap)
+		shield_max = cap
+		stacks = clampi(ceili(shield / per - 0.001), 1, maxi(buff.max_stacks, 1))
 	_active[buff.id] = {"stacks": stacks, "def": buff, "expires": now + duration, "tick_amount": tick_amount,
 			"tick_damage": opts.get("tick_damage", false), "damage_type": opts.get("damage_type", 0),
-			"next_tick": now + buff.tick_seconds, "source": source, "shield": float(opts.get("shield", 0.0)),
-			"shield_max": float(opts.get("shield", 0.0)), "charges": buff.charges, "data": opts.get("data", {})}
+			"next_tick": now + buff.tick_seconds, "source": source, "shield": shield,
+			"shield_max": shield_max, "shield_per": per, "charges": buff.charges, "data": opts.get("data", {})}
 
 
 ## Restores a buff with a known expiry time (client mirrors).
@@ -142,6 +153,23 @@ func stacks_dict() -> Dictionary:
 func set_stacks(id: StringName, n: int) -> void:
 	if _active.has(id):
 		_active[id].stacks = n
+
+
+## Shields left, for replication (2026-12-12: health bars show them in white): {id: amount}.
+func shields_dict() -> Dictionary:
+	var d := {}
+	for id in _active:
+		var s := float(_active[id].get("shield", 0.0))
+		if s > 0.0:
+			d[id] = roundf(s)
+	return d
+
+
+## Restores a replicated shield (client mirrors).
+func set_shield(id: StringName, amount: float) -> void:
+	if _active.has(id):
+		_active[id].shield = amount
+		_active[id].shield_max = maxf(float(_active[id].get("shield_max", 0.0)), amount)
 
 
 ## Plain data for replication: {id: expires}.
@@ -274,6 +302,8 @@ func counter_for(melee: bool, now: float) -> Dictionary:
 			continue
 		if not d.negate_hits and d.reflect_fraction <= 0.0 and d.counter_ability == null:
 			continue
+		if d.reflect_while_shield != &"" and not has_shield(d.reflect_while_shield, now):
+			continue # Earth Shield: only while a stone shield holds
 		if d.negate_hits and d.charges > 0:
 			b.charges -= 1
 			if b.charges <= 0:
@@ -327,10 +357,14 @@ func consume_on_cast(tree: String, now: float, before: Dictionary = {}) -> void:
 ## Shields broken by `absorb` whose buff does something when it breaks (Water
 ## Shield's splash): [{"def", "source"}]; AbilityResolver takes them.
 var broken: Array = []
+## The buffs whose shield took part of the last absorb (BuffDef), for the shields
+## that taunt the hitter (Stone Skin).
+var last_absorbers: Array = []
 
 
 func absorb(amount: float) -> float:
 	var left := amount
+	last_absorbers = []
 	for id in _active.keys():
 		var b: Dictionary = _active[id]
 		if left <= 0.0:
@@ -339,11 +373,20 @@ func absorb(amount: float) -> float:
 			var used := minf(b.shield, left)
 			b.shield -= used
 			left -= used
+			if used > 0.0:
+				last_absorbers.append(b.def)
 			if b.shield <= 0.0:
 				_active.erase(id)
 				if b.def.break_ability != null:
 					broken.append({"def": b.def, "source": int(b.get("source", -1))})
+			elif b.def.shield_stacks and float(b.get("shield_per", 0.0)) > 0.0:
+				b.stacks = clampi(ceili(b.shield / float(b.shield_per) - 0.001), 1, maxi(b.def.max_stacks, 1))
 	return left
+
+
+## Whether the bearer holds a shield of buff `id` now.
+func has_shield(id: StringName, now: float) -> bool:
+	return has(id, now) and float(_active[id].get("shield", 0.0)) > 0.0
 
 
 ## The share of buff `id`'s shield still left (0–1), or -1 without that buff.
