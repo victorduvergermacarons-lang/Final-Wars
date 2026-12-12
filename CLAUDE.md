@@ -3648,6 +3648,19 @@ Measure with `tools/perf/` (headless, no window; a headless frame costs at least
   - The 30 s wait lets a fight that was just left settle (enemies evade, heal and
 	walk home) before the zone sleeps.
   - Sim cost with one hero in town: 1.30 → 0.22 ms per tick.
+  - A zone no hero has entered yet sleeps from the start (2026-12-11, branch
+	`perf/side-pc-frame-time`): it has no fight to settle. Before, all 19 zones ran for
+	the first 30 s after loading (`World._visited`).
+- **Remembered results over the cached terrain** (2026-12-11, branch
+  `perf/side-pc-frame-time`; measured on an Intel UHD 620 laptop, where the GPU needs
+  ~7 ms a frame and the time went to scripts): `WorldView` keeps each tile's screen box
+  (`_bounds`), each box's covering tiles (`_cover_memo`, by box, first row and height)
+  and each tile's block list (`_columns`, not for animated terrain). A height change or
+  `refresh_tiles` (map editor, burnt ground) forgets them; the cover memo is skipped
+  while an Earth heave is under way. Frame time with the whole game at 1920×1080
+  (`tools/perf/frame_profile.tscn`): first seconds in town ~175 → ~56 ms, idle in town
+  ~70 → ~56 ms, 4 wolves fighting ~68 → ~53 ms. Still to look at there: the HUD
+  (~15–20 ms), the see-through circle's ground redraw (~6 ms while behind a house).
 - **Far enemies rest** (branch `fire-optimization`, 2026-11-30): in a zone with heroes, an
   idle enemy (no threat, not casting, alive) more than 30 tiles (`WorldSim.DORMANT_TILES`)
   from every living hero skips its brain and movement that tick and stays where it is;
@@ -4490,6 +4503,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-11 | Frame time on a weak laptop: unvisited zones sleep from the start; the pass over the cached terrain remembers tile boxes, covering tiles and block lists | User request (lag and frame drops on an Intel UHD 620 laptop); plan approved. Measured first: the GPU took ~7 ms a frame, scripts the rest. My choices: the 30 s wait before sleeping only for zones a hero has left; memories forgotten on any height change or `refresh_tiles`, the cover memo off during Earth heaves and capped at 512 boxes; animated terrain never remembered. The screenshot test's cached and full pictures matched in 8 of 16 shots (0 of 16 before; both branches stop on the same script error after shot 16). The others differ by about as much as before, and the counts move between runs (scenes with walking creatures aren't repeatable); the biggest, Grizzlehide, is the full redraw cutting the bear's paws off, while the cached picture (the game's) draws them. See **Performance**. |
 | 2026-12-09 | The ability wheel hides while the book is open; Rowan's and Maren's old quests level 12 with level-12 rewards; five aim outline drafts to choose from; a world map PDF; the rope refill kept as it is | User answers to the playtest report. My choices: quest XP and gold in line with Act I's level-12 quests (The Beast of Greenfields stays at level 14, its rewards raised); the drafts behind a Gameplay test setting, Current by default; the drafts use the element's colour. Still open: which aim style wins; the new-water look (bench or spiral). |
 | 2026-12-09 | Tidereach look from the draft: canopy shade, light shafts, pools, mist, fireflies, grade and vignette; the draft's water and plant tiles; the bad moss tile (`roots`) replaced; no big tree over a house | User request. Mine: the light per zone (wilds, towns lighter, dungeons no shafts and darker); shade only on solid tile tops; white water as the draft's tan silt (it was pale foam: open, the user approved foam earlier); the black water's sparkle off; crown rows for the TR-04-1…4 shade set by eye; fireflies all day. Open: the Weaverfall waterfall sprite is still blue over the tan river; shafts still show over trunks and houses. |
 | 2026-12-09 | World map re-laid on one grid: Ark Landing off the Crossing's north-west side leads to Lunhaven; Deepcut ↔ Black-water Run cut; the Windsteppe off Millbrook's north-east side with a road; the Wilds and Tidereach Shore retired | User request. Mine: Windsteppe offset 27 (clear of the camp), a hedge on its south-west border, released heroes go to Millbrook; the Cleared Lands moved south-west of Ark Landing (the only spot that fit), losing its Lunhaven link; Lunhaven's south boardwalk 44 tiles longer to close the loops; Weaverfall's Canopy Walk cut moved to x 4-7; direction words in five dialogue lines. Open: 2-01's story still tells a voyage down the river from Deepcut. |
