@@ -410,6 +410,7 @@ func _update_terrain_cache() -> void:
 	var grid: GridModel = session.grid()
 	var heights := grid.heights()
 	if heights != _heights_seen:
+		_forget_bounds()
 		for i in heights.size():
 			if heights[i] != _heights_seen[i]:
 				# The tile, and the ones just behind it (their hidden blocks depend on it).
@@ -427,6 +428,7 @@ func _update_terrain_cache() -> void:
 func refresh_tiles(tiles: Array) -> void:
 	if _chunks.is_empty():
 		return
+	_forget_bounds()
 	var rows := {}
 	for p: Vector2i in tiles:
 		var d := Iso.depth(p)
@@ -444,13 +446,56 @@ static func _highest(heights: PackedInt32Array) -> int:
 	return m
 
 
+## Remembered results for the pass over the cached terrain (2026-12-11: worked out
+## afresh every frame, they cost ~17 ms a frame on a laptop). Both hold only while
+## the map stays the same: a height change or a map edit forgets them.
+var _bounds := {} # tile -> _tile_bounds without a heave
+var _cover_memo := {} # [rect, depth, h] -> {"cover", "patch"} (_collect_cover)
+const COVER_MEMO_MAX := 512
+
+
+func _forget_bounds() -> void:
+	_bounds.clear()
+	_cover_memo.clear()
+	_columns.clear()
+
+
+var _columns := {} # tile -> [terrain, height, front, blocks] (_column)
+
+
+## TileArt.column for tile `p`, remembered: the blocks only change with the terrain,
+## the height or the tiles in front. Not for an animated terrain (the river), whose
+## top block follows the clock.
+func _column(terrain: String, p: Vector2i, h: int, front: int) -> Array:
+	if str(_art.data.terrains.get(terrain, {}).get("animation", "")) != "":
+		return _art.column(terrain, p, h, front, _land_sides(p), session.render_time())
+	var known: Variant = _columns.get(p)
+	if known != null and known[0] == terrain and known[1] == h and known[2] == front:
+		return known[3]
+	var blocks := _art.column(terrain, p, h, front, _land_sides(p), session.render_time())
+	_columns[p] = [terrain, h, front, blocks]
+	return blocks
+
+
 ## A screen box holding everything drawn for a tile (blocks from level 0 up, the
 ## prop one level above the top, image margins), so a test against it never
 ## misses an overlap.
 func _tile_bounds(grid: GridModel, p: Vector2i) -> Rect2:
+	var up := maxi(earth.sim.heave_at(p), 0)
+	if up == 0 and not _chunks.is_empty():
+		var known: Variant = _bounds.get(p)
+		if known != null:
+			return known
+		var r := _tile_bounds_now(grid, p, 0)
+		_bounds[p] = r
+		return r
+	return _tile_bounds_now(grid, p, up)
+
+
+func _tile_bounds_now(grid: GridModel, p: Vector2i, up: int) -> Rect2:
 	var c := Iso.to_screen(Vector2(p), 0.0)
 	var top := c.y - (grid.height_at(p) + 1) * Iso.LEVEL_H - Iso.TILE_W * 0.5 \
-			- maxi(earth.sim.heave_at(p), 0) * PixelCamera.ART_SCALE
+			- up * PixelCamera.ART_SCALE
 	var r := Rect2(c.x - Iso.TILE_W * 0.5, top, Iso.TILE_W, c.y + Iso.TILE_W * 0.5 - top)
 	if _zone != null:
 		var d := _zone.decor_at(p)
@@ -495,6 +540,25 @@ static func _snap_rect(r: Rect2) -> Rect2:
 ## drawing overlaps its box: inside the box they are drawn again in order, over
 ## what the cluster draws, so the box ends up as the full redraw would paint it.
 func _collect_cover(grid: GridModel, cluster: Dictionary, members: Dictionary) -> void:
+	# The same box over the same map covers the same tiles: reused while nothing in
+	# the ground moves (a heave, sunk or raised, changes what covers what).
+	var memo_ok: bool = earth.sim.heave.is_empty() and not _chunks.is_empty()
+	var key := [cluster.rect, cluster.depth, cluster.h]
+	if memo_ok and _cover_memo.has(key):
+		var known: Dictionary = _cover_memo[key]
+		cluster.cover = known.cover
+		cluster.patch = known.patch
+		for p: Vector2i in cluster.cover:
+			_add_member(members, p)
+		return
+	_collect_cover_now(grid, cluster, members)
+	if memo_ok:
+		if _cover_memo.size() >= COVER_MEMO_MAX:
+			_cover_memo.clear()
+		_cover_memo[key] = {"cover": cluster.cover, "patch": cluster.patch}
+
+
+func _collect_cover_now(grid: GridModel, cluster: Dictionary, members: Dictionary) -> void:
 	var rect: Rect2 = cluster.rect
 	for p in _tiles_in(grid, rect, cluster.depth):
 		if _covers(grid, p, float(cluster.h)):
@@ -1280,7 +1344,7 @@ func _draw_terrain_column(canvas: CanvasItem, grid: GridModel, p: Vector2i, clip
 	if block_see != 2:
 		var mod := FADES if block_see == 1 else Color.WHITE
 		var top_id := -1
-		for block in _art.column(terrain, p, h, front, _land_sides(p), session.render_time()):
+		for block in _column(terrain, p, h, front):
 			top_id = int(block[0])
 			var at := Iso.to_screen(Vector2(p), block[1]) + lift
 			if anim != "" and block[1] == h:

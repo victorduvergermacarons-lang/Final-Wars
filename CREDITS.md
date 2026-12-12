@@ -31,3 +31,31 @@ from the same sheets.
 PixelLab drafts approved or picked from the `art-drafts` branch, drawn for Final Wars:
 the Giant Hornet (AN-07-19 to AN-07-24) and Hornet Nest (AN-07-30 to AN-07-32), the
 Vael gers (WO-04-2) and the Guild grain wagon (OP-01-6).
+
+## Sounds and music (Dec 13 playtest pack, 2026-12-12)
+
+From `veyra-playtest-audio.zip` (its `MANIFEST.csv` lists every file). The rows below need
+credit (CC BY, Pixabay). The other 101 pack files are CC0 (Kenney, rubberduck, artisticdude,
+qubodup, randommind, cynicmusic, omfgdude, cleytonkauffman, thimras, felix.blume, jaggedstone and
+others) and need none. Nothing in the pack is non-commercial or share-alike. Files were levelled,
+trimmed and (sound effects) made mono; music and ambience loops got a short crossfade at the loop
+point (`tools/once/install_playtest_audio.py`).
+
+| Title | Author | Licence | Link | Used for |
+|-------|--------|---------|------|----------|
+| Footsteps on different surfaces | congusbongus | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | <https://opengameart.org/content/footsteps-on-different-surfaces> | `creature_fen_skirmisher_step`, `creature_goblin_shaman_step`, `creature_salamander_hound_step`, `creature_wolf_step`, `footstep_default`, `footstep_ford` |
+| Earth Spell | DRAGON-STUDIO | [Pixabay Content License](https://pixabay.com/service/license-summary/) | (no link in the pack manifest) | `earth_rock_throw_cast` |
+| Earth Spell Impact 2 | DRAGON-STUDIO | [Pixabay Content License](https://pixabay.com/service/license-summary/) | (no link in the pack manifest) | `earth_rock_throw_hit` |
+| Cave Drips | everythingsounds | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://freesound.org/s/199515/> | `ambience_deepcut` |
+| Earth 01 | freesound_community | [Pixabay Content License](https://pixabay.com/service/license-summary/) | (no link in the pack manifest) | `earth_seismic_stomp_cast` |
+| Sehusa Fest Medieval Crowd.wav | inchadney | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://freesound.org/s/40133/> | `ambience_town` |
+| "Can't Stop Winning" (RPG Orchestral Essentials) - Battle Victory Music | inspectorj | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | <https://opengameart.org/content/cant-stop-winning-rpg-orchestral-essentials-battle-victory-music> | `world_act_complete` |
+| JC Sounds - Fantasy SFX Pack Vol 1 | jc-sounds | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://opengameart.org/content/jc-sounds-fantasy-sfx-pack-vol-1> | `creature_bandit_brute_crushing_blow`, `creature_fen_skirmisher_quick_slash`, `creature_fen_skirmisher_quick_slash_hit`, `creature_salamander_hound_cinder_pounce`, `creature_salamander_hound_cinder_pounce_hit`, `creature_sunscale_drake_sunfire_breath`, `creature_sunscale_drake_sunfire_breath_hit`, `creature_sunscale_drake_talon_rake_hit`, `fire_blazing_combo_hit`, `fire_burning_ground_burn_hit`, `fire_dart_cast`, `fire_dart_hit`, `fire_fireball_hit`, `fire_sun_warrior_s_breath_cast`, `water_frost_shard_cast`, `water_frost_shard_hit`, `water_healing_touch_cast`, `water_leeching_tide_cast`, `weapon_aimed_shot_cast`, `weapon_aimed_shot_hit`, `weapon_ground_slam_cast`, `weapon_lunge_cast`, `weapon_lunge_hit`, `weapon_quick_shot_cast`, `weapon_quick_shot_hit`, `weapon_slash_cast`, `weapon_slash_hit`, `weapon_smash_cast`, `weapon_smash_hit` |
+| 8 Heals and Buffs SFX | leohpaz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://opengameart.org/content/8-heals-and-buffs-sfx> | `water_soothing_mist_cast`, `water_tidal_blessing_cast` |
+| Colossal Boss Battle Theme | matthew-pablo | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | <https://opengameart.org/content/colossal-boss-battle-theme> | `music_boss_golem` |
+| Earth Magic 2 | yodguard | [Pixabay Content License](https://pixabay.com/service/license-summary/) | (no link in the pack manifest) | `earth_wall_cast` |
+| Earth Magic 3 | yodguard | [Pixabay Content License](https://pixabay.com/service/license-summary/) | (no link in the pack manifest) | `earth_wall_hit` |
+| Earth Magic 5 | yodguard | [Pixabay Content License](https://pixabay.com/service/license-summary/) | (no link in the pack manifest) | `earth_raise_pillar_cast` |
+
+Sounds shipped before this pack (the wolf bite from the Mixkit library, the music masters in
+`art/audio/` and the rest) are listed with their sources in `AUDIO_SPEC.md`.

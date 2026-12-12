@@ -32,6 +32,6 @@ prerequisites = Array[StringName]([&"act1_03_wells_for_the_windsteppe"])
 min_level = 12
 objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0"), SubResource("Objective_1")])
 given_items = Array[ExtResource("3_item")]([ExtResource("item_winter_stores")])
-reward_xp = 500
+reward_xp = 200
 reward_gold = 30
 reward_items = Array[ExtResource("3_item")]([ExtResource("item_minor_health_potion"), ExtResource("item_minor_health_potion"), ExtResource("item_minor_health_potion")])

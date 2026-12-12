@@ -3622,6 +3622,32 @@ of each affected checklist. Items still waiting on the user are in the decisions
   (`LOOK_LIGHT=0` without the light). Cost: River Lowlands on the software renderer 121 → 154 ms a
   frame (fill rate); headless unchanged.
 
+## Dec 13 playtest preparation (branch `playtest/dec13`, 2026-12-12)
+
+User brief: get Act I and Act II ready for a 4-player playtest. Report: `PLAYTEST_DEC13.md`.
+- **Sounds** (`tools/once/install_playtest_audio.py <pack dir> <keys.tsv>`, keys from
+  `tools/dump_sound_keys.gd`): 146 files of the pack installed, only for catalog keys and never
+  over a file the game already had; sound effects mono, leading silence trimmed, cut to 3 s
+  (roars and aggro 6 s, level-up and mastered 5 s), levelled to -16 LUFS (UI -19), true peak
+  -1 dBTP; music -20 and ambience -26 LUFS, Vorbis q6 with an equal-power loop crossfade and
+  `loop=true`. New tracks: `explore_generic`, `combat_generic` (every zone without its own),
+  `town_deepcut`, `dungeon_drowneddig`, `boss_riverwyrm`; `music_boss_golem.ogg` filled in.
+  Stings: victory -> `world_act_complete`, defeat -> `world_party_wipe`. Credits in `CREDITS.md`.
+- **Mix** (`AudioConfig.level_db`): footsteps -10 dB, `_step` -10, `_hurt` -5, `_hit` -2 under
+  casts; `SfxDef.duck_seconds` holds the music down for a sting (party wipe 10 s, act
+  complete 18 s) and the Riverwyrm, Brood-Mother and Golem's big moments duck it.
+- **Zone level bands** (`ZoneDef.level_band`): Heartland and Bedrun 10-20, Tidereach 20-36
+  (table in `PLAYTEST_DEC13.md`). `test_quest_graph.gd` checks every map has one.
+- **Quest XP retuned** so a party of four doing the main quests, the sides and a few kills on
+  the way is within a level of each zone's band: about 21 at the end of Act I, 36 at the end of
+  Act II. Main quests alone reach 19-20. `act1_06` needs level 14, `act1_07` 15.
+- **Checks:** `tests/unit/test_quest_graph.gd` (givers reachable, chains, branches, objectives,
+  links both ways, spawn caps), `tests/integration/test_leveling_route.gd` (the route with travel
+  kills, `Act1Playthrough.travel` and `kill_in_zone`), `test_heartland_side_quests.gd`,
+  `tests/unit/test_audio_content.gd` (every key's file loads, music loops, zone ambience).
+  `Audio.asked_keys()` lists every key asked for (tests no longer rely on missing files).
+- **Orphaned:** `goblin_fetishes` (no Goblin Shaman spawns since the 2026-11-17 map edit); kept.
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -3648,6 +3674,19 @@ Measure with `tools/perf/` (headless, no window; a headless frame costs at least
   - The 30 s wait lets a fight that was just left settle (enemies evade, heal and
 	walk home) before the zone sleeps.
   - Sim cost with one hero in town: 1.30 → 0.22 ms per tick.
+  - A zone no hero has entered yet sleeps from the start (2026-12-11, branch
+	`perf/side-pc-frame-time`): it has no fight to settle. Before, all 19 zones ran for
+	the first 30 s after loading (`World._visited`).
+- **Remembered results over the cached terrain** (2026-12-11, branch
+  `perf/side-pc-frame-time`; measured on an Intel UHD 620 laptop, where the GPU needs
+  ~7 ms a frame and the time went to scripts): `WorldView` keeps each tile's screen box
+  (`_bounds`), each box's covering tiles (`_cover_memo`, by box, first row and height)
+  and each tile's block list (`_columns`, not for animated terrain). A height change or
+  `refresh_tiles` (map editor, burnt ground) forgets them; the cover memo is skipped
+  while an Earth heave is under way. Frame time with the whole game at 1920×1080
+  (`tools/perf/frame_profile.tscn`): first seconds in town ~175 → ~56 ms, idle in town
+  ~70 → ~56 ms, 4 wolves fighting ~68 → ~53 ms. Still to look at there: the HUD
+  (~15–20 ms), the see-through circle's ground redraw (~6 ms while behind a house).
 - **Far enemies rest** (branch `fire-optimization`, 2026-11-30): in a zone with heroes, an
   idle enemy (no threat, not casting, alive) more than 30 tiles (`WorldSim.DORMANT_TILES`)
   from every living hero skips its brain and movement that tick and stays where it is;
@@ -3817,7 +3856,8 @@ editor/          map editor (ZoneEdit, ZoneSaver, ZoneCheck, EditorSession, MapE
 input/           player input → intents
 scenes/          main.tscn and other top-level scenes
 tools/           ability spreadsheet importer (xlsx reader, converter, CLI), behavior generator,
-				 write_audio_spec.gd (sound key list in AUDIO_SPEC.md), write_quest_list.gd (docs/quests.md)
+				 write_audio_spec.gd (sound key list in AUDIO_SPEC.md), write_quest_list.gd (docs/quests.md),
+				dump_sound_keys.gd (every sound key and its file), dump_quests.gd (quests, objectives, links)
 design/          Ability_Tree.xlsx (source of truth for abilities); Item_Database.xlsx (generated: every item,
 				 its stats, growth and every source: tools/item_database.tscn + tools/make_item_database.py)
 tools/once/      one-off content conversions and generators (kept for the record)
@@ -4490,6 +4530,8 @@ F. 15 debug console · 16 docs + playtest checklist.
 ## Decisions log
 | Date | Decision | Notes |
 |------|----------|-------|
+| 2026-12-12 | Dec 13 playtest: the audio pack installed and mixed, zone level bands, quest XP retuned, quest and audio checks | User brief ("pick the most sensible option and note it"). Mine: pack names mapped to tracks (lowlands -> River Lowlands, enemy_testing -> the Silent Shaft's ambience), stings as the act-complete and party-wipe sounds, generic explore and combat tracks for every zone without its own, level offsets by key suffix, bands per zone, XP numbers. goblin_fetishes left in although no shaman spawns. See **Dec 13 playtest preparation**. |
+| 2026-12-11 | Frame time on a weak laptop: unvisited zones sleep from the start; the pass over the cached terrain remembers tile boxes, covering tiles and block lists | User request (lag and frame drops on an Intel UHD 620 laptop); plan approved. Measured first: the GPU took ~7 ms a frame, scripts the rest. My choices: the 30 s wait before sleeping only for zones a hero has left; memories forgotten on any height change or `refresh_tiles`, the cover memo off during Earth heaves and capped at 512 boxes; animated terrain never remembered. The screenshot test's cached and full pictures matched in 8 of 16 shots (0 of 16 before; both branches stop on the same script error after shot 16). The others differ by about as much as before, and the counts move between runs (scenes with walking creatures aren't repeatable); the biggest, Grizzlehide, is the full redraw cutting the bear's paws off, while the cached picture (the game's) draws them. See **Performance**. |
 | 2026-12-09 | The ability wheel hides while the book is open; Rowan's and Maren's old quests level 12 with level-12 rewards; five aim outline drafts to choose from; a world map PDF; the rope refill kept as it is | User answers to the playtest report. My choices: quest XP and gold in line with Act I's level-12 quests (The Beast of Greenfields stays at level 14, its rewards raised); the drafts behind a Gameplay test setting, Current by default; the drafts use the element's colour. Still open: which aim style wins; the new-water look (bench or spiral). |
 | 2026-12-09 | Tidereach look from the draft: canopy shade, light shafts, pools, mist, fireflies, grade and vignette; the draft's water and plant tiles; the bad moss tile (`roots`) replaced; no big tree over a house | User request. Mine: the light per zone (wilds, towns lighter, dungeons no shafts and darker); shade only on solid tile tops; white water as the draft's tan silt (it was pale foam: open, the user approved foam earlier); the black water's sparkle off; crown rows for the TR-04-1…4 shade set by eye; fireflies all day. Open: the Weaverfall waterfall sprite is still blue over the tan river; shafts still show over trunks and houses. |
 | 2026-12-09 | World map re-laid on one grid: Ark Landing off the Crossing's north-west side leads to Lunhaven; Deepcut ↔ Black-water Run cut; the Windsteppe off Millbrook's north-east side with a road; the Wilds and Tidereach Shore retired | User request. Mine: Windsteppe offset 27 (clear of the camp), a hedge on its south-west border, released heroes go to Millbrook; the Cleared Lands moved south-west of Ark Landing (the only spot that fit), losing its Lunhaven link; Lunhaven's south boardwalk 44 tiles longer to close the loops; Weaverfall's Canopy Walk cut moved to x 4-7; direction words in five dialogue lines. Open: 2-01's story still tells a voyage down the river from Deepcut. |

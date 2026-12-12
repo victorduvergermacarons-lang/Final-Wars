@@ -195,16 +195,16 @@ func test_fireball_explodes_where_it_lands_if_it_hits_nothing() -> void:
 	assert_gt(_lost(near_end), 0.0, "at the end of its flight it still explodes")
 
 
-func test_fire_whip_pulls_only_the_first_enemy_a_tile() -> void:
+func test_fire_whip_drags_only_the_first_enemy_to_the_hero() -> void:
 	var still: EnemyDef = foe.def.duplicate()
 	still.immobile = true # they'd walk to the hero once hit
 	var first := world.add_enemy(still, Vector2i(8, 5))
 	var second := world.add_enemy(still, Vector2i(10, 5))
 	foe.move.place(Vector2i(12, 12))
 	world.cast(hero, _a("F06"), null, Vector2(10, 5))
-	world.advance(0.75 + 0.3) # the lash cracks 0.75 s after the cast (fire physics), then the pull
+	world.advance(2.0) # the crack, the 0.25 s hold, then the drag (2026-12-05)
 	foe = first
-	assert_almost_eq(foe.move.pos.x, 7.0, 0.15, "the first one hit comes a tile closer")
+	assert_lt(foe.move.pos.distance_to(hero.move.pos), 0.8, "the first one hit is dragged to punching distance")
 	assert_almost_eq(second.move.pos.x, 10.0, 0.05, "the one behind it only takes the lash")
 	assert_gt(_lost(second), 0.0)
 

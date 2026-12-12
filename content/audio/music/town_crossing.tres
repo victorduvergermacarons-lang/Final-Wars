@@ -9,3 +9,4 @@ display_name = "The Crossing"
 file = "res://audio/music/music_town_crossing.ogg"
 contexts = Array[int]([1])
 zones = Array[StringName]([&"crossing"])
+volume_db = -2.0

@@ -47,6 +47,8 @@ var _warned := {} # key -> true
 var _voices := {} # key -> count playing
 ## Keys asked for this session whose file doesn't exist (see missing_keys()).
 var _missing := {}
+## Every key asked for this session, file or not (see asked_keys()).
+var _asked := {}
 const MAX_VARIANTS := 9
 
 
@@ -293,9 +295,10 @@ func _music_stream(track: MusicTrackDef) -> AudioStream:
 	return s
 
 
-## Lowers the music for a moment (big sounds).
-func duck() -> void:
-	_duck_until = _clock + config.duck_hold_seconds
+## Lowers the music for a moment (big sounds), or for `seconds` (stings).
+func duck(seconds: float = 0.0) -> void:
+	var hold := seconds if seconds > 0.0 else config.duck_hold_seconds
+	_duck_until = maxf(_duck_until, _clock + hold)
 
 
 ## Advances fades and ducking by `delta` seconds (called every frame; tests call it).
@@ -369,6 +372,7 @@ func play_at(key: StringName, position: Vector2, parent: Node) -> Node:
 
 
 func _play(key: StringName, position: Variant, parent: Node) -> Node:
+	_asked[key] = true
 	var cat := config.category(key)
 	var stream := _sfx_stream(key)
 	if stream == null:
@@ -379,7 +383,7 @@ func _play(key: StringName, position: Variant, parent: Node) -> Node:
 		return null
 	var pitch_var: float = e.pitch_variation if e != null and e.pitch_variation >= 0.0 else float(cat.get("pitch", 0.0))
 	var vol_var: float = e.volume_variation_db if e != null and e.volume_variation_db >= 0.0 else float(cat.get("volume", 0.0))
-	var v := varied(e.volume_db if e != null else 0.0, pitch_var, vol_var)
+	var v := varied(config.level_db(key), pitch_var, vol_var)
 	var player: Node
 	if position != null and parent != null and is_instance_valid(parent):
 		var p2 := AudioStreamPlayer2D.new()
@@ -406,7 +410,7 @@ func _play(key: StringName, position: Variant, parent: Node) -> Node:
 		player = p
 	_voices[key] = int(_voices.get(key, 0)) + 1
 	if e != null and e.ducks_music:
-		duck()
+		duck(e.duck_seconds)
 	return player
 
 
@@ -478,3 +482,8 @@ func _warn(key: StringName, text: String) -> void:
 ## Keys asked for this session that have no file yet: key -> expected path.
 func missing_keys() -> Dictionary:
 	return _missing.duplicate()
+
+
+## Every key asked for this session (played or missing): key -> true.
+func asked_keys() -> Dictionary:
+	return _asked.duplicate()

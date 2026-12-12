@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MusicTrackDef" format=3]
+
+[ext_resource type="Script" path="res://data/defs/music_track_def.gd" id="1_music"]
+
+[resource]
+script = ExtResource("1_music")
+id = &"boss_riverwyrm"
+display_name = "The Riverwyrm: Jungle Battle Loop (omfgdude, CC0)"
+file = "res://audio/music/music_boss_riverwyrm.ogg"
+contexts = Array[int]([5])
+zones = Array[StringName]([&"drowned_dig"])

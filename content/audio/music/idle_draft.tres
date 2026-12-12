@@ -8,3 +8,4 @@ id = &"idle_draft"
 display_name = "Final Wars (idle, first draft)"
 file = "res://audio/music/music_idle_draft.ogg"
 contexts = Array[int]([0, 1])
+volume_db = -0.6

@@ -37,6 +37,7 @@ var _debug_content = null
 var _seed := 0
 var _last_tile := {} # hero id -> tile last tick (exits trigger on arrival)
 var _empty_since := {} # zone id -> sim time it was last seen without heroes
+var _visited := {} # zone id -> true once a hero has been in it
 
 
 ## `quests`: id -> QuestDef, shared by every zone.
@@ -219,12 +220,17 @@ func step() -> Array[Dictionary]:
 
 
 ## True while zone `id` sleeps: no heroes in it for the configured time. A hero
-## arriving wakes it on the next tick.
+## arriving wakes it on the next tick. A zone no hero has entered yet sleeps from
+## the start: the wait is for a fight left behind to settle, and it has none
+## (2026-12-11: all 19 zones ran for the first 30 s, ~100 ms a frame on a laptop).
 func is_asleep(id: StringName) -> bool:
 	var sim: WorldSim = _zones[id]
 	if rules.empty_zone_sleep_seconds < 0.0 or not sim.heroes().is_empty():
 		_empty_since.erase(id)
+		_visited[id] = true
 		return false
+	if not _visited.has(id):
+		return true
 	if not _empty_since.has(id):
 		_empty_since[id] = sim.now
 	return sim.now - _empty_since[id] >= rules.empty_zone_sleep_seconds - Cooldowns.EPSILON

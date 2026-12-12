@@ -90,6 +90,9 @@ func test_a_once_spawn_never_comes_back_and_the_world_remembers() -> void:
 	var again := World.new(db.zones.values(), db.rules, 3, &"town", db.quests)
 	again.world_flags = world.world_flags.duplicate()
 	assert_eq(again.zone(&"town").enemies().filter(func(e): return e.once_flag == flag).size(), 1, "made at load...")
+	# A zone no hero has entered sleeps from the start (2026-12-11), so its first
+	# real tick is the one after a hero arrives.
+	again.add_saved_hero(CharacterData.new_character("Bea", db.heroes[&"adventurer"]), db)
 	again.step()
 	assert_eq(again.zone(&"town").enemies().filter(func(e): return e.once_flag == flag).size(), 0, "...and gone on the first tick")
 	assert_eq(again.zone(&"town").enemies().filter(func(e): return e.once_flag != "").size(), 8, "the others are still there")

@@ -9,3 +9,4 @@ display_name = "The Silent Shaft (dungeon)"
 file = "res://audio/music/music_dungeon_silentshaft.ogg"
 contexts = Array[int]([4])
 zones = Array[StringName]([&"silent_shaft"])
+volume_db = -2.0
