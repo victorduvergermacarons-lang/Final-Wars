@@ -145,17 +145,16 @@ func _run_join(port: int, players: int, index: int) -> void:
 		for e in events:
 			if e.type == "cast" and e.source == hero.id:
 				heard_cast[0] = true)
-	# Put Mender's Scroll in the learning slot (private state), then cast Healing
-	# Touch on yourself.
+	# Cast Fire Punch (the old kit learns it from the Ember Fist Scroll; Healing
+	# Touch needs water and a Water stance since the water physics), then put
+	# Mender's Scroll in the learning slot (private state).
+	session.send_intent({"type": "cast", "ability": &"F01", "aim": hero.move.pos + Vector2(1, 0)})
+	if not await _wait_until(func(): return heard_cast[0]):
+		_finish(false, "%s: never heard its own cast" % me)
+		return
 	session.send_intent({"type": "learn", "bag_index": hero.bag.index_of(ContentDB.items[&"menders_scroll"])})
 	if not await _wait_until(func(): return hero.learning_item != null and hero.learning_item.id == &"menders_scroll"):
 		_finish(false, "%s: couldn't learn from a scroll" % me)
-		return
-	session.send_intent({"type": "cast", "ability": &"W01", "target": hero.id})
-	# Healing Touch runs a timing bar, and moving would cancel it: with no press it
-	# goes off (at miss power) when the bar ends, so wait for that before walking.
-	if not await _wait_until(func(): return heard_cast[0]):
-		_finish(false, "%s: never heard its own cast" % me)
 		return
 	# Free movement: walk each of the 8 screen directions (predicted on this
 	# machine), stop, and check this machine and the host agree on where we are.

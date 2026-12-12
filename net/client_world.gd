@@ -22,6 +22,9 @@ var time_scale: float = 1.0
 var local_hero_id: int = -1
 
 var _actors := {} # id -> Actor
+## Last full actor dicts by id, to fill in what a delta snapshot left out.
+var _known := {}
+var _known_zone = null
 ## Projectiles in flight, as plain data from the host (see Projectile.to_dict).
 var projectiles: Array = []
 ## Telegraphed areas and lobbed shots: [{"source", "ability", "tiles", "at"}].
@@ -191,9 +194,15 @@ func apply_snapshot(snap: Dictionary) -> void:
 	for flag in snap.get("flags", []):
 		world_flags[String(flag)] = true
 	var seen := {}
+	if snap.get("zone") != _known_zone:
+		_known.clear()
+		_known_zone = snap.get("zone")
+	var delta: bool = snap.get("delta", false)
 	for d in snap.actors:
 		var id: int = d.id
 		seen[id] = true
+		if not Snapshot.fill(d, _known) and delta:
+			continue # its keyframe was lost: kept as it was until the next one
 		var actor: Actor = _actors.get(id)
 		if actor == null:
 			actor = _create(d)
@@ -207,6 +216,9 @@ func apply_snapshot(snap: Dictionary) -> void:
 	for id in _actors.keys():
 		if not seen.has(id):
 			_actors.erase(id)
+	for id in _known.keys():
+		if not seen.has(id):
+			_known.erase(id)
 
 
 func _create(d: Dictionary) -> Actor:

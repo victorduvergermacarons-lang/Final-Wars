@@ -108,3 +108,75 @@ static func _actor(a: Actor) -> Dictionary:
 		"cast": {} if a.casting.is_empty() else {"ability": a.casting.ability.id, "kind": a.casting.kind,
 				"start": a.casting.start, "end": a.casting.end, "aim": a.casting.get("aim")},
 	}
+
+
+# --- Deltas -----------------------------------------------------------------
+# A full snapshot of a busy map is 1.5-2.5 KB packed: more than one ENet packet,
+# so it was split, and losing any piece lost the whole snapshot (clients saw
+# heroes and enemies stutter). Most of it never changes from one tick to the
+# next (names, stats, cooldowns, buffs, gear, animation times, the bag...).
+# The host sends a keyframe (everything) now and then and, in between, leaves
+# out each key that still equals the last keyframe. Comparing with the
+# keyframe, not the previous tick, keeps a lost packet harmless: a change is
+# repeated every tick until the next keyframe. Only keys that are always
+# present may be left out (an optional key missing means "none").
+
+## Actor keys that can be left out when unchanged.
+const DELTA_KEYS := ["name", "hp", "mana", "alive", "evading", "duel", "combat_until", "stats",
+		"facing", "angle", "cd", "buffs", "stacks", "cast", "level", "element", "opening", "stance",
+		"stance_water", "eq", "points", "anim", "def", "state", "died_at", "spawn", "escort"]
+## Keys of the viewer's private block that can be left out when unchanged.
+const PRIVATE_DELTA_KEYS := ["xp", "gold", "bag", "base", "growth", "ap", "mastered", "learning",
+		"contrib", "quests", "drops", "loot_bonus", "passive", "water", "near_water", "filling",
+		"social", "def"]
+
+
+## Leaves out of `snap`'s actors every key equal to the keyframe's (by actor id).
+## `keyframe` is {id: actor dict} from a full snapshot. Marks the snapshot "delta".
+static func strip(snap: Dictionary, keyframe: Dictionary) -> void:
+	for d in snap.actors:
+		var kf: Dictionary = keyframe.get(d.id, {})
+		if kf.is_empty() or kf.kind != d.kind:
+			continue # new here since the keyframe: sent whole
+		for k in DELTA_KEYS:
+			if d.has(k) and kf.has(k) and d[k] == kf[k]:
+				d.erase(k)
+		if d.has("private") and kf.has("private"):
+			var p: Dictionary = d.private
+			var kp: Dictionary = kf.private
+			for k in PRIVATE_DELTA_KEYS:
+				if p.has(k) and kp.has(k) and p[k] == kp[k]:
+					p.erase(k)
+	snap.delta = true
+
+
+## {id: actor dict} of a full snapshot, to compare later ones with.
+static func keyframe_of(snap: Dictionary) -> Dictionary:
+	var kf := {}
+	for d in snap.actors:
+		kf[d.id] = d
+	return kf
+
+
+## Puts back the keys a delta left out, from `known` ({id: last full actor
+## dict}, updated here). Returns false for an actor that can't be completed
+## (its keyframe never arrived): it is skipped until the next keyframe.
+static func fill(d: Dictionary, known: Dictionary) -> bool:
+	var prev: Dictionary = known.get(d.id, {})
+	if not prev.is_empty() and prev.get("kind") != d.kind:
+		prev = {}
+	for k in DELTA_KEYS:
+		if not d.has(k) and prev.has(k):
+			d[k] = prev[k]
+	if d.has("private") and prev.has("private"):
+		var p: Dictionary = d.private
+		var pp: Dictionary = prev.private
+		for k in PRIVATE_DELTA_KEYS:
+			if not p.has(k) and pp.has(k):
+				p[k] = pp[k]
+	if not d.has("name") or not d.has("stats") or not d.has("cd"):
+		return false
+	if d.has("private") and not d.private.has("bag"):
+		return false
+	known[d.id] = d
+	return true
