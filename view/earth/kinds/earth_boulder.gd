@@ -1,6 +1,6 @@
 extends EarthKind
-## Boulder Crush (2026-12-12, the user's Earth plan): held, a boulder rises over the
-## hero and grows with the hold; let go, it flies up over its target and hovers
+## Boulder Crush (2026-12-12, the user's Earth plan): held, a boulder rises from the
+## hero, drifts over the area it will hit and grows with the hold; let go, it flies up over its target and hovers
 ## there, following it (the host's hit follows it too), then slams down when the
 ## host's hit lands (the ability's 1 s telegraph): it breaks into chunks, the tiles
 ## heave in a ring, cracks snap open and the screen shakes, as the bench's Boulder
@@ -30,12 +30,16 @@ func step() -> void:
 	_a += 0.03
 	var s := since_rel()
 	if s < 0:
-		# Held: over the hero, growing.
+		# Held: rises over the hero, then hangs over the area it will hit, growing
+		# (2026-12-12, user): the nearest enemy in reach, as the red aim area picks it.
 		var hero = fx.actors.get(caster_id)
 		if hero != null:
-			_pos = EarthSim.cells(hero.move.pos)
+			var goal := EarthSim.cells(_held_point(hero))
+			if t == 0:
+				_pos = EarthSim.cells(hero.move.pos)
+			_pos = _pos.lerp(goal, 0.15)
 		_sc = lerpf(5.0, 14.0, clampf(float(t) / 60.0, 0.0, 1.0))
-		_z = ground(_pos) + OVER_HERO + _sc * 0.5
+		_z = lerpf(_z, ground(_pos) + HOVER + _sc * 0.5, 0.15)
 		if t % 9 == 0:
 			pebble_at(_pos, ground(_pos), 1.0)
 	elif not _landed:
@@ -71,6 +75,25 @@ func step() -> void:
 	if t > LAND + 420 or (rel < 0 and t > 900):
 		done = true
 	super.step()
+
+
+## Where the held boulder will fall (grid point), as PlayerInput.aim_point_for "enemy":
+## the nearest enemy within the ability's reach + 2 tiles, else 3 tiles ahead.
+func _held_point(hero) -> Vector2:
+	var ab: AbilityDef = ContentDB.abilities.get(ability)
+	var reach := float(ab.max_range) if ab != null else 6.0
+	if ab != null and ab.hitbox != null:
+		reach = maxf(reach, ab.hitbox.reach)
+	var best = null
+	for a in fx.actors.values():
+		if a == null or not a.alive or a.evading or not hero.is_hostile_to(a):
+			continue
+		var d: float = a.move.pos.distance_to(hero.move.pos)
+		if d <= reach + 2.0 and (best == null or d < best.move.pos.distance_to(hero.move.pos)):
+			best = a
+	if best != null:
+		return best.move.pos
+	return hero.move.pos + hero.facing_vector() * minf(reach, 3.0)
 
 
 func _land() -> void:

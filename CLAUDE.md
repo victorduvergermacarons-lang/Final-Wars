@@ -3669,8 +3669,9 @@ Tests: `tests/unit/test_earth_plan.gd`, and the Earth cases of `test_earth_tanki
 - **Shields on health bars:** a unit's shields show in white over the end of its health bar, in the
   world and on unit frames (with "+N"); sent in snapshots (`shields`, `ActiveBuffs.shields_dict`).
 - **Looks:** Boulder Crush has its own Earth look (`view/earth/kinds/earth_boulder.gd`: it grows over
-  the hero while held, flies over its target, follows it, slams down with chunks, cracks and a
-  shock ring); Rock Throw's rock flies straight to where the host says it stops (`straight`,
+  the area it will hit while held (the nearest enemy within reach + 2, else 3 tiles ahead, as the red
+  aim area; each player's view picks it, no network change), follows its target once let go, slams
+  down with chunks, cracks and a shock ring; it drops one rock: its old FX-12-10 sprite is gone); Rock Throw's rock flies straight to where the host says it stops (`straight`,
   `flight` in its look data). Hero animations: Seismic Shout `earth_stance_2`, Protection Wall
   `bend_press`, Boulder Crush and Stone Punch `earth_punch`, each with the `earth_root` windup.
 - **Sounds:** the Seismic Stomp and Earth Wall files renamed to `earth_seismic_shout_cast`,

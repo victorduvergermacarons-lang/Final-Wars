@@ -184,3 +184,19 @@ func test_a_boulder_is_one_look() -> void:
 	var looks := events.filter(func(e): return e.has("earth") and StringName(str(e.earth.get("ability", ""))) == &"E23")
 	print("[LOOKS] ", looks.map(func(e): return e.type))
 	assert_eq(looks.size(), 1, "one rock")
+
+func test_the_held_boulder_hangs_over_the_enemy_it_will_hit() -> void:
+	world._intent_hold(hero, &"E23", true)
+	var hold: Array = world._events.filter(func(e): return e.type == "hold")
+	assert_eq(hold.size(), 1)
+	var fx := EarthEffects.new()
+	fx.set_grid(world.grid)
+	fx.actors = {hero.id: hero, foe.id: foe}
+	fx.manual = true
+	fx.on_event(hold[0])
+	for i in 60:
+		fx.advance(1.0 / 60.0, [hero, foe], Vector2i.ZERO)
+	var rock: Dictionary = fx.kinds[0].rocks[0]
+	var over := EarthSim.cells(foe.move.pos)
+	assert_lt(Vector2(rock.x, rock.y).distance_to(over), 4.0, "over the enemy, not the hero")
+	assert_gt(Vector2(rock.x, rock.y).distance_to(EarthSim.cells(hero.move.pos)), 40.0)
