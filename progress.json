@@ -18756,6 +18756,121 @@
       "preview": [
         "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south-west_2026-12-11_preview.gif"
       ]
+    },
+    "PL-01-1+water-stance-5-raises-both-arms-high-and@south": {
+      "date": "2026-12-12",
+      "files": [
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_1.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_2.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_3.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_4.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_5.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_6.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_7.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_8.png",
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018252127289772033
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east": {
+      "date": "2026-12-12",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_1.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_2.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_3.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_4.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_5.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_6.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_7.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_8.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.023886401494344074
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east": {
+      "date": "2026-12-12",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_1.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_2.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_3.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_4.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_5.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_6.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_7.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_8.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018894387112723454
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north": {
+      "date": "2026-12-12",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_1.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_2.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_3.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_4.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_5.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_6.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_7.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_8.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.027391104400157927
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west": {
+      "date": "2026-12-12",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_1.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_2.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_3.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_4.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_5.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_6.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_7.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_8.png",
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.018502390027046203
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -18805,16 +18920,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "HL-02-1",
-        "HL-02-2",
-        "HL-02-3"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -19847,6 +19952,18 @@
         "PL-01-1+water-stance-5-raises-both-arms-high-and@north-west",
         "PL-01-1+water-stance-5-raises-both-arms-high-and@west",
         "PL-01-1+water-stance-5-raises-both-arms-high-and@south-west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-12",
+      "made": [
+        "PL-01-1+water-stance-5-raises-both-arms-high-and@south",
+        "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east",
+        "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east",
+        "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north",
+        "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west"
       ],
       "failed": [],
       "stopped": ""

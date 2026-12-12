@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+water-stance-5-raises-both-arms-high-and@south · Hero base body (2026-12-12)
+
+![PL-01-1+water-stance-5-raises-both-arms-high-and@south](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@south_2026-12-12_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: water stance 5: raises both arms high and lets them sway like tentacles, ending in a wide swaying stance (octopus form)</sub>
+
+### PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east · Hero base body (2026-12-12)
+
+![PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east](art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@east_2026-12-12_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 1: light hop onto the balls of the feet, one open palm circles in front of the chest as if stirring a small swirl of wind</sub>
+
+### PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east · Hero base body (2026-12-12)
+
+![PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east](art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-east_2026-12-12_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 1: light hop onto the balls of the feet, one open palm circles in front of the chest as if stirring a small swirl of wind</sub>
+
+### PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north · Hero base body (2026-12-12)
+
+![PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north](art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north_2026-12-12_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 1: light hop onto the balls of the feet, one open palm circles in front of the chest as if stirring a small swirl of wind</sub>
+
+### PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west · Hero base body (2026-12-12)
+
+![PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west](art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@north-west_2026-12-12_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 1: light hop onto the balls of the feet, one open palm circles in front of the chest as if stirring a small swirl of wind</sub>
+
 ### PL-01-1+water-stance-5-raises-both-arms-high-and@north-east · Hero base body (2026-12-11)
 
 ![PL-01-1+water-stance-5-raises-both-arms-high-and@north-east](art/PL-01/PL-01-1+water-stance-5-raises-both-arms-high-and@north-east_2026-12-11_preview.gif)
