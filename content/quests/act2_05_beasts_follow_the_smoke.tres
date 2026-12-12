@@ -38,6 +38,6 @@ turn_in = &"sela"
 prerequisites = Array[StringName]([&"act2_04_jaguars_at_night"])
 min_level = 25
 objectives = Array[ExtResource("1_obj")]([SubResource("Objective_0"), SubResource("Objective_1"), SubResource("Objective_2")])
-reward_xp = 4600
+reward_xp = 3900
 reward_gold = 200
 reward_items = Array[ExtResource("3_item")]([ExtResource("item_minor_health_potion"), ExtResource("item_minor_health_potion"), ExtResource("item_minor_mana_potion"), ExtResource("item_minor_mana_potion")])
