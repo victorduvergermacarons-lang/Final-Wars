@@ -9,3 +9,4 @@ display_name = "Final Wars (Water Idle)"
 file = "res://audio/music/music_explore_tidereach.ogg"
 contexts = Array[int]([1, 2, 4])
 regions = Array[int]([3])
+volume_db = 4.0

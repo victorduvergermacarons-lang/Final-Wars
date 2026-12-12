@@ -14,5 +14,8 @@ extends Resource
 @export var volume_variation_db: float = -1.0
 ## Briefly lowers the music while it plays (big sounds: breaths, dives, howls).
 @export var ducks_music: bool = false
+## How long the music stays ducked (seconds; 0 = AudioConfig.duck_hold_seconds). Stings
+## hold it for their whole length.
+@export var duck_seconds: float = 0.0
 ## At most this many copies at once (0 = the config's default).
 @export var max_voices: int = 0

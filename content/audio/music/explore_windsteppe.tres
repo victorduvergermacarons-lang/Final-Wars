@@ -9,3 +9,4 @@ display_name = "Final Wars (Windsteppe)"
 file = "res://audio/music/music_explore_windsteppe.ogg"
 contexts = Array[int]([2])
 regions = Array[int]([2])
+volume_db = 3.7

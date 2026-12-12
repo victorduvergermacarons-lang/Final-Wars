@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AudioConfig" load_steps=19 format=3]
+[gd_resource type="Resource" script_class="AudioConfig" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://data/defs/audio_config.gd" id="1_cfg"]
 [ext_resource type="Script" path="res://data/defs/sfx_def.gd" id="2_sfx"]
@@ -72,17 +72,59 @@ ducks_music = true
 script = ExtResource("2_sfx")
 key = &"world_party_wipe"
 ducks_music = true
+duck_seconds = 10.0
 
 [sub_resource type="Resource" id="duck_14"]
 script = ExtResource("2_sfx")
 key = &"world_act_complete"
 ducks_music = true
+duck_seconds = 18.0
 
 [sub_resource type="Resource" id="duck_15"]
 script = ExtResource("2_sfx")
 key = &"creature_earth_golem_patience"
 ducks_music = true
 
+[sub_resource type="Resource" id="duck_16"]
+script = ExtResource("2_sfx")
+key = &"creature_riverwyrm_aggro"
+ducks_music = true
+
+[sub_resource type="Resource" id="duck_17"]
+script = ExtResource("2_sfx")
+key = &"creature_riverwyrm_enrage"
+ducks_music = true
+
+[sub_resource type="Resource" id="duck_18"]
+script = ExtResource("2_sfx")
+key = &"creature_riverwyrm_death"
+ducks_music = true
+
+[sub_resource type="Resource" id="duck_19"]
+script = ExtResource("2_sfx")
+key = &"creature_riverwyrm_tidal_surge"
+ducks_music = true
+
+[sub_resource type="Resource" id="duck_20"]
+script = ExtResource("2_sfx")
+key = &"creature_hollow_broodmother_aggro"
+ducks_music = true
+
+[sub_resource type="Resource" id="duck_21"]
+script = ExtResource("2_sfx")
+key = &"creature_hollow_broodmother_death"
+ducks_music = true
+
+[sub_resource type="Resource" id="duck_22"]
+script = ExtResource("2_sfx")
+key = &"creature_earth_golem_death"
+ducks_music = true
+
+[sub_resource type="Resource" id="duck_23"]
+script = ExtResource("2_sfx")
+key = &"creature_earth_golem_aggro"
+ducks_music = true
+
 [resource]
 script = ExtResource("1_cfg")
-sfx = Array[ExtResource("2_sfx")]([SubResource("duck_0"), SubResource("duck_1"), SubResource("duck_2"), SubResource("duck_3"), SubResource("duck_4"), SubResource("duck_5"), SubResource("duck_6"), SubResource("duck_7"), SubResource("duck_8"), SubResource("duck_9"), SubResource("duck_10"), SubResource("duck_11"), SubResource("duck_12"), SubResource("duck_13"), SubResource("duck_14"), SubResource("duck_15")])
+sfx = Array[ExtResource("2_sfx")]([SubResource("duck_0"), SubResource("duck_1"), SubResource("duck_2"), SubResource("duck_3"), SubResource("duck_4"), SubResource("duck_5"), SubResource("duck_6"), SubResource("duck_7"), SubResource("duck_8"), SubResource("duck_9"), SubResource("duck_10"), SubResource("duck_11"), SubResource("duck_12"), SubResource("duck_13"), SubResource("duck_14"), SubResource("duck_15"), SubResource("duck_16"), SubResource("duck_17"), SubResource("duck_18"), SubResource("duck_19"), SubResource("duck_20"), SubResource("duck_21"), SubResource("duck_22"), SubResource("duck_23")])
