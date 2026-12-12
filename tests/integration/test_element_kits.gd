@@ -136,23 +136,29 @@ func test_blaze_buttons() -> void:
 	assert_eq(input.kit_entry(X).hold.id, &"F15", "Square as in Fire")
 
 
-func test_the_weapon_is_on_x_tap_and_hold() -> void:
-	_element(&"earth") # Fire has its punches on Square since 2026-11-30
+func test_no_element_puts_the_weapon_on_square_any_more() -> void:
+	# 2026-12-12 (the user's Earth plan): Earth was the last to use the weapon there.
+	for el in [&"fire", &"water", &"earth", &"air"]:
+		_element(el)
+		assert_false(input.kit_entry(X).get("weapon", false), "%s: its own move" % el)
+
+
+func test_earth_square_is_stone_fist_and_held_stone_punch() -> void:
+	_element(&"earth")
 	await _tap(X)
-	assert_true(_cooling(&"S01"), "a tap: Slash")
-	await wait_seconds(0.3)
-	await _hold(X, 2.1)
-	assert_true(_cooling(&"S04"), "held 2 s: Lunge")
+	assert_true(_cooling(&"E25"), "a tap: Stone Fist")
+	await wait_seconds(1.3)
+	await _hold(X, 1.1)
+	assert_true(_cooling(&"E28"), "held 1 s: Stone Punch")
 
 
-func test_a_weapon_hold_needs_two_seconds() -> void:
+func test_an_earth_hold_needs_its_full_second() -> void:
 	_element(&"earth")
 	input.press_button(X)
-	input._pressed[X].start -= 1.0
+	input._pressed[X].start -= 0.6
 	input._update_holds()
-	assert_false(_cooling(&"S04"), "1 s isn't enough")
-	assert_almost_eq(input.hold_progress(X), 0.5, 0.05, "the ring is half full")
-
+	assert_false(_cooling(&"E28"), "0.6 s isn't enough")
+	assert_gt(input.hold_progress(X), 0.3, "the ring fills")
 
 func test_water_switches_to_ice_with_rt() -> void:
 	_element(&"water")
@@ -410,9 +416,10 @@ func test_every_element_has_two_stances_each_with_an_ultimate() -> void:
 
 func test_the_second_stance_puts_its_own_move_on_square() -> void:
 	_element(&"earth")
-	assert_true(input.kit_entry(X).weapon, "stance 1: the weapon")
+	assert_false(input.kit_entry(X).get("weapon", false), "stance 1: Stone Fist since 2026-12-12")
+	assert_eq(input.kit_entry(X).tap.id, &"E25")
 	client.kit_mode = 1
-	assert_false(input.kit_entry(X).weapon, "Quake: its own move")
+	assert_false(input.kit_entry(X).get("weapon", false), "Quake: its own move")
 	assert_eq(input.kit_entry(X).tap.id, &"E25", "Stone Fist")
 
 

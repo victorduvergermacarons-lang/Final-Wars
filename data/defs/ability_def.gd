@@ -357,6 +357,10 @@ var release_delay_seconds: float = 0.0
 @export var radius_step_mastery: float = 0.0
 ## A projectile that bursts at the aimed point if it hits nothing first (Fireball).
 @export var stops_at_aim: bool = false
+## A delayed circle (telegraph_seconds) that hovers over its target, following it,
+## and lands where the target is then (Boulder Crush, 2026-12-12): the target is
+## the one cast at, else the enemy nearest the aimed point within 2 tiles.
+@export var follows_target: bool = false
 ## The spreadsheet row (see AbilityTreeData): prerequisites, Mastery values, texts.
 var sheet: Dictionary = {}
 

@@ -3648,6 +3648,38 @@ User brief: get Act I and Act II ready for a 4-player playtest. Report: `PLAYTES
   `Audio.asked_keys()` lists every key asked for (tests no longer rely on missing files).
 - **Orphaned:** `goblin_fetishes` (no Goblin Shaman spawns since the 2026-11-17 map edit); kept.
 
+## The Earth stance plan (branch `playtest/dec13`, 2026-12-12)
+
+User request: build the user's Earth plan (`design/Earth_Stance_Plan.xlsx`, Buttons per stance,
+the yellow columns) on the Earth stance, with the user's changes on top (the wall, the boulder,
+Stone Skin). Sheet edits: `tools/once/earth_plan_sheet.ps1`. The Quake stance is unchanged.
+Tests: `tests/unit/test_earth_plan.gd`, and the Earth cases of `test_earth_tanking.gd`,
+`test_earth_bench.gd`, `test_first_abilities.gd`, `test_action_kits_sim.gd`, `test_element_kits.gd`.
+
+| Earth | Tap | Hold (1 s) |
+|---|---|---|
+| Square | E25 Stone Fist: a slow, heavy punch (power 1.6, cooldown 1.2 s; also Quake's Square) | E28 **Stone Punch** (new): a 2-tile 120° cone; a pillar or the Protection Wall in reach is pushed 3 tiles, the wall as one piece |
+| Triangle | E01 Rock Throw: a straight projectile, range 6, 14 tiles/s, breaks on the first enemy (no bar, no arc) | E23 **Boulder Crush**: grows with the hold (radius 1.5 at full), hovers over the nearest enemy within 6 following it (`AbilityDef.follows_target`), lands 1 s later: damage and a 3 s stun (`boulder_stun`) |
+| Cross | E02 Stone Skin: a shield of 20% of max health, stacking to 3 (`BuffDef.shield_stacks`), 10 s; an enemy whose hit lands on it is taunted 3 s (`shield_taunt_seconds`); no defense bonus | E04 **Seismic Shout** (was Seismic Stomp): taunts every enemy within 6 tiles for 10 s, no damage, its area shown in red while held (`hold_full`); cooldown 15 s |
+| Circle | E03 Raise Pillar: 3 levels on the tile ahead, 15 s, hurts enemies it lifts (15 + 0.02 per Earth Mastery) | E05 **Protection Wall** (was Earth Wall): 3 tiles, 3 levels high, one tile ahead, 12 s, no trench; the caster and allies on the 3x3 behind it get a `stone_ward` shield of 20% of max health |
+| Ultimate | E27 **Earth Shield** (was Unbreakable Defense): one Stone Skin shield and two wards on the caster, two wards on allies within 4 tiles; while the caster's ward holds, attackers take 30% of their hit back (`earth_shield`, `BuffDef.reflect_while_shield`) | |
+
+- **No weapon on Square** for any element now (Earth was the last); weapons and their arts stay as
+  items and abilities.
+- **Shields on health bars:** a unit's shields show in white over the end of its health bar, in the
+  world and on unit frames (with "+N"); sent in snapshots (`shields`, `ActiveBuffs.shields_dict`).
+- **Looks:** Boulder Crush has its own Earth look (`view/earth/kinds/earth_boulder.gd`: it grows over
+  the hero while held, flies over its target, follows it, slams down with chunks, cracks and a
+  shock ring); Rock Throw's rock flies straight to where the host says it stops (`straight`,
+  `flight` in its look data). Hero animations: Seismic Shout `earth_stance_2`, Protection Wall
+  `bend_press`, Boulder Crush and Stone Punch `earth_punch`, each with the `earth_root` windup.
+- **Sounds:** the Seismic Stomp and Earth Wall files renamed to `earth_seismic_shout_cast`,
+  `earth_protection_wall_cast` / `_hit`.
+- **Fix found on the way:** a stun on a walking enemy was cut short (the "starts once a knockback
+  lands" adjustment went negative); never shorter now.
+- Not built from the plan: Stone Skin's 20% damage reduction at 3 stacks (the user removed it), the
+  rock's breaking animation (needs art), the "Not on a button" sheet (no answers yet).
+
 ## Performance (branch `optimised-build-1`, 2026-10-21)
 
 Measure with `tools/perf/` (headless, no window; a headless frame costs at least
@@ -4543,6 +4575,7 @@ F. 15 debug console · 16 docs + playtest checklist.
 | Date | Decision | Notes |
 |------|----------|-------|
 | 2026-12-12 | Delta snapshots: a keyframe every second, in between only what differs from it | User report (non-host lag) and request (profile, fix on a new branch). Mine: 20 ticks between keyframes, 3 on arrival in a zone, deltas against the keyframe so losses are harmless, positions and the intent ack always sent; the snapshot rate stays 20 Hz. See **Performance**. |
+| 2026-12-12 | The user's Earth stance plan built on the Earth stance: Stone Fist on Square (held Stone Punch), Rock Throw straight (held Boulder Crush, following its target), Stone Skin a taunting shield (held Seismic Shout), a 3-high pillar (held Protection Wall), the Earth Shield ultimate | User request and answers: the whole plan; the weapon off Earth's Square only (weapons stay as items); Stone Skin 20% of max health per press, up to 3, taunting, no resistance; the wall's ally shield the same as a Stone Skin. Mine: Stone Punch a new ability (E28); Seismic Shout, Protection Wall and Earth Shield reuse E04, E05 and E27 (their scrolls keep their names); Stone Fist power 1.6 and 1.2 s (it is also Quake's Square); Boulder Crush 1 s to land, radius 1.5, 12 s, the nearest enemy; Seismic Shout cooldown 15 s; Earth Shield = one Stone Skin + two wards on the caster, two wards on allies within 4, 30% thrown back while the ward holds, 10 s; the shield taunt 3 s per hit; the Shout's animation `earth_stance_2`. See **The Earth stance plan**. |
 | 2026-12-12 | Dec 13 playtest: the audio pack installed and mixed, zone level bands, quest XP retuned, quest and audio checks | User brief ("pick the most sensible option and note it"). Mine: pack names mapped to tracks (lowlands -> River Lowlands, enemy_testing -> the Silent Shaft's ambience), stings as the act-complete and party-wipe sounds, generic explore and combat tracks for every zone without its own, level offsets by key suffix, bands per zone, XP numbers. goblin_fetishes left in although no shaman spawns. See **Dec 13 playtest preparation**. |
 | 2026-12-11 | Frame time on a weak laptop: unvisited zones sleep from the start; the pass over the cached terrain remembers tile boxes, covering tiles and block lists | User request (lag and frame drops on an Intel UHD 620 laptop); plan approved. Measured first: the GPU took ~7 ms a frame, scripts the rest. My choices: the 30 s wait before sleeping only for zones a hero has left; memories forgotten on any height change or `refresh_tiles`, the cover memo off during Earth heaves and capped at 512 boxes; animated terrain never remembered. The screenshot test's cached and full pictures matched in 8 of 16 shots (0 of 16 before; both branches stop on the same script error after shot 16). The others differ by about as much as before, and the counts move between runs (scenes with walking creatures aren't repeatable); the biggest, Grizzlehide, is the full redraw cutting the bear's paws off, while the cached picture (the game's) draws them. See **Performance**. |
 | 2026-12-09 | The ability wheel hides while the book is open; Rowan's and Maren's old quests level 12 with level-12 rewards; five aim outline drafts to choose from; a world map PDF; the rope refill kept as it is | User answers to the playtest report. My choices: quest XP and gold in line with Act I's level-12 quests (The Beast of Greenfields stays at level 14, its rewards raised); the drafts behind a Gameplay test setting, Current by default; the drafts use the element's colour. Still open: which aim style wins; the new-water look (bench or spiral). |

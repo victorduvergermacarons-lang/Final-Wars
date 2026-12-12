@@ -91,21 +91,20 @@ func test_water_whip_throws_the_rope_at_its_target() -> void:
 	assert_lt(wolf.hp, hp, "the rope lands")
 
 
-func test_stone_skin_stacks_a_third_each_press() -> void:
+func test_stone_skin_stacks_a_shield_each_press() -> void:
+	# 2026-12-12 (the user's Earth plan): a shield of 20% of max health per press, up to
+	# three, and no defense bonus.
 	var base := hero.current_stats(world.now).phys_def
+	var max_hp := hero.current_stats(world.now).hp
 	_cast(&"E02", hero.move.pos)
-	var one := hero.current_stats(world.now).phys_def - base
-	world.advance(0.4)
-	_cast(&"E02", hero.move.pos)
-	world.advance(0.4)
-	_cast(&"E02", hero.move.pos)
-	world.advance(0.4)
-	_cast(&"E02", hero.move.pos)
-	var full := hero.current_stats(world.now).phys_def - base
-	assert_almost_eq(one, 20.0 / 3.0, 0.5, "one press: a third")
-	assert_almost_eq(full, 20.0, 0.5, "three presses (a fourth adds nothing): the whole +20")
+	var one := hero.buffs.shield_total()
+	for i in 3:
+		world.advance(0.4)
+		_cast(&"E02", hero.move.pos)
+	assert_almost_eq(one, max_hp * 0.2, 1.0, "one press: a fifth of max health")
+	assert_almost_eq(hero.buffs.shield_total(), max_hp * 0.6, 1.0, "three presses (a fourth adds nothing)")
 	assert_eq(hero.buffs.stacks(&"stone_skin", world.now), 3)
-
+	assert_eq(hero.current_stats(world.now).phys_def, base, "no defense bonus")
 
 func test_air_step_dashes_and_fills_a_wind_charge() -> void:
 	# A dash again (2026-12-01, user), 3 charges; it still fills a wind charge.
@@ -146,7 +145,7 @@ func test_stone_fist_slides_your_pillar_five_tiles() -> void:
 	var t := hero.tile() + Vector2i(1, 0)
 	var ground := sim.grid.height_at(t)
 	_cast(&"E03", Vector2(t))
-	assert_eq(sim.grid.height_at(t), ground + 1)
+	assert_eq(sim.grid.height_at(t), ground + 3, "3 levels (2026-12-12)")
 	world.advance(0.3)
 	_cast(&"E25", Vector2(t) + Vector2(1, 0))
 	world.advance(1.0)
@@ -165,7 +164,7 @@ func test_stone_fist_lands_where_it_is_aimed_all_eight_ways() -> void:
 	var start := hero.tile()
 	for d in [Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1), Vector2i(-1, 1),
 			Vector2i(-1, 0), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1)]:
-		world.advance(1.0)
+		world.advance(1.3) # its 1.2 s cooldown (2026-12-12)
 		hero.move.place(start)
 		var dir := Vector2(d).normalized()
 		var foe := sim.add_enemy(ContentDB.enemies[&"wolf"], start + d)

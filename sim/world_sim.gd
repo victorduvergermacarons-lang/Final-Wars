@@ -1568,11 +1568,32 @@ func earth_look(caster: Actor, ability: AbilityDef, target: Actor = null) -> Dic
 	if target != null and target != caster and (not ability.uses_hitbox() \
 			or ability.hitbox.shape == HitboxDef.Shape.TARGETED):
 		to = target.move.pos
-	return {"source": caster.id, "ability": ability.id, "from": caster.move.pos, "to": to,
+	var extra := {}
+	if ability.uses_hitbox() and ability.hitbox.shape == HitboxDef.Shape.PROJECTILE:
+		# A straight throw (Rock Throw, 2026-12-12): where it will stop, the first foe on
+		# its line or a wall, and how long it flies, so the look breaks where the hit lands.
+		var d: Vector2 = to - caster.move.pos
+		if d.length() < 0.01:
+			d = caster.facing_vector()
+		d = d.normalized()
+		var reach := Hitbox.clear_distance(grid, caster.move.pos, d, ability.hitbox.reach, rules.los_height_tolerance)
+		for id in _sorted(ctx.actors):
+			var a: Actor = ctx.actors[id]
+			if not a.alive or a == caster or not caster.is_hostile_to(a):
+				continue
+			var off: Vector2 = a.move.pos - caster.move.pos
+			var along := off.dot(d)
+			if along > 0.0 and along < reach and absf(off.cross(d)) <= a.move.radius + ability.hitbox.size:
+				reach = along
+		to = caster.move.pos + d * reach
+		extra = {"straight": true, "flight": reach / maxf(ability.hitbox.speed, 0.1)}
+	var out := {"source": caster.id, "ability": ability.id, "from": caster.move.pos, "to": to,
 			"target": target.id if target != null else -1, "at": now, "h": float(caster.move.ground_h),
 			"mastery": Mastery.total(caster, "Earth", now) if caster is Hero else 0.0,
 			"size": float(_cast_sizes.get(caster.id, 1.0)), "face": caster.facing_angle,
 			"seed": int(hash([caster.id, ability.id, snappedf(now, 0.001)])) & 0x7fffffff}
+	out.merge(extra)
+	return out
 
 
 ## A hold intent (earth bench, 2026-12-05): the hero began (`on`) or stopped holding an
@@ -1792,7 +1813,8 @@ func pending_hits() -> Array:
 	var out := _pending_hits.map(func(h): return {"source": h.caster, "ability": h.ability.id,
 			"tiles": h.get("tiles", []), "at": h.at, "outline": h.get("outline", PackedVector2Array()),
 			"from": h.get("from", Vector2.ZERO), "start": h.get("start", h.at),
-			"to": h.circle[0] if h.has("circle") else Vector2.ZERO})
+			"to": h.circle[0] if h.has("circle") else Vector2.ZERO, "drop": h.get("drop", false),
+			"follow": h.get("follow", -1), "radius": h.circle[1] if h.has("circle") else 0.0})
 	# Wind-ups aimed at the ground (Grizzlehide's Charge) or swipes (Crushing Blow,
 	# Cleave) are telegraphed too.
 	for id in _sorted(ctx.actors):
@@ -1820,6 +1842,12 @@ func pending_hits() -> Array:
 func _update_pending_hits() -> void:
 	var waiting: Array = []
 	for h in _pending_hits:
+		if h.has("follow") and h.has("circle"):
+			# Boulder Crush (2026-12-12): it hovers over its target, following it, until it falls.
+			var followed := get_actor(int(h.follow))
+			if followed != null and followed.alive:
+				h.circle[0] = followed.move.pos
+				h.outline = Hitbox.outline("circle", followed.move.pos, Vector2.RIGHT, h.circle[1], 0.0, followed.move.pos)
 		if now + 0.0001 < h.at:
 			waiting.append(h)
 			continue
@@ -1965,12 +1993,17 @@ func _try_slide_pillar(caster: Actor, ability: AbilityDef, aim: Variant) -> void
 	var dir := TileGeometry.snap8(v)
 	if dir == Vector2i.ZERO:
 		return
-	for reach in [0.8, 1.4]:
+	var reaches := [0.8, 1.4]
+	if ability.hitbox != null and ability.hitbox.reach > 1.5:
+		reaches.append(ability.hitbox.reach) # Stone Punch's wider area (2026-12-12)
+	for reach in reaches:
 		var t := MoveState.tile_of(caster.move.pos + v.normalized() * reach)
 		for change in _terrain:
 			if change.get("source", -1) == caster.id and change.delta.has(t) and int(change.delta[t]) > 0 \
 					and not _slides.any(func(s): return s.change == change):
-				_slides.append({"change": change, "tile": t, "dir": dir, "left": ability.slides_pillar_tiles,
+				# A Protection Wall moves as one piece (2026-12-12); a pillar on its own.
+				var tiles: Array = change.delta.keys() if change.get("ability", &"") == &"E05" else [t]
+				_slides.append({"change": change, "tile": t, "tiles": tiles, "dir": dir, "left": ability.slides_pillar_tiles,
 						"next": now + rules.pillar_slide_tile_seconds, "source": caster.id, "ability": ability})
 				emit({"type": "pillar_slide", "source": caster.id, "tile": t, "dir": dir})
 				return
@@ -1996,40 +2029,70 @@ func _update_slides() -> void:
 ## Moves a sliding pillar one tile. False if it stopped.
 func _slide_step(s: Dictionary) -> bool:
 	var change: Dictionary = s.change
-	var from: Vector2i = s.tile
-	var to: Vector2i = from + s.dir
-	var levels := int(change.delta[from])
-	var ground := grid.height_at(from) - levels
-	if not grid.has_tile(to) or not _terrain_base_walkable.get(to, grid.is_walkable(to)) \
-			or grid.height_at(to) > ground + 1 or _terrain.any(func(c): return c.delta.has(to)):
+	var group: Array = s.get("tiles", [s.tile]).filter(func(t): return change.delta.has(t))
+	if group.is_empty():
 		return false
-	var hit := _unit_on(to)
-	if hit != null:
+	var own := {}
+	for t in group:
+		own[t] = true
+	# Every tile of the piece must have somewhere to go (its own tiles don't count).
+	for from in group:
+		var to: Vector2i = from + s.dir
+		var ground := grid.height_at(from) - int(change.delta[from])
+		if own.has(to):
+			continue
+		if not grid.has_tile(to) or not _terrain_base_walkable.get(to, grid.is_walkable(to)) \
+				or grid.height_at(to) > ground + 1 or _terrain.any(func(c): return c.delta.has(to)):
+			return false
+	# A unit in the way is hurt and knocked back, and the piece stops.
+	var stopped := false
+	for from in group:
+		var to: Vector2i = from + s.dir
+		if own.has(to):
+			continue
+		var hit := _unit_on(to)
+		if hit == null:
+			continue
+		stopped = true
 		var caster := get_actor(s.source)
 		if caster != null and caster.is_hostile_to(hit) and not hit.evading:
 			var events: Array[Dictionary] = []
-			AbilityResolver._impact(ctx, caster, s.ability, hit, rules.pillar_slide_damage * levels, events)
+			AbilityResolver._impact(ctx, caster, s.ability, hit, rules.pillar_slide_damage * int(change.delta[from]), events)
 			var r := Hitbox.slide(ctx, hit, Vector2(s.dir).normalized(), float(rules.pillar_slide_knockback), 0.15)
 			events.append({"type": "pushed", "source": caster.id, "target": hit.id, "ability": s.ability.id,
 					"from": MoveState.tile_of(r.from), "to": MoveState.tile_of(r.end), "end": r.end,
 					"stopped_by": r.stopped_by})
 			_emit_resolved(events)
+	if stopped:
 		return false
-	# Down where it was, up where it goes.
-	var still_blocked: bool = change.blocked.has(from)
-	change.delta.erase(from)
-	change.blocked.erase(from)
-	grid.set_tile(from, ground, _terrain_base_walkable.get(from, true))
-	if not _terrain.any(func(c): return c.delta.has(from)):
-		_terrain_base_walkable.erase(from)
-	_terrain_base_walkable[to] = grid.is_walkable(to)
-	grid.set_tile(to, grid.height_at(to) + levels, grid.is_walkable(to) and not still_blocked)
-	change.delta[to] = levels
-	if still_blocked:
-		change.blocked[to] = true
-	s.tile = to
-	emit({"type": "terrain_end", "tiles": [from]})
-	emit({"type": "terrain", "source": s.source, "ability": &"E03", "tiles": [to], "levels": levels, "until": change.until})
+	# Down where it was, up where it goes: every tile first down, then up one along.
+	var moved := []
+	for from in group:
+		var levels := int(change.delta[from])
+		var ground := grid.height_at(from) - levels
+		moved.append({"to": from + s.dir, "levels": levels, "blocked": change.blocked.has(from)})
+		change.delta.erase(from)
+		change.blocked.erase(from)
+		grid.set_tile(from, ground, _terrain_base_walkable.get(from, true))
+		if not _terrain.any(func(c): return c.delta.has(from)):
+			_terrain_base_walkable.erase(from)
+	var gone := group.filter(func(t): return not moved.any(func(m): return m.to == t))
+	var arrived := []
+	for m in moved:
+		var to: Vector2i = m.to
+		_terrain_base_walkable[to] = _terrain_base_walkable.get(to, grid.is_walkable(to))
+		grid.set_tile(to, grid.height_at(to) + int(m.levels), grid.is_walkable(to) and not m.blocked)
+		change.delta[to] = int(m.levels)
+		if m.blocked:
+			change.blocked[to] = true
+		arrived.append(to)
+	s.tile = s.tile + s.dir
+	s.tiles = arrived
+	if not gone.is_empty():
+		emit({"type": "terrain_end", "tiles": gone})
+	var levels_of: int = int(moved[0].levels)
+	emit({"type": "terrain", "source": s.source, "ability": change.get("ability", &"E03"), "tiles": arrived,
+			"levels": levels_of, "until": change.until})
 	return true
 
 

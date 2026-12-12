@@ -52,8 +52,8 @@ func test_column_letters() -> void:
 func test_real_sheet_imports_cleanly() -> void:
 	var result := AbilityTreeImporter.convert(XlsxReader.read(SHEET))
 	assert_eq(result.errors, PackedStringArray())
-	assert_eq(result.data.abilities.size(), 166, "150 on the stance sheet, +8 kit moves, +8 Water redesign (2026-12-02)")
-	assert_eq(result.data.items.size(), 166)
+	assert_eq(result.data.abilities.size(), 167, "150 on the stance sheet, +8 kit moves, +8 Water redesign (2026-12-02), +1 Stone Punch (2026-12-12)")
+	assert_eq(result.data.items.size(), 167)
 	assert_eq(result.data.trees.size(), 7)
 
 
@@ -226,7 +226,7 @@ func test_slugs() -> void:
 
 func test_game_loads_the_trees() -> void:
 	var tree := AbilityTreeData.load_file()
-	assert_eq(tree.abilities.size(), 166)
+	assert_eq(tree.abilities.size(), 167)
 	assert_eq(tree.tier_mastery, {1: 0, 2: 100, 3: 225, 4: 375, 5: 550}, "stance rework")
 	assert_eq(tree.id_of("Flame Dash"), &"F05")
 	assert_eq(tree.ability(&"F05").taught_by, "Scroll of Burning Feet")
@@ -358,7 +358,7 @@ func test_the_real_sheet_has_stances_passives_and_upgrades() -> void:
 	assert_eq([int(a.stance), int(a.branch_key)], [1, 1], "Healing Touch: 1 → 1")
 	assert_eq([int(tree.ability(&"W19").stance), int(tree.ability(&"W19").branch_key)], [4, 4], "Bloodbending: 4 → 4")
 	assert_true(tree.ability(&"F01").get("entry_cast", false), "Fire Punch enters Fire 1")
-	assert_true(tree.ability(&"E04").get("entry_cast", false), "Seismic Stomp enters Earth 1")
+	assert_false(tree.ability(&"E04").get("entry_cast", false), "Seismic Shout is a kit move since 2026-12-12 (Seismic Stomp entered Earth 1)")
 	assert_eq(int(tree.ability(&"W20").stance), 5, "Octopus Form enters Water 5")
 	assert_true(tree.ability(&"F20").get("passive", false), "Blue Fire is passive")
 	assert_eq(tree.ability(&"F20").mastery_levels.map(func(v): return int(v)), [200, 400, 600])

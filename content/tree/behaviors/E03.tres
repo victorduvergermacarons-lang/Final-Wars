@@ -1,24 +1,21 @@
 [gd_resource type="Resource" script_class="AbilityDef" format=3]
 
-[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_6kh8h"]
-[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_b83qn"]
-[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_jklb0"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_def"]
 
-[sub_resource type="Resource" id="Resource_dlpl1"]
-script = ExtResource("1_6kh8h")
+[sub_resource type="Resource" id="eff_0"]
+script = ExtResource("1_eff")
 kind = 16
 applies = 2
-base_amount = 1.0
+base_amount = 3.0
 duration_seconds = 15.0
-mastery_per_extra = 500.0
-max_extra = 1
+lift_damage = 15.0
+lift_damage_per_mastery = 0.02
 
 [resource]
-script = ExtResource("3_jklb0")
+script = ExtResource("3_def")
 id = &"E03"
 max_range = 5
 mana_cost = 8.0
-effects = Array[ExtResource("1_6kh8h")]([SubResource("Resource_dlpl1")])
+effects = Array[ExtResource("1_eff")]([SubResource("eff_0")])
 targeting = 3
-charge_max_extra = 2
-charge_seconds_per_level = 0.6

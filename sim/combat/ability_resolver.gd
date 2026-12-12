@@ -185,6 +185,18 @@ static func apply_area_effects(ctx: CombatContext, caster: Actor, ability: Abili
 							_impact(ctx, caster, ability, unit, lift, events)
 				ctx.requests.append({"type": "terrain", "source": caster.id, "tiles": area, "levels": levels,
 						"blocks": effect.blocks_movement, "until": ctx.now + duration, "ability": ability.id})
+			AbilityEffect.Kind.SHIELD:
+				# Protection Wall (2026-12-12): the caster and every ally on the 3x3 tiles
+				# behind the wall get the shield.
+				var behind := {}
+				var across := Vector2i(caster.facing.y, caster.facing.x)
+				for k in range(1, 4):
+					for s in [-1, 0, 1]:
+						behind[ctx.cast_aim - caster.facing * k + across * s] = true
+				for id in ctx.actors:
+					var a: Actor = ctx.actors[id]
+					if a.alive and (a == caster or caster.is_ally_of(a)) and behind.has(a.tile()):
+						_apply_effect(ctx, caster, ability, a, effect, events)
 			AbilityEffect.Kind.ZONE:
 				duration += caster.buffs.zone_seconds_bonus(ctx.now)
 				ctx.requests.append({"type": "zone", "source": caster.id, "tiles": tiles, "ability": ability,
@@ -442,6 +454,8 @@ static func _apply_effect(ctx: CombatContext, caster: Actor, ability: AbilityDef
 			if effect.buff == null or not target.alive:
 				return
 			var size := AbilityPower.amount(caster, ability, effect, ctx.now, rules) * ctx.timing_power
+			if effect.percent_of_max > 0.0:
+				size += roundf(effect.percent_of_max * target.current_stats(ctx.now).hp) # Stone Skin: 20% of max HP
 			target.buffs.apply(effect.buff, ctx.now, 0.0, caster.id,
 					{"duration": AbilityPower.duration(caster, ability, effect.buff.duration_seconds, ctx.now, rules),
 					"shield": size})
@@ -462,7 +476,7 @@ static func _apply_effect(ctx: CombatContext, caster: Actor, ability: AbilityDef
 			var buff_seconds := AbilityPower.duration(caster, ability, effect.buff.duration_seconds, ctx.now, rules)
 			if effect.buff.stuns and target.move.is_moving(ctx.now):
 				# A stun from the hit that knocked it back starts once it lands.
-				buff_seconds += target.move.start_time + target.move.duration - ctx.now
+				buff_seconds += maxf(target.move.start_time + target.move.duration - ctx.now, 0.0) # (never shorter: a walking unit)
 			target.buffs.apply(effect.buff, ctx.now, 0.0, -1, {"duration": buff_seconds})
 			if effect.buff.stuns or effect.buff.sleeps:
 				target.casting = {} # can't keep casting while stunned
@@ -548,6 +562,7 @@ static func deal_damage(ctx: CombatContext, source: Actor, target: Actor, abilit
 		amount *= (source as Enemy).damage_scale # stronger against a bigger party
 	var taken := maxf(roundf(amount * target.buffs.damage_taken_multiplier(ctx.now)), ctx.rules.min_damage)
 	var through := target.buffs.absorb(taken)
+	_shield_taunts(ctx, source, target, events)
 	_break_shields(ctx, target, events)
 	var dmg := minf(through, target.hp)
 	if target is Enemy and (target as Enemy).min_hp > 0.0:
@@ -576,6 +591,21 @@ static func deal_damage(ctx: CombatContext, source: Actor, target: Actor, abilit
 		target.die()
 		target.casting = {}
 		events.append({"type": "death", "source": source.id if source != null else -1, "target": target.id})
+
+
+## A hit that landed on a shield that taunts (Stone Skin, 2026-12-12): the attacker
+## is held on the shield's bearer, refreshed by each such hit.
+static func _shield_taunts(ctx: CombatContext, source: Actor, target: Actor, events: Array[Dictionary]) -> void:
+	if source == null or source == target or source.threat == null or not source.alive:
+		return
+	var secs := 0.0
+	for d in target.buffs.last_absorbers:
+		secs = maxf(secs, (d as BuffDef).shield_taunt_seconds)
+	target.buffs.last_absorbers = []
+	if secs <= 0.0 or not source.is_hostile_to(target):
+		return
+	source.threat.taunt(target.id, ctx.rules.taunt_lead_percent, ctx.now, secs)
+	events.append({"type": "taunt", "source": target.id, "target": source.id, "ability": &"E02", "seconds": secs})
 
 
 ## Shields used up by the last hit that do something when they break (Water Shield):

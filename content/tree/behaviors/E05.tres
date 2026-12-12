@@ -1,34 +1,31 @@
 [gd_resource type="Resource" script_class="AbilityDef" format=3]
 
-[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_oef71"]
-[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_0ffq7"]
-[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_ywrst"]
+[ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
+[ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_def"]
+[ext_resource type="Resource" path="res://content/buffs/stone_ward.tres" id="4_buff"]
 
-[sub_resource type="Resource" id="Resource_splyo"]
-script = ExtResource("1_oef71")
+[sub_resource type="Resource" id="eff_wall"]
+script = ExtResource("1_eff")
 kind = 16
 applies = 2
-base_amount = 2.0
+base_amount = 3.0
 duration_seconds = 12.0
 wall_line = true
 lift_damage = 10.0
 lift_damage_per_mastery = 0.02
 mastery_per_extra = 300.0
 
-[sub_resource type="Resource" id="Resource_trench"]
-script = ExtResource("1_oef71")
-kind = 16
+[sub_resource type="Resource" id="eff_shield"]
+script = ExtResource("1_eff")
+kind = 9
 applies = 2
-base_amount = -1.0
-duration_seconds = 12.0
-wall_line = true
-wall_front = true
-mastery_per_extra = 300.0
+percent_of_max = 0.2
+buff = ExtResource("4_buff")
 
 [resource]
-script = ExtResource("3_ywrst")
+script = ExtResource("3_def")
 id = &"E05"
-max_range = 6
+max_range = 2
 mana_cost = 15.0
-effects = Array[ExtResource("1_oef71")]([SubResource("Resource_splyo"), SubResource("Resource_trench")])
+effects = Array[ExtResource("1_eff")]([SubResource("eff_wall"), SubResource("eff_shield")])
 targeting = 3

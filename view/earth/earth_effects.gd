@@ -10,6 +10,7 @@ extends RefCounted
 const LOOK_PATH := "res://content/effects/earth/%s.tres"
 const KINDS := {
 	"crush": preload("res://view/earth/kinds/earth_crush.gd"),
+	"boulder": preload("res://view/earth/kinds/earth_boulder.gd"),
 	"fist": preload("res://view/earth/kinds/earth_fist.gd"),
 	"slide": preload("res://view/earth/kinds/earth_slide.gd"),
 	"throw": preload("res://view/earth/kinds/earth_throw.gd"),
