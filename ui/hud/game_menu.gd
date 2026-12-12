@@ -31,7 +31,7 @@ Fire: Y Fire Dart (hold 1 s: Fire Whip) · A Flame Dash (tap 2 tiles, hold up to
 Blaze: Square Blazing Combo · Y Fire Stream while held · A Jet Propulsion (fly 3 s over rocks, rivers and holes) · B Fire Breath (next attack +50%) · ultimate Lightning Bolt (ricochets)
 Water: Y Water Whip · A Water Pulse · B Healing Touch · ultimate Tidal Resurgence (revives allies around you)
 Ice: Y Frost Shard · A Ice Slide · B Frost Ring · ultimate Ice Prison (freezes enemies around you)
-Earth: Y Stone Fist (hold: Rock Throw; punch your pillar to slide it) · A Stone Skin, tap up to 3 times (hold: taunt) · B hold to raise a pillar in front · ultimate Unbreakable Defense
+Earth: X Stone Fist (hold: Stone Punch, pushes your pillar or wall 3 tiles) · Y Rock Throw (hold: Boulder Crush, it follows its target) · A Stone Skin, a shield up to 3 times that taunts what hits it (hold: Seismic Shout, taunt within 6) · B a 3-high pillar in front (hold: Protection Wall, shields the allies behind it) · ultimate Earth Shield
 Quake: Square Stone Fist · Y hold: a seismic wave growing wider and longer (slows) · A Earth Leap · B Sinkhole in front (holds enemies 2 s) · ultimate Seismic Blast (the 9 tiles in front)
 Air: Y Air Blast · A Air Step, a long dash that fills a wind dot · B Air Palm; Palm and Blast spend the dots · ultimate Tornado (pulls enemies in, 5 s)
 Gale: Square Wind Fists · Y Airflow while held (pushes back) · A Air Scooter on / off (a hit knocks you off) · B Cyclone Spin · ultimate Suffocate (10 s: hold Square to drain an enemy)

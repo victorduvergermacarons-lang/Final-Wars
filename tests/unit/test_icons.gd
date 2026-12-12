@@ -24,7 +24,7 @@ func _bending() -> Array:
 
 func test_every_bending_ability_has_its_icon() -> void:
 	var abilities := _bending()
-	assert_eq(abilities.size(), 106, "F01-F23, E01-E27, W01-W34, A01-A26 minus F13, E10, E12, A08")
+	assert_eq(abilities.size(), 107, "F01-F23, E01-E28, W01-W34, A01-A26 minus F13, E10, E12, A08")
 	for a: AbilityDef in abilities:
 		var path := "%s%s.png" % [Icons.ABILITY_DIR, a.id]
 		if NEW_ABILITY_GAPS.has(a.id):
@@ -64,12 +64,12 @@ func test_retired_items_and_every_scroll_have_their_own_icon() -> void:
 	for id in [&"sword", &"staff", &"hunting_bow", &"greataxe", &"shield", &"holy_charm"]:
 		assert_not_null(ContentDB.items[id].icon, "retired %s" % id)
 	var scrolls := ContentDB.items.values().filter(func(i): return i.is_scroll)
-	assert_eq(scrolls.size(), 106)
+	assert_eq(scrolls.size(), 107)
 	var paths := {}
 	for it in scrolls:
 		if it.icon != null:
 			paths[it.icon.resource_path] = true
-	assert_eq(paths.size(), 106, "each scroll its own icon, not one shared scroll")
+	assert_eq(paths.size(), 107, "each scroll its own icon, not one shared scroll")
 
 
 func test_missing_icons_fall_back_to_the_placeholder() -> void:
@@ -88,8 +88,8 @@ func test_missing_icons_fall_back_to_the_placeholder() -> void:
 
 func test_icons_import_as_pixel_art() -> void:
 	var files := _pngs("res://assets/icons/abilities/") + _pngs("res://assets/icons/items/") + [Icons.PLACEHOLDER_PATH]
-	assert_eq(files.size(), 85 + 2 + 23 + 172 + 46 + 1,
-			"85 from the sheets, Air Blade and Wind Fists recoloured (2026-12-06), 23 abilities and 46 items filled in (2026-12-09)")
+	assert_eq(files.size(), 85 + 2 + 23 + 172 + 46 + 1 + 2,
+			"85 from the sheets, Air Blade and Wind Fists recoloured (2026-12-06), 23 abilities and 46 items filled in (2026-12-09), Stone Punch and its scroll (2026-12-12, Stone Fist's for now)")
 	for path in files:
 		var cfg := ConfigFile.new()
 		assert_eq(cfg.load(path + ".import"), OK, "%s has its import settings" % path)

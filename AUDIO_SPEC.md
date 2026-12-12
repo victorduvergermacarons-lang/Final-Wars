@@ -160,7 +160,7 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 
 <!-- sound keys start: written by tools/write_audio_spec.gd -->
 
-457 keys, 153 with a file, 304 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
+463 keys, 153 with a file, 310 missing. File = `audio/<folder>/<key>.wav` (`.ogg` for ambience).
 
 ### Interface (audio/sfx/ui, UI bus)
 
@@ -351,6 +351,8 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | Key | Plays when | File |
 |-----|-----------|------|
 | `earth_armor_cast` | Earth Armor is used | **missing** |
+| `earth_boulder_crush_cast` | Boulder Crush is used | **missing** |
+| `earth_boulder_crush_hit` | Boulder Crush lands on someone | **missing** |
 | `earth_boulder_shield_cast` | Boulder Shield is used | **missing** |
 | `earth_boulder_shield_hit` | Boulder Shield lands on someone | **missing** |
 | `earth_earthquake_cast` | Earthquake is used | **missing** |
@@ -359,22 +361,26 @@ plays where an ability hits or heals; "is used" plays at the caster when it star
 | `earth_leap_landing_cast` | Earth Leap landing is used | **missing** |
 | `earth_leap_landing_hit` | Earth Leap landing lands on someone | **missing** |
 | `earth_metalbending_cast` | Metalbending is used | **missing** |
+| `earth_protection_wall_cast` | Protection Wall is used | yes |
+| `earth_protection_wall_hit` | Protection Wall lands on someone | yes |
 | `earth_raise_pillar_cast` | Raise Pillar is used | yes |
+| `earth_raise_pillar_hit` | Raise Pillar lands on someone | **missing** |
 | `earth_rock_throw_cast` | Rock Throw is used | yes |
 | `earth_rock_throw_hit` | Rock Throw lands on someone | yes |
 | `earth_rumbling_taunt_cast` | Rumbling Taunt is used | **missing** |
 | `earth_seismic_blast_cast` | Seismic Blast is used | **missing** |
 | `earth_seismic_blast_hit` | Seismic Blast lands on someone | **missing** |
-| `earth_seismic_stomp_cast` | Seismic Stomp is used | yes |
-| `earth_seismic_stomp_hit` | Seismic Stomp lands on someone | **missing** |
+| `earth_seismic_shout_cast` | Seismic Shout is used | yes |
+| `earth_shield_cast` | Earth Shield is used | **missing** |
+| `earth_shield_hit` | Earth Shield lands on someone | **missing** |
 | `earth_sinkhole_cast` | Sinkhole is used | **missing** |
 | `earth_sinkhole_hit` | Sinkhole lands on someone | **missing** |
 | `earth_stone_fist_cast` | Stone Fist is used | **missing** |
 | `earth_stone_fist_hit` | Stone Fist lands on someone | **missing** |
+| `earth_stone_punch_cast` | Stone Punch is used | **missing** |
+| `earth_stone_punch_hit` | Stone Punch lands on someone | **missing** |
 | `earth_stone_skin_cast` | Stone Skin is used | **missing** |
-| `earth_unbreakable_defense_cast` | Unbreakable Defense is used | **missing** |
-| `earth_wall_cast` | Earth Wall is used | yes |
-| `earth_wall_hit` | Earth Wall lands on someone | yes |
+| `earth_stone_skin_hit` | Stone Skin lands on someone | **missing** |
 
 ### Air (audio/sfx/air)
 

@@ -96,6 +96,17 @@ extends Resource
 ## No damage reaches the bearer (counters such as reflect_fraction still answer the
 ## hit, from the damage it would have taken): Unbreakable Defense.
 @export var immune: bool = false
+## Reflect (reflect_fraction) only while the bearer holds a shield of this buff
+## (Earth Shield, 2026-12-12: attackers are hurt while a stone shield holds).
+@export var reflect_while_shield: StringName = &""
+
+@export_group("Stone shields (2026-12-12)")
+## Each application adds its shield to what is left (up to max_stacks shields),
+## instead of replacing it; the stacks shown follow the shield left (Stone Skin).
+@export var shield_stacks: bool = false
+## An enemy whose hit lands on this buff's shield is taunted onto the bearer for
+## this long (refreshed by every such hit); 0 = no taunt.
+@export var shield_taunt_seconds: float = 0.0
 
 @export_group("Stance moves (2026-11-22)")
 ## The bearer glides over water and holes in the map (Jet Propulsion, Air

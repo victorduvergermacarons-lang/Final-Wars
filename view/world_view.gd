@@ -1536,7 +1536,7 @@ func _draw_actor(a: Actor) -> void:
 		var top := feet - Vector2(0, (hero_art.feet.y - hero_art.head_y) * PixelCamera.ART_SCALE)
 		_draw_label(top + Vector2(0, -16), "%s  Lv%d" % [a.display_name, (a as Hero).level], Color.WHITE)
 		if a.alive:
-			_draw_bar(top + Vector2(-14, -10), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
+			_draw_hp_bar(top + Vector2(-14, -10), 28, a, now)
 			_draw_cast_bar(a, feet, now)
 			_draw_points(a as Hero, top + Vector2(0, -34))
 			_draw_toughness(a as Hero, feet, now)
@@ -1572,7 +1572,7 @@ func _draw_actor(a: Actor) -> void:
 			else:
 				_draw_label(top + Vector2(0, -16), "%s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.8, 0.8, alpha))
 			_draw_taunted(a, top + Vector2(0, -32))
-			_draw_bar(top + Vector2(-14, -10), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
+			_draw_hp_bar(top + Vector2(-14, -10), 28, a, now)
 			_draw_cast_bar(a, feet, now)
 			if edef.flying and not (a as Enemy).airborne(now):
 				_draw_label(feet + Vector2(0, 22), "Grounded", Color(1, 0.9, 0.4), 11) # knocked out of the air
@@ -1582,13 +1582,13 @@ func _draw_actor(a: Actor) -> void:
 			_draw_label(body + Vector2(0, -26), a.display_name, Color(1, 0.9, 0.75, alpha))
 			_draw_taunted(a, body + Vector2(0, -42))
 			if a.alive:
-				_draw_bar(body + Vector2(-14, -20), 28, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
+				_draw_hp_bar(body + Vector2(-14, -20), 28, a, now)
 			return
 		if edef.look == EnemyDef.Look.CRYSTAL:
 			_draw_crystal(a as Enemy, feet, alpha)
 			_draw_label(feet + Vector2(0, -78), "%s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.85, 0.45, alpha))
 			if a.alive:
-				_draw_bar(feet + Vector2(-20, -70), 40, a.hp / maxf(a.current_stats(now).hp, 1.0), Color(0.2, 0.85, 0.3))
+				_draw_hp_bar(feet + Vector2(-20, -70), 40, a, now)
 				if (a as Enemy).invulnerable:
 					_draw_label(feet + Vector2(0, 18), "Shielded by the Foreman", Color(0.8, 0.8, 0.85), 11)
 			return
@@ -1604,8 +1604,7 @@ func _draw_actor(a: Actor) -> void:
 			_draw_label(body + Vector2(0, -26), "%s  Lv%d" % [a.display_name, (a as Enemy).level], Color(1, 0.8, 0.8, alpha))
 		_draw_taunted(a, body + Vector2(0, -42 if not edef.elite else -48))
 	if a.alive:
-		var max_hp := a.current_stats(now).hp
-		_draw_bar(body + Vector2(-14, -20), 28, a.hp / maxf(max_hp, 1.0), Color(0.2, 0.85, 0.3))
+		_draw_hp_bar(body + Vector2(-14, -20), 28, a, now)
 		_draw_cast_bar(a, feet, now)
 
 
@@ -2171,6 +2170,19 @@ func _draw_points(h: Hero, center: Vector2) -> void:
 				draw_circle(p, 3.0, Color(0.75, 0.95, 1.0))
 			else:
 				draw_arc(p, 3.0, 0, TAU, 12, Color(0.75, 0.95, 1.0, 0.7), 1.0))
+
+
+## A unit's health bar, with its shields in white over the end of it (2026-12-12:
+## Stone Skin's and the Protection Wall's stone shields).
+func _draw_hp_bar(pos: Vector2, width: float, a: Actor, now: float) -> void:
+	var max_hp := maxf(a.current_stats(now).hp, 1.0)
+	var f := clampf(a.hp / max_hp, 0.0, 1.0)
+	var s := clampf(a.buffs.shield_total() / max_hp, 0.0, 1.0)
+	_overlay.append(func():
+		_draw_bar_now(pos, width, f, Color(0.2, 0.85, 0.3))
+		if s > 0.0:
+			var x0 := minf(f, 1.0 - s)
+			draw_rect(Rect2(pos + Vector2(width * x0, 0), Vector2(width * s, 4)), Color(1, 1, 1, 0.9)))
 
 
 func _draw_bar(pos: Vector2, width: float, fraction: float, color: Color) -> void:

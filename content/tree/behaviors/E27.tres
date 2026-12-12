@@ -2,19 +2,36 @@
 
 [ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="2_def"]
-[ext_resource type="Resource" path="res://content/buffs/unbreakable.tres" id="b0"]
+[ext_resource type="Resource" path="res://content/buffs/stone_skin.tres" id="b_skin"]
+[ext_resource type="Resource" path="res://content/buffs/stone_ward.tres" id="b_ward"]
+[ext_resource type="Resource" path="res://content/buffs/earth_shield.tres" id="b_thorns"]
 
-[sub_resource type="Resource" id="eff_0"]
+[sub_resource type="Resource" id="eff_skin"]
+script = ExtResource("1_eff")
+kind = 9
+applies = 1
+percent_of_max = 0.2
+buff = ExtResource("b_skin")
+
+[sub_resource type="Resource" id="eff_thorns"]
 script = ExtResource("1_eff")
 kind = 4
-buff = ExtResource("b0")
+applies = 1
+buff = ExtResource("b_thorns")
+
+[sub_resource type="Resource" id="eff_ward"]
+script = ExtResource("1_eff")
+kind = 9
+percent_of_max = 0.2
+buff = ExtResource("b_ward")
 
 [resource]
 script = ExtResource("2_def")
 id = &"E27"
-target = 0
+target = 2
 max_range = 0
 mana_cost = 15
 targeting = 4
+area_radius = 4
 ultimate = true
-effects = Array[ExtResource("1_eff")]([SubResource("eff_0")])
+effects = Array[ExtResource("1_eff")]([SubResource("eff_skin"), SubResource("eff_thorns"), SubResource("eff_ward"), SubResource("eff_ward")])

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="AbilityDef" format=3]
 
 [ext_resource type="Script" path="res://data/defs/ability_effect.gd" id="1_eff"]
-[ext_resource type="Script" path="res://data/defs/ability_scaling.gd" id="2_scl"]
 [ext_resource type="Script" path="res://data/defs/ability_def.gd" id="3_def"]
 [ext_resource type="Resource" path="res://content/buffs/stone_skin.tres" id="4_buff"]
 
 [sub_resource type="Resource" id="eff_0"]
 script = ExtResource("1_eff")
-kind = 4
+kind = 9
+percent_of_max = 0.2
 buff = ExtResource("4_buff")
 
 [resource]

@@ -21,6 +21,25 @@ var _pop := -1
 var _throw := -1
 var _start := {}
 var _end := -1
+## A straight throw (2026-12-12): no arc, it flies _flight frames to where the host says it stops.
+var _straight := false
+var _flight := float(FLIGHT)
+
+
+func setup(p_fx, p_look: EarthLookDef, ev: Dictionary) -> void:
+	super.setup(p_fx, p_look, ev)
+	_read(ev)
+
+
+func release(ev: Dictionary) -> void:
+	super.release(ev)
+	_read(ev)
+
+
+func _read(ev: Dictionary) -> void:
+	if ev.get("straight", false):
+		_straight = true
+		_flight = maxf(4.0, float(ev.get("flight", 0.3)) * 60.0)
 
 
 func step() -> void:
@@ -55,12 +74,12 @@ func step() -> void:
 		_throw = t
 		_start = {"x": _rock.x, "y": _rock.y, "z": maxf(base_z + 4.0, _rock.z)}
 	if _throw >= 0 and _end < 0:
-		var q := minf(1.0, float(t - _throw) / FLIGHT)
+		var q := minf(1.0, float(t - _throw) / _flight)
 		var goal_z := ground(to) + 14.0
 		_rock.clip = false
 		_rock.x = lerpf(_start.x, to.x, q)
 		_rock.y = lerpf(_start.y, to.y, q)
-		_rock.z = lerpf(_start.z, goal_z, q) + sin(q * PI) * 12.0
+		_rock.z = lerpf(_start.z, goal_z, q) + (0.0 if _straight else sin(q * PI) * 12.0)
 		_rock.a += 0.25
 		if g > 0.0 and (t - _throw) % 3 == 1:
 			sim.add_puff(_rock.x, _rock.y, _rock.z, (1.5 + 1.5 * g) * EarthSim.P.damt * p.trail, 26.0, 0, 0, 0.03)
