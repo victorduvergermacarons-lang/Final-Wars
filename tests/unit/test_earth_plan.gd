@@ -175,3 +175,12 @@ func test_stone_punch_pushes_a_pillar_three_tiles_into_an_enemy() -> void:
 	assert_eq(world.grid.height_at(Vector2i(6, 5)), 0)
 	assert_eq(world.grid.height_at(Vector2i(8, 5)), 3, "stopped beside the enemy")
 	assert_gt(_lost(foe), 0.0, "and it hurt")
+
+
+func test_a_boulder_is_one_look() -> void:
+	world.cast(hero, _a("E23"), null, foe.move.pos)
+	var events: Array = world._events.duplicate()
+	events.append_array(world.advance(1.5))
+	var looks := events.filter(func(e): return e.has("earth") and StringName(str(e.earth.get("ability", ""))) == &"E23")
+	print("[LOOKS] ", looks.map(func(e): return e.type))
+	assert_eq(looks.size(), 1, "one rock")

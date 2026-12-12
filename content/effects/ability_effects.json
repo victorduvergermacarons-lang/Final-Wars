@@ -28,7 +28,6 @@
 	"F16": {"tiles": "burning_ground"},
 	"F18": {"land": "combustion_blast"},
 	"E21": {"projectile": "metal_shards"},
-	"E23": {"land": "boulder_crush"},
 	"W01": {"cast": "water_heal_helix"},
 	"W13": {"held": "ice_prison"},
 	"W14": {"cast": "revive_column"},

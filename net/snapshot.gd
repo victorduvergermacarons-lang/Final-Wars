@@ -124,7 +124,7 @@ static func _actor(a: Actor) -> Dictionary:
 
 ## Actor keys that can be left out when unchanged.
 const DELTA_KEYS := ["name", "hp", "mana", "alive", "evading", "duel", "combat_until", "stats",
-		"facing", "angle", "cd", "buffs", "stacks", "cast", "level", "element", "opening", "stance",
+		"facing", "angle", "cd", "buffs", "stacks", "shields", "cast", "level", "element", "opening", "stance",
 		"stance_water", "eq", "points", "anim", "def", "state", "died_at", "spawn", "escort"]
 ## Keys of the viewer's private block that can be left out when unchanged.
 const PRIVATE_DELTA_KEYS := ["xp", "gold", "bag", "base", "growth", "ap", "mastered", "learning",
