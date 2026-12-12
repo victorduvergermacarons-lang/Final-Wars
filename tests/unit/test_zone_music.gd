@@ -1,34 +1,35 @@
 extends GutTest
-## What plays in every zone, for each context (2026-11-21): Millbrook and Greenfields
-## have their own track, the Crossing its own, the Silent Shaft its dungeon track (the
-## Golem's fight keeps it until its boss file exists), the Windsteppe and Tidereach
-## their region's explore tracks; the draft plays on the title screen and where nothing
-## else fits. "keep" = whatever already plays carries on.
+## What plays in every zone, for each context (2026-11-21; Dec 13 playtest pack,
+## 2026-12-12): Millbrook and Greenfields have their own track, the Crossing and Deepcut
+## theirs, the Silent Shaft and the Drowned Dig their dungeon and boss tracks, the
+## Windsteppe and Tidereach their region's explore tracks, other wilds the generic
+## exploration track; every other fight plays the generic combat track (an elite
+## outside a boss's own map too); the draft plays on the title screen.
 
 const AudioScript := preload("res://autoload/audio.gd")
 const C := MusicTrackDef.Context
 
 ## zone -> [what its own context plays, combat, boss]
 const EXPECTED := {
-	&"town": [&"town_millbrook", "keep", "keep"],
-	&"greenfields": [&"town_millbrook", "keep", "keep"],
-	&"crossing": [&"town_crossing", "keep", "keep"],
-	&"deepcut": [&"idle_draft", "keep", "keep"],
-	&"deepcut_road": [&"idle_draft", "keep", "keep"],
-	&"silent_shaft": [&"dungeon_silentshaft", "keep", "keep"],
-	&"windsteppe": [&"explore_windsteppe", "keep", "keep"],
-	&"blackwater_run": [&"explore_tidereach", "keep", "keep"],
-	&"river_lowlands": [&"explore_tidereach", "keep", "keep"],
-	&"canopy_walk": [&"explore_tidereach", "keep", "keep"],
-	&"moonwave_estuary": [&"explore_tidereach", "keep", "keep"],
-	&"moonwater_lagoon": [&"explore_tidereach", "keep", "keep"],
-	&"glowfen_ponds": [&"explore_tidereach", "keep", "keep"],
-	&"cleared_lands": [&"explore_tidereach", "keep", "keep"],
-	&"lunhaven": [&"explore_tidereach", "keep", "keep"],
-	&"weaverfall": [&"explore_tidereach", "keep", "keep"],
-	&"ark_landing": [&"explore_tidereach", "keep", "keep"],
-	&"drowned_dig": [&"explore_tidereach", "keep", "keep"],
-	&"moon_tide": [&"explore_tidereach", "keep", "keep"],
+	&"town": [&"town_millbrook", &"combat_generic", &"combat_generic"],
+	&"greenfields": [&"town_millbrook", &"combat_generic", &"combat_generic"],
+	&"crossing": [&"town_crossing", &"combat_generic", &"combat_generic"],
+	&"deepcut": [&"town_deepcut", &"combat_generic", &"combat_generic"],
+	&"deepcut_road": [&"explore_generic", &"combat_generic", &"combat_generic"],
+	&"silent_shaft": [&"dungeon_silentshaft", &"combat_generic", &"boss_golem"],
+	&"windsteppe": [&"explore_windsteppe", &"combat_generic", &"combat_generic"],
+	&"blackwater_run": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"river_lowlands": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"canopy_walk": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"moonwave_estuary": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"moonwater_lagoon": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"glowfen_ponds": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"cleared_lands": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"lunhaven": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"weaverfall": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"ark_landing": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
+	&"drowned_dig": [&"dungeon_drowneddig", &"combat_generic", &"boss_riverwyrm"],
+	&"moon_tide": [&"explore_tidereach", &"combat_generic", &"combat_generic"],
 }
 
 var audio
@@ -65,30 +66,31 @@ func test_the_draft_no_longer_plays_in_millbrook_or_greenfields() -> void:
 
 
 func test_the_new_tracks_are_imported_and_loop() -> void:
-	for id in [&"town_millbrook", &"town_crossing", &"dungeon_silentshaft"]:
+	for id in [&"town_millbrook", &"town_crossing", &"dungeon_silentshaft", &"explore_generic", &"combat_generic",
+			&"town_deepcut", &"boss_golem", &"dungeon_drowneddig", &"boss_riverwyrm"]:
 		var t: MusicTrackDef = audio.tracks.filter(func(x): return x.id == id)[0]
 		assert_true(ResourceLoader.exists(t.file), "%s is imported" % id)
 		assert_true(t.loop)
 
 
-func test_the_golem_track_takes_over_once_its_file_exists() -> void:
+func test_the_boss_tracks_play_in_their_fights() -> void:
 	var shaft: ZoneDef = ContentDB.zones[&"silent_shaft"]
-	var boss: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"boss_golem")[0]
-	var stand_in := boss.duplicate()
-	stand_in.file = "res://audio/music/music_idle_draft.ogg" # stands in for the missing file
-	audio.tracks.append(stand_in)
-	assert_eq(_play(C.BOSS, shaft), &"boss_golem", "the boss track wins in its fight")
+	assert_eq(_play(C.BOSS, shaft), &"boss_golem", "the Golem's track wins in its fight")
 	assert_eq(_play(C.DUNGEON, shaft), &"dungeon_silentshaft", "the dungeon track otherwise")
+	var dig: ZoneDef = ContentDB.zones[&"drowned_dig"]
+	assert_eq(_play(C.BOSS, dig), &"boss_riverwyrm", "the Riverwyrm's track in its fight")
+	assert_eq(_play(C.DUNGEON, dig), &"dungeon_drowneddig")
 
 
 ## Playtest 2026-12-08 (PT-51): the water song plays in every water zone (towns, wilds
-## and dungeons), so walking between them never restarts it.
+## and the Moon Tide), so walking between them never restarts it. The Drowned Dig has
+## its own theme since the Dec 13 pack (2026-12-12).
 func test_the_water_song_carries_on_through_every_water_zone() -> void:
 	var water := []
 	for id in ContentDB.zones:
-		if ContentDB.zones[id].region == Regions.Id.TIDEREACH:
+		if ContentDB.zones[id].region == Regions.Id.TIDEREACH and id != &"drowned_dig":
 			water.append(id)
-	assert_gte(water.size(), 12)
+	assert_gte(water.size(), 11)
 	for id in water:
 		var z: ZoneDef = ContentDB.zones[id]
 		assert_eq(_play(z.music_context, z), &"explore_tidereach", String(id))

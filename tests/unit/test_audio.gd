@@ -28,6 +28,12 @@ func _track(id: StringName, contexts: Array, drained := false) -> MusicTrackDef:
 	return t
 
 
+## The tests of the fallback rules take the generic tracks of the Dec 13 pack out
+## (explore_generic, combat_generic): they would answer before any fallback.
+func _without_generic() -> void:
+	audio.tracks = audio.tracks.filter(func(x): return not String(x.id).ends_with("_generic"))
+
+
 func test_buses_exist() -> void:
 	for bus in ["Master", "Music", "Ambience", "SFX", "UI"]:
 		assert_ne(AudioServer.get_bus_index(bus), -1, bus)
@@ -42,6 +48,7 @@ func test_the_first_track_plays_on_the_title_screen_and_in_town() -> void:
 
 
 func test_fallbacks() -> void:
+	_without_generic()
 	var town: MusicTrackDef = audio.pick_track(MusicTrackDef.Context.TOWN).track
 	assert_eq(audio.pick_track(MusicTrackDef.Context.EXPLORE).track, town, "explore falls back to town music")
 	assert_eq(audio.pick_track(MusicTrackDef.Context.DUNGEON).track, town, "dungeon -> explore -> town")
@@ -63,6 +70,7 @@ func test_low_bond_picks_a_drained_variant_when_there_is_one() -> void:
 
 
 func test_crossfade_takes_about_one_and_a_half_seconds() -> void:
+	_without_generic()
 	assert_almost_eq(audio.config.crossfade_seconds, 1.5, 0.001)
 	audio.set_context(MusicTrackDef.Context.TITLE)
 	assert_almost_eq(audio.music_fade(), 0.0, 0.001)
@@ -90,6 +98,7 @@ func test_same_track_does_not_restart() -> void:
 
 
 func test_combat_keeps_the_music_while_there_is_no_combat_track() -> void:
+	_without_generic()
 	audio.set_context(MusicTrackDef.Context.TOWN)
 	var playing = audio.current_track
 	audio.set_context(MusicTrackDef.Context.COMBAT)
@@ -206,18 +215,21 @@ func test_each_region_plays_its_own_explore_track_or_the_draft() -> void:
 	assert_eq(audio.pick_track(explore, 1.0, Regions.Id.VAEL).track, steppe, "Vael (the Windsteppe): its own track")
 	assert_eq(audio.pick_track(explore, 1.0, ContentDB.zones[&"windsteppe"].region).track, steppe,
 			"the Windsteppe zone is in Vael")
+	var generic: MusicTrackDef = audio.tracks.filter(func(x): return x.id == &"explore_generic")[0]
 	for r in [Regions.Id.HEARTLAND, Regions.Id.BEDRUN, Regions.Id.ASHKARA]:
-		assert_eq(audio.pick_track(explore, 1.0, r).track, draft, "%s has no music yet: the draft" % Regions.display_name(r))
-	assert_eq(audio.pick_track(explore).track, draft, "no region (title screen): never a region's track")
+		assert_eq(audio.pick_track(explore, 1.0, r).track, generic, "%s has no music of its own: the generic track" % Regions.display_name(r))
+	assert_eq(audio.pick_track(explore).track, generic, "no region: never a region's track")
+	assert_eq(audio.pick_track(MusicTrackDef.Context.TITLE).track, draft, "the title keeps the draft")
 	# Playtest 2026-12-08 (PT-51): the water song plays in every water zone, towns and dungeons too.
 	assert_eq(audio.pick_track(MusicTrackDef.Context.TOWN, 1.0, Regions.Id.TIDEREACH).track, water,
 			"a Tidereach town keeps the water song")
 	assert_eq(audio.pick_track(MusicTrackDef.Context.DUNGEON, 1.0, Regions.Id.TIDEREACH).track, water,
 			"a Tidereach dungeon keeps the water song")
-	assert_true(audio.pick_track(MusicTrackDef.Context.COMBAT, 1.0, Regions.Id.TIDEREACH).keep)
+	assert_eq(audio.pick_track(MusicTrackDef.Context.COMBAT, 1.0, Regions.Id.TIDEREACH).track.id, &"combat_generic")
 
 
 func test_walking_between_regions_crossfades() -> void:
+	_without_generic()
 	var explore := MusicTrackDef.Context.EXPLORE
 	audio.set_context(explore, 1.0, Regions.Id.HEARTLAND)
 	audio.step(2.0)
@@ -240,12 +252,13 @@ func test_walking_between_regions_crossfades() -> void:
 
 
 func test_a_zones_own_track_wins_there_and_plays_nowhere_else() -> void:
+	_without_generic()
 	var draft: MusicTrackDef = audio.pick_track(MusicTrackDef.Context.DUNGEON).track
 	var shaft := _track(&"shaft_theme", [MusicTrackDef.Context.DUNGEON])
 	shaft.zones.assign([&"test_cave"]) # a zone with no track of its own yet
 	audio.tracks.append(shaft)
 	assert_eq(audio.pick_track(MusicTrackDef.Context.DUNGEON, 1.0, Regions.Id.BEDRUN, &"test_cave").track, shaft)
-	assert_eq(audio.pick_track(MusicTrackDef.Context.DUNGEON, 1.0, Regions.Id.BEDRUN, &"deepcut").track, draft,
+	assert_eq(audio.pick_track(MusicTrackDef.Context.DUNGEON, 1.0, Regions.Id.BEDRUN, &"another_cave").track, draft,
 			"another zone keeps the fallback")
 
 
