@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+air-stance-2-turns-once-on-the-spot-with@north · Hero base body (2026-12-14)
+
+![PL-01-1+air-stance-2-turns-once-on-the-spot-with@north](art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 2: turns once on the spot with both hands sweeping around the waist as if spinning a ring of air, ending light-footed</sub>
+
+### PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west · Hero base body (2026-12-14)
+
+![PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west](art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 2: turns once on the spot with both hands sweeping around the waist as if spinning a ring of air, ending light-footed</sub>
+
+### PL-01-1+air-stance-2-turns-once-on-the-spot-with@west · Hero base body (2026-12-14)
+
+![PL-01-1+air-stance-2-turns-once-on-the-spot-with@west](art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 2: turns once on the spot with both hands sweeping around the waist as if spinning a ring of air, ending light-footed</sub>
+
+### PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west · Hero base body (2026-12-14)
+
+![PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west](art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 2: turns once on the spot with both hands sweeping around the waist as if spinning a ring of air, ending light-footed</sub>
+
+### PL-01-1+air-stance-2-turns-once-on-the-spot-with@south · Hero base body (2026-12-14)
+
+![PL-01-1+air-stance-2-turns-once-on-the-spot-with@south](art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 2: turns once on the spot with both hands sweeping around the waist as if spinning a ring of air, ending light-footed</sub>
+
 ### PL-01-1+air-stance-1-light-hop-onto-the-balls-of@west · Hero base body (2026-12-13)
 
 ![PL-01-1+air-stance-1-light-hop-onto-the-balls-of@west](art/PL-01/PL-01-1+air-stance-1-light-hop-onto-the-balls-of@west_2026-12-13_preview.gif)

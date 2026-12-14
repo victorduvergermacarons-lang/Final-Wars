@@ -18986,6 +18986,121 @@
       "preview": [
         "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-east_2026-12-13_preview.gif"
       ]
+    },
+    "PL-01-1+air-stance-2-turns-once-on-the-spot-with@north": {
+      "date": "2026-12-14",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_1.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_2.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_3.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_4.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_5.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_6.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_7.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_8.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014944603184858959
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west": {
+      "date": "2026-12-14",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_1.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_2.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_3.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_4.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_5.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_6.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_7.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_8.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01698651926385032
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west_2026-12-14_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-2-turns-once-on-the-spot-with@west": {
+      "date": "2026-12-14",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_1.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_2.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_3.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_4.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_5.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_6.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_7.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_8.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02113752645916409
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@west_2026-12-14_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west": {
+      "date": "2026-12-14",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_1.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_2.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_3.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_4.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_5.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_6.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_7.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_8.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.015328683051798079
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west_2026-12-14_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-2-turns-once-on-the-spot-with@south": {
+      "date": "2026-12-14",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_1.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_2.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_3.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_4.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_5.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_6.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_7.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_8.png",
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014886101994249556
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -19035,32 +19150,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "AN-02-1",
-        "AN-02-2",
-        "AN-02-3",
-        "AN-02-4",
-        "AN-02-5",
-        "AN-02-6",
-        "AN-02-7",
-        "BE-02-3+idle-breathing-slowly",
-        "BE-02-3+walking-slowly-forward"
-      ],
-      "failed": [
-        "EN-05-1+8dir",
-        "EN-07-1+8dir",
-        "VA-03-1+8dir",
-        "TR-02-3+8dir",
-        "BE-02-2+8dir",
-        "BE-02-3+8dir",
-        "TR-03-5+8dir",
-        "TR-03-11+8dir",
-        "AS-03-6+8dir"
-      ],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -20079,6 +20168,18 @@
         "PL-01-1+air-stance-1-light-hop-onto-the-balls-of@south",
         "PL-01-1+air-stance-2-turns-once-on-the-spot-with@east",
         "PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-east"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-14",
+      "made": [
+        "PL-01-1+air-stance-2-turns-once-on-the-spot-with@north",
+        "PL-01-1+air-stance-2-turns-once-on-the-spot-with@north-west",
+        "PL-01-1+air-stance-2-turns-once-on-the-spot-with@west",
+        "PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west",
+        "PL-01-1+air-stance-2-turns-once-on-the-spot-with@south"
       ],
       "failed": [],
       "stopped": ""
