@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east · Hero base body (2026-12-15)
+
+![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
+
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east · Hero base body (2026-12-15)
+
+![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
+
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north · Hero base body (2026-12-15)
+
+![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
+
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west · Hero base body (2026-12-15)
+
+![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
+
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west · Hero base body (2026-12-15)
+
+![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
+
 ### PL-01-1+air-stance-2-turns-once-on-the-spot-with@north · Hero base body (2026-12-14)
 
 ![PL-01-1+air-stance-2-turns-once-on-the-spot-with@north](art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@north_2026-12-14_preview.gif)

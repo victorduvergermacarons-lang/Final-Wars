@@ -19101,6 +19101,121 @@
       "preview": [
         "art/PL-01/PL-01-1+air-stance-2-turns-once-on-the-spot-with@south_2026-12-14_preview.gif"
       ]
+    },
+    "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east": {
+      "date": "2026-12-15",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_1.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_2.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_3.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_4.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_5.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_6.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_7.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_8.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014899092435836793
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east": {
+      "date": "2026-12-15",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_1.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_2.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_3.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_4.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_5.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_6.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_7.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_8.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014696710791852738
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east_2026-12-15_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north": {
+      "date": "2026-12-15",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_1.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_2.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_3.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_4.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_5.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_6.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_7.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_8.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014443390899234347
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north_2026-12-15_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west": {
+      "date": "2026-12-15",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_1.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_2.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_3.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_4.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_5.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_6.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_7.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_8.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014602335439787971
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west_2026-12-15_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west": {
+      "date": "2026-12-15",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_1.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_2.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_3.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_4.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_5.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_6.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_7.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_8.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014573835770289104
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -19150,28 +19265,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "AN-02-8",
-        "AN-02-9",
-        "EN-05-1+8dir",
-        "EN-07-1+8dir",
-        "VA-03-1+8dir",
-        "TR-02-3+8dir",
-        "BE-02-2+8dir",
-        "BE-02-3+8dir",
-        "TR-03-5+8dir",
-        "TR-03-11+8dir",
-        "AS-03-6+8dir",
-        "AN-02-6+8dir",
-        "AN-02-7+8dir",
-        "AN-02-7+running-fast",
-        "AN-02-7+collapsing-and-dying-its-glowing-spots-f"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -20180,6 +20273,18 @@
         "PL-01-1+air-stance-2-turns-once-on-the-spot-with@west",
         "PL-01-1+air-stance-2-turns-once-on-the-spot-with@south-west",
         "PL-01-1+air-stance-2-turns-once-on-the-spot-with@south"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-15",
+      "made": [
+        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east",
+        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-east",
+        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north",
+        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west",
+        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west"
       ],
       "failed": [],
       "stopped": ""
