@@ -19216,6 +19216,121 @@
       "preview": [
         "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west_2026-12-15_preview.gif"
       ]
+    },
+    "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014644887500339085
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014771778245766958
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.015307537058989207
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01986129522985882
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.02003036322196325
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -19265,60 +19380,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "EN-05-1+idle-breathing-slowly-tail-swaying@south-east",
-        "EN-05-1+idle-breathing-slowly-tail-swaying@north-east",
-        "EN-05-1+running-fast@south-east",
-        "EN-05-1+running-fast@north-east",
-        "EN-05-1+pouncing-forward-and-swiping-with-a-fron@south-east",
-        "EN-05-1+pouncing-forward-and-swiping-with-a-fron@north-east",
-        "EN-05-1+collapsing-to-the-ground-and-dying@south-east",
-        "EN-05-1+collapsing-to-the-ground-and-dying@north-east",
-        "EN-07-1+idle-standing-still-runes-glowing-softly@south-east",
-        "EN-07-1+idle-standing-still-runes-glowing-softly@north-east",
-        "EN-07-1+walking-forward-with-heavy-steps@south-east",
-        "EN-07-1+walking-forward-with-heavy-steps@north-east",
-        "EN-07-1+raising-both-fists-and-slamming-them-ont@south-east",
-        "EN-07-1+raising-both-fists-and-slamming-them-ont@north-east",
-        "EN-07-1+crumbling-apart-into-a-pile-of-rubble@south-east",
-        "EN-07-1+crumbling-apart-into-a-pile-of-rubble@north-east",
-        "TR-02-3+idle-throat-pulsing-and-its-spots-glowin@south-east",
-        "TR-02-3+idle-throat-pulsing-and-its-spots-glowin@north-east",
-        "TR-02-3+hopping-forward@south-east",
-        "TR-02-3+hopping-forward@north-east",
-        "BE-02-3+idle-breathing-slowly@north-east",
-        "BE-02-3+walking-slowly-forward@north-east",
-        "TR-03-5+idle-breathing-slowly-head-bobbing-gentl@south-east",
-        "TR-03-5+idle-breathing-slowly-head-bobbing-gentl@north-east",
-        "TR-03-5+walking-slowly-forward@south-east",
-        "TR-03-5+walking-slowly-forward@north-east",
-        "TR-03-11+idle-lying-still-tail-swaying-slightly@south-east",
-        "TR-03-11+idle-lying-still-tail-swaying-slightly@north-east",
-        "TR-03-11+crawling-forward-low-to-the-ground@south-east",
-        "TR-03-11+crawling-forward-low-to-the-ground@north-east",
-        "TR-03-11+lunging-forward-and-snapping-its-jaws-sh@south-east",
-        "TR-03-11+lunging-forward-and-snapping-its-jaws-sh@north-east",
-        "TR-03-11+rolling-onto-its-back-and-dying@south-east",
-        "TR-03-11+rolling-onto-its-back-and-dying@north-east",
-        "AS-03-6+flying-in-place-wings-flapping-embers-gl@south-east",
-        "AS-03-6+flying-in-place-wings-flapping-embers-gl@north-east",
-        "AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@south-east",
-        "AN-02-6+rising-up-out-of-a-hole-in-the-ground-di@north-east",
-        "AN-02-6+rearing-back-and-firing-sharp-green-crys@south-east",
-        "AN-02-6+rearing-back-and-firing-sharp-green-crys@north-east",
-        "AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@south-east",
-        "AN-02-6+idle-swaying-slowly-mouth-opening-and-cl@north-east",
-        "AN-02-7+idle-breathing-smoke-rising-from-its-bac@north-east",
-        "AN-02-7+running-fast@north-east",
-        "AN-02-7+biting-forward@north-east",
-        "AN-02-7+crouching-and-pouncing-forward@north-east",
-        "AN-02-7+collapsing-and-dying-its-glowing-spots-f@north-east"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -20285,6 +20346,18 @@
         "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north",
         "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@north-west",
         "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-16",
+      "made": [
+        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west",
+        "PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south",
+        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east",
+        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east",
+        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north"
       ],
       "failed": [],
       "stopped": ""

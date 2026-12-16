@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
+
+### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 3: hops up and lands balanced on one foot as if standing on a small ball of air, arms out for balance</sub>
+
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
+
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
+
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
+
 ### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east · Hero base body (2026-12-15)
 
 ![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_preview.gif)
