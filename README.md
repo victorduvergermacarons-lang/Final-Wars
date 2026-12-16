@@ -155,6 +155,36 @@ keepers into the game's `assets/` folder by hand.
 
 <sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
 
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
+
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
+
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
+
+### PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south](art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 4: both arms whirl in fast circles at the sides as if wrapped in small cyclones, ending with palms forward</sub>
+
+### PL-01-1+air-stance-5-raises-both-arms-straight-u@east · Hero base body (2026-12-16)
+
+![PL-01-1+air-stance-5-raises-both-arms-straight-u@east](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
+
 ### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east · Hero base body (2026-12-15)
 
 ![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@east_2026-12-15_preview.gif)

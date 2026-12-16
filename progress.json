@@ -19331,6 +19331,121 @@
       "preview": [
         "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north_2026-12-16_preview.gif"
       ]
+    },
+    "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.015322872161865234
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014898318794038561
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014698042551676432
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.015003286335203384
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south_2026-12-16_preview.gif"
+      ]
+    },
+    "PL-01-1+air-stance-5-raises-both-arms-straight-u@east": {
+      "date": "2026-12-16",
+      "files": [
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_1.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_2.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_3.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_4.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_5.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_6.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_7.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_8.png",
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.015106018529997932
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@east_2026-12-16_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -19380,18 +19495,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "CL-01-1",
-        "CL-01-2",
-        "CL-01-3",
-        "CL-01-4",
-        "CL-01-5"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -20358,6 +20461,18 @@
         "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@east",
         "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-east",
         "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-16",
+      "made": [
+        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@north-west",
+        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@west",
+        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south-west",
+        "PL-01-1+air-stance-4-both-arms-whirl-in-fast-cir@south",
+        "PL-01-1+air-stance-5-raises-both-arms-straight-u@east"
       ],
       "failed": [],
       "stopped": ""
