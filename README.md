@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+air-stance-5-raises-both-arms-straight-u@north-east · Hero base body (2026-12-17)
+
+![PL-01-1+air-stance-5-raises-both-arms-straight-u@north-east](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@north-east_2026-12-17_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
+
+### PL-01-1+air-stance-5-raises-both-arms-straight-u@north · Hero base body (2026-12-17)
+
+![PL-01-1+air-stance-5-raises-both-arms-straight-u@north](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@north_2026-12-17_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
+
+### PL-01-1+air-stance-5-raises-both-arms-straight-u@north-west · Hero base body (2026-12-17)
+
+![PL-01-1+air-stance-5-raises-both-arms-straight-u@north-west](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@north-west_2026-12-17_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
+
+### PL-01-1+air-stance-5-raises-both-arms-straight-u@west · Hero base body (2026-12-17)
+
+![PL-01-1+air-stance-5-raises-both-arms-straight-u@west](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@west_2026-12-17_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
+
+### PL-01-1+air-stance-5-raises-both-arms-straight-u@south-west · Hero base body (2026-12-17)
+
+![PL-01-1+air-stance-5-raises-both-arms-straight-u@south-west](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@south-west_2026-12-17_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
+
 ### PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west · Hero base body (2026-12-16)
 
 ![PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west](art/PL-01/PL-01-1+air-stance-3-hops-up-and-lands-balanced-@south-west_2026-12-16_preview.gif)
