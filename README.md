@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+air-stance-5-raises-both-arms-straight-u@south · Hero base body (2026-12-18)
+
+![PL-01-1+air-stance-5-raises-both-arms-straight-u@south](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@south_2026-12-18_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: air stance 5: raises both arms straight up and spins slowly as if a column of wind rises around the body, clothes lifting</sub>
+
+### PL-01-1+bending-push-thrusts-both-open-palms-str@east · Hero base body (2026-12-18)
+
+![PL-01-1+bending-push-thrusts-both-open-palms-str@east](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@east_2026-12-18_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
+
+### PL-01-1+bending-push-thrusts-both-open-palms-str@north-east · Hero base body (2026-12-18)
+
+![PL-01-1+bending-push-thrusts-both-open-palms-str@north-east](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@north-east_2026-12-18_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
+
+### PL-01-1+bending-push-thrusts-both-open-palms-str@north · Hero base body (2026-12-18)
+
+![PL-01-1+bending-push-thrusts-both-open-palms-str@north](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@north_2026-12-18_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
+
+### PL-01-1+bending-push-thrusts-both-open-palms-str@north-west · Hero base body (2026-12-18)
+
+![PL-01-1+bending-push-thrusts-both-open-palms-str@north-west](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@north-west_2026-12-18_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
+
 ### PL-01-1+air-stance-5-raises-both-arms-straight-u@north-east · Hero base body (2026-12-17)
 
 ![PL-01-1+air-stance-5-raises-both-arms-straight-u@north-east](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@north-east_2026-12-17_preview.gif)
