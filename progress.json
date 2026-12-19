@@ -19676,6 +19676,121 @@
       "preview": [
         "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@north-west_2026-12-18_preview.gif"
       ]
+    },
+    "PL-01-1+bending-push-thrusts-both-open-palms-str@west": {
+      "date": "2026-12-19",
+      "files": [
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_1.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_2.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_3.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_4.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_5.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_6.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_7.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_8.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014462814138995276
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-push-thrusts-both-open-palms-str@south-west": {
+      "date": "2026-12-19",
+      "files": [
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_1.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_2.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_3.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_4.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_5.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_6.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_7.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_8.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014261740797095829
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-push-thrusts-both-open-palms-str@south": {
+      "date": "2026-12-19",
+      "files": [
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_1.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_2.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_3.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_4.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_5.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_6.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_7.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_8.png",
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.015250858942667644
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-channel-holds-both-palms-forward@east": {
+      "date": "2026-12-19",
+      "files": [
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_1.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_2.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_3.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_4.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_5.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_6.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_7.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_8.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.015334280735916563
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-channel-holds-both-palms-forward@north-east": {
+      "date": "2026-12-19",
+      "files": [
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_1.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_2.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_3.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_4.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_5.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_6.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_7.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_8.png",
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014025270746813881
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -19725,21 +19840,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-29",
-      "made": [
-        "AN-03-2+8dir",
-        "AN-03-2+idle-breathing-slowly-tail-swaying",
-        "AN-03-2+running-fast",
-        "AN-03-2+pouncing-forward-and-swiping-with-a-fron",
-        "AN-03-2+collapsing-to-the-ground-and-dying",
-        "AN-03-3+8dir",
-        "AN-03-3+idle-throat-pulsing-and-its-spots-glowin",
-        "AN-03-3+hopping-forward-crouches-lifts-both-fron"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-29",
       "made": [
@@ -20681,6 +20781,18 @@
         "PL-01-1+bending-push-thrusts-both-open-palms-str@north-east",
         "PL-01-1+bending-push-thrusts-both-open-palms-str@north",
         "PL-01-1+bending-push-thrusts-both-open-palms-str@north-west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-19",
+      "made": [
+        "PL-01-1+bending-push-thrusts-both-open-palms-str@west",
+        "PL-01-1+bending-push-thrusts-both-open-palms-str@south-west",
+        "PL-01-1+bending-push-thrusts-both-open-palms-str@south",
+        "PL-01-1+bending-channel-holds-both-palms-forward@east",
+        "PL-01-1+bending-channel-holds-both-palms-forward@north-east"
       ],
       "failed": [],
       "stopped": ""

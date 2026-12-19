@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-push-thrusts-both-open-palms-str@west · Hero base body (2026-12-19)
+
+![PL-01-1+bending-push-thrusts-both-open-palms-str@west](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
+
+### PL-01-1+bending-push-thrusts-both-open-palms-str@south-west · Hero base body (2026-12-19)
+
+![PL-01-1+bending-push-thrusts-both-open-palms-str@south-west](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south-west_2026-12-19_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
+
+### PL-01-1+bending-push-thrusts-both-open-palms-str@south · Hero base body (2026-12-19)
+
+![PL-01-1+bending-push-thrusts-both-open-palms-str@south](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@south_2026-12-19_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending push: thrusts both open palms straight forward from the chest in a short sharp push, then recovers</sub>
+
+### PL-01-1+bending-channel-holds-both-palms-forward@east · Hero base body (2026-12-19)
+
+![PL-01-1+bending-channel-holds-both-palms-forward@east](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@east_2026-12-19_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
+
+### PL-01-1+bending-channel-holds-both-palms-forward@north-east · Hero base body (2026-12-19)
+
+![PL-01-1+bending-channel-holds-both-palms-forward@north-east](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-east_2026-12-19_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
+
 ### PL-01-1+air-stance-5-raises-both-arms-straight-u@south · Hero base body (2026-12-18)
 
 ![PL-01-1+air-stance-5-raises-both-arms-straight-u@south](art/PL-01/PL-01-1+air-stance-5-raises-both-arms-straight-u@south_2026-12-18_preview.gif)
