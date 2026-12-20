@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-channel-holds-both-palms-forward@north · Hero base body (2026-12-20)
+
+![PL-01-1+bending-channel-holds-both-palms-forward@north](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north_2026-12-20_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
+
+### PL-01-1+bending-channel-holds-both-palms-forward@north-west · Hero base body (2026-12-20)
+
+![PL-01-1+bending-channel-holds-both-palms-forward@north-west](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north-west_2026-12-20_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
+
+### PL-01-1+bending-channel-holds-both-palms-forward@west · Hero base body (2026-12-20)
+
+![PL-01-1+bending-channel-holds-both-palms-forward@west](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@west_2026-12-20_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
+
+### PL-01-1+bending-channel-holds-both-palms-forward@south-west · Hero base body (2026-12-20)
+
+![PL-01-1+bending-channel-holds-both-palms-forward@south-west](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@south-west_2026-12-20_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
+
+### PL-01-1+bending-channel-holds-both-palms-forward@south · Hero base body (2026-12-20)
+
+![PL-01-1+bending-channel-holds-both-palms-forward@south](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@south_2026-12-20_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending channel: holds both palms forward with the body braced and shaking slightly as if pushing out a strong stream, then releases</sub>
+
 ### PL-01-1+bending-push-thrusts-both-open-palms-str@west · Hero base body (2026-12-19)
 
 ![PL-01-1+bending-push-thrusts-both-open-palms-str@west](art/PL-01/PL-01-1+bending-push-thrusts-both-open-palms-str@west_2026-12-19_preview.gif)
