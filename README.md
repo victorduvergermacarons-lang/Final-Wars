@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-overhead-slam-raises-both-arms-h@east · Hero base body (2026-12-21)
+
+![PL-01-1+bending-overhead-slam-raises-both-arms-h@east](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h@east_2026-12-21_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
+
+### PL-01-1+bending-overhead-slam-raises-both-arms-h@north-east · Hero base body (2026-12-21)
+
+![PL-01-1+bending-overhead-slam-raises-both-arms-h@north-east](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h@north-east_2026-12-21_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
+
+### PL-01-1+bending-overhead-slam-raises-both-arms-h@north · Hero base body (2026-12-21)
+
+![PL-01-1+bending-overhead-slam-raises-both-arms-h@north](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h@north_2026-12-21_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
+
+### PL-01-1+bending-overhead-slam-raises-both-arms-h@north-west · Hero base body (2026-12-21)
+
+![PL-01-1+bending-overhead-slam-raises-both-arms-h@north-west](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h@north-west_2026-12-21_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
+
+### PL-01-1+bending-overhead-slam-raises-both-arms-h@west · Hero base body (2026-12-21)
+
+![PL-01-1+bending-overhead-slam-raises-both-arms-h@west](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h@west_2026-12-21_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
+
 ### PL-01-1+bending-channel-holds-both-palms-forward@north · Hero base body (2026-12-20)
 
 ![PL-01-1+bending-channel-holds-both-palms-forward@north](art/PL-01/PL-01-1+bending-channel-holds-both-palms-forward@north_2026-12-20_preview.gif)
