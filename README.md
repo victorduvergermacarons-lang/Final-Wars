@@ -1,7 +1,7 @@
 # Art drafts
 
 Made by the art bot (`tools/art_bot/` on the main branch) from the art tracker's prompts.
-239 of 239 stills done. Newest first. These are drafts: copy the
+233 of 233 stills done. Newest first. These are drafts: copy the
 keepers into the game's `assets/` folder by hand.
 
 **To build on a draft** (new weapon or outfit, 8 directions, animations), copy it to
@@ -125,41 +125,71 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
-### RV-01-1 · Gender Reveal room archway (prompts 1-3 along x, 4-6 along y) (2026-12-22)
+### RV-01-1 ·  (2026-12-22)
 
 ![RV-01-1](art/RV-01/RV-01-1_2026-12-22.png)
 
-<sub>a weathered grey stone archway: two square stone pillars on mossy plinths joined by a round-headed stone arch with a keystone, an open passage through the middle. The wall runs diagonally from the top-left down to the bottom-right of the picture (along the isometric x axis), its front face turned to</sub>
+<sub></sub>
 
-### RV-01-2 · Gender Reveal room archway (prompts 1-3 along x, 4-6 along y) (2026-12-22)
+### RV-01-2 ·  (2026-12-22)
 
 ![RV-01-2](art/RV-01/RV-01-2_2026-12-22.png)
 
-<sub>an old stone archway overgrown with ivy and small pink flowers: two square pillars of pale mossy stone joined by a round arch, a small iron lantern hanging under the arch, an open passage through the middle. The wall runs diagonally from the top-left down to the bottom-right of the picture (along th</sub>
+<sub></sub>
 
-### RV-01-3 · Gender Reveal room archway (prompts 1-3 along x, 4-6 along y) (2026-12-22)
+### RV-01-3 ·  (2026-12-22)
 
 ![RV-01-3](art/RV-01/RV-01-3_2026-12-22.png)
 
-<sub>a carved stone archway like a garden gate: two square pillars of warm sand-coloured stone with carved bands, a round arch with a glowing blue gem set in its keystone, an open passage through the middle. The wall runs diagonally from the top-left down to the bottom-right of the picture (along the iso</sub>
+<sub></sub>
 
-### RV-01-4 · Gender Reveal room archway (prompts 1-3 along x, 4-6 along y) (2026-12-22)
+### RV-01-4 ·  (2026-12-22)
 
 ![RV-01-4](art/RV-01/RV-01-4_2026-12-22.png)
 
-<sub>a weathered grey stone archway: two square stone pillars on mossy plinths joined by a round-headed stone arch with a keystone, an open passage through the middle. The wall runs diagonally from the bottom-left up to the top-right of the picture (along the isometric y axis), its front face turned towa</sub>
+<sub></sub>
 
-### RV-01-5 · Gender Reveal room archway (prompts 1-3 along x, 4-6 along y) (2026-12-22)
+### RV-01-5 ·  (2026-12-22)
 
 ![RV-01-5](art/RV-01/RV-01-5_2026-12-22.png)
 
-<sub>an old stone archway overgrown with ivy and small pink flowers: two square pillars of pale mossy stone joined by a round arch, a small iron lantern hanging under the arch, an open passage through the middle. The wall runs diagonally from the bottom-left up to the top-right of the picture (along the </sub>
+<sub></sub>
 
-### RV-01-6 · Gender Reveal room archway (prompts 1-3 along x, 4-6 along y) (2026-12-22)
+### RV-01-6 ·  (2026-12-22)
 
 ![RV-01-6](art/RV-01/RV-01-6_2026-12-22.png)
 
-<sub>a carved stone archway like a garden gate: two square pillars of warm sand-coloured stone with carved bands, a round arch with a glowing blue gem set in its keystone, an open passage through the middle. The wall runs diagonally from the bottom-left up to the top-right of the picture (along the isome</sub>
+<sub></sub>
+
+### PL-01-1+bending-overhead-slam-raises-both-arms-h@south-west · Hero base body (2026-12-22)
+
+![PL-01-1+bending-overhead-slam-raises-both-arms-h@south-west](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h@south-west_2026-12-22_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
+
+### PL-01-1+bending-overhead-slam-raises-both-arms-h@south · Hero base body (2026-12-22)
+
+![PL-01-1+bending-overhead-slam-raises-both-arms-h@south](art/PL-01/PL-01-1+bending-overhead-slam-raises-both-arms-h@south_2026-12-22_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending overhead slam: raises both arms high overhead, then brings both down hard toward the ground in front, knees bending with the impact</sub>
+
+### PL-01-1+bending-ground-press-crouches-and-presse@east · Hero base body (2026-12-22)
+
+![PL-01-1+bending-ground-press-crouches-and-presse@east](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@east_2026-12-22_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
+
+### PL-01-1+bending-ground-press-crouches-and-presse@north-east · Hero base body (2026-12-22)
+
+![PL-01-1+bending-ground-press-crouches-and-presse@north-east](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-east_2026-12-22_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
+
+### PL-01-1+bending-ground-press-crouches-and-presse@north · Hero base body (2026-12-22)
+
+![PL-01-1+bending-ground-press-crouches-and-presse@north](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north_2026-12-22_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
 
 ### PL-01-1+bending-overhead-slam-raises-both-arms-h@east · Hero base body (2026-12-21)
 
