@@ -1,5 +1,5 @@
 {
- "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail).",
+ "about": "The art bot's queue: the live art tracker's prompts (read 2026-11-05), in tracker order (act, then row). Differences from the tracker (user requests): \"clean 1px dark outline\" removed from the world and effect prompts; prompts with a \"base\" are edits of that approved picture (approved/<KEY>.png on the art-drafts branch) instead of \"the same ...\" and wait until it exists; \"animations\" (from the tracker's Detail column) and 8 directions are made from the approved picture after every still is done. Skipped: EN-01 (acquired), BO-05 (found), IC-01/IC-02/WO-10 (no prompt). A key is <ID>-<n>, follow-ups <ID>-<n>+8dir and <ID>-<n>+<action>; keys in the drafts branch's progress.json are not made again. 2026-11-21: stance rework art added: 35 hero animations (stance entries and shared bending casts, all 8 directions) and FX-11 to FX-15 (ability effects and stance auras); see the Final Wars project doc claude/stance-animation-plan.md. 2026-11-22: FX-16, kits for effects the game draws in code (strips, tips, impacts, tile fronts, blocked splashes) replacing the whole-picture drafts of 14 line and front effects; see claude/code-drawn-effects-prompt.md. 2026-11-23: 60 effect prompts rewritten (user request: no tiles) to draw only the effect, with a negative description; their old drafts were removed from progress.json so the bot makes them again. 2026-11-23 (2): the user's review notes applied: 31 prompts rewritten, FX-12-5 is a sand tile, FX-16-37 to 42 added (wet ground, fire edge and corner, fire dragon head, body, tail). 2026-12-22: RV-01, archways for the Gender Reveal edition's rooms (user request), 3 looks in each wall direction.",
  "kinds": {
   "plain": {
    "size": [
@@ -10,6 +10,67 @@
   }
  },
  "items": [
+  {
+   "id": "RV-01",
+   "asset": "Gender Reveal room archway (prompts 1-3 along x, 4-6 along y)",
+   "act": "Gender Reveal",
+   "prompts": [
+    {
+     "subject": "a weathered grey stone archway: two square stone pillars on mossy plinths joined by a round-headed stone arch with a keystone, an open passage through the middle. The wall runs diagonally from the top-left down to the bottom-right of the picture (along the isometric x axis), its front face turned toward the viewer at the bottom-left. Its footprint is three 32x16 isometric tiles in a row: one pillar stands on each end tile and the open passage is over the middle tile, so a person can walk straight through it. About 64 px wide and 100 px tall, the base touching the bottom of the canvas, nothing under it. Single prop sprite. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      80,
+      112
+     ],
+     "negative": "ground, grass tiles, floor, wall segments beyond the two pillars, door or gate leaves closing the passage, characters, text, black outline"
+    },
+    {
+     "subject": "an old stone archway overgrown with ivy and small pink flowers: two square pillars of pale mossy stone joined by a round arch, a small iron lantern hanging under the arch, an open passage through the middle. The wall runs diagonally from the top-left down to the bottom-right of the picture (along the isometric x axis), its front face turned toward the viewer at the bottom-left. Its footprint is three 32x16 isometric tiles in a row: one pillar stands on each end tile and the open passage is over the middle tile, so a person can walk straight through it. About 64 px wide and 100 px tall, the base touching the bottom of the canvas, nothing under it. Single prop sprite. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      80,
+      112
+     ],
+     "negative": "ground, grass tiles, floor, wall segments beyond the two pillars, door or gate leaves closing the passage, characters, text, black outline"
+    },
+    {
+     "subject": "a carved stone archway like a garden gate: two square pillars of warm sand-coloured stone with carved bands, a round arch with a glowing blue gem set in its keystone, an open passage through the middle. The wall runs diagonally from the top-left down to the bottom-right of the picture (along the isometric x axis), its front face turned toward the viewer at the bottom-left. Its footprint is three 32x16 isometric tiles in a row: one pillar stands on each end tile and the open passage is over the middle tile, so a person can walk straight through it. About 64 px wide and 100 px tall, the base touching the bottom of the canvas, nothing under it. Single prop sprite. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      80,
+      112
+     ],
+     "negative": "ground, grass tiles, floor, wall segments beyond the two pillars, door or gate leaves closing the passage, characters, text, black outline"
+    },
+    {
+     "subject": "a weathered grey stone archway: two square stone pillars on mossy plinths joined by a round-headed stone arch with a keystone, an open passage through the middle. The wall runs diagonally from the bottom-left up to the top-right of the picture (along the isometric y axis), its front face turned toward the viewer at the bottom-right. Its footprint is three 32x16 isometric tiles in a row: one pillar stands on each end tile and the open passage is over the middle tile, so a person can walk straight through it. About 64 px wide and 100 px tall, the base touching the bottom of the canvas, nothing under it. Single prop sprite. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      80,
+      112
+     ],
+     "negative": "ground, grass tiles, floor, wall segments beyond the two pillars, door or gate leaves closing the passage, characters, text, black outline"
+    },
+    {
+     "subject": "an old stone archway overgrown with ivy and small pink flowers: two square pillars of pale mossy stone joined by a round arch, a small iron lantern hanging under the arch, an open passage through the middle. The wall runs diagonally from the bottom-left up to the top-right of the picture (along the isometric y axis), its front face turned toward the viewer at the bottom-right. Its footprint is three 32x16 isometric tiles in a row: one pillar stands on each end tile and the open passage is over the middle tile, so a person can walk straight through it. About 64 px wide and 100 px tall, the base touching the bottom of the canvas, nothing under it. Single prop sprite. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      80,
+      112
+     ],
+     "negative": "ground, grass tiles, floor, wall segments beyond the two pillars, door or gate leaves closing the passage, characters, text, black outline"
+    },
+    {
+     "subject": "a carved stone archway like a garden gate: two square pillars of warm sand-coloured stone with carved bands, a round arch with a glowing blue gem set in its keystone, an open passage through the middle. The wall runs diagonally from the bottom-left up to the top-right of the picture (along the isometric y axis), its front face turned toward the viewer at the bottom-right. Its footprint is three 32x16 isometric tiles in a row: one pillar stands on each end tile and the open passage is over the middle tile, so a person can walk straight through it. About 64 px wide and 100 px tall, the base touching the bottom of the canvas, nothing under it. Single prop sprite. pixel art, isometric 2:1 view, no dark outline (edges come from shading and a darker tone of each part's own colour, not black lines), limited palette, soft light from top-left, transparent background, high-fantasy RPG style.",
+     "kind": "plain",
+     "size": [
+      80,
+      112
+     ],
+     "negative": "ground, grass tiles, floor, wall segments beyond the two pillars, door or gate leaves closing the passage, characters, text, black outline"
+    }
+   ]
+  },
   {
    "id": "PL-01",
    "asset": "Hero base body",
