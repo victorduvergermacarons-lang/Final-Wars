@@ -20196,6 +20196,121 @@
       "preview": [
         "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north_2026-12-22_preview.gif"
       ]
+    },
+    "PL-01-1+bending-ground-press-crouches-and-presse@north-west": {
+      "date": "2026-12-23",
+      "files": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_1.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_2.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_3.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_4.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_5.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_6.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_7.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_8.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014538706832461886
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-ground-press-crouches-and-presse@west": {
+      "date": "2026-12-23",
+      "files": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_1.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_2.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_3.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_4.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_5.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_6.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_7.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_8.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013672286477353838
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-ground-press-crouches-and-presse@south-west": {
+      "date": "2026-12-23",
+      "files": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_1.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_2.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_3.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_4.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_5.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_6.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_7.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_8.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01478070502811008
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-ground-press-crouches-and-presse@south": {
+      "date": "2026-12-23",
+      "files": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_1.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_2.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_3.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_4.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_5.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_6.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_7.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_8.png",
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014256566974851819
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-breath-inhales-deeply-with-the-c@east": {
+      "date": "2026-12-23",
+      "files": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_1.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_2.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_3.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_4.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_5.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_6.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_7.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_8.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013848858535289764
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -20245,17 +20360,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-30",
-      "made": [
-        "LT-01-1",
-        "LT-01-2",
-        "LT-01-3",
-        "LT-01-4"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-30",
       "made": [
@@ -21197,6 +21301,18 @@
         "PL-01-1+bending-ground-press-crouches-and-presse@east",
         "PL-01-1+bending-ground-press-crouches-and-presse@north-east",
         "PL-01-1+bending-ground-press-crouches-and-presse@north"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-23",
+      "made": [
+        "PL-01-1+bending-ground-press-crouches-and-presse@north-west",
+        "PL-01-1+bending-ground-press-crouches-and-presse@west",
+        "PL-01-1+bending-ground-press-crouches-and-presse@south-west",
+        "PL-01-1+bending-ground-press-crouches-and-presse@south",
+        "PL-01-1+bending-breath-inhales-deeply-with-the-c@east"
       ],
       "failed": [],
       "stopped": ""

@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-ground-press-crouches-and-presse@north-west · Hero base body (2026-12-23)
+
+![PL-01-1+bending-ground-press-crouches-and-presse@north-west](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@north-west_2026-12-23_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
+
+### PL-01-1+bending-ground-press-crouches-and-presse@west · Hero base body (2026-12-23)
+
+![PL-01-1+bending-ground-press-crouches-and-presse@west](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@west_2026-12-23_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
+
+### PL-01-1+bending-ground-press-crouches-and-presse@south-west · Hero base body (2026-12-23)
+
+![PL-01-1+bending-ground-press-crouches-and-presse@south-west](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south-west_2026-12-23_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
+
+### PL-01-1+bending-ground-press-crouches-and-presse@south · Hero base body (2026-12-23)
+
+![PL-01-1+bending-ground-press-crouches-and-presse@south](art/PL-01/PL-01-1+bending-ground-press-crouches-and-presse@south_2026-12-23_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending ground press: crouches and presses both palms flat down toward the ground, then rises</sub>
+
+### PL-01-1+bending-breath-inhales-deeply-with-the-c@east · Hero base body (2026-12-23)
+
+![PL-01-1+bending-breath-inhales-deeply-with-the-c@east](art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending breath: inhales deeply with the chest rising, then leans forward and exhales hard with both hands framing the mouth</sub>
+
 ### RV-01-1 ·  (2026-12-22)
 
 ![RV-01-1](art/RV-01/RV-01-1_2026-12-22.png)
