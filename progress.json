@@ -20311,6 +20311,121 @@
       "preview": [
         "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@east_2026-12-23_preview.gif"
       ]
+    },
+    "PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east": {
+      "date": "2026-12-24",
+      "files": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_1.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_2.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_3.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_4.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_5.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_6.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_7.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_8.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013410470525423686
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-breath-inhales-deeply-with-the-c@north": {
+      "date": "2026-12-24",
+      "files": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_1.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_2.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_3.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_4.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_5.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_6.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_7.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_8.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01354979721042845
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north_2026-12-24_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west": {
+      "date": "2026-12-24",
+      "files": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_1.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_2.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_3.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_4.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_5.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_6.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_7.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_8.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013523045327928331
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west_2026-12-24_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-breath-inhales-deeply-with-the-c@west": {
+      "date": "2026-12-24",
+      "files": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_1.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_2.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_3.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_4.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_5.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_6.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_7.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_8.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.0198101668159167
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@west_2026-12-24_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west": {
+      "date": "2026-12-24",
+      "files": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_1.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_2.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_3.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_4.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_5.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_6.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_7.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_8.png",
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013854355063703326
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west_2026-12-24_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -20360,24 +20475,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-30",
-      "made": [
-        "CL-04-1",
-        "CL-04-2",
-        "CL-04-3",
-        "CL-04-4",
-        "CL-04-5",
-        "CL-04-6",
-        "CL-04-7",
-        "CL-04-8",
-        "CL-04-9",
-        "CL-04-10",
-        "CL-04-11"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-30",
       "made": [
@@ -21313,6 +21410,18 @@
         "PL-01-1+bending-ground-press-crouches-and-presse@south-west",
         "PL-01-1+bending-ground-press-crouches-and-presse@south",
         "PL-01-1+bending-breath-inhales-deeply-with-the-c@east"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-24",
+      "made": [
+        "PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east",
+        "PL-01-1+bending-breath-inhales-deeply-with-the-c@north",
+        "PL-01-1+bending-breath-inhales-deeply-with-the-c@north-west",
+        "PL-01-1+bending-breath-inhales-deeply-with-the-c@west",
+        "PL-01-1+bending-breath-inhales-deeply-with-the-c@south-west"
       ],
       "failed": [],
       "stopped": ""
