@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-breath-inhales-deeply-with-the-c@south · Hero base body (2026-12-25)
+
+![PL-01-1+bending-breath-inhales-deeply-with-the-c@south](art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south_2026-12-25_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending breath: inhales deeply with the chest rising, then leans forward and exhales hard with both hands framing the mouth</sub>
+
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu@east · Hero base body (2026-12-25)
+
+![PL-01-1+lightning-bending-two-fingers-trace-a-qu@east](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@east_2026-12-25_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
+
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-east · Hero base body (2026-12-25)
+
+![PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-east](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-east_2026-12-25_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
+
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu@north · Hero base body (2026-12-25)
+
+![PL-01-1+lightning-bending-two-fingers-trace-a-qu@north](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@north_2026-12-25_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
+
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-west · Hero base body (2026-12-25)
+
+![PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-west](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-west_2026-12-25_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
+
 ### PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east · Hero base body (2026-12-24)
 
 ![PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east](art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@north-east_2026-12-24_preview.gif)
