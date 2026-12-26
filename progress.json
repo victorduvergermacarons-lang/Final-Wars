@@ -20541,6 +20541,121 @@
       "preview": [
         "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-west_2026-12-25_preview.gif"
       ]
+    },
+    "PL-01-1+lightning-bending-two-fingers-trace-a-qu@west": {
+      "date": "2026-12-26",
+      "files": [
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_1.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_2.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_3.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_4.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_5.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_6.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_7.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_8.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013529405852158864
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_preview.gif"
+      ]
+    },
+    "PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west": {
+      "date": "2026-12-26",
+      "files": [
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_1.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_2.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_3.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_4.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_5.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_6.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_7.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_8.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013332864536179437
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_preview.gif"
+      ]
+    },
+    "PL-01-1+lightning-bending-two-fingers-trace-a-qu@south": {
+      "date": "2026-12-26",
+      "files": [
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_1.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_2.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_3.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_4.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_5.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_6.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_7.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_8.png",
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01395955138736301
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_preview.gif"
+      ]
+    },
+    "PL-01-1+combustion-focus-brings-both-hands-up-be@east": {
+      "date": "2026-12-26",
+      "files": [
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_1.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_2.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_3.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_4.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_5.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_6.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_7.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_8.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.013544728530777825
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_preview.gif"
+      ]
+    },
+    "PL-01-1+combustion-focus-brings-both-hands-up-be@north-east": {
+      "date": "2026-12-26",
+      "files": [
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_1.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_2.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_3.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_4.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_5.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_6.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_7.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_8.png",
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.014492621786064572
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -20590,22 +20705,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-30",
-      "made": [
-        "CL-06-1",
-        "CL-06-2",
-        "CL-06-3",
-        "CL-06-4",
-        "CL-06-5",
-        "CL-06-6",
-        "CL-06-7",
-        "CL-06-8",
-        "CL-06-9"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-11-30",
       "made": [
@@ -21531,6 +21630,18 @@
         "PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-east",
         "PL-01-1+lightning-bending-two-fingers-trace-a-qu@north",
         "PL-01-1+lightning-bending-two-fingers-trace-a-qu@north-west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-26",
+      "made": [
+        "PL-01-1+lightning-bending-two-fingers-trace-a-qu@west",
+        "PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west",
+        "PL-01-1+lightning-bending-two-fingers-trace-a-qu@south",
+        "PL-01-1+combustion-focus-brings-both-hands-up-be@east",
+        "PL-01-1+combustion-focus-brings-both-hands-up-be@north-east"
       ],
       "failed": [],
       "stopped": ""

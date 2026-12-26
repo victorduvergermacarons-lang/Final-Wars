@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu@west · Hero base body (2026-12-26)
+
+![PL-01-1+lightning-bending-two-fingers-trace-a-qu@west](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
+
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west · Hero base body (2026-12-26)
+
+![PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south-west_2026-12-26_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
+
+### PL-01-1+lightning-bending-two-fingers-trace-a-qu@south · Hero base body (2026-12-26)
+
+![PL-01-1+lightning-bending-two-fingers-trace-a-qu@south](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@south_2026-12-26_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: lightning bending: two fingers trace a quick circle at the side, then the arm thrusts forward with two fingers pointed</sub>
+
+### PL-01-1+combustion-focus-brings-both-hands-up-be@east · Hero base body (2026-12-26)
+
+![PL-01-1+combustion-focus-brings-both-hands-up-be@east](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@east_2026-12-26_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
+
+### PL-01-1+combustion-focus-brings-both-hands-up-be@north-east · Hero base body (2026-12-26)
+
+![PL-01-1+combustion-focus-brings-both-hands-up-be@north-east](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-east_2026-12-26_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
+
 ### PL-01-1+bending-breath-inhales-deeply-with-the-c@south · Hero base body (2026-12-25)
 
 ![PL-01-1+bending-breath-inhales-deeply-with-the-c@south](art/PL-01/PL-01-1+bending-breath-inhales-deeply-with-the-c@south_2026-12-25_preview.gif)
