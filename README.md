@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+combustion-focus-brings-both-hands-up-be@north · Hero base body (2026-12-27)
+
+![PL-01-1+combustion-focus-brings-both-hands-up-be@north](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north_2026-12-27_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
+
+### PL-01-1+combustion-focus-brings-both-hands-up-be@north-west · Hero base body (2026-12-27)
+
+![PL-01-1+combustion-focus-brings-both-hands-up-be@north-west](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north-west_2026-12-27_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
+
+### PL-01-1+combustion-focus-brings-both-hands-up-be@west · Hero base body (2026-12-27)
+
+![PL-01-1+combustion-focus-brings-both-hands-up-be@west](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@west_2026-12-27_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
+
+### PL-01-1+combustion-focus-brings-both-hands-up-be@south-west · Hero base body (2026-12-27)
+
+![PL-01-1+combustion-focus-brings-both-hands-up-be@south-west](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@south-west_2026-12-27_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
+
+### PL-01-1+combustion-focus-brings-both-hands-up-be@south · Hero base body (2026-12-27)
+
+![PL-01-1+combustion-focus-brings-both-hands-up-be@south](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@south_2026-12-27_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: combustion focus: brings both hands up beside the forehead, leans forward and snaps the head forward as if firing a blast from the brow</sub>
+
 ### PL-01-1+lightning-bending-two-fingers-trace-a-qu@west · Hero base body (2026-12-26)
 
 ![PL-01-1+lightning-bending-two-fingers-trace-a-qu@west](art/PL-01/PL-01-1+lightning-bending-two-fingers-trace-a-qu@west_2026-12-26_preview.gif)
