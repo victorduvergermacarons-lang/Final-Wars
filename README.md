@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@east · Hero base body (2026-12-28)
+
+![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@east](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@east_2026-12-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
+
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north-east · Hero base body (2026-12-28)
+
+![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north-east](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north-east_2026-12-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
+
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north · Hero base body (2026-12-28)
+
+![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north_2026-12-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
+
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north-west · Hero base body (2026-12-28)
+
+![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north-west](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@north-west_2026-12-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
+
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@west · Hero base body (2026-12-28)
+
+![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@west](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@west_2026-12-28_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
+
 ### PL-01-1+combustion-focus-brings-both-hands-up-be@north · Hero base body (2026-12-27)
 
 ![PL-01-1+combustion-focus-brings-both-hands-up-be@north](art/PL-01/PL-01-1+combustion-focus-brings-both-hands-up-be@north_2026-12-27_preview.gif)
