@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south-west · Hero base body (2026-12-29)
+
+![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south-west](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south-west_2026-12-29_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
+
+### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south · Hero base body (2026-12-29)
+
+![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south_2026-12-29_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending spin attack: spins a full turn with one leg kicked out at waist height, then lands back in stance</sub>
+
+### PL-01-1+bending-leap-strike-jumps-forward-and-up@east · Hero base body (2026-12-29)
+
+![PL-01-1+bending-leap-strike-jumps-forward-and-up@east](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@east_2026-12-29_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
+
+### PL-01-1+bending-leap-strike-jumps-forward-and-up@north-east · Hero base body (2026-12-29)
+
+![PL-01-1+bending-leap-strike-jumps-forward-and-up@north-east](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-east_2026-12-29_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
+
+### PL-01-1+bending-leap-strike-jumps-forward-and-up@north · Hero base body (2026-12-29)
+
+![PL-01-1+bending-leap-strike-jumps-forward-and-up@north](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north_2026-12-29_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
+
 ### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@east · Hero base body (2026-12-28)
 
 ![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@east](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@east_2026-12-28_preview.gif)
