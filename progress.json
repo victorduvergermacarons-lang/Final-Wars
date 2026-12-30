@@ -21001,6 +21001,121 @@
       "preview": [
         "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north_2026-12-29_preview.gif"
       ]
+    },
+    "PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west": {
+      "date": "2026-12-30",
+      "files": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_1.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_2.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_3.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_4.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_5.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_6.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_7.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_8.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01271564214097129
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-leap-strike-jumps-forward-and-up@west": {
+      "date": "2026-12-30",
+      "files": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_1.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_2.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_3.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_4.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_5.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_6.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_7.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_8.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.012741080158286625
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west": {
+      "date": "2026-12-30",
+      "files": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_1.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_2.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_3.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_4.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_5.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_6.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_7.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_8.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.012855436404546103
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-leap-strike-jumps-forward-and-up@south": {
+      "date": "2026-12-30",
+      "files": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_1.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_2.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_3.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_4.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_5.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_6.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_7.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_8.png",
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.01792847075727251
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-dash-crouches-and-bursts-forward@east": {
+      "date": "2026-12-30",
+      "files": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_1.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_2.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_3.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_4.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_5.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_6.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_7.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_8.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 1,
+        "cost_if_paid": 0.012492534425523547
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -21050,14 +21165,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-11-30",
-      "made": [
-        "AN-05-3"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-12-01",
       "made": [
@@ -21994,6 +22101,18 @@
         "PL-01-1+bending-leap-strike-jumps-forward-and-up@east",
         "PL-01-1+bending-leap-strike-jumps-forward-and-up@north-east",
         "PL-01-1+bending-leap-strike-jumps-forward-and-up@north"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-30",
+      "made": [
+        "PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west",
+        "PL-01-1+bending-leap-strike-jumps-forward-and-up@west",
+        "PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west",
+        "PL-01-1+bending-leap-strike-jumps-forward-and-up@south",
+        "PL-01-1+bending-dash-crouches-and-bursts-forward@east"
       ],
       "failed": [],
       "stopped": ""

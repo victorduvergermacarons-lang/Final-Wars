@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west · Hero base body (2026-12-30)
+
+![PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
+
+### PL-01-1+bending-leap-strike-jumps-forward-and-up@west · Hero base body (2026-12-30)
+
+![PL-01-1+bending-leap-strike-jumps-forward-and-up@west](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@west_2026-12-30_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
+
+### PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west · Hero base body (2026-12-30)
+
+![PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west_2026-12-30_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
+
+### PL-01-1+bending-leap-strike-jumps-forward-and-up@south · Hero base body (2026-12-30)
+
+![PL-01-1+bending-leap-strike-jumps-forward-and-up@south](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@south_2026-12-30_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending leap strike: jumps forward and up, then crashes down with a downward kick, landing in a deep crouch</sub>
+
+### PL-01-1+bending-dash-crouches-and-bursts-forward@east · Hero base body (2026-12-30)
+
+![PL-01-1+bending-dash-crouches-and-bursts-forward@east](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
+
 ### PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south-west · Hero base body (2026-12-29)
 
 ![PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south-west](art/PL-01/PL-01-1+bending-spin-attack-spins-a-full-turn-wi@south-west_2026-12-29_preview.gif)
