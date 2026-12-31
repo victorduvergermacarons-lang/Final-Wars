@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-dash-crouches-and-bursts-forward@north-east · Hero base body (2026-12-31)
+
+![PL-01-1+bending-dash-crouches-and-bursts-forward@north-east](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
+
+### PL-01-1+bending-dash-crouches-and-bursts-forward@north · Hero base body (2026-12-31)
+
+![PL-01-1+bending-dash-crouches-and-bursts-forward@north](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
+
+### PL-01-1+bending-dash-crouches-and-bursts-forward@north-west · Hero base body (2026-12-31)
+
+![PL-01-1+bending-dash-crouches-and-bursts-forward@north-west](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
+
+### PL-01-1+bending-dash-crouches-and-bursts-forward@west · Hero base body (2026-12-31)
+
+![PL-01-1+bending-dash-crouches-and-bursts-forward@west](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
+
+### PL-01-1+bending-dash-crouches-and-bursts-forward@south-west · Hero base body (2026-12-31)
+
+![PL-01-1+bending-dash-crouches-and-bursts-forward@south-west](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
+
 ### PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west · Hero base body (2026-12-30)
 
 ![PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west](art/PL-01/PL-01-1+bending-leap-strike-jumps-forward-and-up@north-west_2026-12-30_preview.gif)

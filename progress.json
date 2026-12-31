@@ -21116,6 +21116,121 @@
       "preview": [
         "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@east_2026-12-30_preview.gif"
       ]
+    },
+    "PL-01-1+bending-dash-crouches-and-bursts-forward@north-east": {
+      "date": "2026-12-31",
+      "files": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_1.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_2.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_3.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_4.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_5.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_6.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_7.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_8.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.0127453549835417
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-dash-crouches-and-bursts-forward@north": {
+      "date": "2026-12-31",
+      "files": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_1.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_2.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_3.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_4.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_5.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_6.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_7.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_8.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.012916030572520363
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north_2026-12-31_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-dash-crouches-and-bursts-forward@north-west": {
+      "date": "2026-12-31",
+      "files": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_1.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_2.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_3.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_4.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_5.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_6.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_7.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_8.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.012874585522545709
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-west_2026-12-31_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-dash-crouches-and-bursts-forward@west": {
+      "date": "2026-12-31",
+      "files": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_1.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_2.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_3.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_4.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_5.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_6.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_7.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_8.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.013022264043490092
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@west_2026-12-31_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-dash-crouches-and-bursts-forward@south-west": {
+      "date": "2026-12-31",
+      "files": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_1.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_2.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_3.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_4.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_5.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_6.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_7.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_8.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.012912399583392672
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -21165,38 +21280,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-12-01",
-      "made": [
-        "TR-04-1",
-        "TR-04-2",
-        "TR-04-3",
-        "TR-04-4",
-        "TR-04-5",
-        "TR-04-6",
-        "TR-04-7",
-        "TR-04-8",
-        "TR-04-9",
-        "TR-04-10",
-        "TR-04-11",
-        "TR-04-12",
-        "TR-04-13",
-        "TR-04-14",
-        "TR-04-15",
-        "TR-04-16",
-        "TR-04-17",
-        "TR-04-18",
-        "TR-04-22",
-        "TR-04-23",
-        "TR-04-24"
-      ],
-      "failed": [
-        "TR-04-19",
-        "TR-04-20",
-        "TR-04-21"
-      ],
-      "stopped": ""
-    },
     {
       "date": "2026-12-01",
       "made": [
@@ -22113,6 +22196,18 @@
         "PL-01-1+bending-leap-strike-jumps-forward-and-up@south-west",
         "PL-01-1+bending-leap-strike-jumps-forward-and-up@south",
         "PL-01-1+bending-dash-crouches-and-bursts-forward@east"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2026-12-31",
+      "made": [
+        "PL-01-1+bending-dash-crouches-and-bursts-forward@north-east",
+        "PL-01-1+bending-dash-crouches-and-bursts-forward@north",
+        "PL-01-1+bending-dash-crouches-and-bursts-forward@north-west",
+        "PL-01-1+bending-dash-crouches-and-bursts-forward@west",
+        "PL-01-1+bending-dash-crouches-and-bursts-forward@south-west"
       ],
       "failed": [],
       "stopped": ""
