@@ -21231,6 +21231,121 @@
       "preview": [
         "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south-west_2026-12-31_preview.gif"
       ]
+    },
+    "PL-01-1+bending-dash-crouches-and-bursts-forward@south": {
+      "date": "2027-01-01",
+      "files": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_1.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_2.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_3.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_4.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_5.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_6.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_7.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_8.png",
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.012811495608753628
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-flight-airborne-loop-the-body-le@east": {
+      "date": "2027-01-01",
+      "files": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_1.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_2.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_3.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_4.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_5.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_6.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_7.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_8.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.012710389322704739
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-flight-airborne-loop-the-body-le@north-east": {
+      "date": "2027-01-01",
+      "files": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_1.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_2.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_3.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_4.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_5.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_6.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_7.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_8.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.01273823555972841
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-flight-airborne-loop-the-body-le@north": {
+      "date": "2027-01-01",
+      "files": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_1.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_2.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_3.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_4.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_5.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_6.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_7.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_8.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.012956911199622684
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_preview.gif"
+      ]
+    },
+    "PL-01-1+bending-flight-airborne-loop-the-body-le@north-west": {
+      "date": "2027-01-01",
+      "files": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_1.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_2.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_3.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_4.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_5.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_6.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_7.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_8.png",
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_9.png"
+      ],
+      "usage": {
+        "usd": 0.0,
+        "type": "generations",
+        "generations": 2,
+        "cost_if_paid": 0.012522127754158445
+      },
+      "preview": [
+        "art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_preview.gif"
+      ]
     }
   },
   "failures": {
@@ -21280,16 +21395,6 @@
     }
   },
   "runs": [
-    {
-      "date": "2026-12-01",
-      "made": [
-        "TR-04-19",
-        "TR-04-20",
-        "TR-04-21"
-      ],
-      "failed": [],
-      "stopped": ""
-    },
     {
       "date": "2026-12-01",
       "made": [
@@ -22208,6 +22313,18 @@
         "PL-01-1+bending-dash-crouches-and-bursts-forward@north-west",
         "PL-01-1+bending-dash-crouches-and-bursts-forward@west",
         "PL-01-1+bending-dash-crouches-and-bursts-forward@south-west"
+      ],
+      "failed": [],
+      "stopped": ""
+    },
+    {
+      "date": "2027-01-01",
+      "made": [
+        "PL-01-1+bending-dash-crouches-and-bursts-forward@south",
+        "PL-01-1+bending-flight-airborne-loop-the-body-le@east",
+        "PL-01-1+bending-flight-airborne-loop-the-body-le@north-east",
+        "PL-01-1+bending-flight-airborne-loop-the-body-le@north",
+        "PL-01-1+bending-flight-airborne-loop-the-body-le@north-west"
       ],
       "failed": [],
       "stopped": ""

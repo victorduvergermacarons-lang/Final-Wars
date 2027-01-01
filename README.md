@@ -125,6 +125,36 @@ keepers into the game's `assets/` folder by hand.
 
 ## Drafts
 
+### PL-01-1+bending-dash-crouches-and-bursts-forward@south · Hero base body (2027-01-01)
+
+![PL-01-1+bending-dash-crouches-and-bursts-forward@south](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@south_2027-01-01_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending dash: crouches and bursts forward in a fast, low dash, ending in a short skid</sub>
+
+### PL-01-1+bending-flight-airborne-loop-the-body-le@east · Hero base body (2027-01-01)
+
+![PL-01-1+bending-flight-airborne-loop-the-body-le@east](art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@east_2027-01-01_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending flight: airborne loop, the body leaning forward in the air, legs together, arms swept back, gently bobbing</sub>
+
+### PL-01-1+bending-flight-airborne-loop-the-body-le@north-east · Hero base body (2027-01-01)
+
+![PL-01-1+bending-flight-airborne-loop-the-body-le@north-east](art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-east_2027-01-01_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending flight: airborne loop, the body leaning forward in the air, legs together, arms swept back, gently bobbing</sub>
+
+### PL-01-1+bending-flight-airborne-loop-the-body-le@north · Hero base body (2027-01-01)
+
+![PL-01-1+bending-flight-airborne-loop-the-body-le@north](art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north_2027-01-01_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending flight: airborne loop, the body leaning forward in the air, legs together, arms swept back, gently bobbing</sub>
+
+### PL-01-1+bending-flight-airborne-loop-the-body-le@north-west · Hero base body (2027-01-01)
+
+![PL-01-1+bending-flight-airborne-loop-the-body-le@north-west](art/PL-01/PL-01-1+bending-flight-airborne-loop-the-body-le@north-west_2027-01-01_preview.gif)
+
+<sub>Made from approved/PL-01-1.png: bending flight: airborne loop, the body leaning forward in the air, legs together, arms swept back, gently bobbing</sub>
+
 ### PL-01-1+bending-dash-crouches-and-bursts-forward@north-east · Hero base body (2026-12-31)
 
 ![PL-01-1+bending-dash-crouches-and-bursts-forward@north-east](art/PL-01/PL-01-1+bending-dash-crouches-and-bursts-forward@north-east_2026-12-31_preview.gif)
